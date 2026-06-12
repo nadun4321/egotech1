@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Final Project - Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Module 10: C# Final Project | C# Sinhala Course for Beginners</title>
+
+<meta name="description" content="Build a complete Student Marks Management System as your final project. This C# Sinhala course module combines variables, OOP, loops, and file handling.">
+
+<meta name="keywords" content="C# final project, C# Sinhala, learn C#, C# for beginners, console application, student management system, programming in Sinhala">
+
+<link rel="canonical" href="https://egotechworld.com/sinhala/programming/csharp/module10.html">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #333;
+        }
+        .navbar {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .module-header {
+            background: linear-gradient(135deg, #059669, #065f46); /* Module 10 Final Project Green */
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            background-color: #f9fafb;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .card-body {
+            padding: 1.5rem;
+            line-height: 1.7;
+        }
+        /* Code Block Styling */
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.2rem 1.5rem;
+            border-radius: 0.6rem;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            border: 1px solid #2d2d2d;
+            margin-top: 1rem;
+        }
+        .code-block code {
+            display: block;
+            white-space: pre;
+        }
+        /* Syntax Highlighting Classes */
+        .code-keyword { color: #569cd6; font-weight: 600; }
+        .code-type    { color: #4ec9b0; }
+        .code-method  { color: #dcdcaa; }
+        .code-string  { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-variable { color: #9cdcfe; }
+        .code-number  { color: #b5cea8; }
+        .code-preprocessor { color: #808080; }
+
+        .sinhala-text {
+            font-style: italic;
+            color: #6b7280;
+            display: block;
+            margin-top: .5rem;
+            border-left: 3px solid #d1d5db;
+            padding-left: 1rem;
+        }
+        .btn-custom {
+            border-radius: 0.5rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px);
+        }
+        .step-heading {
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Jobs</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          </ul>
+          <a href="#" class="btn btn-outline-primary btn-sm">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+        <header class="module-header">
+            <h1 class="display-5">Module 10 – Final Project</h1>
+            <p class="lead mb-0">Student Marks Management System</p>
+        </header>
+
+        <div class="card">
+            <div class="card-header">Project Introduction (ව්‍යාපෘති හැඳින්වීම)</div>
+            <div class="card-body">
+                <p>Welcome to your final project! In this module, we will combine everything we've learned from Modules 1 through 9 to build a complete, functional console application: a <strong>Student Marks Management System</strong>. This project will test your understanding of variables, loops, decision making, methods, object-oriented programming, and file handling.</p>
+                <span class="sinhala-text">ඔබගේ අවසාන ව්‍යාපෘතියට සාදරයෙන් පිළිගනිමු! මෙම කොටසෙහි, අපි 1 සිට 9 දක්වා වූ modules වලින් ඉගෙන ගත් සියල්ල එකට එකතු කර සම්පූර්ණ, ක්‍රියාකාරී console application එකක් ගොඩනගන්නෙමු: <strong>ශිෂ්‍ය ලකුණු කළමනාකරණ පද්ධතියක් (Student Marks Management System)</strong>. මෙම ව්‍යාපෘතිය මගින් variables, loops, decision making, methods, OOP, සහ file handling පිළිබඳ ඔබේ අවබෝධය පරීක්ෂා කරනු ඇත.</span>
+                <hr>
+                <h5 class="step-heading">Project Features (ව්‍යාපෘතියේ අංග)</h5>
+                <p>Our application will be able to perform the following tasks:</p>
+                <ol>
+                    <li><strong>Add a new student:</strong> Ask the user for a student's name and marks, then add them to our system.</li>
+                    <li><strong>View all students:</strong> Display a list of all students and their marks that have been entered.</li>
+                    <li><strong>Save data to a file:</strong> Save the list of students to a text file so the data is not lost when the program closes.</li>
+                    <li><strong>Load data from a file:</strong> Automatically load the student list from the file when the program starts.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Step 1: The Blueprint - Creating the `Student` Class</div>
+            <div class="card-body">
+                <p>First, we need a blueprint for what a "student" is in our system. This is a perfect use for a class. Our `Student` class will hold the data (properties) and actions (methods) related to a single student. This helps keep our code organized.</p>
+                <span class="sinhala-text">පළමුව, අපගේ පද්ධතිය තුළ "ශිෂ්‍යයෙකු" යනු කුමක්ද යන්න පිළිබඳ සැලැස්මක් (blueprint) අපට අවශ්‍ය වේ. මේ සඳහා class එකක් භාවිතා කිරීම ඉතාම සුදුසුයි. අපගේ `Student` class එක මගින් එක් ශිෂ්‍යයෙකුට අදාළ දත්ත (properties) සහ ක්‍රියා (methods) රඳවා ගනු ඇත.</span>
+<div class="code-block"><code><span class="code-preprocessor">#region The Student Blueprint</span>
+<span class="code-keyword">public</span> <span class="code-keyword">class</span> <span class="code-type">Student</span>
+{
+    <span class="code-comment">// Properties to hold student data</span>
+    <span class="code-keyword">public</span> <span class="code-keyword">string</span> Name { <span class="code-keyword">get</span>; <span class="code-keyword">set</span>; }
+    <span class="code-keyword">public</span> <span class="code-keyword">int</span> Marks { <span class="code-keyword">get</span>; <span class="code-keyword">set</span>; }
+
+    <span class="code-comment">// A simple method to display the student's information</span>
+    <span class="code-keyword">public</span> <span class="code-keyword">void</span> <span class="code-method">DisplayInfo</span>()
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">$"Student: {Name}, Marks: {Marks}"</span>);
+    }
+}
+<span class="code-preprocessor">#endregion</span>
+</code></div>
+                <p class="mt-3"><strong>Explanation:</strong></p>
+                <ul>
+                    <li>We define a class named `Student`.</li>
+                    <li><code>Name</code> and <code>Marks</code> are **properties**. The `{ get; set; }` syntax is a modern C# shortcut for creating properties that can be read from (`get`) and written to (`set`).</li>
+                    <li>The <code>DisplayInfo()</code> method provides a clean way to print the details of a student object.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Step 2: The Main Program & User Menu</div>
+            <div class="card-body">
+                <p>Now, let's set up our main `Program` class. This is where the application will start, display a menu to the user, and handle their choices. We'll use a `while` loop to keep the program running until the user decides to exit.</p>
+                <span class="sinhala-text">දැන්, අපි අපගේ ප්‍රධාන `Program` class එක සකස් කරමු. application එක ආරම්භ වන්නේ මෙතැනින්. පරිශීලකයාට menu එකක් පෙන්වීම සහ ඔවුන්ගේ තේරීම් හැසිරවීම මෙහිදී සිදු වේ. පරිශීලකයාට පිටවීමට අවශ්‍ය වන තෙක් වැඩසටහන ක්‍රියාත්මකව තබා ගැනීමට අපි `while` loop එකක් භාවිතා කරමු.</span>
+                
+                <h6 class="step-heading">Storing Multiple Students with a `List`</h6>
+                <p>We need a place to store all the `Student` objects we create. An array could work, but a <strong>`List<T>`</strong> is much more flexible because it can grow in size automatically. We don't need to decide how many students we'll have in advance.</p>
+                <span class="sinhala-text">අපි නිර්මාණය කරන සියලුම `Student` objects ගබඩා කිරීමට අපට තැනක් අවශ්‍යයි. Array එකක් ක්‍රියා කළ හැකි නමුත්, <strong>`List<T>`</strong> එකක් වඩාත් නම්‍යශීලී වේ, මන්ද එයට ස්වයංක්‍රීයව ප්‍රමාණයෙන් වර්ධනය විය හැකිය.</span>
+
+<div class="code-block"><code><span class="code-keyword">using</span> System;
+<span class="code-keyword">using</span> System.Collections.Generic; <span class="code-comment">// Required for using List<T></span>
+<span class="code-keyword">using</span> System.IO;
+
+<span class="code-keyword">class</span> <span class="code-type">Program</span>
+{
+    <span class="code-comment">// A list to hold all our student objects. This is our "database".</span>
+    <span class="code-keyword">static</span> <span class="code-type">List</span>&lt;<span class="code-type">Student</span>&gt; <span class="code-variable">students</span> = <span class="code-keyword">new</span> <span class="code-type">List</span>&lt;<span class="code-type">Student</span>&gt;();
+    <span class="code-keyword">static</span> <span class="code-keyword">string</span> <span class="code-variable">filePath</span> = <span class="code-string">"students.txt"</span>; <span class="code-comment">// The file to save data</span>
+
+    <span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">Main</span>(<span class="code-keyword">string</span>[] args)
+    {
+        <span class="code-comment">// Load any existing data when the program starts</span>
+        <span class="code-method">LoadStudentsFromFile</span>();
+
+        <span class="code-keyword">bool</span> <span class="code-variable">isRunning</span> = <span class="code-keyword">true</span>;
+        <span class="code-keyword">while</span> (<span class="code-variable">isRunning</span>)
+        {
+            <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"\n--- Student Marks Management System ---"</span>);
+            <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"1. Add New Student"</span>);
+            <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"2. View All Students"</span>);
+            <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"3. Exit"</span>);
+            <span class="code-type">Console</span>.<span class="code-method">Write</span>(<span class="code-string">"Select an option: "</span>);
+
+            <span class="code-keyword">string</span> <span class="code-variable">choice</span> = <span class="code-type">Console</span>.<span class="code-method">ReadLine</span>();
+
+            <span class="code-keyword">switch</span> (<span class="code-variable">choice</span>)
+            {
+                <span class="code-keyword">case</span> <span class="code-string">"1"</span>:
+                    <span class="code-method">AddNewStudent</span>();
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"2"</span>:
+                    <span class="code-method">ViewAllStudents</span>();
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"3"</span>:
+                    <span class="code-variable">isRunning</span> = <span class="code-keyword">false</span>;
+                    <span class="code-comment">// Save data before exiting</span>
+                    <span class="code-method">SaveStudentsToFile</span>(); 
+                    <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Data saved. Exiting program."</span>);
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">default</span>:
+                    <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Invalid option. Please try again."</span>);
+                    <span class="code-keyword">break</span>;
+            }
+        }
+    }
+    
+    <span class="code-comment">// We will add the methods (AddNewStudent, ViewAllStudents, etc.) here...</span>
+}
+</code></div>
+                <p class="mt-3"><strong>Explanation:</strong></p>
+                <ul>
+                    <li>We've created a global `List<Student>` named `students` to hold our data.</li>
+                    <li>The `while` loop keeps the menu active.</li>
+                    <li>The `switch` statement is a clean way to handle the user's menu choice, acting as a more organized alternative to many `if-else if` statements.</li>
+                    <li>We've included placeholders for the methods that will contain the logic for each feature.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Step 3: Building the Features (Method by Method)</div>
+            <div class="card-body">
+                <p>Now, let's write the code for each of the methods we called in our `Main` loop. These methods should be placed inside the `Program` class, alongside `Main`.</p>
+                
+                <h6 class="step-heading">Feature 1: AddNewStudent()</h6>
+                <p>This method will handle getting user input, converting it to the correct types, creating a new `Student` object, and adding it to our list. We'll use a `try-catch` block to handle cases where the user enters invalid text for the marks.</p>
+<div class="code-block"><code><span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">AddNewStudent</span>()
+{
+    <span class="code-keyword">try</span>
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"\n--- Add New Student ---"</span>);
+        
+        <span class="code-type">Console</span>.<span class="code-method">Write</span>(<span class="code-string">"Enter Student Name: "</span>);
+        <span class="code-keyword">string</span> <span class="code-variable">name</span> = <span class="code-type">Console</span>.<span class="code-method">ReadLine</span>();
+
+        <span class="code-type">Console</span>.<span class="code-method">Write</span>(<span class="code-string">"Enter Student Marks: "</span>);
+        <span class="code-keyword">int</span> <span class="code-variable">marks</span> = <span class="code-type">Convert</span>.<span class="code-method">ToInt32</span>(<span class="code-type">Console</span>.<span class="code-method">ReadLine</span>());
+
+        <span class="code-comment">// Create a new student object using our blueprint</span>
+        <span class="code-type">Student</span> <span class="code-variable">newStudent</span> = <span class="code-keyword">new</span> <span class="code-type">Student</span> { Name = <span class="code-variable">name</span>, Marks = <span class="code-variable">marks</span> };
+        
+        <span class="code-comment">// Add the new object to our list</span>
+        <span class="code-variable">students</span>.<span class="code-method">Add</span>(<span class="code-variable">newStudent</span>);
+
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Student added successfully!"</span>);
+    }
+    <span class="code-keyword">catch</span> (<span class="code-type">FormatException</span>)
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Invalid input. Marks must be a number."</span>);
+    }
+    <span class="code-keyword">catch</span> (<span class="code-type">Exception</span> ex)
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">$"An unexpected error occurred: {ex.Message}"</span>);
+    }
+}
+</code></div>
+
+                <h6 class="step-heading mt-4">Feature 2: ViewAllStudents()</h6>
+                <p>This method is simpler. It checks if there are any students in the list. If so, it uses a `foreach` loop to go through each `Student` object and calls its `DisplayInfo()` method.</p>
+<div class="code-block"><code><span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">ViewAllStudents</span>()
+{
+    <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"\n--- List of All Students ---"</span>);
+
+    <span class="code-keyword">if</span> (<span class="code-variable">students</span>.Count == 0)
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"No students found. Please add a student first."</span>);
+    }
+    <span class="code-keyword">else</span>
+    {
+        <span class="code-keyword">foreach</span> (<span class="code-type">Student</span> <span class="code-variable">student</span> <span class="code-keyword">in</span> <span class="code-variable">students</span>)
+        {
+            <span class="code-variable">student</span>.<span class="code-method">DisplayInfo</span>(); <span class="code-comment">// Using the method from our Student class</span>
+        }
+    }
+}
+</code></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Step 4: Saving and Loading Data (File Handling)</div>
+            <div class="card-body">
+                <p>To make our program useful, the data must persist even after the program closes. We'll implement two methods for this: one to save the data to `students.txt`, and one to load it back.</p>
+                <span class="sinhala-text">අපගේ වැඩසටහන ප්‍රයෝජනවත් වීමට නම්, program එක වසා දැමීමෙන් පසුවද දත්ත පැවතිය යුතුය. මේ සඳහා අපි methods දෙකක් ක්‍රියාත්මක කරන්නෙමු: එකක් `students.txt` වෙත දත්ත save කිරීමට, සහ අනෙක එය නැවත load කිරීමට.</span>
+
+                <h6 class="step-heading">Feature 3: SaveStudentsToFile()</h6>
+                <p>This method will convert each `Student` object into a simple string format (like `Kamal,85`) and write all these strings to a file.</p>
+<div class="code-block"><code><span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">SaveStudentsToFile</span>()
+{
+    <span class="code-keyword">try</span>
+    {
+        <span class="code-comment">// Create a list of strings to hold the data for the file</span>
+        <span class="code-type">List</span>&lt;<span class="code-keyword">string</span>&gt; <span class="code-variable">lines</span> = <span class="code-keyword">new</span> <span class="code-type">List</span>&lt;<span class="code-keyword">string</span>&gt;();
+        
+        <span class="code-keyword">foreach</span> (<span class="code-type">Student</span> <span class="code-variable">s</span> <span class="code-keyword">in</span> <span class="code-variable">students</span>)
+        {
+            <span class="code-comment">// Format: Name,Marks</span>
+            <span class="code-variable">lines</span>.<span class="code-method">Add</span>(<span class="code-string">$"{s.Name},{s.Marks}"</span>);
+        }
+
+        <span class="code-comment">// Write all lines to the file, overwriting it completely</span>
+        <span class="code-type">File</span>.<span class="code-method">WriteAllLines</span>(<span class="code-variable">filePath</span>, <span class="code-variable">lines</span>);
+    }
+    <span class="code-keyword">catch</span> (<span class="code-type">Exception</span> ex)
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">$"Error saving data: {ex.Message}"</span>);
+    }
+}
+</code></div>
+
+                <h6 class="step-heading mt-4">Feature 4: LoadStudentsFromFile()</h6>
+                <p>This is the reverse process. It reads all lines from the file. For each line, it splits the string by the comma, creates a new `Student` object, and adds it to our `students` list.</p>
+<div class="code-block"><code><span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">LoadStudentsFromFile</span>()
+{
+    <span class="code-keyword">try</span>
+    {
+        <span class="code-comment">// Check if the file actually exists before trying to read it</span>
+        <span class="code-keyword">if</span> (<span class="code-type">File</span>.<span class="code-method">Exists</span>(<span class="code-variable">filePath</span>))
+        {
+            <span class="code-keyword">string</span>[] <span class="code-variable">lines</span> = <span class="code-type">File</span>.<span class="code-method">ReadAllLines</span>(<span class="code-variable">filePath</span>);
+
+            <span class="code-keyword">foreach</span> (<span class="code-keyword">string</span> <span class="code-variable">line</span> <span class="code-keyword">in</span> <span class="code-variable">lines</span>)
+            {
+                <span class="code-comment">// Split the line "Kamal,85" into parts ["Kamal", "85"]</span>
+                <span class="code-keyword">string</span>[] <span class="code-variable">parts</span> = <span class="code-variable">line</span>.<span class="code-method">Split</span>(<span class="code-string">','</span>);
+                
+                <span class="code-keyword">if</span> (<span class="code-variable">parts</span>.Length == 2)
+                {
+                    <span class="code-type">Student</span> <span class="code-variable">student</span> = <span class="code-keyword">new</span> <span class="code-type">Student</span>();
+                    <span class="code-variable">student</span>.Name = <span class="code-variable">parts</span>[0];
+                    <span class="code-variable">student</span>.Marks = <span class="code-type">int</span>.<span class="code-method">Parse</span>(<span class="code-variable">parts</span>[1]); <span class="code-comment">// Convert string mark to int</span>
+                    <span class="code-variable">students</span>.<span class="code-method">Add</span>(<span class="code-variable">student</span>);
+                }
+            }
+            <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Student data loaded successfully."</span>);
+        }
+    }
+    <span class="code-keyword">catch</span> (<span class="code-type">Exception</span> ex)
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">$"Error loading data: {ex.Message}"</span>);
+    }
+}
+</code></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Conclusion & Next Steps</div>
+            <div class="card-body">
+                <p><strong>Congratulations!</strong> You have successfully built a complete console application that demonstrates all the core concepts of C# programming. You have learned how to structure a program, work with objects, manage collections of data, and interact with the file system.</p>
+                <span class="sinhala-text"><strong>සුභ පැතුම්!</strong> ඔබ C# programming හි සියලුම මූලික සංකල්ප විදහා දක්වන සම්පූර්ණ console application එකක් සාර්ථකව ගොඩනගා ඇත. වැඩසටහනක් ව්‍යුහගත කරන ආකාරය, objects සමඟ වැඩ කරන ආකාරය, දත්ත එකතු කිරීම් කළමනාකරණය කරන ආකාරය සහ file system එක සමඟ අන්තර් ක්‍රියා කරන ආකාරය ඔබ ඉගෙන ගෙන ඇත.</span>
+                <hr>
+                <h5 class="step-heading">Possible Improvements (වැඩිදියුණු කළ හැකි දේවල්)</h5>
+                <p>This is a great foundation. You can expand this project by adding new features like:</p>
+                <ul>
+                    <li><strong>Delete a Student:</strong> Ask for a student's name and remove them from the list.</li>
+                    <li><strong>Edit Student Marks:</strong> Find a student by name and update their marks.</li>
+                    <li><strong>Search for a Student:</strong> Find and display the details of a single student.</li>
+                    <li><strong>Calculate Average Marks:</strong> Add an option to calculate and display the average of all marks.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="module9.html" class="btn btn-outline-secondary btn-custom">⬅ Back to Module 9</a>
+            <a href="index.html" class="btn btn-success btn-custom">🎉 Finish Course & Back to Home</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

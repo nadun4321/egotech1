@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 10 වන සහ අවසාන කොටස. මෙතෙක් ඉගෙන ගත් සියලු දේ භාවිතයෙන් සම්පූර්ණ Command-Line Contact Book එකක් මුල සිට නිර්මාණය කරමු.">
+    <meta name="keywords" content="Python Final Project Sinhala, Python Contact Book, Python project, learn Python, ego-techworld">
+    <title>Module 10: Final Project (Contact Book) - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #198754; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .code-output {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 10 – Final Project</h1>
+            <p class="mb-0">අවසාන ව්‍යාපෘතිය: සරල සම්බන්ධතා පොත (Simple Contact Book)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction -->
+            <section>
+                <h2 class="mb-3">සුබ පැතුම්! ඔබ අවසානයට පැමිණ ඇත!</h2>
+                <p>මෙම පාඨමාලාව පුරාවට ඔබ ලබාගත් දැනුම ප්‍රායෝගිකව යොදා ගැනීමට කාලයයි. අපි දැන් සරල නමුත් ඉතා ප්‍රයෝජනවත් Command-Line (Terminal) එකේ ක්‍රියාත්මක වන Contact Book එකක් නිර්මාණය කරමු.</p>
+                <p><a href="https://www.egotechworld.com/sinhala/python/">Check Basic Course</a></p>
+                <div class="alert alert-success">
+                    <strong>මෙම ව්‍යාපෘතියෙන් ඔබ භාවිතා කරන සංකල්ප:</strong>
+                    <ul>
+                        <li>Functions: කේතය සංවිධානය කිරීමට.</li>
+                        <li>Lists and Dictionaries: සම්බන්ධතා (contacts) ගබඩා කිරීමට.</li>
+                        <li>Loops: සම්බන්ධතා ලැයිස්තුව පෙන්වීමට.</li>
+                        <li>Control Flow (If/Elif/Else): පරිශීලකයාගේ තේරීම් කළමනාකරණය කිරීමට.</li>
+                        <li>File Handling: සම්බන්ධතා ස්ථිරව ගබඩා කිරීමට (save/load).</li>
+                        <li>OOP (Classes and Objects): අපගේ කේතය ව්‍යුහගත කිරීමට.</li>
+                        <li>User Input: පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට.</li>
+                    </ul>
+                </div>
+            </section>
+            <hr class="my-5">
+            
+            <!-- Final App Demo -->
+            <section>
+                 <h2 class="text-center mb-4">අපේ යෙදුම ක්‍රියාත්මක වන ආකාරය</h2>
+                 <p>මෙම වැඩසටහන ක්‍රියාත්මක කළ විට, Terminal එකේ මෙවැනි මෙනුවක් දිස්වනු ඇත:</p>
+                 <div class="code-output">
+                    Contact Book Menu:<br>
+                    1. Add a new contact<br>
+                    2. View all contacts<br>
+                    3. Exit<br>
+                    Enter your choice (1/2/3): 
+                 </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Code Explanation -->
+            <section>
+                <h2 class="text-center mb-4">ව්‍යාපෘතියේ සම්පූර්ණ කේතය</h2>
+                <p>මෙම ව්‍යාපෘතියේ සම්පූර්ණ කේතය පහත දැක්වේ. එය <code>contact_book.py</code> වැනි නමකින් සුරකින්න. කේතයේ එක් එක් කොටස කුමක් සඳහාද යන්න comments මගින් පැහැදිලි කර ඇත.</p>
+
+                <pre><code class="language-python"># Simple Contact Book Project
+
+import json # We use json to easily save and load dictionaries to/from a file
+
+# Define the file where we will store contacts
+CONTACTS_FILE = "contacts.json"
+
+class ContactBook:
+    """A class to manage contacts."""
+
+    def __init__(self):
+        """Initialize the contact book by loading existing contacts."""
+        self.contacts = self.load_contacts()
+
+    def load_contacts(self):
+        """Load contacts from the JSON file."""
+        try:
+            # 'with' statement handles closing the file automatically
+            with open(CONTACTS_FILE, "r") as f:
+                return json.load(f)
+        except FileNotFoundError:
+            # If the file doesn't exist yet, return an empty list
+            return []
+
+    def save_contacts(self):
+        """Save the current list of contacts to the JSON file."""
+        with open(CONTACTS_FILE, "w") as f:
+            # 'json.dump' writes the list of dictionaries to the file
+            # indent=4 makes the file readable
+            json.dump(self.contacts, f, indent=4)
+        print("Contacts saved successfully!")
+
+    def add_contact(self):
+        """Get details from the user and add a new contact."""
+        print("\nEnter new contact details:")
+        name = input("Name: ")
+        phone = input("Phone Number: ")
+        email = input("Email: ")
+
+        # Create a dictionary for the new contact
+        new_contact = {
+            "name": name,
+            "phone": phone,
+            "email": email
+        }
+
+        # Add the new dictionary to our list of contacts
+        self.contacts.append(new_contact)
+        self.save_contacts() # Save after adding
+        print(f"Contact for '{name}' added.")
+
+    def view_contacts(self):
+        """Display all saved contacts."""
+        if not self.contacts:
+            print("\nNo contacts found. Please add a contact first.")
+            return
+        
+        print("\n--- All Contacts ---")
+        # Loop through the list of contact dictionaries
+        for i, contact in enumerate(self.contacts, 1):
+            print(f"{i}. Name: {contact['name']}")
+            print(f"   Phone: {contact['phone']}")
+            print(f"   Email: {contact['email']}")
+            print("-" * 20)
+
+def display_menu():
+    """Prints the main menu for the user."""
+    print("\nContact Book Menu:")
+    print("1. Add a new contact")
+    print("2. View all contacts")
+    print("3. Exit")
+
+# --- Main Program ---
+def main():
+    """The main function to run the application."""
+    
+    # Create an object of our ContactBook class
+    my_contact_book = ContactBook()
+    
+    # A while loop to keep the program running until the user exits
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1/2/3): ")
+
+        if choice == "1":
+            my_contact_book.add_contact()
+        elif choice == "2":
+            my_contact_book.view_contacts()
+        elif choice == "3":
+            print("Thank you for using the Contact Book. Goodbye!")
+            break # Exit the while loop
+        else:
+            print("Invalid choice. Please enter 1, 2, or 3.")
+
+# This line ensures the main() function runs only when the script is executed directly
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+                <h3 class="mt-5 mb-3">කේතය ක්‍රියාත්මක කරන ආකාරය</h3>
+                <ol>
+                    <li>ඉහත සම්පූර්ණ කේතය copy කර, VS Code වැනි code editor එකක paste කරන්න.</li>
+                    <li>එම ගොනුව <code>contact_book.py</code> ලෙස ඔබගේ පරිගණකයේ සුරකින්න (Save).</li>
+                    <li>ඔබගේ Terminal (Command Prompt) එක විවෘත කර, ඔබ ගොනුව සුරැකූ ෆෝල්ඩරය වෙත යන්න.</li>
+                    <li>Terminal එකේ <code>python contact_book.py</code> ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>දැන් ඔබට මෙනුව දිස්වනු ඇත. 1, 2, හෝ 3 ටයිප් කර Enter එබීමෙන් වැඩසටහන භාවිතා කළ හැක.</li>
+                </ol>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module9.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="index.html" class="btn btn-success">පාඨමාලා මුල් පිටුවට →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>දත්ත විශ්ලේෂණය සිංහලෙන් | Data Analytics & Data Science Basics Course | EgoTechWorld</title>
+    <meta name="description" content="ශ්‍රී ලංකාවේ ප්‍රථම වරට, සරල සිංහලෙන් Data Analytics සහ Data Science මූලික සංකල්ප ඉගෙන ගන්න. Python, Pandas, SQL, සහ Data Visualization A-Z දක්වා. ප්‍රායෝගික Project සමගින් ඔබගේ Data Analyst සිහිනය සැබෑ කරගන්න. EgoTechWorld වෙතින්.">
+    <meta name="keywords" content="data analytics sinhala, data science sinhala, python sinhala, sql course sri lanka, data analyst course sinhala, learn data science in sinhala, දත්ත විශ්ලේෂණය, සිංහලෙන් data science, EgoTechWorld data course, data analysis in sri lanka">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/index.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.8)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            font-size: 3rem;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: #1a2b4b;
+        }
+        .module-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .module-card .card-header {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 500;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #0d6efd;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#course-overview">පාඨමාලාව ගැන</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modules">පාඨමාලා ඒකක (Modules)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#project">Mini Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">සිංහලෙන් Data Analytics ඉගෙන ගන්න!</h1>
+            <p class="lead">දත්ත (Data) කියන නූතන ලෝකයේ වටිනාම සම්පත නිවැරදිව විශ්ලේෂණය කර, තීරණ ගැනීමේ හැකියාව ලබාගෙන, ඉහළ ඉල්ලුමක් ඇති රැකියාවකට අඩිතාලම දමන්න. මෙම පාඨමාලාව කිසිදු Vorwissen'යක් නොමැති ආරම්භකයින් සඳහාම විශේෂයෙන් සකසා ඇත. 0778543475</p>
+            <a href="#modules" class="btn btn-primary btn-lg">පාඨමාලාව ආරම්භ කරන්න</a>
+        </div>
+    </header>
+
+    <section id="course-overview" class="py-5">
+        <div class="container">
+            <h2 class="section-title">මෙම පාඨමාලාව තෝරාගත යුත්තේ ඇයි?</h2>
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="p-4">
+                        <i class="bi bi-person-check-fill feature-icon mb-3"></i>
+                        <h5 class="fw-bold">Beginner Friendly</h5>
+                        <p>කිසිදු Vorwissen'යක් අවශ්‍ය නැත. මුල සිට සරලව සියලු සංකල්ප පැහැදිලි කෙරේ.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-4">
+                        <i class="bi bi-file-earmark-code-fill feature-icon mb-3"></i>
+                        <h5 class="fw-bold">ප්‍රායෝගික පුහුණුව</h5>
+                        <p>සෑම මොඩියුලයකටම අදාළව Real-world datasets සමග ප්‍රායෝගික උදාහරණ ඇතුළත් වේ.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-4">
+                        <i class="bi bi-translate feature-icon mb-3"></i>
+                        <h5 class="fw-bold">සරල සිංහලෙන්</h5>
+                        <p>තේරුම් ගැනීමට අපහසු තාක්ෂණික කරුණු, ඔබට හුරුපුරුදු සිංහල භාෂාවෙන් ඉගෙන ගන්න.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-4">
+                        <i class="bi bi-briefcase-fill feature-icon mb-3"></i>
+                        <h5 class="fw-bold">රැකියා ඉලක්කගතයි</h5>
+                        <p>Data Analyst, Data Scientist වැනි රැකියා සඳහා අවශ්‍ය මූලික කුසලතා සියල්ල ආවරණය කරයි.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr/>
+
+    <section id="modules" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">📘 පාඨමාලා අන්තර්ගතය (Modules)</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 01 – Data Science හැඳුනුම</div>
+                        <div class="card-body">
+                            <h5 class="card-title">දත්ත විද්‍යාවේ මූලාරම්භය</h5>
+                            <p class="card-text">Data Analytics යනු කුමක්ද? එය Data Science හා Machine Learning වලින් වෙනස් වන්නේ කෙසේද? ව්‍යාපාර, සෞඛ්‍ය, අධ්‍යාපන වැනි ක්ෂේත්‍ර වල ප්‍රායෝගික යෙදවුම් හරහා මෙම විෂය ක්ෂේත්‍රයේ වැදගත්කම අපි මෙහිදී ඉගෙන ගනිමු.</p>
+                            <a href="module1.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 02 – දත්ත වර්ග සහ මූලික සංකල්ප</div>
+                        <div class="card-body">
+                            <h5 class="card-title">දත්ත වල ස්වභාවය</h5>
+                            <p class="card-text">සියලුම දත්ත එක හා සමාන නොවේ. වගුගත කළ (Structured) සහ නොකළ (Unstructured) දත්ත අතර වෙනස කුමක්ද? CSV, Excel වැනි formats වල සිට JSON, XML වැනි semi-structured data දක්වා දත්ත වර්ග හඳුනාගැනීමට මෙම කොටස ඔබට උදව් වේ.</p>
+                            <a href="module2.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 03 – Python මූලිකතා</div>
+                        <div class="card-body">
+                            <h5 class="card-title">විශ්ලේෂණයට අවශ්‍ය Python</h5>
+                            <p class="card-text">Data Analytics සඳහා ලොව ජනප්‍රියම programming language එක වන Python මුල සිට ඉගෙන ගනිමු. Anaconda සහ Jupyter Notebook ස්ථාපනය කර, variables, data types, lists වැනි මූලික සංකල්ප ප්‍රායෝගිකව අත්හදා බලමු.</p>
+                            <a href="module3.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 04 – Data Handling with Pandas</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Pandas සමග දත්ත කළමනාකරණය</h5>
+                            <p class="card-text">Python වල ඇති Pandas library එක Data Analytics වල කොඳු නාරටිය බඳුය. DataFrame සහ Series යනු මොනවාද? CSV, Excel වැනි ෆයිල් වලින් දත්ත ලබාගැනීම, ඒවා sort, filter, slice කිරීම වැනි අත්‍යවශ්‍ය මෙහෙයුම් මෙහිදී ආවරණය කෙරේ.</p>
+                            <a href="module4.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 05 – Data Cleaning (Data Preprocessing)</div>
+                        <div class="card-body">
+                            <h5 class="card-title">දත්ත පිරිසිදු කිරීම</h5>
+                            <p class="card-text">විශ්ලේෂකයෙකුගේ 80%ක් පමණ කාලය ගතවන්නේ දත්ත සුද්ධ කිරීමටයි. හිස්තැන් (Missing values) පිරවීම, අනුපිටපත් (Duplicates) ඉවත් කිරීම, data types නිවැරදි කිරීම වැනි අතිශය වැදගත් ක්‍රියාවලිය ප්‍රායෝගිකව ඉගෙන ගනිමු.</p>
+                            <a href="module5.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 06 – Data Visualization</div>
+                        <div class="card-body">
+                            <h5 class="card-title">දත්ත ප්‍රස්තාරගත කිරීම</h5>
+                            <p class="card-text">සංඛ්‍යාත්මක දත්ත, පහසුවෙන් තේරුම්ගත හැකි ප්‍රස්තාර බවට පත් කරන්නේ කෙසේද? Matplotlib සහ Seaborn libraries භාවිතා කර Bar charts, Line graphs, Histograms, Heatmaps වැනි විවිධ ප්‍රස්තාර නිර්මාණය කිරීමට මෙහිදී ඔබ ඉගෙන ගනු ඇත.</p>
+                            <a href="module6.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 07 – Exploratory Data Analysis (EDA)</div>
+                        <div class="card-body">
+                            <h5 class="card-title">ගවේෂණාත්මක දත්ත විශ්ලේෂණය</h5>
+                            <p class="card-text">දත්ත තුළ සැඟවී ඇති රටා (patterns), සම්බන්ධතා (correlations) සහ ප්‍රවණතා (trends) හඳුනාගැනීමේ ක්‍රියාවලියයි. Mean, median, standard deviation වැනි සංඛ්‍යානමය මිනුම් භාවිතා කර දත්ත ගැන ගැඹුරු අවබෝධයක් ලබාගැනීමට ඉගෙන ගනිමු.</p>
+                            <a href="module7.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 08 – Database Basics + SQL</div>
+                        <div class="card-body">
+                            <h5 class="card-title">SQL සහ දත්ත සමුදායන්</h5>
+                            <p class="card-text">බොහෝ විට දත්ත ගබඩා කර ඇත්තේ Databases වලයි. Relational Database එකක් යනු කුමක්ද? SQL (Structured Query Language) භාවිතා කර SELECT, WHERE, JOIN වැනි commands මගින් දත්ත ලබාගැනීමට සහ Pandas සමග එය සම්බන්ධ කිරීමට මෙහිදී උගන්වනු ලැබේ.</p>
+                            <a href="module8.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100" id="project">
+                        <div class="card-header">Module 09 – Real-World Project (Mini Project)</div>
+                        <div class="card-body">
+                            <h5 class="card-title">ප්‍රායෝගික ව්‍යාපෘතිය</h5>
+                            <p class="card-text">පාඨමාලාව පුරා ඉගෙනගත් සියලු දේ භාවිතා කර සැබෑ ලෝකයේ dataset එකක් (විකුණුම් දත්ත හෝ ශිෂ්‍ය ලකුණු) විශ්ලේෂණය කරමු. දත්ත පිරිසිදු කර, ප්‍රස්තාරගත කර, අවසානයේ සරල වාර්තාවක් සකස් කිරීම දක්වා සම්පූර්ණ ක්‍රියාවලියම ඔබ විසින්ම සිදු කරනු ඇත.</p>
+                            <a href="module9.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 10 – Future of Data Analytics</div>
+                        <div class="card-body">
+                            <h5 class="card-title">ක්ෂේත්‍රයේ අනාගතය සහ රැකියා</h5>
+                            <p class="card-text">Data Analytics වලින් පසු මීළඟ පියවර කුමක්ද? Machine Learning සහ AI වලට ඇති සම්බන්ධය, Data Analyst, Data Engineer, Data Scientist වැනි රැකියා මාර්ග, සහ Power BI, Tableau වැනි අනෙකුත් Tools පිළිබඳව දළ විශ්ලේෂණයක් මෙහිදී ලබා දේ.</p>
+                            <a href="module10.html" class="btn btn-outline-primary mt-auto">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+            <p><a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

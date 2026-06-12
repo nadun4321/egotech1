@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 4: Digital Inputs සහ Outputs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        code { background-color: #eee; padding: 2px 4px; border-radius: 4px; color: #d63384;}
+        pre code { display: block; padding: 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 4: Digital Inputs සහ Outputs</h1>
+            <p class="lead">මෙම පාඩමෙන්, Arduino බෝඩ් එකේ digital pins භාවිතයෙන් බාහිර උපාංග පාලනය කරන ආකාරය (Output) සහ බාහිර උපාංග වලින් සංඥා ලබාගන්නා ආකාරය (Input) ඉගෙන ගනිමු. Digital සංඥා යනු HIGH (ON) හෝ LOW (OFF) යන තත්ව දෙක පමණක් ඇති සංඥා වේ.</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module4Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. LED කිහිපයක් පාලනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            එක LED එකක් වෙනුවට LED කිහිපයක් එකවර පාලනය කිරීමට, අපට digital pins කිහිපයක් භාවිතා කළ හැකිය. එක් එක් LED එක වෙන වෙනම digital pin එකකට සම්බන්ධ කර, <code>pinMode()</code> ශ්‍රිතය භාවිතයෙන් ඒවා <code>OUTPUT</code> ලෙස සැකසිය යුතුය.
+                            <br><br>
+                            උදාහරණයක් ලෙස, රථවාහන ආලෝක පද්ධතියක් (traffic light) මෙන් රතු, කහ, සහ කොළ LED පිළිවෙලින් දැල්වීමට කේතයක් ලිවිය හැකිය.
+<pre><code>// Pin 8, 9, 10 OUTPUT ලෙස සකසයි
+pinMode(8, OUTPUT); 
+pinMode(9, OUTPUT);
+pinMode(10, OUTPUT);
+
+// LED දල්වා නිවා දමයි
+digitalWrite(8, HIGH);  // Pin 8 (රතු LED) ON
+delay(1000);
+digitalWrite(8, LOW);   // Pin 8 (රතු LED) OFF
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Push Buttons වලින් Input ලබාගැනීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                           Push button එකක් යනු පරිශීලකයාගෙන් (user) input එකක් ලබාගැනීමට ඇති සරල ක්‍රමයකි. බොත්තම එබූ විට පරිපථය සම්පූර්ණ වී digital pin එකට HIGH (හෝ LOW) සංඥාවක් ලැබේ.
+                            <ul>
+                                <li><strong>Pin Mode සැකසීම:</strong> බොත්තම සම්බන්ධ කළ pin එක <code>pinMode(buttonPin, INPUT);</code> ලෙස <code>INPUT</code> තත්වයට පත්කළ යුතුය.</li>
+                                <li><strong>Input අගය කියවීම:</strong> <code>digitalRead(buttonPin)</code> ශ්‍රිතය භාවිතයෙන් බොත්තමේ තත්වය (එබී ඇත්ද නැද්ද) කියවිය හැක. එය <code>HIGH</code> හෝ <code>LOW</code> යන අගයක් ලබාදෙයි.</li>
+                                <li><strong>Pull-up / Pull-down Resistors:</strong> බොත්තම නොඑබූ විට pin එකේ තත්වය අවිනිශ්චිත වීම (floating) වැළැක්වීමට pull-up හෝ pull-down ප්‍රතිරෝධකයක් භාවිතා කරයි. Arduino හි ඇති 내장 pull-up ප්‍රතිරෝධකය <code>pinMode(buttonPin, INPUT_PULLUP);</code> ලෙස සක්‍රීය කළ හැක.</li>
+                            </ul>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. Digital Sensors භාවිතය (IR sensor)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            Digital සෙන්සර් යනු push button එකක් මෙන් HIGH හෝ LOW යන ප්‍රතිදාන දෙකෙන් එකක් පමණක් ලබාදෙන සෙන්සර් වේ.
+                            <br><br>
+                            <strong>උදාහරණය: IR බාධක මගහැරීමේ සෙන්සරය (IR Obstacle Avoidance Sensor)</strong>
+                            <br>
+                            මෙම සෙන්සරය ඉදිරියෙන් බාධකයක් ඇති විට HIGH සංඥාවක්ද, බාධකයක් නැති විට LOW සංඥාවක්ද ලබා දෙයි. ಇದನ್ನು push button එකක් කියවන ආකාරයටම <code>digitalRead()</code> ශ්‍රිතයෙන් කියවිය හැක.
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>💡 ව්‍යාපෘතිය: බොත්තමකින් LED එකක් පාලනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            මෙය ඔබගේ පළමු interactive ව්‍යාපෘතියයි! අපි push button එකක් එබූ විට LED එකක් දැල්වෙන, සහ බොත්තම අතහැරි විට LED එක නිවී යන සරල පරිපථයක් සහ කේතයක් නිර්මාණය කරමු.
+                            <ol>
+                                <li><strong>පරිපථය:</strong> LED එකක් pin 13 ටද, push button එකක් pin 2 ටද සම්බන්ධ කරන්න.</li>
+                                <li><strong>කේතය:</strong>
+                                    <ul>
+                                        <li>Pin 2 <code>INPUT</code> ලෙසත් pin 13 <code>OUTPUT</code> ලෙසත් <code>setup()</code> එකේදී සකසන්න.</li>
+                                        <li><code>loop()</code> එකේදී, <code>digitalRead()</code> මගින් pin 2 හි අගය කියවන්න.</li>
+                                        <li><code>if</code> statement එකක් භාවිතා කර, එම අගය <code>HIGH</code> නම්, pin 13 ට සම්බන්ධ LED එක <code>digitalWrite()</code> මගින් <code>HIGH</code> කරන්න.</li>
+                                        <li>එසේ නොමැති නම් (<code>else</code>), LED එක <code>LOW</code> කරන්න.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            මෙමගින් input එකක් මත පදනම්ව output එකක් පාලනය කරන ආකාරය ඔබට ප්‍රායෝගිකව අවබෝධ වනු ඇත.
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="module3.html" class="btn btn-secondary">&larr; පෙර පාඩම: Programming මුල් පියවර</a>
+             <a href="module5.html" class="btn btn-primary">ඊළඟ පාඩම: Analog Inputs & Outputs &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

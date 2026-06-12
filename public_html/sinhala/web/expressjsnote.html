@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Express.js + MySQL: The Complete CRUD Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+        --bg-color: #f8f9fa;
+        --card-bg-color: #ffffff;
+        --primary-color: #0d6efd; /* A professional blue for MySQL/Express */
+        --secondary-color: #0a58ca;
+        --text-color: #1f2937;
+        --secondary-text-color: #4b5563;
+        --border-color: #e5e7eb;
+        --code-bg-color: #1e293b;
+        --main-font: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--main-font);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.8;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .hero-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        text-align: center;
+        padding: 4rem 1.5rem;
+    }
+    .hero-header h1 { font-weight: 700; font-size: 3em; letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .hero-header p { font-size: 1.2em; max-width: 700px; margin: 0 auto; opacity: 0.9; }
+    
+    .toc { background: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem auto; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+    .toc h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .toc ul { list-style-type: none; padding-left: 0; }
+    .toc ul li { margin-bottom: 0.75rem; font-weight: 600; }
+    .toc ul li a { text-decoration: none; color: var(--primary-color); }
+
+    .card { background-color: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+    .card h2, .card h3 { color: var(--text-color); font-weight: 600; }
+    .card h2 { font-size: 2em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; color: var(--primary-color);}
+    .card h3 { font-size: 1.5em; margin-top: 2rem; margin-bottom: 1rem; }
+    .card p, .card ul { margin-bottom: 1rem; color: var(--secondary-text-color); }
+    .card li { margin-bottom: 0.5rem; margin-left: 1.2rem; }
+    
+    pre { background-color: var(--code-bg-color); color: #f8f9fa; padding: 1.5rem; border-radius: 8px; font-family: 'SF Mono', 'Courier New', monospace; font-size: 14px; position: relative; white-space: pre-wrap; word-wrap: break-word;}
+    code { font-family: 'SF Mono', 'Courier New', monospace; background-color: #eef2ff; color: #4338ca; padding: 3px 6px; border-radius: 4px; }
+    pre code { color: #f8f9fa; background-color: transparent; padding: 0; }
+    pre .com{ color: #9ca3af; }
+    pre .kw{ color: #82aaff; font-weight: 600; }
+    
+    .note { background: #eef2ff; border-left: 5px solid var(--secondary-color); padding: 1.5rem; border-radius: 6px; margin: 1.5rem 0;}
+    .note h4 { color: #312e81; margin-top: 0; }
+    
+    .footer { text-align: center; padding: 2rem; margin-top: 2rem; font-size: 0.9em; color: var(--secondary-text-color); }
+  </style>
+</head>
+<body>
+
+<header class="hero-header">
+  <h1><i class="fa-solid fa-database"></i> Express.js + MySQL: The Complete CRUD Guide</h1>
+  <p>දත්ත සමග වැඩ කරන, සම්පූර්ණ ක්‍රියාකාරීත්වයෙන් යුතු Web API එකක් නිර්මාණය කරන ආකාරය මුල සිට ඉගෙන ගන්න.</p>
+</header>
+
+<main class="container">
+
+  <section class="toc">
+      <h2><i class="fa-solid fa-book-open"></i> මාර්ගෝපදේශයේ අන්තර්ගතය</h2>
+      <ul>
+        <li><a href="#part1">1. හැඳින්වීම සහ ව්‍යාපෘතිය සකස් කිරීම</a></li>
+        <li><a href="#part2">2. MySQL Database එකට සම්බන්ධ වීම</a></li>
+        <li><a href="#part3">3. CRUD API Endpoints නිර්මාණය කිරීම</a>
+            <ul>
+                <li>Create (දත්ත ඇතුළත් කිරීම) - <code>POST /tasks</code></li>
+                <li>Read (දත්ත ලබාගැනීම) - <code>GET /tasks</code></li>
+                <li>Update (දත්ත යාවත්කාලීන කිරීම) - <code>PUT /tasks/:id</code></li>
+                <li>Delete (දත්ත මැකීම) - <code>DELETE /tasks/:id</code></li>
+            </ul>
+        </li>
+        <li><a href="#part4">4. API එක Test කිරීම (Postman භාවිතයෙන්)</a></li>
+        <li><a href="#part5">5. මීළඟ පියවර</a></li>
+      </ul>
+  </section>
+
+  <article class="card" id="part1">
+    <h2><i class="fa-solid fa-hammer"></i> 1. හැඳින්වීම සහ ව්‍යාපෘතිය සකස් කිරීම</h2>
+    <p>
+      බොහෝ වෙබ් යෙදුම් වල හරය වන්නේ දත්ත කළමනාකරණයයි. CRUD යනු එම දත්ත කළමනාකරණයේ මූලික ක්‍රියාවලි හතරයි: <strong>C</strong>reate (නිර්මාණය), <strong>R</strong>ead (කියවීම), <strong>U</strong>pdate (යාවත්කාලීන කිරීම), සහ <strong>D</strong>elete (මැකීම). මෙම මාර්ගෝපදේශයේදී, අපි සරල "Task Manager" එකක් සඳහා වන CRUD API එකක් නිර්මාණය කරමු.
+    </p>
+    
+    <h3>පූර්ව අවශ්‍යතා (Prerequisites)</h3>
+    <ul>
+        <li>ඔබගේ පරිගණකයේ <strong>Node.js</strong> සහ <strong>NPM</strong> ස්ථාපනය කර තිබීම.</li>
+        <li><strong>MySQL Database Server</strong> එකක්. ඔබට <a href="https://www.apachefriends.org/index.html" target="_blank">XAMPP</a>, <a href="https://www.wampserver.com/en/" target="_blank">WAMP</a> වැනි මෘදුකාංගයක් හරහා හෝ <a href="https://dev.mysql.com/downloads/mysql/" target="_blank">MySQL Community Server</a> කෙලින්ම ස්ථාපනය කරගත හැක.</li>
+        <li>(Optional) MySQL Workbench හෝ HeidiSQL වැනි database client එකක්.</li>
+    </ul>
+
+    <h3>Database සහ Table එක සකස් කිරීම</h3>
+    <p>ඔබගේ MySQL server එකේ, පහත SQL විධාන ක්‍රියාත්මක කර database එක සහ table එක නිර්මාණය කරගන්න.</p>
+<pre><code class="language-sql">-- 1. Database එක නිර්මාණය කිරීම
+CREATE DATABASE tasks_db;
+
+-- 2. එම Database එක භාවිතා කිරීමට
+USE tasks_db;
+
+-- 3. 'tasks' නමින් table එක නිර්මාණය කිරීම
+CREATE TABLE tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    completed BOOLEAN DEFAULT false,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+</code></pre>
+
+    <h3>Node.js ව්‍යාපෘතිය ආරම්භ කිරීම</h3>
+    <p>Terminal එක open කර, පහත විධාන ක්‍රියාත්මක කරන්න.</p>
+<pre><code class="language-bash"># 1. අලුත් ෆෝල්ඩරයක් සාදා, එයට පිවිසෙන්න
+mkdir express-mysql-crud
+cd express-mysql-crud
+
+# 2. Node.js ව්‍යාපෘතියක් ආරම්භ කරන්න
+npm init -y
+
+# 3. අවශ්‍ය packages ස්ථාපනය කරන්න
+npm install express mysql2 cors dotenv
+</code></pre>
+    <div class="note">
+      <h4>අපි ස්ථාපනය කළ Packages</h4>
+      <ul>
+        <li><code>express</code>: අපගේ web server සහ API routes නිර්මාණය කිරීමට.</li>
+        <li><code>mysql2</code>: Node.js සහ MySQL අතර සම්බන්ධය ගොඩනගන, නවීන සහ වේගවත් driver එක.</li>
+        <li><code>cors</code>: වෙනත් domain එකක සිට (උදා: React app එකකින්) අපගේ API එකට එන ඉල්ලීම් වලට ඉඩ දීමට.</li>
+        <li><code>dotenv</code>: Database password වැනි සංවේදී තොරතුරු, <code>.env</code> ගොනුවක සුරක්ෂිතව තබා ගැනීමට.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="card" id="part2">
+    <h2><i class="fa-solid fa-plug"></i> 2. MySQL Database එකට සම්බන්ධ වීම</h2>
+    <p>Database credentials කිසිවිටෙකත් කේතය තුල කෙලින්ම (hardcode) ඇතුළත් නොකළ යුතුය. අපි ඒවා <code>.env</code> ගොනුවක ගබඩා කර, <code>dotenv</code> package එක මගින් ලබා ගනිමු.</p>
+
+    <p>1. ව්‍යාපෘතියේ root එකේ <code>.env</code> නමින් ගොනුවක් සාදා, ඔබගේ MySQL තොරතුරු ඇතුළත් කරන්න.</p>
+<pre><code class="language-bash"># .env file
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password 
+DB_DATABASE=tasks_db
+</code></pre>
+    
+    <p>2. දැන්, <code>db.js</code> නමින් ගොනුවක් සාදා, database connection pool එක නිර්මාණය කරමු. Connection pool එකක් මගින් database සම්බන්ධතා කිහිපයක් එකවර කළමනාකරණය කරන බැවින්, එය performance සඳහා වඩාත් සුදුසුය.</p>
+<pre><code class="language-javascript">// db.js
+import mysql from 'mysql2/promise'; // Promises support සඳහා
+import dotenv from 'dotenv';
+
+dotenv.config(); // .env ගොනුවේ ඇති variables load කිරීම
+
+const pool = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_DATABASE,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
+
+export default pool;
+</code></pre>
+  </article>
+  
+  <article class="card" id="part3">
+    <h2><i class="fa-solid fa-code-branch"></i> 3. CRUD API Endpoints නිර්මාණය කිරීම</h2>
+    <p>දැන් අපි අපගේ ප්‍රධාන server ගොනුව වන <code>index.js</code> නිර්මාණය කර, CRUD ක්‍රියාවලි හතර සඳහා වන API endpoints (routes) ලියමු.</p>
+    
+    <h3>මූලික Server Setup</h3>
+    <p><code>index.js</code> ගොනුව සාදා, පහත මූලික කේතය ඇතුළත් කරන්න.</p>
+<pre><code class="language-javascript">// index.js
+import express from 'express';
+import cors from 'cors';
+import db from './db.js'; // අප සෑදූ database connection එක import කිරීම
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+
+// Middlewares
+app.use(cors()); // CORS enable කිරීම
+app.use(express.json()); // එන JSON requests parse කිරීමට
+
+app.get('/', (req, res) => {
+    res.send('Welcome to the Tasks API!');
+});
+
+// ... CRUD routes මෙහි යොදමු ...
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
+</code></pre>
+    
+    <h3 id="create">Create: අලුත් Task එකක් ඇතුළත් කිරීම (<code>POST /tasks</code>)</h3>
+    <p>මෙම endpoint එක මගින්, request body එකේ එන දත්ත භාවිතා කර, අලුත් task එකක් database එකට ඇතුළත් කරයි.</p>
+<pre><code class="language-javascript">app.post('/tasks', async (req, res) => {
+    try {
+        const { title } = req.body;
+        if (!title) {
+            return res.status(400).json({ message: 'Title is required' });
+        }
+        
+        const [result] = await db.query(
+            'INSERT INTO tasks (title) VALUES (?)', 
+            [title]
+        );
+        
+        res.status(201).json({ id: result.insertId, title, completed: false });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+</code></pre>
+
+    <h3 id="read">Read: සියලුම Tasks (සහ එක Task එකක්) ලබාගැනීම (<code>GET /tasks</code>)</h3>
+    <p>මෙම endpoints දෙක මගින් සියලුම tasks හෝ id එක අනුව එක් task එකක් ලබා දෙයි.</p>
+<pre><code class="language-javascript">// සියලුම tasks ලබාගැනීම
+app.get('/tasks', async (req, res) => {
+    try {
+        const [tasks] = await db.query('SELECT * FROM tasks ORDER BY created_at DESC');
+        res.json(tasks);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+
+// id එක අනුව එක් task එකක් ලබාගැනීම
+app.get('/tasks/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const [task] = await db.query('SELECT * FROM tasks WHERE id = ?', [id]);
+        
+        if (task.length === 0) {
+            return res.status(404).json({ message: 'Task not found' });
+        }
+        res.json(task[0]);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+</code></pre>
+    
+    <h3 id="update">Update: Task එකක් යාවත්කාලීන කිරීම (<code>PUT /tasks/:id</code>)</h3>
+    <p>මෙම endpoint එක මගින්, id එක අනුව task එකක් තෝරාගෙන, එහි title එක හෝ completed තත්වය වෙනස් කරයි.</p>
+<pre><code class="language-javascript">app.put('/tasks/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, completed } = req.body;
+
+        await db.query(
+            'UPDATE tasks SET title = ?, completed = ? WHERE id = ?', 
+            [title, completed, id]
+        );
+        
+        res.json({ message: 'Task updated successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+</code></pre>
+
+    <h3 id="delete">Delete: Task එකක් මැකීම (<code>DELETE /tasks/:id</code>)</h3>
+    <p>මෙම endpoint එක මගින්, id එක අනුව task එකක් database එකෙන් මකා දමයි.</p>
+<pre><code class="language-javascript">app.delete('/tasks/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        await db.query('DELETE FROM tasks WHERE id = ?', [id]);
+        res.json({ message: 'Task deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server error' });
+    }
+});
+</code></pre>
+  </article>
+    
+  <article class="card" id="part4">
+    <h2><i class="fa-solid fa-vial"></i> 4. API එක Test කිරීම (Postman භාවිතයෙන්)</h2>
+    <p>
+      අප විසින් නිර්මාණය කළ API එක නිවැරදිව ක්‍රියා කරනවාදැයි බැලීමට, අපට එයට HTTP requests යැවිය යුතුය. මේ සඳහා Postman, Insomnia, හෝ VS Code හි ඇති Thunder Client extension වැනි මෙවලමක් භාවිතා කළ හැක.
+    </p>
+    <p>පළමුව, terminal එකේ <code>node index.js</code> (හෝ ඔබ nodemon සකසා ඇත්නම් <code>npm run dev</code>) විධානය මගින් server එක run කරන්න.</p>
+    
+    <h3>පියවරෙන් පියවර Test කිරීම</h3>
+    <ol>
+        <li>
+            <strong>Create a Task (POST):</strong>
+            <ul>
+                <li><strong>Method:</strong> <code>POST</code></li>
+                <li><strong>URL:</strong> <code>http://localhost:3001/tasks</code></li>
+                <li><strong>Body:</strong> ටැබ් එක තෝරා, <code>raw</code> සහ <code>JSON</code> තෝරන්න. ඉන්පසු පහත JSON එක ඇතුළත් කරන්න:
+<pre><code>{
+    "title": "Learn Node.js and MySQL"
+}
+</code></pre>
+                </li>
+                <li>Send බොත්තම ඔබන්න. ඔබට <code>201 Created</code> status එකක් සහ අලුතින් සෑදූ task එකේ id එක සමග JSON response එකක් ලැබිය යුතුය.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Get All Tasks (GET):</strong>
+            <ul>
+                <li><strong>Method:</strong> <code>GET</code></li>
+                <li><strong>URL:</strong> <code>http://localhost:3001/tasks</code></li>
+                <li>Send බොත්තම ඔබන්න. ඔබට database එකේ ඇති සියලුම tasks අඩංගු JSON array එකක් ලැබෙනු ඇත.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Update a Task (PUT):</strong>
+            <ul>
+                <li><strong>Method:</strong> <code>PUT</code></li>
+                <li><strong>URL:</strong> <code>http://localhost:3001/tasks/1</code> (මෙහි 1 යනු ඔබට update කිරීමට අවශ්‍ය task එකේ id එකයි)</li>
+                <li><strong>Body (JSON):</strong>
+<pre><code>{
+    "title": "Finish the Express a nd MySQL CRUD API",
+    "completed": true
+}
+</code></pre>
+                </li>
+                <li>Send බොත්තම ඔබන්න. ඔබට "Task updated successfully" යන පණිවිඩය ලැබිය යුතුය.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Delete a Task (DELETE):</strong>
+            <ul>
+                <li><strong>Method:</strong> <code>DELETE</code></li>
+                <li><strong>URL:</strong> <code>http://localhost:3001/tasks/1</code> (මෙහි 1 යනු ඔබට මැකීමට අවශ්‍ය task එකේ id එකයි)</li>
+                <li>Send බොත්තම ඔබන්න. ඔබට "Task deleted successfully" යන පණිවිඩය ලැබිය යුතුය.</li>
+            </ul>
+        </li>
+    </ol>
+  </article>
+
+  <article class="card" id="part5">
+    <h2><i class="fa-solid fa-graduation-cap"></i> 5. මීළඟ පියවර</h2>
+    <p>
+      සුභ පැතුම්! ඔබ දැන් Express.js සහ MySQL භාවිතා කර, සම්පූර්ණ ක්‍රියාකාරීත්වයෙන් යුතු CRUD API එකක් සාර්ථකව නිර්මාණය කර ඇත. මෙය ඕනෑම web application එකක පදනමයි.
+    </p>
+    <p>ඔබගේ ගමනේ මීළඟ පියවර විය හැක්කේ:</p>
+    <ul>
+      <li><strong>React Front-end එකක් නිර්මාණය කිරීම:</strong> මෙම API එක සමග සන්නිවේදනය කරන, අලංකාර user interface එකක් React භාවිතයෙන් නිර්මාණය කිරීම.</li>
+      <li><strong>Input Validation:</strong> පරිශීලකයාගෙන් එන දත්ත (උදා: title එක හිස්ද, email එක නිවැරදි format එකේද) server-side එකේදී පරීක්ෂා කිරීම සඳහා <code>express-validator</code> වැනි library එකක් භාවිතා කිරීම.</li>
+      <li><strong>User Authentication:</strong> JWT (JSON Web Tokens) භාවිතා කර, පරිශීලකයන්ට ලියාපදිංචි වීමට සහ login වීමට සලස්වා, API endpoints සුරක්ෂිත කිරීම.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 - Express + MySQL CRUD Guide. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

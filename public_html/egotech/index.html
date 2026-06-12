@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EgoTECH: Master Backend Development with Hands-On Projects</title>
+    <meta name="description" content="EgoTECH helps students, developers, and job seekers master backend development with Python and Django. Build your portfolio with real-world projects and free AI-powered tools.">
+    <meta name="keywords" content="backend development, python, django, portfolio projects, career-focused learning, AI coding tools, EgoTECH">
+    <meta name="author" content="EgoTECH">
+
+    <meta property="og:title" content="EgoTECH: Master Backend Development">
+    <meta property="og:description" content="Enhance your backend skills with hands-on projects, modern tech tutorials, and free AI tools from EgoTECH.">
+    <meta property="og:image" content="https://egotechworld.com/images/og-image.jpg"> <meta property="og:url" content="https://egotechworld.com">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-section {
+            background: linear-gradient(90deg, rgba(2, 0, 36, 0.7), rgba(9, 9, 121, 0.7)), url('https://placehold.co/1920x1080/2d3436/dfe6e9?text=Code') no-repeat center center;
+            background-size: cover;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--bs-primary);
+        }
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">👨‍💻 EgoTECH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#links">Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-white text-center">
+        <div class="container">
+            <h1 class="display-3 mb-3">Build Your Future in Backend Development</h1>
+            <p class="lead mb-4">Go from learning to earning with hands-on projects, modern tech stacks, and powerful AI tools.</p>
+            <a href="#features" class="btn btn-primary btn-lg me-2">Explore Features</a>
+            <a href="https://egotechworld.com/" class="btn btn-outline-light btn-lg" target="_blank">Visit Live Site</a>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <section id="about" class="py-5">
+            <div class="text-center mx-auto" style="max-width: 700px;">
+                <h2 class="display-5 mb-3">What is EgoTECH?</h2>
+                <p class="lead">
+                    EgoTECH is a learning platform designed to bridge the gap between academic knowledge and real-world backend development. It provides students, aspiring developers, and job seekers with the practical skills and portfolio pieces needed to succeed in the tech industry.
+                </p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="features" class="py-5">
+            <h2 class="text-center display-5 mb-5">Key Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 text-center p-3">
+                        <div class="feature-icon mb-3">🔨</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Hands-On Projects</h5>
+                            <p class="card-text">Build a diverse, job-ready portfolio with projects ranging from simple scripts to complex web applications.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 text-center p-3">
+                        <div class="feature-icon mb-3">🚀</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Modern Tech Stack</h5>
+                            <p class="card-text">Learn in-demand technologies like Python and Django through practical tutorials and up-to-date guides.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 text-center p-3">
+                        <div class="feature-icon mb-3">🤖</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Free AI-Powered Tools</h5>
+                            <p class="card-text">Leverage tools for coding assistance, resume building, and job searching, all powered by the Gemini API.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 text-center p-3">
+                        <div class="feature-icon mb-3">🎓</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Career-Focused Learning</h5>
+                            <p class="card-text">Gain the skills you need for technical interviews and a successful career with targeted learning paths.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+        
+        <section id="links" class="py-5">
+            <div class="text-center">
+                <h2 class="display-5 mb-4">Explore Our Resources</h2>
+                <p class="lead mb-5">Find the tools and tutorials you need to get started.</p>
+                <div class="list-group mx-auto" style="max-width: 500px;">
+                    <a href="projects.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        View Project Portfolio
+                        <span class="badge bg-primary rounded-pill">&rarr;</span>
+                    </a>
+                    <a href="ai-tools.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        Access Free AI Tools
+                        <span class="badge bg-primary rounded-pill">&rarr;</span>
+                    </a>
+                    <a href="tutorials.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        Browse Tutorials & Guides
+                        <span class="badge bg-primary rounded-pill">&rarr;</span>
+                    </a>
+                    <a href="certification.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        Learn About Certification
+                        <span class="badge bg-primary rounded-pill">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTECH. All Rights Reserved.</p>
+            <p class="mb-0 small">Content current as of September 8, 2025, from Colombo, Sri Lanka.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>

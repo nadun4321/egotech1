@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Real-World Project (Mini Project) | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Data Analytics Mini Project එකක් සිංහලෙන් කරන්න. Sales Dataset එකක් analyze කර, clean කර, visualize කර, simple report එකක් generate කරන හැටි පියවරෙන් පියවර ඉගෙන ගන්න. ඔබගේ කුසලතා ප්‍රායෝගිකව යොදවන්න.">
+    <meta name="keywords" content="data analytics project sinhala, python mini project, sales data analysis, pandas project, data analysis workflow, data analytics report, දත්ත විශ්ලේෂණ ව්‍යාපෘතිය, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module9.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .code-block .comment {
+            color: #6c757d;
+        }
+        .step-card {
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 09 – Real-World Project (Mini Project)</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 09: Mini Project</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">සුභ පැතුම්! ඔබ දැන් මෙම පාඨමාලාවේ වැදගත්ම සහ አስደሳත්ම කොටසට පැමිණ සිටිනවා. මෙතෙක් ඔබ ඉගෙනගත් සියලුම සංකල්ප—Python, Pandas, Data Cleaning, Visualization, සහ EDA—ප්‍රායෝගිකව යොදාගෙන, සැබෑ ලෝකයේ දත්ත කට්ටලයක් විශ්ලේෂණය කිරීමට කාලයයි. මෙම කුඩා ව්‍යාපෘතිය (Mini Project) මගින්, දත්ත විශ්ලේෂණ ක්‍රියාවලියක් මුල සිට අග දක්වා සිදුවන ආකාරය පිළිබඳව ඔබට සැබෑ අත්දැකීමක් ලැබෙනු ඇත.</p>
+                    <p>අපි මෙම ව්‍යාපෘතිය සඳහා **ව්‍යාපාරික විකුණුම් දත්ත කට්ටලයක් (Sales Dataset)** භාවිතා කරමු. අපගේ අරමුණ වන්නේ මෙම දත්ත විශ්ලේෂණය කර, ව්‍යාපාරයේ වර්ධනයට උපකාරී වන වටිනා තොරතුරු (insights) සොයා ගැනීමයි.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">ව්‍යාපෘති ක්‍රියාවලිය (Project Workflow)</h2>
+                    <p>ඕනෑම දත්ත විශ්ලේෂණ ව්‍යාපෘතියක් පැහැදිලි පියවර කිහිපයකට අනුව සිදු කෙරේ. අපි එම පියවර අනුගමනය කරමු.</p>
+
+                    <div class="card step-card">
+                        <div class="card-body">
+                            <h4 class="card-title">Step 1: ව්‍යාපෘතිය තේරුම් ගැනීම සහ සූදානම් වීම (Problem Understanding & Setup)</h4>
+                            <p>පළමුව, අප විසඳීමට උත්සාහ කරන ගැටලුව කුමක්දැයි වටහා ගත යුතුය. අපගේ ව්‍යාපාරික කළමනාකරු අපෙන් පහත ප්‍රශ්න වලට පිළිතුරු බලාපොරොත්තු වන බව සිතමු:</p>
+                            <ul>
+                                <li>මාසිකව අපගේ විකුණුම් වල ප්‍රවණතාවය (trend) කෙසේද?</li>
+                                <li>වඩාත්ම අලෙවි වන නිෂ්පාදන (best-selling products) මොනවාද?</li>
+                                <li>අපගේ විකුණුම් වැඩිපුරම සිදුවන්නේ කුමන නගර වලද?</li>
+                            </ul>
+                            <p>දැන්, අපගේ Jupyter Notebook එක සූදානම් කර, අවශ්‍ය libraries import කර ගනිමු.</p>
+                            <div class="code-block">
+                                <span class="comment"># Import necessary libraries</span>
+                                <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                                <span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+                                <span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card step-card">
+                        <div class="card-body">
+                            <h4 class="card-title">Step 2: දත්ත ලබාගැනීම සහ මූලික ගවේෂණය (Data Loading & Initial Exploration)</h4>
+                            <p>අපට ලබා දී ඇති `sales_data.csv` ගොනුව Pandas DataFrame එකකට load කර, එහි මූලික තොරතුරු පරීක්ෂා කර බලමු.</p>
+                            <div class="code-block">
+                                <span class="comment"># Load the dataset</span>
+                                df_sales = pd.read_csv('sales_data.csv')
+
+                                <span class="comment"># Display the first 5 rows</span>
+                                <span class="function">print</span>(df_sales.head())
+
+                                <span class="comment"># Get a summary of the dataframe</span>
+                                <span class="function">print</span>(df_sales.info())
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card step-card">
+                        <div class="card-body">
+                            <h4 class="card-title">Step 3: දත්ත පිරිසිදු කිරීම (Data Cleaning)</h4>
+                            <p>Module 5 හි ඉගෙනගත් පරිදි, දත්ත විශ්ලේෂණයට පෙර ඒවායේ ඇති දෝෂ නිවැරදි කළ යුතුය. අපි හිස්තැන් (missing values) සහ අනුපිටපත් (duplicates) පරීක්ෂා කර, අවශ්‍ය පිරිසිදු කිරීම් සිදු කරමු.</p>
+                            <div class="code-block">
+                                <span class="comment"># Check for missing values</span>
+                                <span class="function">print</span>(df_sales.isnull().sum())
+                                
+                                <span class="comment"># (Optional) Fill or drop missing values if any</span>
+                                <span class="comment"># df_sales.dropna(inplace=True) </span>
+
+                                <span class="comment"># Check for duplicate rows</span>
+                                <span class="function">print</span>("Number of duplicates:", df_sales.duplicated().sum())
+
+                                <span class="comment"># (Optional) Drop duplicates if any</span>
+                                <span class="comment"># df_sales.drop_duplicates(inplace=True)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card step-card">
+                        <div class="card-body">
+                            <h4 class="card-title">Step 4: ගවේෂණාත්මක දත්ත විශ්ලේෂණය සහ දෘශ්‍යකරණය (EDA & Visualization)</h4>
+                            <p>දැන් අපගේ ප්‍රශ්න වලට පිළිතුරු සෙවීමට කාලයයි. මේ සඳහා අපි දත්ත සාරාංශගත කර, ප්‍රස්තාර නිර්මාණය කරමු.</p>
+                            <p><strong>ප්‍රශ්නය 1: මාසික විකුණුම් ප්‍රවණතාවය?</strong> (Line Chart)</p>
+                            <div class="code-block">
+                                <span class="comment"># We need a 'Month' column. Let's assume 'Order Date' is a column.</span>
+                                <span class="comment"># First, convert 'Order Date' to datetime objects</span>
+                                df_sales['Order Date'] = pd.to_datetime(df_sales['Order Date'])
+                                df_sales['Month'] = df_sales['Order Date'].dt.month
+
+                                <span class="comment"># Calculate sales per month</span>
+                                monthly_sales = df_sales.groupby('Month')['Sales'].sum()
+
+                                <span class="comment"># Plotting</span>
+                                plt.figure(figsize=(10, 6))
+                                sns.lineplot(x=monthly_sales.index, y=monthly_sales.values)
+                                plt.title('Monthly Sales Trend')
+                                plt.xlabel('Month')
+                                plt.ylabel('Total Sales')
+                                plt.show()
+                            </div>
+                             <p><strong>ප්‍රශ්නය 2: වඩාත්ම අලෙවි වන නිෂ්පාදන?</strong> (Bar Chart)</p>
+                             <div class="code-block">
+                                product_sales = df_sales.groupby('Product')['Sales'].sum().sort_values(ascending=False).head(10)
+
+                                plt.figure(figsize=(12, 7))
+                                sns.barplot(x=product_sales.values, y=product_sales.index)
+                                plt.title('Top 10 Best-Selling Products')
+                                plt.xlabel('Total Sales')
+                                plt.ylabel('Product')
+                                plt.show()
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card step-card">
+                        <div class="card-body">
+                            <h4 class="card-title">Step 5: ප්‍රතිඵල අර්ථ නිරූපණය සහ වාර්තා කිරීම (Interpretation & Reporting)</h4>
+                            <p>අවසාන පියවර වන්නේ අපගේ විශ්ලේෂණයෙන් සොයාගත් දේ සරලව සාරාංශගත කිරීමයි.</p>
+                            <h5 class="mt-3">සොයාගැනීම් (Findings):</h5>
+                            <ul>
+                                <li><strong>මාසික ප්‍රවණතාව:</strong> Line chart එකට අනුව, අපගේ විකුණුම් වසරේ අවසාන භාගයේදී (උදා: නොවැම්බර්, දෙසැම්බර්) සැලකිය යුතු ලෙස ඉහළ යන බව පෙනේ. මෙය උත්සව සමයන් නිසා විය හැක.</li>
+                                <li><strong>හොඳම නිෂ්පාදන:</strong> Bar chart එකට අනුව, 'Product A' සහ 'Product B' අපගේ ආදායමෙන් වැඩිම කොටසක් උපයන බව පැහැදිලිය.</li>
+                                <li><strong>ප්‍රධාන නගර:</strong> (අදාළ ප්‍රස්තාරයට අනුව) අපගේ ප්‍රධාන වෙළඳපොළවල් වන්නේ 'City X' සහ 'City Y' ය.</li>
+                            </ul>
+                            <h5 class="mt-3">නිර්දේශ (Recommendations):</h5>
+                            <p>මෙම සොයාගැනීම් මත පදනම්ව, අපට කළමනාකාරීත්වයට "වසර අවසානයේදී වැඩිපුර අලෙවි වන නිෂ්පාදන සඳහා ප්‍රවර්ධන වැඩසටහන් දියත් කිරීම" සහ "'City Z' වැනි අඩු විකුණුම් ඇති නගර වල වෙළඳපොළ පුළුල් කිරීමට අවධානය යොමු කිරීම" වැනි නිර්දේශ ඉදිරිපත් කළ හැක.</p>
+                            <p>මෙම සොයාගැනීම් සහ ප්‍රස්තාර, සරල Presentation එකක් හෝ Word Document එකක් ලෙස සකස් කර වාර්තාවක් ලෙස ඉදිරිපත් කළ හැක.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module8.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 08 වෙත</a>
+                    <a href="module10.html" class="btn btn-primary">Module 10 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class.col-lg-4>
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">ව්‍යාපෘති පියවර</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle-fill text-primary"></i> ගැටලුව තේරුම් ගැනීම</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle-fill text-primary"></i> දත්ත ලබාගැනීම</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle-fill text-primary"></i> දත්ත පිරිසිදු කිරීම</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle-fill text-primary"></i> EDA සහ Visualization</li>
+                                <li class="list-group-item"><i class="bi bi-5-circle-fill text-primary"></i> අර්ථ නිරූපණය සහ වාර්තා කිරීම</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

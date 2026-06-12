@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 9 වන කොටස. Object-Oriented Programming (OOP) හි මූලික සංකල්ප වන Classes, Objects, Constructors, සහ Encapsulation උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C++ OOP Sinhala, C++ class, C++ object, constructor, encapsulation, learn C++, ego-techworld">
+    <title>Module 9: Introduction to OOP - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 9 – Introduction to Object-Oriented Programming (OOP)</h1>
+            <p class="mb-0">වස්තු-පාදක ක්‍රමලේඛනය හැඳින්වීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. OOP යනු කුමක්ද?</h2>
+                <p>Object-Oriented Programming (OOP) යනු සැබෑ ලෝකයේ ඇති "වස්තු" (objects) සංකල්පය මත පදනම් වූ ක්‍රමලේඛන ක්‍රමවේදයකි. මෙහිදී, අපි දත්ත (attributes) සහ එම දත්ත මත ක්‍රියා කරන ශ්‍රිත (methods/member functions) එකට එකතු කර "වස්තු" නිර්මාණය කරමු. මෙම වස්තු, class (පන්ති) නමින් හැඳින්වෙන සැලසුම් (blueprints) මත පදනම් වේ.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Class සහ Object</h2>
+                <ul>
+                    <li><strong>Class:</strong> Class යනු වස්තුවක් නිර්මාණය කිරීම සඳහා වන සැලසුමයි. උදාහරණයක් ලෙස, 'Car' යනු class එකකි. එහි attributes (වර්ණය, මාදිලිය) සහ member functions (start(), stop()) අඩංගු විය හැක.</li>
+                    <li><strong>Object:</strong> Object යනු class එකකින් සාදන ලද අවස්ථාවකි (instance). උදාහරණයක් ලෙස, 'myRedToyota' යනු 'Car' class එකෙන් සෑදූ object එකකි.</li>
+                </ul>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Access Specifiers</h2>
+                <p>Class එකක members (attributes සහ methods) වලට පිටතින් පිවිසිය හැකි ආකාරය පාලනය කිරීමට Access Specifiers භාවිතා කරයි.</p>
+                 <ul>
+                    <li><strong><code>public</code>:</strong> Class එකෙන් පිටත ඕනෑම තැනකින් පිවිසිය හැක.</li>
+                    <li><strong><code>private</code>:</strong> පිවිසිය හැක්කේ class එක තුළ ඇති member functions වලට පමණි. (Default)</li>
+                    <li><strong><code>protected</code>:</strong> පිවිසිය හැක්කේ class එක තුළින් සහ එයින් සැදුණු child classes තුළින් පමණි.</li>
+                </ul>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල Class එකක් සහ Object එකක්</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class MyClass {      // The class
+  public:            // Access specifier
+    int myNum;       // Attribute (int variable)
+};
+
+int main() {
+    MyClass myObj;   // Create an object of MyClass
+    myObj.myNum = 15; // Access attributes and set values
+    std::cout << myObj.myNum;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>15</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Class එකකට Method එකක් එකතු කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class MyClass {
+  public:
+    void myMethod() { // Method/function defined inside the class
+      std::cout << "Hello World!";
+    }
+};
+
+int main() {
+    MyClass myObj;
+    myObj.myMethod(); // Call the method
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello World!</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Constructor එකක් භාවිතය</h5><p>Constructor යනු object එකක් සාදන විට ස්වයංක්‍රීයව ක්‍රියාත්මක වන විශේෂ method එකකි. එය class එකේ නමටම සමාන වේ.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Car {
+  public:
+    std::string brand;
+    Car(std::string b) { // Constructor
+      brand = b;
+    }
+};
+
+int main() {
+    Car carObj("Toyota"); // Create an object and call the constructor
+    std::cout << carObj.brand;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Toyota</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Method එකක් Class එකෙන් පිටත Define කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class MyClass {
+  public:
+    void myMethod(); // Method declaration
+};
+
+// Method definition outside the class
+void MyClass::myMethod() {
+    std::cout << "This is defined outside.";
+}
+
+int main() {
+    MyClass myObj;
+    myObj.myMethod();
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>This is defined outside.</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. `private` Access Specifier</h5><p>`private` ලෙස යෙදූ attribute එකකට class එකෙන් පිටතින් පිවිසිය නොහැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Employee {
+  private:
+    int salary;
+};
+
+int main() {
+    Employee myObj;
+    // myObj.salary = 50000; // This would cause a compilation error!
+    return 0;
+}</code></pre><div class="alert alert-danger mt-2"><code>salary</code> යනු private බැවින්, පිටතින් පිවිසීමට උත්සාහ කළහොත් දෝෂයක් ඇතිවේ.</div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Encapsulation</h5><p>Private attributes වලට පිවිසීමට සහ ඒවා වෙනස් කිරීමට Public "getter" සහ "setter" methods භාවිතා කිරීමේ ක්‍රියාවලියයි.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Employee {
+  private:
+    int salary;
+  public:
+    void setSalary(int s) { // Setter
+      salary = s;
+    }
+    int getSalary() { // Getter
+      return salary;
+    }
+};
+
+int main() {
+    Employee myObj;
+    myObj.setSalary(50000);
+    std::cout << myObj.getSalary();
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>50000</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Constructor Parameters කිහිපයක්</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Car {
+  public:
+    std::string brand;
+    int year;
+    Car(std::string b, int y) {
+      brand = b;
+      year = y;
+    }
+};
+
+int main() {
+    Car carObj("Ford", 1969);
+    std::cout << carObj.brand << " " << carObj.year;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Ford 1969</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. සරල Calculator Class එකක්</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Calculator {
+  public:
+    int add(int a, int b) {
+        return a + b;
+    }
+};
+
+int main() {
+    Calculator calc;
+    std::cout << "Sum: " << calc.add(10, 20);
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Sum: 30</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Inheritance (ප්‍රවේණිය)</h5><p>Parent class (`Vehicle`) එකකින් Child class (`Car`) එකක් සාදමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+// Base class
+class Vehicle {
+  public:
+    std::string brand = "Ford";
+};
+
+// Derived class
+class Car: public Vehicle {
+  public:
+    std::string model = "Mustang";
+};
+
+int main() {
+    Car myCar;
+    std::cout << myCar.brand << " " << myCar.model;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Ford Mustang</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. `protected` Access Specifier</h5><p>`protected` member එකකට child class එක තුළින් පිවිසිය හැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+class Employee {
+  protected: // Protected access specifier
+    int salary;
+};
+
+class Programmer: public Employee {
+  public:
+    void setSalary(int s) {
+        salary = s; // Can access protected member
+    }
+    int getSalary() {
+        return salary;
+    }
+};
+
+int main() {
+    Programmer myObj;
+    myObj.setSalary(60000);
+    std::cout << myObj.getSalary();
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>60000</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ කොටස: Final Project →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

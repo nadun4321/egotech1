@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ඒකකය 02: යාන්ත්‍ර විද්‍යාව (Mechanics) - A/L Physics | EgoTechWorld</title>
+    <meta name="description" content="උසස් පෙළ භෞතික විද්‍යාව දෙවන ඒකකය වන යාන්ත්‍ර විද්‍යාව පිළිබඳ සම්පූර්ණ පාඩම. චලිතය, නිව්ටන්ගේ නියම, ගම්‍යතාව, කාර්යය, ශක්තිය, ක්ෂමතාව සහ වෘත්ත චලිතය සිංහලෙන් ගැඹුරින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="යාන්ත්‍ර විද්‍යාව, mechanics sinhala, a/l physics unit 2, නිව්ටන්ගේ නියම, newton's laws sinhala, චලිත සමීකරණ, ප්‍රක්ෂිප්ත චලිතය, ශක්ති සංස්ථිතිය, වෘත්ත චලිතය, ගම්‍යතාව, bhauthika vidyawa">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        body { transition: background-color 0.3s, color 0.3s; }
+        .dark-mode { background-color: #121212; color: #e0e0e0; }
+        .dark-mode .card, .dark-mode .navbar, .dark-mode .bg-light, .dark-mode .list-group-item, .dark-mode .breadcrumb, .dark-mode .table { background-color: #1e1e1e !important; color: #e0e0e0; }
+        .dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode .card-title, .dark-mode .nav-link { color: #ffffff; }
+        .dark-mode .text-muted { color: #aaa !important; }
+        .dark-mode .table-bordered { border-color: #444; }
+        .example-problem { border-left: 4px solid #0d6efd; padding: 15px; background-color: #f8f9fa; margin-bottom: 20px; border-radius: 5px; }
+        .dark-mode .example-problem { background-color: #2a2a2a; border-left-color: #4da3ff; }
+        .quiz-option { cursor: pointer; }
+        .correct { background-color: #d1e7dd !important; color: #0f5132 !important;}
+        .incorrect { background-color: #f8d7da !important; color: #842029 !important;}
+        .dark-mode .correct { background-color: #0f5132 !important; color: #d1e7dd !important;}
+        .dark-mode .incorrect { background-color: #842029 !important; color: #f8d7da !important;}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">EgoTechWorld <span class="text-primary">Physics</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Past Papers</a></li>
+                    <li class="nav-item"><button id="darkModeToggle" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon-stars-fill"></i></button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 02: යාන්ත්‍ර විද්‍යාව</li>
+            </ol>
+        </nav>
+
+        <h1 class="display-5 fw-bold mb-4">ඒකකය 02: යාන්ත්‍ර විද්‍යාව (Mechanics)</h1>
+
+        <div class="row">
+            <div class="col-lg-8">
+                
+                <section id="introduction" class="mb-5">
+                    <p class="lead">යාන්ත්‍ර විද්‍යාව යනු භෞතික විද්‍යාවේ පැරණිතම සහ මූලිකම ශාඛාවයි. එය වස්තූන්ගේ චලිතය, චලිතයට හේතු වන බල සහ චලිතයේ ප්‍රතිඵලයක් ලෙස හටගන්නා ශක්ති විපර්යාසයන් පිළිබඳව අධ්‍යයනය කරයි. එදිනෙදා ජීවිතයේදී අප දකින සෑම චලිතයක්ම පාහේ—ඇවිදීම, වාහන ධාවනය, ග්‍රහලෝකවල චලිතය—යාන්ත්‍ර විද්‍යාවේ මූලධර්ම මගින් පැහැදිලි කළ හැකිය. මෙම ඒකකය උසස් පෙළ භෞතික විද්‍යා විෂය නිර්දේශයේ කොඳු නාරටිය වන අතර, අනෙකුත් සියලුම ඒකක තේරුම් ගැනීමට ශක්තිමත් පදනමක් සපයයි.</p>
+                    <p>මෙම පාඩම කොටස් කිහිපයකට බෙදා ඇත:</p>
+                    <ol>
+                        <li><strong>චලිත විස්තරය (Kinematics):</strong> චලිතයට හේතු සලකා නොබලා, චලිතය පමණක් විස්තර කිරීම.</li>
+                        <li><strong>ගති විද්‍යාව (Dynamics):</strong> චලිතයට හේතු වන බල සහ ගම්‍යතාව පිළිබඳ අධ්‍යයනය.</li>
+                        <li><strong>කාර්යය, ශක්තිය සහ ක්ෂමතාව (Work, Energy, and Power):</strong> චලිතය හා සම්බන්ධ ශක්ති හුවමාරු.</li>
+                        <li><strong>වෘත්ත චලිතය (Circular Motion):</strong> වෘත්තාකාර පථවල චලිතය විශ්ලේෂණය.</li>
+                    </ol>
+                </section>
+                
+                <hr>
+
+                <section id="kinematics" class="mb-4">
+                    <h2 class="mt-4 mb-3">1. චලිත විස්තරය (Kinematics)</h2>
+                    <p>මෙහිදී අපි චලිතය විස්තර කිරීමට අවශ්‍ය මූලික රාශි වන ස්ථාන විස්ථාපනය, ප්‍රවේගය සහ ත්වරණය හඳුනා ගනිමු. මෙම රාශි අදිශ හෝ දෛශික විය හැකිය.</p>
+                    
+                    <h4 class="mt-3">අදිශ සහ දෛශික (Scalars and Vectors)</h4>
+                    <p><strong>අදිශ</strong> යනු විශාලත්වයක් පමණක් ඇති රාශියකි (උදා: දුර, කාලය, ස්කන්ධය, වේගය). <strong>දෛශික</strong> යනු විශාලත්වයක් මෙන්ම දිශාවක්ද ඇති රාශියකි (උදා: විස්ථාපනය, ප්‍රවේගය, ත්වරණය, බලය).</p>
+                    
+                    <h4 class="mt-3">සරල රේඛීය චලිතය සඳහා චලිත සමීකරණ</h4>
+                    <p>ඒකාකාර ත්වරණයකින් සරල රේඛාවක චලනය වන වස්තුවක චලිතය විස්තර කිරීම සඳහා චලිත සමීකරණ හතරක් භාවිතා කරයි. මෙහි $u$ යනු ආරම්භක ප්‍රවේගය, $v$ යනු අවසාන ප්‍රවේගය, $a$ යනු ඒකාකාර ත්වරණය, $s$ යනු විස්ථාපනය, සහ $t$ යනු ගත වූ කාලයයි.</p>
+                    
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item">$v = u + at$</li>
+                        <li class="list-group-item">$s = ut + \frac{1}{2}at^2$</li>
+                        <li class="list-group-item">$v^2 = u^2 + 2as$</li>
+                        <li class="list-group-item">$s = \left(\frac{u+v}{2}\right)t$</li>
+                    </ul>
+                    
+                    <h4 class="mt-3">ගුරුත්වය යටතේ චලිතය</h4>
+                    <p>පෘථිවි ගුරුත්වාකර්ෂණ ක්ෂේත්‍රය තුළ නිදහසේ චලනය වන වස්තූන් නියත පහළට ත්වරණයකට ලක්වේ. මෙය ගුරුත්වාකර්ෂණ ත්වරණය ($g$) ලෙස හඳුන්වන අතර එහි අගය ආසන්න වශයෙන් $9.8 \, \text{ms}^{-2}$ වේ. ගණනය කිරීම්වල පහසුව සඳහා බොහෝ විට $g = 10 \, \text{ms}^{-2}$ ලෙස ගනු ලැබේ.</p>
+                    <ul>
+                        <li><strong>ඉහළට චලිතයේදී:</strong> ත්වරණය $a = -g$ ලෙස යොදනු ලැබේ.</li>
+                        <li><strong>පහළට චලිතයේදී:</strong> ත්වරණය $a = +g$ ලෙස යොදනු ලැබේ.</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">ප්‍රක්ෂිප්ත චලිතය (Projectile Motion)</h4>
+                    <p>තිරසට ආනතව යම් ආරම්භක ප්‍රවේගයකින් ප්‍රක්ෂේපණය කරන ලද වස්තුවක චලිතයයි. මෙහිදී වාතයේ ප්‍රතිරෝධය නොසලකා හරිනු ලැබේ. චලිතය තිරස් සහ සිරස් සංරචක දෙකකට වෙන් කර විශ්ලේෂණය කෙරේ.</p>
+                    <ul>
+                        <li><strong>තිරස් චලිතය:</strong> ත්වරණයක් නොමැත ($a_x = 0$). එබැවින් තිරස් ප්‍රවේගය නියත වේ.</li>
+                        <li><strong>සිරස් චලිතය:</strong> ගුරුත්වාකර්ෂණ ත්වරණය ($a_y = -g$) යටතේ සිදුවේ.</li>
+                    </ul>
+                    <p>ආරම්භක ප්‍රවේගය $u$ සහ ප්‍රක්ෂේපණ කෝණය $\theta$ නම්:</p>
+                    <ul>
+                        <li>උපරිම උස ($H$): $H = \frac{u^2 \sin^2\theta}{2g}$</li>
+                        <li>ගමන් කාලය ($T$): $T = \frac{2u \sin\theta}{g}$</li>
+                        <li>තිරස් පරාසය ($R$): $R = \frac{u^2 \sin(2\theta)}{g}$</li>
+                    </ul>
+                </section>
+                
+                <hr>
+
+                <section id="dynamics" class="mb-4">
+                    <h2 class="mt-4 mb-3">2. ගති විද්‍යාව (Dynamics) - නිව්ටන්ගේ නියම</h2>
+                    <p>ගති විද්‍යාව යනු චලිතයට හේතු වන බලයන් පිළිබඳව අධ්‍යයනය කිරීමයි. සර් අයිසැක් නිව්ටන් විසින් ඉදිරිපත් කරන ලද චලිතය පිළිබඳ නියම තුන මෙහි පදනම වේ.</p>
+
+                    <h4 class="mt-3">නිව්ටන්ගේ පළමු නියමය (ජාඩතා නියමය)</h4>
+                    <blockquote>"බාහිර අසමතුලිත බලයක් නොයොදන තාක්, නිශ්චලතාවයේ ඇති වස්තුවක් නිශ්චලතාවයේම පවතින අතර, ඒකාකාර ප්‍රවේගයෙන් චලනය වන වස්තුවක් එම ප්‍රවේගයෙන්ම දිගටම චලනය වේ."</blockquote>
+                    <p>මෙම ගුණය <strong>ජාඩතාව</strong> ලෙස හැඳින්වේ. වස්තුවක ස්කන්ධය එහි ජාඩතාවයේ මිනුමකි. ස්කන්ධය වැඩි වන තරමට එහි චලිත අවස්ථාව වෙනස් කිරීමට අපහසු වේ.</p>
+                    
+                    <h4 class="mt-3">නිව්ටන්ගේ දෙවන නියමය</h4>
+                    <blockquote>"වස්තුවක් මත යොදන අසමතුලිත සම්ප්‍රයුක්ත බලය ($F$), එම වස්තුවේ ගම්‍යතාව වෙනස් වීමේ සීඝ්‍රතාවයට අනුලෝමව සමානුපාතික වන අතර, බලය යොදන දිශාවටම ගම්‍යතා වෙනස සිදුවේ."</blockquote>
+                    <p>ගණිතමය වශයෙන්, $F \propto \frac{\Delta(mv)}{\Delta t}$. ස්කන්ධය නියතව පවතින අවස්ථාවන්හිදී, මෙය සුප්‍රසිද්ධ $F=ma$ සමීකරණය බවට පත් වේ. මෙහි $F$ යනු සම්ප්‍රයුක්ත බලය, $m$ යනු ස්කන්ධය, සහ $a$ යනු ත්වරණයයි. බලයේ SI ඒකකය නිව්ටන් (N) වේ.</p>
+                    
+                    <h4 class="mt-3">නිව්ටන්ගේ තෙවන නියමය</h4>
+                    <blockquote>"සෑම ක්‍රියාවකටම, විශාලත්වයෙන් සමාන හා දිශාවෙන් ප්‍රතිවිරුද්ධ ප්‍රතික්‍රියාවක් ඇත."</blockquote>
+                    <p>මෙයින් අදහස් වන්නේ බලයන් සැමවිටම යුගල වශයෙන් පවතින බවයි. ඔබ බිත්තියකට බලයක් යෙදුවහොත්, බිත්තියද ඔබට එතරම්ම බලයක් ප්‍රතිවිරුද්ධ දිශාවට යොදයි. මෙම ක්‍රියා-ප්‍රතික්‍රියා බල යුගලය වස්තු දෙකක් මත ක්‍රියා කරන බැවින් ඒවා එකිනෙක අවලංගු නොවේ.</p>
+                    
+                    <h4 class="mt-4">රේඛීය ගම්‍යතා සංස්ථිතිය (Conservation of Linear Momentum)</h4>
+                    <p><strong>ගම්‍යතාව ($p$)</strong> යනු වස්තුවක ස්කන්ධයේත් ප්‍රවේගයේත් ගුණිතයයි ($p=mv$). එය දෛශික රාශියකි.
+                    <br><strong>ගම්‍යතා සංස්ථිති මූලධර්මය:</strong> "බාහිර අසමතුලිත බලයක් ක්‍රියා නොකරන සංවෘත පද්ධතියක සම්පූර්ණ රේඛීය ගම්‍යතාව නියතව පවතී."
+                    <br>මෙය ගැටුම් විශ්ලේෂණයේදී ඉතා වැදගත් මූලධර්මයකි. ගැටුමකට පෙර මුළු ගම්‍යතාව, ගැටුමෙන් පසු මුළු ගම්‍යතාවට සමාන වේ.
+                    <br> $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$</p>
+                    
+                    <h4 class="mt-4">නිදහස් වස්තු සටහන් සහ බල විශ්ලේෂණය</h4>
+                    <p>ගැටළු විසඳීමේදී, වස්තුවක් මත ක්‍රියා කරන සියලුම බලයන් හඳුනාගෙන ඒවා දෛශික ලෙස දැක්වීම ඉතා වැදගත් වේ. මෙය <strong>නිදහස් වස්තු සටහනක්</strong> ඇඳීමෙන් පහසු කරගත හැක. ඉන්පසු $F=ma$ සමීකරණය ලම්බක දිශා දෙකකට (උදා: තිරස් සහ සිරස්) යෙදිය හැකිය.</p>
+                    <div class="example-problem">
+                        <h6>උදාහරණය: ආනත තලයක් මත චලිතය</h6>
+                        <p>තිරසට $\theta$ කෝණයකින් ආනත, සිනඳු තලයක් මත $m$ ස්කන්ධයක් නිශ්චලතාවයේ සිට මුදා හරිනු ලැබේ. එහි ත්වරණය සොයන්න.
+                        <br>1. <strong>බල හඳුනාගැනීම:</strong> වස්තුවේ බර ($mg$) සිරස්ව පහළටද, තලයෙන් ඇතිවන අභිලම්බ ප්‍රතික්‍රියාව ($R$) තලයට ලම්බකවද ක්‍රියා කරයි.
+                        <br>2. <strong>බල විභේදනය:</strong> බර $mg$ යන්න තලයට සමාන්තර ($mg \sin\theta$) සහ තලයට ලම්බක ($mg \cos\theta$) සංරචක වලට විභේදනය කරන්න.
+                        <br>3. <strong>$F=ma$ යෙදීම:</strong> තලයට සමාන්තර දිශාවට චලිතය සිදුවේ. සම්ප්‍රයුක්ත බලය $mg \sin\theta$ වේ.
+                        <br> $\implies mg \sin\theta = ma$
+                        <br> $\implies a = g \sin\theta$
+                        </p>
+                    </div>
+                </section>
+                
+                <hr>
+
+                <section id="work-energy" class="mb-4">
+                    <h2 class="mt-4 mb-3">3. කාර්යය, ශක්තිය සහ ක්ෂමතාව</h2>
+                    <p>ශක්තිය යනු කාර්යය කිරීමේ හැකියාවයි. මෙම කොටසේදී, අපි මෙම සංකල්ප සහ ඒවායේ සංස්ථිති නියමයන් ගැන ඉගෙන ගනිමු.</p>
+
+                    <h4 class="mt-3">කාර්යය (Work)</h4>
+                    <p>භෞතික විද්‍යාවේදී, <strong>කාර්යය</strong> යනු බලයක් මගින් වස්තුවක් යම් විස්ථාපනයකට ලක් කිරීමයි. බලය $F$ සහ විස්ථාපනය $s$ අතර කෝණය $\theta$ නම්, සිදුකරන ලද කාර්යය ($W$) වන්නේ: $W = Fs \cos\theta$. කාර්යයේ SI ඒකකය ජූල් (J) වේ.</p>
+
+                    <h4 class="mt-3">ශක්තිය (Energy)</h4>
+                    <p>ශක්තිය ආකාර ගණනාවකින් පැවතිය හැක. යාන්ත්‍ර විද්‍යාවේදී අප ප්‍රධාන වශයෙන් යාන්ත්‍රික ශක්ති ආකාර දෙකක් සලකා බලමු:</p>
+                    <ul>
+                        <li><strong>චාලක ශක්තිය ($E_k$):</strong> වස්තුවක චලිතය නිසා ඇතිවන ශක්තියයි. $E_k = \frac{1}{2}mv^2$.</li>
+                        <li><strong>විභව ශක්තිය ($E_p$):</strong> වස්තුවක පිහිටීම හෝ වින්‍යාසය නිසා ගබඩා වී ඇති ශක්තියයි. ගුරුත්වාකර්ෂණ විභව ශක්තිය $E_p = mgh$ වේ.</li>
+                    </ul>
+                    
+                    <h4 class="mt-3">යාන්ත්‍රික ශක්ති සංස්ථිතිය</h4>
+                    <blockquote>"සංස්ථානික බල (උදා: ගුරුත්වාකර්ෂණ බලය) පමණක් ක්‍රියා කරන පද්ධතියක, සම්පූර්ණ යාන්ත්‍රික ශක්තිය (චාලක ශක්තිය + විභව ශක්තිය) නියතව පවතී."</blockquote>
+                    <p>ඝර්ෂණය වැනි අසංස්ථානික බල ක්‍රියා කරන විට, යාන්ත්‍රික ශක්තිය තාප ශක්තිය බවට පත්වන බැවින් ශක්තිය හානි වේ. එවිට, සිදුකළ කාර්යය, ශක්ති වෙනසට සමාන වේ (කාර්ය-ශක්ති ප්‍රමේයය).</p>
+                    
+                    <h4 class="mt-3">ක්ෂමතාව (Power)</h4>
+                    <p><strong>ක්ෂමතාව</strong> යනු කාර්යය කිරීමේ සීඝ්‍රතාවයයි. $P = \frac{W}{t}$. ක්ෂමතාවයේ SI ඒකකය වොට් (W) වේ. $P = Fv$ ලෙසද ප්‍රකාශ කළ හැක.</p>
+                </section>
+
+                <hr>
+
+                <section id="circular-motion" class="mb-4">
+                    <h2 class="mt-4 mb-3">4. වෘත්ත චලිතය (Circular Motion)</h2>
+                    <p>$r$ අරයක් සහිත වෘත්තාකාර පථයක $v$ ඒකාකාර වේගයකින් චලනය වන වස්තුවක් සලකන්න. වස්තුවේ වේගය නියත වුවද, එහි ප්‍රවේග දෛශිකයේ දිශාව නිරන්තරයෙන් වෙනස් වන බැවින්, වස්තුව ත්වරණයකට ලක්වේ.</p>
+                    <h4 class="mt-3">කේන්ද්‍රාභිසාරී ත්වරණය සහ බලය</h4>
+                    <p>මෙම ත්වරණය සෑම විටම වෘත්තයේ කේන්ද්‍රය දෙසට යොමු වී ඇති අතර එය <strong>කේන්ද්‍රාභිසාරී ත්වරණය</strong> ($a_c$) ලෙස හැඳින්වේ. එහි විශාලත්වය: $a_c = \frac{v^2}{r} = r\omega^2$. (මෙහි $\omega$ යනු කෝණික ප්‍රවේගයයි).</p>
+                    <p>නිව්ටන්ගේ දෙවන නියමයට අනුව, ත්වරණයක් පැවතීමට නම් බලයක් පැවතිය යුතුය. මෙම ත්වරණය ඇති කරන, කේන්ද්‍රය දෙසට යොමුවූ සම්ප්‍රයුක්ත බලය <strong>කේන්ද්‍රාභිසාරී බලය</strong> ($F_c$) ලෙස හැඳින්වේ.
+                    <br>$F_c = ma_c = \frac{mv^2}{r} = mr\omega^2$.
+                    <br>වැදගත්: කේන්ද්‍රාභිසාරී බලය යනු මූලික බලයක් නොවේ. එය ආතතිය, ගුරුත්වාකර්ෂණය හෝ ඝර්ෂණය වැනි වෙනත් බලවල සම්ප්‍රයුක්තයයි.</p>
+                    
+                    <div class="example-problem">
+                        <h6>උදාහරණය: මෝටර් රථයක් වංගුවක ගමන් කිරීම</h6>
+                        <p>මෝටර් රථයක් තිරස් වංගුවක ගමන් කරන විට, අවශ්‍ය කේන්ද්‍රාභිසාරී බලය සපයනු ලබන්නේ ටයර් සහ පාර අතර ඇති <strong>ඝර්ෂණ බලය</strong> මගිනි. රථය ලිස්සා නොයාමට නම්, $\frac{mv^2}{r} \le \mu_s N$ විය යුතුය. (මෙහි $\mu_s$ යනු සංස්ထိතික ඝර්ෂණ සංගුණකය, $N$ යනු අභිලම්බ ප්‍රතික්‍රියාවයි).</p>
+                    </div>
+                </section>
+                
+                <hr>
+                
+                <section id="quiz" class="my-5">
+                    <h3 class="mb-3">ඔබේ දැනුම පරීක්ෂා කරන්න!</h3>
+                    <div id="quiz-container">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">ප්‍රශ්නය 1: නිශ්චලතාවයේ සිට $10 \, \text{s}$ ක් යනතුරු $2 \, \text{ms}^{-2}$ ක ඒකාකාර ත්වරණයකින් චලනය වන වස්තුවක් ගමන් කළ දුර කොපමණද?</h5>
+                                <ul class="list-group list-group-flush quiz-options" data-correct="3">
+                                    <li class="list-group-item quiz-option">A) 20 m</li>
+                                    <li class="list-group-item quiz-option">B) 50 m</li>
+                                    <li class="list-group-item quiz-option">C) 100 m</li>
+                                    <li class="list-group-item quiz-option">D) 200 m</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">ප්‍රශ්නය 2: $5 \, \text{kg}$ ක ස්කන්ධයක් මත ක්‍රියාකරන විට $4 \, \text{ms}^{-2}$ ක ත්වරණයක් ඇති කරයි නම්, එම බලය $20 \, \text{kg}$ ක ස්කන්ධයක් මත ක්‍රියා කළ විට ඇතිවන ත්වරණය කුමක්ද?</h5>
+                                <ul class="list-group list-group-flush quiz-options" data-correct="1">
+                                    <li class="list-group-item quiz-option">A) $1 \, \text{ms}^{-2}$</li>
+                                    <li class="list-group-item quiz-option">B) $4 \, \text{ms}^{-2}$</li>
+                                    <li class="list-group-item quiz-option">C) $16 \, \text{ms}^{-2}$</li>
+                                    <li class="list-group-item quiz-option">D) $20 \, \text{ms}^{-2}$</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">ප්‍රශ්නය 3: බාහිර බලයක් නොමැති විට, පද්ධතියක සංස්ථිතිය වන රාශිය කුමක්ද?</h5>
+                                <ul class="list-group list-group-flush quiz-options" data-correct="2">
+                                    <li class="list-group-item quiz-option">A) චාලක ශක්තිය</li>
+                                    <li class="list-group-item quiz-option">B) රේඛීය ගම්‍යතාව</li>
+                                    <li class="list-group-item quiz-option">C) ත්වරණය</li>
+                                    <li class="list-group-item quiz-option">D) විභව ශක්තිය</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div id="quiz-feedback" class="alert mt-3" style="display: none;"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 100px;">
+                    <div class="card-header fw-bold">පාඩම් ව්‍යුහය</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="#kinematics">1. චලිත විස්තරය</a></li>
+                        <li class="list-group-item"><a href="#dynamics">2. ගති විද්‍යාව</a></li>
+                        <li class="list-group-item"><a href="#work-energy">3. කාර්යය, ශක්තිය, ක්ෂමතාව</a></li>
+                        <li class="list-group-item"><a href="#circular-motion">4. වෘත්ත චලිතය</a></li>
+                        <li class="list-group-item"><a href="#quiz">5. දැනුම පරීක්ෂාව</a></li>
+                    </ul>
+                    <div class="card-body">
+                        <h5 class="card-title">ප්‍රධාන සමීකරණ</h5>
+                        <ul class="list-unstyled">
+                            <li><small>$F_{net} = ma$</small></li>
+                            <li><small>$p = mv$</small></li>
+                            <li><small>$W = Fs \cos\theta$</small></li>
+                            <li><small>$E_k = \frac{1}{2}mv^2$</small></li>
+                            <li><small>$E_p = mgh$</small></li>
+                            <li><small>$P = Fv$</small></li>
+                            <li><small>$a_c = \frac{v^2}{r}$</small></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+     

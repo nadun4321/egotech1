@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Introduction to Blender - Course</title>
+
+    <meta name="description" content="Learn the basics of the Blender interface, 3D navigation (orbit, pan, zoom), and core concepts of 3D space in the first module of our software prototyping course.">
+    <meta name="keywords" content="Blender, 3D Modeling, Blender UI, 3D Navigation, Blender Basics, Software Prototyping">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module1.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .key-concept-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 1: Introduction to Blender</h1>
+            <p class="lead">Welcome! In this first module, you'll get comfortable with the Blender environment. We'll explore the user interface and learn how to navigate in 3D space—the foundational skills for everything that follows.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Video Tutorial: A Guided Tour of the Interface</h2>
+            <p>This video provides a comprehensive overview of the Blender interface and basic navigation. It's the perfect starting point before you jump in yourself.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/B0J27vW2-I0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="key-concepts">
+            <h2 class="mb-4">Key Concepts & Controls 🧠</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">The Blender UI</h5>
+                            <p class="card-text">Blender's interface is divided into several key areas:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><b>3D Viewport:</b> Your main window where you see and interact with your objects.</li>
+                                <li class="list-group-item"><b>Outliner:</b> A list of all the objects in your scene (cameras, lights, models).</li>
+                                <li class="list-group-item"><b>Properties Panel:</b> A context-sensitive panel for all settings related to your selected object.</li>
+                                <li class="list-group-item"><b>Timeline:</b> Used for animation, which we'll cover in a later module.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Essential 3D Navigation</h5>
+                            <p class="card-text">Use your mouse to move around the 3D Viewport:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <span class="key-concept-icon">🔄</span>
+                                    <div><b>Orbit:</b> Hold the <b>Middle Mouse Button</b> and drag to rotate your view around the center.</div>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <span class="key-concept-icon">↔️</span>
+                                    <div><b>Pan:</b> Hold <b>Shift + Middle Mouse Button</b> and drag to slide your view side-to-side or up-and-down.</div>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <span class="key-concept-icon">🔍</span>
+                                    <div><b>Zoom:</b> Use the <b>Mouse Scroll Wheel</b> to zoom in and out.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="index.html" class="btn btn-secondary btn-lg">&laquo; Back to Course Index</a>
+                <a href="module2.html" class="btn btn-success btn-lg">Next: Basic Modeling &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

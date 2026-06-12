@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සරල කැල්කියුලේටරය</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .calculator {
+            border: 2px solid #ccc;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background-color: #333;
+            padding: 20px;
+        }
+        #display {
+            width: 95%;
+            padding: 15px 10px;
+            font-size: 2.5em;
+            text-align: right;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #c3e2b3;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 20px;
+            font-size: 1.5em;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background-color: #555;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #666;
+        }
+        .operator {
+            background-color: #f0ad4e; /* Orange color for operators */
+        }
+        .clear {
+            background-color: #d9534f; /* Red color for Clear */
+            grid-column: span 2; /* Clear button spans two columns */
+        }
+        .equals {
+            background-color: #5cb85c; /* Green color for Equals */
+            grid-column: span 2; /* Equals button spans two columns */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        
+        <div class="keys">
+            <button onclick="clearDisplay()" class="clear">C</button>
+            <button onclick="appendToDisplay('/')" class="operator">/</button>
+            <button onclick="appendToDisplay('*')" class="operator">*</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('-')" class="operator">-</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('+')" class="operator">+</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="calculateResult()" class="equals">=</button>
+            
+            <button onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            
+        </div>
+    </div>
+
+    <script>
+        // display element එක තෝරාගැනීම
+        const display = document.getElementById('display');
+
+        // display එකට අගයන් එකතු කරන ශ්‍රිතය
+        function appendToDisplay(value) {
+            display.value += value;
+        }
+
+        // display එක clear කරන ශ්‍රිතය
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        // ගණනය කිරීම සිදුකරන ශ්‍රිතය
+        function calculateResult() {
+            try {
+                // eval() මගින් display එකේ ඇති string එක ගණනය කරයි
+                // මෙය සරල ව්‍යාපෘති සඳහා පහසු වුවත්, සැබෑ වෙබ් අඩවි වලදී ආරක්ෂිත නොවිය හැක.
+                display.value = eval(display.value);
+            } catch (error) {
+                // ගණනය කිරීමේදී දෝෂයක් ඇති වුවහොත්
+                display.value = 'Error';
+            }
+        }
+    </script>
+
+</body>
+</html>

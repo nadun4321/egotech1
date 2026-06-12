@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 2: Control Flow & Methods | Free Java Course</title>
+    <meta name="description" content="Learn how to control the flow of your Java programs with if-else statements, loops (for, while), and logical operators. Master creating and calling methods to write reusable code.">
+    <meta name="keywords" content="java control flow, java if else, java for loop, java while loop, java methods, logical operators java, comparison operators java, free java course module 2">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 2: Control Flow & Methods | Free Java Course">
+    <meta property="og:description" content="Master the building blocks of program logic. Learn to make decisions and repeat actions in Java with loops, conditional statements, and methods.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/java-module2.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 2: Building Blocks of Logic</h1>
+                <p class="lead">Making decisions and repeating actions with Control Flow and Methods.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-sitemap text-success me-2"></i>Giving Your Program a Brain</h2>
+                                <p>Welcome to Module 2! In the last module, you learned how to store data. Now, you'll learn how to make your program *do things* with that data. **Control Flow** is the order in which your program executes instructions. We'll learn how to make your code take different paths based on certain conditions (decision-making) and how to repeat tasks (loops). Finally, we'll introduce **methods** to organize our logic into clean, reusable blocks.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Making Decisions with `if-else` Statements</h2>
+                                <p>Programs are rarely linear; they need to react differently to different inputs. This is achieved with conditional statements.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-code-branch me-2"></i>Comparison and Logical Operators</h4>
+                                <p>To make decisions, we first need to compare values. Java provides several operators for this:</p>
+                                <ul>
+                                    <li>`==` (Equal to)</li>
+                                    <li>`!=` (Not equal to)</li>
+                                    <li>`>` (Greater than), `<` (Less than)</li>
+                                    <li>`>=` (Greater than or equal to), `<=` (Less than or equal to)</li>
+                                </ul>
+                                <p>We can also combine conditions with **logical operators**:</p>
+                                <ul>
+                                    <li>`&&` (AND - both conditions must be true)</li>
+                                    <li>`||` (OR - at least one condition must be true)</li>
+                                    <li>`!` (NOT - inverts the boolean value)</li>
+                                </ul>
+
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-check-double me-2"></i>The `if-else` Structure</h4>
+                                <p>The `if` statement executes a block of code only if a specified condition is true. You can add an `else if` for more conditions and an `else` block that runs if no previous conditions were met.</p>
+                                <pre><code>int userAge = 19;
+boolean hasLicense = true;
+
+if (userAge >= 18 && hasLicense) {
+    System.out.println("You are allowed to drive.");
+} else if (userAge < 18) {
+    System.out.println("You are too young to drive.");
+} else {
+    System.out.println("You must have a license to drive.");
+}</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Repeating Actions with Loops</h2>
+                                <p>Loops allow you to execute a block of code multiple times, which is essential for working with collections of data or performing repetitive tasks.</p>
+
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-sync-alt me-2"></i>The `for` Loop</h4>
+                                <p>The `for` loop is ideal when you know exactly how many times you want to repeat an action. It consists of three parts: initialization, condition, and increment.</p>
+                                <pre><code><span class="comment">// This loop will print numbers 1 through 5</span>
+for (int i = 1; i <= 5; i++) {
+    System.out.println("Current number: " + i);
+}</code></pre>
+                                <p class="mt-3"><strong>Breakdown:</strong></p>
+                                <ol>
+                                    <li>`int i = 1;`: A counter variable `i` is initialized to 1. This happens only once.</li>
+                                    <li>`i <= 5;`: The loop continues as long as this condition is true.</li>
+                                    <li>`i++`: After each iteration, the counter `i` is incremented by 1.</li>
+                                </ol>
+                                
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-history me-2"></i>The `while` Loop</h4>
+                                <p>The `while` loop is used when you want to repeat a block of code as long as a condition remains true. You don't necessarily know how many iterations it will take.</p>
+                                <pre><code>int countdown = 3;
+
+while (countdown > 0) {
+    System.out.println(countdown);
+    countdown--; <span class="comment">// Decrement the counter</span>
+}
+
+System.out.println("Blast off!");</code></pre>
+                                <div class="alert alert-warning mt-3" role="alert">
+                                    <i class="fas fa-exclamation-triangle me-2"></i><strong>Be Careful!</strong> With `while` loops, you must ensure the condition eventually becomes false. If not, you'll create an infinite loop that crashes your program!
+                                </div>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Organizing Code with Methods</h2>
+                                <p>As your programs grow, you'll find yourself writing the same logic over and over. A **method** (often called a function in other languages) is a named block of code that performs a specific task. You can "call" the method whenever you need to perform that task, promoting code reuse and organization.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Defining and Calling a Method</h4>
+                                <p>Let's create a simple method that greets a user. It takes a piece of data (the user's name) as an input, called a **parameter**.</p>
+                                <pre><code>public class Main {
+    <span class="comment">// The main method where the program starts</span>
+    public static void main(String[] args) {
+        <span class="comment">// Calling our new method</span>
+        greetUser("Alice");
+        greetUser("Bob");
+    }
+
+    <span class="comment">// Our custom method definition</span>
+    public static void greetUser(String name) {
+        System.out.println("Hello, " + name + "! Welcome.");
+    }
+}</code></pre>
+
+                                <h4 class="h5 fw-bold mt-4">Methods that Return Values</h4>
+                                <p>Methods can also perform a calculation and send a result back. Instead of `void` (which means "returns nothing"), you specify the data type of the value it will return.</p>
+                                <pre><code>public class Main {
+    public static void main(String[] args) {
+        int sum = addNumbers(5, 7); <span class="comment">// Call the method and store the result</span>
+        System.out.println("The sum is: " + sum); <span class="comment">// Prints "The sum is: 12"</span>
+    }
+
+    <span class="comment">// This method returns an int</span>
+    public static int addNumbers(int num1, int num2) {
+        int result = num1 + num2;
+        return result; <span class="comment">// Send the result back</span>
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module1.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Fundamentals
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module1.html">1</a></li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="java-module2.html">2</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module3.html">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module3.html">
+                                        Next: OOP Part 1<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

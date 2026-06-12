@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Next.js හැඳින්වීම - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ පළමු ඒකකය. Next.js යනු කුමක්ද, React වලට වඩා එහි ඇති වාසි, SSR, SSG, ISR වැනි ප්‍රධාන ලක්ෂණ සහ Next.js project එකක් ආරම්භ කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js introduction sinhala, what is next.js sinhala, next.js vs react sinhala, create-next-app, next.js project structure, next.js module 1 sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module1.html">
+    <meta property="og:title" content="Module 1: Next.js හැඳින්වීම | EgoTechWorld">
+    <meta property="og:description" content="Next.js සිංහල පාඨමාලාවේ පළමු ඒකකය. Next.js යනු කුමක්ද, එහි වාසි සහ project එකක් සකසන ආකාරය මුල සිට ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module1.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module1.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 1: Next.js හැඳින්වීම</h1>
+            <p class="lead my-3">Next.js ලෝකයට ඔබව සාදරයෙන් පිළිගනිමු! මෙම ඒකකයෙන් අපි Next.js හි මූලික සිද්ධාන්ත ආවරණය කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>1. Next.js යනු කුමක්ද සහ එය React වලට වඩා වෙනස් වන්නේ ඇයි?</h2>
+                <p>
+                    ඔබ දැනටමත් React ගැන දන්නවා ඇති. React කියන්නේ user interfaces (UI) හදන්න තියෙන 아주 ජනප්‍රිය JavaScript library එකක්. නමුත් React වලින් විතරක් සම්පූර්ණ, production-level වෙබ් යෙදුමක් හදනකොට අපිට routing, data fetching, සහ server-side rendering වගේ දේවල් වලට අමතර libraries ගොඩක් install කරලා configure කරන්න වෙනවා. මේ ක්‍රියාවලිය ටිකක් සංකීර්ණයි.
+                </p>
+                <p>
+                    <strong>Next.js</strong> කියන්නේ මේ ගැටලුවට පිළිතුරක්. එය <strong>React මත ගොඩනැගූ framework (රාමුවක්)</strong> එකක්. Next.js අපිට React වල සියලුම බලය ලබා දෙන අතරම, ඉහත සඳහන් කළ routing, data fetching, rendering වැනි දේවල් ඉතා පහසුවෙන් කරන්න අවශ්‍ය සියලුම මෙවලම් සහ ව්‍යුහය (structure) සපයනවා. සරලවම, Next.js මගින් React development එක වඩාත් පහසු, වේගවත් සහ කාර්යක්ෂම කරනවා.
+                </p>
+                <p>
+                    React සහ Next.js අතර ප්‍රධානම වෙනස තමයි <strong>pre-rendering</strong>. සාමාන්‍ය React app එකක් (Client-Side Rendered - CSR) browser එකේදී හිස් HTML පිටුවක් විදියට load වෙලා, ඊට පස්සේ JavaScript run වෙලා තමයි content එක පෙන්වන්නේ. නමුත් Next.js, පිටුව browser එකට එන්න කලින් server එකේදී HTML එක generate කරනවා (pre-render). මේ නිසා වෙබ් අඩවිය ඉතා වේගයෙන් load වෙනවා සහ SEO (Search Engine Optimization) වලට ඉතාමත් හිතකරයි.
+                </p>
+
+                <h2>2. Next.js හි ප්‍රධාන ලක්ෂණ (Key Features)</h2>
+                <p>
+                    Next.js හි සාර්ථකත්වයට හේතු වූ ප්‍රධාන ලක්ෂණ කිහිපයක් මෙන්න:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Server-Side Rendering (SSR):</strong> සෑම request එකකදීම server එකේදී පිටුව render කර HTML එක browser එකට එවනු ලබයි. dynamic සහ නිතර වෙනස් වන data ඇති පිටු සඳහා මෙය වඩාත් සුදුසුයි (උදා: user dashboard).
+                    </li>
+                    <li>
+                        <strong>Static Site Generation (SSG):</strong> App එක build කරන වෙලාවෙම (build time) පිටු HTML files විදියට generate කර තබයි. Request එකක් ආවම, ඒ generate කරපු file එක කෙලින්ම CDN එකකින් serve කරයි. Blog posts, marketing pages වැනි දේ සඳහා මෙය අතිශයින් වේගවත් ක්‍රමයකි.
+                    </li>
+                    <li>
+                        <strong>Incremental Static Regeneration (ISR):</strong> SSG සහ SSR වල එකතුවක්. Build time එකේදී පිටුව generate කර, නිශ්චිත කාලයකට පසු background එකෙන් දත්ත නැවත ලබාගෙන පිටුව යාවත්කාලීන කරයි. මේ නිසා වේගය සහ නැවුම් දත්ත (fresh data) යන දෙකම ලබාගත හැක.
+                    </li>
+                    <li>
+                        <strong>API Routes:</strong> `pages/api` directory එක ඇතුළත, ඔබට සම්පූර්ණ backend API එකක් නිර්මාණය කළ හැකිය. Database එකකට සම්බන්ධ වීම, user authentication හැසිරවීම වැනි දේට වෙනම backend server එකක් අවශ්‍ය නොවේ.
+                    </li>
+                </ul>
+
+                <h2>3. Next.js Project එකක් සකසා ගැනීම (Setting up)</h2>
+                <p>
+                    Next.js project එකක් ආරම්භ කිරීම ඉතාම පහසුයි. ඔබට අවශ්‍ය වන්නේ Node.js (version 18.17 හෝ ඊට වැඩි) ඔබේ පරිගණකයේ install කර තිබීම පමණයි.
+                </p>
+                <p>
+                    ඔබේ terminal (Command Prompt, PowerShell හෝ Terminal) එක open කර පහත command එක run කරන්න.
+                </p>
+                <div class="code-block">
+                    <pre><code>npx create-next-app@latest</code></pre>
+                </div>
+                <p class="mt-3">
+                    මෙම command එක run කළ පසු, project එක සකස් කිරීමට අවශ්‍ය ප්‍රශ්න කිහිපයක් ඔබෙන් අසනු ඇත:
+                </p>
+                <ul>
+                    <li><strong>What is your project named?</strong> (ඔබේ project එකේ නම, උදා: `my-first-next-app`)</li>
+                    <li><strong>Would you like to use TypeScript?</strong> (දැනට `No` තෝරන්න)</li>
+                    <li><strong>Would you like to use ESLint?</strong> (`Yes` තෝරන්න)</li>
+                    <li><strong>Would you like to use Tailwind CSS?</strong> (දැනට `No` තෝරන්න)</li>
+                    <li><strong>Would you like to use `src/` directory?</strong> (`No` තෝරන්න)</li>
+                    <li><strong>Would you like to use App Router?</strong> (`Yes` තෝරන්න - මෙය නවීනතම ක්‍රමයයි)</li>
+                    <li><strong>Would you like to customize the default import alias?</strong> (`No` තෝරන්න)</li>
+                </ul>
+                <p>
+                    Installation එක අවසන් වූ පසු, project directory එකට ගොස් development server එක start කරන්න.
+                </p>
+                <div class="code-block">
+                    <pre><code>cd my-first-next-app
+npm run dev</code></pre>
+                </div>
+                <p class="mt-3">
+                    දැන් ඔබේ web browser එක open කර <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> වෙත පිවිසෙන්න. ඔබට Next.js හි පිළිගැනීමේ පිටුව දැකගත හැකි වනු ඇත.
+                </p>
+
+                <h2>4. Project ව්‍යුහය පැහැදිලි කිරීම (Project Structure)</h2>
+                <p>
+                    `create-next-app` මගින් සෑදූ project එකේ folder සහ file ව්‍යුහය පහත පරිදි වේ:
+                </p>
+                <div class="code-block">
+                    <pre><code>my-first-next-app/
+├── app/
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.js       # ප්‍රධාන Layout එක
+│   └── page.js         # මුල් පිටුව (Homepage - /)
+├── node_modules/
+├── public/             # Images, fonts වැනි static assets සඳහා
+│   ├── next.svg
+│   └── vercel.svg
+├── .eslintrc.json
+├── .gitignore
+├── next.config.mjs
+├── package.json
+└── README.md
+</code></pre>
+                </div>
+                <ul>
+                    <li><strong>`app/` directory:</strong> මෙය තමයි Next.js 13+ හි ප්‍රධානම directory එක. අපේ app එකේ සියලුම pages, layouts, සහ components මෙහි තැන්පත් කරයි.</li>
+                    <li><strong>`app/layout.js`:</strong> මෙය app එකේ root layout එකයි. `<html>` සහ `<body>` tags මෙහි අඩංගු වන අතර, සියලුම pages මෙම layout එක තුළ render වේ.</li>
+                    <li><strong>`app/page.js`:</strong> මෙය අපේ වෙබ් අඩවියේ මුල් පිටුව (`/`) වේ.</li>
+                    <li><strong>`public/` directory:</strong> පින්තූර, fonts, වැනි static files මෙහි තැන්පත් කරයි.</li>
+                    <li><strong>`next.config.mjs`:</strong> Next.js project එකේ configuration file එක.</li>
+                </ul>
+
+                <h2>5. Hands-on: ඔබේ පළමු Next.js පිටුව සෑදීම</h2>
+                <p>
+                    දැන් අපි `app/page.js` file එක edit කර අපේ පළමු වෙනස්කම කරමු.
+                </p>
+                <p>
+                    VS Code හෝ ඔබ කැමති editor එකකින් `app/page.js` file එක open කර එහි ඇති සියලුම code ඉවත් කර පහත code එක ඇතුළත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>export default function Home() {
+  return (
+    &lt;main style={{ padding: '2rem', textAlign: 'center' }}&gt;
+      &lt;h1&gt;හෙලෝ, Next.js!&lt;/h1&gt;
+      &lt;p&gt;මෙය මගේ පළමු Next.js යෙදුමයි.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    File එක save කළ සැනින්, browser එකේ <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> පිටුව auto-refresh වී ඔබේ නව වෙනස්කම් දැකගත හැකිවනු ඇත. මෙය Next.js හි Fast Refresh නම් විශේෂාංගයයි.
+                </p>
+                <p>
+                    සුභ පැතුම්! ඔබ සාර්ථකව ඔබේ පළමු Next.js යෙදුම නිර්මාණය කර, එහි ව්‍යුහය зрозуміාගෙන, පළමු වෙනස්කම සිදු කර ඇත.
+                </p>
+
+                <div class="nav-buttons">
+                    <a href="index.html" class="btn btn-outline-secondary">&laquo; නැවත මුල් පිටුවට</a>
+                    <a href="module2.html" class="btn btn-primary">Module 2: Pages සහ Routing &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

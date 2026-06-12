@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Development (Node.js/Django) | මොඩියුලය 12</title>
+    <meta name="description" content="වෙබ් යෙදුමක තිරය පිටුපස ඇති බලගණය (Backend) ගොඩනගන ආකාරය ඉගෙන ගන්න. සේවාදායක-අන්තය (Server-side) යනු කුමක්ද, API ක්‍රියා කරන්නේ කෙසේද, සහ Node.js (JavaScript) සහ Django (Python) වැනි ප්‍රබල රාමු (frameworks) භාවිතා කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="backend development sinhala, what is backend, server-side programming, node.js sinhala, django sinhala, api sinhala, web server, express.js, backend ඉගෙනුම, බලගණය සංවර්ධනය">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .tech-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .tech-card h4 {
+            font-weight: 600;
+        }
+        .node-card { border-left: 5px solid #68a063; }
+        .django-card { border-left: 5px solid #092e20; }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 12: Backend Development (සේවාදායක-අන්තය සංවර්ධනය)</h1>
+            <p class="lead mb-0">වෙබ් යෙදුමේ මොළය සහ එන්ජිම නිර්මාණය කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>Backend යනු කුමක්ද?</h3>
+            <p>
+                පෙර මොඩියුලයේදී අපි පරිශීලකයා දකින සහ අන්තර්ක්‍රියා කරන Frontend (HTML, CSS, JS) පිළිබඳව ඉගෙන ගත්තෙමු. නමුත්, ඔබ login බොත්තමක් එබූ විට, ඔබගේ පරිශීලක නාමය සහ මුරපදය තහවුරු කරන්නේ කවුද? ඔබ භාණ්ඩයක් මිලදී ගත් විට, එම තොරතුරු දත්ත සමුදායේ ගබඩා කරන්නේ කොහේද? මෙම සියලු "තිරය පිටුපස" සිදුවන ක්‍රියාවලි හසුරුවන, පරිශීලකයාට නොපෙනෙන කොටස තමයි <strong>Backend</strong> හෙවත් <strong>සේවාදායක-අන්තය (Server-side)</strong> ලෙස හැඳින්වෙන්නේ.
+            </p>
+            <p>
+                මෙය ආපන ශාලාවකට උපමා කළ හැක:
+                <ul>
+                    <li><strong>Frontend:</strong> මෙය පාරිභෝගිකයා දකින, වේටර්වරයා සේවය කරන ආපන ශාලාවේ ඉදිරිපස කොටසයි.</li>
+                    <li><strong>Backend:</strong> මෙය පාරිභෝගිකයාට නොපෙනෙන මුළුතැන්ගෙයයි. වේටර්වරයා (Frontend) ගෙන එන ඇණවුම (request) භාරගෙන, අමුද්‍රව්‍ය (දත්ත සමුදායෙන් දත්ත) භාවිතා කර, ආහාරය (response) පිළියෙල කර නැවත වේටර්වරයාට ලබා දෙන්නේ මුළුතැන්ගෙය (Backend) විසිනි.</li>
+                </ul>
+            </p>
+
+            <h3>Backend එකේ ප්‍රධාන වගකීම්</h3>
+            <ul>
+                <li><strong>ව්‍යාපාරික තර්කනය (Business Logic):</strong> යෙදුමේ මූලික නීති සහ ක්‍රියාවලි ක්‍රියාත්මක කිරීම. (උදා: වට්ටමක් ගණනය කිරීම, පරිශීලක අවසර මට්ටම් පරීක්ෂා කිරීම).</li>
+                <li><strong>දත්ත සමුදා සන්නිවේදනය:</strong> දත්ත සමුදායට දත්ත එකතු කිරීම, ලබා ගැනීම, යාවත්කාලීන කිරීම සහ මැකීම වැනි සියලුම ක්‍රියාවලි සිදු කිරීම. Frontend එකට කිසිවිටෙකත් දත්ත සමුදාය සමග සෘජුව කතා කිරීමට ඉඩ නොදේ.</li>
+                <li><strong>API (Application Programming Interface):</strong> Frontend සහ Backend අතර සන්නිවේදනය සඳහා වන පාලම API ලෙස හැඳින්වේ. Frontend එක Backend එකෙන් දත්ත ඉල්ලන්නේ API calls හරහාය. බොහෝවිට මෙම දත්ත හුවමාරුව JSON ආකෘතියෙන් සිදුවේ.</li>
+                <li><strong>සත්‍යාපනය සහ බලය පැවරීම (Authentication & Authorization):</strong> පරිශීලකයෙකු පද්ධතියට ඇතුළු වීමට සුදුසුදැයි (Authentication) සහ ඇතුළු වූ පසු ඔවුන්ට කිරීමට අවසර ඇත්තේ කුමක්දැයි (Authorization) තීරණය කිරීම.</li>
+            </ul>
+
+            <h3>ජනප්‍රිය Backend තාක්ෂණයන්</h3>
+            <p>Backend එක නිර්මාණය කිරීමට විවිධ ක්‍රමලේඛන භාෂා සහ රාමු (Frameworks) භාවිතා කළ හැක. අපි ඒවායින් වඩාත් ජනප්‍රිය දෙකක් දෙස බලමු.</p>
+
+            <div class="tech-card node-card">
+                <h4>1. Node.js (Express.js සමග)</h4>
+                <p><strong>භාෂාව: JavaScript.</strong> Node.js හි ඇති විප්ලවීයම දෙය නම්, සාමාන්‍යයෙන් බ්‍රවුසරය තුළ පමණක් ක්‍රියාත්මක වූ JavaScript, සේවාදායකයේ (server) ක්‍රියාත්මක කිරීමට හැකියාව ලබා දීමයි. එමගින්, එකම භාෂාව (JavaScript) භාවිතා කර සම්පූර්ණ වෙබ් යෙදුමම (Full Stack) නිර්මාණය කිරීමට සංවර්ධකයන්ට අවස්ථාව ලැබේ.</p>
+                <p><strong>Express.js</strong> යනු Node.js මත වෙබ් යෙදුම් සහ APIs නිර්මාණය කිරීම ඉතා පහසු කරන, සැහැල්ලු සහ නම්‍යශීලී රාමුවකි (framework).</p>
+                <strong>සුදුසු වන්නේ:</strong> Real-time applications (chat apps), Single-Page Applications (SPAs), සහ අධික data streaming අවශ්‍ය වන යෙදුම් සඳහා.
+            </div>
+
+            <div class="tech-card django-card">
+                <h4>2. Django</h4>
+                <p><strong>භාෂාව: Python.</strong> Django යනු "batteries-included" දර්ශනය මත ගොඩනැගුණු, ඉහළ මට්ටමේ (high-level) රාමුවකි. මෙහි තේරුම නම්, වෙබ් යෙදුමකට අවශ්‍ය වන බොහෝ දේ (උදා: admin panel, database object-relational mapper (ORM), ආරක්ෂක විධිවිධාන) Django මගින්ම සූදානම් කර තිබීමයි. එමගින් ඉතා වේගයෙන් සංකීර්ණ යෙදුම් නිර්මාණය කිරීමට හැකි වේ.</p>
+                <strong>සුදුසු වන්නේ:</strong> දත්ත-ප්‍රමුඛ (data-driven) වෙබ් අඩවි, Content Management Systems (CMS), සහ විද්‍යාත්මක යෙදුම් සඳහා.
+            </div>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                Backend යනු පරිශීලකයාට නොපෙනුනත්, ඕනෑම අර්ථවත් වෙබ් යෙදුමක හදවතයි. එය දත්ත කළමනාකරණය කරමින්, ආරක්ෂාව තහවුරු කරමින්, සහ Frontend එකට අවශ්‍ය සේවාවන් ලබා දෙමින් යෙදුම පණගන්වයි.
+            </p>
+            <p>
+                දැන් අපි Backend එක මගින් API හරහා දත්ත ලබා දෙන ආකාරය දන්නා නිසා, ඊළඟට අප ඉගෙන ගත යුත්තේ එම දත්ත භාවිතා කර, ඉතා සංකීර්ණ සහ ගතික (dynamic) පරිශීලක අතුරුමුහුණත් (User Interfaces) නිර්මාණය කරන ආකාරයයි. ඒ සඳහා, සරල JavaScript වලින් ඔබ්බට ගොස්, ඊළඟ මොඩියුලයෙන් අපි <strong>"Frontend Development (React/Angular)"</strong> වැනි ප්‍රබල රාමු පිළිබඳව අධ්‍යයනය කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

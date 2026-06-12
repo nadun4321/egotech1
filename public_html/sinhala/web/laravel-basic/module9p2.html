@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 9: Controller එකෙන් View එකට දත්ත යැවීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .code-box {
+            background-color: #212529; /* Black background */
+            color: #f8f9fa;           /* White text */
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+        }
+        .card-header h4 {
+            margin-bottom: 0;
+        }
+        .flow-diagram {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        .flow-diagram img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <header class="pb-3 mb-4 border-bottom">
+            <h1 class="display-6">🔄 පාඩම් මාලාව 9: Controller එකෙන් View එකට දත්ත යැවීම</h1>
+        </header>
+
+        <main>
+            <p class="lead">පෙර පාඩමේදී අපි Form එකෙන් දත්ත ලබාගෙන Database එකේ ගබඩා කළා. නමුත් පරිශීලකයාට තමන් ඇතුළත් කළ දත්ත බලාගන්නවත්, එය සාර්ථකව ඇතුළත් වුණාද කියා දැනගන්නවත් ක්‍රමයක් තිබුණේ නැහැ. මෙම පාඩමේදී අපි ඒ ගැටලු විසඳමු.</p>
+            <p><strong>අද ඉලක්ක:</strong></p>
+            <ul>
+                <li>Database එකේ ඇති සියලුම නම් (greetings) ලබාගෙන Form එකට පහළින් පෙන්වීම.</li>
+                <li>නමක් සාර්ථකව ඇතුළත් කළ පසු "Success" පණිවිඩයක් පෙන්වීම.</li>
+            </ul>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>🏗️ ගොනු ව්‍යුහය සහ දත්ත ගමන් කරන ආකාරය (MVC Flow)</h4>
+                </div>
+                <div class="card-body">
+                    <p>පරිශීලකයා Form එක පුරවා Submit කළ විට, දත්ත අපගේ Laravel යෙදුම හරහා ගමන් කරන ආකාරය සහ ඒ සඳහා සම්බන්ධ වන ප්‍රධාන ගොනු මෙන්න:</p>
+
+                    <div class="code-box mb-3" style="font-size: 0.9rem;">
+hello-app/
+├── 📁 app/
+│   └── 📁 Models/
+│       └── 📜 <strong>Greeting.php</strong>            &lt;-- (Database සමඟ සබඳතා)
+│   └── 📁 Http/
+│       └── 📁 Controllers/
+│           └── 📜 <strong>GreetingController.php</strong>  &lt;-- (ඉල්ලීම් පාලනය)
+├── 📁 database/
+│   └── 📁 migrations/
+│       └── 📜 ..._create_greetings_table.php  &lt;-- (Database ව්‍යුහය)
+├── 📁 resources/
+│   └── 📁 views/
+│       └── 📜 <strong>greeting.blade.php</strong>      &lt;-- (පරිශීලකයා දකින HTML)
+└── 📁 routes/
+    └── 📜 <strong>web.php</strong>                   &lt;-- (URL මාර්ග)
+                    </div>
+
+                    <p>දත්ත ගමන් කරන ප්‍රධාන පියවර මෙසේ සරලව තේරුම් ගත හැක:</p>
+                    <ol>
+                        <li><strong>පරිශීලකයා (Browser):</strong> <code>greeting.blade.php</code> හි ඇති Form එක දකී. නමක් ඇතුළත් කර Submit කරයි.</li>
+                        <li><strong>Route (<code>routes/web.php</code>):</strong> Form එකෙන් එන Request එක (උදා: <code>/greet</code> වෙත POST request එකක්) භාරගෙන, එය <code>GreetingController</code> හි <code>store()</code> function එකට යොමු කරයි.</li>
+                        <li><strong>Controller (<code>GreetingController.php</code>):</strong> 
+                            <ul>
+                                <li>Request එක භාරගනී.</li>
+                                <li><code>Greeting</code> **Model** එක භාවිතා කර, Database එකේ `greetings` වගුවට දත්ත ඇතුළත් කරයි.</li>
+                                <li>සාර්ථක පණිවිඩයක් (success message) සමඟ නැවත මුල් පිටුවටම යොමු කරයි.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Route (නැවතත්):</strong> Redirect වූ Request එක (<code>/</code> වෙත GET request එකක්) භාරගෙන, එය <code>GreetingController</code> හි <code>show()</code> function එකට යොමු කරයි.</li>
+                        <li><strong>Controller (නැවතත්):</strong>
+                            <ul>
+                                <li><code>Greeting</code> **Model** එක භාවිතා කර, database එකේ ඇති සියලුම නම් ලබාගනී.</li>
+                                <li>ලබාගත් නම් සහ තිබේ නම් success message එකක් සමඟ <code>greeting.blade.php</code> **View** එකට යවයි.</li>
+                            </ul>
+                        </li>
+                        <li><strong>View (<code>greeting.blade.php</code>):</strong> Controller එකෙන් එවන දත්ත (නම් ලැයිස්තුව සහ success message) භාවිතා කර HTML පිටුව සකස් කර Browser එකට යවයි.</li>
+                        <li><strong>පරිශීලකයා (Browser):</strong> යාවත්කාලීන වූ පිටුව දකී (සාර්ථක පණිවිඩය සහ අලුත් නම ඇතුළත් වූ නම් ලැයිස්තුව).</li>
+                    </ol>
+
+                    <h5 class="mt-4">දත්ත ගමන් කරන ආකාරය පිළිබඳ රූප සටහනක්:</h5>
+                    <div class="flow-diagram">
+                        <p><strong>Laravel MVC Data Flow (පරිශීලකයා දත්ත ඇතුළත් කිරීම)</strong></p>
+                        <img src="https://via.placeholder.com/600x300?text=Laravel+MVC+Data+Flow+Diagram" alt="Laravel MVC Data Flow Diagram">
+                        <p class="small text-muted mt-3">Browser ➡️ Route ➡️ Controller ➡️ Model (Database) ➡️ Controller ➡️ View ➡️ Browser</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>පියවර 1: Controller එකෙන් දත්ත ලබාගෙන View එකට යැවීම</h4>
+                </div>
+                <div class="card-body">
+                    <p>පළමුව, <code>GreetingController</code> එකේ <code>show()</code> function එක වෙනස් කර, `Greeting` Model එක හරහා සියලුම දත්ත ලබාගෙන එය view එකට යවමු.</p>
+                    <p><code>app/Http/Controllers/GreetingController.php</code> ගොනුව විවෘත කර <code>show()</code> function එක පහත පරිදි සකසන්න.</p>
+<pre class="code-box"><code>// GreetingController.php
+
+public function show()
+{
+    // 1. Greeting model එක භාවිතා කර database එකේ ඇති සියලුම records ලබාගන්න.
+    $allGreetings = Greeting::all();
+
+    // 2. එම දත්ත 'greetings' යන නමින් view එකට යවන්න.
+    return view('greeting', ['greetings' => $allGreetings]);
+}
+</code></pre>
+                    <p class="mt-2">මෙහිදී, <code>Greeting::all()</code> මගින් `greetings` වගුවේ ඇති සියලුම දත්ත `$allGreetings` නම් විචල්‍යයට (variable) ලැබේ. පසුව එය associative array එකක් ලෙස <code>view()</code> function එක හරහා යවනු ලැබේ.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>පියවර 2: View එකේ දත්ත පෙන්වීම (Blade Loop)</h4>
+                </div>
+                <div class="card-body">
+                    <p>දැන් Controller එකෙන් එවන <code>$greetings</code> විචල්‍යය අපේ View එකේදී භාවිතා කළ හැකියි. අපි Blade <code>@foreach</code> loop එකක් භාවිතා කර එම නම් ලැයිස්තුවක් ලෙස පෙන්වමු.</p>
+                    <p><code>resources/views/greeting.blade.php</code> ගොනුව විවෘත කර, <code>&lt;/form&gt;</code> tag එකට පසුව පහත කේත කොටස ඇතුළත් කරන්න.</p>
+<pre class="code-box"><code>&lt;!-- ... form එක අවසන් වන තැන ... --&gt;
+&lt;/form&gt;
+
+&lt;hr&gt;
+
+&lt;!-- Database එකේ ඇති නම් මෙතන පෙන්වයි --&gt;
+&lt;h4 class="mt-4"&gt;ඇතුළත් කළ නම් ලැයිස්තුව&lt;/h4&gt;
+
+@if ($greetings->count() > 0)
+    &lt;ul class="list-group"&gt;
+        @foreach ($greetings as $greeting)
+            &lt;li class="list-group-item"&gt;{{ $greeting->name }}&lt;/li&gt;
+        @endforeach
+    &lt;/ul&gt;
+@else
+    &lt;p&gt;තවමත් කිසිදු නමක් ඇතුළත් කර නොමැත.&lt;/p&gt;
+@endif
+</code></pre>
+                     <p class="mt-2">මෙහි <code>@if ($greetings->count() > 0)</code> මගින් දත්ත තිබේ දැයි පරීක්ෂා කරයි. <code>@foreach</code> මගින් එක් එක් දත්තය `li` tag එකක් තුල පෙන්වයි. <code>{{ $greeting->name }}</code> මගින් XSS حملات වලින් ආරක්ෂා වෙමින් දත්තය display කරයි.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>පියවර 3: සාර්ථක පණිවිඩයක් (Success Message) එක් කිරීම</h4>
+                </div>
+                <div class="card-body">
+                    <p>පරිශීලකයෙකු නමක් ඇතුළත් කළ පසු, එය සාර්ථක බව දැන්වීමට අපි "session flash message" එකක් භාවිතා කරමු.</p>
+                    <p><b>1. Controller එක වෙනස් කිරීම:</b><br><code>GreetingController.php</code> හි <code>store()</code> function එකේ `redirect` කරන පේළිය මෙසේ වෙනස් කරන්න.</p>
+<pre class="code-box"><code>// GreetingController.php -> store() function
+
+public function store(Request $request)
+{
+    // ... Validation සහ Create කේතය ...
+
+    // 'success' නමින් session message එකක් සමඟ redirect කරන්න.
+    return redirect('/')->with('success', 'ඔබගේ නම සාර්ථකව ඇතුළත් විය!');
+}
+</code></pre>
+                    <p class="mt-3"><b>2. View එක වෙනස් කිරීම:</b><br>දැන් එම පණිවිඩය පෙන්වීමට <code>greeting.blade.php</code> ගොනුවේ, <code>&lt;form&gt;</code> tag එකට ඉහළින් පහත කේතය එක් කරන්න.</p>
+<pre class="code-box"><code>&lt;!-- greeting.blade.php --&gt;
+&lt;div class="card-body"&gt;
+
+    @if (session('success'))
+        &lt;div class="alert alert-success"&gt;
+            {{ session('success') }}
+        &lt;/div&gt;
+    @endif
+
+    &lt;form action="/greet" method="POST"&gt;
+        @csrf
+        &lt;!-- ... form එකේ ඉතිරිය ... --&gt;
+</code></pre>
+                </div>
+            </div>
+
+            <div class="card bg-light border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">🚀 නැවත ක්‍රියාත්මක කර බලමු!</h5>
+                    <p class="card-text">දැන් <code>php artisan serve</code> ක්‍රියාත්මක කර ඔබගේ යෙදුම refresh කරන්න. ඔබ අලුතින් නමක් ඇතුළත් කළ විට, ඔබට සාර්ථක පණිවිඩයක් පෙනෙනු ඇති අතර, එම නම පහළින් ඇති ලැයිස්තුවටද එක්වනු ඇත.</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+                <a href="module8.html" class="btn btn-secondary">❮ පෙර පාඩම</a>
+                <a href="#" class="btn btn-primary disabled">ඊළඟ පාඩම වෙත යන්න ❯</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

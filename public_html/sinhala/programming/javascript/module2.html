@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 2 of the JavaScript in Sinhala course. Learn about JavaScript variables (var, let, const) and basic data types like strings, numbers, and booleans.">
+    <meta name="keywords" content="JavaScript Variables Sinhala, JavaScript Data Types, let const var, string number boolean, learn JavaScript, ego-techworld">
+    <title>Module 2: JS Basics (Variables & Data Types) - JS Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6c757d; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 2 – JavaScript Basics</h1>
+            <p class="mb-0">Variables (විචල්‍ය) සහ Data Types (දත්ත වර්ග)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <section>
+                <h2 class="mb-3">1. Variables යනු කුමක්ද? (What are Variables?)</h2>
+                <p>Variables යනු දත්ත ගබඩා කර තබා ගැනීමට භාවිතා කරන containers (බහාලුම්) වැනිය. අපට අවශ්‍ය විටක මෙම දත්ත ලබා ගැනීමට සහ වෙනස් කිරීමට පුළුවන. JavaScript වල variables නිර්මාණය කිරීමට ප්‍රධාන ක්‍රම 3ක් ඇත:</p>
+                <ul>
+                    <li><code>var</code>: පැරණි ක්‍රමයයි. දැන් බහුලව භාවිතා නොවේ.</li>
+                    <li><code>let</code>: අගය පසුව වෙනස් කළ හැකි variables සඳහා භාවිතා කරයි.</li>
+                    <li><code>const</code>: අගය වෙනස් කළ නොහැකි (නියත) variables සඳහා භාවිතා කරයි.</li>
+                </ul>
+                <p>හොඳම පුරුද්දක් ලෙස, වෙනස් නොවන අගයන් සඳහා <code>const</code> ද, වෙනස් විය හැකි අගයන් සඳහා <code>let</code> ද භාවිතා කරන්න.</p>
+                <pre><code class="language-js">// 'let' භාවිතා කිරීම (Value can be changed)
+let age = 25;
+age = 26; // This is valid
+
+// 'const' භාවිතා කිරීම (Value cannot be changed)
+const birthYear = 1998;
+// birthYear = 1999; // This will cause an error!
+
+// 'var' (Old way, avoid if possible)
+var name = "Nimal";</code></pre>
+            </section>
+
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">2. JavaScript Data Types (දත්ත වර්ග)</h2>
+                <p>JavaScript වල විවිධ දත්ත වර්ග ඇත. මෙන්න ප්‍රධාන ඒවා:</p>
+                
+                <h4 class="mt-4">String</h4>
+                <p>අක්ෂර හෝ වචන (Text). උද්ධෘත ලකුණු (quotes) තුළ ලියනු ලැබේ.</p>
+                <pre><code class="language-js">let greeting = "Hello, World!";
+let studentName = 'Kamala';</code></pre>
+
+                <h4 class="mt-4">Number</h4>
+                <p>සංඛ්‍යා. දශම සහිත හෝ රහිත විය හැකිය.</p>
+                <pre><code class="language-js">let score = 100;
+let price = 49.99;</code></pre>
+                
+                <h4 class="mt-4">Boolean</h4>
+                <p>සත්‍ය (true) හෝ අසත්‍ය (false) යන අගයන් දෙක පමණක් ගනී.</p>
+                <pre><code class="language-js">let isStudent = true;
+let isFinished = false;</code></pre>
+
+                <h4 class="mt-4">Null</h4>
+                <p>"කිසිදු අගයක් නැත" යන්න නියෝජනය කරයි. එය හිතාමතාම හිස් කළ අගයකි.</p>
+                <pre><code class="language-js">let car = null;</code></pre>
+
+                <h4 class="mt-4">Undefined</h4>
+                <p>Variable එකක් නිර්මාණය කර, එයට කිසිදු අගයක් ලබා දී නැති විට එය <code>undefined</code> වේ.</p>
+                <pre><code class="language-js">let address;
+// 'address' is currently undefined</code></pre>
+                <div class="alert alert-info mt-3">
+                    <strong><code>console.log()</code>:</strong> JavaScript කේතයේ ප්‍රතිඵල බැලීමට <code>console.log()</code> යනු ඉතා ප්‍රයෝජනවත් මෙවලමකි. Browser එකේ Developer Tools (F12) විවෘත කර Console tab එක බලන්න.
+                </div>
+                 <pre><code class="language-html">&lt;script&gt;
+    let myName = "Saman";
+    let myAge = 18;
+    console.log(myName); // Console එකේ "Saman" ලෙස පෙන්වයි
+    console.log(myAge);  // Console එකේ 18 ලෙස පෙන්වයි
+&lt;/script&gt;</code></pre>
+            </section>
+
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module1.html" class="btn btn-secondary">← Previous Module</a>
+                <a href="module3.html" class="btn btn-primary">Next Module: Operators →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

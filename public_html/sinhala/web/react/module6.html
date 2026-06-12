@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Counter App එක නිර්මාණය කිරීම | React.js සිංහල පාඨමාලාව</title>
+    <meta name="description" content="React state සහ events පිළිබඳව ඉගෙනගත් දේ එකට එකතු කර, සම්පූර්ණ, ක්‍රියාකාරී counter app එකක් පියවරෙන් පියවර නිර්මාණය කරන ආකාරය බලමු.">
+    <meta name="keywords" content="React Sinhala, React project, simple react app, counter app, useState onClick, EgoTechWorld">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f9; 
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .navbar-brand { font-weight: bold; }
+        .module-header {
+            background-color: #ffffff;
+            border-left: 5px solid #007bff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card {
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: #0056b3;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 1em;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.95em;
+            line-height: 1.4;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        }
+        pre.folder-structure {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        .alert-primary { background-color: #eaf6ff; border-left: 5px solid #007bff; }
+        .progress-bar { background-color: #28a745; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-code-slash"></i>React.js පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Module 6 – Counter App එක පියවරෙන් පියවර</li>
+            </ol>
+        </nav>
+
+        <div class="module-header">
+            <h2 class="mb-3">Module 6 – Counter App එක පියවරෙන් පියවර ගොඩනගමු</h2>
+            <p class="lead text-muted mb-0">සුභ පැතුම්! ඔබ React හි මූලිකම කොටස් ඉගෙනගෙන අවසන්. දැන් අපි ඒ සියල්ල එකට එකතු කර, අපගේ පළමු සම්පූර්ණ යෙදුම සරල පියවර වලින් ගොඩනගමු.</p>
+        </div>
+
+        <div class="progress mb-4" style="height: 25px;">
+            <div class="progress-bar" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">60% සම්පූර්ණයි</div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">📂 වත්මන් Folder ව්‍යුහය</div>
+            <div class="card-body">
+                <p>මෙම module එකේදී, අපි ප්‍රධාන වශයෙන් <code>App.jsx</code> file එක සමඟ වැඩ කරමු. ඔබගේ project folder ව්‍යුහය මේ වන විට මෙසේ දිස්විය යුතුය:</p>
+                <pre class="folder-structure"><code>/src
+├── /components
+│   └── Header.jsx
+├── App.css
+├── App.jsx          &lt;-- අපි සියලුම කේතය යොදන්නේ මෙතන
+├── index.css
+└── main.jsx
+</code></pre>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">1. අපගේ ඉලක්කය</div>
+            <div class="card-body">අපගේ ඉලක්කය සරලයි: count අගයක් පෙන්වන, සහ button එකක් click කළ විට එම අගය 1කින් වැඩි කරන app එකක් සෑදීම.</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">2. මූලික අමුද්‍රව්‍ය තුන</div>
+            <div class="card-body">මෙම app එක සෑදීමට අපට පෙර modules වලින් ඉගෙනගත් කරුණු 3ක් අවශ්‍ය වේ:
+                <ul>
+                    <li><strong>Components:</strong> අපගේ යෙදුමේ UI ව්‍යුහය සෑදීමට (`App.jsx`).</li>
+                    <li><strong>State:</strong> count අගය "මතක තබා ගැනීමට" (`useState`).</li>
+                    <li><strong>Events:</strong> button click එකට "ප්‍රතිචාර දැක්වීමට" (`onClick`).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">3. App Component එකේ සැකිල්ල සකස් කිරීම</div>
+            <div class="card-body">පළමුව, <code>App.jsx</code> file එකේ ඇති සියලුම default කේතය ඉවත් කර, මෙම සරල සැකිල්ල (template) යොදන්න.
+                <pre><code>import './App.css';
+import Header from './components/Header.jsx'; // Don't forget to import the Header
+
+function App() {
+  // අපේ state සහ functions මෙතනට එනවා
+
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;main&gt;
+        {/* අපේ UI එක මෙතනට එනවා */}
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">4. මතකය එක් කිරීම (Adding State)</div>
+            <div class="card-body">දැන්, count අගය මතක තබා ගැනීමට state variable එකක් සාදමු.
+                <ol>
+                    <li><code>useState</code> hook එක React වෙතින් import කරන්න.</li>
+                    <li><code>App</code> function එක තුළ, <code>useState</code> call කර <code>count</code> සහ <code>setCount</code> සාදාගන්න.</li>
+                </ol>
+                <pre><code>import { useState } from 'react'; // Step 1
+import './App.css';
+import Header from './components/Header.jsx';
+
+function App() {
+  const [count, setCount] = useState(0); // Step 2
+
+  return (
+    //...
+  );
+}
+
+export default App;
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">5. UI එක ගොඩනැගීම (Building the UI)</div>
+            <div class="card-body"><code>return</code> statement එක තුළ, අපට අවශ්‍ය UI එක JSX භාවිතයෙන් ලියමු. <code>{count}</code> මගින් state අගය පෙන්වන බව සලකන්න.
+                <pre><code>return (
+  &lt;&gt;
+    &lt;Header /&gt;
+    &lt;main style={{ padding: '30px', textAlign: 'center' }}&gt;
+      &lt;h2&gt;React Counter App&lt;/h2&gt;
+      &lt;p style={{ fontSize: '3rem', fontWeight: 'bold' }}&gt;
+        {count}
+      &lt;/p&gt;
+      &lt;button&gt;+ Add&lt;/button&gt;
+    &lt;/main&gt;
+  &lt;/&gt;
+);</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">6. Button එකට ක්‍රියාකාරීත්වය ලබා දීම</div>
+            <div class="card-body">දැන් button එක click කළ විට state එක update කළ යුතුය. ඒ සඳහා අපි <code>onClick</code> event එක භාවිතා කරමු.
+                <pre><code>&lt;button onClick={ ... }&gt;+ Add&lt;/button&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">7. Event Handler Function එක නිර්මාණය</div>
+            <div class="card-body"><code>onClick</code> එකට ලබා දීමට function එකක් අවශ්‍යයි. මෙම function එක, <code>setCount</code> call කර, පවතින <code>count</code> අගයට 1ක් එකතු කරයි.
+                <pre><code>function handleAdd() {
+  setCount(count + 1);
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">8. සියල්ල එකට සම්බන්ධ කිරීම</div>
+            <div class="card-body">දැන්, අප සෑදූ <code>handleAdd</code> function එක, button එකේ <code>onClick</code> event එකට ලබා දෙමු.
+                <pre><code>// ... inside the App component
+function handleAdd() {
+  setCount(count + 1);
+}
+
+return (
+  &lt;main style={{ padding: '30px', textAlign: 'center' }}&gt;
+    {/* ... other elements */}
+    &lt;button onClick={handleAdd}&gt;+ Add&lt;/button&gt;
+  &lt;/main&gt;
+);</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">9. සරල ක්‍රමය: Inline Function</div>
+            <div class="card-body">වෙනම function එකක් නිර්මාණය කරනවා වෙනුවට, සරල ක්‍රියාවන් සඳහා <code>onClick</code> එක තුළම arrow function එකක් ලිවීම ඉතා සුලභ වේ.
+                <div class="alert alert-primary">මෙය ඉහත 7 සහ 8 පියවර දෙකම එකට කරන කෙටි ක්‍රමයකි.</div>
+                <pre><code>&lt;button onClick={() =&gt; setCount(count + 1)}&gt;+ Add&lt;/button&gt;</code></pre>
+            </div>
+        </div>
+        
+        <div class="card border-success border-2">
+            <div class="card-header bg-success text-white">10. අවසන් කේතය සහ ඔබගේ කාර්යය</div>
+            <div class="card-body">
+                <p>සියලුම පියවර එකතු කළ විට, අපගේ <code>App.jsx</code> file එක මෙසේ දිස්වේ. මෙම කේතය ඔබගේ file එකට copy කරගන්න.</p>
+                <pre><code>import { useState } from 'react';
+import Header from './components/Header.jsx';
+import './App.css';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;main style={{ padding: '30px', textAlign: 'center' }}&gt;
+        &lt;h2 style={{ marginBottom: '20px' }}&gt;React Counter App&lt;/h2&gt;
+        &lt;p style={{ fontSize: '3rem', fontWeight: 'bold', color: '#007bff' }}&gt;
+          {count}
+        &lt;/p&gt;
+        &lt;button 
+          onClick={() =&gt; setCount(count + 1)} 
+          style={{ 
+            padding: '12px 25px', 
+            fontSize: '1.2rem',
+            cursor: 'pointer',
+            backgroundColor: '#007bff',
+            color: 'white',
+            border: 'none',
+            borderRadius: '5px'
+          }}
+        &gt;
+          + Add
+        &lt;/button&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;
+</code></pre>
+                <hr>
+                <p><strong>ඔබගේ කුඩා කාර්යය:</strong> Browser එකට ගොස් "+ Add" button එක click කරන්න. Count අගය වැඩි වෙනවාද? මෙම ක්‍රියාවලිය පිටුපස අප ඉගෙනගත් සියලුම පියවර ක්‍රියාත්මක වන ආකාරය මෙනෙහි කරන්න. ඔබ දැන් React හි මූලිකම building block එක සාර්ථකව නිර්මාණය කර ඇත!</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module5.html" class="btn btn-secondary btn-lg"><i class="bi bi-arrow-left-circle-fill me-2"></i> පෙර කොටස</a>
+            <a href="module7.html" class="btn btn-primary btn-lg">ඊළඟ කොටස: නව Features <i class="bi bi-arrow-right-circle-fill ms-2"></i></a>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com - සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

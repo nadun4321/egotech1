@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2 - Bootstrap + HTML Integration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+        
+        /* CHANGE: Removed default code styles; Prism will handle this now. */
+        .sinhala-note {
+            background-color: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        /* Optional: Ensure pre-tags with Prism have the correct styling */
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 2: Bootstrap + HTML Integration</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>1. Add Bootstrap 5 for Frontend Design</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Bootstrap යනු අපගේ වෙබ් අඩවියට අලංකාර පෙනුමක් ලබා දීමට භාවිතා කරන CSS framework එකකි. අපි මුලින්ම ප්‍රධාන layout file එකක් සාදා එයට Bootstrap එකතු කරමු.
+            </p>
+            <p>
+                <code>resources/views/</code> ෆෝල්ඩරය තුල <code>layouts</code> නමින් නව ෆෝල්ඩරයක් සාදන්න. ඒ තුල <code>app.blade.php</code> නමින් file එකක් සාදන්න.
+            </p>
+            <p><strong>File:</strong> <code>resources/views/layouts/app.blade.php</code></p>
+            <pre><code class="language-markup">
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;POS System&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;!-- Content will go here --&gt;
+        @yield('content')
+    &lt;/div&gt;
+
+    &lt;!-- Bootstrap JS --&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>2. Create Basic Layout with Navigation Bar</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                දැන් අපි navigation bar එකක් එකතු කරමු. Code එක organize කරගැනීම සඳහා, navigation bar එක වෙනම file එකක තබමු. <code>resources/views/layouts/</code> තුල <code>navigation.blade.php</code> නමින් file එකක් සාදන්න.
+            </p>
+            <p><strong>File:</strong> <code>resources/views/layouts/navigation.blade.php</code></p>
+            <pre><code class="language-markup">
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark bg-dark mb-4&quot;&gt;
+  &lt;div class=&quot;container-fluid&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;POS System&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#navbarNav&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;navbarNav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;
+          &lt;a class=&quot;nav-link active&quot; href=&quot;#&quot;&gt;Dashboard&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;
+          &lt;a class=&quot;nav-link&quot; href=&quot;#&quot;&gt;Products&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;
+          &lt;a class=&quot;nav-link&quot; href=&quot;#&quot;&gt;Sales&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+            </code></pre>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>3. Dashboard Page & Blade Templates Usage</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Navigation bar එක අපේ ප්‍රධාන layout එකට එකතු කිරීමට <code>@include</code> භාවිතා කරමු. <code>app.blade.php</code> file එක update කරන්න.
+            </p>
+            <p><strong>File:</strong> <code>resources/views/layouts/app.blade.php</code> (Updated)</p>
+            <pre><code class="language-php">
+...
+&lt;body&gt;
+    @include('layouts.navigation')
+
+    &lt;main class=&quot;container&quot;&gt;
+        @yield('content')
+    &lt;/main&gt;
+
+    &lt;!-- Bootstrap JS --&gt;
+...
+            </code></pre>
+            
+            <p class="mt-4">
+                දැන් අපි dashboard page එකක් නිර්මාණය කරමු. <code>resources/views/</code> තුල <code>dashboard.blade.php</code> නමින් නව file එකක් සාදන්න.
+            </p>
+            <p><strong>File:</strong> <code>resources/views/dashboard.blade.php</code></p>
+            <pre><code class="language-php">
+@extends('layouts.app')
+
+@section('content')
+    &lt;h1&gt;Welcome to the Dashboard&lt;/h1&gt;
+    &lt;p&gt;This is the main page of our POS System.&lt;/p&gt;
+@endsection
+            </code></pre>
+
+            <p class="mt-4">
+                අවසාන වශයෙන්, මෙම view එක පෙන්වීමට route එකක් සකස් කරමු. <code>routes/web.php</code> file එක විවෘත කර default route එක වෙනස් කරන්න.
+            </p>
+            <p><strong>File:</strong> <code>routes/web.php</code></p>
+            <pre><code class="language-php">
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('dashboard');
+});
+            </code></pre>
+            <p>දැන් <code>http://127.0.0.1:8000</code> වෙත ගිය විට, navigation bar එක සහිත dashboard page එක පෙනෙනු ඇත.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>4. Sinhala Explanation: Reusing Layouts</h4>
+        </div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Layouts නැවත භාවිතා කිරීම (<code>@extends</code>, <code>@yield</code>, <code>@include</code>)</h5>
+                <p>
+                    වෙබ් අඩවියක ඇති හැම page එකකම navigation bar, footer වැනි කොටස් පොදුවේ දක්නට ලැබේ. හැම page එකක් සඳහාම මේවා නැවත නැවත code කරනවා වෙනුවට, අපට පොදු template එකක් (layout) සාදා එය නැවත භාවිතා කළ හැක. Laravel Blade මගින් මෙය ඉතා පහසු කරයි.
+                </p>
+                <ul>
+                    <li>
+                        <strong><code>@extends('layouts.app')</code>:</strong>
+                        මෙයින් කියවෙන්නේ, "මෙම file එක <code>layouts.app</code> කියන layout එකේ කොටසක්" කියාය. එම layout එකේ ඇති සියලුම HTML, CSS මෙයටත් උරුම වේ.
+                    </li>
+                    <li>
+                        <strong><code>@yield('content')</code>:</strong>
+                        මෙය layout file එකේ තබන හිස්තැනක් (placeholder) වැනිය. <code>@extends</code> කරන file එකේ, මෙම නම (<code>'content'</code>) සහිතව <code>@section</code> එකක් තුල ලියන code එක මෙම හිස්තැනට ඇතුලත් වේ.
+                    </li>
+                    <li>
+                        <strong><code>@include('layouts.navigation')</code>:</strong>
+                        මෙයින් කරන්නේ වෙනත් file එකක (<code>navigation.blade.php</code>) ඇති code එක ඒ අයුරින්ම මෙම ස්ථානයට ඇතුලත් කිරීමයි. මෙය code එක කුඩා කොටස් වලට කඩා, සංවිධානය කිරීමට උපකාරී වේ.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module1.html" class="btn btn-secondary">&larr; Previous: Module 1</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 3 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

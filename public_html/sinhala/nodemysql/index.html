@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <!-- 
+    ===================================================================
+    Node.js, Express, සහ MySQL භාවිතයෙන් E-Learning වෙබ් අඩවියක් නිර්මාණය කිරීම
+    Tutorial for Creating an E-Learning Website using Node.js & MySQL
+    ===================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO (Search Engine Optimization) Tags -->
+    <title>Node.js සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)</title>
+    <meta name="description" content="Node.js, Express.js, MySQL, සහ Bootstrap භාවිතයෙන් ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="nodejs tutorial sinhala, expressjs sinhala, mysql sinhala, web development sinhala, e-learning website nodejs, student dashboard nodejs, ගුරු උපකරණ පුවරුව, ශිෂ්‍ය උපකරණ පුවරුව, වෙබ් නිර්මාණය සිංහල">
+    <meta name="author" content="Gemini AI">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Node.js සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta property="og:description" content="Node.js, Express.js, සහ MySQL භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://placehold.co/1200x630/44883e/ffffff?text=Node.js+Tutorial">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Node.js සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta name="twitter:description" content="Node.js, Express.js, සහ MySQL භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/44883e/ffffff?text=Node.js+Tutorial">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Prism.js CSS for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            position: relative;
+        }
+        .navbar-brand, h1, h2, h3 {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+            font-weight: 700;
+        }
+        .jumbotron {
+            background-color: #44883e; /* Node.js Green */
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            border-bottom: 2px solid #44883e;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .sidebar-nav .nav-link {
+            color: #555;
+            padding: 0.5rem 1rem;
+        }
+        .sidebar-nav .nav-link.active {
+            color: #44883e;
+            font-weight: bold;
+            border-left: 3px solid #44883e;
+        }
+        .sidebar-nav {
+            position: sticky;
+            top: 20px;
+        }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-color: #b6e2ff;
+            color: #004085;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sidebar" data-bs-offset="100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Node.js E-Learning නිබන්ධනය</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        
+        <div class="jumbotron text-center">
+            <h1 class="display-4">Node.js සහ MySQL E-Learning වෙබ් අඩවිය</h1>
+            <p class="lead">ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත සම්පූර්ණ e-learning වෙබ් අඩවියක් Node.js සහ Express.js සමඟ නිර්මාණය කරමු.</p>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3">
+                <nav id="sidebar" class="sidebar-nav d-none d-md-block">
+                    <div class="nav flex-column nav-pills">
+                        <a class="nav-link active" href="#section1">හැඳින්වීම</a>
+                        <a class="nav-link" href="#section2">ව්‍යාපෘති සැකසුම</a>
+                        <a class="nav-link" href="#section3">ව්‍යාපෘති ව්‍යුහය</a>
+                        <a class="nav-link" href="#section4">දත්ත සමුදාය</a>
+                        <a class="nav-link" href="#section5">Server සහ DB සම්බන්ධතාවය</a>
+                        <a class="nav-link" href="#section6">පොදු මාර්ග (Routes)</a>
+                        <a class="nav-link" href="#section7">Dashboard Routes</a>
+                        <a class="nav-link" href="#section8">අවසාන සටහන්</a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Tutorial Content -->
+            <div class="col-md-9">
+                
+                <section id="section1">
+                    <h2 class="section-title">1. හැඳින්වීම (Introduction)</h2>
+                    <p>මෙම නිබන්ධනය මගින්, e-learning platform එකක් නිර්මාණය කරන්නේ කෙසේදැයි පියවරෙන් පියවර කියාදෙනු ලැබේ. මෙහිදී අපි <strong>Node.js</strong> (JavaScript runtime), <strong>Express.js</strong> (web framework), <strong>MySQL</strong> (database), සහ <strong>Bootstrap</strong> (front-end framework) භාවිතා කරමු.</p>
+                    <div class="alert alert-info">
+                        <strong>ප්‍රධාන තාක්ෂණයන්:</strong>
+                        <ul>
+                            <li>Backend: Node.js, Express.js</li>
+                            <li>Database: MySQL (<code>mysql2</code> package)</li>
+                            <li>Templating: EJS (Embedded JavaScript)</li>
+                            <li>Security: <code>bcryptjs</code> (password hashing), <code>express-session</code> (sessions)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="section2">
+                    <h2 class="section-title">2. ව්‍යාපෘති සැකසුම (Project Setup)</h2>
+                    <p>පළමුව, Node.js ව්‍යාපෘතියක් ආරම්භ කර අවශ්‍ය packages ස්ථාපනය කරගනිමු.</p>
+                    <p>1. නව ෆෝල්ඩරයක් සාදා එයට පිවිසෙන්න: <code>mkdir e-learning-node && cd e-learning-node</code></p>
+                    <p>2. Node.js ව්‍යාපෘතිය ආරම්භ කරන්න:</p>
+<pre><code class="language-bash">npm init -y</code></pre>
+                    <p>3. අවශ්‍ය packages ස්ථාපනය කරන්න:</p>
+<pre><code class="language-bash">npm install express mysql2 ejs bcryptjs express-session</code></pre>
+                </section>
+
+                <section id="section3">
+                    <h2 class="section-title">3. ව්‍යාපෘතියේ ව්‍යුහය (Project Structure)</h2>
+                    <p>අපගේ Node.js ව්‍යාපෘතිය සඳහා පහත පරිදි ෆෝල්ඩර සහ ගොනු ව්‍යුහයක් සකසා ගනිමු.</p>
+<pre><code class="language-bash">
+/e-learning-node/
+|-- config/
+|   `-- db.js
+|-- routes/
+|   |-- auth.js
+|   |-- student.js
+|   `-- teacher.js
+|-- views/
+|   |-- partials/
+|   |   |-- header.ejs
+|   |   `-- footer.ejs
+|   |-- login.ejs
+|   |-- register.ejs
+|   |-- student_dashboard.ejs
+|   `-- teacher_dashboard.ejs
+|-- public/
+|   `-- css/
+|       `-- style.css
+|-- node_modules/
+|-- package.json
+|-- package-lock.json
+`-- server.js
+</code></pre>
+                </section>
+
+                <section id="section4">
+                    <h2 class="section-title">4. දත්ත සමුදාය සැකසීම (MySQL Database)</h2>
+                    <p>මෙම කොටස PHP නිබන්ධනයේ ආකාරයටම වේ. <code>elearning_db</code> නමින් දත්ත සමුදායක් සහ <code>users</code>, <code>lessons</code>, <code>student_progress</code> යන වගු නිර්මාණය කරගන්න.</p>
+<pre><code class="language-sql">
+-- පරිශීලකයන් (users) සඳහා වගුව
+CREATE TABLE `users` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `full_name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `user_type` ENUM('student', 'teacher') NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+-- (lessons සහ student_progress වගුද මෙලෙසම සාදන්න)
+</code></pre>
+                </section>
+
+                <section id="section5">
+                    <h2 class="section-title">5. Server සහ Database සම්බන්ධතාවය</h2>
+                    <h5><code>config/db.js</code></h5>
+                    <p>MySQL දත්ත සමුදාය සමඟ සම්බන්ධ වීමට connection pool එකක් සාදමු.</p>
+<pre><code class="language-javascript">
+const mysql = require('mysql2');
+
+const pool = mysql.createPool({
+    host: 'localhost',
+    user: 'root', // ඔබගේ username
+    password: '', // ඔබගේ password
+    database: 'elearning_db',
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
+
+// සිංහල භාෂාව සඳහා utf8mb4 භාවිතා කිරීම වඩාත් සුදුසුයි
+pool.query('SET NAMES utf8mb4');
+
+module.exports = pool.promise();
+</code></pre>
+                    <h5><code>server.js</code> (ප්‍රධාන ගොනුව)</h5>
+                    <p>Express server එක සකසා, middleware වින්‍යාස කර, routes සම්බන්ධ කරමු.</p>
+<pre><code class="language-javascript">
+const express = require('express');
+const session = require('express-session');
+const path = require('path');
+
+const app = express();
+const port = 3000;
+
+// Middleware
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(session({
+    secret: 'your-secret-key', // Use a strong secret key
+    resave: false,
+    saveUninitialized: true,
+}));
+
+// View Engine Setup
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Routes
+const authRoutes = require('./routes/auth');
+app.use('/', authRoutes);
+// (student and teacher routes will be added here)
+
+app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
+});
+</code></pre>
+                </section>
+
+                <section id="section6">
+                    <h2 class="section-title">6. පොදු මාර්ග (Public Routes)</h2>
+                    <h5><code>routes/auth.js</code></h5>
+                    <p>Login, register, සහ logout ක්‍රියාවලි සඳහා routes මෙහි අඩංගු වේ.</p>
+<pre><code class="language-javascript">
+const express = require('express');
+const bcrypt = require('bcryptjs');
+const db = require('../config/db');
+const router = express.Router();
+
+// GET /login
+router.get('/login', (req, res) => {
+    res.render('login', { error: null });
+});
+
+// POST /login
+router.post('/login', async (req, res) => {
+    const { email, password } = req.body;
+    try {
+        const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+        if (rows.length === 0) {
+            return res.render('login', { error: 'මෙම විද්‍යුත් තැපෑල ලියාපදිංචි වී නොමැත!' });
+        }
+
+        const user = rows[0];
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+            return res.render('login', { error: 'මුරපදය වැරදියි!' });
+        }
+
+        req.session.userId = user.id;
+        req.session.userType = user.user_type;
+
+        if (user.user_type === 'student') {
+            res.redirect('/student/dashboard');
+        } else {
+            res.redirect('/teacher/dashboard');
+        }
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Server Error');
+    }
+});
+
+// (register සහ logout routes මෙහි එක් කරන්න)
+
+module.exports = router;
+</code></pre>
+                </section>
+
+                <section id="section7">
+                    <h2 class="section-title">7. Dashboard Routes</h2>
+                    <p>Dashboard වෙත පිවිසීමට පෙර පරිශීලකයා login වී ඇත්දැයි පරීක්ෂා කිරීමට middleware එකක් සාදමු.</p>
+                    <h5>Authentication Middleware</h5>
+<pre><code class="language-javascript">
+// Middleware to check if user is authenticated
+function isAuthenticated(req, res, next) {
+    if (req.session.userId) {
+        return next();
+    }
+    res.redirect('/login');
+}
+
+// Middleware to check user role
+function isStudent(req, res, next) {
+    if (req.session.userType === 'student') {
+        return next();
+    }
+    res.status(403).send('Access Denied');
+}
+// (Create isTeacher middleware similarly)
+</code></pre>
+                    <h5><code>routes/student.js</code></h5>
+<pre><code class="language-javascript">
+const express = require('express');
+const router = express.Router();
+// Import middleware functions
+
+router.get('/dashboard', isAuthenticated, isStudent, (req, res) => {
+    res.render('student_dashboard');
+});
+
+module.exports = router;
+</code></pre>
+                </section>
+
+                <section id="section8">
+                    <h2 class="section-title">8. අවසාන සටහන් (Final Notes)</h2>
+                    <p>මෙම නිබන්ධනය මගින් Node.js e-learning වෙබ් අඩවියක මූලික රාමුවක් ලබා දේ. මෙය තවදුරටත් දියුණු කිරීමට ඔබට හැකිය.</p>
+                    <div class="alert alert-success">
+                        <strong>වැඩිදුර දියුණු කිරීම්:</strong>
+                        <ul>
+                            <li>ORM එකක් (Sequelize or TypeORM) භාවිතා කිරීම.</li>
+                            <li>API security සඳහා JWT (JSON Web Tokens) භාවිතා කිරීම.</li>
+                            <li>Frontend framework එකක් (React, Vue, or Angular) සමඟ API එකක් ලෙස භාවිතා කිරීම.</li>
+                            <li>File uploads (පාඩම් සඳහා PDF/Video) සඳහා <code>multer</code> වැනි package එකක් භාවිතා කිරීම.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Node.js E-Learning Platform නිබන්ධනය. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Prism.js for Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+</body>
+</html>
+<!-- Responsive Popup Window -->
+<div id="popupBox" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90%;
+    max-width:450px;
+    height:70%;
+    background:#ffffff;
+    border:2px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    z-index:9999;
+    overflow:hidden;
+">
+  <!-- Close button -->
+  <span onclick="document.getElementById('popupBox').style.display='none'" 
+        style="cursor:pointer;position:absolute;top:5px;right:10px;font-weight:bold;
+               background:#fff;padding:2px 6px;border-radius:50%;font-size:18px;">&times;</span>
+  
+  <!-- Embedded site -->
+  <iframe src="https://egotechworld.com" 
+          width="100%" height="100%" 
+          style="border:0;"></iframe>
+</div>
+
+<script>
+// Show popup after 3 seconds
+window.onload = function() {
+    setTimeout(function(){
+        document.getElementById('popupBox').style.display = 'block';
+    }, 3000);
+};
+</script>

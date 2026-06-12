@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Routes, Controllers & Views (MVC) - Laravel 11 Course</title>
+
+    <meta name="description" content="Understand the Model-View-Controller (MVC) architecture in Laravel 11. Learn to create routes, controllers, and Blade views for your application.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module4.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item"><a href="module3.html">Module 3</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 4</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 4: Routes, Controllers සහ Views (MVC Architecture)</h1>
+            <p class="fs-5 text-muted mt-2">මෙම මොඩියුලයෙන් අපි Laravel හි MVC (Model-View-Controller) ගෘහ නිර්මාණ ශිල්පයේ හදවත බඳු කොටස් තුනක් වන Routes, Controllers, සහ Views ක්‍රියාත්මක වන ආකාරය ඉගෙන ගනිමු.</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module4Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 4.1: Routes - යෙදුමේ පිවිසුම් දොරටු</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            <p><strong>Routes</strong> යනු ඔබගේ යෙදුමේ ඇති විවිධ URL (ලිපින) වලට එන ඉල්ලීම් (requests) භාරගෙන ඒවාට කුමක් කළ යුතුදැයි තීරණය කරන මාර්ගෝපදේශකයා වේ. පරිශීලකයෙක් ඔබගේ වෙබ් අඩවියේ <code>/drivers/register</code> වැනි URL එකකට පිවිසුණු විට, එම ඉල්ලීම හැසිරවිය යුත්තේ කුමන Controller function එකෙන්දැයි තීරණය කරන්නේ Route එක මගිනි.</p>
+                            <p>සියලුම web-based routes අර්ථ දක්වනු ලබන්නේ <code>routes/web.php</code> ගොනුව තුළය.</p>
+                            
+                            <h5 class="mt-4">උදාහරණ:</h5>
+                            <p>සරලව text එකක් පෙන්වන Route එකක්:</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>// routes/web.php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/welcome', function () {
+    return 'Welcome to our booking system!';
+});</code></pre>
+
+                            <p>Controller එකක function එකකට ඉල්ලීම යොමු කරන Route එකක් (අපි බහුලවම භාවිතා කරන ක්‍රමය):</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>use App\Http\Controllers\DriverController;
+
+// GET request to show the registration form
+Route::get('/drivers/register', [DriverController::class, 'create']);
+
+// POST request to submit the form data
+Route::post('/drivers', [DriverController::class, 'store']);
+</code></pre>
+                            <div class="alert alert-info mt-3">මෙහි `Route::get` යනු URL එකක් බැලීමට (view) කරන ඉල්ලීම් සඳහාද, `Route::post` යනු form එකක් හරහා දත්ත යැවීමට (submit) කරන ඉල්ලීම් සඳහාද භාවිතා වේ.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 4.2: Controllers - යෙදුමේ මොළය</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            <p><strong>Controller</strong> යනු Route එකෙන් එන ඉල්ලීම භාරගෙන, අවශ්‍ය දේ (උදා: Model එක හරහා database එකෙන් දත්ත ලබාගැනීම) සිදුකර, අවසානයේ ප්‍රතිචාරයක් (response) ලෙස View එකක් හෝ වෙනත් දත්තයක් ආපසු යවන ප්‍රධාන logic කොටසයි. යෙදුමේ සියලුම ව්‍යාපාරික තර්කනය (business logic) ලියනු ලබන්නේ Controllers තුළය.</p>
+                            <p>අපගේ පද්ධතිය සඳහා `DriverController`, `CustomerController` සහ `BookingController` යනුවෙන් Controllers තුනක් නිර්මාණය කරමු.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:controller DriverController
+php artisan make:controller CustomerController
+php artisan make:controller BookingController</code></pre>
+                            <div class="alert alert-success mt-3">මෙම විධානයන් ක්‍රියාත්මක කළ පසු, `app/Http/Controllers` ෆෝල්ඩරය තුළ නව Controller files තුනක් නිර්මාණය වනු ඇත.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 4.3: Views - පරිශීලකයා දකින දේ</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            <p><strong>Views</strong> යනු අපගේ යෙදුමේ HTML කොටසයි. එනම්, පරිශීලකයාට browser එකේ දර්ශනය වන දේය. Laravel වලදී Views සඳහා <strong>Blade</strong> නම් වූ ඉතා ප්‍රබල templating engine එකක් භාවිතා කරයි. Blade මගින් අපට HTML සමග PHP කේත ඉතා පහසුවෙන් සහ පිරිසිදුව ලිවීමට ඉඩ ලබා දේ.</p>
+                            <p>සියලුම view files `resources/views` ෆෝල්ඩරය තුළ තබනු ලැබේ. ඒවා `.blade.php` යන extension එකෙන් අවසන් වේ.</p>
+
+                            <h5 class="mt-4">Master Layout File එකක් නිර්මාණය කිරීම</h5>
+                            <p>අපගේ වෙබ් අඩවියේ සියලුම පිටු වලට පොදු වන HTML කොටස් (උදා: navigation bar, footer, CSS links) අඩංගු master layout file එකක් නිර්මාණය කිරීමෙන් කේත නැවත නැවත ලිවීම වළක්වා ගත හැක. `resources/views/layouts` නමින් ෆෝල්ඩරයක් සාදා, එහි `app.blade.php` නමින් file එකක් සාදන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;!-- resources/views/layouts/app.blade.php --&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;@yield('title')&lt;/title&gt;
+        &lt;!-- Bootstrap CSS Link --&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;div class="container"&gt;
+            @yield('content')
+        &lt;/div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            <div class="alert alert-info mt-3">මෙහි `@yield('content')` යනු අනෙකුත් view files වල අන්තර්ගතය ඇතුළත් කරන ස්ථානයයි.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="module3.html" class="btn btn-secondary">← Previous Module: Models</a>
+                <a href="module5.html" class="btn btn-primary">Next Module: Driver Registration →</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

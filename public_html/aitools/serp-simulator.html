@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Google SERP Simulator - Free SEO Preview Tool | EgoTECH</title>
+    <meta name="description" content="Preview and optimize your website's Google search result snippet. Our free SERP simulator helps you visualize your title, meta description, and URL to maximize click-through rates (CTR).">
+    <meta name="keywords" content="serp simulator, google serp preview, search result simulator, seo tool, ctr optimization, meta title preview, meta description checker, rich snippet preview, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        /* --- SERP Preview Styles --- */
+        .serp-preview-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+        }
+        .serp-result {
+            max-width: 600px; /* Standard Google result width */
+            margin: auto;
+        }
+        .serp-header {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #202124;
+            margin-bottom: 4px;
+        }
+        .serp-favicon {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            object-fit: contain;
+        }
+        .serp-url-path {
+            color: #5f6368;
+        }
+        .serp-title a {
+            font-size: 20px;
+            color: #1a0dab;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+        .serp-title a:hover {
+            text-decoration: underline;
+        }
+        .serp-body {
+            color: #4d5156;
+            font-size: 14px;
+            line-height: 1.57;
+        }
+        .serp-rich-snippet {
+            display: flex;
+            align-items: center;
+            color: #5f6368;
+            margin-bottom: 2px;
+        }
+        .serp-stars {
+            color: #fbbc04;
+            font-size: 16px;
+            margin-right: 4px;
+        }
+        .counter {
+            font-size: 0.85em;
+        }
+        .counter .good { color: #198754; }
+        .counter .warn { color: #fd7e14; }
+        .counter .bad { color: #dc3545; font-weight: bold; }
+        
+        .faq-question {
+            font-weight: bold;
+        }
+
+        /* Hidden elements for pixel calculation */
+        .pixel-calculator {
+            position: absolute;
+            visibility: hidden;
+            height: auto;
+            width: auto;
+            white-space: nowrap;
+        }
+        #title-pixel-calc {
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+        }
+        #desc-pixel-calc {
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Live Google SERP Simulator</h1>
+        <p class="lead text-muted">Optimize your title, URL, and description to maximize your click-through rate.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <form id="serpForm" class="p-4 border rounded-3 bg-white shadow-sm">
+                        <div class="mb-3">
+                            <label for="input-favicon" class="form-label">Favicon URL (Optional)</label>
+                            <input type="url" class="form-control" id="input-favicon" placeholder="https://www.yourdomain.com/favicon.ico">
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-url" class="form-label">URL</label>
+                            <input type="url" class="form-control" id="input-url" placeholder="https://www.yourdomain.com/page-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="input-title" placeholder="Your Catchy Page Title" required>
+                            <div class="d-flex justify-content-between counter mt-1">
+                                <span id="title-char-counter">Chars: 0 / 60</span>
+                                <span id="title-pixel-counter">Pixels: 0 / 580</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-description" class="form-label">Meta Description</label>
+                            <textarea class="form-control" id="input-description" rows="5" placeholder="A compelling description to encourage clicks." required></textarea>
+                             <div class="d-flex justify-content-between counter mt-1">
+                                <span id="desc-char-counter">Chars: 0 / 160</span>
+                                <span id="desc-pixel-counter">Pixels: 0 / 920</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rich Result Options</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="show-stars">
+                                <label class="form-check-label" for="show-stars">Show Star Rating</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="show-date">
+                                <label class="form-check-label" for="show-date">Show Date</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="serp-preview-container">
+                        <div class="serp-result">
+                            <div class="serp-header">
+                                <img id="preview-favicon" class="serp-favicon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzc1NzU3NSI+PHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAtMTBjMi43NiAwIDUgMi4yNCA1IDVzLTIuMjQgNS01IDUtNS0yLjI0LTUtNSAyLjI0LTUgNS01em0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMwLjg5LTggOC04IDggMS41OSA4IDgtMy41OSA4LTggOHoiLz48L3N2Zz4=" alt="Favicon">
+                                <div id="preview-url" class="serp-url-path">yourdomain.com</div>
+                            </div>
+                            <h3 class="serp-title"><a id="preview-title" href="#" onclick="return false;">Your Catchy Page Title</a></h3>
+                            <div class="serp-body">
+                                <div id="preview-rich-snippet" class="serp-rich-snippet d-none">
+                                    <span id="snippet-date" class="d-none"></span>
+                                    <span id="snippet-stars" class="d-none">
+                                        <span class="serp-stars">★★★★★</span> <span>Rating: 4.8</span>
+                                    </span>
+                                </div>
+                                <span id="preview-description">A compelling description to encourage clicks. This is where you sell your page to the user.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">Why Your SERP Snippet Matters</h2>
+                <p>Your Search Engine Results Page (SERP) snippet is often the **first interaction** a user has with your brand. It's your digital storefront window. A well-optimized snippet can dramatically improve your **Click-Through Rate (CTR)**, which means more traffic to your site even if your ranking doesn't change. A higher CTR can also be a positive signal to Google, potentially leading to better rankings over time.</p>
+                
+                <h3 class="h4 mt-4">Optimizing Your SERP Snippet: A Quick Guide</h3>
+                <dl class="row">
+                    <dt class="col-sm-3">Title Tag</dt>
+                    <dd class="col-sm-9">This is the most critical element. Aim for under **60 characters** or **580 pixels**. Include your primary keyword near the beginning and create a compelling, accurate title that makes users want to click.</dd>
+
+                    <dt class="col-sm-3">Meta Description</dt>
+                    <dd class="col-sm-9">While not a direct ranking factor, the meta description is your ad copy. Keep it under **160 characters** or **920 pixels**. Summarize the page's value and include a clear call-to-action.</dd>
+
+                    <dt class="col-sm-3">URL</dt>
+                    <dd class="col-sm-9">A clean, readable URL that includes keywords is user-friendly and can provide context. Google is now showing more breadcrumb-style URLs, which are generated from your site's structure or structured data.</dd>
+                    
+                    <dt class="col-sm-3">Rich Results</dt>
+                    <dd class="col-sm-9">By adding <a href="https://schema.org/" target="_blank">Schema.org</a> structured data to your pages, you can earn rich results like star ratings, review counts, product prices, or event dates. These make your snippet stand out and can significantly boost CTR.</dd>
+                </dl>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. Why use a pixel counter instead of just character count?</p>
+                <p>Google allocates a fixed pixel width for titles and descriptions in its search results. Different characters have different widths (e.g., 'W' is wider than 'i'). A pixel-based counter gives you a more accurate measurement of how your snippet will actually appear, helping you avoid unexpected truncation.</p>
+
+                <p class="faq-question mt-3">2. Will Google always use my meta description?</p>
+                <p>Not always. If Google believes a different snippet from your page better answers a user's specific query, it may generate its own description. However, a well-written, relevant meta description has a very high chance of being used.</p>
+
+                <p class="faq-question mt-3">3. How do I get star ratings (rich snippets) to appear?</p>
+                <p>You need to implement "Review" or "AggregateRating" schema markup on your webpage. This structured data tells Google that the content contains a review or rating, making it eligible to be shown in the SERP. The review must also be legitimate and adhere to Google's guidelines.</p>
+            </div>
+        </div>
+    </section>
+</main>
+    
+<span id="title-pixel-calc" class="pixel-calculator"></span>
+<span id="desc-pixel-calc" class="pixel-calculator"></span>
+
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('serpForm');
+        const inputs = {
+            favicon: document.getElementById('input-favicon'),
+            url: document.getElementById('input-url'),
+            title: document.getElementById('input-title'),
+            description: document.getElementById('input-description'),
+            showStars: document.getElementById('show-stars'),
+            showDate: document.getElementById('show-date')
+        };
+        const previews = {
+            favicon: document.getElementById('preview-favicon'),
+            url: document.getElementById('preview-url'),
+            title: document.getElementById('preview-title'),
+            description: document.getElementById('preview-description'),
+            richSnippet: document.getElementById('preview-rich-snippet'),
+            snippetDate: document.getElementById('snippet-date'),
+            snippetStars: document.getElementById('snippet-stars')
+        };
+        const counters = {
+            titleChar: document.getElementById('title-char-counter'),
+            titlePixel: document.getElementById('title-pixel-counter'),
+            descChar: document.getElementById('desc-char-counter'),
+            descPixel: document.getElementById('desc-pixel-counter')
+        };
+        const calculators = {
+            title: document.getElementById('title-pixel-calc'),
+            description: document.getElementById('desc-pixel-calc')
+        };
+        
+        const defaultFavicon = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzc1NzU3NSI+PHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAtMTBjMi43NiAwIDUgMi4yNCA1IDVzLTIuMjQgNS01IDUtNS0yLjI0LTUtNSAyLjI0LTUgNS01em0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMwLjg5LTggOC04IDggMS41OSA4IDgtMy41OSA4LTggOHoiLz48L3N2Zz4=';
+        
+        const PIXEL_LIMITS = { title: 580, description: 920 };
+        const CHAR_LIMITS = { title: 60, description: 160 };
+
+        const getPixelWidth = (text, calculator) => {
+            calculator.textContent = text;
+            return calculator.offsetWidth;
+        };
+
+        const formatUrl = (urlString) => {
+            if (!urlString || !urlString.startsWith('http')) {
+                return 'yourdomain.com › page-name';
+            }
+            try {
+                const url = new URL(urlString);
+                let path = url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, ' › ');
+                return `${url.hostname}${path ? ' › ' + path : ''}`;
+            } catch (e) {
+                return 'yourdomain.com › page-name';
+            }
+        };
+        
+        const updateCounter = (el, val, limit) => {
+            el.className = 'counter ';
+            if (val > limit) {
+                el.classList.add('bad');
+            } else if (val > limit * 0.9) {
+                el.classList.add('warn');
+            } else {
+                el.classList.add('good');
+            }
+        };
+
+        const updatePreview = () => {
+            previews.favicon.src = inputs.favicon.value.trim() || defaultFavicon;
+            previews.url.textContent = formatUrl(inputs.url.value.trim());
+
+            const titleText = inputs.title.value || 'Your Catchy Page Title';
+            previews.title.textContent = titleText;
+            const titleChars = titleText.length;
+            const titlePixels = getPixelWidth(titleText, calculators.title);
+            counters.titleChar.textContent = `Chars: ${titleChars} / ${CHAR_LIMITS.title}`;
+            counters.titlePixel.textContent = `Pixels: ${titlePixels} / ${PIXEL_LIMITS.title}`;
+            updateCounter(counters.titleChar.parentElement, titleChars, CHAR_LIMITS.title);
+            updateCounter(counters.titlePixel.parentElement, titlePixels, PIXEL_LIMITS.title);
+
+            const descText = inputs.description.value || 'A compelling description to encourage clicks. This is where you sell your page to the user.';
+            previews.description.textContent = descText;
+            const descChars = descText.length;
+            const descPixels = getPixelWidth(descText, calculators.description);
+            counters.descChar.textContent = `Chars: ${descChars} / ${CHAR_LIMITS.description}`;
+            counters.descPixel.textContent = `Pixels: ${descPixels} / ${PIXEL_LIMITS.description}`;
+            updateCounter(counters.descChar.parentElement, descChars, CHAR_LIMITS.description);
+            updateCounter(counters.descPixel.parentElement, descPixels, PIXEL_LIMITS.description);
+            
+            const showStars = inputs.showStars.checked;
+            const showDate = inputs.showDate.checked;
+
+            if (showStars || showDate) {
+                previews.richSnippet.classList.remove('d-none');
+                if (showDate) {
+                    const today = new Date();
+                    previews.snippetDate.textContent = `${today.toLocaleString('en-US', { month: 'short' })} ${today.getDate()}, ${today.getFullYear()} — `;
+                    previews.snippetDate.classList.remove('d-none');
+                } else {
+                    previews.snippetDate.classList.add('d-none');
+                }
+                previews.snippetStars.classList.toggle('d-none', !showStars);
+            } else {
+                previews.richSnippet.classList.add('d-none');
+            }
+        };
+        
+        form.addEventListener('input', updatePreview);
+        previews.favicon.addEventListener('error', () => {
+            previews.favicon.src = defaultFavicon;
+        });
+
+        updatePreview();
+    });
+</script>
+</body>
+</html>

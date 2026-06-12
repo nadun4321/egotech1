@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UTM Campaign URL Builder - Free Google Analytics Tool | EgoTECH</title>
+    <meta name="description" content="Easily create and track your marketing campaigns with our free UTM URL builder. Add source, medium, and campaign parameters to your URLs for precise tracking in Google Analytics.">
+    <meta name="keywords" content="utm url builder, utm generator, campaign tracking, google analytics, utm parameters, marketing url, utm source, utm medium, utm campaign, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .form-label {
+            font-weight: 600;
+        }
+        #generatedUrl, #shortenedUrlResult {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 0.9em;
+        }
+        .required-label::after {
+            content: " *";
+            color: #dc3545;
+        }
+        .form-text {
+            font-size: 0.85em;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Free UTM Campaign URL Builder</h1>
+        <p class="lead text-muted">Tag your URLs to accurately track marketing campaign performance in Google Analytics.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <form id="utmForm" class="p-4 border rounded-3 bg-white shadow-sm">
+                <div class="mb-3">
+                    <label for="baseUrl" class="form-label required-label">Website URL</label>
+                    <input type="url" class="form-control" id="baseUrl" placeholder="https://www.yourdomain.com/your-page" required>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <label for="utmSource" class="form-label required-label">Campaign Source (utm_source)</label>
+                    <input type="text" class="form-control" id="utmSource" placeholder="e.g., google, newsletter, facebook" required>
+                    <div class="form-text">The referrer: where the traffic is coming from.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="utmMedium" class="form-label required-label">Campaign Medium (utm_medium)</label>
+                    <input type="text" class="form-control" id="utmMedium" placeholder="e.g., cpc, email, social" required>
+                    <div class="form-text">The marketing medium.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="utmCampaign" class="form-label required-label">Campaign Name (utm_campaign)</label>
+                    <input type="text" class="form-control" id="utmCampaign" placeholder="e.g., summer-sale, new-product-launch" required>
+                    <div class="form-text">The specific product, promotion, or campaign.</div>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <label for="utmTerm" class="form-label">Campaign Term (utm_term)</label>
+                    <input type="text" class="form-control" id="utmTerm" placeholder="e.g., running+shoes (for paid search)">
+                    <div class="form-text">Identify paid keywords.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="utmContent" class="form-label">Campaign Content (utm_content)</label>
+                    <input type="text" class="form-control" id="utmContent" placeholder="e.g., blue-banner, text-link">
+                    <div class="form-text">Use to differentiate ads or links that point to the same URL.</div>
+                </div>
+            </form>
+            
+            <div class="p-4 mt-4 border rounded-3 bg-white shadow-sm">
+                <h5>Your Generated Campaign URL</h5>
+                <textarea class="form-control" id="generatedUrl" rows="6" readonly></textarea>
+                <div class="d-grid gap-2 mt-3">
+                    <button class="btn btn-primary" id="copyBtn"><i class="bi bi-clipboard"></i> Copy URL</button>
+                    <button class="btn btn-secondary" id="shortenBtn"><i class="bi bi-scissors"></i> Shorten URL with TinyURL</button>
+                </div>
+                <div id="shortenedUrlContainer" class="mt-3 d-none">
+                    <h6>Shortened URL:</h6>
+                    <div class="p-2 border rounded" id="shortenedUrlResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">What Are UTM Parameters?</h2>
+                <p>UTM (Urchin Tracking Module) parameters are five simple text codes you can add to the end of your URLs. When someone clicks a link with UTM parameters, Google Analytics (and other analytics tools) can read them and provide you with detailed insights into how your visitors are arriving at your site. They are essential for measuring the true ROI of your marketing efforts.</p>
+                
+                <h3 class="h4 mt-4">The 5 UTM Parameters Explained</h3>
+                <dl class="row">
+                    <dt class="col-sm-3">utm_source <span class="text-danger">*</span></dt>
+                    <dd class="col-sm-9"><strong>(Required)</strong> Identifies the source of your traffic, such as a search engine, newsletter name, or social network. Example: `google`, `facebook`, `august-newsletter`.</dd>
+
+                    <dt class="col-sm-3">utm_medium <span class="text-danger">*</span></dt>
+                    <dd class="col-sm-9"><strong>(Required)</strong> Identifies the marketing medium used to send the traffic. Example: `cpc` (cost-per-click), `email`, `social`, `organic`.</dd>
+
+                    <dt class="col-sm-3">utm_campaign <span class="text-danger">*</span></dt>
+                    <dd class="col-sm-9"><strong>(Required)</strong> Identifies the specific campaign or promotion. Example: `summer-sale-2025`, `free-trial-promo`.</dd>
+                    
+                    <dt class="col-sm-3">utm_term</dt>
+                    <dd class="col-sm-9"><strong>(Optional)</strong> Used for paid search campaigns to note the keywords for this ad. Example: `running+shoes`.</dd>
+                    
+                    <dt class="col-sm-3">utm_content</dt>
+                    <dd class="col-sm-9"><strong>(Optional)</strong> Used to differentiate similar content or links within the same ad. For example, if you have two call-to-action links in one email, you can use this to see which one is more effective. Example: `blue-banner` vs `footer-link`.</dd>
+                </dl>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. Are UTM parameters case-sensitive?</p>
+                <p>Yes, they are. `facebook`, `Facebook`, and `FB` will be tracked as three separate sources in Google Analytics. This is why it's crucial to be consistent and use a standard format, such as all lowercase letters.</p>
+
+                <p class="faq-question mt-3">2. How should I separate words in my parameters?</p>
+                <p>Use dashes (`-`) or underscores (`_`) instead of spaces. For example, use `summer-sale` instead of `summer sale`. Using a consistent separator will keep your data clean and easy to read.</p>
+
+                <p class="faq-question mt-3">3. Can I use UTM parameters for internal links on my website?</p>
+                <p>No, you should never use UTM parameters for internal links. Doing so will overwrite the original traffic source data and corrupt your analytics. For example, if a user arrives from an organic search and then clicks an internal UTM-tagged link, their session will be attributed to your internal campaign, not the organic search.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const utmForm = document.getElementById('utmForm');
+        const generatedUrlEl = document.getElementById('generatedUrl');
+        const copyBtn = document.getElementById('copyBtn');
+        const shortenBtn = document.getElementById('shortenBtn');
+        const shortenedUrlContainer = document.getElementById('shortenedUrlContainer');
+        const shortenedUrlResult = document.getElementById('shortenedUrlResult');
+
+        const inputs = {
+            baseUrl: document.getElementById('baseUrl'),
+            source: document.getElementById('utmSource'),
+            medium: document.getElementById('utmMedium'),
+            campaign: document.getElementById('utmCampaign'),
+            term: document.getElementById('utmTerm'),
+            content: document.getElementById('utmContent')
+        };
+
+        const generateUrl = () => {
+            const baseUrlValue = inputs.baseUrl.value.trim();
+            if (!baseUrlValue) {
+                generatedUrlEl.value = '';
+                return;
+            }
+            
+            try {
+                const url = new URL(baseUrlValue);
+
+                const utmMap = {
+                    source: 'utm_source',
+                    medium: 'utm_medium',
+                    campaign: 'utm_campaign',
+                    term: 'utm_term',
+                    content: 'utm_content'
+                };
+
+                for (const key in utmMap) {
+                    const value = inputs[key].value.trim();
+                    if (value) {
+                        url.searchParams.set(utmMap[key], value);
+                    } else {
+                        url.searchParams.delete(utmMap[key]);
+                    }
+                }
+
+                generatedUrlEl.value = url.toString();
+            } catch (error) {
+                generatedUrlEl.value = 'Please enter a valid base URL (e.g., https://example.com)';
+            }
+        };
+
+        utmForm.addEventListener('input', generateUrl);
+
+        copyBtn.addEventListener('click', () => {
+            if (!generatedUrlEl.value || generatedUrlEl.value.startsWith('Please')) return;
+            
+            navigator.clipboard.writeText(generatedUrlEl.value).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
+            });
+        });
+
+        shortenBtn.addEventListener('click', async () => {
+            const longUrl = generatedUrlEl.value;
+            if (!longUrl || longUrl.startsWith('Please')) {
+                alert('Please generate a valid URL first.');
+                return;
+            }
+
+            const originalText = shortenBtn.innerHTML;
+            shortenBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Shortening...`;
+            shortenBtn.disabled = true;
+            shortenedUrlContainer.classList.add('d-none');
+
+            try {
+                const encodedUrl = encodeURIComponent(longUrl);
+                const response = await fetch(`https://tinyurl.com/api-create.php?url=${encodedUrl}`);
+                
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                const shortUrl = await response.text();
+                shortenedUrlResult.innerHTML = `<a href="${shortUrl}" target="_blank" rel="noopener noreferrer">${shortUrl}</a>`;
+                shortenedUrlContainer.classList.remove('d-none');
+
+            } catch (error) {
+                console.error('Failed to shorten URL:', error);
+                shortenedUrlResult.textContent = 'Failed to shorten URL. Please try again.';
+                shortenedUrlContainer.classList.remove('d-none');
+            } finally {
+                shortenBtn.innerHTML = originalText;
+                shortenBtn.disabled = false;
+            }
+        });
+
+        generateUrl();
+    });
+</script>
+</body>
+</html>

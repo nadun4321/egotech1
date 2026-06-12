@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 3: දත්ත සමුදාය සැකසීම - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Laravel ව්‍යාපෘතියට MySQL දත්ත සමුදායක් සම්බන්ධ කරන ආකාරය සහ migrations භාවිතයෙන් students නමින් වගුවක් සාදන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="laravel database setup, laravel migrations, create table, mysql, .env, sinhala, සිංහල, laravel 11 crud">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module3.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 3: දත්ත සමුදාය සැකසීම (Database Setup)</h1>
+
+                    <article>
+                        <p>අපගේ Laravel ව්‍යාපෘතිය දැන් සූදානම්. ඊළඟට, දත්ත ගබඩා කිරීම සඳහා MySQL දත්ත සමුදායක් (database) සකසා එය අපගේ යෙදුම සමඟ සම්බන්ධ කරමු.</p>
+
+                        <h3 class="mt-4">1. MySQL දත්ත සමුදායක් සෑදීම</h3>
+                        <p>ඔබගේ XAMPP/WAMP පාලක පැනලය (control panel) හරහා phpMyAdmin වෙත පිවිසෙන්න. ඉන්පසු **"New"** ක්ලික් කර `laravel_crud_db` නමින් නව දත්ත සමුදායක් සාදන්න. Collation එක `utf8mb4_general_ci` ලෙස තැබීම වඩාත් සුදුසුය.</p>
+                        
+                        <h3 class="mt-4">2. `.env` ගොනුව සැකසීම</h3>
+                        <p>දැන් අපි Laravel හට මෙම දත්ත සමුදාය භාවිතා කරන ලෙස පැවසිය යුතුයි. ඔබේ ව්‍යාපෘතියේ ප්‍රධාන ෆෝල්ඩරයේ ඇති `.env` ගොනුව විවෘත කර, දත්ත සමුදා සම්බන්ධතාවය සඳහා වන කොටස (`DB_` වලින් ආරම්භ වන) පහත පරිදි සකසන්න.</p>
+                        <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_crud_db
+DB_USERNAME=root
+DB_PASSWORD=
+</code></pre>
+                        <div class="alert alert-info mt-2" role="alert">
+                           ඔබේ MySQL පරිශීලක නාමය (username) `root` නොවේ නම් හෝ මුරපදයක් (password) ඇත්නම්, `DB_USERNAME` සහ `DB_PASSWORD` සඳහා එම නිවැරදි අගයන් යොදන්න.
+                        </div>
+
+                        <h3 class="mt-4">3. Laravel Migrations යනු මොනවාද?</h3>
+                        <p>Migrations යනු ඔබේ දත්ත සමුදායේ ව්‍යුහය (schema) සඳහා වන সংস্করণ පාලනය (version control) වැනි දෙයකි. SQL queries කෙලින්ම දත්ත සමුදාය මත ක්‍රියාත්මක කරනවා වෙනුවට, PHP කේත භාවිතයෙන් දත්ත වගු (tables) සහ තීරු (columns) සෑදීමට, වෙනස් කිරීමට හෝ මැකීමට migrations අපට ඉඩ සලසයි. මෙය කණ්ඩායමක් ලෙස වැඩ කිරීමේදී සහ ව්‍යාපෘතිය වෙනත් පරිගණකයක ස්ථාපනය කිරීමේදී ඉතා ප්‍රයෝජනවත් වේ.</p>
+                        
+                        <h3 class="mt-4">4. Migration එකක් භාවිතයෙන් `students` වගුව සෑදීම</h3>
+                        <p>අපගේ "ශිෂ්‍ය කළමනාකරණ පද්ධතිය" සඳහා `students` නමින් වගුවක් අවශ්‍යයි. එය සෑදීමට migration ගොනුවක් ජනනය කරමු. ඔබේ Terminal එකේ පහත Artisan විධානය ක්‍රියාත්මක කරන්න.</p>
+                        <pre><code>php artisan make:migration create_students_table</code></pre>
+                        <p>මෙමගින් `database/migrations/` ෆෝල්ඩරය තුළ නව migration ගොනුවක් සෑදේ. එය විවෘත කර, `up()` ශ්‍රිතය (`function`) තුළ අපට අවශ්‍ය තීරු (columns) පහත පරිදි එක් කරන්න.</p>
+                        <pre><code>
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('students', function (Blueprint $table) {
+            $table->id(); // Primary Key (Auto-incrementing ID)
+            $table->string('name');
+            $table->string('email');
+            $table->string('phone');
+            $table->string('course');
+            $table->timestamps(); // created_at and updated_at columns
+        });
+    }
+    // ...
+};
+</code></pre>
+                        <p>දැන්, මෙම migration ගොනුව ක්‍රියාත්මක කර දත්ත සමුදාය තුළ `students` වගුව සෑදීමට, පහත විධානය ක්‍රියාත්මක කරන්න.</p>
+                         <pre><code>php artisan migrate</code></pre>
+                        <p>මෙය සාර්ථකව ක්‍රියාත්මක වූ පසු, phpMyAdmin හි `laravel_crud_db` දත්ත සමුදාය පරීක්ෂා කළහොත්, ඔබ අලුතින් අර්ථ දැක්වූ `students` වගුව එහි නිර්මාණය වී ඇති බව පෙනෙනු ඇත. 🥳</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module2.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module4.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

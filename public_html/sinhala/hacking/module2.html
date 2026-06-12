@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 02: ජාලකරණයේ මූලධර්ම | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ දෙවන පාඩම. පරිගණක ජාලකරණයේ (Networking) මූලික සිද්ධාන්ත වන TCP/IP, IP ලිපින, DNS, Ports සහ Protocols ගැන සරල සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="networking basics sinhala, what is tcp/ip sinhala, ip address sinhala, dns sinhala, computer networks sinhala, සයිබර් ආරක්ෂණය, ජාලකරණය">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module2.html">
+
+    <meta property="og:title" content="පාඩම 02: ජාලකරණයේ මූලධර්ම (Networking)">
+    <meta property="og:description" content="සයිබර් ආරක්ෂණයට අත්‍යවශ්‍ය වන පරිගණක ජාලකරණයේ මූලික සිද්ධාන්ත පිළිබඳ ගැඹුරු හැඳින්වීමක්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module2.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module2.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .concept-card {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .table-bordered {
+            border-color: #dee2e6;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 02: ජාලකරණයේ මූලධර්ම</h1>
+            <p class="lead">සයිබර් ලෝකයේ සන්නිවේදනය සිදුවන ආකාරය. හැකර්වරයෙකුට ජාලයක් යනු ක්‍රීඩා පිටියක් වැනිය.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">2.1 පරිගණක ජාලයක් (Computer Network) යනු කුමක්ද?</h3>
+                    <p>පරිගණක ජාලයක් යනු, සම්පත් (resources) හුවමාරු කරගැනීම සඳහා එකිනෙකට සම්බන්ධ කරන ලද පරිගණක, සර්වර්, ජංගම දුරකථන සහ අනෙකුත් උපාංග (devices) සමූහයකි. අන්තර්ජාලය යනු ලොව පුරා විහිදී ඇති විශාලතම පරිගණක ජාලයයි. සදාචාරාත්මක හැකර්වරයෙකුට ජාලයක් ක්‍රියා කරන ආකාරය පිළිබඳ මනා අවබෝධයක් තිබීම අත්‍යවශ්‍ය වේ, මන්ද බොහෝ සයිබර් ප්‍රහාර එල්ල වන්නේ ජාලයක් හරහාය.</p>
+                    <p>ජාලයක් හරහා දත්ත හුවමාරු වීම සඳහා නීති රීති මාලාවක් අවශ්‍ය වේ. මෙම නීති රීති මාලාවන් <strong>Protocols</strong> ලෙස හඳුන්වයි. අප සියලු දෙනාම අනුගමනය කරන ප්‍රධානතම Protocol එකතුව වන්නේ <strong>TCP/IP Model</strong> එකයි.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">2.2 TCP/IP ආකෘතිය (TCP/IP Model)</h3>
+                    <p>TCP/IP (Transmission Control Protocol/Internet Protocol) යනු අන්තර්ජාලයේ සන්නිවේදනය සඳහා භාවිතා වන මූලික නීති මාලාවයි. එය ස්ථර (Layers) හතරකින් සමන්විත වන අතර, සෑම ස්ථරයකටම නිශ්චිත කාර්යයක් ඇත.</p>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ස්ථරය (Layer)</th>
+                                    <th>ප්‍රධාන කාර්යය</th>
+                                    <th>උදාහරණ Protocols</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">4. Application Layer</td>
+                                    <td>මිනිස් පරිශීලකයන් සහ මෘදුකාංග අතර සන්නිවේදනයට මඟ සලසයි. (උදා: වෙබ් බ්‍රව්සර්)</td>
+                                    <td>HTTP, FTP, SMTP, DNS</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">3. Transport Layer</td>
+                                    <td>දත්ත සම්ප්‍රේෂණයේ විශ්වසනීයත්වය සහ දෝෂ පාලනය සිදු කරයි.</td>
+                                    <td>TCP, UDP</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">2. Internet Layer</td>
+                                    <td>දත්ත පැකට් (Data Packets) නිවැරදි ගමනාන්තයට යොමු කිරීම (Routing) සිදු කරයි.</td>
+                                    <td>IP (IPv4, IPv6)</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">1. Network Access Layer</td>
+                                    <td>දත්ත භෞතිකව (physical) එක් උපාංගයකින් තවත් උපාංගයකට සම්ප්‍රේෂණය කරයි.</td>
+                                    <td>Ethernet, Wi-Fi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">2.3 IP ලිපිනය (IP Address) - ඔබගේ ඩිජිටල් නිවස් ලිපිනය</h3>
+                    <p>ජාලයක ඇති සෑම උපාංගයකටම එය අනන්‍ය ලෙස හඳුනාගැනීම සඳහා ලබාදෙන අංකය <strong>IP ලිපිනය</strong> ලෙස හැඳින්වේ. එය හරියට අපේ නිවසට ඇති ලිපිනය වැනිය. තැපැල්කරුවෙකුට ලිපියක් නිවැරදි නිවසට ගෙන ඒමට ලිපිනයක් අවශ්‍ය වන්නා සේම, දත්ත පැකට්ටුවක් නිවැරදි පරිගණකයට ළඟා වීමට IP ලිපිනයක් අවශ්‍ය වේ.</p>
+                    <div class="concept-card">
+                        <p><strong>IPv4 (Internet Protocol version 4):</strong> මෙය තිත් වලින් වෙන්වූ අංක 4කින් සමන්විත වේ. (උදා: `192.168.1.10`). එක් එක් අංකය 0ත් 255ත් අතර අගයක් ගනී. ලෝකයේ උපාංග සංඛ්‍යාව වැඩිවීමත් සමඟ IPv4 ලිපින ප්‍රමාණවත් නොවීම නිසා IPv6 හඳුන්වා දෙන ලදී.</p>
+                        <p><strong>IPv6 (Internet Protocol version 6):</strong> මෙය වඩාත් දිගු, සංකීර්ණ ලිපින ව්‍යුහයකි (උදා: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`).</p>
+                    </div>
+                    <p class="fw-bold">සදාචාරාත්මක හැකර්වරයෙකුට වැදගත් වන්නේ ඇයි?</p>
+                    <p>ඉලක්කගත පද්ධතියේ IP ලිපිනය දැනගැනීම ප්‍රහාරයක් එල්ල කිරීමේ පළමු පියවරයි. IP ලිපිනය හරහා එම උපාංගය පිහිටා ඇති රට, එය භාවිතා කරන අන්තර්ජාල සේවා සපයන්නා (ISP) වැනි තොරතුරු රැසක් ලබාගත හැකිය.</p>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">2.4 DNS (Domain Name System) - අන්තර්ජාලයේ දුරකථන නාමාවලිය</h3>
+                    <p>`google.com` හෝ `facebook.com` වැනි මතක තබා ගැනීමට පහසු නම් අප භාවිතා කළත්, පරිගණක සන්නිවේදනය කරන්නේ `172.217.17.142` වැනි IP ලිපින හරහාය. <strong>DNS</strong> යනු, අප විසින් ඇතුළත් කරන වෙබ් අඩවි නාමයන් (Domain Names) අදාළ IP ලිපින බවට පරිවර්තනය කරන පද්ධතියයි. එය හරියට දුරකථන පොතක නමක් බලා අදාළ දුරකථන අංකය සොයාගන්නවා වැනිය.</p>
+                    <p class="fw-bold">සදාචාරාත්මක හැකර්වරයෙකුට වැදගත් වන්නේ ඇයි?</p>
+                    <p>DNS පද්ධතියේ දුර්වලතා හරහා පරිශීලකයන් ව්‍යාජ වෙබ් අඩවි වෙත යොමු කිරීමට (DNS Spoofing) හැකර්වරුන්ට හැකිය. එසේම, ඉලක්කගත ආයතනයක DNS වාර්තා (DNS records) පරීක්ෂා කිරීමෙන් ඔවුන් භාවිතා කරන සර්වර්, ඊමේල් පද්ධති වැනි වටිනා තොරතුරු රැසක් අනාවරණය කරගත හැකිය.</p>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">2.5 Ports (වරායන්) - සේවාවන් සඳහා වූ දොරටු</h3>
+                    <p>IP ලිපිනය මඟින් පරිගණකය (ගොඩනැගිල්ල) හඳුනාගත්තද, එම පරිගණකයේ ක්‍රියාත්මක වන විවිධ සේවාවන් (වෙබ් සේවාව, ඊමේල් සේවාව) වෙත ළඟා වීමට නිශ්චිත දොරටුවක් අවශ්‍ය වේ. මෙම දොරටු <strong>Ports</strong> ලෙස හැඳින්වේ. සෑම port එකකටම අංකයක් ඇත (0-65535).</p>
+                    <p>උදාහරණයක් ලෙස, ඔබ වෙබ් අඩවියකට පිවිසෙන විට, ඔබගේ පරිගණකය එම වෙබ් සර්වර් එකේ IP ලිපිනයේ ඇති <strong>Port 80 (HTTP)</strong> හෝ <strong>Port 443 (HTTPS)</strong> වෙත සම්බන්ධ වේ. එය හරියට විශාල ගොඩනැගිල්ලක (IP Address) ඇති නිශ්චිත කාර්යාලයකට (Service) යාමට අදාළ දොරටු අංකය (Port Number) භාවිතා කරනවා වැනිය.</p>
+
+                    <div class="table-responsive mt-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Port අංකය</th>
+                                    <th>Protocol</th>
+                                    <th>භාවිතා කරන සේවාව</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>21</td><td>FTP</td><td>File Transfer Protocol (ගොනු හුවමාරුව)</td></tr>
+                                <tr><td>22</td><td>SSH</td><td>Secure Shell (සුරක්ෂිත දුරස්ථ ප්‍රවේශය)</td></tr>
+                                <tr><td>25</td><td>SMTP</td><td>Simple Mail Transfer Protocol (ඊමේල් යැවීම)</td></tr>
+                                <tr><td>80</td><td>HTTP</td><td>Hypertext Transfer Protocol (වෙබ් පිටු)</td></tr>
+                                <tr><td>443</td><td>HTTPS</td><td>HTTP Secure (සුරක්ෂිත වෙබ් පිටු)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="fw-bold mt-4">සදාචාරාත්මක හැකර්වරයෙකුට වැදගත් වන්නේ ඇයි?</p>
+                    <p>ඉලක්කගත පද්ධතියක "විවෘත" (Open) ports මොනවාදැයි පරිලෝකනය (scan) කිරීමෙන්, එම පද්ධතියේ ක්‍රියාත්මක වන සේවාවන් මොනවාදැයි හඳුනාගත හැකිය. යම් සේවාවක යල් පැන ගිය (outdated) අනුවාදයක් ක්‍රියාත්මක වන්නේ නම්, එහි දන්නා දුර්වලතා (known vulnerabilities) හරහා පද්ධතියට ප්‍රවේශ වීමට හැකර්වරයෙකුට හැකියාව ලැබේ. Port scanning යනු හැකින් ක්‍රියාවලියේ ඉතා වැදගත් අදියරකි.</p>
+                    
+                    <div class="nav-buttons">
+                        <a href="module1.html" class="btn btn-secondary">&laquo; පාඩම 01 වෙත යන්න</a>
+                        <a href="module3.html" class="btn btn-primary">පාඩම 03 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

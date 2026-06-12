@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Build a Strong Software Developer Portfolio | EgoTechWorld</title>
+    <meta name="description" content="A step-by-step guide to creating a standout software developer portfolio. Learn what projects to include, how to use GitHub, and why a personal website is crucial.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .article-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .article-content h3 {
+            color: #0d6efd;
+            margin-top: 2rem;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        footer {
+            background-color: #343a40;
+            color: #ccc;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 0.5rem;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .badge {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/jobsguide/index.html">Job Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog">Blog</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <article class="article-content">
+
+            <header class="article-header text-center">
+                <h1 class="display-5">3. How to Build a Strong Software Developer Portfolio</h1>
+                <p class="lead">Your resume tells them you can code. Your portfolio proves it. This is your single most important asset for getting interviews—let's make it unforgettable.</p>
+            </header>
+
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="video-container shadow">
+                        <iframe src="https://www.youtube.com/embed/g_aM93K_d2k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-7 d-flex flex-column justify-content-center">
+                    <p class="fs-5">If you followed our advice from the first article, you know that a degree is not a requirement. So what replaces it? A strong portfolio. For a self-taught developer or bootcamp grad, your collection of projects is your credibility. It's the tangible evidence that you have the skills listed on your resume.</p>
+                    <p class="fs-5">This guide will walk you through the essential components of a job-winning portfolio: what kind of projects to build, how to present them professionally on GitHub, and how to tie it all together with a personal website that makes you look like a pro.</p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h3>The Golden Rule: Quality Over Quantity</h3>
+            <p>A portfolio with two or three polished, complex, and well-documented projects is infinitely more valuable than one with ten simple "to-do list" apps. Hiring managers have limited time. Your goal is to impress them quickly with projects that demonstrate real-world skills. Avoid including every tiny tutorial you've ever completed. Curate your best work.</p>
+            
+            <h3>What Makes a Great Portfolio Project?</h3>
+            <p>Your projects should showcase the skills you learned about in the previous article. A great project is one that:</p>
+            <ul>
+                <li><strong>Solves a Real Problem:</strong> It doesn't have to be a world-changing startup idea. It could be an app that helps you track your book collection, a script that automates a boring task, or a tool for a niche hobby you have. Projects born from genuine interest are always more compelling.</li>
+                <li><strong>Uses a Modern Tech Stack:</strong> Build projects with the technologies you want to get paid to use. If you're aiming for a front-end job, use a framework like React or Vue. For a back-end role, build a REST API using Node.js or Django.</li>
+                <li><strong>Is Deployed and Live:</strong> A hiring manager is far more likely to be impressed by a link to a working application than a repository they have to download and run themselves. Use free services like Netlify, Vercel (for front-end), or Heroku (for back-end) to get your projects online.</li>
+                <li><strong>Is Well-Documented:</strong> This is crucial and often overlooked. Your project's GitHub repository needs a great `README.md` file.</li>
+            </ul>
+
+            <h3>Your GitHub is Your New Resume</h3>
+            <p>Recruiters and hiring managers will look at your GitHub profile. Make it look professional. Your `README.md` for each project is your sales pitch. It should include:</p>
+            <ul>
+                <li><strong>Project Title and a Live Link:</strong> Put the link to the live demo right at the top. Make it easy for them!</li>
+                <li><strong>A Brief Description:</strong> What is the project and what problem does it solve?</li>
+                <li><strong>Screenshots or GIFs:</strong> Show, don't just tell. A quick animation of your app in action is incredibly effective.</li>
+                <li><strong>Tech Stack:</strong> List the key technologies, languages, and frameworks you used.</li>
+                <li><strong>How to Run Locally:</strong> Provide clear instructions for another developer to get your project running on their machine. This proves you know how to set up a development environment.</li>
+            </ul>
+             <p>Also, keep your contribution graph (the green squares) active. It shows consistency and dedication. Even small, regular commits are better than long periods of inactivity.</p>
+
+            <h3>Tying It All Together: The Personal Portfolio Website</h3>
+            <p>While GitHub is essential for showing your code, a personal website is your professional headquarters. It’s a polished, curated space that you control completely. It should be simple, clean, and mobile-friendly. Include these key sections:</p>
+            <ul>
+                <li><strong>Introduction:</strong> A short, professional bio. Who are you and what are you passionate about building?</li>
+                <li><strong>Projects Section:</strong> The main event. For each project, include its name, a screenshot, a short description, and two links: one to the live app and one to the GitHub repository.</li>
+                <li><strong>Skills:</strong> A list of the technologies you are proficient in.</li>
+                <li><strong>Contact Information:</strong> Make it easy for people to reach you. Include links to your GitHub, LinkedIn, and a professional email address.</li>
+            </ul>
+
+            <hr class="my-4">
+
+            <h3>Conclusion: Start Building Today</h3>
+            <p>Your portfolio is a living document that will grow and evolve with your skills. Don't wait for the "perfect" project idea. Start with something small that genuinely interests you and build upon it. The act of building is how you truly learn, and the finished product is what will open doors to interviews. Remember the goal: create tangible proof that you can solve problems with code.</p>
+
+            <div class="text-center mt-5">
+                <a href="index.html" class="btn btn-primary btn-lg">&larr; Back to Full Guide</a>
+                <a href="article4.html" class="btn btn-success btn-lg">Next Article: Best Job Portals &rarr;</a>
+            </div>
+
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

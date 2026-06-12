@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Leadership & System Design | Egotechworld</title>
+    <meta name="description" content="Learn to think in systems, scale applications, and develop leadership skills for 2025 senior developers.">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background-color: #f9fafb; }
+        .navbar-brand { font-weight: 700; }
+        .blog-post img { max-height: 300px; object-fit: cover; }
+        .alert-info, .alert-danger, .alert-success { font-size: 1rem; }
+        footer { background-color: #212529; color: #fff; }
+        footer a { color: #0d6efd; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">EgoTECH</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav me-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module1.html">Modules</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <a href="login.html" class="btn btn-outline-dark">Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5">
+        <!-- Hero Section -->
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Module 8: Leadership & System Design</h1>
+                <p class="col-md-8 fs-4">Senior developers and engineering leaders must go beyond writing code: they must think in systems, mentor others, and make strategic technical decisions.</p>
+            </div>
+        </div>
+
+        <!-- Blog Content -->
+        <article class="blog-post">
+            <img src="https://images.unsplash.com/photo-1581091870628-0913b5f6d253?crop=entropy&cs=tinysrgb&fit=crop&h=300&w=600" class="img-fluid rounded mb-4" alt="System design diagram on a whiteboard">
+
+            <h2 class="blog-post-title mb-3">Beyond a Single Class: Thinking in Systems</h2>
+            <p>As your career grows, your responsibility shifts from implementing features to designing the systems that contain them. <strong>System design</strong> is the art of defining architecture, components, modules, interfaces, and data to meet functional and non-functional requirements.</p>
+
+            <h2 class="mt-4">Key Concepts You Must Understand</h2>
+            <div class="accordion" id="systemDesignConcepts">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                    <strong>Scalability: Vertical vs. Horizontal</strong>
+                  </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#systemDesignConcepts">
+                  <div class="accordion-body">
+                    <strong>Vertical scaling</strong> adds resources (CPU, RAM) to a single server. <strong>Horizontal scaling</strong> adds more servers to a cluster. Modern cloud-native systems prioritize horizontal scaling for resilience and performance.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                    <strong>Load Balancing</strong>
+                  </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#systemDesignConcepts">
+                  <div class="accordion-body">
+                    Load balancers distribute traffic across multiple servers, preventing overload and ensuring high availability. Understanding different algorithms (round-robin, least connections) is important for designing robust systems.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                    <strong>Caching</strong>
+                  </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#systemDesignConcepts">
+                  <div class="accordion-body">
+                    Caching stores frequently accessed data in high-speed storage like Redis or Memcached to reduce database load and improve latency. Know cache invalidation strategies and expiration policies.
+                  </div>
+                </div>
+              </div>
+               <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                    <strong>Message Queues & Asynchronous Processing</strong>
+                  </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#systemDesignConcepts">
+                  <div class="accordion-body">
+                    For long-running tasks (emails, video processing), use message queues (RabbitMQ, SQS) with background workers. This decouples services and improves user experience. Understand concepts like retries, dead-letter queues, and idempotency.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="mt-4">Leadership & Career Growth</h2>
+            <p>Technical skill alone is not enough. Senior developers and engineering leaders must also mentor, guide technical decisions, and influence team culture.</p>
+            <ul>
+                <li><strong>Mentorship:</strong> Teach juniors, conduct code reviews, and provide constructive feedback.</li>
+                <li><strong>Technical Vision:</strong> Propose system improvements, technology choices, and architectural patterns.</li>
+                <li><strong>Soft Skills:</strong> Communication, empathy, and conflict resolution are essential for team leadership.</li>
+                <li><strong>Decision-Making:</strong> Learn to weigh trade-offs between performance, maintainability, and cost.</li>
+                <li><strong>Continuous Learning:</strong> Stay updated with cloud trends, AI tooling, DevSecOps practices, and new languages.</li>
+            </ul>
+
+            <div class="alert alert-success mt-4" role="alert">
+                <strong>Pro Tip:</strong> Practice designing systems on paper or whiteboards, then discuss them with peers or online communities. Real learning comes from critique and iteration.
+            </div>
+
+            <div class="alert alert-info mt-4" role="alert">
+                <strong>Mindset:</strong> Think beyond features. Think in terms of systems, reliability, scalability, and team impact.
+            </div>
+
+            <div class="alert alert-danger mt-4" role="alert">
+                <strong>Caution:</strong> Over-engineering is a trap. Focus on simplicity and maintainability; optimize only when necessary.
+            </div>
+        </article>
+
+        <!-- Navigation -->
+        <nav class="d-flex justify-content-between mt-5 mb-5">
+            <a href="module7.html" class="btn btn-outline-secondary">&laquo; Previous Module</a>
+            <a href="module9.html" class="btn btn-primary">Next: Continuous Learning & Career Growth &raquo;</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-5 bg-dark">
+        <div class="container">
+            <p>&copy; 2025 Egotechworld</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

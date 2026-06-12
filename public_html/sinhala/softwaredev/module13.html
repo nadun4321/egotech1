@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Frameworks (React/Angular) | මොඩියුලය 13</title>
+    <meta name="description" content="නූතන, ගතික (dynamic) වෙබ් යෙදුම් නිර්මාණය කිරීමේ රහස ඉගෙන ගන්න. React සහ Angular වැනි frontend frameworks අවශ්‍ය වන්නේ ඇයි? Component-Based Architecture සහ Single-Page Applications (SPA) යනු මොනවාදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="frontend frameworks sinhala, react sinhala, angular sinhala, what is react, what is angular, component based architecture, single page application sinhala, frontend development, frontend ඉගෙනුම">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .tech-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .tech-card h4 {
+            font-weight: 600;
+        }
+        .react-card { border-left: 5px solid #61dafb; }
+        .angular-card { border-left: 5px solid #dd0031; }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 13: Frontend Development (React/Angular)</h1>
+            <p class="lead mb-0">සංකීර්ණ පරිශීලක අතුරුමුහුණත් (UIs) පහසුවෙන් නිර්මාණය කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>සරල JavaScript වලින් ඔබ්බට: Frameworks අවශ්‍ය වන්නේ ඇයි?</h3>
+            <p>
+                අපි 11 වන මොඩියුලයේදී HTML, CSS, සහ JavaScript භාවිතා කර වෙබ් පිටු නිර්මාණය කරන ආකාරය ඉගෙන ගත්තෙමු. සරල වෙබ් අඩවි සඳහා එය ප්‍රමාණවත් වුවත්, Facebook, Gmail, හෝ Netflix වැනි මහා පරිමාණ, දත්ත-ප්‍රමුඛ (data-driven) යෙදුමක් නිර්මාණය කිරීමේදී, සරල JavaScript (vanilla JS) භාවිතා කිරීම ඉතා සංකීර්ණ සහ අවුල් සහගත විය හැක. දත්ත වෙනස් වන සෑම විටම, වෙබ් පිටුවේ කුමන කොටස වෙනස් කළ යුතුදැයි අතින් (manually) ලිවීම ඉතා අපහසු කාර්යයකි.
+            </p>
+            <p>
+                මෙම අභියෝගයට විසඳුම ලෙස <strong>Frontend Frameworks</strong> බිහි විය. මෙම රාමු (frameworks) මගින් සංකීර්ණ UI (User Interface) නිර්මාණය කිරීම සඳහා ව්‍යුහගත සහ කාර්යක්ෂම ක්‍රමවේදයක් සපයයි. ඒවායේ ප්‍රධානතම සංකල්පය වන්නේ <strong>Component-Based Architecture</strong> යි.
+            </p>
+            <p>
+                <strong>උපමාව:</strong> මෙය හරියට <strong>LEGO</strong> වලින් යමක් තනනවා වැනිය. සම්පූර්ණ නිර්මාණයම එකම මැටි ගුලියකින් (vanilla JS) හදනවා වෙනුවට, අපි කුඩා, නැවත නැවත භාවිතා කළ හැකි LEGO කැබලි (Components) භාවිතා කරමු. උදාහරණයක් ලෙස, `Button`, `Navbar`, `UserProfileCard` වැනි components නිර්මාණය කර, ඒවා එකට එකතු කර සම්පූර්ණ UI එක ගොඩනගා ගත හැක.
+            </p>
+
+            <h3>නූතන වෙබ් යෙදුම්වල දැවැන්තයන්: React සහ Angular</h3>
+            <p>Frontend frameworks බොහෝමයක් තිබුණත්, කර්මාන්තයේ වඩාත්ම ප්‍රචලිත සහ බලවත්ම දෙකක් ලෙස React සහ Angular හැඳින්විය හැක.</p>
+
+            <div class="tech-card react-card">
+                <h4>1. React (Developed by Facebook)</h4>
+                <p>React යනු පරිශීලක අතුරුමුහුණත් නිර්මාණය කිරීම සඳහා වන <strong>පුස්තකාලයකි (library)</strong>. එය සම්පූර්ණ රාමුවක් තරම් දැඩි නීතිරීති පනවන්නේ නැති අතර, සංවර්ධකයාට වැඩි නම්‍යශීලී බවක් ලබා දේ. React හි ප්‍රධාන අරමුණ, යෙදුමේ දත්ත ("state") වෙනස් වන විට, UI එක කාර්යක්ෂමව යාවත්කාලීන කිරීමයි.</p>
+                <ul>
+                    <li><strong>Virtual DOM:</strong> React, UI එකේ වෙනස්කම් ඉතා වේගයෙන් සිදු කිරීම සඳහා Virtual DOM නමින් තාක්ෂණයක් භාවිතා කරයි.</li>
+                    <li><strong>JSX:</strong> JavaScript කේතය තුළම HTML වැනි සින්ටැක්ස් ලිවීමට ඉඩ සලසන JSX, components නිර්මාණය කිරීම ඉතා පහසු කරයි.</li>
+                    <li><strong>පරිසර පද්ධතිය (Ecosystem):</strong> React යනු UI library එකක් පමණක් නිසා, routing (පිටු අතර මාරුවීම) සඳහා `React Router` වැනි සහ state management (සංකීර්ණ දත්ත කළමනාකරණය) සඳහා `Redux` වැනි වෙනත් libraries සමග එකට භාවිතා කරයි.</li>
+                </ul>
+            </div>
+
+            <div class="tech-card angular-card">
+                <h4>2. Angular (Developed by Google)</h4>
+                <p>Angular යනු වෙබ් යෙදුම් නිර්මාණය කිරීම සඳහා වන සම්පූර්ණ <strong>රාමුවකි (framework)</strong>. එය "batteries-included" දර්ශනය මත ගොඩනැගී ඇත, එනම් යෙදුමකට අවශ්‍ය වන බොහෝ දේ (routing, HTTP client, form management) Angular මගින්ම සපයයි. මෙය විශාල, සංකීර්ණ ව්‍යාපෘති සඳහා ඉතා ව්‍යුහගත ප්‍රවේශයක් ලබා දේ.</p>
+                <ul>
+                    <li><strong>TypeScript:</strong> Angular, JavaScript හි වැඩිදියුණු කළ අනුවාදයක් වන TypeScript භාවිතා කරයි. එමගින් කේතයේ ගුණාත්මකභාවය සහ නඩත්තුව පහසු වේ.</li>
+                    <li><strong>ව්‍යුහගත ගෘහ නිර්මාණ ශිල්පය:</strong> Modules, Components, Services වැනි පැහැදිලි ව්‍යුහයක් අනුගමනය කරයි.</li>
+                    <li><strong>Two-Way Data Binding:</strong> UI එකේ සිදුවන වෙනස්කම් ස්වයංක්‍රීයව දත්ත ආකෘතියේ (data model) යාවත්කාලීන කිරීම සහ එහි අනෙක් පැත්ත සිදුවීම, සංවර්ධනය වේගවත් කරයි.</li>
+                </ul>
+            </div>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                React ද Angular ද යන තේරීම ව්‍යාපෘතියේ අවශ්‍යතා සහ කණ්ඩායමේ කැමැත්ත මත රඳා පවතී. React නම්‍යශීලී බව සහ වේගවත් ආරම්භයක් ලබා දෙන අතර, Angular විශාල යෙදුම් සඳහා ශක්තිමත්, ව්‍යුහගත පදනමක් ලබා දේ. වැදගත්ම දෙය වන්නේ මෙම frameworks පිටුපස ඇති මූලික සංකල්ප, එනම් Component-Based Architecture සහ State Management අවබෝධ කර ගැනීමයි.
+            </p>
+            <p>
+                දැන් අපි Frontend සහ Backend යන අංශ දෙකම ගොඩනගන ආකාරය පිළිබඳව ඉගෙන ගෙන අවසන්. නමුත්, අප නිර්මාණය කළ මෘදුකාංගය නිවැරදිව, දෝෂ රහිතව ක්‍රියාත්මක වන්නේදැයි තහවුරු කරගන්නේ කෙසේද? ඕනෑම වෘත්තීය මෘදුකාංගයක අත්‍යවශ්‍යම කොටසක් වන <strong>"මෘදුකාංග පරීක්ෂාව සහ තත්ත්ව සහතිකය (Testing & QA)"</strong> පිළිබඳව අපි ඊළඟ මොඩියුලයෙන් සාකච්ඡා කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

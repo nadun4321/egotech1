@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 4: ශ්‍රිත (Functions) - Python පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .output-block {
+            background-color: #e9ecef;
+            color: #000000;
+            padding: 1rem;
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Python පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-primary">4. ශ්‍රිත (Functions)</h1>
+                <h2 class="card-subtitle mb-4 text-muted">පාඩම 4.1: ශ්‍රිතයක් නිර්වචනය සහ කැඳවීම</h2>
+
+                <p>ශ්‍රිතයක් යනු නිශ්චිත කාර්යයක් ඉටු කිරීම සඳහා ලියන ලද, නැවත නැවත භාවිතා කළ හැකි කේත කොටසකි. එය හරියටම යම් කාර්යයක් සඳහා වූ කුඩා වැඩසටහනක් වැනිය. ඔබ එය වරක් නිර්වචනය කළ පසු, ඔබට අවශ්‍ය ඕනෑම වාර ගණනක් එය "කැඳවීම" (call) මගින් භාවිතා කළ හැක.</p>
+
+                <h3 class="mt-5 text-primary">ශ්‍රිතයක් නිර්වචනය කිරීම (Defining a Function)</h3>
+                <p>Python වල ශ්‍රිතයක් නිර්වචනය කරන්නේ <code>def</code> යන මූල පදය (keyword) භාවිතා කරමිනි.</p>
+                <div class="code-block">
+                    <pre><code># ශ්‍රිතය නිර්වචනය කිරීම
+def show_greeting():
+    print("-------------------------")
+    print("ආයුබෝවන්!")
+    print("Python ශ්‍රිත පාඩමට ඔබව සාදරයෙන් පිළිගනිමු.")
+    print("-------------------------")</code></pre>
+                </div>
+                
+                <h3 class="mt-5 text-primary">ශ්‍රිතයක් කැඳවීම (Calling a Function)</h3>
+                <p>ශ්‍රිතයක් නිර්වචනය කළ පමණින් එය ක්‍රියාත්මක නොවේ. එය ක්‍රියාත්මක කිරීමට, ඔබ එය නමින් "කැඳවිය" යුතුය.</p>
+                <div class="code-block">
+                    <pre><code># ශ්‍රිතය කැඳවීම
+print("පළමු වරට ශ්‍රිතය කැඳවීම:")
+show_greeting()
+
+print("\nදෙවන වරට ශ්‍රිතය කැඳවීම:")
+show_greeting()</code></pre>
+                </div>
+
+                <hr class="my-5">
+
+                <h3 class="mt-5 text-primary">පරාමිතීන් සහ ආර්ගියුමන්ට් (Parameters and Arguments)</h3>
+                <p>ශ්‍රිත වඩාත් ප්‍රයෝජනවත් වන්නේ ඒවාට පිටතින් දත්ත ලබාගෙන වැඩ කිරීමට හැකි වූ විටය.</p>
+                <ul>
+                    <li>**පරාමිතිය (Parameter):** ශ්‍රිතය නිර්වචනය කිරීමේදී, වරහන් තුළට යොදන විචල්‍යයයි.</li>
+                    <li>**ආර්ගියුමන්ට් (Argument):** ශ්‍රිතය කැඳවීමේදී, වරහන් තුළට ලබාදෙන සැබෑ අගයයි.</li>
+                </ul>
+                <p><strong>උදාහරණය:</strong></p>
+                <div class="code-block">
+                    <pre><code># 'user_name' යනු පරාමිතියයි (parameter)
+def greet_person(user_name):
+    print(f"ආයුබෝවන්, {user_name}!")
+
+# "කමල්" සහ "සමන්ති" යනු ආර්ගියුමන්ට් වේ (arguments)
+greet_person("කමල්")
+greet_person("සමන්ති")</code></pre>
+                </div>
+
+                <hr class="my-5">
+
+                <h3 class="mt-5 text-primary">ප්‍රතිලාභ අගයන් (Return Values)</h3>
+                <p>සමහර විට ශ්‍රිතයකින් යම් කාර්යයක් කර, එහි ප්‍රතිඵලය ආපසු ලබා දීමට අපට අවශ්‍ය වේ. මේ සඳහා <code>return</code> යන මූල පදය භාවිතා කරයි.</p>
+                <p><strong>උදාහරණය:</strong></p>
+                <div class="code-block">
+                    <pre><code>def add_numbers(num1, num2):
+    total = num1 + num2
+    return total # පිළිතුර print කරනවා වෙනුවට, එය ආපසු ලබා දෙයි
+
+# ශ්‍රිතය කැඳවා, ලැබෙන ප්‍රතිඵලය 'result' විචල්‍යයේ ගබඩා කරගැනීම
+result = add_numbers(8, 12)
+print(f"ශ්‍රිතයෙන් ලැබුණු ප්‍රතිඵලය: {result}")
+print(f"එම ප්‍රතිඵලය භාවිතා කර තවත් ගණනයක්: {result * 2}")</code></pre>
+                </div>
+                <p><strong>ප්‍රතිඵලය:</strong></p>
+                <div class="output-block">
+                    <pre><code>ශ්‍රිතයෙන් ලැබුණු ප්‍රතිඵලය: 20
+එම ප්‍රතිඵලය භාවිතා කර තවත් ගණනයක්: 40</code></pre>
+                </div>
+
+                <p>ශ්‍රිත යනු විශාල වැඩසටහන් කුඩා, කළමනාකරණය කළ හැකි කොටස් වලට බෙදීමට ඇති හොඳම ක්‍රමයයි. ඔබ දැන් Python වල මූලික සහ අතරමැදි මට්ටමේ වැදගත්ම කොටස් සියල්ල ඉගෙනගෙන අවසන්.</p>
+
+                <div class="navigation-buttons">
+                    <a href="lesson3-4-sets.html" class="btn btn-secondary">&larr; පෙර පාඩම</a>
+                    <a href="lesson5-1-file-handling.html" class="btn btn-primary">ඊළඟ පාඩම: ගොනු කළමනාකරණය &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+      <div class="text-center p-3">
+        © 2025 Python පාඨමාලාව
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

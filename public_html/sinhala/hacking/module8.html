@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 08: සමාජ ඉංජිනේරු ශිල්පය | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ අටවන පාඩම. Social Engineering හෙවත් මිනිස් මනස හැසිරවීමෙන් තොරතුරු ලබාගන්නා ආකාරය, Phishing, Baiting වැනි ප්‍රහාර සහ ඒවායින් ආරක්ෂා වන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="social engineering sinhala, what is phishing sinhala, spear phishing sinhala, baiting attack, human hacking sinhala, how to prevent phishing, සමාජ ඉංජිනේරු ශිල්පය">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module8.html">
+
+    <meta property="og:title" content="පාඩම 08: සමාජ ඉංජිනේරු ශිල්පය (Social Engineering)">
+    <meta property="og:description" content="තාක්ෂණයට වඩා මිනිස් දුර්වලතා ඉලක්ක කරන ප්‍රහාර. ආරක්ෂක දාමයේ දුර්වලම පුරුක වන මිනිසා හැසිරවන ආකාරය.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module8.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module8.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .attack-card {
+            border: 1px solid #dee2e6;
+            transition: box-shadow 0.3s ease;
+        }
+        .attack-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .prevention-card {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 08: සමාජ ඉංජිනේරු ශිල්පය</h1>
+            <p class="lead">පරිගණකය නොව, මිනිස් මනස හැක් කිරීම. ආරක්ෂාවේ ඇති දුර්වලම පුරුක ඔබද?</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">8.1 සමාජ ඉංජිනේරු ශිල්පය (Social Engineering) යනු කුමක්ද?</h3>
+                    <p><strong>සමාජ ඉංජිනේරු ශිල්පය</strong> යනු තාක්ෂණික දුර්වලතා භාවිතා කරනවා වෙනුවට, මිනිසුන්ගේ මනෝභාවය, විශ්වාසය සහ හැඟීම් හසුරුවා, ඔවුන්ව රවටා, සංවේදී තොරතුරු (මුරපද, බැංකු විස්තර) හෙළි කරවා ගැනීමට හෝ ආරක්ෂක ක්‍රියාමාර්ග මඟ හැරීමට පොළඹවා ගැනීමේ කලාවයි. සරලවම කිවහොත්, මෙය <strong>"මිනිස් හැකින්" (Human Hacking)</strong> ලෙස හැඳින්විය හැක.</p>
+                    <p>කොතරම් ශක්තිමත් Firewall, Antivirus මෘදුකාංග තිබුණත්, එක් සේවකයෙකු හෝ පරිශීලකයෙකු රැවටීමට හසු වුවහොත්, සම්පූර්ණ පද්ධතියම අවදානමකට ලක්විය හැකිය. හැකර්වරුන් දන්නවා, තාක්ෂණික ආරක්ෂක පද්ධතියක් බිඳ දමනවාට වඩා මිනිසෙකු රැවටීම බොහෝ විට පහසු බව.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">8.2 සුලභ සමාජ ඉංජිනේරු ප්‍රහාර</h3>
+                    <p>හැකර්වරුන් මිනිසුන්ව රැවටීමට විවිධ උපක්‍රම භාවිතා කරයි. ඒවායින් කිහිපයක් මෙසේය:</p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 attack-card">
+                                <div class="card-header bg-primary text-white fw-bold">1. Phishing (ෆිෂින්)</div>
+                                <div class="card-body">
+                                    <p>මෙය බහුලවම දක්නට ලැබෙන ප්‍රහාරයකි. මෙහිදී හැකර්වරයා, බැංකුවක්, සමාජ මාධ්‍ය සේවාවක් හෝ වෙනත් විශ්වාසවන්ත ආයතනයක් ලෙස පෙනී සිටිමින්, විශාල පිරිසකට ව්‍යාජ ඊමේල් හෝ කෙටි පණිවිඩ යවයි. මෙම පණිවිඩවල "ඔබගේ ගිණුම අවහිර කර ඇත," "ඔබ ලොතරැයියක් දිනා ඇත" වැනි හදිසි හෝ ආකර්ෂණීය දෙයක් සඳහන් කර, ව්‍යාජ වෙබ් අඩවියකට පිවිසෙන ලෙස පරිශීලකයන්ව පොළඹවයි.</p>
+                                    <p><strong>උපමාව:</strong> ධීවරයෙකු මුහුදට දැලක් දමා, අසුවන ඕනෑම මාළුවෙක් අල්ලා ගැනීමට උත්සාහ කරනවා වැනිය.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 attack-card">
+                                <div class="card-header bg-warning text-dark fw-bold">2. Spear Phishing (ඉලක්කගත ෆිෂින්)</div>
+                                <div class="card-body">
+                                    <p>මෙය Phishing වලට වඩා දියුණු සහ භයානක ප්‍රහාරයකි. මෙහිදී හැකර්වරයා විශාල පිරිසකට එකම පණිවිඩය යවනවා වෙනුවට, නිශ්චිත පුද්ගලයෙකු හෝ කුඩා කණ්ඩායමක් ඉලක්ක කරයි. ප්‍රහාරය එල්ල කිරීමට පෙර, ඉලක්කය පිළිබඳව (ඔහු වැඩ කරන ස්ථානය, මිතුරන්, කැමති දේවල්) හොඳින් අධ්‍යයනය කර, එම පුද්ගලයාටම විශේෂයෙන් සකස් කළ, ඉතා විශ්වාසනීය පණිවිඩයක් යවයි.</p>
+                                    <p><strong>උපමාව:</strong> දඩයක්කරුවෙකු නිශ්චිත සතෙකු ඉලක්ක කර, සැලසුම් සහගතව දඩයමේ යෙදෙනවා වැනිය.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-4">
+                             <div class="card h-100 attack-card">
+                                <div class="card-header fw-bold">3. Baiting (ඇමක් යෙදීම)</div>
+                                <div class="card-body">
+                                    <p>මෙහිදී හැකර්වරයා, මිනිසුන්ගේ කුතුහලය හෝ කෑදරකම ප්‍රයෝජනයට ගනී. උදාහරණයක් ලෙස, "Latest Movies" හෝ "Confidential Salaries" ලෙස ලේබල් ගැසූ, අනිෂ්ට මෘදුකාංග (malware) අඩංගු USB පෙන් ඩ්‍රයිව් එකක් පොදු ස්ථානයක (කාර්යාලයේ, වාහන නැවතුම්පළක) දමා යයි. යමෙකු එය සොයාගෙන, කුතුහලයට තම පරිගණකයට සම්බන්ධ කළහොත්, එහි ඇති malware එක ස්වයංක්‍රීයව ක්‍රියාත්මක වී හැකර්වරයාට පද්ධතියට ප්‍රවේශය ලබා දෙයි.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mt-5 mb-4">8.3 සමාජ ඉංජිනේරු ප්‍රහාර වලින් ආරක්ෂා වන්නේ කෙසේද?</h3>
+                    <p>තාක්ෂණයට වඩා ඔබගේ විචක්ෂණභාවය මෙහිදී වැදගත් වේ. සැමවිටම <strong>"සැකයෙන් සිතන්න, ක්ලික් කිරීමට පෙර සිතන්න"</strong> යන ආකල්පය ඇති කරගන්න.</p>
+                    
+                    <div class="card p-4 prevention-card">
+                        <h5 class="card-title">ආරක්ෂා වීමට ප්‍රධාන උපදෙස්:</h5>
+                        <ul>
+                            <li><strong>📧 ඊමේල් යවන්නා තහවුරු කරන්න:</strong> ඔබට ලැබෙන ඊමේල් වල "From" ලිපිනය දෙස හොඳින් බලන්න. බැංකුවකින් යැයි කියන ඊමේල් එකක් `bankofceylon@gmail.com` වැනි பொது ලිපිනයකින් පැමිණිය නොහැක. (උදා: `info@boc.lk` වැනි නිල ලිපිනයක් විය යුතුය).</li>
+                            <li><strong>🔗 ලින්ක් මත සැරිසරන්න (Hover):</strong> ඊමේල් එකක ඇති ලින්ක් එකක් ක්ලික් කිරීමට පෙර, මවුසය ඒ මතට ගෙන යන්න. එවිට බ්‍රව්සරයේ පහළින් එම ලින්ක් එක ඇත්තටම ඔබව රැගෙන යන වෙබ් ලිපිනය පෙන්වයි. එය සැක සහිත නම් (උදා: `bankofceylon.login-page.com` වැනි) කිසිවිටෙක ක්ලික් නොකරන්න.</li>
+                            <li><strong>🏃‍♂️ හදිසි සහ තර්ජනාත්මක පණිවිඩ ගැන සැක සිතන්න:</strong> "වහාම ක්‍රියාත්මක වන්න," "ඔබගේ ගිණුම පැය 24කින් අක්‍රිය වේ" වැනි ඔබව බිය ගන්වන හෝ හදිසි කරන පණිවිඩ ගැන දෙවරක් සිතන්න. හැකර්වරුන් ඔබව සිතන්නට පෙළඹවීමට පෙර ක්‍රියා කරවීමට උත්සාහ කරයි.</li>
+                            <li><strong>🔒 පුද්ගලික තොරතුරු ඉල්ලීම් ගැන සැලකිලිමත් වන්න:</strong> කිසිදු නීත්‍යානුකූල ආයතනයක් ඊමේල් එකක් හරහා ඔබගේ මුරපදය, PIN අංකය හෝ සම්පූර්ණ ක්‍රෙඩිට් කාඩ් විස්තර ඉල්ලා නොසිටී.</li>
+                            <li><strong>🎁 නොමිලේ ලැබෙන දේ ගැන ප්‍රවේශම් වන්න:</strong> "ඔබ iPhone එකක් දිනා ඇත!" වැනි ද предложения ඇත්ත වීමට නොහැකි තරම් හොඳ යැයි හැඟේ නම්, එය බොහෝ විට වංචාවකි.</li>
+                            <li><strong>❓ සැක නම්, සෘජුවම අමතන්න:</strong> ඔබට බැංකුවකින් යැයි කියන ඊමේල් එකක් ගැන සැකයක් ඇත්නම්, එම ඊමේල් එකට පිළිතුරු දෙනවා වෙනුවට, ඔබ දන්නා බැංකුවේ නිල දුරකථන අංකයට කතා කර එය තහවුරු කරගන්න.</li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <a href="module7.html" class="btn btn-secondary">&laquo; පාඩම 07 වෙත යන්න</a>
+                        <a href="module9.html" class="btn btn-primary">පාඩම 09 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

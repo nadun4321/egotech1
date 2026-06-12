@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 9 – මෘදුකාංගය බෙදාහැරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto+Sans+Sinhala', sans-serif; 
+        }
+        .sidebar { 
+            position: sticky; 
+            top: 1rem; 
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .main-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5>📚 පාඨමාලා ඒකක</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="module1.html">ඒකකය 1 – හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module2.html">ඒකකය 2 – පරිසරය සකසා ගැනීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module3.html">ඒකකය 3 – UI නිර්මාණය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module4.html">ඒකකය 4 – Calculator ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module5.html">ඒකකය 5 – Notes App ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module6.html">ඒකකය 6 – පැකේජ් කිරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module7.html">ඒකකය 7 – අතරමැදි විශේෂාංග</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module8.html">ඒකකය 8 – උසස් GUI</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="module9.html">ඒකකය 9 – බෙදාහැරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module10.html">ඒකකය 10 – අවසාන ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><hr><a class="nav-link" href="index.html">&laquo; මුල් පිටුවට යන්න</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4 main-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">ඒකකය 9 – වෘත්තීය මට්ටමින් මෘදුකාංගය බෙදාහැරීම (Deployment) 💿</h1>
+            </div>
+            <p>අපි 6 වන ඒකකයේදී අපේ මෘදුකාංගය සඳහා <code>.exe</code> ගොනුවක් සෑදුවෙමු. එය යහළුවෙකුට ලබා දීමට හොඳ ක්‍රමයකි. නමුත්, ඔබ Microsoft Word හෝ VLC වැනි විශාල මෘදුකාංග ස්ථාපනය (install) කරද්දී, ඔබ දකින්නේ <code>.exe</code> ගොනුවක් පමණක් නොවේ. ඒ වෙනුවට, ඔබ දකින්නේ <code>setup.exe</code> නමින් එන ස්ථාපකයක් (Installer) එකකි.</p>
+            <p>මෙම Installer එක මඟින් මෘදුකාංගය Program Files ෆෝල්ඩරයේ නිසි ලෙස ස්ථාපනය කිරීම, Desktop Shortcut එකක් සෑදීම, සහ පසුව Control Panel එකෙන් Uninstall කිරීමේ හැකියාව වැනි දේ ලබා දේ. මෙම ඒකකයේදී, අපි අපේ මෘදුකාංගය සඳහාත් එවැනි Installer එකක් සාදන ආකාරය ඉගෙන ගනිමු.</p>
+
+            <h3>⭐ මෘදුකාංග බෙදාහැරීමේදී හොඳම පුරුදු (Best Practices)</h3>
+            <p>Installer එක නිර්මාණය කිරීමට පෙර, අපගේ මෘදුකාංගය සම්පූර්ණ සහ වෘත්තීය එකක් බවට පත් කිරීමට තවත් කරුණු කිහිපයක් ගැන සැලකිලිමත් වෙමු.</p>
+            <ul>
+                <li><strong>බලපත්‍රයක් ඇතුළත් කිරීම (License):</strong> ඔබේ මෘදුකාංගය අන් අයට භාවිතා කළ හැක්කේ කෙසේද (නොමිලේ ද, නැවත විකිණිය හැකිද, කේතය වෙනස් කළ හැකිද) යන්න පැහැදිලි කිරීමට <code>LICENSE.txt</code> ගොනුවක් ඇතුළත් කරන්න. MIT, GPL වැනි සම්මත බලපත්‍ර මේ සඳහා බහුලව භාවිතා වේ.</li>
+                <li><strong>README ගොනුවක් සකස් කිරීම:</strong> ඔබේ මෘදුකාංගය කුමක්ද, එහි විශේෂාංග මොනවාද, එය භාවිතා කරන්නේ කෙසේද යන්න පැහැදිලි කරන <code>README.md</code> ගොනුවක් සකස් කරන්න.</li>
+                <li><strong>අයිකන් සහ අනුවාද තොරතුරු (Icon and Version Info):</strong> PyInstaller භාවිතා කරන විට, අමතර විධාන යොදා ඔබේ මෘදුකාංගයට අනන්‍ය icon එකක් සහ අනුවාද අංකයක් (උදා: v1.0) <code>.exe</code> ගොනුවටම ඇතුළත් (embed) කළ හැක.</li>
+            </ul>
+
+            <hr>
+
+            <h3>📀 Inno Setup සමඟ Installer නිර්මාණය කිරීම</h3>
+            <p><strong>Inno Setup</strong> යනු Windows සඳහා ස්ථාපක (installers) නිර්මාණය කිරීමට ඇති ඉතා බලවත්, ජනප්‍රිය සහ සම්පූර්ණයෙන්ම <strong>නොමිලේ</strong> ලබා දෙන මෙවලමකි. එය භාවිතා කරන ආකාරය ඉතා සරලය.</p>
+            <p>ක්‍රියාවලිය මෙසේය:</p>
+            <ol>
+                <li>Inno Setup මෘදුකාංගය ඔවුන්ගේ වෙබ් අඩවියෙන් බාගත කර ඔබේ පරිගණකයේ ස්ථාපනය කරගන්න.</li>
+                <li>ඔබ සරල script ගොනුවක් (මෙය <code>.iss</code> ගොනුවක් ලෙස save කරයි) නිර්මාණය කළ යුතුය. මෙම script එක වට්ටෝරුවක් වැනිය; එය Installer එක සෑදිය යුතු ආකාරය Inno Setup වෙත දන්වයි.</li>
+                <li>මෙම script එකට පහත තොරතුරු ඇතුළත් වේ:
+                    <ul>
+                        <li>ඔබේ මෘදුකාංගයේ නම, අනුවාදය, සහ නිෂ්පාදකයාගේ නම.</li>
+                        <li>Installer එකට ඇතුළත් කළ යුතු ගොනු (අපේ <code>dist</code> ෆෝල්ඩරයේ ඇති <code>.exe</code> ගොනුව).</li>
+                        <li>Desktop සහ Start Menu වල Shortcuts සෑදිය යුතුද යන්න.</li>
+                        <li>Uninstall කිරීමේ හැකියාව ලබා දිය යුතුද යන්න.</li>
+                    </ul>
+                </li>
+                <li>අවසානයේ, ඔබ මෙම script ගොනුව Inno Setup මෘදුකාංගය මඟින් compile කළ විට, එය ඔබට සියල්ල ඇතුළත් තනි <code>setup.exe</code> ගොනුවක් නිර්මාණය කර දෙනු ඇත.</li>
+            </ol>
+            <p>දැන් ඔබට මෙම <code>setup.exe</code> ගොනුව පරිශීලකයන්ට ලබා දිය හැක. ඔවුන්ට එය double-click කර, next-next-finish යන සුපුරුදු ආකාරයට ඔබේ මෘදුකාංගය ස්ථාපනය කරගත හැක.</p>
+            
+            <hr>
+            
+            <h3>🔄 ස්වයංක්‍රීය යාවත්කාලීන (Auto-updates) - (විකල්ප සංකල්පයක්)</h3>
+            <p>නවීන මෘදුකාංග වල ඔබ දකින තවත් වැදගත් අංගයක් නම්, ඒවා ස්වයංක්‍රීයව යාවත්කාලීන (auto-update) වීමයි. මෙය තරමක් උසස් මාතෘකාවකි, නමුත් එහි මූලික සංකල්පය දැන සිටීම වටී.</p>
+            <p>සාමාන්‍යයෙන් මෙය ක්‍රියාත්මක වන්නේ මෙසේය:
+            ඔබේ මෘදුකාංගය ක්‍රියාත්මක වන විට, එය අන්තර්ජාලයේ නිශ්චිත ලිපිනයකට (උදා: GitHub Releases පිටුවකට) ගොස්, දැනට ඇති අනුවාදයට වඩා නව අනුවාදයක් තිබේදැයි පරීක්ෂා කරයි. නව අනුවාදයක් ඇත්නම්, එය පරිශීලකයාට දැනුම් දී, නව Installer එක බාගත කරගැනීමට සලස්වයි.</p>
+            <p>මෙය මෙම ආරම්භක පාඨමාලාවේ විෂය පථයෙන් ඔබ්බට ගියත්, ඔබ අනාගතයේදී විශාල මෘදුකාංගයක් නිර්මාණය කරන්නේ නම්, මෙය අනිවාර්යයෙන්ම සලකා බැලිය යුතු අංගයකි.</p>
+
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item"><a class="page-link" href="module8.html">පෙර පිටුව</a></li>
+                    <li class="page-item"><a class="page-link" href="module10.html">ඊළඟ පිටුව</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

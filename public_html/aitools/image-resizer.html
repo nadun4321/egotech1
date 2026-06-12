@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Resizer - Free Online Tool to Resize Pictures</title>
+    <meta name="description" content="Easily resize any image (JPG, PNG) to specific dimensions or by percentage with our free online image resizer. Optimize your images for web and social media.">
+    <meta name="keywords" content="image resizer, resize image, picture resizer, photo resizer, online image tool, image optimizer">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .resizer-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #upload-label {
+            cursor: pointer;
+            border: 2px dashed #dee2e6;
+            display: block;
+            padding: 40px 20px;
+            transition: background-color 0.2s ease;
+        }
+        #upload-label:hover {
+            background-color: #e9ecef;
+        }
+        #image-preview {
+            max-width: 100%;
+            max-height: 400px;
+            margin-top: 20px;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Free Online Image Resizer</h1>
+            <p class="lead">Resize, crop, and optimize your images in seconds.</p>
+        </header>
+
+        <div class="card resizer-card">
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-lg-7 text-center">
+                        <input type="file" id="image-upload" class="d-none" accept="image/png, image/jpeg">
+                        <label for="image-upload" id="upload-label" class="rounded">
+                            <i class="bi bi-upload fs-1 text-primary"></i>
+                            <h5 class="mt-2">Click to Upload Image</h5>
+                            <p class="text-muted mb-0">or drag and drop here</p>
+                        </label>
+                        <img id="image-preview" src="" alt="Image Preview" class="d-none rounded">
+                    </div>
+                    <div class="col-lg-5">
+                        <div id="options-container" class="d-none">
+                            <h5 class="mb-3">Resize Options</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Resize by:</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="resizeType" id="byPixels" value="pixels" checked>
+                                    <label class="form-check-label" for="byPixels">Pixels</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="resizeType" id="byPercent" value="percent">
+                                    <label class="form-check-label" for="byPercent">Percentage</label>
+                                </div>
+                            </div>
+                            
+                            <div id="pixel-options">
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text" style="width: 80px;">Width</span>
+                                    <input type="number" class="form-control" id="width-input">
+                                    <span class="input-group-text">px</span>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" style="width: 80px;">Height</span>
+                                    <input type="number" class="form-control" id="height-input">
+                                    <span class="input-group-text">px</span>
+                                </div>
+                            </div>
+
+                            <div id="percent-options" class="d-none">
+                                <label for="percent-slider" class="form-label">Scale: <span id="percent-value" class="fw-bold">50</span>%</label>
+                                <input type="range" class="form-range" id="percent-slider" min="1" max="100" value="50">
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="aspect-ratio-lock" checked>
+                                <label class="form-check-label" for="aspect-ratio-lock">Maintain aspect ratio</label>
+                            </div>
+
+                            <div class="d-grid">
+                                <button id="download-btn" class="btn btn-success btn-lg">
+                                    <i class="bi bi-download"></i> Resize & Download
+                                </button>
+                            </div>
+                        </div>
+                        <div id="no-options" class="text-center text-muted pt-5">
+                            <p>Upload an image to see resizing options.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">Why Resizing Images is Crucial for Your Website</h2>
+            <p>Large, high-resolution images can significantly slow down your website's loading time. Image resizing is the process of reducing an image's file size by decreasing its pixel dimensions, which is one of the most effective ways to improve web performance.</p>
+
+            <h3>Key Benefits of Resizing Images</h3>
+            <dl class="row">
+                <dt class="col-sm-4">Improved Page Load Speed</dt>
+                <dd class="col-sm-8">Smaller images download faster. A quick-loading website provides a better user experience, which can lead to lower bounce rates and higher engagement.</dd>
+
+                <dt class="col-sm-4">Better SEO Rankings</dt>
+                <dd class="col-sm-8">Website speed is a confirmed ranking factor for search engines like Google. By optimizing your images, you can improve your site's SEO performance and visibility.</dd>
+
+                <dt class="col-sm-4">Bandwidth Savings</dt>
+                <dd class="col-sm-8">Serving smaller image files reduces the amount of data transferred from your server, which can lower your hosting costs.</dd>
+                
+                <dt class="col-sm-4">Proper Display on Devices</dt>
+                <dd class="col-sm-8">Resizing ensures your images are displayed at the intended size on different screen resolutions without the browser having to scale them down, which can sometimes result in poor quality.</dd>
+            </dl>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const imageUpload = document.getElementById('image-upload');
+            const uploadLabel = document.getElementById('upload-label');
+            const imagePreview = document.getElementById('image-preview');
+            const optionsContainer = document.getElementById('options-container');
+            const noOptions = document.getElementById('no-options');
+            
+            const widthInput = document.getElementById('width-input');
+            const heightInput = document.getElementById('height-input');
+            const percentSlider = document.getElementById('percent-slider');
+            const percentValue = document.getElementById('percent-value');
+            
+            const resizeTypeRadios = document.querySelectorAll('input[name="resizeType"]');
+            const pixelOptions = document.getElementById('pixel-options');
+            const percentOptions = document.getElementById('percent-options');
+            
+            const aspectRatioLock = document.getElementById('aspect-ratio-lock');
+            const downloadBtn = document.getElementById('download-btn');
+
+            let originalImage = null;
+            let originalAspectRatio = 1;
+            let originalFileType = 'image/png';
+            let originalFileName = 'resized-image.png';
+
+            // --- File Handling and Preview ---
+            const handleFileSelect = (file) => {
+                if (!file || !file.type.startsWith('image/')) return;
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const imgSrc = e.target.result;
+                    imagePreview.src = imgSrc;
+                    imagePreview.classList.remove('d-none');
+                    uploadLabel.classList.add('d-none');
+                    
+                    originalImage = new Image();
+                    originalImage.onload = () => {
+                        originalAspectRatio = originalImage.width / originalImage.height;
+                        widthInput.value = originalImage.width;
+                        heightInput.value = originalImage.height;
+                    };
+                    originalImage.src = imgSrc;
+
+                    originalFileType = file.type;
+                    originalFileName = file.name.split('.').slice(0, -1).join('.') + '-resized.png';
+
+                    optionsContainer.classList.remove('d-none');
+                    noOptions.classList.add('d-none');
+                };
+                reader.readAsDataURL(file);
+            };
+
+            imageUpload.addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+            
+            // Drag and Drop
+            uploadLabel.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadLabel.style.backgroundColor = '#e9ecef';
+            });
+            uploadLabel.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadLabel.style.backgroundColor = 'transparent';
+            });
+            uploadLabel.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadLabel.style.backgroundColor = 'transparent';
+                handleFileSelect(e.dataTransfer.files[0]);
+            });
+
+
+            // --- Resizing Logic ---
+            resizeTypeRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    pixelOptions.classList.toggle('d-none', radio.value !== 'pixels');
+                    percentOptions.classList.toggle('d-none', radio.value !== 'percent');
+                });
+            });
+
+            widthInput.addEventListener('input', () => {
+                if (aspectRatioLock.checked) {
+                    heightInput.value = Math.round(widthInput.value / originalAspectRatio);
+                }
+            });
+
+            heightInput.addEventListener('input', () => {
+                if (aspectRatioLock.checked) {
+                    widthInput.value = Math.round(heightInput.value * originalAspectRatio);
+                }
+            });
+            
+            percentSlider.addEventListener('input', () => {
+                percentValue.textContent = percentSlider.value;
+            });
+            
+            // --- Download Logic ---
+            downloadBtn.addEventListener('click', () => {
+                if (!originalImage) return;
+                
+                let newWidth, newHeight;
+                const resizeType = document.querySelector('input[name="resizeType"]:checked').value;
+                
+                if (resizeType === 'pixels') {
+                    newWidth = parseInt(widthInput.value);
+                    newHeight = parseInt(heightInput.value);
+                } else {
+                    const scale = parseInt(percentSlider.value) / 100;
+                    newWidth = Math.round(originalImage.width * scale);
+                    newHeight = Math.round(originalImage.height * scale);
+                }
+                
+                if (isNaN(newWidth) || isNaN(newHeight) || newWidth <= 0 || newHeight <= 0) {
+                    alert('Please enter valid dimensions.');
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                canvas.width = newWidth;
+                canvas.height = newHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(originalImage, 0, 0, newWidth, newHeight);
+                
+                const link = document.createElement('a');
+                link.download = originalFileName;
+                link.href = canvas.toDataURL('image/png'); // Always download as PNG for quality
+                link.click();
+            });
+        });
+    </script>
+</body>
+</html>

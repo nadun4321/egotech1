@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: අක්ෂර වින්‍යාසය සහ වර්ණ | Bootstrap 5 සිංහල පාඨමාලාව</title>
+
+    <meta name="description" content="Bootstrap 5 හි Typography සහ Color utilities සිංහලෙන් ඉගෙන ගන්න. Headings, text alignment, background colors, සහ display utilities භාවිතා කර ඔබගේ වෙබ් පිටු අලංකාරවත් කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="bootstrap typography sinhala, bootstrap colors sinhala, bootstrap text alignment, text-primary, bg-success, bootstrap display utilities, web design sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/bootstrap/module3.html">
+
+    <meta property="og:title" content="Module 3: Typography and Colors">
+    <meta property="og:description" content="Bootstrap හි ඇති typography සහ color classes භාවිතා කර ඔබගේ වෙබ් අඩවියේ පෙනුම සහ කියවීමේ පහසුව වැඩි දියුණු කරගන්නා ආකාරය.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/web/bootstrap/module3.html">
+    <meta property="og:image" content="https://egotechworld.com/images/bootstrap-module3.jpg"> <meta property="og:site_name" content="EgoTechWorld">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+        }
+        .custom-container {
+            max-width: 960px;
+            margin: auto;
+            overflow: auto;
+            padding: 20px;
+        }
+        .custom-header, .custom-footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        h1, h2, h3 {
+            color: #0d6efd;
+        }
+        .content-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-links a {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="custom-header">
+        <h1>Module 3: Typography සහ Colors</h1>
+    </div>
+
+    <div class="custom-container">
+        <main>
+            <section class="content-section" id="intro-typography">
+                <h2>1. Typography (අක්ෂර වින්‍යාසය)</h2>
+                <p>වෙබ් අඩවියක ඇති තොරතුරු පරිශීලකයාට පැහැදිලිව සහ පහසුවෙන් කියවීමට හැකි වීම ඉතා වැදගත්. Bootstrap මගින් අපට මේ සඳහා ඉතා ප්‍රයෝජනවත් classes රැසක් සපයයි.</p>
+                
+                <h3>Headings</h3>
+                <p>HTML හි ඇති <code>&lt;h1&gt;</code> සිට <code>&lt;h6&gt;</code> දක්වා tags සඳහා Bootstrap මගින් අලංකාර style එකක් ලබා දේ. ඊට අමතරව, ඔබට ඕනෑම text එකකට heading style එකක් ලබා දීමට <code>.h1</code> සිට <code>.h6</code> දක්වා classes භාවිතා කළ හැක.</p>
+                <p class="h1">h1. Bootstrap heading</p>
+                <p class="h2">h2. Bootstrap heading</p>
+                <p class="h3">h3. Bootstrap heading</p>
+                
+                <h4>Display Headings</h4>
+                <p>සාමාන්‍ය headings වලට වඩා විශාල, කැපී පෙනෙන මාතෘකා සඳහා <code>.display-1</code> සිට <code>.display-6</code> දක්වා classes භාවිතා කළ හැක.</p>
+                <h1 class="display-1">Display 1</h1>
+                <h1 class="display-4">Display 4</h1>
+
+                <h3>Lead Paragraph</h3>
+                <p>සාමාන්‍ය paragraph එකකට වඩා එය කැපී පෙනෙන ලෙස පෙන්වීමට <code>.lead</code> class එක භාවිතා කරන්න.</p>
+                <p class="lead">
+                    This is a lead paragraph. It stands out from regular paragraphs.
+                </p>
+                <p>This is a regular paragraph for comparison.</p>
+            </section>
+
+            <section class="content-section" id="text-utilities">
+                <h2>2. Text Utilities</h2>
+                <p>Text alignment, transformation, weight, සහ style වෙනස් කිරීම සඳහා Bootstrap හි utility classes භාවිතා කළ හැක.</p>
+                
+                <ul>
+                    <li><strong>Alignment:</strong> <code>.text-start</code>, <code>.text-center</code>, <code>.text-end</code></li>
+                    <li><strong>Transformation:</strong> <code>.text-lowercase</code>, <code>.text-uppercase</code>, <code>.text-capitalize</code></li>
+                    <li><strong>Weight and Style:</strong> <code>.fw-bold</code>, <code>.fw-bolder</code>, <code>.fw-light</code>, <code>.fst-italic</code></li>
+                    <li><strong>Decoration:</strong> <code>.text-decoration-underline</code>, <code>.text-decoration-line-through</code></li>
+                </ul>
+                <p class="text-center fw-bold">This text is centered and bold.</p>
+                <p class="text-end text-uppercase">THIS TEXT IS RIGHT-ALIGNED AND UPPERCASE.</p>
+                <a href="#" class="text-decoration-none">This link has no underline.</a>
+            </section>
+
+            <section class="content-section" id="colors">
+                <h2>3. Bootstrap වර්ණ පද්ධතිය (Color System)</h2>
+                <p>Bootstrap හි අර්ථවත් වර්ණ (semantic colors) කිහිපයක් ඇත. මෙම වර්ණ භාවිතා කරමින් text සහ background වලට වර්ණ ලබා දිය හැක. මෙය වෙබ් අඩවිය පුරාම එකම වර්ණ පටිපාටියක් (color scheme) පවත්වා ගැනීමට උපකාරී වේ.</p>
+                
+                <h3>Text Colors</h3>
+                <p><code>.text-{color-name}</code> class එක භාවිතා කර text වලට වර්ණ ලබා දෙන්න.</p>
+                <p class="text-primary">.text-primary</p>
+                <p class="text-secondary">.text-secondary</p>
+                <p class="text-success">.text-success</p>
+                <p class="text-danger">.text-danger</p>
+                <p class="text-warning bg-dark">.text-warning (on a dark background)</p>
+                <p class="text-info bg-dark">.text-info (on a dark background)</p>
+                <p class="text-light bg-dark">.text-light (on a dark background)</p>
+                <p class="text-dark">.text-dark</p>
+                <p class="text-muted">.text-muted</p>
+                <p class="text-white bg-dark">.text-white (on a dark background)</p>
+                
+                <h3>Background Colors</h3>
+                <p><code>.bg-{color-name}</code> class එක භාවිතා කර background වලට වර්ණ ලබා දෙන්න. බොහෝ විට background color එකක් සමඟ text color එකක්ද යෙදීමට සිදුවේ.</p>
+                
+                <div class="p-3 mb-2 bg-primary text-white">.bg-primary</div>
+                <div class="p-3 mb-2 bg-secondary text-white">.bg-secondary</div>
+                <div class="p-3 mb-2 bg-success text-white">.bg-success</div>
+                <div class="p-3 mb-2 bg-danger text-white">.bg-danger</div>
+                <div class="p-3 mb-2 bg-warning text-dark">.bg-warning</div>
+                <div class="p-3 mb-2 bg-info text-dark">.bg-info</div>
+                <div class="p-3 mb-2 bg-light text-dark">.bg-light</div>
+                <div class="p-3 mb-2 bg-dark text-white">.bg-dark</div>
+                <div class="p-3 mb-2 bg-transparent text-dark">.bg-transparent</div>
+            </section>
+
+            <section class="content-section" id="display-utilities">
+                <h2>4. Display Utilities</h2>
+                <p>HTML element එකක <code>display</code> property එක වෙනස් කිරීමට display utilities ඉතා ප්‍රයෝජනවත් වේ. Responsive design වලදී යම් යම් කොටස් විවිධ තිර ප්‍රමාණ වලදී පෙන්වීමට හෝ සැඟවීමට මෙය බහුලව භාවිතා වේ.</p>
+                <p>ප්‍රධාන display classes කිහිපයක්:</p>
+                <ul>
+                    <li><code>.d-none</code> - Element එක සඟවයි.</li>
+                    <li><code>.d-inline</code> - <code>display: inline;</code></li>
+                    <li><code>.d-inline-block</code> - <code>display: inline-block;</code></li>
+                    <li><code>.d-block</code> - <code>display: block;</code></li>
+                    <li><code>.d-flex</code> - <code>display: flex;</code> (Flexbox සඳහා)</li>
+                </ul>
+
+                <h4>Responsive Display Utilities</h4>
+                <p>Breakpoints සමඟ display classes භාවිතා කර යම් element එකක් යම් තිර ප්‍රමාණයකදී පමණක් පෙන්වීමට හෝ සැඟවීමට හැක. උදාහරණයක් ලෙස <code>.d-lg-none</code> යනු large තිරයේ සහ ඊට ඉහල තිර වලදී element එක සඟවයි.</p>
+                <p><code>.d-none .d-md-block</code> යනු medium තිරයේ සිට ඉහලට element එක පෙන්වයි, නමුත් ඊට අඩු තිර වලදී සඟවයි.</p>
+                <div class="bg-warning p-2">
+                    I am visible only on medium (md) screens and up.
+                    <span class="d-md-none"> (You can't see this on md, lg, xl, xxl) </span>
+                    <span class="d-none d-md-inline"> (You CAN see this on md, lg, xl, xxl) </span>
+                </div>
+                <pre><code>&lt;div class="bg-warning p-2"&gt;
+  I am visible only on medium (md) screens and up.
+  &lt;span class="d-md-none"&gt; (Hidden on md and up) &lt;/span&gt;
+  &lt;span class="d-none d-md-inline"&gt; (Visible on md and up) &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </section>
+            
+            <section class="content-section" id="hands-on">
+                <h3>අභ්‍යාසය:</h3>
+                <p>මෙම මොඩියුලයේ ඉගෙනගත් typography, color, සහ display classes භාවිතා කර, විවිධ headings, text styles, සහ වර්ණවත් background සහිත සරල "About Me" පිටුවක් නිර්මාණය කරන්න.</p>
+            </section>
+
+            <div class="nav-links">
+                <a href="module2.html">⬅️ පෙර: Module 2</a>
+                <a href="module4.html">ඊළඟට: Module 4 ➡️</a>
+            </div>
+        </main>
+    </div>
+
+    <div class="custom-footer">
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

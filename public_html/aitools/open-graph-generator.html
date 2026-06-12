@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Graph Generator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="Easily generate the essential Open Graph (OG) meta tags for your website. Improve how your content appears when shared on social media like Facebook, Twitter, and LinkedIn.">
+    <meta name="keywords" content="open graph generator, og tags, meta tag generator, social media meta tags, facebook meta tags, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/open-graph-generator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/open-graph-generator.html">
+    <meta property="og:title" content="Open Graph Generator | EgoTECH">
+    <meta property="og:description" content="Easily generate the essential Open Graph (OG) meta tags for your website.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/open-graph-generator.html">
+    <meta property="twitter:title" content="Open Graph Generator | EgoTECH">
+    <meta property="twitter:description" content="Easily generate the essential Open Graph (OG) meta tags for your website.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖼️</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .preview-card {
+            background-color: #F0F2F5; /* A light grey similar to social media UI */
+            max-width: 500px;
+            margin: auto;
+        }
+        .preview-image {
+            width: 100%;
+            height: 261px; /* Aspect ratio of 1.91:1 */
+            object-fit: cover;
+            background-color: #e9ecef;
+            border-bottom: 1px solid #ddd;
+        }
+        .preview-content {
+            padding: 0.75rem;
+            background-color: #fff;
+        }
+        .preview-url {
+            color: #65676B;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        .preview-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #050505;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .preview-description {
+            font-size: 0.9rem;
+            color: #65676B;
+             display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #code-output {
+            background-color: #212529;
+            color: #f8f9fa;
+            font-family: 'Courier New', Courier, monospace;
+            height: 250px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-dark mb-2">Open Graph Generator</h1>
+            <p class="text-muted fs-5">Create meta tags to control how your content is displayed when shared.</p>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4">
+                    <h4 class="fw-semibold mb-3">Enter Your Content Details</h4>
+                    
+                    <div class="mb-3">
+                        <label for="og-url" class="form-label">Website URL</label>
+                        <input type="url" class="form-control" id="og-url" placeholder="https://example.com/page.html">
+                    </div>
+                    <div class="mb-3">
+                        <label for="og-title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="og-title" placeholder="My Awesome Web Page">
+                    </div>
+                    <div class="mb-3">
+                        <label for="og-description" class="form-label">Description</label>
+                        <textarea class="form-control" id="og-description" rows="3" placeholder="A brief and compelling description of the page content."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="og-image" class="form-label">Image URL</label>
+                        <input type="url" class="form-control" id="og-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="mb-3">
+                        <label for="og-type" class="form-label">Content Type</label>
+                         <select class="form-select" id="og-type">
+                            <option value="website" selected>Website</option>
+                            <option value="article">Article</option>
+                            <option value="product">Product</option>
+                            <option value="video.movie">Video (Movie)</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4">
+                    <h4 class="fw-semibold mb-3">Live Preview</h4>
+                    <div class="preview-card border rounded-2 overflow-hidden mb-4">
+                        <img id="preview-image" src="" alt="Preview Image" class="preview-image">
+                        <div class="preview-content">
+                            <div id="preview-url" class="preview-url">example.com</div>
+                            <div id="preview-title" class="preview-title">My Awesome Web Page</div>
+                            <div id="preview-description" class="preview-description">A brief and compelling description of the page content.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                         <h4 class="fw-semibold mb-0">Generated Meta Tags</h4>
+                        <button id="copy-btn" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-clipboard"></i> Copy Tags
+                        </button>
+                    </div>
+                    <textarea id="code-output" class="form-control" readonly></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const formInputs = {
+            url: document.getElementById('og-url'),
+            title: document.getElementById('og-title'),
+            description: document.getElementById('og-description'),
+            image: document.getElementById('og-image'),
+            type: document.getElementById('og-type')
+        };
+
+        const previewElements = {
+            image: document.getElementById('preview-image'),
+            url: document.getElementById('preview-url'),
+            title: document.getElementById('preview-title'),
+            description: document.getElementById('preview-description')
+        };
+        
+        const codeOutput = document.getElementById('code-output');
+        const copyBtn = document.getElementById('copy-btn');
+
+        // --- Event Listeners ---
+        Object.values(formInputs).forEach(input => {
+            input.addEventListener('input', updateAll);
+        });
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        function updateAll() {
+            updatePreview();
+            updateCode();
+        }
+
+        function updatePreview() {
+            previewElements.title.textContent = formInputs.title.value || 'My Awesome Web Page';
+            previewElements.description.textContent = formInputs.description.value || 'A brief and compelling description of the page content.';
+            
+            // Update URL and handle empty value
+            try {
+                const url = new URL(formInputs.url.value);
+                previewElements.url.textContent = url.hostname;
+            } catch (e) {
+                previewElements.url.textContent = 'example.com';
+            }
+
+            // Update image and handle errors
+            const imageUrl = formInputs.image.value;
+            if (isValidHttpUrl(imageUrl)) {
+                 previewElements.image.src = imageUrl;
+            } else {
+                 previewElements.image.src = ''; // Clear if invalid
+            }
+        }
+        
+        function updateCode() {
+            const url = formInputs.url.value;
+            const title = formInputs.title.value;
+            const description = formInputs.description.value;
+            const image = formInputs.image.value;
+            const type = formInputs.type.value;
+
+            const tags = [
+                ``,
+                `<meta property="og:type" content="${type}">`,
+                `<meta property="og:url" content="${url}">`,
+                `<meta property="og:title" content="${title}">`,
+                `<meta property="og:description" content="${description}">`,
+                `<meta property="og:image" content="${image}">`,
+                ``,
+                ``,
+                `<meta property="twitter:card" content="summary_large_image">`,
+                `<meta property="twitter:url" content="${url}">`,
+                `<meta property="twitter:title" content="${title}">`,
+                `<meta property="twitter:description" content="${description}">`,
+                `<meta property="twitter:image" content="${image}">`
+            ];
+            
+            codeOutput.value = tags.join('\n');
+        }
+
+        function copyToClipboard() {
+            if (!codeOutput.value) return;
+
+            navigator.clipboard.writeText(codeOutput.value).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy code: ', err);
+                alert('Could not copy code.');
+            });
+        }
+        
+        function isValidHttpUrl(string) {
+            let url;
+            try {
+                url = new URL(string);
+            } catch (_) {
+                return false;  
+            }
+            return url.protocol === "http:" || url.protocol === "https:";
+        }
+
+        // Initial call to populate with placeholders
+        updateAll();
+    </script>
+</body>
+</html>

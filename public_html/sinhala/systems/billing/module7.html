@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 7 – විකුණුම් වාර්තා</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+        /* Styles for printing */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .printable-area, .printable-area * {
+                visibility: visible;
+            }
+            .printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 7</h1>
+            <p class="lead">විකුණුම් වාර්තා (Sales Reports)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සිදු වූ විකුණුම් පිළිබඳ දත්ත විශ්ලේෂණය කිරීම සඳහා දෛනික, මාසික සහ දින පරාසයකට අදාළ වාර්තා ජනනය කිරීමට ඉගෙන ගැනීම. MySQL aggregate functions භාවිතය සහ දත්ත දෘශ්‍යමාන කිරීමේ මූලික ක්‍රම හඳුනාගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> MySQL සමූහ ශ්‍රිත (Aggregate Functions) භාවිතය</h5>
+            </div>
+            <div class="card-body">
+                <p>වාර්තා ජනනය කිරීමේදී, දත්ත පේළි රාශියක් එකතු කර තනි අගයක් (උදා: මුළු ආදායම) ලබා ගැනීමට Aggregate Functions අත්‍යවශ්‍ය වේ.</p>
+                <ul>
+                    <li><code>SUM()</code>: තීරුවක (column) ඇති සියලුම අගයන්ගේ එකතුව ලබා දෙයි. (උදා: <code>SUM(total)</code> මගින් මුළු විකුණුම් ආදායම).</li>
+                    <li><code>COUNT()</code>: පේළි ගණන ගණනය කරයි. (උදා: <code>COUNT(id)</code> මගින් මුළු ගනුදෙනු ගණන).</li>
+                    <li><code>AVG()</code>: තීරුවක ඇති අගයන්ගේ සාමාන්‍යය ලබා දෙයි. (උදා: <code>AVG(total)</code> මගින් එක් ගනුදෙනුවක සාමාන්‍ය වටිනාකම).</li>
+                    <li><code>GROUP BY</code>: දත්ත කාණ්ඩ කිරීමට භාවිතා කරයි. (උදා: <code>GROUP BY DATE(sale_date)</code> මගින් එක් එක් දිනයට අදාළව දත්ත කාණ්ඩ කරයි).</li>
+                </ul>
+                <h6>උදාහරණ SQL විමසුම (Query):</h6>
+                <p>සෑම දිනයකම සිදු වූ මුළු විකුණුම් ආදායම සහ ගනුදෙනු ගණන ලබාගැනීම:</p>
+                <div class="code-block">
+SELECT 
+    DATE(sale_date) AS sale_day, 
+    SUM(total) AS total_revenue, 
+    COUNT(id) AS number_of_sales 
+FROM sales 
+GROUP BY DATE(sale_date)
+ORDER BY sale_day DESC;
+                </div>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> දින පරාසයකට අනුව වාර්තා පෙරීම (Filtering)</h5>
+            </div>
+            <div class="card-body">
+                <p>ව්‍යාපාරික තීරණ ගැනීමේදී නිශ්චිත කාල සීමාවකට අදාළ දත්ත බැලීම ඉතා වැදගත් වේ. පරිශීලකයාට ආරම්භක සහ අවසන් දින තෝරාගැනීමට HTML ෆෝරමයක් ලබා දී, එම දින පරාසය SQL විමසුමේ <code>WHERE</code> clause එකට යෙදිය හැක.</p>
+                <h6>HTML ෆෝරමය:</h6>
+                <div class="code-block">
+&lt;form method="GET" action="reports.php"&gt;
+    &lt;input type="date" name="start_date"&gt;
+    &lt;input type="date" name="end_date"&gt;
+    &lt;button type="submit"&gt;Generate Report&lt;/button&gt;
+&lt;/form&gt;
+                </div>
+                <h6>PHP සහ SQL:</h6>
+                <div class="code-block">
+&lt;?php
+$start_date = $_GET['start_date'];
+$end_date = $_GET['end_date'];
+
+$sql = "SELECT * FROM sales WHERE DATE(sale_date) BETWEEN ? AND ?";
+$stmt = $conn-&gt;prepare($sql);
+$stmt-&gt;bind_param("ss", $start_date, $end_date);
+// ... execute query
+?&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: මුද්‍රණය කළ හැකි "විකුණුම් වාර්තා" පිටුවක් සෑදීම</h4>
+            <p>මෙම කාර්යයේදී අපි දින පරාසයක් තෝරා වාර්තාවක් ජනනය කර, එය මුද්‍රණය කිරීමට පහසුකම් සලසන තනි පිටුවක් (`reports.php`) නිර්මාණය කරමු.</p>
+            
+            <p><strong>`reports.php` ගොනුව:</strong></p>
+            <p>පහත කේතය `reports.php` නමින් ගොනුවක් සාදා ඇතුළත් කරන්න. මෙහි HTML, PHP සහ JavaScript යන සියල්ලම අඩංගු වේ.</p>
+            <div class="code-block">
+&lt;?php
+session_start();
+// ... (Check if user is logged in) ...
+include 'includes/db_connect.php';
+
+// Set default dates
+$start_date = isset($_GET['start_date']) ? $_GET['start_date'] : date('Y-m-01');
+$end_date = isset($_GET['end_date']) ? $_GET['end_date'] : date('Y-m-d');
+
+// SQL to fetch sales data within the date range
+$sql = "SELECT s.id, s.sale_date, s.total, u.name AS cashier_name 
+        FROM sales s 
+        JOIN users u ON s.user_id = u.id 
+        WHERE DATE(s.sale_date) BETWEEN ? AND ? 
+        ORDER BY s.sale_date DESC";
+$stmt = $conn-&gt;prepare($sql);
+$stmt-&gt;bind_param("ss", $start_date, $end_date);
+$stmt-&gt;execute();
+$sales_result = $stmt-&gt;get_result();
+
+// SQL for summary cards
+$summary_sql = "SELECT COUNT(id) AS total_sales_count, SUM(total) AS total_revenue FROM sales WHERE DATE(sale_date) BETWEEN ? AND ?";
+$summary_stmt = $conn-&gt;prepare($summary_sql);
+$summary_stmt-&gt;bind_param("ss", $start_date, $end_date);
+$summary_stmt-&gt;execute();
+$summary_result = $summary_stmt-&gt;get_result()-&gt;fetch_assoc();
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Sales Reports&lt;/title&gt;&lt;!-- Bootstrap CSS & Custom Print CSS --&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;div class="no-print"&gt;
+        &lt;h1 class="my-4"&gt;Sales Reports&lt;/h1&gt;
+        &lt;form method="GET" action="reports.php" class="row g-3"&gt;
+            &lt;div class="col-auto"&gt;&lt;label&gt;Start Date:&lt;/label&gt;&lt;input type="date" name="start_date" class="form-control" value="&lt;?php echo $start_date; ?&gt;"&gt;&lt;/div&gt;
+            &lt;div class="col-auto"&gt;&lt;label&gt;End Date:&lt;/label&gt;&lt;input type="date" name="end_date" class="form-control" value="&lt;?php echo $end_date; ?&gt;"&gt;&lt;/div&gt;
+            &lt;div class="col-auto align-self-end"&gt;&lt;button type="submit" class="btn btn-primary"&gt;Filter&lt;/button&gt;&lt;/div&gt;
+            &lt;div class="col-auto align-self-end"&gt;&lt;button onclick="window.print()" class="btn btn-secondary"&gt;Print Report&lt;/button&gt;&lt;/div&gt;
+        &lt;/form&gt;
+        &lt;hr&gt;
+    &lt;/div&gt;
+
+    &lt;div class="printable-area"&gt;
+        &lt;h2 class="text-center"&gt;Sales Report (&lt;?php echo $start_date . ' to ' . $end_date; ?&gt;)&lt;/h2&gt;
+        
+        &lt;!-- Summary Cards --&gt;
+        &lt;div class="row my-4"&gt;
+            &lt;div class="col-md-6"&gt;&lt;div class="card text-center text-white bg-success"&gt;&lt;div class="card-body"&gt;&lt;h5&gt;Total Revenue&lt;/h5&gt;&lt;p class="card-text fs-4"&gt;Rs. &lt;?php echo number_format($summary_result['total_revenue'], 2); ?&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="col-md-6"&gt;&lt;div class="card text-center text-white bg-info"&gt;&lt;div class="card-body"&gt;&lt;h5&gt;Total Sales&lt;/h5&gt;&lt;p class="card-text fs-4"&gt;&lt;?php echo $summary_result['total_sales_count']; ?&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Sales Table --&gt;
+        &lt;table class="table table-bordered"&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Sale ID&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Cashier&lt;/th&gt;&lt;th&gt;Total Amount&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;?php while($row = $sales_result-&gt;fetch_assoc()): ?&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;&lt;?php echo $row['id']; ?&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;?php echo $row['sale_date']; ?&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;?php echo $row['cashier_name']; ?&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;?php echo number_format($row['total'], 2); ?&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;?php endwhile; ?&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            <p class="mt-2">මෙම `reports.php` පිටුවට පිවිසීමෙන් ඔබට දින පරාසයක් තෝරා අදාළ වාර්තාව බැලීමටත්, "Print Report" බොත්තම මගින් එය පහසුවෙන් මුද්‍රණය කිරීමටත් හැකි වනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module6.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 6)</a>
+            <a href="module8.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 8) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

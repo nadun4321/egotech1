@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 2: Getting Started with Git - Mastering Git & GitHub</title>
+    <meta name="description" content="Learn to create your first Git repository, understand the fundamental Git workflow (Working Directory, Staging Area, Repository), track files, and save your changes with commits.">
+    <meta name="author" content="EgoTechWorld">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0f172a;
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .workflow-diagram-container {
+            text-align: center;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🚀 Mastering Git & GitHub</a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-outline-light btn-sm">Back to Course Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="lead">Module 2 of 10</p>
+            <h1 class="display-4">Getting Started with Git</h1>
+            <p class="fs-5">From theory to practice. In this module, you will create and manage your very first Git repository.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section" id="git-init">
+            <h2><i class="fas fa-folder-plus me-2"></i>Creating a Git Repository (git init)</h2>
+            <p>Everything in Git starts with a repository (often called a "repo"). A Git repository is a container for your project that tracks all changes. To get started, you need to turn a regular folder into a Git repository.</p>
+            <p>Let's create a new project folder and initialize it. Open your terminal (or Git Bash on Windows) and follow these steps:</p>
+            
+            <ol>
+                <li><strong>Create a new directory for your project:</strong> We'll call it `my-git-project`.</li>
+                <pre class="code-block">mkdir my-git-project</pre>
+                
+                <li><strong>Navigate into the new directory:</strong></li>
+                <pre class="code-block">cd my-git-project</pre>
+                
+                <li><strong>Initialize a Git repository:</strong> This is the magic command.</li>
+                <pre class="code-block">git init</pre>
+            </ol>
+
+            <p>After running `git init`, you will see a message like this:</p>
+            <pre class="code-block">Initialized empty Git repository in /path/to/your/project/my-git-project/.git/</pre>
+            
+            <div class="alert alert-success mt-4">
+                <strong>What just happened?</strong> The `git init` command created a hidden sub-folder named `.git`. This `.git` directory is the heart of your repository. It contains all the history, configuration, and metadata. You should almost never touch the files inside this directory directly. Git manages it for you.
+            </div>
+        </section>
+
+        <section class="content-section" id="git-workflow">
+            <h2><i class="fas fa-sitemap me-2"></i>Git Workflow: The Three Areas</h2>
+            <p>To use Git effectively, you must understand the three main "areas" where your files can exist. This is the single most important concept in learning Git.</p>
+
+            <div class="workflow-diagram-container my-4">
+                
+                <h4 class="mt-2">Working Directory → Staging Area → Repository</h4>
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3">1. Working Directory</dt>
+                <dd class="col-sm-9">
+                    <p>This is your project folder—the files and directories you can see and edit. It's your "workbench" where you do all your work: creating new files, modifying existing ones, and deleting old ones.</p>
+                </dd>
+
+                <dt class="col-sm-3">2. Staging Area (Index)</dt>
+                <dd class="col-sm-9">
+                    <p>This is a unique and powerful feature of Git. The Staging Area is an intermediate space where you prepare the changes you want to include in your next "snapshot" or <strong>commit</strong>. Think of it as a "drafting table." You can add and remove changes from the Staging Area until you've crafted the exact snapshot you want to save permanently.</p>
+                </dd>
+
+                <dt class="col-sm-3">3. Repository (.git directory)</dt>
+                <dd class="col-sm-9">
+                    <p>This is the permanent archive where Git stores all the committed snapshots of your project. Once a change is committed, it's safely stored in the repository's history and has a unique ID. You can always come back to this version in the future.</p>
+                </dd>
+            </dl>
+            <p>The core Git workflow involves moving changes from the Working Directory to the Staging Area, and then from the Staging Area to the Repository.</p>
+        </section>
+
+        <section class="content-section" id="git-add-status">
+            <h2><i class="fas fa-search-plus me-2"></i>Tracking Files (git add, git status)</h2>
+            <p>Let's put the workflow into practice. The first step is to create a file and then tell Git to track it.</p>
+            
+            <h4>Your Most Trusted Command: `git status`</h4>
+            <p>The `git status` command is your best friend. It tells you the current state of your repository, showing which files have been modified, which are staged, and which are untracked. Run it often!</p>
+            <pre class="code-block">git status</pre>
+            <p>Since our project is empty, the output will look something like this:</p>
+            <pre class="code-block">
+On branch main
+No commits yet
+nothing to commit (create/copy files and use "git add" to track)
+            </pre>
+
+            <h4>Creating and Tracking a New File</h4>
+            <ol>
+                <li><strong>Create a new file</strong> in your `my-git-project` directory. Let's create a `README.md` file.</li>
+                <pre class="code-block">echo "# My First Git Project" > README.md</pre>
+                
+                <li><strong>Check the status again.</strong></li>
+                <pre class="code-block">git status</pre>
+                <p>The output now shows that Git sees the new file, but it's "untracked."</p>
+                <pre class="code-block">
+On branch main
+No commits yet
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+                </pre>
+                
+                <li><strong>Add the file to the Staging Area.</strong> To start tracking the file and prepare it for the next commit, we use the `git add` command.</li>
+                <pre class="code-block">git add README.md</pre>
+                
+                <li><strong>Check the status one more time.</strong></li>
+                <pre class="code-block">git status</pre>
+                <p>The file is now in the Staging Area, listed under "Changes to be committed."</p>
+                <pre class="code-block">
+On branch main
+No commits yet
+Changes to be committed:
+  (use "git rm --cached &lt;file&gt;..." to unstage)
+        new file:   README.md
+                </pre>
+            </ol>
+        </section>
+
+        <section class="content-section" id="git-commit">
+            <h2><i class="fas fa-save me-2"></i>Saving Changes (git commit)</h2>
+            <p>Now that our change is in the Staging Area, we need to save this snapshot permanently in the repository's history. This is done with the `git commit` command.</p>
+            <p>A commit is a snapshot of your staged changes. Each commit has a unique ID and is associated with the author and a descriptive message.</p>
+
+            <div class="alert alert-warning">
+                <strong>The Art of the Commit Message:</strong> A clear, descriptive commit message is vital for collaboration and for your future self. It explains <em>why</em> a change was made. The standard convention is a short, imperative summary (e.g., "Add initial project README") followed by a blank line and a more detailed description if necessary.
+            </div>
+
+            <p>Let's commit our staged file:</p>
+            <pre class="code-block">git commit -m "Add initial project README"</pre>
+
+            <p>The `-m` flag allows you to provide the commit message directly on the command line. The output will confirm the commit was created.</p>
+            <pre class="code-block">
+[main (root-commit) a1b2c3d] Add initial project README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+            </pre>
+            
+            <p>Now, if you run `git status` again, you'll see that your working directory is "clean"—there are no new changes to be staged or committed.</p>
+            <pre class="code-block">
+On branch main
+nothing to commit, working tree clean
+            </pre>
+        </section>
+        
+        <section class="content-section" id="git-log">
+            <h2><i class="fas fa-list-alt me-2"></i>Viewing Commit History (git log)</h2>
+            <p>You've made your first commit! But how do you see the history you've created? The `git log` command is your window into the past.</p>
+            <p>Run the basic command:</p>
+            <pre class="code-block">git log</pre>
+            <p>The output shows a detailed view of every commit, from most recent to oldest:</p>
+            <pre class="code-block">
+commit a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0 (HEAD -> main)
+Author: Your Name &lt;your.email@example.com&gt;
+Date:   Mon Sep 8 19:22:19 2025 +0530
+
+    Add initial project README
+            </pre>
+            <p>This shows the full commit hash (the unique ID), the author, the date, and your commit message.</p>
+            
+            <h4>Useful `git log` Variations</h4>
+            <p>The default log can be verbose. Here are a couple of useful flags:</p>
+            <ul>
+                <li><strong>`--oneline`</strong>: Shows a compact, one-line summary of each commit.</li>
+            </ul>
+            <pre class="code-block">
+git log --oneline
+# Output:
+# a1b2c3d (HEAD -> main) Add initial project README
+            </pre>
+            <ul>
+                <li><strong>`--graph`</strong>: Displays an ASCII graph showing the branch and merge history. This becomes incredibly useful as your project grows.</li>
+            </ul>
+             <pre class="code-block">git log --oneline --graph</pre>
+        </section>
+
+        <section class="content-section text-center bg-light">
+            <h2><i class="fas fa-check-circle me-2 text-success"></i>Module 2 Complete!</h2>
+            <p class="lead">Excellent work! You have completed the fundamental Git workflow.</p>
+            <p>You now know how to create a repository, add files to the staging area, save your work with commits, and view your project's history. This modify-add-commit cycle is the bedrock of working with Git.</p>
+            <div class="mt-4">
+                <a href="module3.html" class="btn btn-primary btn-lg">
+                    Proceed to Module 3: Exploring Git Basics <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

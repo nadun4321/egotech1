@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Admin Panel (Optional) | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js app එකට admin panel එකක් එකතු කරන හැටි සිංලෙන් ඉගෙන ගන්න. User roles, protected admin routes, සහ සියලුම user notes manage කරන dashboard එකක් හදන ආකාරය.">
+    <meta name="keywords" content="Next.js admin panel Sinhala, user roles, protected admin routes, manage users, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module9.html">
+
+    <meta property="og:title" content="Module 9: Admin Panel (Optional)">
+    <meta property="og:description" content="අපේ application එක කළමනාකරණය කිරීමට admin user කෙනෙකුට විශේෂ හැකියාවන් ලබා දෙන admin panel එකක් ගොඩනගමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module9.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module9.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 9: Admin Panel (අමතර කොටස)</h1>
+            <p class="lead">සැබෑ ලෝකයේ යෙදුම් වලදී, යෙදුම කළමනාකරණය කිරීමට පරිපාලකයෙකුට (admin) විශේෂ ප්‍රවේශයක් අවශ්‍ය වේ. අපි එවැනි මූලික පද්ධතියක් ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. User කෙනෙකුට Admin Role එකක් ලබා දීම</h2>
+            <p>Admin කෙනෙක් යනු කවුදැයි හඳුනාගැනීමට අපේ database එකට ක්‍රමයක් අවශ්‍යයි. සරලම ක්‍රමය වන්නේ <code>users</code> table එකට <code>isAdmin</code> වැනි අලුත් column එකක් එකතු කිරීමයි. මෙම column එකේ අගය <code>1</code> (true) නම්, එම user admin කෙනෙකි. <code>0</code> (false) නම්, සාමාන්‍ය user කෙනෙකි.</p>
+            
+            <h5>➡️ Database Table එක Alter කිරීම</h5>
+            <p><code>init-db.js</code> file එක open කර, <code>db.exec()</code> function එක තුළට <code>users</code> table එකට අලුත් column එකක් එකතු කරන SQL command එකක් ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+// Inside lib/db.js -> initDb function (or a new migration script)
+
+// Add this command. It will only run if the column doesn't exist, preventing errors.
+try {
+    db.exec("ALTER TABLE users ADD COLUMN isAdmin INTEGER DEFAULT 0");
+} catch (e) {
+    // Ignore error if column already exists
+    console.log("'isAdmin' column already exists.");
+}
+</pre>
+            </div>
+            <p>මෙම වෙනස කිරීමෙන් පසු, <code>node init-db.js</code> command එක නැවත run කරන්න. දැන් <code>users</code> table එකේ <code>isAdmin</code> නමින් අලුත් column එකක් ඇත.</p>
+            
+            <h5 class="mt-4">➡️ User කෙනෙක් Admin ලෙස Set කිරීම</h5>
+            <p>දැනට, අපි අතින් (manually) user කෙනෙක් admin බවට පත් කරමු. මේ සඳහා ඔබට DB Browser for SQLite වැනි tool එකක් භාවිතා කර <code>notes.db</code> file එක open කර, user කෙනෙකුගේ <code>isAdmin</code> අගය <code>1</code> ලෙස වෙනස් කළ හැක.</p>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Admin Routes ආරක්ෂා කිරීම</h2>
+            <p>Admin panel එකට පිවිසිය යුත්තේ admin users ලා පමණි. මේ සඳහා අපි Module 5 හි සෑදූ <code>middleware.ts</code> file එක update කර, <code>/admin</code> path එකට පිවිසීමට පෙර user admin ද යන්න පරීක්ෂා කරමු.</p>
+
+            <h5>➡️ Login API එක සහ JWT එක යාවත්කාලීන කිරීම</h5>
+            <p>User login වන විට, ඔහුගේ/ඇයගේ <code>isAdmin</code> status එක JWT token එකට ඇතුළත් කළ යුතුය. <code>/api/auth/login/route.ts</code> file එකේ <code>jwt.sign</code> කරන කොටස මෙසේ වෙනස් කරන්න.</p>
+            <div class="code-block">
+<pre>
+// Inside /api/auth/login/route.ts
+
+// First, fetch the isAdmin status from the user object
+const user = db.prepare('SELECT id, username, password_hash, isAdmin FROM users WHERE username = ?').get(username) as any;
+
+// ... (after password validation)
+
+// Add isAdmin to the JWT payload
+const token = jwt.sign(
+  { userId: user.id, username: user.username, isAdmin: user.isAdmin === 1 }, // Check for 1
+  secret,
+  { expiresIn: '1h' }
+);
+</pre>
+            </div>
+
+            <h5 class="mt-4">➡️ Middleware යාවත්කාලීන කිරීම</h5>
+            <p>දැන් <code>middleware.ts</code> file එකේ, <code>/admin</code> path එකට එන requests පරීක්ෂා කිරීමට logic එකතු කරමු.</p>
+            <div class="code-block">
+<pre>
+// Inside middleware.ts
+import { jwtVerify } from 'jose'; // A more secure way to verify JWTs on the edge
+
+// ... inside the middleware function
+export async function middleware(request: NextRequest) {
+    const sessionToken = request.cookies.get('session_token')?.value;
+    const { pathname } = request.nextUrl;
+
+    // --- Admin Route Protection ---
+    if (pathname.startsWith('/admin')) {
+        if (!sessionToken) {
+            return NextResponse.redirect(new URL('/auth/login', request.url));
+        }
+
+        try {
+            const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
+            const { payload } = await jwtVerify(sessionToken, secret);
+            
+            if (!payload.isAdmin) {
+                // If not an admin, redirect to the normal notes page
+                return NextResponse.redirect(new URL('/notes', request.url));
+            }
+        } catch (err) {
+            // If token is invalid, redirect to login
+            return NextResponse.redirect(new URL('/auth/login', request.url));
+        }
+    }
+    
+    // ... (existing middleware logic for /notes and /auth)
+
+    return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/notes/:path*', '/auth/login', '/auth/register', '/admin/:path*'], // Add admin path
+};
+
+// You might need to install jose: npm install jose
+</pre>
+            </div>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. Admin Dashboard එක ගොඩනැගීම</h2>
+            <p>Admin dashboard එකේදී, අපට සියලුම පරිශීලකයින්ගේ සියලුම සටහන් බැලීමට හැකි විය යුතුය. මෙය server component එකක් ලෙස නිර්මාණය කර, server-side එකේදීම සියලුම දත්ත fetch කරගනිමු.</p>
+            
+            <h5>➡️ <code>/admin/dashboard/page.tsx</code> නිර්මාණය කිරීම</h5>
+            <p><code>app/admin/dashboard/page.tsx</code> යන path එකට අලුත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import db from '@/lib/db';
+
+interface AdminNote {
+  id: number;
+  title: string;
+  content: string;
+  created_at: string;
+  username: string; // To show who created the note
+}
+
+// This is a Server Component, so we can directly access the database
+async function getAllNotes(): Promise&lt;AdminNote[]&gt; {
+  // Use a JOIN query to get the username from the users table
+  const query = `
+    SELECT notes.id, notes.title, notes.content, notes.created_at, users.username
+    FROM notes
+    JOIN users ON notes.user_id = users.id
+    ORDER BY notes.created_at DESC
+  `;
+  const notes = db.prepare(query).all() as AdminNote[];
+  return notes;
+}
+
+export default async function AdminDashboardPage() {
+  const allNotes = await getAllNotes();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Admin Dashboard&lt;/h1&gt;
+      &lt;p&gt;Viewing all notes from all users.&lt;/p&gt;
+
+      &lt;div className="table-responsive mt-4"&gt;
+        &lt;table className="table table-striped table-bordered"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Note ID&lt;/th&gt;
+              &lt;th&gt;Title&lt;/th&gt;
+              &lt;th&gt;Author (Username)&lt;/th&gt;
+              &lt;th&gt;Created At&lt;/th&gt;
+              &lt;th&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {allNotes.map(note => (
+              &lt;tr key={note.id}&gt;
+                &lt;td&gt;{note.id}&lt;/td&gt;
+                &lt;td&gt;{note.title}&lt;/td&gt;
+                &lt;td&gt;{note.username}&lt;/td&gt;
+                &lt;td&gt;{new Date(note.created_at).toLocaleString()}&lt;/td&gt;
+                &lt;td&gt;
+                  {/* Future: Add admin-specific actions like delete any note */}
+                  &lt;button className="btn btn-sm btn-danger" disabled&gt;Delete&lt;/button&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+            <p class="mt-2">දැන්, admin user කෙනෙක් ලෙස login වී <code>/admin/dashboard</code> වෙත පිවිසි විට, ඔබට සියලුම users ලා විසින් සාදන ලද සියලුම notes පිළිවෙලකට table එකක දැකගත හැකි වනු ඇත.</p>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module8.html" class="btn btn-secondary">⬅️ Module 8 වෙත ආපසු</a>
+            <a href="module10.html" class="btn btn-primary">Module 10 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

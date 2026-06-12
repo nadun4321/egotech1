@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සත්ත්ව පාලනය (Livestock Management) - Part 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.imgur.com/gK1B9m1.jpeg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        .section-title {
+            color: #0d6efd;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #0d6efd;
+            margin: 10px auto 0;
+        }
+        .card-header-custom {
+            background-color: #0d6efd;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .table-responsive {
+            margin-top: 1rem;
+        }
+        .sub-header {
+            color: #0a58ca;
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="introduction">
+        <div class="container">
+            <h1 class="display-4">සත්ත්ව පාලනය (Livestock Management)</h1>
+            <p class="lead">මිනිසා හා සතුන් අතර සම්බන්ධතාව ප්‍රාග් ඓතිහාසික යුගය දක්වා පැතිර යන්නකි. දඩයම් යුගයේදී වන සතුන් දඩයම් කර ආහාර සඳහා යොදා ගත් අතර, එඬේර යුගයේදී වන සතුන් හීලෑ කර ඇති දැඩි කරන ලදී. කෘෂිකාර්මික යුගයේදී ගවයින් හා වෙනත් ගොවිපොළ සතුන් ගෘහාශ්‍රිතව ඇති කිරීම ආරම්භ වූ අතර, සතුන් හීලෑ කර ගැනීම ගෘහස්තකරණය (Domestication) ලෙස හැඳින්වේ.</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section>
+            <h2 class="section-title">8.1 සත්ත්ව පාලනයේ වැදගත්කම</h2>
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">සත්ත්ව පාලනයෙන් අත්වන ප්‍රයෝජන</div>
+                <div class="card-body">
+                    <ul>
+                        <li>ප්‍රෝටීන ප්‍රභවයක් ලෙස යොදාගත හැකි වීම. පුද්ගලයකුට දිනකට අවශ්‍ය ප්‍රෝටීන 65gන් 14.5g සත්ත්ව ප්‍රෝටීන විය යුතු අතර, ඒ සඳහා ප්‍රධාන දායකත්වය සත්ත්ව නිෂ්පාදන වලින් ලැබේ.</li>
+                        <li>ආදායම් ලැබීම සහ රැකියා සැපයිය හැකි වීම.</li>
+                        <li>සත්ත්ව නිවාස වල අතුරණු, මල පහ ආදිය උසස් තත්ත්වයේ කාබනික පොහොරක් ලෙස භාවිත කළ හැකිවීම.</li>
+                        <li>කෘෂි බෝග වගාව සිදු කළ නොහැකි භූමි සත්ත්ව පාලනයට යොදා ගතහැකි බැවින් එවැනි භුමි ප්‍රදේශ වලින් ප්‍රයෝජන ගැනීමට හැකි වීම.</li>
+                        <li>සත්ත්ව අපද්‍රව්‍යවලින් ජීව වායුව නිෂ්පාදනයට හැකි බැවින් බල ශක්ති අර්බුදයට පිළියමක් ලබාගත හැකි වීම.</li>
+                        <li>පාසැල් යන දරුවන්ගේ හා ගෘහණියන්ගේ ශ්‍රමය සත්ත්ව පාලනය සඳහා ඵලදායි ලෙස යොදා ගැනීමට හැකියාව ලැබීම තුළින් පවුලේ පෝෂණයට හා අමතර ආදායමක් ලබා ගැනීමට අවස්ථාව සැලසීම.</li>
+                        <li>කෘෂි කාර්මික අතුරු ඵල සත්ත්ව ආහාර ලෙස ඵලදායි ලෙස යොදා ගැනීමට හැකි වීම.</li>
+                        <li>සත්ත්ව පාලනයේ අතුරුඵල වන ඇට, කුර, හම් ආදිය කර්මාන්ත සඳහා අමුද්‍රව්‍ය ලෙස යොදාගත හැකි වීම.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">8.1.1 ශ්‍රී ලංකාවේ සත්ත්ව පාලනයේ වර්තමාන තත්ත්වය</h2>
+            <p>ශ්‍රී ලංකාවේ කිරිගව කර්මාන්තයේ මෙන්ම කුකුළු පාලන ක්ෂේත්‍රයේ ද පැහැදිලි වර්ධනයක් දක්නට ලැබේ.</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="sub-header">කිරි නිෂ්පාදනය</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead><tr><th>වසර</th><th>කිරි නිෂ්පාදනය (ලීටර් දශ ලක්ෂ)</th></tr></thead>
+                            <tbody>
+                                <tr><td>2009</td><td>233.3 </td></tr>
+                                <tr><td>2010</td><td>247.5 </td></tr>
+                                <tr><td>2011</td><td>286.6 </td></tr>
+                                <tr><td>2012</td><td>336.1 </td></tr>
+                                <tr><td>2013</td><td>381.3 </td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="sub-header">කුකුළු මස් හා බිත්තර පරිභෝජනය</h5>
+                     <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead><tr><th>වසර</th><th>කුකුළු මස් (kg)</th><th>බිත්තර (සංඛ්‍යාව)</th></tr></thead>
+                            <tbody>
+                                <tr><td>2009</td><td>4.85</td><td>79.32 </td></tr>
+                                <tr><td>2010</td><td>4.86</td><td>67.03 </td></tr>
+                                <tr><td>2011</td><td>5.57</td><td>81.78 </td></tr>
+                                <tr><td>2012</td><td>6.80</td><td>112.10 </td></tr>
+                                <tr><td>2013</td><td>7.09</td><td>102.60 </td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <p>ශ්‍රී ලංකාවේ වාර්ෂික කිරි අවශ්‍යතාව ලීටර් දස ලක්ෂ 784ක් වන අතර, දේශීය නිෂ්පාදනය 2013 වන විට අවශ්‍යතාවයෙන් 48% දක්වා ඉහළ ගොස් ඇත.</p>
+
+            <h3 class="sub-header mt-4">8.1.2 සත්ත්ව පාලනය දියුණු කිරීමට පවතින විභව</h3>
+            <ul>
+                <li>දේශීය පරිසර තත්ත්වවලට ඔරොත්තු දෙන සත්ත්ව වර්ග සිටින හෙයින් අභිජනනය මගින් සතුන් වැඩි දියුණු කර ගැනීමට හැකි වීම.</li>
+                <li>උසස් නිෂ්පාදන හැකියාවක් සහිත විදේශීය සතුන් ඇති කිරීමට සුදුසු විවිධ දේශගුණික කලාප පැවතීම (උදා: උඩරට-යුරෝපීය, වියළි කලාප-ඉන්දියානු).</li>
+                <li>තෘණ සපයාගත හැකි ඉඩම් පැවතීම (උදා: ආන්තික තේ ඉඩම්, විල්ලු භූමි, පොල් ඉඩම්).</li>
+                <li>බෝග අවශේෂ (බඩ ඉරිඟු, මුං, කව්පි) සත්ත්ව ආහාර ලෙස යොදාගත හැකි වීම.</li>
+                <li>කෘෂි කාර්මික අතුරු ඵල (මොලෑසස්, පුන්නක්කු, හාල් නිවුඩු) බහුලව පැවතීම.</li>
+                <li>රැකියා විරහිත පුද්ගලයන් කර්මාන්තය සඳහා යොමු කළ හැකි වීම.</li>
+                <li>රජයේ පශු වෛද්‍ය සේවාවක් සහ පෞද්ගලික ආයතන ජාලයක් පැවතීම.</li>
+                <li>නිෂ්පාදන සඳහා හොඳ වෙළඳපොළක් පැවතීම සහ ණය හා රක්ෂණ යෝජනා ක්‍රම ක්‍රියාත්මක වීම.</li>
+            </ul>
+        </section>
+
+        <section id="breeds">
+            <h2 class="section-title">8.2 ගොවිපොළ සතුන් තේරීම</h2>
+            
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.2.1 ගව වරිග (Cattle Breeds)</div>
+                <div class="card-body">
+                    <p>ශ්‍රී ලංකාවේ ඇති කරන ගව වරිග සම්භවය, ප්‍රයෝජනය සහ දේශගුණික කලාප අනුව වර්ග කෙරේ.</p>
+                    
+                    <h5 class="sub-header">යුරෝපීය ගව වරිග (Bos taurus)</h5>
+                    <ul>
+                        <li><strong>ප්‍රීෂියන් (Friesian):</strong> නෙදර්ලන්තය සම්භවයයි. ඉහළම කිරි නිෂ්පාදනයක් (මුරයකට 6000-7000 L) ලබා දේ. කිරිවල මේද ප්‍රතිශතය 3.5-4.0% කි. ලංකාවේ උඩරට තෙත් කලාපයට යෝග්‍ය වේ.</li>
+                        <li><strong>අයර්ෂයර් (Ayrshire):</strong> බ්‍රිතාන්‍යයේ සම්භවයයි. රතු/දුඹුරු පුල්ලි සහිත සුදු පැහැතිය. මුරයකට කිරි 4500-6000 L ලබාදෙන අතර මේද ප්‍රතිශතය 4% කි. උඩරට තෙත් කලාපයට යෝග්‍ය වේ.</li>
+                        <li><strong>ජර්සි (Jersey):</strong> ජර්සි දූපත ජන්ම භූමියයි. ශරීර ප්‍රමාණයෙන් කුඩාය. කිරිවල මේද ප්‍රතිශතය වැඩිය (4.5-5.4%). කටුක පරිසරවලට ඔරොත්තු දීමේ හැකියාවක් ඇත.</li>
+                    </ul>
+
+                    <h5 class="sub-header">ඉන්දියානු ගව වරිග (Bos indicus)</h5>
+                     <ul>
+                        <li><strong>සහිවාල් (Sahiwal):</strong> පාකිස්ථානයේ සම්භවය ලබා ඇත. විශාල ශරීරයකින් යුතු අතර, රෝගවලට ඔරොත්තු දේ. මුරයකට කිරි 2000-2500 L ලබාදෙන අතර මේද ප්‍රතිශතය 4.5% කි. වියළි කලාපයට සුදුසුය.</li>
+                        <li><strong>රතු සින්දි (Red Sindhi):</strong> පාකිස්ථානයේ සම්භවය ලබා ඇත. ද්විකාර්ය (කිරි සහ ශ්‍රමය සඳහා) වරිගයකි. මුරයකට කිරි 2000 Lක් නිපදවන අතර මේද ප්‍රතිශතය 4.5-5.0% කි. වියළි කලාපයට නිර්දේශ කෙරේ.</li>
+                    </ul>
+
+                    <h5 class="sub-header">දේශීය හා දෙමුහුම් ගව වරිග</h5>
+                    <ul>
+                        <li><strong>දේශීය ගවයා (බටු හරක්):</strong> මෙරට සෑම ප්‍රදේශයකම දැකිය හැක. කටුක පරිසරවලට හොඳින් ඔරොත්තු දේ. කිරි නිෂ්පාදනය අඩුය (මුරයකට 600-700 L).</li>
+                        <li><strong>ඕස්ට්‍රේලියානු මිල්කින් සීබු (AMZ):</strong> ජර්සි සහ සහිවාල්/සින්දි දෙමුහුමකි. මුරයකට කිරි 3000 L පමණ නිපදවයි. වියළි කලාපය, මැදරට, පහතරට තෙත් කලාපය හා පොල් ත්‍රිකෝණයට සුදුසුය.</li>
+                    </ul>
+                     <h5 class="sub-header">මී ගව වරිග</h5>
+                    <ul>
+                        <li><strong>මූරා (Murrah):</strong> ඉන්දියාවේ සම්භවයයි. කිරි නිෂ්පාදනයෙහි දක්ෂය. මුරයකට කිරි 1200-2200 L නිපදවන අතර මේද ප්‍රතිශතය 7% කි.</li>
+                        <li><strong>සූර්ති (Surti):</strong> ඉන්දියාවේ සම්භවයයි. මුරයකට කිරි 1300-1400 L නිපදවන අතර මේද ප්‍රතිශතය 7-7.5% කි.</li>
+                         <li><strong>නිලිරවි (Niliravi):</strong> ඉන්දියාවේ හා පාකිස්ථානයේ සම්භවයයි. මුරයකට කිරි 2000 L පමණ නිපදවන අතර මේද ප්‍රතිශතය 7-7.5% කි.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="nutrition">
+            <h2 class="section-title">8.3 සත්ත්ව පෝෂණය</h2>
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.3.1 පෝෂක ලබා දීමේ අවශ්‍යතාව</div>
+                 <div class="card-body">
+                    <p>සතුන්ගේ විවිධ ශාරීරික අවශ්‍යතාවලට සරිලන පරිදි පෝෂක සැපයීම සත්ත්ව පෝෂණයයි.</p>
+                    <ul>
+                        <li><strong>ජලය:</strong> ආහාර ජීර්ණය, පෝෂක ප්‍රවාහනය, ශරීර උෂ්ණත්වය පාලනය සහ කිරි නිෂ්පාදනය සඳහා අත්‍යවශ්‍ය වේ.</li>
+                        <li><strong>කාබෝහයිඩ්‍රේට:</strong> ශරීර නඩත්තුව, අවයවවල ක්‍රියාකාරිත්වය සහ නිෂ්පාදනය සඳහා ශක්තිය ලබා දෙන ලාභදායී ප්‍රභවයකි.</li>
+                        <li><strong>ප්‍රෝටීන:</strong> පේශි වර්ධනය, අලුත් පටක සෑදීම, කළල වර්ධනය, එන්සයිම හා හෝමෝන නිෂ්පාදනය, සහ ප්‍රතිදේහ නිෂ්පාදනය සඳහා අත්‍යවශ්‍ය වේ.</li>
+                        <li><strong>ලිපිඩ:</strong> ශක්තිය ලබා දීම, සෛලවල සංඝටකයක් ලෙස ක්‍රියා කිරීම සහ සමහර විටමින් වර්ග සඳහා ද්‍රාවකයක් ලෙස ක්‍රියා කිරීම దీనిಗೆ අයත් වේ.</li>
+                        <li><strong>ඛනිජ:</strong> අස්ථි පද්ධතියේ වර්ධනය, පේශි ක්‍රියාකාරීත්වය සහ හිමොග්ලොබින් නිෂ්පාදනය සඳහා දායක වේ.</li>
+                        <li><strong>විටමින:</strong> ආහාර රුචිය වැඩි කිරීම, වර්ධනය උත්තේජනය කිරීම සහ රෝග සඳහා ප්‍රතිරෝධීතාව වැඩි කිරීමට උපකාරී වේ.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center mt-5">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Livestock Management Guide. Information sourced from the provided educational material. This is Part 1 of the note.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

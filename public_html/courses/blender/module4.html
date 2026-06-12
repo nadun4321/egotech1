@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Module 4: Modeling a UI Component - Blender Course</title>
+
+    <meta name="description" content="A practical, step-by-step guide to modeling your first 3D UI component in Blender. Apply your skills to create a stylized toggle switch from basic shapes, modifiers, and materials.">
+    <meta name="keywords" content="Blender, 3D Modeling, UI Design, UX Prototyping, 3D Icon, Blender Tutorial, Software Prototyping">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module4.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .step {
+            padding: 1.5rem;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .step h4 {
+            color: #0d6efd; /* Bootstrap primary color */
+        }
+        .hotkey {
+            display: inline-block;
+            padding: 0.2em 0.6em;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #495057;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 4: Modeling a Simple UI Component</h1>
+            <p class="lead">Let's put your knowledge into practice! In this module, we will walk through the entire process of creating a 3D toggle switch—a common element in software interfaces.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Inspiration: Creating 3D Icons</h2>
+            <p>This video demonstrates the style and process of creating beautiful 3D icons in Blender. We will use similar techniques for our toggle switch project.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/f-3-Lfl-lyA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="tutorial">
+            <h2 class="mb-4 text-center">Project: Modeling a 3D Toggle Switch 💡</h2>
+            <p class="text-center lead mb-5">Follow these steps to build the component from scratch.</p>
+
+            <div class="step">
+                <h4>Step 1: Create the Switch Housing</h4>
+                <p>We'll start by creating the rounded base of the switch.</p>
+                <ol>
+                    <li>Delete the default cube. Press <span class="hotkey">Shift + A</span> &rarr; Mesh &rarr; <strong>Cube</strong> to add a new one.</li>
+                    <li>Go to the <strong>Modifier Properties</strong> (blue wrench icon) and add a <strong>Bevel</strong> modifier.</li>
+                    <li>In the modifier settings, increase the <span class="hotkey">Segments</span> to <strong>5</strong> and adjust the <span class="hotkey">Amount</span> until the cube looks like a sphere. This creates a perfectly rounded shape.</li>
+                    <li>Press <span class="hotkey">S</span> then <span class="hotkey">X</span> to scale the object along the X-axis, creating a long, pill-like shape.</li>
+                    <li>Press <span class="hotkey">S</span> then <span class="hotkey">Z</span> to scale it down on the Z-axis, making it flatter. This is our housing.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Create the Movable Switch</h4>
+                <p>Now for the part that slides back and forth.</p>
+                <ol>
+                    <li>Press <span class="hotkey">Shift + A</span> &rarr; Mesh &rarr; <strong>UV Sphere</strong>.</li>
+                    <li>Right-click on the sphere and select <strong>Shade Smooth</strong> to remove the faceted look.</li>
+                    <li>Press <span class="hotkey">S</span> to scale the sphere down so it fits nicely inside the housing.</li>
+                    <li>Use the move tool (or press <span class="hotkey">G</span>) to position the sphere on one side of the housing. You can press <span class="hotkey">G</span> then <span class="hotkey">Z</span> to move it slightly upwards so it rests on top.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 3: Apply Materials and Colors</h4>
+                <p>Let's give our component some color to represent its "On" state.</p>
+                <ol>
+                    <li>Select the <strong>housing</strong> (the pill shape). Go to the <strong>Material Properties</strong> and click <strong>+ New</strong>.</li>
+                    <li>Set the <span class="hotkey">Base Color</span> to a medium grey and increase the <span class="hotkey">Roughness</span> to about <strong>0.8</strong> for a matte plastic look.</li>
+                    <li>Select the <strong>sphere</strong>. Create a <strong>+ New</strong> material for it.</li>
+                    <li>Choose a vibrant <span class="hotkey">Base Color</span> like green or blue to indicate an "On" state. Set its <span class="hotkey">Roughness</span> to around <strong>0.4</strong> for a slightly shinier finish.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 4: Final Touches</h4>
+                <p>Great work! You now have a complete UI component.</p>
+                <p>To present it, you can select both objects (hold <span class="hotkey">Shift</span> and click each one), then press <span class="hotkey">Shift + D</span> to duplicate them. Move the duplicate to the side. On the new one, you can move the sphere to the other side and change its material color to grey to show the "Off" state.</p>
+            </div>
+
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="module3.html" class="btn btn-secondary btn-lg">&laquo; Previous: Modifiers & Materials</a>
+                <a href="module5.html" class="btn btn-success btn-lg">Next: Lighting & Scene Setup &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

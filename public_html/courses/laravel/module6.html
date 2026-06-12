@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 6: Authorization & CRUD | Free Laravel Course</title>
+    <meta name="description" content="Complete your CRUD app by learning to edit and delete data securely. Master Laravel Policies for authorization, route model binding, and the @can directive.">
+    <meta name="keywords" content="laravel authorization, laravel policy, laravel crud, edit update delete larvel, @can directive, route model binding, larvel authorize, free laravel course">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 6: Authorization & CRUD | Free Laravel Course">
+    <meta property="og:description" content="Learn to control who can do what in your app with Laravel Policies and finish your first complete CRUD feature by implementing update and delete functionality.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/module6.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 6: The Finishing Touches</h1>
+                <p class="lead">Editing, Deleting, and Authorization with Policies.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-user-lock text-success me-2"></i>Controlling Who Can Do What</h2>
+                                <p>Welcome to the final module of our foundation series! Your application now has users who can create and view posts. But what's missing? The ability to edit and delete those posts. More importantly, we need to ensure that users can <strong>only</strong> edit or delete their <strong>own</strong> posts. This concept is called <strong>Authorization</strong>—it's different from Authentication (which confirms who you are). Authorization determines what you're allowed to do.</p>
+                                <p>In this module, we'll implement the final pieces of our CRUD functionality (Update and Delete) and secure them using Laravel's elegant <strong>Policies</strong>.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Authorization with Policies</h2>
+                                <p>Laravel Policies are simple PHP classes that group authorization logic for a specific model. A `PostPolicy` will contain all the rules for what users can do with posts.</p>
+
+                                <h4 class="h5 fw-bold mt-4">1. Create the Policy</h4>
+                                <p>Let's generate a policy for our `Post` model using Artisan:</p>
+                                <pre><code>php artisan make:policy PostPolicy --model=Post</code></pre>
+                                <p class="mt-3">This creates a new file at `app/Policies/PostPolicy.php` with boilerplate methods for common actions (`view`, `create`, `update`, `delete`, etc.).</p>
+
+                                <h4 class="h5 fw-bold mt-4">2. Define the Authorization Logic</h4>
+                                <p>We want to allow a user to update or delete a post only if their ID matches the `user_id` on the post. Let's add this logic to the `update` and `delete` methods in our `PostPolicy`:</p>
+                                <pre><code>use App\Models\Post;
+use App\Models\User;
+
+<span class="comment">/**
+ * Determine whether the user can update the model.
+ */</span>
+public function update(User $user, Post $post): bool
+{
+    return $user->id === $post->user_id;
+}
+
+<span class="comment">/**
+ * Determine whether the user can delete the model.
+ */</span>
+public function delete(User $user, Post $post): bool
+{
+    return $user->id === $post->user_id;
+}</code></pre>
+                                <p class="mt-3">Each method receives the currently authenticated user (`$user`) and the model instance (`$post`). It returns `true` if the action is allowed, and `false` otherwise.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">3. Register the Policy</h4>
+                                <p>For Laravel to know about this policy, we must register it. Open `app/Providers/AuthServiceProvider.php` and add your model and policy to the `$policies` array:</p>
+                                <pre><code>use App\Models\Post;
+use App\Policies\PostPolicy;
+
+protected $policies = [
+    Post::class => PostPolicy::class,
+];</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Implementing Edit and Update Functionality</h2>
+                                <p>This is a two-step process: showing a form with the existing data (Edit), and then processing the submission of that form (Update).</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">1. The Routes</h4>
+                                <p>Let's define the routes in `routes/web.php`. We'll use <strong>route model binding</strong>, where Laravel automatically finds the `Post` from the ID in the URL.</p>
+                                <pre><code><span class="comment">// Show the form to edit a post</span>
+Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->middleware('auth');
+
+<span class="comment">// Update the post in the database</span>
+Route::patch('/posts/{post}', [PostController::class, 'update'])->middleware('auth');</code></pre>
+                                
+                                <h4 class="h5 fw-bold mt-4">2. The Controller Logic</h4>
+                                <p>Add the `edit` and `update` methods to `PostController`. Crucially, we'll use the `$this->authorize()` method to check our policy before proceeding.</p>
+                                <pre><code>public function edit(Post $post)
+{
+    $this->authorize('update', $post); <span class="comment">// Check the policy!</span>
+    return view('posts.edit', ['post' => $post]);
+}
+
+public function update(Request $request, Post $post)
+{
+    $this->authorize('update', $post); <span class="comment">// Check the policy!</span>
+
+    $validatedData = $request->validate([ 'title' => 'required|max:255', 'content' => 'required' ]);
+
+    $post->update($validatedData);
+
+    return redirect('/posts');
+}</code></pre>
+                                <p class="mt-3">If `$this->authorize()` returns `false`, Laravel will automatically throw a 403 Forbidden HTTP exception, protecting your data.</p>
+                                <hr class="my-5">
+                                
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Implementing Delete and Updating the UI</h2>
+                                <p>Finally, let's add the delete functionality and show the Edit/Delete buttons only to authorized users.</p>
+
+                                <h4 class="h5 fw-bold mt-4">1. The Delete Route and Controller Method</h4>
+                                <p>In `routes/web.php`, add the delete route:</p>
+                                <pre><code>Route::delete('/posts/{post}', [PostController::class, 'destroy'])->middleware('auth');</code></pre>
+                                <p class="mt-3">In `PostController`, add the `destroy` method:</p>
+                                <pre><code>public function destroy(Post $post)
+{
+    $this->authorize('delete', $post); <span class="comment">// Check the policy!</span>
+
+    $post->delete();
+
+    return redirect('/posts');
+}</code></pre>
+
+                                <h4 class="h5 fw-bold mt-4">2. Conditionally Showing Buttons in Blade</h4>
+                                <p>We don't want every user to see "Edit" and "Delete" buttons on every post. We can use the `@can` Blade directive to check our policy directly in the view. Let's update `posts/index.blade.php`:</p>
+                                <pre><code>@foreach ($posts as $post)
+    ...
+    &lt;p&gt;By: {{ $post->user->name }}&lt;/p&gt;
+
+    @can('update', $post)
+        &lt;a href="/posts/{{ $post->id }}/edit"&gt;Edit&lt;/a&gt;
+    @endcan
+
+    @can('delete', $post)
+        &lt;form method="POST" action="/posts/{{ $post->id }}"&gt;
+            @csrf
+            @method('DELETE')
+            &lt;button type="submit"&gt;Delete&lt;/button&gt;
+        &lt;/form&gt;
+    @endcan
+    &lt;hr&gt;
+@endforeach</code></pre>
+                                <p class="mt-3">Now, the Edit and Delete buttons will only render in the HTML if the logged-in user is the author of the post. The `@method('DELETE')` directive is used because HTML forms don't natively support DELETE requests.</p>
+                                <div class="alert alert-success mt-4" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i><strong>Congratulations! You've Built a Full CRUD App!</strong> You have successfully implemented all four core operations: Create, Read, Update, and Delete, all secured by a robust authorization system. You now have the foundational knowledge to build a huge variety of web applications with Laravel.
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="module5.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Relationships
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module4.html">4</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module5.html">5</a>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="module6.html">6</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="index.html">
+                                        Back to Home<i class="fas fa-home ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

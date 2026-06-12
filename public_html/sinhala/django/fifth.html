@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django පාඨමාලාව: 5 වන කොටස</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .jumbotron {
+            padding: 2rem 1rem;
+            background-color: #e9ecef;
+            border-radius: 0.3rem;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #0c63e4;
+            background-color: #e7f1ff;
+        }
+        code {
+            background-color: #eee;
+            border-radius: 3px;
+            font-family: courier, monospace;
+            padding: 0 3px;
+        }
+        pre code {
+            display: block;
+            padding: 1rem;
+            background-color: #212529;
+            color: #fff;
+            border-radius: 0.3rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .code-block-header {
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <div class="jumbotron mb-4">
+            <h1 class="display-5">5 වන කොටස: Pizza පෙන්වීම සහ Order කිරීම</h1>
+            <p class="lead">පරිශීලකයින්ට පීසා ලැයිස්තුව පෙන්වා ඇණවුම් කිරීමට සලස්වන ආකාරය.</p>
+            <hr class="my-4">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">අරමුණ</h4>
+                <p>ලියාපදිංචි වී ඇතුල් වූ (logged-in) පරිශීලකයින්ට, අපගේ පීසා ලැයිස්තුව පෙන්වීම සහ ඔවුන්ට කැමති පීසා එකක් ඇණවුම් කිරීමට අවශ්‍ය ක්‍රියාකාරීත්වය ගොඩනැගීම. පරිශීලකයෙකු ඇණවුමක් කළ විට, එය 'Pending' තත්ත්වය යටතේ දත්ත සමුදායේ (database) සටහන් විය යුතුය.</p>
+            </div>
+        </div>
+
+        <div class="accordion" id="djangoTutorialAccordionPart5">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOneP5">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOneP5" aria-expanded="true" aria-controls="collapseOneP5">
+                        <strong>1. View එක ආරක්ෂා කිරීම (Protecting the View) 🔐</strong>
+                    </button>
+                </h2>
+                <div id="collapseOneP5" class="accordion-collapse collapse show" aria-labelledby="headingOneP5" data-bs-parent="#djangoTutorialAccordionPart5">
+                    <div class="accordion-body">
+                        <p>පීසා ඇණවුම් කළ හැක්කේ ලියාපදිංචි පරිශීලකයින්ට පමණක් බැවින්, පීසා ලැයිස්තුව පෙන්වන පිටුවට පිවිසීමට login වීම අනිවාර්ය කළ යුතුය. මේ සඳහා Django හි <code>@login_required</code> decorator එක භාවිතා කරමු. මෙමගින්, login නොවූ පරිශීලකයෙක් එම පිටුවට පිවිසීමට උත්සාහ කළහොත්, ඔහුව ස්වයංක්‍රීයව login පිටුවට යොමු කරයි.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwoP5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwoP5" aria-expanded="false" aria-controls="collapseTwoP5">
+                        <strong>2. Pizza ලැයිස්තුව පෙන්වීම (Displaying the Pizzas) 🍕</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwoP5" class="accordion-collapse collapse" aria-labelledby="headingTwoP5" data-bs-parent="#djangoTutorialAccordionPart5">
+                    <div class="accordion-body">
+                        <p>Database එකෙන් සියලුම පීසා ගෙන, ඒවා template එකට යවන view එකක් නිර්මාණය කරමු. අපි මෙය අපගේ මුල් පිටුව (Homepage) ලෙස සලකමු.</p>
+                        
+                        <h5 class="code-block-header"><span class="badge bg-primary">View</span> <i class="bi bi-file-earmark-code"></i> <code>orders/views.py</code></h5>
+                        <pre><code>from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from .models import Pizza # Pizza model එක import කරගන්න
+
+@login_required
+def home_view(request):
+    pizzas = Pizza.objects.all() # Database එකෙන් සියලුම Pizza objects ලබාගැනීම
+    return render(request, 'home.html', {'pizzas': pizzas})</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-success">Template</span> <i class="bi bi-filetype-html"></i> <code>templates/home.html</code></h5>
+                        <div class="alert alert-light">
+                            <strong>වැඩි දියුණු කළ සැකිල්ල:</strong> මෙහිදී පීසා එකක් පෙන්වීමට සරල <code>&lt;div&gt;</code> එකක් වෙනුවට, වඩාත් අලංකාර Bootstrap Card එකක් භාවිතා කර ඇත.
+                        </div>
+                        <pre><code>&lt;h1&gt;Our Pizzas&lt;/h1&gt;
+&lt;div class="row"&gt;
+    {% for pizza in pizzas %}
+    &lt;div class="col-md-6"&gt;
+        &lt;div class="card mb-3"&gt;
+            &lt;div class="card-body"&gt;
+                &lt;h5 class="card-title"&gt;{{ pizza.name }}&lt;/h5&gt;
+                &lt;p class="card-text"&gt;Price: Rs. {{ pizza.price }}&lt;/p&gt;
+                
+                &lt;form action="{% url 'add_to_order' %}" method="post"&gt;
+                    {% csrf_token %}
+                    &lt;input type="hidden" name="pizza_id" value="{{ pizza.id }}"&gt;
+                    &lt;div class="mb-2"&gt;
+                        &lt;label for="quantity-{{pizza.id}}" class="form-label"&gt;Quantity:&lt;/label&gt;
+                        &lt;input type="number" name="quantity" id="quantity-{{pizza.id}}" class="form-control" value="1" min="1" style="width: 80px;"&gt;
+                    &lt;/div&gt;
+                    &lt;button type="submit" class="btn btn-primary"&gt;Order Now&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    {% endfor %}
+&lt;/div&gt;
+</code></pre>
+                        <p class="mt-2"><small><code>action="{% url 'add_to_order' %}"</code>: Form එක submit කළ විට, 'add_to_order' නමැති URL එකට දත්ත යැවිය යුතු බව දන්වයි.</small></p>
+
+                        <h5 class="code-block-header"><span class="badge bg-secondary">URL</span> <i class="bi bi-link-45deg"></i> <code>pizzaproject/urls.py</code></h5>
+                        <pre><code># pizzaproject/urls.py
+from orders import views as orders_views
+from django.urls import path
+
+urlpatterns = [
+    path('', orders_views.home_view, name='home'), # මුල් පිටුවට අදාළ URL
+    # ... අනෙකුත් URLs
+]</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThreeP5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThreeP5" aria-expanded="false" aria-controls="collapseThreeP5">
+                        <strong>3. ඇණවුම භාරගැනීම (Handling the Order Submission) ⚙️</strong>
+                    </button>
+                </h2>
+                <div id="collapseThreeP5" class="accordion-collapse collapse" aria-labelledby="headingThreeP5" data-bs-parent="#djangoTutorialAccordionPart5">
+                    <div class="accordion-body">
+                         <p>පරිශීලකයා "Order Now" බොත්තම click කළ විට, එම දත්ත භාරගෙන <code>Order</code> object එකක් නිර්මාණය කරන view එක සකසමු.</p>
+
+                         <h5 class="code-block-header"><span class="badge bg-primary">View</span> <i class="bi bi-file-earmark-code"></i> <code>orders/views.py</code></h5>
+                         <pre><code>from .models import Pizza, Order # Order model එකත් import කරගන්න
+from django.shortcuts import redirect
+
+@login_required
+def add_to_order_view(request):
+    if request.method == 'POST':
+        # Form එකෙන් එවන දත්ත ලබාගැනීම
+        pizza_id = request.POST.get('pizza_id')
+        quantity = int(request.POST.get('quantity'))
+
+        # අදාළ Pizza object එක ලබාගැනීම
+        try:
+            pizza = Pizza.objects.get(id=pizza_id)
+        except Pizza.DoesNotExist:
+            # Handle error, maybe redirect back with a message
+            return redirect('home')
+
+        # මුළු මුදල ගණනය කිරීම
+        total_price = pizza.price * quantity
+
+        # නව Order object එකක් නිර්මාණය කිරීම
+        Order.objects.create(
+            pizza=pizza,
+            user=request.user, # Login වී සිටින user
+            quantity=quantity,
+            total_price=total_price
+            # Status එක default 'Pending' ලෙස Model එකේ ඇති නිසා මෙහිදී දීමට අවශ්‍ය නැත
+        )
+        
+        # සාර්ථකව ඇණවුම සෑදූ පසු, වෙනත් පිටුවකට යොමු කිරීම
+        # 'my_orders' යනු ඊළඟ කොටසේදී සාදන පිටුවයි
+        return redirect('my_orders') 
+        
+    # POST request එකක් නොවේ නම්, home එකටම යොමු කරන්න
+    return redirect('home')
+</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-secondary">URL</span> <i class="bi bi-link-45deg"></i> <code>pizzaproject/urls.py</code></h5>
+                        <pre><code>urlpatterns = [
+    # ...
+    path('add_to_order/', orders_views.add_to_order_view, name='add_to_order'),
+    # ...
+]</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong>දැන්, පරිශීලකයෙක් පීසා එකක් ඇණවුම් කළ විට, එය දත්ත සමුදායේ <code>Order</code> වගුවේ නව සටහනක් ලෙස 'Pending' තත්ත්වය යටතේ ගබඩා වනු ඇත!</strong></p>
+        </div>
+<div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong><a href="sixth.html">Next Lesson</a>සන්!</strong></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

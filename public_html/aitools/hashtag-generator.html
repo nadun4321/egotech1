@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hashtag Generator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="Generate relevant and trending hashtags for your social media posts instantly. Enter a keyword to get a list of hashtags for Instagram, Twitter, TikTok, and more. Free and easy to use.">
+    <meta name="keywords" content="hashtag generator, instagram hashtag generator, tiktok hashtag generator, free hashtag tool, social media marketing, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/hashtag-generator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/hashtag-generator.html">
+    <meta property="og:title" content="Hashtag Generator | EgoTECH">
+    <meta property="og:description" content="Generate relevant and trending hashtags for your social media posts instantly.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/hashtag-generator.html">
+    <meta property="twitter:title" content="Hashtag Generator | EgoTECH">
+    <meta property="twitter:description" content="Generate relevant and trending hashtags for your social media posts instantly.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>#️⃣</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        #hashtag-output {
+            background-color: #e9ecef;
+            border-radius: 0.375rem;
+            min-height: 150px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .hashtag {
+            display: inline-block;
+            background-color: #fff;
+            border: 1px solid #ced4da;
+            border-radius: 1rem;
+            padding: 0.25rem 0.75rem;
+            margin: 0.25rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .hashtag:hover {
+            background-color: #f1f3f5;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-xxl-9">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-dark mb-2">Hashtag Generator</h1>
+                    <p class="text-muted fs-5">Enter a keyword to generate hashtags for your social media posts.</p>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5">
+                    <div class="input-group input-group-lg mb-4">
+                        <input type="text" id="keyword-input" class="form-control" placeholder="e.g., digital marketing" aria-label="Keyword">
+                        <button id="generate-btn" class="btn btn-primary px-4" type="button">Generate</button>
+                    </div>
+
+                    <div>
+                         <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label fw-semibold">Generated Hashtags:</label>
+                            <button id="copy-btn" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-clipboard"></i> Copy All
+                            </button>
+                        </div>
+                        <div id="hashtag-output" class="p-3 border">
+                            <span class="text-muted">Your hashtags will appear here...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5 mt-5">
+                    <div class="card-body text-muted">
+                        <h2 class="text-dark fw-bold mb-3">Why Use Hashtags?</h2>
+                        <p>Hashtags are a powerful tool for increasing the visibility and reach of your social media posts. When you use a hashtag, your content becomes discoverable to a wider audience who may be interested in your topic but don't follow you yet.</p>
+                        <ul>
+                            <li><strong>Increased Reach:</strong> Helps your content appear in discovery feeds and searches.</li>
+                            <li><strong>Audience Building:</strong> Attracts followers who are interested in your niche.</li>
+                            <li><strong>Brand Awareness:</strong> A unique branded hashtag can improve brand recognition and encourage user-generated content.</li>
+                            <li><strong>Higher Engagement:</strong> Posts with hashtags often receive more likes, comments, and shares.</li>
+                        </ul>
+                        <p>Using a mix of popular, niche, and branded hashtags is an effective strategy to maximize your social media impact.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const keywordInput = document.getElementById('keyword-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const hashtagOutput = document.getElementById('hashtag-output');
+        const copyBtn = document.getElementById('copy-btn');
+        
+        // Event Listeners
+        generateBtn.addEventListener('click', handleGeneration);
+        keywordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleGeneration();
+        });
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        function handleGeneration() {
+            const keyword = keywordInput.value.trim();
+            if (!keyword) {
+                hashtagOutput.innerHTML = '<span class="text-danger">Please enter a keyword.</span>';
+                return;
+            }
+
+            // Simple generation logic
+            const baseHashtag = keyword.replace(/\s+/g, '').toLowerCase();
+            const relatedTags = ['marketing', 'tips', 'strategy', 'socialmedia', 'business', 'growth', 'trends', 'life', 'love'];
+            
+            const hashtags = new Set();
+            
+            // Basic variations
+            hashtags.add(`#${baseHashtag}`);
+            hashtags.add(`#${baseHashtag}s`); // Plural
+            
+            // Add related tags
+            relatedTags.forEach(tag => {
+                hashtags.add(`#${baseHashtag}${tag}`);
+            });
+            
+            // General popular tags
+            hashtags.add(`#socialmediamarketing`);
+            hashtags.add(`#digitalmarketing`);
+            hashtags.add(`#contentcreation`);
+            hashtags.add(`#SEO`);
+
+            displayHashtags(Array.from(hashtags));
+        }
+
+        function displayHashtags(tags) {
+            hashtagOutput.innerHTML = ''; // Clear previous results
+            if (tags.length === 0) {
+                 hashtagOutput.innerHTML = '<span class="text-muted">No hashtags generated. Try a different keyword.</span>';
+                 return;
+            }
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'hashtag';
+                span.textContent = tag;
+                hashtagOutput.appendChild(span);
+            });
+        }
+
+        function copyToClipboard() {
+            const hashtags = Array.from(hashtagOutput.querySelectorAll('.hashtag')).map(span => span.textContent).join(' ');
+            
+            if (!hashtags) {
+                alert('Nothing to copy!');
+                return;
+            }
+
+            navigator.clipboard.writeText(hashtags).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy hashtags: ', err);
+                alert('Could not copy hashtags.');
+            });
+        }
+    </script>
+</body>
+</html>

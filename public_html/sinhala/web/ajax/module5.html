@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Displaying Live Data - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+        .table {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="p-5 mb-4 bg-success text-white rounded-3">
+            <div class="container-fluid py-4">
+                <h1 class="display-5 fw-bold">Module 5: MySQL වෙතින් Live Data ප්‍රදර්ශනය කිරීම</h1>
+                <p class="col-md-10 fs-5">
+                    සරල text පණිවිඩ වෙනුවට, අපගේ දත්ත සමුදායෙන් (database) සැබෑ දත්ත ලබාගෙන ඒවා වෙබ් පිටුවේ live ලෙස පෙන්වමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                
+                <h2>1. Database එකට Connect වීම</h2>
+                <p>
+                    පළමුව, අපගේ PHP කේතයට database එක සමඟ සම්බන්ධ වීමට ක්‍රමයක් අවශ්‍යයි. මේ සඳහා අපි වෙනම connection file එකක් සාදමු. මෙය හොඳ පුරුද්දක් වන්නේ, database details (username, password) එක තැනක තබාගැනීමට සහ අවශ්‍ය සෑම තැනකම නැවත නැවත code නොලියා `include` කිරීමට හැකිවන නිසාය.
+                </p>
+                <p>
+                    ඔබගේ project folder එකේ (<code>live-crud-ajax</code>), <code>db.php</code> නමින් අලුත් file එකක් සාදා පහත <strong>PHP කේතය</strong> ඇතුලත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>&lt;?php
+
+$host = 'localhost';    // Database host
+$dbname = 'ajax_course_db'; // Database name (Module 2 හි සෑදූ එක)
+$username = 'root';       // Database username (XAMPP default)
+$password = '';           // Database password (XAMPP default is empty)
+
+try {
+    // Create a new PDO instance
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    
+    // Set the PDO error mode to exception
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
+} catch (PDOException $e) {
+    // If connection fails, stop the script and show an error
+    die("Connection failed: " . $e->getMessage());
+}
+
+?&gt;</code></pre>
+                </div>
+                
+                <hr class="my-4">
+
+                <h2>2. දත්ත ලබාගැනීමට `fetch-data.php` වෙනස් කිරීම</h2>
+                <p>දැන් අපගේ <code>fetch-data.php</code> file එක, database එකෙන් දත්ත ලබාගෙන ඒවා **JSON (JavaScript Object Notation)** format එකෙන් response එක ලෙස යවන ලෙස වෙනස් කරමු. JSON යනු Ajax වලදී දත්ත හුවමාරු කරගැනීමට බහුලවම භාවිතා වන සැහැල්ලු format එකකි.</p>
+                <p><code>fetch-data.php</code> file එකේ ඇති සියල්ල මකා දමා, පහත කේතය ඇතුලත් කරන්න.</p>
+                <div class="code-block">
+<pre><code>&lt;?php
+
+// 1. Include the database connection file
+require_once 'db.php';
+
+// 2. Prepare and execute the SQL query to get all users
+$stmt = $pdo->query("SELECT id, name, email, created_at FROM users ORDER BY id DESC");
+
+// 3. Fetch all results into an associative array
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// 4. Set the content type header to JSON
+header('Content-Type: application/json');
+
+// 5. Encode the array into a JSON string and echo it
+echo json_encode($users);
+
+?&gt;</code></pre>
+                </div>
+
+                <hr class="my-4">
+
+                <h2>3. JSON දත්ත පෙන්වීමට JavaScript එක Update කිරීම</h2>
+                <p>දැන් server එකෙන් එන්නේ JSON data නිසා, අපේ JavaScript කේතයට එම JSON එක කියවා, HTML table එකක් බවට පත්කිරීමට උපදෙස් දිය යුතුය. <code>test-ajax.html</code> file එකේ ඇති JavaScript කේතය සම්පූර්ණයෙන්ම මකා දමා, පහත අලුත් කේතය ඇතුලත් කරන්න.</p>
+                <div class="code-block">
+<pre><code>document.getElementById('loadDataBtn').addEventListener('click', function() {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', 'fetch-data.php', true);
+
+    xhr.onload = function() {
+        if (this.status === 200) {
+            // 1. Parse the JSON string into a JavaScript object
+            const users = JSON.parse(this.responseText);
+            
+            // 2. Prepare the HTML for the table
+            let output = `
+                &lt;table class="table table-striped table-bordered"&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;ID&lt;/th&gt;
+                            &lt;th&gt;Name&lt;/th&gt;
+                            &lt;th&gt;Email&lt;/th&gt;
+                            &lt;th&gt;Registered On&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;`;
+
+            // 3. Loop through the users and add a table row for each
+            users.forEach(function(user) {
+                output += `
+                    &lt;tr&gt;
+                        &lt;td&gt;${user.id}&lt;/td&gt;
+                        &lt;td&gt;${user.name}&lt;/td&gt;
+                        &lt;td&gt;${user.email}&lt;/td&gt;
+                        &lt;td&gt;${user.created_at}&lt;/td&gt;
+                    &lt;/tr&gt;`;
+            });
+
+            // 4. Close the table tags and display the result
+            output += '&lt;/tbody&gt;&lt;/table&gt;';
+            document.getElementById('responseDiv').innerHTML = output;
+
+        } else {
+            document.getElementById('responseDiv').innerHTML = 'Error fetching data.';
+        }
+    };
+    xhr.send();
+});
+</code></pre>
+                </div>
+                <p class="mt-3"><strong>සැලකිය යුතුයි:</strong> ඔබගේ `users` table එකේ දත්ත නොමැති නම්, ඔබට හිස් table එකක් පෙනෙනු ඇත. phpMyAdmin වෙත ගොස්, `users` table එකේ "Insert" tab එක මගින් users ලා කිහිප දෙනෙක් ඇතුලත් කර නැවත උත්සාහ කරන්න.</p>
+
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="module4.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                    <a href="module6.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center p-3">
+        <p class="mb-0">&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

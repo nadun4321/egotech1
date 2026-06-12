@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 04: UML භාවිතයෙන් පද්ධති ආකෘති නිර්මාණය</title>
+    <meta name="description" content="UML (Unified Modeling Language) යනු කුමක්දැයි ඉගෙන ගන්න. මෘදුකාංග පද්ධති දෘශ්‍යමාන කිරීමට, සැලසුම් කිරීමට සහ ලේඛනගත කිරීමට භාවිතා කරන Class, Use Case, සහ Sequence වැනි ප්‍රධාන UML රූපසටහන් පිළිබඳව අධ්‍යයනය කරන්න.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .content-section ul {
+            padding-left: 25px;
+        }
+        .diagram-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .diagram-card h4 {
+            font-weight: 600;
+        }
+        .diagram-card .badge {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 04: UML භාවිතයෙන් පද්ධති ආකෘති නිර්මාණය</h1>
+            <p class="lead mb-0">අදහස් සහ අවශ්‍යතා, මෘදුකාංගයක නිල්-සිතියම (Blueprint) බවට පත් කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>UML යනු කුමක්ද? එය වැදගත් වන්නේ ඇයි?</h3>
+            <p>
+                පෙර මොඩියුලයේදී, අපි මෘදුකාංගයකින් ඉටු විය යුතු දේ නිර්වචනය කරන "අවශ්‍යතා" (Requirements) ගැන ඉගෙන ගත්තෙමු. එම අවශ්‍යතා සාමාන්‍යයෙන් පවතින්නේ ලේඛනගත කළ වචන සහ වාක්‍ය ලෙසයි. දැන් ඊළඟ අභියෝගය වන්නේ, එම වචන, ක්‍රමලේඛකයන්ට (programmers) තේරුම් ගත හැකි, තාක්ෂණික සැලැස්මක් බවට පත් කිරීමයි. ගෘහ නිර්මාණ ශිල්පියෙකු නිවසක් තැනීමට පෙර එහි නිල්-සිතියම් (blueprints) අඳින්නා සේම, මෘදුකාංග ඉංජිනේරුවන් කේත ලිවීමට පෙර මෘදුකාංගයේ දෘශ්‍ය සැලැස්මක් නිර්මාණය කිරීමට <strong>ඒකීය ආකෘති භාෂාව (Unified Modeling Language - UML)</strong> භාවිතා කරයි.
+            </p>
+            <p>
+                වැදගත්ම දෙය නම්, <strong>UML යනු ක්‍රමලේඛන භාෂාවක් (Programming Language) නොවීමයි.</strong> එය දෘශ්‍ය රූපසටහන් (diagrams) හරහා මෘදුකාංගයක ව්‍යුහය (structure) සහ චර්යාව (behavior) විස්තර කිරීමට යොදාගන්නා සම්මත භාෂාවකි. UML මගින් සංවර්ධන කණ්ඩායමේ සාමාජිකයන්, කළමනාකරුවන් සහ පාරිභෝගිකයන් අතර පැහැදිලි සන්නිවේදනයක් ඇති කරන අතර, කේත ලිවීමට පෙරම පද්ධතියේ ඇතිවිය හැකි ගැටළු හඳුනා ගැනීමට උපකාරී වේ.
+            </p>
+            
+            <h3>ප්‍රධාන UML රූපසටහන් වර්ග</h3>
+            <p>
+                UML හි විවිධ කාර්යයන් සඳහා යොදාගනු ලබන රූපසටහන් වර්ග 14 ක් පමණ ඇත. නමුත් ඒවා ප්‍රධාන කාණ්ඩ දෙකකට බෙදිය හැක. මෙම පාඨමාලාවේදී අපි වඩාත්ම බහුලව භාවිතා වන සහ මූලිකම රූපසටහන් කිහිපයක් පිළිබඳව අවධානය යොමු කරමු.
+            </p>
+
+            <div class="diagram-card">
+                <h4>1. ව්‍යුහාත්මක රූපසටහන් (Structural Diagrams)</h4>
+                <p>මේවා මෘදුකාංග පද්ධතියේ ස්ථිතික (static) ව්‍යුහය, එනම් පද්ධතියේ අඩංගු කොටස් සහ ඒවා එකිනෙකට සම්බන්ධ වන ආකාරය පෙන්වයි. "පද්ධතියේ ඇත්තේ මොනවාද?" යන්න විස්තර කරයි.</p>
+                
+                <h5 class="mt-4">පන්ති රූපසටහන (Class Diagram)</h5>
+                <p>මෙය ව්‍යුහාත්මක රූපසටහන් අතරින් වඩාත්ම වැදගත් සහ බහුලවම භාවිතා වන රූපසටහනයි. මෘදුකාංගයේ ඇති පන්ති (Classes), ඒවායේ ගුණාංග (Attributes) සහ මෙහෙයුම් (Methods/Operations) මෙන්ම, එම පන්ති අතර ඇති සම්බන්ධතාද (Relationships) මින් නිරූපණය කෙරේ.</p>
+                <strong>උදාහරණය:</strong> "ශිෂ්‍යයා" (Student) නමැති class එකට `studentID`, `name` වැනි attributes ද, `registerCourse()`, `viewGrades()` වැනි methods ද තිබිය හැක.
+            </div>
+
+            <div class="diagram-card">
+                <h4>2. චර්යාත්මක රූපසටහන් (Behavioral Diagrams)</h4>
+                <p>මේවා මෘදුකාංග පද්ධතියේ ගතික (dynamic) ස්වභාවය, එනම් කාලයත් සමග පද්ධතියේ කොටස් එකිනෙක සමග අන්තර්ක්‍රියා කරන ආකාරය පෙන්වයි. "පද්ධතියේ කොටස් හැසිරෙන්නේ කෙසේද?" යන්න විස්තර කරයි.</p>
+                
+                <h5 class="mt-4">භාවිත අවස්ථා රූපසටහන (Use Case Diagram)</h5>
+                <p>මෙමගින් පද්ධතියේ ක්‍රියාකාරීත්වය පරිශීලකයෙකුගේ (Actor) දෘෂ්ටිකෝණයෙන් පෙන්වයි. පරිශීලකයෙකුට පද්ධතිය සමග කළ හැක්කේ කුමක්ද යන්න ඉහළ මට්ටමකින් (high-level view) පෙන්වයි. "අවශ්‍යතා විශ්ලේෂණ" අදියරේදී මෙය ඉතා ප්‍රයෝජනවත් වේ.</p>
+                <strong>උදාහරණය:</strong> "ශිෂ්‍යයා" (Actor) ට "පාඨමාලා සඳහා ලියාපදිංචි වීම" (Use Case) සහ "ප්‍රතිඵල බැලීම" (Use Case) යන ක්‍රියාවන් කළ හැක.
+                
+                <hr class="my-4">
+                
+                <h5 class="mt-4">අනුක්‍රමික රූපසටහන (Sequence Diagram)</h5>
+                <p>යම්කිසි ක්‍රියාවලියක් (උදා: පරිශීලකයෙකු login වීම) සම්පූර්ණ කිරීම සඳහා පද්ධතියේ ඇති විවිධ කොටස් (objects) එකිනෙකට පණිවිඩ (messages) හුවමාරු කරගන්නා අනුපිළිවෙල කාලයත් සමග පෙන්වයි. එක් use case එකක් ක්‍රියාත්මක වන ආකාරය පියවරෙන් පියවර විස්තර කිරීමට මෙය යොදා ගනී.</p>
+                <strong>උදාහරණය:</strong> පරිශීලකයෙකු login බොත්තම ක්ලික් කළ විට, `LoginUI` එකෙන් `UserController` එකට දත්ත යවන ආකාරයත්, `UserController` එක `Database` එක සමග කතා කරන ආකාරයත් පිළිවෙලින් පෙන්වයි.
+            </div>
+
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                UML යනු සංකීර්ණ මෘදුකාංග පද්ධති සැලසුම් කිරීමේදී ඇතිවන අවුල් සහගත තත්ත්වය මගහරවා ගැනීමට ඉංජිනේරුවන්ට උපකාර කරන අතිශය බලවත් මෙවලමකි. එය අවශ්‍යතා සහ කේතය අතර පාලමක් ලෙස ක්‍රියා කරයි. 
+            </p>
+            <p>
+                දැන් අපි ව්‍යාපෘතියකින් ඉටු විය යුතු දේ (Requirements) සහ එය ගොඩනගන ආකාරය පිළිබඳ දෘශ්‍ය සැලැස්මක් (UML) දන්නා නිසා, අපගේ මීළඟ පියවර වන්නේ මෙම සම්පූර්ණ නිර්මාණ ක්‍රියාවලිය ආරම්භයේ සිට අවසානය දක්වා කළමනාකරණය කරන්නේ කෙසේදැයි ඉගෙන ගැනීමයි. ඒ සඳහා, අපි ඊළඟ මොඩියුලයෙන් <strong>"මෘදුකාංග ව්‍යාපෘති කළමනාකරණය" (Software Project Management)</strong> පිළිබඳව සාකච්ඡා කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

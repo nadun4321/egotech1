@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Deployment & Final Touches | Bakery Management System Course</title>
+    <meta name="description" content="Module 10 of the Bakery Management System course. Learn how to deploy your PHP and MySQL application from a local server to a live web host and perform final testing.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, deploy php application, php deployment, live server, ftp">
+    <meta name="author" content="Ego Tech World">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .file-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 10: Deployment & Final Touches</h1>
+            <p class="lead">Congratulations! It's time to take your application live and share it with the world.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>From Localhost to Live</h2>
+                        <p>You've built a complete, feature-rich web application on your local machine. The final step in the development process is **deployment**—moving your project from your local XAMPP environment to a live web server where anyone on the internet can access it. This module will walk you through the general steps required to deploy a PHP and MySQL application.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: Pre-Deployment Checklist</h3>
+                        <p>Before uploading your files, it's important to prepare your application for a live environment.</p>
+                        <ul>
+                            <li><strong>Error Reporting:</strong> On your local machine, it's helpful to see all errors for debugging. On a live server, you should turn off detailed error display to users for security. You can set `error_reporting(0);` and `ini_set('display_errors', 0);` in a main configuration file. Errors should be logged to a file on the server instead.</li>
+                            <li><strong>Configuration File:</strong> Your database credentials (`DB_USER`, `DB_PASSWORD`, etc.) will be different on the live server. It's best practice to have these in a single, secure configuration file (`includes/db.php` in our case) that is easy to update.</li>
+                            <li><strong>Code Cleanup:</strong> Remove any test data, unnecessary comments, or debugging code (`var_dump`, `echo`, etc.) from your project.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: Exporting Your Local Database</h3>
+                        <p>You need to transfer the structure and data of your database from your local machine to the live server.</p>
+                        <ol>
+                            <li>Open phpMyAdmin on your local server (<code>http://localhost/phpmyadmin</code>).</li>
+                            <li>Select your `bakery_db` database from the left sidebar.</li>
+                            <li>Click on the <strong>"Export"</strong> tab at the top.</li>
+                            <li>Choose the "Quick" export method and make sure the format is set to "SQL".</li>
+                            <li>Click the <strong>"Go"</strong> button. This will download a `.sql` file to your computer. This file contains all the commands needed to recreate your database and its data.</li>
+                        </ol>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 3: Setting Up the Live Server</h3>
+                        <p>This process involves a hosting provider. For a PHP/MySQL application, a standard shared hosting plan is usually sufficient to get started.</p>
+                        <ol>
+                            <li><strong>Upload Files:</strong> Use an FTP (File Transfer Protocol) client like <a href="https://filezilla-project.org/" target="_blank">FileZilla</a> to connect to your web host. Upload all the files and folders of your `bakery-management-system` project into the `public_html` (or `www`) directory on your server.</li>
+                            <li><strong>Create Live Database:</strong> Log in to your hosting control panel (like cPanel). Find the "MySQL Databases" tool. Create a new database, a new database user, and assign that user to the database with full privileges. Make sure to note down the database name, username, and password.</li>
+                            <li><strong>Import Database:</strong> Open phpMyAdmin on your live server (usually accessible from the control panel). Select your newly created database, click the <strong>"Import"</strong> tab, choose the `.sql` file you exported earlier, and click "Go".</li>
+                            <li><strong>Update Connection Details:</strong> On the live server, edit your `includes/db.php` file and replace the local database credentials with the new live database credentials you just created.</li>
+                        </ol>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 4: Final Testing and What's Next?</h3>
+                        <p>Navigate to your domain name in a web browser. Your Bakery Management System should now be live! Thoroughly test every feature:</p>
+                        <ul>
+                            <li>Can you register and log in?</li>
+                            <li>Are all CRUD operations for products, categories, and customers working?</li>
+                            <li>Can you place an order through the POS system?</li>
+                            <li>Are the reports and charts loading correctly?</li>
+                        </ul>
+                        <p><strong>Congratulations! You have successfully built and deployed a full-stack web application.</strong> You now have a powerful portfolio piece and a solid foundation in PHP, MySQL, and modern web development practices. From here, you can continue to add more features, such as email notifications for orders, more detailed analytics, or a customer-facing storefront.</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="module9.html" class="btn btn-outline-secondary">&laquo; Back to Module 9</a>
+                        <a href="index.html" class="btn btn-success">Finish Course &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

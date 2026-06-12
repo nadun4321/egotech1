@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MD5 Hash Generator - Free Online Tool</title>
+    <meta name="description" content="Instantly generate the MD5 hash of any string with our free online tool. A simple and fast way to create MD5 checksums for data integrity.">
+    <meta name="keywords" content="md5 hash generator, md5 generator, generate md5, md5 checksum, online md5, crypto tool">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .generator-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #input-text {
+            min-height: 200px;
+            font-size: 1.1rem;
+        }
+        #output-hash {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: #e9ecef;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+        .info-section code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="https://egotechworld.com/aitools/list.php">EgoTechWorld AI Tools</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">MD5 Hash Generator</h1>
+            <p class="lead">Enter any text to generate its MD5 hash instantly.</p>
+        </header>
+
+        <div class="card generator-card">
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <label for="input-text" class="form-label fw-bold">Input String</label>
+                    <textarea id="input-text" class="form-control" rows="6" placeholder="Type or paste your text here..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="output-hash" class="form-label fw-bold">MD5 Hash Output</label>
+                    <div class="input-group">
+                        <input type="text" id="output-hash" class="form-control" readonly>
+                        <button id="copy-btn" class="btn btn-outline-secondary" title="Copy Hash">
+                            <i class="bi bi-clipboard"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is MD5?</h2>
+            <p><strong>MD5 (Message Digest Algorithm 5)</strong> is a widely used cryptographic hash function that takes an input of any length and produces a 128-bit (32 hexadecimal characters) hash value, commonly known as a "fingerprint" or "checksum".</p>
+
+            <h3>Key Properties of MD5</h3>
+            <ul>
+                <li><strong>One-Way Function:</strong> It is computationally infeasible to reverse the process and find the original input text from its MD5 hash.</li>
+                <li><strong>Deterministic:</strong> The exact same input string will always produce the exact same MD5 hash.</li>
+                <li><strong>Fixed-Length Output:</strong> Regardless of the size of the input data, the output hash is always 32 characters long.</li>
+            </ul>
+
+            <h3 class="mt-4">Common Uses and Security Warning</h3>
+            <p>The primary modern use for MD5 is to verify data integrity. For example, after downloading a file, you can generate its MD5 hash and compare it to the hash provided by the source. If they match, you can be confident that the file was not corrupted or tampered with during download.</p>
+            <div class="alert alert-danger mt-3" role="alert">
+                <h4 class="alert-heading">Security Warning!</h4>
+                <p><strong>MD5 is no longer considered cryptographically secure for purposes like password hashing.</strong> It is vulnerable to "collision attacks," where two different inputs can be found that produce the same hash. This weakness makes it unsuitable for protecting sensitive data.</p>
+                <hr>
+                <p class="mb-0">For secure password storage, use modern, slow, and salted hashing algorithms like <strong>SHA-256</strong>, <strong>bcrypt</strong>, or <strong>Argon2</strong>.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const inputText = document.getElementById('input-text');
+            const outputHash = document.getElementById('output-hash');
+            const copyBtn = document.getElementById('copy-btn');
+
+            // --- Main Hash Generation Function ---
+            const generateHash = () => {
+                const text = inputText.value;
+                if (text === '') {
+                    outputHash.value = '';
+                    return;
+                }
+                
+                // Use CryptoJS library to generate the MD5 hash
+                const hash = CryptoJS.MD5(text).toString();
+                outputHash.value = hash;
+            };
+
+            // --- Copy Button Logic ---
+            const handleCopy = () => {
+                if (!outputHash.value) return;
+                
+                navigator.clipboard.writeText(outputHash.value).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            };
+
+            // --- Event Listeners ---
+            inputText.addEventListener('input', generateHash);
+            copyBtn.addEventListener('click', handleCopy);
+        });
+    </script>
+</body>
+</html>

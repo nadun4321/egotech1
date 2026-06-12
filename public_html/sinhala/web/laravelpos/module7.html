@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7 - POS (Billing System) UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+
+        /* CHANGE: Removed all custom code and command-block styles. Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 7: POS (Billing System) UI</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>1. Add "New Sale" Page with Product Dropdown</h4></div>
+        <div class="card-body">
+            <p>Billing ਕਰਨ සඳහා නව UI එකක් නිර්මාණය කරමු. පළමුව, sales handle කිරීමට නව Controller එකක් සාදා, ඊට අදාළ route එක සකස් කරමු.</p>
+            <pre><code class="language-bash">php artisan make:controller SaleController</code></pre>
+            
+            <p>දැන් <code>routes/web.php</code> file එකට "New Sale" page එක පෙන්වීමට route එකක් එකතු කරමු.</p>
+            <pre><code class="language-php">
+// In routes/web.php
+use App\Http\Controllers\SaleController;
+
+// ... other routes
+Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create')->middleware('auth');
+            </code></pre>
+
+            <p>Controller එකේ <code>create</code> method එක තුල, database එකෙන් සියලුම products ගෙන view එකට pass කරමු.</p>
+            <p><strong>Controller Logic:</strong> <code>app/Http/Controllers/SaleController.php</code></p>
+            <pre><code class="language-php">
+use App\Models\Product; // Import Product model
+use Illuminate\Http\Request;
+
+class SaleController extends Controller
+{
+    public function create()
+    {
+        $products = Product::all();
+        return view('sales.create', compact('products'));
+    }
+}
+            </code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>2. Select Product, Enter Quantity, Auto-Calculate Total</h4></div>
+        <div class="card-body">
+            <p>දැන් view file එක සාදමු. මෙහි product තේරීමට dropdown එකක්, quantity ඇතුලත් කිරීමට input එකක්, සහ JavaScript භාවිතයෙන් මුළු මුදල auto-calculate වන ආකාරය සකස් කරමු.</p>
+            <p><strong>View:</strong> <code>resources/views/sales/create.blade.php</code></p>
+            <pre><code class="language-php">
+@extends('layouts.app')
+
+@section('content')
+&lt;div class=&quot;container&quot;&gt;
+    &lt;h1&gt;New Sale / Billing&lt;/h1&gt;
+    
+    &lt;!-- Product Selection Form --&gt;
+    &lt;div class=&quot;row mb-3&quot;&gt;
+        &lt;div class=&quot;col-md-4&quot;&gt;
+            &lt;label for=&quot;product&quot; class=&quot;form-label&quot;&gt;Select Product&lt;/label&gt;
+            &lt;select id=&quot;product&quot; class=&quot;form-select&quot;&gt;
+                &lt;option selected disabled&gt;Choose...&lt;/option&gt;
+                @foreach($products as $product)
+                    &lt;option value=&quot;{{ $product-&gt;id }}&quot; data-price=&quot;{{ $product-&gt;price }}&quot;&gt;
+                        {{ $product-&gt;name }}
+                    &lt;/option&gt;
+                @endforeach
+            &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-md-2&quot;&gt;
+            &lt;label for=&quot;quantity&quot; class=&quot;form-label&quot;&gt;Quantity&lt;/label&gt;
+            &lt;input type=&quot;number&quot; id=&quot;quantity&quot; class=&quot;form-control&quot; value=&quot;1&quot; min=&quot;1&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-md-2&quot;&gt;
+            &lt;label for=&quot;price&quot; class=&quot;form-label&quot;&gt;Price&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;price&quot; class=&quot;form-control&quot; readonly&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-md-2&quot;&gt;
+            &lt;label for=&quot;total&quot; class=&quot;form-label&quot;&gt;Total&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;total&quot; class=&quot;form-control&quot; readonly&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-md-2 d-flex align-items-end&quot;&gt;
+            &lt;button class=&quot;btn btn-primary w-100&quot;&gt;Add to Cart&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- Cart Display Table --&gt;
+&lt;/div&gt;
+
+@push('scripts')
+&lt;script&gt;
+    document.addEventListener('DOMContentLoaded', function () {
+        const productSelect = document.getElementById('product');
+        const quantityInput = document.getElementById('quantity');
+        const priceInput = document.getElementById('price');
+        const totalInput = document.getElementById('total');
+
+        function calculateTotal() {
+            const selectedOption = productSelect.options[productSelect.selectedIndex];
+            if (!selectedOption.value || selectedOption.disabled) {
+                priceInput.value = '';
+                totalInput.value = '';
+                return;
+            }
+            
+            const price = parseFloat(selectedOption.getAttribute('data-price'));
+            const quantity = parseInt(quantityInput.value);
+            const total = price * quantity;
+            
+            priceInput.value = price.toFixed(2);
+            totalInput.value = total.toFixed(2);
+        }
+
+        productSelect.addEventListener('change', calculateTotal);
+        quantityInput.addEventListener('input', calculateTotal);
+    });
+&lt;/script&gt;
+@endpush
+@endsection
+            </code></pre>
+            <p>Layout file එකේ (<code>app.blade.php</code>) <code>&lt;/body&gt;</code> tag එකට පෙර <code>@stack('scripts')</code> යන්න එකතු කිරීමට වග බලා ගන්න.</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>3. Add to Cart (Client-Side Display)</h4></div>
+        <div class="card-body">
+            <p>"Add to Cart" button එක click කළ විට, තෝරාගත් භාණ්ඩය පහළින් ඇති table එකකට (cart) එකතු වන ලෙස සකස් කරමු. මෙය server එකට data යැවීමට පෙර, browser එක තුළම (client-side) සිදුවේ.</p>
+            <p>ඉහත <code>create.blade.php</code> file එකේ "Cart Display Table" comment එකට පහළින් මෙම HTML code එක එකතු කරන්න.</p>
+            <pre><code class="language-markup">
+&lt;!-- Cart Display Table --&gt;
+&lt;table class=&quot;table&quot;&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Product&lt;/th&gt;
+            &lt;th&gt;Quantity&lt;/th&gt;
+            &lt;th&gt;Price&lt;/th&gt;
+            &lt;th&gt;Total&lt;/th&gt;
+            &lt;th&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody id=&quot;cart-body&quot;&gt;
+        &lt;!-- Cart items will be added here dynamically --&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 class=&quot;text-end&quot;&gt;Grand Total: &lt;span id=&quot;grand-total&quot;&gt;0.00&lt;/span&gt;&lt;/h3&gt;
+            </code></pre>
+            <p>ඉන්පසු, JavaScript code එක update කර cart එකට item එකතු කිරීමේ functionality එක හදමු.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>4. Sinhala Explanation: Form Handling</h4></div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Form Handling (ෆෝරම හැසිරවීම)</h5>
+                <p>වෙබ් පිටුවක ඇති form එකක් යනු user ගෙන් දත්ත ලබාගෙන server එකට යැවීමට ඇති මාර්ගයයි. මෙම ක්‍රියාවලිය කොටස් දෙකකට බෙදිය හැක.</p>
+                <ul>
+                    <li>
+                        <strong>Client-Side (Browser එක තුල):</strong>
+                        User විසින් form එකේ දත්ත පුරවන විට, JavaScript භාවිතා කර අපට විවිධ දේ කළ හැක. උදාහරණයක් ලෙස, product එකක් තේරූ සැනින් total price එක ගණනය කර පෙන්වීම.
+                    </li>
+                    <li>
+                        <strong>Server-Side (Laravel තුල):</strong>
+                        User විසින් "Submit" button එක click කළ පසු, form එකේ දත්ත server එක වෙතට යවනු ලැබේ. Server එකේදී, Controller එක මගින් එම දත්ත භාරගෙන, ඒවා නිවැරදිදැයි පරීක්ෂා කර (validation), database එකේ save කිරීම වැනි ක්‍රියාවන් සිදු කරයි.
+                    </li>
+                </ul>
+                <p><strong>උදාහරණයක්:</strong> ඔබ බැංකුවක form එකක් පුරවනවා යැයි සිතන්න.
+                    <ul>
+                        <li><strong>HTML/CSS:</strong> ඔබට ලැබෙන හිස් form පත්‍රය.</li>
+                        <li><strong>Client-Side JavaScript:</strong> ඔබ form එක පුරවන ගමන් calculator එකකින් ගණන් හදා කොටු පිරවීම.</li>
+                        <li><strong>Form Submit:</strong> ඔබ පිරවූ form එක කවුන්ටරයේ නිලධාරියාට භාර දීම.</li>
+                        <li><strong>Server-Side (Laravel):</strong> නිලධාරියා form එක භාරගෙන, එහි ඇති සියලු විස්තර නිවැරදිදැයි පරීක්ෂා කර (validation), එය file එකකට දමා (database save) ඔබට ප رسیدයක් ලබා දීම.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module6.html" class="btn btn-secondary">&larr; Previous: Module 6</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 8 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

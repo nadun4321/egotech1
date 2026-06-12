@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Laravel 11 CRUD සම්පූර්ණ නිබන්ධනය - සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Laravel 11 සහ MySQL භාවිතයෙන් CRUD (Create, Read, Update, Delete) යෙදුමක් මුල සිට සරලව සිංහලෙන් ඉගෙන ගන්න. EgoTechWorld වෙතින් පියවරෙන් පියවර උපදෙස්.">
+    <meta name="keywords" content="laravel 11, crud, sinhala, tutorial, mysql, web development, සිංහල, laravel පාඩම්">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/laravelcrud/">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .course-header { background-color: #4a5568; color: white; }
+        .module-card { transition: transform .2s, box-shadow .2s; }
+        .module-card:hover { 
+            transform: scale(1.03); 
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+
+    <header class="course-header text-center p-5 mb-4">
+        <div class="container">
+            <h1 class="display-4 fw-bold">📘 Laravel 11 CRUD ව්‍යාපෘතිය (සිංහලෙන්)</h1>
+            <p class="lead">MySQL සමඟින් සම්පූර්ණ CRUD (Create, Read, Update, Delete) යෙදුමක් මුල සිට ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title">🎯 පාඨමාලාවේ අරමුණ</h2>
+                        <p>මෙම පාඨමාලාව අවසානයේ ඔබට පහත හැකියාවන් ලැබෙනු ඇත:</p>
+                        <ul>
+                            <li>Laravel 11 ව්‍යාපෘතියක් ආරම්භ කිරීමට.</li>
+                            <li>Laravel සහ MySQL සම්බන්ධ කිරීමට.</li>
+                            <li>සම්පූර්ණ CRUD යෙදුමක් ගොඩනැගීමට.</li>
+                            <li>පරිශීලක අතුරුමුහුණත (UI) සඳහා Blade templates භාවිතා කිරීමට.</li>
+                            <li>Bootstrap භාවිතයෙන් මෝස්තර (styling) එක් කිරීමට.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-center mb-4">📚 පාඩම් මාලා</h2>
+
+        <div class="row g-4">
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 1: හැඳින්වීම</h5>
+                        <p class="card-text">Laravel සහ CRUD මූලික සංකල්ප තේරුම් ගනිමු.</p>
+                        <a href="module1.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 2: පරිසරය සැකසීම</h5>
+                        <p class="card-text">PHP, Composer, MySQL සහ Laravel ස්ථාපනය කරමු.</p>
+                        <a href="module2.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 3: දත්ත සමුදාය සැකසීම</h5>
+                        <p class="card-text">MySQL database එක සහ migrations සකසන ආකාරය.</p>
+                        <a href="module3.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 4: Models & Controllers</h5>
+                        <p class="card-text">MVC, Model, Controller සහ Routes ගැන ඉගෙන ගනිමු.</p>
+                        <a href="module4.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 5: Create (දත්ත ඇතුළත් කිරීම)</h5>
+                        <p class="card-text">Blade forms, CSRF, සහ Controller හරහා දත්ත ඇතුළත් කරමු.</p>
+                        <a href="module5.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 6: Read (දත්ත පෙන්වීම)</h5>
+                        <p class="card-text">Eloquent භාවිතයෙන් දත්ත ලබාගෙන table එකක පෙන්වමු.</p>
+                        <a href="module6.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 7: Update (දත්ත යාවත්කාලීන කිරීම)</h5>
+                        <p class="card-text">පවතින දත්ත සංස්කරණය කිරීමට edit form එකක් සාදමු.</p>
+                        <a href="module7.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 8: Delete (දත්ත ඉවත් කිරීම)</h5>
+                        <p class="card-text">JavaScript confirmation සමග දත්ත මකා දැමීම.</p>
+                        <a href="module8.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 9: Validation සහ දෝෂ</h5>
+                        <p class="card-text">පරිශීලක உள்ளீடுகளை சரிபார்த்தು දෝෂ පණිවිඩ පෙන්වමු.</p>
+                        <a href="module9.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm module-card">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">ඒකකය 10: අවසන් ව්‍යාපෘතිය</h5>
+                        <p class="card-text">සම්පූර්ණ යෙදුම සමාලෝචනය කර ඉදිරි පියවර ගැන කතා කරමු.</p>
+                        <a href="module10.html" class="btn btn-primary mt-auto">පාඩම ආරම්භ කරන්න</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 EgoTechWorld.com | සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 වන ඒකකය: පරිසරය සකසා ගැනීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #198754;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #198754;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">2 වන ඒකකය: පරිසරය සකසා ගැනීම (Setting Up)</h1>
+            <p class="lead">අපගේ AI ව්‍යාපෘතිය ආරම්භ කිරීමට අවශ්‍ය සියලුම මෘදුකාංග ස්ථාපනය කරගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">2 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">අපට අවශ්‍ය මෙවලම් 🛠️</h2>
+                <p class="text-justify">
+                    ඕනෑම වැඩක් කරන්න කලින් ඒකට අවශ්‍ය ආම්පන්න ටික ලෑස්ති කරගන්න ඕනනේ. ඒ වගේම, අපේ AI ආකෘතිය හදන්නත් අපිට මෘදුකාංග (Software) කිහිපයක් අවශ්‍ය වෙනවා. මේ ඒකකයේදී අපි ඒ සියල්ල පිළිවෙළට අපේ පරිගණකයේ ස්ථාපනය (install) කරගන්නා ආකාරය ඉගෙන ගනිමු. මේවා සියල්ලම <strong>නොමිලේ</strong> ලබාගත හැකි අතර, ලොව පුරා දත්ත විද්‍යාඥයින් බහුලව භාවිතා කරන සම්මත මෙවලම් වේ.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: Python ස්ථාපනය කිරීම 🐍</h2>
+                <p class="text-justify">
+                    Python කියන්නේ අපේ ව්‍යාපෘතියේ මොළය වගේ. අපි ලියන සියලුම කේත (code) ක්‍රියාත්මක වෙන්නේ Python භාෂාවෙන්. එය ඉගෙන ගැනීමට ඉතා පහසු මෙන්ම, AI සහ දත්ත විද්‍යාව සඳහා ඉතා බලවත්.
+                </p>
+                <ol>
+                    <li>
+                        <strong>Python බාගත (Download) කිරීම:</strong>
+                        <p>Python හි නිල වෙබ් අඩවිය වන <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> වෙත පිවිසෙන්න. එහිදී ඔබට ඔබගේ මෙහෙයුම් පද්ධතියට (Windows, macOS, or Linux) අදාළ නවතම Python සංස්කරණය බාගත කරගත හැක. වෙබ් අඩවිය සාමාන්‍යයෙන් ඔබගේ OS එක හඳුනාගෙන සුදුසු සංස්කරණය නිර්දේශ කරනු ඇත.</p>
+                        
+                    </li>
+                    <li>
+                        <strong>ස්ථාපනය කිරීම (Windows සඳහා විශේෂයි):</strong>
+                        <p>බාගත කරගත් ගොනුව (installer) මත double-click කරන්න. ස්ථාපනය ආරම්භයේදීම ඔබට පෙනෙන window එකේ පහළින් ඇති <strong>"Add Python to PATH"</strong> යන කොටුව (checkbox) <strong>සලකුණු කිරීමට අමතක නොකරන්න.</strong> මෙය ඉතා වැදගත් වේ. ඉන්පසු "Install Now" click කරන්න.</p>
+                        
+                    </li>
+                    <li>
+                        <strong>ස්ථාපනය වූවාදැයි පරීක්ෂා කිරීම:</strong>
+                        <p>ස්ථාපනය අවසන් වූ පසු, ඔබගේ පරිගණකයේ <strong>Command Prompt (CMD)</strong> හෝ <strong>Terminal</strong> එක විවෘත කර, පහත විධානය (command) type කර Enter යතුර ඔබන්න.</p>
+                        <div class="code-block">
+                            <code>python --version</code>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <p class="mt-2">ඔබට "Python 3.x.x" (උදා: Python 3.12.4) ලෙස ප්‍රතිඵලයක් ලැබුණි නම්, Python සාර්ථකව ස්ථාපනය වී ඇත.</p>
+                    </li>
+                </ol>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 2: අවශ්‍ය Libraries ස්ථාපනය කිරීම 📚</h2>
+                <p class="text-justify">
+                    Libraries කියන්නේ හරියට Python වලට අමතර බලතල දෙන මෙවලම් කට්ටල වගේ. අපි නැවත මුල සිට සියල්ල නිර්මාණය කරනවා වෙනුවට, වෙනත් දක්ෂයින් විසින් දැනටමත් නිර්මාණය කර ඇති මෙම libraries භාවිතා කර අපේ වැඩ පහසු කරගන්නවා. අපි පහත සඳහන් libraries ටික ස්ථාපනය කරගත යුතුයි.
+                </p>
+                <p>
+                    මේවා ස්ථාපනය කිරීමට, නැවතත් ඔබගේ <strong>Command Prompt (CMD)</strong> හෝ <strong>Terminal</strong> එක විවෘත කර, පහත දැක්වෙන සෑම විධානයක්ම එකින් එක type කර Enter යතුර ඔබන්න.
+                </p>
+
+                <div class="accordion" id="libraryAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <strong>TensorFlow සහ Keras (අපේ AI මොළය)</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#libraryAccordion">
+                            <div class="accordion-body">
+                                <p>ස්නායුක ජාල (Neural Networks) ගොඩනැගීම සඳහා Google විසින් නිර්මාණය කරන ලද ප්‍රධානතම library එක මෙයයි. Keras යනු TensorFlow සමඟ ඉතා පහසුවෙන් වැඩ කිරීමට සලසන අතුරු මුහුණතකි.</p>
+                                <div class="code-block">
+                                    <code>pip install tensorflow</code>
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                <strong>Pandas (දත්ත කළමනාකරු)</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#libraryAccordion">
+                            <div class="accordion-body">
+                                <p>අපගේ ලොතරැයි දත්ත CSV හෝ Excel ගොනුවකින් ලබාගැනීමට, ඒවා වගු (tables) ලෙස සකස් කර පිරිසිදු කිරීමට මෙම library එක අත්‍යවශ්‍ය වේ.</p>
+                                <div class="code-block">
+                                    <code>pip install pandas</code>
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                <strong>NumPy (ගණිතමය සහායක)</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#libraryAccordion">
+                            <div class="accordion-body">
+                                <p>විශාල සංඛ්‍යාත්මක දත්ත (arrays) සමඟ වේගවත්ව සහ කාර්යක්ෂමව ගණනය කිරීම් සිදු කිරීමට NumPy අපට උදව් වේ.</p>
+                                <div class="code-block">
+                                    <code>pip install numpy</code>
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                <strong>Scikit-learn (ML මෙවලම් පෙට්ටිය)</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#libraryAccordion">
+                            <div class="accordion-body">
+                                <p>දත්ත පුහුණු කිරීම (training) සහ පරීක්ෂා කිරීම (testing) සඳහා කොටස් වලට වෙන් කිරීම වැනි Machine Learning ව්‍යාපෘති වලදී පොදුවේ අවශ්‍ය වන විවිධ කාර්යයන් සඳහා මෙම library එක භාවිතා වේ.</p>
+                                <div class="code-block">
+                                    <code>pip install scikit-learn</code>
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                <strong>Matplotlib සහ Seaborn (චිත්‍ර ශිල්පීන්)</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#libraryAccordion">
+                            <div class="accordion-body">
+                                <p>අපගේ දත්ත විශ්ලේෂණයේ ප්‍රතිඵල, ප්‍රස්තාර සහ wykresy (charts) ලෙස අලංකාරවත්ව පෙන්වීමට මෙම libraries දෙක භාවිතා කරමු.</p>
+                                <div class="code-block">
+                                    <code>pip install matplotlib seaborn</code>
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-3"><strong>සටහන:</strong> <code>pip</code> යනු Python හි package manager එකයි. අපට අවශ්‍ය libraries අන්තර්ජාලයෙන් සොයාගෙන ස්වයංක්‍රීයව ස්ථාපනය කරදෙන්නේ `pip` විසිනි.</p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 3: Jupyter Notebook හෝ VS Code සකසා ගැනීම 📝</h2>
+                <p class="text-justify">
+                    අපි ලියන Python කේත ලියන්න, ඒවා ක්‍රියාත්මක කර ප්‍රතිඵල එතැනම බලාගන්න, සටහන් දාගන්න, ප්‍රස්තාර බලන්න මේ හැමදේම එකම තැනක පිළිවෙළට කරගන්න අපිට විශේෂ මෘදුකාංගයක් අවශ්‍ය වෙනවා. මේ සඳහා ඔබට විකල්ප දෙකක් තිබෙනවා. ඔබට කැමති එකක් තෝරාගන්න.
+                </p>
+                <ul>
+                    <li><strong>Jupyter Notebook (ආරම්භකයින්ට වඩාත් සුදුසුයි):</strong> මෙය web browser එක හරහා ක්‍රියාත්මක වන, කේත සහ විස්තර කොටස් වශයෙන් ලියා ක්‍රියාත්මක කළ හැකි ඉතා පහසු මෙවලමකි. දත්ත විද්‍යා ව්‍යාපෘති සඳහාම විශේෂයෙන් නිර්මාණය වූවකි.</li>
+                    <li><strong>Visual Studio Code (VS Code):</strong> මෙය Microsoft සමාගමේ, ඕනෑම ක්‍රමලේඛන භාෂාවක් සඳහා භාවිතා කළ හැකි, වඩාත් වෘත්තීය මට්ටමේ කේත සංස්කාරකයකි (code editor). Python සහ Jupyter සඳහා වන extensions ස්ථාපනය කිරීමෙන් අපට අවශ්‍ය සියලු දේ මෙහිදීද කරගත හැක.</li>
+                </ul>
+                <p><strong>Jupyter Notebook ස්ථාපනය කිරීම:</strong></p>
+                <p>Command Prompt / Terminal එකේ පහත විධානය ක්‍රියාත්මක කරන්න.</p>
+                <div class="code-block">
+                    <code>pip install jupyterlab</code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="mt-2">ස්ථාපනයෙන් පසු, Jupyter Lab එක ආරම්භ කිරීමට Command Prompt එකේ <code>jupyter lab</code> ලෙස type කර Enter යතුර ඔබන්න. එවිට ඔබගේ web browser එකේ නව tab එකක් විවෘත වනු ඇත.</p>
+                
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module1.html" class="btn btn-secondary">&laquo; 1 වන ඒකකයට යන්න</a>
+            <a href="module3.html" class="btn btn-primary">3 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling;
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

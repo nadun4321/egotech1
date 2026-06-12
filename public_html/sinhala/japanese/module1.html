@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: නිරපේක්ෂ ආරම්භකයින්</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+            background-color: #ffffff;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        .container {
+             max-width: 960px;
+        }
+        .module-header {
+            color: #d9534f;
+            border-bottom: 3px solid #d9534f;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+        h2 {
+            color: #0056b3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #5bc0de;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .japanese { 
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            font-size: 1.3em; 
+            color: #c9302c; 
+            font-weight: bold;
+        }
+        .romaji { 
+            color: #0275d8; 
+            font-style: italic;
+        }
+        .sinhala { 
+            color: #5cb85c; 
+            font-weight: bold;
+        }
+        .table th { 
+            background-color: #f8f9fa; 
+            font-weight: bold;
+        }
+        .chart-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .highlight-box {
+            background-color: #eef7ff;
+            border: 1px solid #cce5ff;
+            border-left: 5px solid #007bff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .vocab-list li {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body><nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <h1 class="mb-4 module-header text-center">Module 1: නිරපේක්ෂ ආරම්භකයින් (The Absolute Beginner)</h1>
+        <p class="lead text-center">මෙම පළමු පාඩමෙන් ඔබ ජපන් භාෂාවේ මූලිකම අඩිතාලම දමා ගනු ඇත. අපි ජපන් අක්ෂර මාලාවේ සිට සරල ආචාර කිරීම් සහ ඔබව හඳුන්වා දෙන ආකාරය දක්වා සියල්ල සරලව ඉගෙන ගනිමු.</p>
+
+        <h2 id="writing-systems">1. ජපන් භාෂාවේ හදවත: ලේඛන කලාව (The Heart of Japanese: Writing Systems)</h2>
+        <p>බොහෝ භාෂාවල ඇත්තේ එක් අක්ෂර මාලාවක් වුවද, ජපන් භාෂාව සතුව ප්‍රධාන අක්ෂර මාලා <strong>තුනක්</strong> ඇත. මෙය මුලදී සංකීර්ණ බවක් පෙනුනත්, ඒ සෑම එකකටම නිශ්චිත කාර්යභාරයක් ඇත. ඒවා නම්:</p>
+        <ul>
+            <li><strong>හිරගනා (ひらがな):</strong> මෙය ජපන් භාෂාවේ මූලිකම සහ බහුලවම භාවිතා වන අක්ෂර මාලාවයි. එය වක්‍ර, ගලායන හැඩයකින් යුක්ත වේ. ජපන් ಮೂಲ වචන සහ ව්‍යාකරණානුකූල කොටස් (particles වැනි) ලිවීමට මෙය භාවිතා කරයි. ඔබ මුලින්ම ඉගෙන ගත යුත්තේ මෙයයි.</li>
+            <li><strong>කතකනා (カタカナ):</strong> මෙය හිරගනා වලට සමාන ශබ්ද නියෝජනය කළත්, තියුණු, කෝණික හැඩයකින් යුක්ත වේ. විදේශීය වචන (උදා: <span class="japanese">コンピューター</span> - <span class="romaji">konpyūtā</span> - computer), විදේශිකයන්ගේ නම්, සතුන්ගේ හෝ ශාකවල විද්‍යාත්මක නාම සහ යමක් අවධාරණය කිරීමට (emphasis) මෙය භාවිතා කරයි.</li>
+            <li><strong>කන්ජි (漢字):</strong> මේවා චීනයෙන් ලබාගත් සංකේතාත්මක අක්ෂර වේ. සෑම කන්ජි අක්ෂරයකටම ශබ්දයක් මෙන්ම අර්ථයක් ද ඇත. උදාහරණයක් ලෙස, <span class="japanese">木</span> යන කන්ජි අක්ෂරයේ අර්ථය 'ගස' වන අතර <span class="japanese">山</span> යනු 'කන්ද' යි. නාමපද සහ ක්‍රියාපදවල මූල කොටස් ලිවීමට කන්ජි භාවිතා වේ. ජපන් භාෂාවේ දහස් ගණනක් කන්ජි ඇතත්, දෛනික භාවිතය සඳහා 2000ක් පමණ ප්‍රමාණවත් වේ. (අපි මේ ගැන 7 වන පාඩමේදී ගැඹුරින් කතා කරමු.)</li>
+        </ul>
+
+        <div class="text-center my-4">
+             <img src="http://googleusercontent.com/image_collection/image_retrieval/9100681495078357874_0" alt="Hiragana and Katakana Charts" class="chart-image">
+             <p class="text-muted mt-2">හිරගනා (වමේ) සහ කතකනා (දකුණේ) මූලික අක්ෂර.</p>
+        </div>
+
+        <h3>1.1 හිරගනා (ひらがな) ගැඹුරින් හඳුනාගනිමු</h3>
+        <p>හිරගනා යනු ජපන් භාෂාවේ ශබ්දමය පදනමයි. එහි මූලික ශබ්ද 46ක් ඇත. මෙම ශබ්ද සටහන <span class="japanese">五十音</span> (<span class="romaji">gojūon</span> - 'ශබ්ද පනහ') ලෙස හැඳින්වේ.</p>
+        
+        <h4>මූලික ශබ්ද (The Gojūon Chart)</h4>
+        <p>මෙම සටහන ස්වර 5ක් (<span class="japanese">あ, い, う, え, お</span>) සහ ව්‍යංජනාක්ෂර-ස්වර සංයෝජන මත පදනම් වේ. සෑම අකුරකටම නිශ්චිත, වෙනස් නොවන උච්චාරණයක් ඇත.</p>
+        <ul>
+            <li><span class="japanese">あ (a)</span> - සිංහල 'අ' ශබ්දය මෙනි.</li>
+            <li><span class="japanese">い (i)</span> - සිංහල 'ඉ' ශබ්දය මෙනි.</li>
+            <li><span class="japanese">う (u)</span> - සිංහල 'උ' ශබ්දය මෙනි. නමුත් තොල් රවුම් නොකර උච්චාරණය කරන්න.</li>
+            <li><span class="japanese">え (e)</span> - සිංහල 'එ' ශබ්දය මෙනි.</li>
+            <li><span class="japanese">お (o)</span> - සිංහල 'ඔ' ශබ්දය මෙනි.</li>
+        </ul>
+        <p>අනෙකුත් අක්ෂර මේවායේ සංයෝජන වේ: <span class="japanese">か (ka), き (ki), く (ku), け (ke), こ (ko)</span> යනාදී වශයෙනි.</p>
+
+        <h4>濁音 (Dakuon) - හඬ නැගෙන ශබ්ද</h4>
+        <p>මූලික හිරගනා අක්ෂර සමහරක ඉහළ දකුණු කෙළවරේ කුඩා ඉරි දෙකක් (゛) යෙදීමෙන් ඒවායේ ශබ්දය වෙනස් කළ හැක. මෙය <span class="japanese">点々</span> (<span class="romaji">tenten</span>) ලෙස හැඳින්වේ. මෙයින් සිදුවන්නේ හඬ රහිත (unvoiced) ශබ්දයක්, හඬ සහිත (voiced) ශබ්දයක් බවට පත්වීමයි.</p>
+        <ul>
+            <li><span class="japanese">か (ka)</span> + ゛ = <span class="japanese">が (ga)</span></li>
+            <li><span class="japanese">さ (sa)</span> + ゛ = <span class="japanese">ざ (za)</span></li>
+            <li><span class="japanese">た (ta)</span> + ゛ = <span class="japanese">だ (da)</span></li>
+            <li><span class="japanese">は (ha)</span> + ゛ = <span class="japanese">ば (ba)</span></li>
+        </ul>
+
+        <h4>半濁音 (Handakuon) - අර්ධ-හඬ නැගෙන ශබ්ද</h4>
+        <p>'h' ශබ්දයෙන් පටන් ගන්නා අක්ෂරවලට කුඩා රවුමක් (゜) යෙදීමෙන් ඒවා 'p' ශබ්දයක් බවට පත් කළ හැක. මෙය <span class="japanese">丸</span> (<span class="romaji">maru</span>) ලෙස හැඳින්වේ.</p>
+        <ul>
+            <li><span class="japanese">は (ha)</span> + ゜ = <span class="japanese">ぱ (pa)</span></li>
+            <li><span class="japanese">ひ (hi)</span> + ゜ = <span class="japanese">ぴ (pi)</span></li>
+            <li><span class="japanese">ふ (fu)</span> + ゜ = <span class="japanese">ぷ (pu)</span></li>
+            <li><span class="japanese">へ (he)</span> + ゜ = <span class="japanese">ぺ (pe)</span></li>
+            <li><span class="japanese">ほ (ho)</span> + ゜ = <span class="japanese">ぽ (po)</span></li>
+        </ul>
+
+        <h2 id="greetings">2. දෛනික ජීවිතයේ පළමු පියවර: මූලික ආචාර කිරීම් සහ වැදගත් වාක්‍ය ඛණ්ඩ</h2>
+        <p>ජපානයේ ආචාරශීලී බව ඉතා වැදගත් වේ. එබැවින්, මෙම මූලික ආචාර කිරීම් නිවැරදිව භාවිතා කිරීමෙන් ඔබට හොඳ ආරම්භයක් ලබා ගත හැකිය. මේවා හුදෙක් වචන පමණක් නොව, ජපන් සංස්කෘතියේ කොටසකි.</p>
+        
+        <h3>2.1 දවසේ විවිධ වේලාවන් සඳහා ආචාර කිරීම්</h3>
+        <ul class="vocab-list">
+            <li>
+                <span class="japanese">おはようございます (Ohayou gozaimasu)</span><br>
+                <span class="sinhala">සුබ උදෑසනක්.</span> මෙය විධිමත් (formal) භාවිතයයි. උදෑසන 10 පමණ වන තුරු, රැකියා ස්ථානයේදී, ගුරුවරුන්ට හෝ ඔබ එතරම් නොදන්නා අයට මෙය භාවිතා කරයි. මිතුරන් හෝ පවුලේ අය සමඟ කතා කරන විට, සරලව <span class="japanese">おはよう (Ohayou)</span> යැයි පැවසීම ප්‍රමාණවත්ය.
+            </li>
+            <li>
+                <span class="japanese">こんにちは (Konnichiwa)</span><br>
+                <span class="sinhala">ආයුබෝවන් / සුබ දවසක්.</span> මෙය වඩාත් සුලභ ආචාරයයි. එය උදෑසන 10 සිට සවස 5-6 පමණ වන තුරු, එනම් දහවල් කාලයේදී භාවිතා වේ. සිත්ගන්නා කරුණ නම්, <span class="japanese">は</span> අක්ෂරය සාමාන්‍යයෙන් 'ha' ලෙස උච්චාරණය කළද, මෙම වචනයේදී එය 'wa' ලෙස උච්චාරණය වීමයි.
+            </li>
+            <li>
+                <span class="japanese">こんばんは (Konbanwa)</span><br>
+                <span class="sinhala">සුබ සන්ධ්‍යාවක්.</span> සවස් කාලයේදී, එනම් හිරු බැස ගිය පසු, මෙම ආචාරය භාවිතා කරයි. මෙහිදී ද <span class="japanese">は</span> අක්ෂරය 'wa' ලෙස උච්චාරණය වේ.
+            </li>
+             <li>
+                <span class="japanese">おやすみなさい (Oyasuminasai)</span><br>
+                <span class="sinhala">සුබ රාත්‍රියක්.</span> නින්දට යාමට පෙර හෝ රාත්‍රියේදී කෙනෙකුගෙන් සමුගන්නා විට මෙය භාවිතා කරයි. මිතුරන් සමඟ නම් සරලව <span class="japanese">おやすみ (Oyasumi)</span> ලෙස පැවසිය හැක.
+            </li>
+        </ul>
+
+        <h3>2.2 ස්තූතිය සහ සමාව අයැදීම</h3>
+        <p>මෙම වචන ජපන් සංවාදවලදී නිතරම ඇසේ.</p>
+        <ul class="vocab-list">
+            <li>
+                <span class="japanese">ありがとうございます (Arigatou gozaimasu)</span><br>
+                <span class="sinhala">බොහොම ස්තූතියි.</span> මෙය වර්තමානයේ හෝ අනාගතයේ සිදුවන දෙයකට ස්තූති කිරීමට භාවිතා කරන විධිමත් ක්‍රමයයි. යමක් දැනටමත් සිදුවී අවසන් නම් (උදා: කෙනෙකු ඔබට උදව් කළ පසු), අතීත කාල ක්‍රියාවක් ලෙස <span class="japanese">ありがとうございました (Arigatou gozaimashita)</span> ලෙස පැවසිය යුතුය. මිතුරන් සමඟ නම් සරලව <span class="japanese">ありがとう (Arigatou)</span> යැයි පැවසිය හැක.
+            </li>
+             <li>
+                <span class="japanese">すみません (Sumimasen)</span><br>
+                <span class="sinhala">සමාවෙන්න / කණගාටුයි / Excuse me.</span> මෙය ඉතා බහුකාර්ය වචනයකි.
+                <ol>
+                    <li><strong>සමාව අයැදීමට:</strong> ඔබ යම් සුළු වරදක් කළ විට (උදා: පාරේදී කෙනෙකුගේ ඇඟේ හැප්පුණු විට).</li>
+                    <li><strong>අවධානය ලබා ගැනීමට:</strong> වෙළඳසැලක සේවකයෙකුට කතා කිරීමට හෝ පාරේදී මග ඇසීමට.</li>
+                    <li><strong>ස්තූති කිරීමට:</strong> කෙනෙකු ඔබට යම් කරදරයක් වී උදව් කළ විට (උදා: ඔබ බිම දැමූ යමක් අහුලා දුන් විට), "ඔබට කරදර කිරීම ගැන සමාවෙන්න, ස්තූතියි" යන අර්ථයෙන් ද <span class="japanese">すみません</span> භාවිතා කළ හැක.</li>
+                </ol>
+            </li>
+            <li>
+                <span class="japanese">さようなら (Sayounara)</span><br>
+                <span class="sinhala">ආයුබෝවන් (සමුගැනීම).</span> බොහෝ දෙනා මෙය 'Goodbye' ලෙස ඉගෙන ගත්තද, <span class="japanese">さようなら</span> යන්නෙන් දිගු කලකට හෝ නැවත හමු නොවන බවට අදහසක් ගම්‍ය විය හැක. එබැවින්, දිනපතා හමුවන අයගෙන් සමුගැනීමේදී මෙය එතරම් භාවිතා නොවේ. ඒ වෙනුවට, <span class="japanese">じゃあ、また (Jaa, mata)</span> (<span class="sinhala">හොඳයි, නැවත හමුවෙමු</span>) හෝ <span class="japanese">また明日 (Mata ashita)</span> (<span class="sinhala">හෙට හමුවෙමු</span>) වැනි වාක්‍ය ඛණ්ඩ භාවිතා කිරීම වඩාත් සුදුසුය.
+            </li>
+        </ul>
+        
+        <h2 id="introduction">3. ඔබ කවුද?: පළමු සංවාදය (Who Are You?: The First Conversation)</h2>
+        <p>දැන් අපි ජපන් භාෂාවෙන් සරල වාක්‍ය ගොඩනගන ආකාරය ඉගෙන ගනිමු. මූලිකම වාක්‍ය රටාව වන්නේ <strong>A は B です (A wa B desu)</strong> යන්නයි. මෙහි අර්ථය "A යනු B වේ" යන්නයි.</p>
+
+        <h3>3.1 වාක්‍යයේ කොටස් වෙන් කර හඳුනාගනිමු</h3>
+        <div class="highlight-box">
+            <h4>වාක්‍ය රටාව: <span class="japanese">A は B です</span></h4>
+            <ul>
+                <li><strong>A (Topic):</strong> ඔබ කතා කරන්නේ කවුරුන් හෝ කුමක් ගැනද යන්නයි. (උදා: මම, ඔබ, මේසය)</li>
+                <li><strong><span class="japanese">は (wa)</span> - The Topic Marker Particle:</strong> මෙය <span class="japanese">は</span> (ha) ලෙස ලියන නමුත්, වාක්‍යයේ මාතෘකාව (topic) පෙන්වන particle එකක් ලෙස භාවිතා කරන විට 'wa' ලෙස උච්චාරණය කරයි. "මෙන්න මේ මාතෘකාව ගැනයි මම දැන් කතා කරන්නේ" යැයි සවන් දෙන්නාට දැනුම් දීම මෙහි කාර්යයයි.</li>
+                <li><strong>B (Information):</strong> මාතෘකාව පිළිබඳ තොරතුරු. (උදා: ශිෂ්‍යයෙක්, ලාංකිකයෙක්, පොතක්)</li>
+                <li><strong><span class="japanese">です (desu)</span> - The Polite Ending:</strong> වාක්‍යයක් ආචාරශීලීව සහ ස්ථිර ලෙස අවසන් කිරීමට මෙය යොදයි. එය 'is', 'am', 'are' වලට සමාන කාර්යයක් ඉටු කරයි.</li>
+            </ul>
+        </div>
+
+        <h3>3.2 ඔබව හඳුන්වා දීම</h3>
+        <p>ඔබ පළමු වරට කෙනෙකුට ඔබව හඳුන්වා දෙන විට, নির্দিষ্ট පිළිවෙළක් ඇත. එය සංස්කෘතික වශයෙන් ඉතා වැදගත් වේ.</p>
+        
+        <p><strong>පළමු පියවර: ආරම්භක ආචාරය</strong></p>
+        <p><span class="japanese">はじめまして。 (Hajimemashite.)</span></p>
+        <p><span class="sinhala">"මුලින්ම හමුවීම සතුටක්."</span> මෙය භාවිතා කරන්නේ ඔබ ජීවිතයේ පළමු වතාවට කෙනෙකු හමුවන විට පමණි.</p>
+        
+        <p><strong>දෙවන පියවර: ඔබේ නම පැවසීම</strong></p>
+        <p><span class="japanese">私は [ඔබේ නම] です。 (Watashi wa [Your Name] desu.)</span></p>
+        <p><span class="sinhala">"මම [ඔබේ නම]."</span></p>
+        <ul>
+            <li><span class="japanese">私 (watashi)</span> = මම</li>
+        </ul>
+        <p>උදාහරණයක් ලෙස: <span class="japanese">私はスニルです。</span> (<span class="romaji">Watashi wa Sunil desu.</span>) - <span class="sinhala">මම සුනිල්.</span></p>
+
+        <p><strong>තුන්වන පියවර: අවසාන ආචාරය</strong></p>
+        <p><span class="japanese">どうぞよろしくおねがいします。 (Douzo yoroshiku onegaishimasu.)</span></p>
+        <p><span class="sinhala">"ඔබව ඇසුරු කිරීමට ලැබීම සතුටක් / මින් ඉදිරියට හොඳ හිත පතමි."</span> මෙම වාක්‍යයට සෘජු පරිවර්තනයක් නැත. එය "Please be kind to me" හෝ "I look forward to our future relationship" වැනි අර්ථයක් දරයි. මෙය ජපන් හඳුන්වාදීමක අනිවාර්ය අංගයකි.</p>
+
+        <div class="p-4 mb-4 bg-light border rounded">
+            <h4>සම්පූර්ණ හඳුන්වාදීම:</h4>
+            <p><span class="japanese">はじめまして。</span><br>
+            <span class="japanese">私はスニルです。</span><br>
+            <span class="japanese">どうぞよろしくおねがいします。</span></p>
+            <hr>
+            <p><span class="romaji">Hajimemashite.</span><br>
+            <span class="romaji">Watashi wa Sunil desu.</span><br>
+            <span class="romaji">Douzo yoroshiku onegaishimasu.</span></p>
+        </div>
+
+        <h3>3.3 ප්‍රශ්න ඇසීම සහ පිළිතුරු දීම</h3>
+        <p>වාක්‍යයක් ප්‍රශ්නයක් බවට පත් කිරීම ඉතා පහසුයි. වාක්‍යය අවසානයේ <span class="japanese">か (ka)</span> particle එක එකතු කරන්න. වාක්‍යයේ ස්වරය ඉහළ නැංවීමක් ද සිදු වේ.</p>
+        
+        <p><strong>ප්‍රශ්නය:</strong> <span class="japanese">A は B ですか。 (A wa B desu ka?)</span></p>
+
+        <p><strong>උදාහරණ:</strong></p>
+        <p>ඔබට කෙනෙකුගේ නම ඇසීමට අවශ්‍ය නම්:</p>
+        <p><span class="japanese">お名前は何ですか。 (O-namae wa nan desu ka?)</span> - <span class="sinhala">ඔබේ නම කුමක්ද?</span></p>
+        <ul>
+            <li><span class="japanese">お名前 (o-namae)</span> - නම ('o' යනු ගෞරවාර්ථ පදයකි)</li>
+            <li><span class="japanese">何 (nan)</span> - කුමක්ද</li>
+        </ul>
+
+        <p>පිළිතුර:</p>
+        <p><span class="japanese">私はスニルです。 (Watashi wa Sunil desu.)</span></p>
+
+        <p><strong>සංවාදයක උදාහරණයක්:</strong></p>
+        <p><strong>A මහතා:</strong> <span class="japanese">はじめまして。田中です。どうぞよろしくおねがいします。お名前は何ですか。</span><br>
+        (<span class="romaji">Hajimemashite. Tanaka desu. Douzo yoroshiku onegaishimasu. O-namae wa nan desu ka?</span>)<br>
+        <span class="sinhala">මුලින්ම හමුවීම සතුටක්. මම තනාකා. ඔබව ඇසුරු කිරීමට ලැබීම සතුටක්. ඔබේ නම කුමක්ද?</span></p>
+        
+        <p><strong>B මහතා:</strong> <span class="japanese">はじめまして。私はカマルです。どうぞよろしくおねがいします。</span><br>
+        (<span class="romaji">Hajimemashite. Watashi wa Kamal desu. Douzo yoroshiku onegaishimasu.</span>)<br>
+        <span class="sinhala">මුලින්ම හමුවීම සතුටක්. මම කමල්. ඔබව ඇසුරු කිරීමට ලැබීම සතුටක්.</span></p>
+        <div class="d-flex justify-content-between mt-5">
+            <a href="index.html" class="btn btn-secondary btn-lg">🏠 Home</a>
+            <a href="module2.html" class="btn btn-primary btn-lg">Next Module: මූලික ව්‍යාකරණ ➡️</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Case Converter - Free Online Text Transformation Tool | EgoTECH</title>
+    <meta name="description" content="Easily convert text between sentence case, lower case, UPPER CASE, Capitalized Case, and more with our free online case converter. A simple tool for writers, editors, and developers.">
+    <meta name="keywords" content="case converter, change case, text case, sentence case, uppercase, lowercase, title case, text transformation tool, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        #text-input {
+            min-height: 250px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .controls-wrapper .btn {
+            flex-grow: 1;
+        }
+        .info-section dt {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-4">
+        <h1 class="display-5 fw-bold">Online Case Converter</h1>
+        <p class="lead text-muted">Paste your text and choose a case to transform it instantly.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <textarea id="text-input" class="form-control" placeholder="Paste or type your text here..."></textarea>
+                    <div class="controls-wrapper d-flex flex-wrap gap-2 mt-3">
+                        <button id="btn-sentence" class="btn btn-secondary">Sentence case</button>
+                        <button id="btn-lower" class="btn btn-secondary">lower case</button>
+                        <button id="btn-upper" class="btn btn-secondary">UPPER CASE</button>
+                        <button id="btn-capitalized" class="btn btn-secondary">Capitalized Case</button>
+                        <button id="btn-alternating" class="btn btn-secondary">aLtErNaTiNg cAsE</button>
+                        <button id="btn-inverse" class="btn btn-secondary">iNVERSE cASE</button>
+                    </div>
+                    <hr>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button id="btn-copy" class="btn btn-success"><i class="bi bi-clipboard"></i> Copy Text</button>
+                        <button id="btn-clear" class="btn btn-danger"><i class="bi bi-trash"></i> Clear Text</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-4">Understanding Different Text Cases</h2>
+                <dl class="row">
+                    <dt class="col-sm-3">Sentence case</dt>
+                    <dd class="col-sm-9">
+                        <p>This is the standard case for most writing. The first letter of each sentence is capitalized. It's the most readable format for long blocks of text.</p>
+                        <em>Example: The quick brown fox jumps over the lazy dog.</em>
+                    </dd>
+
+                    <dt class="col-sm-3">lower case</dt>
+                    <dd class="col-sm-9">
+                        <p>All letters are non-capitalized. This is often used for stylistic purposes or for a more informal tone.</p>
+                        <em>example: the quick brown fox jumps over the lazy dog.</em>
+                    </dd>
+
+                    <dt class="col-sm-3">UPPER CASE</dt>
+                    <dd class="col-sm-9">
+                        <p>All letters are capitalized. This is used for headlines, titles, and warnings. Use it sparingly, as it can be perceived as shouting.</p>
+                        <em>EXAMPLE: THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.</em>
+                    </dd>
+
+                    <dt class="col-sm-3">Capitalized Case</dt>
+                    <dd class="col-sm-9">
+                        <p>The first letter of every word is capitalized. This is commonly used for titles of books and articles (also known as "Title Case").</p>
+                        <em>Example: The Quick Brown Fox Jumps Over The Lazy Dog.</em>
+                    </dd>
+                </dl>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. What is the best case for website headlines?</p>
+                <p>For H1 and H2 tags, **Capitalized Case (Title Case)** is the most common and professional choice. It's easy to read and clearly separates the headline from the body text. **Sentence case** is also a good, modern alternative.</p>
+
+                <p class="faq-question mt-3">2. When should I use UPPER CASE?</p>
+                <p>UPPER CASE is best reserved for short, impactful text, such as the text on a button (e.g., "SUBMIT NOW") or a very short, important heading. Avoid using it for paragraphs as it significantly reduces readability.</p>
+
+                <p class="faq-question mt-3">3. What is "camelCase"?</p>
+                <p>camelCase is a naming convention where the first word is lowercase and subsequent words are capitalized, with no spaces (e.g., `thisIsAnExample`). It's commonly used by programmers for variable and function names. While not a standard conversion in this tool, it's another form of text casing you'll often see in a technical context.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer

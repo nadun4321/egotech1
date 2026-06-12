@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 4: Models සහ Controllers - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Laravel හි Model-View-Controller (MVC) රටාව යනු කුමක්ද? Artisan විධාන භාවිතයෙන් Student Model එකක් සහ StudentController එකක් සාදා, web.php හි routes අර්ථ දක්වන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="laravel models, laravel controllers, mvc pattern, php artisan, web.php routes, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module4.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 4: Models සහ Controllers</h1>
+
+                    <article>
+                        <p>Laravel, Model-View-Controller (MVC) නම් වාස්තු විද්‍යාත්මක රටාව (architectural pattern) අනුගමනය කරයි. මෙමගින් යෙදුමේ ව්‍යාපාරික තර්කනය (business logic), දත්ත (data) සහ ඉදිරිපත් කිරීමේ ස්තරය (presentation layer) එකිනෙකින් වෙන් කර තැබීම පහසු කරයි.</p>
+
+                        <h3 class="mt-4">1. Models සහ Controllers යනු මොනවාද?</h3>
+                        <ul>
+                            <li><strong>Model:</strong> Model එක මගින් ඔබේ දත්ත සමුදා වගුව (database table) නිරූපණය කරයි. දත්ත සමුදායෙන් දත්ත ලබාගැනීම (fetch), ඇතුළත් කිරීම (insert), යාවත්කාලීන කිරීම (update) සහ මැකීම (delete) වැනි සියලුම දත්ත හා සම්බන්ධ මෙහෙයුම් සිදුකරන්නේ Model එක හරහාය. අපගේ ව්‍යාපෘතියේ, `Student` Model එක මගින් `students` නම් දත්ත සමුදා වගුව නිරූපණය කරනු ඇත.</li>
+                            <li><strong>Controller:</strong> Controller එක යනු Model සහ View අතර මැදිහත්කරුවා ලෙස ක්‍රියා කරයි. පරිශීලක ඉල්ලීම් (user requests) භාරගැනීම, අවශ්‍ය දත්ත ලබාගැනීමට Model එකට දැන්වීම, සහ එම දත්ත View එකට යොමු කිරීම Controller හි කාර්යභාරයයි.</li>
+                        </ul>
+                        
+                        <h3 class="mt-4">2. `Student` Model එක සෑදීම</h3>
+                        <p>අපි `students` table එක දැනටමත් migration එකක් හරහා සාදා ඇත. දැන් එම table එක සමඟ සන්නිවේදනය කිරීමට `Student` නමින් Model එකක් සාදමු. Terminal එකේ පහත Artisan විධානය ක්‍රියාත්මක කරන්න.</p>
+                        <pre><code>php artisan make:model Student</code></pre>
+                        <p>මෙමගින් `app/Models/` ෆෝල්ඩරය තුළ `Student.php` නමින් නව ගොනුවක් සෑදේ. දැනට අපට මෙම ගොනුව වෙනස් කිරීමට අවශ්‍ය නැත. Laravel ස්වයංක්‍රීයවම Model නාමයේ (`Student`) ඒක වචන, කුඩා අකුරු ආකාරය (`student`) බහු වචන බවට (`students`) පත් කර අදාළ table එක හඳුනා ගනී.</p>
+                        
+                        <h3 class="mt-4">3. `StudentController` එක සෑදීම</h3>
+                        <p>ශිෂ්‍ය දත්ත කළමනාකරණයට අදාළ සියලුම තර්කනය (logic) හැසිරවීමට දැන් අපි Controller එකක් සාදමු.</p>
+                        <pre><code>php artisan make:controller StudentController</code></pre>
+                        <p>මෙම විධානය මගින් `app/Http/Controllers/` ෆෝල්ඩරය තුළ `StudentController.php` නමින් නව ගොනුවක් සෑදේ. CRUD මෙහෙයුම් සඳහා අවශ්‍ය ශ්‍රිත (methods) අපි ඉදිරි පාඩම් වලදී මෙයට එක් කරමු.</p>
+                        
+                        <h3 class="mt-4">4. Routes අර්ථ දැක්වීම (Defining Routes)</h3>
+                        <p>අවසාන වශයෙන්, පරිශීලකයෙක් වෙබ් බ්‍රව්සරයේ URL එකකට පිවිසුණු විට කුමන Controller method එක ක්‍රියාත්මක විය යුතුද යන්න අප Laravel වෙත පැවසිය යුතුය. මෙය `routes/web.php` ගොනුව තුළ සිදු කරයි.</p>
+                        <p>පළමුව, `web.php` ගොනුවේ ඉහළින්ම අපගේ `StudentController` එක import කරගනිමු.</p>
+                        <pre><code>use App\Http\Controllers\StudentController;</code></pre>
+                        <p>ඉන්පසු, ශිෂ්‍යයින්ගේ ලැයිස්තුව පෙන්වීම සඳහා route එකක් අර්ථ දක්වමු. දැනට, මෙම route එකෙන් කිසිවක් සිදු නොවූවත්, ඉදිරි පාඩම් සඳහා මෙය පදනම වේ.</p>
+                        <pre><code>Route::get('/students', [StudentController::class, 'index']);</code></pre>
+                        <p>මෙයින් කියවෙන්නේ යමෙකු `/students` යන URL එකට GET request එකක් එව්වොත්, `StudentController` එකේ ඇති `index` නම් method එක ක්‍රියාත්මක කරන ලෙසයි.</p>
+                        <p>දැන් අපගේ යෙදුමේ මූලික සැකිල්ල සූදානම්! ඊළඟ ඒකකයේ සිට අපි දත්ත ඇතුළත් කිරීමට අවශ්‍ය පෝරමය (form) සෑදීම ආරම්භ කරමු. 👨‍💻</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module3.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module5.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

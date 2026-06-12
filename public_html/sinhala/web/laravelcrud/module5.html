@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 5: Create (දත්ත ඇතුළත් කිරීම) - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Bootstrap සහ Blade template භාවිතයෙන් දත්ත ඇතුළත් කිරීමට පෝරමයක් (form) සාදා, CSRF protection යොදා, Controller එක හරහා MySQL දත්ත සමුදායට දත්ත ඇතුළත් කරන ආකාරය.">
+    <meta name="keywords" content="laravel create data, insert data, blade template, bootstrap form, csrf protection, store method, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module5.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 5: Create (දත්ත ඇතුළත් කිරීම)</h1>
+
+                    <article>
+                        <p>දැන් අපගේ CRUD යෙදුමේ පළමු ක්‍රියාවලිය වන "Create" කොටස සකස් කරමු. මෙහිදී අපි නව ශිෂ්‍යයෙකුගේ තොරතුරු ඇතුළත් කිරීමට පෝරමයක් (form) නිර්මාණය කර, එම දත්ත දත්ත සමුදායේ ගබඩා කරමු.</p>
+
+                        <h3 class="mt-4">1. දත්ත ඇතුළත් කිරීමේ පෝරමය (Blade Template)</h3>
+                        <p>පළමුව, `resources/views/` ෆෝල්ඩරය තුළ `create.blade.php` නමින් නව ගොනුවක් සාදන්න. මෙම ගොනුවට Bootstrap භාවිතයෙන් සකසන ලද පහත HTML කේතය ඇතුළත් කරන්න.</p>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;නව ශිෂ්‍යයෙකු ඇතුළත් කරන්න&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h2&gt;නව ශිෂ්‍යයෙකු ඇතුළත් කරන්න&lt;/h2&gt;
+        &lt;form action="/store" method="POST"&gt;
+            @csrf
+            &lt;div class="mb-3"&gt;
+                &lt;label for="name" class="form-label"&gt;නම&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="name" name="name"&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="email" class="form-label"&gt;ඊමේල් ලිපිනය&lt;/label&gt;
+                &lt;input type="email" class="form-control" id="email" name="email"&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="phone" class="form-label"&gt;දුරකථන අංකය&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="phone" name="phone"&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="course" class="form-label"&gt;පාඨමාලාව&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="course" name="course"&gt;
+            &lt;/div&gt;
+            &lt;button type="submit" class="btn btn-primary"&gt;ඇතුළත් කරන්න&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                        <p class="small text-muted"><strong>සටහන:</strong> <code>@csrf</code> යනු Laravel හි ඇති Blade directive එකකි. මෙය Cross-Site Request Forgery (CSRF) ප්‍රහාර වලින් ඔබගේ යෙදුම ආරක්ෂා කරයි. සෑම POST, PUT, DELETE, PATCH පෝරමයකම මෙය අනිවාර්යයෙන්ම ඇතුළත් කළ යුතුය.</p>
+                        
+                        <h3 class="mt-4">2. Controller හි දත්ත ගබඩා කිරීමේ ක්‍රමය (Store Method)</h3>
+                        <p>දැන්, `app/Http/Controllers/StudentController.php` ගොනුව විවෘත කර, පෝරමයෙන් එන දත්ත භාරගෙන දත්ත සමුදායේ ගබඩා කිරීම සඳහා `store` නමින් නව ශ්‍රිතයක් (method) එක් කරන්න.</p>
+                        <pre><code>
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Student; // Student Model එක import කරන්න
+
+class StudentController extends Controller
+{
+    // ... වෙනත් methods (තිබේ නම්)
+
+    public function store(Request $request)
+    {
+        // 1. නව Student object එකක් සාදන්න
+        $student = new Student;
+
+        // 2. පෝරමයෙන් එන දත්ත student object එකට පවරන්න
+        $student->name = $request->name;
+        $student->email = $request->email;
+        $student->phone = $request->phone;
+        $student->course = $request->course;
+
+        // 3. දත්ත සමුදායේ ගබඩා කරන්න
+        $student->save();
+
+        // 4. සාර්ථක පණිවිඩයක් සමඟින් redirect කරන්න
+        return redirect('/students')->with('status', 'ශිෂ්‍ය දත්ත සාර්ථකව ඇතුළත් කරන ලදී!');
+    }
+}
+</code></pre>
+
+                        <h3 class="mt-4">3. Routes සැකසීම</h3>
+                        <p>අවසාන වශයෙන්, `routes/web.php` ගොනුවට ගොස් පෝරමය පෙන්වීම සඳහා (`create` method) සහ දත්ත ගබඩා කිරීම සඳහා (`store` method) අවශ්‍ය routes දෙක එක් කරන්න.</p>
+                        <pre><code>
+use App\Http\Controllers\StudentController;
+
+// ... වෙනත් routes
+
+// පෝරමය පෙන්වීම සඳහා route
+Route::get('/create', [StudentController::class, 'create']);
+
+// පෝරමයේ දත්ත ගබඩා කිරීම සඳහා route
+Route::post('/store', [StudentController::class, 'store']);
+</code></pre>
+                        <p>මීට අමතරව, `StudentController` එකට `create` method එකද එක් කළ යුතුය. එමගින් අප සෑදූ `create.blade.php` view එක පෙන්වයි.</p>
+                        <pre><code>
+// StudentController.php ගොනුව තුළ
+public function create()
+{
+    return view('create');
+}
+</code></pre>
+                        <p>දැන් සියල්ල සූදානම්! 🚀 ඔබේ development server එක (`php artisan serve`) ක්‍රියාත්මක කර, බ්‍රව්සරයෙන් `http://127.0.0.1:8000/create` වෙත පිවිසෙන්න. පෝරමය පුරවා submit කළ විට, දත්ත දත්ත සමුදායේ `students` වගුවේ ගබඩා වනු ඇත.</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module4.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module6.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

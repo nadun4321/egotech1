@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Live Data Update - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+        .btn-edit {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="p-5 mb-4 bg-primary text-white rounded-3">
+            <div class="container-fluid py-4">
+                <h1 class="display-5 fw-bold">Module 8: Live Data Update කිරීම</h1>
+                <p class="col-md-10 fs-5">
+                    පවතින දත්තයක් edit කිරීමට, Bootstrap Modal එකක් භාවිතා කර, වෙනස්කම් පිටුව refresh නොකර database එකේ save කරමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                
+                <h2>1. Update Interface එක (HTML Table & Modal)</h2>
+                <p>
+                    මෙම ක්‍රියාවලිය සඳහා, අපට users ලා පෙන්වන table එකක් සහ user කෙනෙකුගේ දත්ත edit කිරීමට pop-up වන modal form එකක් අවශ්‍ය වේ.
+                </p>
+                <p>
+                    ඔබගේ project folder එකේ, <code>live-update.html</code> නමින් අලුත් file එකක් සාදා පහත <strong>HTML කේතය</strong> ඇතුලත් කරන්න.
+                </p>
+
+                <div class="code-block">
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;Live Data Update&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="container mt-5"&gt;
+    &lt;h1&gt;User Management&lt;/h1&gt;
+    &lt;p&gt;Click the "Edit" button on any row to update user details.&lt;/p&gt;
+
+    &lt;!-- Div to show success/error messages --&gt;
+    &lt;div id="messageDiv"&gt;&lt;/div&gt;
+
+    &lt;!-- Div where the user table will be displayed --&gt;
+    &lt;div id="userTableDiv"&gt;Loading users...&lt;/div&gt;
+
+    &lt;!-- Bootstrap Modal for Editing --&gt;
+    &lt;div class="modal fade" id="editUserModal" tabindex="-1"&gt;
+        &lt;div class="modal-dialog"&gt;
+            &lt;div class="modal-content"&gt;
+                &lt;div class="modal-header"&gt;
+                    &lt;h5 class="modal-title"&gt;Edit User&lt;/h5&gt;
+                    &lt;button type="button" class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class="modal-body"&gt;
+                    &lt;form id="editUserForm"&gt;
+                        &lt;!-- Hidden field to store user ID --&gt;
+                        &lt;input type="hidden" id="editUserId"&gt;
+                        &lt;div class="mb-3"&gt;
+                            &lt;label for="editName" class="form-label"&gt;Name&lt;/label&gt;
+                            &lt;input type="text" id="editName" class="form-control" required&gt;
+                        &lt;/div&gt;
+                        &lt;div class="mb-3"&gt;
+                            &lt;label for="editEmail" class="form-label"&gt;Email&lt;/label&gt;
+                            &lt;input type="email" id="editEmail" class="form-control" required&gt;
+                        &lt;/div&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+                &lt;div class="modal-footer"&gt;
+                    &lt;button type="button" class="btn btn-secondary" data-bs-dismiss="modal"&gt;Close&lt;/button&gt;
+                    &lt;button type="button" id="saveChangesBtn" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script src="update-script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <hr class="my-4">
+
+                <h2>2. Update ක්‍රියාවලිය සඳහා JavaScript</h2>
+                <p>
+                    මෙම JavaScript කේතය මගින් users ලා පෙන්වීම, Edit බොත්තමක් click කලවිට අදාල user ගේ දත්ත ගෙන modal එක පෙන්වීම, සහ modal එකේ දත්ත save කිරීම පාලනය කරයි. <code>update-script.js</code> නමින් අලුත් file එකක් සාදා පහත කේතය ඇතුලත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>document.addEventListener('DOMContentLoaded', function() {
+    const userTableDiv = document.getElementById('userTableDiv');
+    const messageDiv = document.getElementById('messageDiv');
+    const editUserModal = new bootstrap.Modal(document.getElementById('editUserModal'));
+    const editUserForm = document.getElementById('editUserForm');
+    const saveChangesBtn = document.getElementById('saveChangesBtn');
+
+    // --- Function to fetch and display all users ---
+    function fetchUsers() {
+        /* This function fetches all users from fetch-data.php and displays them in a table.
+           Each row will have an Edit button with a data-id attribute containing the user's ID. */
+        // ... (This code is similar to Module 7's fetchUsers function)
+    }
+
+    // --- Event listener for clicking the "Edit" button (using event delegation) ---
+    userTableDiv.addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn-edit')) {
+            const userId = e.target.getAttribute('data-id');
+            // Fetch the specific user's data from a new PHP file
+            // Populate the modal form with the data
+            // Show the modal
+        }
+    });
+
+    // --- Event listener for the "Save Changes" button in the modal ---
+    saveChangesBtn.addEventListener('click', function() {
+        // Get data from the modal form
+        // Send data to a new update-data.php file via POST Ajax request
+        // On success, hide the modal, show a success message, and refresh the user table
+    });
+
+    // --- Initial fetch of users when the page loads ---
+    fetchUsers();
+});
+</code></pre>
+                </div>
+                
+                <hr class="my-4">
+
+                <h2>3. දත්ත Update කරන PHP Backend එක</h2>
+                <p>
+                    Modal form එකෙන් එවන දත්ත භාරගෙන, database එකේ අදාල user ගේ record එක update කිරීමට අපට PHP script එකක් අවශ්‍යයි. <code>update-data.php</code> නමින් අලුත් file එකක් සාදා පහත කේතය ඇතුලත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>&lt;?php
+require_once 'db.php'; // Include database connection
+$response = ['status' => 'error', 'message' => 'An error occurred.'];
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && !empty($_POST['id'])) {
+    $id = $_POST['id'];
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+
+    // ... (Add validation for name and email)
+
+    try {
+        // Prepare SQL to prevent SQL injection
+        $sql = "UPDATE users SET name = ?, email = ? WHERE id = ?";
+        $stmt = $pdo->prepare($sql);
+        
+        if ($stmt->execute([$name, $email, $id])) {
+            $response['status'] = 'success';
+            $response['message'] = 'User updated successfully!';
+        } else {
+            $response['message'] = 'Failed to execute update.';
+        }
+    } catch (PDOException $e) {
+        // ... (Handle potential errors like duplicate email)
+        $response['message'] = 'Database error: ' . $e->getMessage();
+    }
+} else {
+    $response['message'] = 'Invalid request or missing user ID.';
+}
+
+header('Content-Type: application/json');
+echo json_encode($response);
+?&gt;
+</code></pre>
+                </div>
+                
+                 <hr class="my-4">
+
+                <h2>4. එක් User කෙනෙකුගේ දත්ත ලබාගැනීමේ PHP Script එක</h2>
+                <p>
+                    Edit බොත්තම click කල විට, modal එකට දත්ත පිරවීමට පෙර, එම user ගේ දත්ත database එකෙන් ලබාගත යුතුය. ඒ සඳහා <code>get-user.php</code> නමින් තවත් PHP file එකක් සාදන්න.
+                </p>
+                 <div class="code-block">
+<pre><code>&lt;?php
+require_once 'db.php';
+
+$user = null;
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    $sql = "SELECT id, name, email FROM users WHERE id = ?";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$id]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+header('Content-Type: application/json');
+echo json_encode($user);
+?&gt;
+</code></pre>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="module7.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                    <a href="module9.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center p-3">
+        <p class="mb-0">&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 8: මෙවලම් සහ ප්‍රායෝගික වැඩපිළිවෙල (Figma) - UI/UX පාඨමාලාව</title>
+    <meta name="description" content="Figma වැනි වෘත්තීය UI/UX නිර්මාණ මෙවලමක් භාවිතා කරන්නේ කෙසේදැයි ඉගෙන ගෙන, අපගේ වෙබ් ව්‍යාපෘතියේ polished prototype එකක් නිර්මාණය කරමු.">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/uiux/module8.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f2f5; /* A slightly different background color */
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .content-wrapper {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            max-width: 900px; /* Constrains the width for better readability */
+            margin: auto; /* Centers the content block */
+        }
+        .figma-logo {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld | UI/UX පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="content-wrapper">
+
+            <div class="pb-3 mb-4 border-bottom">
+                <a href="index.html" class="text-decoration-none mb-3 d-inline-block">&larr; සියලුම ඒකක වෙත යන්න</a>
+                <h1 class="display-5"><span class="badge bg-primary me-2">08</span> මෙවලම් සහ ප්‍රායෝගික වැඩපිළිවෙල (Figma)</h1>
+                <p class="lead text-muted">කඩදාසි සිතුවම් සහ මූලික කේත වලින් ඔබ්බට ගොස්, වෘත්තීය නිර්මාණකරුවන් භාවිතා කරන මෙවලම් සමඟ අපගේ නිර්මාණයට අවසන් නිමාව ලබා දෙමු.</p>
+            </div>
+
+            <section class="mb-5">
+                <h2 class="mb-3">Figma වැනි මෙවලමක් භාවිතා කරන්නේ ඇයි?</h2>
+                <p>Figma (හෝ Adobe XD, Sketch) යනු UI/UX නිර්මාණකරුවන් සඳහාම විශේෂයෙන් සැකසූ, බ්‍රවුසරය මත පදනම් වූ ප්‍රබල මෙවලමකි. කේත ලිවීමට පෙර, වෙබ් අඩවියක හෝ යෙදුමක පෙනුම සහ ක්‍රියාකාරීත්වය සම්පූර්ණයෙන්ම නිර්මාණය කිරීමට, පරීක්ෂා කිරීමට සහ බෙදා ගැනීමට මෙය අපට ඉඩ සලසයි.</p>
+                <div class="alert alert-light border">
+                    <strong><i class="bi bi-check-circle-fill text-success"></i> ප්‍රධාන වාසි:</strong>
+                    <ul>
+                        <li><strong>වේගවත් නිර්මාණය:</strong> කේත ලියනවාට වඩා වේගයෙන් දෘශ්‍ය වෙනස්කම් සිදු කළ හැකිය.</li>
+                        <li><strong>පහසු සහයෝගීතාවය (Collaboration):</strong> කණ්ඩායමේ අනෙක් අයට සහ පාරිභෝගිකයින්ට පහසුවෙන් නිර්මාණ පෙන්වා ප්‍රතිචාර ලබා ගත හැකිය.</li>
+                        <li><strong>Interactive Prototypes:</strong> ක්ලික් කළ හැකි, සැබෑ වෙබ් අඩවියක් මෙන් ක්‍රියා කරන ආකෘති නිර්මාණය කළ හැකිය.</li>
+                        <li><strong>Design Systems:</strong> නැවත භාවිතා කළ හැකි මූලිකාංග (components) නිර්මාණය කර කළමනාකරණය කළ හැකිය.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="mb-5">
+                <h2 class="mb-3">High-Fidelity Prototype යනු කුමක්ද?</h2>
+                <p>High-Fidelity (Hi-Fi) Prototype එකක් යනු අවසාන නිෂ්පාදනයට ඉතාමත් සමාන, දෘශ්‍යමය වශයෙන් සවිස්තරාත්මක සහ බොහෝ විට අන්තර්ක්‍රියාකාරී (interactive) ආකෘතියකි. අපගේ wireframe එක (low-fidelity) මෙන් නොව, මෙහිදී අපගේ Style Guide හි ඇති නියම වර්ණ, අකුරු, සහ පරතරයන් භාවිතා කරනු ලැබේ.</p>
+                
+            </section>
+
+            <section class="mb-5">
+                <h2 class="mb-3"><img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" alt="Figma Logo" class="figma-logo me-2"> ප්‍රායෝගික ක්‍රියාකාරකම: Figma හි අපේ වෙබ් අඩවිය නිර්මාණය කිරීම</h2>
+                <p>මෙම ඒකකයේදී, අපි අපගේ HTML/CSS ව්‍යාපෘතිය Figma හි නැවත නිර්මාණය කරන්නෙමු. මෙය ඔබගේ නිර්මාණ කළඹට (portfolio) එක් කිරීමට ඉතා වටිනා ව්‍යාපෘතියක් වනු ඇත.</p>
+                
+                <div class="card bg-light border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">ඔබේ කාර්යය:</h5>
+                        <ol class="mt-3">
+                            <li><a href="https://www.figma.com/" target="_blank">Figma.com</a> වෙත ගොස් නොමිලේ ගිණුමක් සාදන්න.</li>
+                            <li>නව නිර්මාණ ගොනුවක් (New design file) ආරම්භ කරන්න.</li>
+                            <li>අපගේ <code>student-notes-v6.html</code> ගොනුවේ ඇති පෙනුම Figma හි නැවත නිර්මාණය කරන්න.
+                                <ul>
+                                    <li>හතරැස් (rectangles), පෙළ (text), සහ වෙනත් හැඩතල (shapes) භාවිතා කරන්න.</li>
+                                    <li>අපගේ Style Guide එකේ ඇති වර්ණ (#007bff, #f4f4f9, #333) සහ අකුරු (Arial) භාවිතා කරන්න.</li>
+                                    <li>Spacing සහ alignment ගැන සැලකිලිමත් වන්න.</li>
+                                </ul>
+                            </li>
+                            <li>పూర్తయిన తర్వాత, "Share" බොත්තම භාවිතයෙන් ඔබේ නිර්මාණයේ link එකක් ලබාගෙන එය ඔබේ මිතුරන් සමඟ බෙදාගෙන ප්‍රතිචාර ලබා ගන්න.</li>
+                        </ol>
+                        <div class="alert alert-success mt-4">
+                            <strong><i class="bi bi-lightbulb-fill"></i> ඉඟිය:</strong> Figma භාවිතා කරන ආකාරය පිළිබඳ මූලික කරුණු ඉගෙන ගැනීමට YouTube හි "Figma for Beginners Sinhala" ලෙස සොයන්න.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                <a href="module7.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-short"></i> පෙර ඒකකය</a>
+                <a href="module9.html" class="btn btn-primary">ඊළඟ ඒකකය: භාවිතාව පරීක්ෂා කිරීම <i class="bi bi-arrow-right-short"></i></a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-4 mt-5">
+        <div class="container">
+            <p class="text-muted mb-0">&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

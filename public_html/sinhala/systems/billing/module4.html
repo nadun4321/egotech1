@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 4 – නිෂ්පාදන කළමනාකරණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 4</h1>
+            <p class="lead">නිෂ්පාදන කළමනාකරණය (Product Management - CRUD)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>පද්ධතියට නිෂ්පාදන එකතු කිරීමට (Create), බැලීමට (Read), යාවත්කාලීන කිරීමට (Update) සහ ඉවත් කිරීමට (Delete) අවශ්‍ය සම්පූර්ණ CRUD ක්‍රියාවලිය ගොඩනැගීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> CRUD මෙහෙයුම් යනු මොනවාද?</h5>
+            </div>
+            <div class="card-body">
+                <p>CRUD යනු දත්ත සමුදායක් සමඟ වැඩ කිරීමේදී සිදුකරන මූලික මෙහෙයුම් හතර සඳහා කෙටි යෙදුමකි. ඕනෑම දත්ත-පාදක යෙදුමක (data-driven application) හදවත මෙයයි.</p>
+                <ul>
+                    <li><strong>Create (නිර්මාණය කිරීම):</strong> දත්ත සමුදායට නව දත්ත ඇතුළත් කිරීම. (උදා: නව නිෂ්පාදනයක් එකතු කිරීම).</li>
+                    <li><strong>Read (කියවීම):</strong> දත්ත සමුදායෙන් දත්ත ලබාගෙන ප්‍රදර්ශනය කිරීම. (උදා: සියලුම නිෂ්පාදන ලැයිස්තුවක් පෙන්වීම).</li>
+                    <li><strong>Update (යාවත්කාලීන කිරීම):</strong> දැනටමත් පවතින දත්ත වෙනස් කිරීම. (උදා: නිෂ්පාදනයක මිල වෙනස් කිරීම).</li>
+                    <li><strong>Delete (මකා දැමීම):</strong> දත්ත සමුදායෙන් දත්ත ඉවත් කිරීම. (උදා: නිෂ්පාදනයක් පද්ධතියෙන් ඉවත් කිරීම).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> නිෂ්පාදන පින්තූර සඳහා ගොනු උඩුගත කිරීම (File Upload)</h5>
+            </div>
+            <div class="card-body">
+                <p>නිෂ්පාදන සඳහා පින්තූර එකතු කිරීමට, පරිශීලකයාට තම පරිගණකයෙන් ගොනු තෝරා සර්වර් එකට යැවීමට සැලැස්විය යුතුය. මේ සඳහා කරුණු කිහිපයක් වැදගත් වේ.</p>
+                <h6>HTML ෆෝරමය:</h6>
+                <p>ෆෝරම ටැගය තුළ `enctype="multipart/form-data"` යන attribute එක අනිවාර්යයෙන්ම තිබිය යුතුය.</p>
+                <div class="code-block">&lt;form action="upload.php" method="post" enctype="multipart/form-data"&gt;</div>
+                
+                <h6>PHP මගින් හැසිරවීම:</h6>
+                <p>උඩුගත කළ ගොනුව පිළිබඳ සියලු තොරතුරු PHP හි `$_FILES` global විචල්‍යය තුළ අඩංගු වේ. `move_uploaded_file()` ශ්‍රිතය (function) භාවිතයෙන් එම ගොනුව සර්වර් එකේ අපට අවශ්‍ය ස්ථානයකට ගෙන යා හැක.</p>
+                <div class="code-block">
+&lt;?php
+$target_dir = "uploads/";
+$target_file = $target_dir . basename($_FILES["productImage"]["name"]);
+move_uploaded_file($_FILES["productImage"]["tmp_name"], $target_file);
+?&gt;
+                </div>
+                <p class="alert alert-warning"><strong>සැලකිය යුතුයි:</strong> `supermarket` ෆෝල්ඩරය තුළ `uploads` නමින් නව ෆෝල්ඩරයක් සාදන්න. මෙම ෆෝල්ඩරයට ගොනු ලිවීමට අවශ්‍ය අවසර (write permissions) සර්වර් එකට තිබිය යුතුය.</p>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: "නිෂ්පාදන කළමනාකරණය" පිටුව ගොඩනැගීම</h4>
+            <p>මෙම කාර්යය සඳහා අපි ගොනු කිහිපයක් සාදන්නෙමු. සියලුම පිටු සඳහා, පරිශීලකයා ලොග් වී ඇත්දැයි පරීක්ෂා කිරීමට මොඩියුල 3 හි `dashboard.php` හි මෙන් session පරීක්ෂාව යොදන්න.</p>
+
+            <p><strong>පියවර 1: නිෂ්පාදන ලැයිස්තුව පෙන්වන පිටුව (`products.php`)</strong></p>
+            <p>මෙමගින් `products` වගුවේ ඇති සියලුම නිෂ්පාදන Bootstrap table එකක පෙන්වයි. "Add New" බොත්තමක් සහ එක් එක් නිෂ්පාදනය සඳහා "Edit" සහ "Delete" ලින්ක් අඩංගු වේ.</p>
+            <div class="code-block">
+&lt;!-- products.php --&gt;
+&lt;?php
+session_start();
+if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+    header("location: login.php");
+    exit;
+}
+include 'includes/db_connect.php';
+
+$sql = "SELECT p.id, p.name, c.name AS category, p.price, p.quantity FROM products p JOIN categories c ON p.category_id = c.id";
+$result = mysqli_query($conn, $sql);
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Manage Products&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;h1&gt;Manage Products&lt;/h1&gt;
+    &lt;a href="product_add.php" class="btn btn-success mb-3"&gt;Add New Product&lt;/a&gt;
+    &lt;table class="table table-bordered"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Quantity&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php while($row = mysqli_fetch_assoc($result)): ?&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;?php echo $row['id']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['name']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['category']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['price']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['quantity']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href="product_edit.php?id=&lt;?php echo $row['id']; ?&gt;" class="btn btn-primary btn-sm"&gt;Edit&lt;/a&gt;
+                    &lt;a href="product_delete.php?id=&lt;?php echo $row['id']; ?&gt;" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')"&gt;Delete&lt;/a&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;?php endwhile; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: නිෂ්පාදන එකතු කිරීමේ ෆෝරමය (`product_add.php`)</strong></p>
+            <p>නව නිෂ්පාදන තොරතුරු ඇතුළත් කිරීමට අවශ්‍ය HTML ෆෝරමය. ප්‍රවර්ග (Categories) දත්ත සමුදායෙන් ගෙන dropdown මෙනුවක් ලෙස පෙන්විය යුතුය.</p>
+            <div class="code-block">
+&lt;!-- product_add.php --&gt;
+&lt;!-- HTML form with fields: name, category_id (dropdown), price, quantity, image --&gt;
+&lt;!-- Form action should be "product_handle_add.php" with method="POST" and enctype="multipart/form-data" --&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: නිෂ්පාදන එකතු කිරීම හැසිරවීම (`product_handle_add.php`)</strong></p>
+            <p>`product_add.php` ෆෝරමයෙන් ලැබෙන දත්ත සහ පින්තූරය ලබාගෙන, දත්ත සමුදායේ `products` වගුවට ඇතුළත් කරන PHP කේතය.</p>
+            <div class="code-block">
+&lt;?php
+// product_handle_add.php
+// 1. Check if form is submitted
+// 2. Get form data (name, price, etc.)
+// 3. Handle file upload (check for errors, move file to 'uploads/')
+// 4. Get the file path to store in DB
+// 5. Prepare SQL INSERT statement
+// 6. Bind parameters and execute
+// 7. Redirect back to products.php with a success message
+?&gt;
+            </div>
+            
+            <p class="mt-3"><strong>පියවර 4: නිෂ්පාදන සංස්කරණය (`product_edit.php` සහ `product_handle_edit.php`)</strong></p>
+            <p>`product_edit.php` පිටුව, `product_add.php` පිටුවට බොහෝ සෙයින් සමාන වේ, නමුත් මෙහිදී අදාළ නිෂ්පාදනයේ ID එක (`?id=...` ලෙස URL එකෙන් ලබාගෙන) දත්ත සමුදායෙන් එහි පවතින තොරතුරු ලබාගෙන ෆෝරමය පුරවා පෙන්විය යුතුය. ඉන්පසු `product_handle_edit.php` මගින් `UPDATE` SQL විධානය භාවිතයෙන් දත්ත යාවත්කාලීන කරයි.</p>
+            
+            <p class="mt-3"><strong>පියවර 5: නිෂ්පාදන ඉවත් කිරීම (`product_delete.php`)</strong></p>
+            <p>මෙම ගොනුව URL එකෙන් (`?id=...`) නිෂ්පාදන ID එක ලබාගෙන, `DELETE FROM products WHERE id = ?` යන SQL විධානය ක්‍රියාත්මක කර අදාළ නිෂ්පාදනය දත්ත සමුදායෙන් ඉවත් කරයි. ඉන්පසු නැවත `products.php` පිටුවට යොමු කරයි.</p>
+            
+             <p class="mt-2">මෙම සියලුම ගොනු නිර්මාණය කර එකිනෙක සම්බන්ධ කළ පසු, ඔබට නිෂ්පාදන එකතු කිරීමට, බැලීමට, සංස්කරණය කිරීමට සහ ඉවත් කිරීමට හැකි සම්පූර්ණ කළමනාකරණ පද්ධතියක් ලැබෙනු ඇත. මෙය මෙම පාඨමාලාවේ ඉතා වැදගත් සන්ධිස්ථානයකි!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module3.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 3)</a>
+            <a href="module5.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 5) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

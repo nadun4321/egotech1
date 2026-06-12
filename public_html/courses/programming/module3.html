@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 3 of the EgoTECH World Python course. Learn how to control the flow of your programs with decision-making structures like if, elif, and else statements. Understand truthiness and nested conditionals.">
+    <meta name="keywords" content="Python if else, Python control flow, conditional statements, Python elif, truthiness, nested if, Python logic, Module 3">
+    <meta name="author" content="EgoTECH World">
+    <link rel="canonical" href="https://egotechworld.com/courses/programming/module3.html">
+
+    <title>Module 3: Control Structures & Decision Making | EgoTECH World</title>
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .content-section {
+            padding: 2.5rem 0;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures code wraps */
+        }
+        .key-concept {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.3rem;
+        }
+        .next-module-link {
+            transition: transform 0.2s ease-in-out;
+            display: inline-block;
+        }
+        .next-module-link:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTECH World Python Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#capstone">Capstone Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header mb-5">
+            <h1 class="display-5 fw-bold">Module 3: Control Structures: Flow & Decision Making</h1>
+            <p class="lead col-lg-8 mx-auto">Programs that only run from top to bottom are limited. Let's give your code a brain! This module teaches you how to make your programs evaluate conditions and make decisions.</p>
+        </header>
+
+        <section class="content-section">
+            <h2>1. Why Programs Need to Make Decisions</h2>
+            <p>Think about your daily life. You constantly make decisions: <em>If</em> it's raining, you take an umbrella. <em>If</em> you're hungry, you eat. <em>If</em> the traffic light is red, you stop. Your actions change based on the conditions around you.</p>
+            <p>Powerful software does the same thing. A program needs to be able to respond differently to different situations. This is called **control flow**. Instead of just executing code line-by-line, we can direct the flow, creating branches and paths for our program to follow. The primary tool for this is the `if` statement.</p>
+            
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The Fork in the Road</h4>
+                <p class="mb-0">Imagine your program is walking down a path. A conditional statement (`if`) is like a fork in that path. The program checks a sign (the condition) and decides whether to go left, go right, or continue straight ahead. This allows for dynamic and intelligent behavior.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>2. The Basic Decision: The `if` Statement</h2>
+            <p>The `if` statement is the simplest way to make a decision. It checks if a certain condition is true. If it is, a specific block of code is executed. If the condition is false, the program simply skips that block and moves on.</p>
+            <p>The syntax is crucial. It consists of the `if` keyword, followed by the condition, and then a colon (`:`). The code to be executed if the condition is true must be **indented** on the following lines.</p>
+
+            <h4>Example: Checking the Weather</h4>
+            <div class="code-block">
+                is_raining = True
+
+                if is_raining:
+                    print("Don't forget your umbrella!")
+
+                print("Have a nice day!")
+            </div>
+            <p class="mt-3">In this example, since `is_raining` is `True`, the program will print "Don't forget your umbrella!". The final print statement will always run because it is not indented under the `if`. If you change `is_raining` to `False`, only "Have a nice day!" will be printed.</p>
+            <p><strong>Indentation is not optional in Python!</strong> It's how Python knows which code belongs to the `if` statement. A standard indentation is four spaces.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>3. Crafting Conditions with Comparison Operators</h2>
+            <p>Most conditions aren't just a single `True` or `False` variable. Usually, we need to compare values. We do this using **comparison operators**. These operators always result in a Boolean value (`True` or `False`).</p>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>`==`</td>
+                        <td>Equal to</td>
+                        <td>`5 == 5`</td>
+                        <td>`True`</td>
+                    </tr>
+                    <tr>
+                        <td>`!=`</td>
+                        <td>Not equal to</td>
+                        <td>`5 != 10`</td>
+                        <td>`True`</td>
+                    </tr>
+                    <tr>
+                        <td>`>`</td>
+                        <td>Greater than</td>
+                        <td>`10 > 5`</td>
+                        <td>`True`</td>
+                    </tr>
+                    <tr>
+                        <td>`<`</td>
+                        <td>Less than</td>
+                        <td>`10 < 5`</td>
+                        <td>`False`</td>
+                    </tr>
+                    <tr>
+                        <td>`>=`</td>
+                        <td>Greater than or equal to</td>
+                        <td>`5 >= 5`</td>
+                        <td>`True`</td>
+                    </tr>
+                    <tr>
+                        <td>`<=`</td>
+                        <td>Less than or equal to</td>
+                        <td>`10 <= 5`</td>
+                        <td>`False`</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Example: Age Restriction</h4>
+            <div class="code-block">
+                age = 19
+
+                if age >= 18:
+                    print("You are eligible to vote.")
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <h2>4. Handling Alternatives with `else` and `elif`</h2>
+            <p>What if you want to do something specific when the `if` condition is <em>false</em>? That's where the `else` statement comes in. It provides an alternative block of code to run.</p>
+            
+            <h4>`else`: The "Otherwise" Block</h4>
+            <div class="code-block">
+                age = 15
+
+                if age >= 18:
+                    print("You are eligible to vote.")
+                else:
+                    print("You are not yet eligible to vote.")
+            </div>
+            <p class="mt-3">The `else` block will only execute if the `if` condition (`age >= 18`) is `False`.</p>
+
+            <h4>`elif`: Checking Multiple Conditions</h4>
+            <p>Sometimes you have more than two possibilities. You can use `elif` (short for "else if") to check for additional conditions in a sequence. Python will check them one by one and run the code for the <em>first</em> one that is true.</p>
+            
+            <h4>Example: Grading System</h4>
+            <div class="code-block">
+                score = 85
+
+                if score >= 90:
+                    print("Grade: A")
+                elif score >= 80:
+                    print("Grade: B")
+                elif score >= 70:
+                    print("Grade: C")
+                else:
+                    print("Grade: F")
+            </div>
+            <p class="mt-3">Here, because `score` (85) is not `>= 90`, the first condition is false. It moves to the next `elif`. Since `85` is `>= 80`, it prints "Grade: B" and the entire `if/elif/else` chain stops. The `else` block at the end acts as a catch-all if none of the preceding conditions are met.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>5. Truthiness: More Than Just `True` or `False`</h2>
+            <p>In Python, conditions don't have to be strictly `True` or `False`. Python has a concept of **"Truthiness"**, where other values can be treated as true or false in a conditional context.</p>
+
+            <div class="key-concept">
+                <h4>💡 Core Concept: Truthy vs. Falsy</h4>
+                <p><strong>Falsy Values:</strong> These are values that Python considers to be `False` in an `if` statement.<br>
+                - The number `0` (and `0.0`)<br>
+                - An empty string `""` or `''`<br>
+                - An empty data structure (like an empty list `[]`, which we'll see later)<br>
+                - The special value `None`</p>
+                <p class="mb-0"><strong>Truthy Values:</strong> Essentially, everything else! Any non-zero number, any non-empty string, etc., is considered `True`.</p>
+            </div>
+            
+            <h4>Example: Checking for User Input</h4>
+            <p>Instead of writing `if user_name != ""`, we can use truthiness to write cleaner code:</p>
+            <div class="code-block">
+                user_name = "Alice" # Try changing this to ""
+
+                if user_name:
+                    print(f"Welcome, {user_name}!")
+                else:
+                    print("You did not enter a name.")
+            </div>
+            <p class="mt-3">This is a common and elegant way to check if a variable has a meaningful value.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>6. Nested Conditionals</h2>
+            <p>You can place `if/elif/else` structures inside other `if/elif/else` structures. This is called **nesting** and allows for more complex, layered logic.</p>
+            <h4>Example: Ticketing System</h4>
+            <p>Imagine a ticketing system that checks age and if the person has a student ID.</p>
+            <div class="code-block">
+                age = 20
+                has_student_id = True
+
+                if age < 18:
+                    print("Child ticket: $10")
+                else: # Adult or senior
+                    print("Adult base price: $15")
+                    # Nested if statement to check for a student discount
+                    if has_student_id:
+                        print("Student discount applied! Final price: $12")
+            </div>
+            <p class="mt-3">Be careful with nesting. If it gets too deep (more than 2 or 3 levels), your code can become very hard to read and manage.</p>
+        </section>
+
+        <section class="text-center py-5">
+            <h2>You've Completed Module 3!</h2>
+            <p class="lead">Fantastic! You can now control the flow of your programs, allowing them to make smart decisions and respond to different inputs. This is a massive step towards writing truly useful applications.</p>
+            <p>Next, we'll learn how to make programs repeat actions without rewriting code, using the power of loops.</p>
+            <a href="module4.html" class="btn btn-success btn-lg mt-3 next-module-link">
+                On to Module 4: Loops and Iteration &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTECH World. All Rights Reserved. Building your programming future, one module at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

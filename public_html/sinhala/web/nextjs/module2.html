@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Project ව්‍යුහය (Structure) მიმოხილනය | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js App Router එකේ project structure එක ගැන සිංහලෙන් ගැඹුරින් ඉගෙන ගන්න. layout.tsx, page.tsx, global CSS, සහ අපේ Notes App එකට අවශ්‍ය folder structure එක හදන හැටි.">
+    <meta name="keywords" content="Next.js project structure Sinhala, App Router Sinhala, Next.js layout.tsx, Next.js page.tsx, global css nextjs, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module2.html">
+
+    <meta property="og:title" content="Module 2: Project ව්‍යුහය (Structure) მიმოხილනය">
+    <meta property="og:description" content="Next.js App Router එකේ ෆයිල් සහ ෆෝල්ඩර් සකසා ගන්නා ආකාරය මෙම පාඩමෙන් ගැඹුරින් ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module2.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module2.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 2: Project ව්‍යුහය (Structure) მიმოხილනය</h1>
+            <p class="lead">හොඳින් සංවිධානය වූ project එකක් නඩත්තු කිරීමට සහ අනාගතයේදී විශාල කිරීමට පහසු වේ. අපි අපේ project එකේ ව්‍යුහය නිවැරදිව සකසා ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. App Router එක තේරුම් ගැනීම</h2>
+            <p>Next.js හි නවතම App Router ක්‍රමය **file-based routing** මත ක්‍රියාත්මක වේ. මෙහිදී <code>/app</code> directory එක තුළ අප සාදන සෑම ෆෝල්ඩරයක්ම URL path segment එකක් බවට පත් වේ. එක් එක් URL path එකට අදාළ UI එක (පිටුව) පෙන්වීමට එම folder එක තුළ <code>page.tsx</code> නමින් file එකක් තිබිය යුතුය.</p>
+            <ul>
+                <li><code>app/page.tsx</code> → වෙබ් අඩවියේ මුල් පිටුව (<code>/</code>)</li>
+                <li><code>app/about/page.tsx</code> → <code>/about</code> පිටුව</li>
+                <li><code>app/notes/page.tsx</code> → <code>/notes</code> පිටුව</li>
+            </ul>
+            <p>මෙය පැරණි <code>/pages</code> router එකට වඩා නම්‍යශීලී සහ බලවත් ක්‍රමයකි. ප්‍රධාන වෙනස වන්නේ App Router හිදී components default ලෙස **Server Components** වීමයි, එමගින් app එකේ performance එක වැඩි කිරීමට බෙහෙවින් උපකාරී වේ.</p>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. <code>app</code> Directory එකේ ඇති ප්‍රධාන Files</h2>
+            <p>අපි project එක නිර්මාණය කළ විට <code>app</code> directory එක තුළ ස්වයංක්‍රීයව සෑදෙන විශේෂ files කිහිපයක් සහ ඒවායේ කාර්යභාරය පහත දැක්වේ.</p>
+            
+            <h5>➡️ <code>app/layout.tsx</code></h5>
+            <p>මෙය අපේ application එකේ **root layout** එකයි. වෙබ් අඩවියේ සියලුම පිටුවකටම පොදු වන HTML structure එක (<code>&lt;html&gt;</code>, <code>&lt;body&gt;</code> tags), navigation bar, footer වැනි දේවල් මෙහි අඩංගු වේ. මෙම ගොනුව අනිවාර්යයෙන්ම තිබිය යුතුය. මෙහි ඇති <code>{children}</code> යනු එක් එක් පිටුවට අදාළ content එකයි.</p>
+
+            <h5>➡️ <code>app/page.tsx</code></h5>
+            <p>මෙය අපේ application එකේ මුල්ම පිටුවයි (homepage). එනම් <code>/</code> route එකට පිවිසි විට පරිශීලකයාට පෙනෙන UI එක මෙහි අඩංගු වේ.</p>
+
+            <h5>➡️ <code>app/globals.css</code></h5>
+            <p>Application එක පුරාම භාවිතා වන global CSS styles (උදා: body background color, link colors) අඩංගු වන්නේ මෙම file එකේය. මෙම styles <code>layout.tsx</code> එකට import කිරීමෙන් සියලුම පිටුවකටම ලබා දිය හැක.</p>
+
+            <h5>➡️ <code>loading.tsx</code> (Optional)</h5>
+            <p>මෙය විශේෂ file එකකි. යම් පිටුවක් load වීමට කාලයක් ගතවන්නේ නම් (උදා: data fetch කරන විට), ඒ අවස්ථාවේදී පරිශීලකයාට loading spinner එකක් හෝ "Loading..." වැනි පණිවිඩයක් පෙන්වීමට මෙම file එක ස්වයංක්‍රීයවම භාවිතා වේ.</p>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. අපේ Project එකට අවශ්‍ය Folders සෑදීම</h2>
+            <p>හොඳම පුරුද්දක් ලෙස, අදාළ දේවල් එකම තැනක තබා ගැනීමෙන් project එක පිරිසිදුව තබාගත හැක. අපේ Notes App එකේ ප්‍රධාන කොටස් දෙකක් ඇත: **Authentication** (login/signup) සහ **Notes** (CRUD). ඒ සඳහා project එකේ <code>app</code> folder එක තුළ පහත folders දෙක සාදන්න.</p>
+            
+            <ol class="mt-3">
+                <li>
+                    <strong><code>/app/auth/</code></strong>
+                    <p class="mt-2">Login, Register වැනි user authentication වලට අදාළ පිටු සහ components මෙම ෆෝල්ඩරය තුළ සාදනු ලැබේ. උදාහරණයක් ලෙස, <code>/app/auth/login/page.tsx</code> මගින් <code>/auth/login</code> යන URL එක නිර්මාණය වේ.</p>
+                </li>
+                <li>
+                    <strong><code>/app/notes/</code></strong>
+                    <p class="mt-2">User කෙනෙක් login වූ පසු ඔහුට පෙනෙන ප්‍රධාන dashboard එක, එනම් notes list එක සහ notes add කරන form එක මෙම ෆෝල්ඩරය තුළ සාදනු ලැබේ.</p>
+                </li>
+            </ol>
+            
+            <p>VS Code එකේ file explorer එක භාවිතා කර <code>app</code> folder එක මත right-click කර "New Folder" තෝරා මෙම ෆෝල්ඩර් දෙක සාදාගන්න. දැන් ඔබේ project structure එක මෙසේ දිස්විය යුතුය:</p>
+
+            <div class="code-block">
+<pre>
+notes-app/
+└── app/
+    ├── auth/
+    ├── notes/
+    ├── globals.css
+    ├── layout.tsx
+    └── page.tsx
+</pre>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>4. Global Layout (`layout.tsx`) සකස් කිරීම</h2>
+            <p>අපි දැන් අපේ application එකේ මූලික layout එක සකස් කරමු. <code>app/layout.tsx</code> file එක open කර එහි ඇති කේතය පහත පරිදි සකස් කරන්න.</p>
+            <p>මෙහිදී අප කරන්නේ මුල් කේතයේ <code>&lt;body&gt;</code> tag එක ඇතුළත, <code>{children}</code> යන්න <code>&lt;main&gt;</code> tag එකකින් wrap කිරීමයි. Bootstrap භාවිතා කරන විට <code>container</code> class එක මගින් content එක දෙපැත්තෙන් ඉඩ තබා පිළිවෙලකට පෙන්වයි.</p>
+            
+            <div class="code-block">
+<pre>
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: 'My Notes App',
+  description: 'A simple notes app built with Next.js and SQLite',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className={inter.className}&gt;
+        {/* All pages will be rendered inside this main tag */}
+        &lt;main className="container pt-4"&gt;
+          {children}
+        &lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+</pre>
+            </div>
+            <p class="mt-3"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li><code>import './globals.css'</code>: Global CSS file එක import කරයි.</li>
+                <li><code>export const metadata</code>: SEO සඳහා වැදගත් වන පිටුවේ title සහ description මෙහිදී define කරයි.</li>
+                <li><code>{children}</code>: Next.js මගින් active page එකේ content එක මෙතැනට ඇතුළත් කරයි.</li>
+                <li><code>&lt;main className="container pt-4"&gt;</code>: අපි එකතු කළ කොටස. <code>pt-4</code> යනු Bootstrap class එකක් වන අතර, එයින් content එකට ඉහළින් padding (ඉඩක්) එකතු කරයි.</li>
+            </ul>
+        </section>
+
+
+        <div class="navigation-buttons">
+            <a href="module1.html" class="btn btn-secondary">⬅️ Module 1 වෙත ආපසු</a>
+            <a href="module3.html" class="btn btn-primary">Module 3 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

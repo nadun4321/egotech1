@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 3: App Component</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+                            <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">Angular Fast Track</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>පාඩම 3: App Component එක තේරුම් ගැනීම 🧩</h1>
+        <p class="lead">Angular App එකක හදවත බඳු Component එකක මූලික කොටස් ගැන ඉගෙන ගනිමු.</p>
+        <hr>
+
+        <h2>Component එකක් යනු කුමක්ද?</h2>
+        <p>Angular application එකක් යනු Components වලින් සැදුනු ගොඩනැගිල්ලක් වැනිය. Component එකක් යනු වෙබ් පිටුවක එක් කොටසකි. (උදා: Navbar, Sidebar, Form). සෑම component එකකටම ප්‍රධාන ගොනු 3ක් ඇත.</p>
+        <p>ඔබගේ project folder එකේ `src/app/` තුල මෙම ගොනු දැකගත හැක:</p>
+        <ul>
+            <li>
+                <strong>`app.component.html`</strong>: Component එකේ පෙනුම (UI) නිර්මාණය කරන HTML කේතය මෙහි අඩංගු වේ.
+            </li>
+            <li>
+                <strong>`app.component.ts`</strong>: (TypeScript File) Component එකේ Logic (ක්‍රියාකාරීත්වය) මෙහි අඩංගු වේ. දත්ත (data) සහ functions (ක්‍රියා) මෙහි ලියනු ලැබේ.
+            </li>
+            <li>
+                <strong>`app.component.css`</strong>: Component එකට අදාළ CSS styles මෙහි අඩංගු වේ.
+            </li>
+        </ul>
+        <p>දැන්, `src/app/app.component.html` ගොනුව open කර එහි ඇති සියලුම කේතය මකා දමා, පහත සරල කේතය යොදන්න. ඉන්පසු save කර browser එක බලන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>&lt;h1&gt;Hello, Angular!&lt;/h1&gt;
+</code></pre>
+        <p>Default welcome page එක වෙනුවට "Hello, Angular!" ලෙස වෙනස් වී ඇති බව ඔබට පෙනෙනු ඇත.</p>
+
+        <a href="angular-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+  </body>
+</html>

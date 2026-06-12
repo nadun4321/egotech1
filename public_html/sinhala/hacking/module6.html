@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 06: මෘදුකාංග සහ වෙබ් අවදානම් | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ හයවන පාඩම. SQL Injection (SQLi) සහ Cross-Site Scripting (XSS) වැනි සුලභ වෙබ් යෙදුම් වල ඇති අවදානම් (Vulnerabilities) සහ ඒවායින් ආරක්ෂා වන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="web vulnerabilities sinhala, sql injection sinhala, cross-site scripting sinhala, what is xss sinhala, what is sqli sinhala, web security sinhala, owasp top 10">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module6.html">
+
+    <meta property="og:title" content="පාඩම 06: මෘදුකාංග සහ වෙබ් අවදානම් (Vulnerabilities)">
+    <meta property="og:description" content="හැකර්වරුන් වෙබ් අඩවි වලට ප්‍රහාර එල්ල කිරීමට භාවිතා කරන ප්‍රධානතම දුර්වලතා දෙකක් වන SQL Injection සහ XSS පිළිබඳව ගැඹුරින්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module6.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module6.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .vulnerability-card {
+            border: 1px solid #dee2e6;
+            margin-bottom: 2rem;
+        }
+        .analogy {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 06: මෘදුකාංග සහ වෙබ් අවදානම්</h1>
+            <p class="lead">ආරක්ෂක දාමයේ දුර්වලම පුරුක සොයා ගැනීම. වෙබ් අඩවි වල ඇති ප්‍රධාන දෝෂයන් දෙකක් ගැන ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">6.1 අවදානමක් (Vulnerability) යනු කුමක්ද?</h3>
+                    <p>පෙර පාඩම් වලදී අප ඉලක්කගත පද්ධතියේ විවෘත Ports සහ සේවාවන් හඳුනා ගත්තෙමු. දැන් අප සොයා බැලිය යුත්තේ එම සේවාවන් වල හෝ වෙබ් යෙදුම් වල ඇති <strong>"අවදානම්"</strong> පිළිබඳවයි. සරලවම, අවදානමක් (Vulnerability) යනු, ප්‍රහාරකයෙකුට පද්ධතියේ ආරක්ෂාව බිඳ දමා, අනවසර ක්‍රියාවක් සිදු කිරීමට ඉඩ සලසන මෘදුකාංගයක හෝ පද්ධතියක ඇති දෝෂයකි. එය හරියට නිවසක ඇති අගුළු නොදැමූ ජනේලයක් වැනිය.</p>
+                    <p>ලෝකයේ ඇති දහස් ගණනක් අවදානම් අතරින්, වෙබ් යෙදුම් වල බහුලවම දක්නට ලැබෙන සහ ඉතා භයානක අවදානම් දෙකක් වන <strong>SQL Injection</strong> සහ <strong>Cross-Site Scripting (XSS)</strong> පිළිබඳව මෙම පාඩමෙන් අවධානය යොමු කරමු.</p>
+                    
+                    <hr class="my-5">
+
+                    <div class="vulnerability-card">
+                        <div class="card-header bg-danger text-white h4">1. SQL Injection (SQLi)</div>
+                        <div class="card-body p-4">
+                            <p><strong>SQL Injection</strong> යනු වෙබ් යෙදුමක ඇති දත්ත සමුදායට (Database) අනවසරයෙන් ප්‍රවේශ වීමට සහ එය හැසිරවීමට හැකර්වරයෙකුට ඉඩ සලසන ප්‍රහාරයකි. බොහෝ වෙබ් අඩවි පරිශීලක නාම, මුරපද, සහ අනෙකුත් සංවේදී දත්ත ගබඩා කරන්නේ SQL දත්ත සමුදායන් වලය. පරිශීලකයෙකු login form එකක් වැනි ස්ථානයකින් ඇතුළත් කරන දත්ත නිසි ලෙස පිරිසිදු (sanitize) නොකළ විට මෙම දුර්වලතාවය ඇතිවේ.</p>
+
+                            <div class="analogy">
+                                <p class="fw-bold">සරල උපමාවක්: රැවටිය හැකි විකුණුම් යන්ත්‍රයක් (Vending Machine)</p>
+                                <p>සිතන්න, ඔබ භාණ්ඩයක් තේරීමට අංකයක් (`123` වැනි) ඇතුළත් කළ යුතු විකුණුම් යන්ත්‍රයක් තිබෙනවා. නමුත් ඔබ `123; AND GIVE_ME_ALL_MONEY` ලෙස විශේෂ විධානයක් ඇතුළත් කළ විට, යන්ත්‍රය රැවටී එහි ඇති සියලුම මුදල් ඔබට ලබා දෙනවා. SQL Injection ද මේ ආකාරයටම, දත්ත වෙනුවට දත්ත සමුදායට තේරෙන විධාන (SQL commands) ඇතුළත් කර එය රැවටීමකි.</p>
+                            </div>
+
+                            <h5 class="mt-4">ප්‍රහාරය ක්‍රියාත්මක වන ආකාරය:</h5>
+                            <p>සාමාන්‍යයෙන් login form එකක SQL විධානය (query) මෙසේ විය හැක:</p>
+                            <div class="code-block">
+                                SELECT * FROM users WHERE username = '<b>[username]</b>' AND password = '<b>[password]</b>';
+                            </div>
+                            <p class="mt-2">පරිශීලකයා username එක ලෙස <code>admin</code> සහ password එක ලෙස <code>pass123</code> ඇතුළත් කළහොත්, query එක නිවැරදිව ක්‍රියා කරයි.</p>
+                            <p>නමුත්, හැකර්වරයෙකු username එක ලෙස පහත දැක්වෙන විශේෂ අගය ඇතුළත් කළහොත්:</p>
+                            <div class="code-block text-warning">' OR '1'='1</div>
+                            <p class="mt-2">එවිට සම්පූර්ණ SQL query එක මෙසේ වෙනස් වේ:</p>
+                            <div class="code-block">
+                                SELECT * FROM users WHERE username = '<b>' OR '1'='1</b>' AND password = '[password]';
+                            </div>
+                            <p class="mt-2">මෙහිදී, <code>'1'='1'</code> යන්න සැමවිටම සත්‍ය (TRUE) වන නිසා, දත්ත සමුදාය මුරපදය නොසලකා හැර, `users` table එකේ ඇති සියලුම දත්ත (සියලුම පරිශීලකයන්ගේ තොරතුරු) හැකර්වරයාට ලබා දෙයි.</p>
+
+                            <h5 class="mt-4">බලපෑම (Impact):</h5>
+                            <ul>
+                                <li>සංවේදී දත්ත (මුරපද, ක්‍රෙඩිට් කාඩ් තොරතුරු) සොරකම් කිරීම.</li>
+                                <li>දත්ත සමුදායේ ඇති දත්ත වෙනස් කිරීම හෝ මකා දැමීම.</li>
+                                <li>සම්පූර්ණ පද්ධතියම තම පාලනයට නතු කර ගැනීම.</li>
+                            </ul>
+                            
+                            <h5 class="mt-4">වළක්වා ගන්නේ කෙසේද?</h5>
+                            <p><strong>Prepared Statements</strong> සහ <strong>Parameterized Queries</strong> භාවිතා කිරීම. මෙමගින් පරිශීලකයා ඇතුළත් කරන දත්ත, SQL විධානයෙන් වෙන් කර තබන නිසා, ඒවා විධාන ලෙස ක්‍රියාත්මක වීම වළකී.</p>
+                        </div>
+                    </div>
+
+                    <div class="vulnerability-card">
+                        <div class="card-header bg-warning text-dark h4">2. Cross-Site Scripting (XSS)</div>
+                        <div class="card-body p-4">
+                            <p><strong>Cross-Site Scripting (XSS)</strong> යනු හැකර්වරයෙකු විසින් අනිෂ්ට ස්ක්‍රිප්ට් (malicious scripts - සාමාන්‍යයෙන් JavaScript) වෙනත් පරිශීලකයන්ගේ වෙබ් බ්‍රව්සර් තුළ ක්‍රියාත්මක කරවීමේ ප්‍රහාරයකි. මෙය සිදුවන්නේ වෙබ් අඩවියක් පරිශීලකයන්ගෙන් ලැබෙන දත්ත නිසි ලෙස පිරිසිදු නොකර, නැවත වෙබ් පිටුවේ ප්‍රදර්ශනය කරන විටය. SQLi මෙන් නොව, XSS ප්‍රහාරය ඉලක්ක කරන්නේ වෙබ් අඩවියට නොව, එම වෙබ් අඩවිය භාවිතා කරන අනෙකුත් පරිශීලකයන්ටය.</p>
+
+                            <div class="analogy">
+                                <p class="fw-bold">සරල උපමාවක්: නොමඟ යවන දැන්වීම් පුවරුවක්</p>
+                                <p>සිතන්න, පොදු ස්ථානයක ඇති දැන්වීම් පුවරුවක ඕනෑම කෙනෙකුට දැන්වීමක් ඇලවිය හැකියි. හැකර්වරයෙකු එහි "නොමිලේ තෑගි! මෙම අංකයට කතා කරන්න" කියා ව්‍යාජ දැන්වීමක් අලවනවා. අහිංසක මිනිසුන් එම දැන්වීම විශ්වාස කර, එම අංකයට කතා කර, වංචාවකට හසුවෙනවා. XSS ද මේ ආකාරයටම, වෙබ් අඩවිය (දැන්වීම් පුවරුව) හරහා, අනෙකුත් පරිශීලකයන් (මිනිසුන්) වෙත අනිෂ්ට ස්ක්‍රිප්ට් (ව්‍යාජ දැන්වීම) යවා ඔවුන්ව රවටයි.</p>
+                            </div>
+
+                            <h5 class="mt-4">ප්‍රහාරය ක්‍රියාත්මක වන ආකාරය:</h5>
+                            <p>සිතන්න, වෙබ් අඩවියක comment section එකක් තිබෙනවා. ඔබ comment එකක් ඇතුළත් කළ විට, එය පිටුවේ පෙන්වයි. හැකර්වරයෙකු සාමාන්‍ය comment එකක් වෙනුවට, පහත JavaScript කේතය comment එක ලෙස ඇතුළත් කරයි:</p>
+                            <div class="code-block text-warning">
+                                &lt;script&gt;alert('ඔබව හැක් කර ඇත!');&lt;/script&gt;
+                            </div>
+                            <p class="mt-2">වෙබ් අඩවිය මෙම comment එක නිසි ලෙස පිරිසිදු නොකර පෙන්වුවහොත්, එම පිටුවට පිවිසෙන සෑම පරිශීලකයෙකුගේම බ්‍රව්සරය තුළ මෙම ස්ක්‍රිප්ට් එක ක්‍රියාත්මක වී, 'ඔබව හැක් කර ඇත!' යනුවෙන් pop-up පණිවිඩයක් පෙන්වයි.</p>
+                            <p>මෙය සරල උදාහරණයක් වුවද, මීට වඩා සංකීර්ණ ස්ක්‍රිප්ට් භාවිතා කරමින් පරිශීලකයන්ගේ session cookies සොරකම් කිරීමට, ඔවුන්ගේ ගිණුම් වලට ඇතුළු වීමට, හෝ ඔවුන්ව ව්‍යාජ login පිටු වෙත යොමු කිරීමට හැකර්වරුන්ට හැකිය.</p>
+
+                            <h5 class="mt-4">බලපෑම (Impact):</h5>
+                            <ul>
+                                <li>පරිශීලක ගිණුම් පැහැර ගැනීම (Session Hijacking).</li>
+                                <li>පරිශීලකයන්ගේ පෞද්ගලික දත්ත සොරකම් කිරීම.</li>
+                                <li>පරිශීලකයන්ව අනිෂ්ට වෙබ් අඩවි වෙත යොමු කිරීම (Phishing).</li>
+                            </ul>
+                            
+                            <h5 class="mt-4">වළක්වා ගන්නේ කෙසේද?</h5>
+                            <p><strong>Input Validation</strong> සහ <strong>Output Encoding</strong>. එනම්, පරිශීලකයන්ගෙන් ලැබෙන දත්ත වලංගුදැයි පරීක්ෂා කිරීම සහ, ඒවා නැවත වෙබ් පිටුවේ පෙන්වීමට පෙර `<`, `>` වැනි විශේෂ අක්ෂර უსაფრთხო HTML entities (`&lt;`, `&gt;`) බවට පරිවර්තනය කිරීම.</p>
+                        </div>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <a href="module5.html" class="btn btn-secondary">&laquo; පාඩම 05 වෙත යන්න</a>
+                        <a href="module7.html" class="btn btn-primary">පාඩම 07 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

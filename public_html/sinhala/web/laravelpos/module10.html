@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10 - Final Touches & Deployment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+
+        /* CHANGE: Removed all custom code and command-block styles. Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 10: Final Touches & Deployment</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>1. Add Admin Panel Design & Styling</h4></div>
+        <div class="card-body">
+            <p>අපගේ පද්ධතියට වඩාත් වෘත්තීය පෙනුමක් ලබා දීමට, Admin Panel එකේ UI එක වැඩිදියුණු කරමු. ඔබට <a href="https://startbootstrap.com/themes" target="_blank">Start Bootstrap</a> වැනි වෙබ් අඩවි වලින් නොමිලේ admin dashboard templates download කරගත හැක.</p>
+            <p>සියලුම forms, tables, සහ buttons සඳහා Bootstrap classes නිවැරදිව භාවිතා කර ඇති බවට වග බලා ගන්න.</p>
+            <ul>
+                <li><strong>Tables:</strong> <code>.table</code>, <code>.table-striped</code>, <code>.table-bordered</code></li>
+                <li><strong>Forms:</strong> <code>.form-control</code>, <code>.form-label</code>, <code>.btn</code></li>
+                <li><strong>Success/Error Messages:</strong> <code>.alert-success</code>, <code>.alert-danger</code></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>2. Error Handling and Validation Messages in Sinhala</h4></div>
+        <div class="card-body">
+            <p>Form එකක් submit කිරීමේදී ඇතිවන validation errors, user ට සිංහලෙන් පෙන්වීමට සලස්වමු.</p>
+            <p><strong>Step 1: Publish Language Files</strong></p>
+            <pre><code class="language-bash">php artisan lang:publish</code></pre>
+            <p>මෙමගින් <code>lang/</code> නමින් නව ෆෝල්ඩරයක් නිර්මාණය වේ.</p>
+            
+            <p><strong>Step 2: Create Sinhala Translation File</strong></p>
+            <p><code>lang/</code> ෆෝල්ඩරය තුල <code>si</code> නමින් නව ෆෝල්ඩරයක් සාදන්න. ඉන්පසු, <code>lang/en/validation.php</code> file එක copy කර <code>lang/si/</code> ෆෝල්ඩරය තුලට paste කරන්න.</p>
+
+            <p><strong>Step 3: Translate Messages</strong></p>
+            <p>දැන් <code>lang/si/validation.php</code> file එක open කර එහි ඇති English error messages සිංහලට පරිවර්තනය කරන්න.</p>
+            <pre><code class="language-php">
+// lang/si/validation.php
+return [
+    // ...
+    'required' => ':attribute එක අනිවාර්යයෙන්ම අවශ්‍යයි.',
+    'numeric' => ':attribute එක ඉලක්කමක් විය යුතුය.',
+    'min' => [
+        'numeric' => ':attribute එක අවම වශයෙන් :min විය යුතුය.',
+        // ...
+    ],
+    // ...
+    'attributes' => [
+        'name' => 'නම',
+        'price' => 'මිල',
+        'quantity' => 'ප්‍රමාණය',
+    ],
+];
+            </code></pre>
+
+            <p><strong>Step 4: Set Locale</strong></p>
+            <p>අවසාන වශයෙන්, <code>config/app.php</code> file එකේ locale එක 'si' ලෙස වෙනස් කරන්න.</p>
+            <pre><code class="language-php">'locale' => 'si',</code></pre>
+            <p>දැන්, validation error එකක් ඇති වූ විට එය ස්වයංක්‍රීයව සිංහලෙන් දර්ශනය වනු ඇත.</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>3. Deploy Project to a Hosting Server</h4></div>
+        <div class="card-body">
+            <p>අපගේ project එක local server (XAMPP) එකෙන් අන්තර්ජාලයට (live hosting server) ගෙන යෑමට කාලයයි. Shared hosting (cPanel) සඳහා පොදු පියවර මෙසේය:</p>
+            <ol>
+                <li><strong>Zip Project Files:</strong> <code>vendor</code> ෆෝල්ඩරය සමග සම්පූර්ණ project එක zip file එකක් සාදා ගන්න.</li>
+                <li><strong>Export Database:</strong> phpMyAdmin හරහා local database එක <code>.sql</code> file එකක් ලෙස export කරගන්න.</li>
+                <li><strong>Upload to Server:</strong> cPanel හි File Manager භාවිතයෙන් zip file එක upload කර extract කරන්න.</li>
+                <li><strong>Create Database on Server:</strong> cPanel හි MySQL Database Wizard මගින් නව database එකක් සහ user කෙනෙක් සාදා ගන්න.</li>
+                <li><strong>Import Database:</strong> Server එකේ phpMyAdmin වෙත ගොස් <code>.sql</code> file එක import කරන්න.</li>
+                <li><strong>Configure <code>.env</code> File:</strong> Server එකේ ඇති <code>.env</code> file එක, නව database details සහ ඔබගේ live domain name (APP_URL) යොදා update කරන්න.</li>
+                <li><strong>Set Document Root:</strong> ඔබගේ domain එකේ Document Root, Laravel project එකේ <code>/public</code> ෆෝල්ඩරයට යොමු කරන්න.</li>
+                <li><strong>Optimize:</strong> Server එකේ terminal access ඇත්නම්, <code>php artisan config:cache</code> වැනි commands run කර project එක optimize කරන්න.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>4. Sinhala Recap: What We Built and Future Improvements</h4></div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>සාරාංශය: අපි ගොඩනැගූ දේ</h5>
+                <p>සුභ පැතුම්! ඔබ දැන් Laravel 11 භාවිතා කර සම්පූර්ණ Retail POS පද්ධතියක් සාර්ථකව නිම කර ඇත. මෙම පාඨමාලාව පුරාවට, අපි පහත සඳහන් ප්‍රධාන අංග ආවරණය කළෙමු:</p>
+                <ul>
+                    <li>Laravel 11 project එකක් install කර MVC සංකල්පය අවබෝධ කර ගැනීම.</li>
+                    <li>Bootstrap භාවිතයෙන් අලංකාර User Interface එකක් නිර්මාණය කිරීම.</li>
+                    <li>MySQL database එකක් සහ migrations භාවිතයෙන් tables නිර්මාණය කිරීම.</li>
+                    <li>Laravel Breeze මගින් සම්පූර්ණ Login/Register පද්ධතියක් එකතු කිරීම.</li>
+                    <li>Products සඳහා CRUD (Create, Read, Update, Delete) functionality එක ගොඩනැගීම.</li>
+                    <li>JavaScript භාවිතයෙන් Interactive Billing UI එකක් නිර්මාණය කිරීම.</li>
+                    <li>Database Transactions භාවිතයෙන් දත්තවල නිවැරදි බව (integrity) තහවුරු කිරීම.</li>
+                    <li>Sales සහ Stock Reports නිර්මාණය කිරීම සහ Chart.js මගින් Dashboard එකක් සැකසීම.</li>
+                </ul>
+                <h5>අනාගත වැඩිදියුණු කිරීම් (Future Improvements)</h5>
+                <p>මෙම project එක තවදුරටත් දියුණු කිරීමට ඔබට කළ හැකි දේ:</p>
+                <ul>
+                    <li>User Roles (Admin, Cashier) සඳහා Permissions (අවසර) පද්ධතියක් එකතු කිරීම.</li>
+                    <li>Invoice/Bill, PDF එකක් ලෙස generate කර download කිරීමට සැලැස්වීම.</li>
+                    <li>දින වකවානු අනුව (date range) reports filter කිරීමට පහසුකම් සැලසීම.</li>
+                    <li>Barcode scanner integration.</li>
+                    <li>Mobile app එකක් සමග සම්බන්ධ වීමට API endpoints නිර්මාණය කිරීම.</li>
+                </ul>
+                <p>මෙම පාඨමාලාව ඔබගේ Laravel ගමනට ශක්තිමත් අඩිතාලමක් වනු ඇතැයි අපි බලාපොරොත්තු වෙමු!</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module9.html" class="btn btn-secondary">&larr; Previous: Module 9</a>
+    <a href="index.html" class="btn btn-success">🎉 Back to Course Start 🎉</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

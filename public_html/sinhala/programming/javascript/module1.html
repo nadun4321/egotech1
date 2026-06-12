@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 1 of the JavaScript in Sinhala course. Learn about the basics of the web (HTML, CSS, JS) and get an introduction to JavaScript.">
+    <meta name="keywords" content="JavaScript Introduction Sinhala, What is JavaScript, HTML CSS JS, learn JavaScript, ego-techworld">
+    <title>Module 1: Intro to Web & JavaScript - JS Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6c757d; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        /* Custom styles for code blocks */
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 1 – Introduction to Web & JavaScript</h1>
+            <p class="mb-0">වෙබ් සහ JavaScript හැඳින්වීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <section>
+                <h2 class="mb-3">1. වෙබ් ක්‍රියාත්මක වන ආකාරය (How the Web Works)</h2>
+                <p>අපි වෙබ් අඩවියක් බලන විට, අපේ පරිගණකය (client) අන්තර්ජාලය හරහා වෙනත් පරිගණකයකට (server) ඉල්ලීමක් යවනවා. එම server එක වෙබ් අඩවියේ ගොනු නැවත අපේ browser එකට එවනවා. වෙබ් අඩවියක් ප්‍රධාන වශයෙන් කොටස් තුනකින් සමන්විතයි:</p>
+                <ul>
+                    <li><strong>HTML (HyperText Markup Language):</strong> වෙබ් පිටුවේ ව්‍යුහය සහ අන්තර්ගතය නිර්වචනය කරයි. (Defines the structure and content).</li>
+                    <li><strong>CSS (Cascading Style Sheets):</strong> වෙබ් පිටුව පෙනෙන ආකාරය, වර්ණ, සහ සැකැස්ම සකසයි. (Styles the appearance).</li>
+                    <li><strong>JavaScript (JS):</strong> වෙබ් පිටුවට ක්‍රියාකාරීත්වය සහ ගතික බව එක් කරයි. (Adds interactivity and dynamic behavior).</li>
+                </ul>
+                 
+
+[Image of Client-Server Architecture Diagram]
+
+            </section>
+
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">2. JavaScript යනු කුමක්ද? (What is JavaScript?)</h2>
+                <p>JavaScript යනු වෙබ් පිටු වලට පණ දෙන programming භාෂාවයි. HTML ඇටසැකිල්ල වගේ නම්, CSS සම වගේ නම්, JavaScript තමයි මොළය සහ මාංශ පේශි. ඔබට පුළුවන්:</p>
+                <ul>
+                    <li>පරිශීලක ක්‍රියා වලට ප්‍රතිචාර දැක්වීම (Respond to user actions like clicks).</li>
+                    <li>HTML සහ CSS වෙනස් කිරීම (Modify HTML and CSS dynamically).</li>
+                    <li>ගණනය කිරීම් සිදු කිරීම (Perform calculations).</li>
+                    <li>සහ තවත් බොහෝ දේ!</li>
+                </ul>
+            </section>
+
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">3. ඔබේ පළමු JavaScript කේතය (Your First JavaScript Code)</h2>
+                <p>JavaScript කේතය HTML ගොනුවක් තුළ <code>&lt;script&gt;</code> ටැග් අතර ලිවිය හැකියි. මෙන්න සරල උදාහරණයක්:</p>
+                <p>වෙබ් පිටුවේ alert box එකක් පෙන්වීමට මෙම කේතය භාවිතා කරන්න.</p>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First JS Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;
+    &lt;script&gt;
+        alert('Hello, World from JavaScript!');
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <div class="alert alert-info mt-3">
+                    <strong>උත්සාහ කරන්න:</strong> මෙම කේතය text editor එකක ටයිප් කර, <code>test.html</code> ලෙස save කර, ඔබේ web browser එකෙන් open කර බලන්න.
+                </div>
+            </section>
+
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="index.html" class="btn btn-secondary">🏠 Course Home</a>
+                <a href="module2.html" class="btn btn-primary">Next Module: JS Basics →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

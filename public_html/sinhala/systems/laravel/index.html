@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel 11 පාඨමාලාව - සුපිරි වෙළඳසැල් කළමනාකරණ පද්ධතිය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .header-title {
+            color: #FF2D20; /* Laravel Red */
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        .ui-preview {
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .module-card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px Https://egotechworld.com/sinhala/systems/billing/module10.htmlpx rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .module-card .card-header {
+            background-color: #FF2D20;
+            color: white;
+            font-weight: 600;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .task-box {
+            background-color: #fff0ef;
+            border-left: 5px solid #FF2D20;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <h1 class="header-title">🚀 Laravel 11 පාඨමාලාව: සුපිරි වෙළඳසැල් කළමනාකරණ පද්ධතිය</h1>
+
+        <div class="ui-preview mb-5">
+            <h4 class="mb-3">යෙදුම් මුහුණත (Application UI)</h4>
+            <p class="text-muted">මෙම පාඨමාලාව අවසානයේ, ඔබ Laravel සහ Blade templates භාවිතයෙන් නිර්මාණය කරන මෘදුකාංගයේ පෙනුම මෙයට සමාන වනු ඇත.</p>
+            
+        </div>
+
+        <h2 class="mb-4 text-center">පාඨමාලා දළ සටහන (Laravel ක්‍රමවේදය)</h2>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 1 – හැඳින්වීම සහ Laravel පිහිටුවීම</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel පරිසරය සකසා, එහි මූලික සංකල්ප සහ ව්‍යුහය අවබෝධ කර ගැනීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>Laravel යනු කුමක්ද? (MVC, Eloquent ORM, Blade).</li>
+                    <li><strong>Composer</strong> සහ Laravel Installer ස්ථාපනය කිරීම.</li>
+                    <li>නව Laravel 11 ව්‍යාපෘතියක් නිර්මාණය කිරීම (`laravel new supermarket`).</li>
+                    <li>`.env` ගොනුව සහ මූලික වින්‍යාස සැකසුම් (Configuration).</li>
+                    <li>Artisan commands සහ Development server (`php artisan serve`) ආරම්භ කිරීම.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> නව Laravel ව්‍යාපෘතියක් සාදා, Welcome පිටුව බ්‍රව්සරයේ දර්ශනය කරගන්න.
+                </div>
+                <a href="module1.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 2 – දත්ත සමුදාය සහ Migrations</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel Migrations භාවිතයෙන් දත්ත සමුදා ව්‍යුහය කේත ලෙස නිර්වචනය කිරීම සහ Eloquent Models හඳුන්වා දීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>Migrations යනු කුමක්ද?</li>
+                    <li>`php artisan make:migration` භාවිතයෙන් වගු සඳහා migrations සෑදීම.</li>
+                    <li>වගු වල තීරු (columns) සහ සම්බන්ධතා (foreign keys) නිර්වචනය කිරීම.</li>
+                    <li>`php artisan migrate` මගින් දත්ත සමුදාය නිර්මාණය කිරීම.</li>
+                    <li><strong>Eloquent Models</strong> (`php artisan make:model`) සහ Eloquent relationships හැඳින්වීම.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> users, products, categories, sales වගු සඳහා migrations සාදා `migrate` කරන්න.
+                </div>
+                 <a href="module2.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 3 – Authentication සහ Dashboard</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel Breeze භාවිතයෙන් තත්පර කිහිපයකින් සම්පූර්ණ Login, Register, සහ Logout පද්ධතියක් ස්ථාපනය කිරීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>Starter Kits (Laravel Breeze) යනු කුමක්ද?</li>
+                    <li>Breeze ස්ථාපනය කර `php artisan breeze:install` ක්‍රියාත්මක කිරීම.</li>
+                    <li>ස්වයංක්‍රීයව ජනනය වන Routes, Controllers සහ Views අවබෝධ කර ගැනීම.</li>
+                    <li><strong>Middleware</strong> භාවිතයෙන් පිටු ආරක්ෂා කිරීම (Route protection).</li>
+                    <li>Dashboard එක Layout files භාවිතයෙන් සකස් කිරීම.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> Breeze ස්ථාපනය කර, නව ගිණුමක් සාදා, ආරක්ෂිත Dashboard පිටුවට පිවිසෙන්න.
+                </div>
+                 <a href="module3.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 4 – නිෂ්පාදන කළමනාකරණය (Eloquent CRUD)</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel හි MVC රටාවට අනුව සම්පූර්ණ CRUD ක්‍රියාවලියක් ගොඩනැගීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>Resource Controller එකක් සෑදීම (`php artisan make:controller --resource`).</li>
+                    <li>`web.php` හි Resource Route එකක් නිර්වචනය කිරීම.</li>
+                    <li>Blade Views (`index`, `create`, `edit`) නිර්මාණය කිරීම.</li>
+                    <li>Controller methods (store, update, destroy) තුළ Eloquent ORM භාවිතයෙන් දත්ත හැසිරවීම.</li>
+                    <li>Blade හි Form-Request validation.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> නිෂ්පාදන (Products) සඳහා සම්පූර්ණ CRUD ක්‍රියාවලියක් ගොඩනගන්න.
+                </div>
+                <a href="module4.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 5 – Relationships සහ දත්ත සම්බන්ධ කිරීම</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Eloquent Relationships (`belongsTo`, `hasMany`) නිර්වචනය කර ඒවා Views වල භාවිතා කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> Product, Category සහ User Models අතර සම්බන්ධතා ගොඩනගා, නිෂ්පාදන ෆෝරමයේ ප්‍රවර්ග ලැයිස්තුව ගතිකව පෙන්වන්න.
+                </div>
+                <a href="module5.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 6 – ගතික POS පද්ධතිය (Livewire)</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> පිටුව reload නොකර, තත්‍ය කාලීනව ක්‍රියාකරන POS අතුරුමුහුණතක් Laravel Livewire භාවිතයෙන් නිර්මාණය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> නිෂ්පාදන සෙවීම, cart එකට එකතු කිරීම සහ බිල ගණනය කිරීම සඳහා Livewire component එකක් සාදන්න.
+                </div>
+                <a href="module6.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 7 – විකුණුම් වාර්තා සහ Eloquent Queries</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Eloquent Query Builder සහ aggregate functions භාවිතයෙන් දත්ත සමුදායෙන් සංකීර්ණ දත්ත ලබාගෙන වාර්තා සෑදීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> දින පරාසයකට අදාළ විකුණුම් වාර්තා පෙන්වන පිටුවක් Eloquent භාවිතයෙන් නිර්මාණය කරන්න.
+                </div>
+                <a href="module7.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 8 – ඉන්වෙන්ටරි සහ Events</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> තොග කළමනාකරණය සහ විකිණීමක් සිදු වූ පසු ස්වයංක්‍රීයව ක්‍රියාත්මක වන Events & Listeners හඳුන්වා දීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> තොග අඩු නිෂ්පාදන පෙන්වන පිටුවක් සහ විකිණීමක් සිදු වූ විට තොගය යාවත්කාලීන කිරීමට Event එකක් සාදන්න.
+                </div>
+                <a href="module8.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 9 – User Roles & Authorization</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel Gates හෝ Policies භාවිතයෙන් 'admin' සහ 'cashier' සඳහා ප්‍රවේශය පාලනය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> පරිපාලක-පමණි පිටු සඳහා Gate එකක් නිර්වචනය කර, Cashier කෙනෙකුට ඒවාට පිවිසීම වළක්වන්න.
+                </div>
+                <a href="module9.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 10 – Production සහ Deployment</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> Laravel ව්‍යාපෘතියක් සජීවී භාවිතය සඳහා සූදානම් කර, සර්වරයකට යෙදවීම (Deploy).
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> ව්‍යාපෘතිය optimize කර, Git භාවිතයෙන් සැබෑ hosting සේවාවක යෙදවීමට උත්සාහ කරන්න.
+                </div>
+                <a href="module10.html" class="btn btn-outline-danger mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

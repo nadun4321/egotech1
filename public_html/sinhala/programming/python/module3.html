@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 3 වන කොටස. Arithmetic, Assignment, Comparison, සහ Logical Operators (ක්‍රියාකරුවන්) භාවිතයෙන් ගණනය කිරීම් සහ තීරණ ගන්නා ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Python Operators Sinhala, arithmetic operators, comparison operators, logical operators, learn Python, ego-techworld">
+    <title>Module 3: Operators - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #fd7e14; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #fd7e14;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 3 – Operators</h1>
+            <p class="mb-0">ක්‍රියාකරුවන්</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Operators යනු කුමක්ද?</h2>
+                <p>Operators යනු variables සහ අගයන් මත විවිධ මෙහෙයුම් (operations) සිදු කිරීමට භාවිතා කරන විශේෂ සංකේත වේ. උදාහරණයක් ලෙස, <code>+</code> operator එක අංක දෙකක් එකතු කිරීමට භාවිතා කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. ප්‍රධාන Operator වර්ග</h2>
+                <p>Python හි Operator වර්ග කිහිපයක් ඇත. අපි බහුලවම භාවිතා වන වර්ග කිහිපයක් දෙස බලමු.</p>
+                <ul>
+                    <li><strong>Arithmetic Operators:</strong> ගණිතමය ගණනය කිරීම් සඳහා යොදා ගනී. (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code>, <code>//</code>)</li>
+                    <li><strong>Assignment Operators:</strong> Variables වලට අගයන් පැවරීමට යොදා ගනී. (<code>=</code>, <code>+=</code>, <code>-=</code>, etc.)</li>
+                    <li><strong>Comparison Operators:</strong> අගයන් දෙකක් සංසන්දනය කර <code>True</code> හෝ <code>False</code> ලෙස ප්‍රතිඵල ලබා දේ. (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>)</li>
+                    <li><strong>Logical Operators:</strong> කොන්දේසි සහිත ප්‍රකාශන (conditional statements) එකට සම්බන්ධ කිරීමට යොදා ගනී. (<code>and</code>, <code>or</code>, <code>not</code>)</li>
+                </ul>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. Arithmetic Operators (ගණිතමය ක්‍රියාකරුවන්)</h5><p>සරල ගණිත කර්ම කිහිපයක් සිදු කර බලමු.</p><pre><code class="language-python">x = 15
+y = 4
+print(f"{x} + {y} = {x + y}")  # එකතු කිරීම
+print(f"{x} - {y} = {x - y}")  # අඩු කිරීම
+print(f"{x} * {y} = {x * y}")  # ගුණ කිරීම
+print(f"{x} / {y} = {x / y}")  # බෙදීම</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>15 + 4 = 19</code><br><code>15 - 4 = 11</code><br><code>15 * 4 = 60</code><br><code>15 / 4 = 3.75</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Modulus Operator (%)</h5><p><code>%</code> operator එක මගින් එක් අංකයක් අනෙකකින් බෙදූ විට ලැබෙන ඉතිරිය (remainder) ලබා දෙයි. ඉරට්ටේ/ඔත්තේ සංඛ්‍යා සෙවීමට මෙය බහුලව යොදාගනී.</p><pre><code class="language-python">number = 17
+if number % 2 == 0:
+    print(f"{number} is an even number.")
+else:
+    print(f"{number} is an odd number.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>17 is an odd number.</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Exponentiation (**) and Floor Division (//)</h5><p><code>**</code> මගින් දර්ශකයට නැංවීම (power of) ද, <code>//</code> මගින් බෙදූ විට ලැබෙන පූර්ණ සංඛ්‍යාව (integer part) ද ලබා දෙයි.</p><pre><code class="language-python"># Exponentiation (3 to the power of 4)
+power = 3 ** 4
+print(f"3 to the power of 4 is: {power}")
+
+# Floor division
+result = 15 // 4
+print(f"Floor division of 15 by 4 is: {result}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>3 to the power of 4 is: 81</code><br><code>Floor division of 15 by 4 is: 3</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Assignment Operators (පැවරුම් ක්‍රියාකරුවන්)</h5><p><code>+=</code> වැනි operators මගින් variable එකක අගය යාවත්කාලීන කිරීම කෙටි කර ගත හැක.</p><pre><code class="language-python">count = 5
+count += 2  # This is same as: count = count + 2
+print(f"The new count is: {count}")
+
+price = 100
+price -= 10 # This is same as: price = price - 10
+print(f"The new price is: {price}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The new count is: 7</code><br><code>The new price is: 90</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Comparison Operator: Equal (==)</h5><p>අගයන් දෙකක් සමාන දැයි පරීක්ෂා කිරීමට <code>==</code> භාවිතා කරයි. (<code>=</code> එකක් assignment සඳහා බව මතක තබා ගන්න).</p><pre><code class="language-python">password = "1234"
+entered_password = input("Enter your password: ")
+
+if entered_password == password:
+    print("Login successful!")
+else:
+    print("Incorrect password.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය (උදාහරණයක්):</strong><br><code>Enter your password: 1234</code><br><code>Login successful!</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Comparison Operator: Greater Than (&gt;)</h5><p>එක් අගයක් අනෙකට වඩා වැඩි දැයි පරීක්ෂා කරමු.</p><pre><code class="language-python">age = 19
+voting_age = 18
+
+if age >= voting_age:
+    print("You are eligible to vote.")
+else:
+    print("You are not eligible to vote yet.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You are eligible to vote.</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Comparison Operator: Not Equal (!=)</h5><p>අගයන් දෙකක් අසමාන දැයි පරීක්ෂා කිරීමට <code>!=</code> භාවිතා කරයි.</p><pre><code class="language-python">correct_answer = "Python"
+user_answer = "Java"
+
+if user_answer != correct_answer:
+    print("Your answer is incorrect.")
+else:
+    print("Your answer is correct!")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Your answer is incorrect.</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Logical Operator: `and`</h5><p><code>and</code> operator එක මගින් කොන්දේසි දෙකම සත්‍ය (True) නම් පමණක් සමස්ත ප්‍රකාශනයම True වේ.</p><pre><code class="language-python">username = "admin"
+password = "123"
+
+if username == "admin" and password == "123":
+    print("Access Granted.")
+else:
+    print("Access Denied.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Access Granted.</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Logical Operator: `or`</h5><p><code>or</code> operator එක මගින් කොන්දේසි දෙකෙන් එකක් හෝ සත්‍ය (True) නම් සමස්ත ප්‍රකාශනයම True වේ.</p><pre><code class="language-python">day = "Sunday"
+
+if day == "Saturday" or day == "Sunday":
+    print("It's the weekend!")
+else:
+    print("It's a weekday.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>It's the weekend!</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Logical Operator: `not`</h5><p><code>not</code> operator එක මගින් ප්‍රකාශනයක ප්‍රතිඵලය අනෙක් අතට හරවයි (True නම් False, False නම් True).</p><pre><code class="language-python">is_raining = False
+
+if not is_raining:
+    print("You don't need an umbrella.")
+else:
+    print("You need an umbrella.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You don't need an umbrella.</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ කොටස: Control Flow →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

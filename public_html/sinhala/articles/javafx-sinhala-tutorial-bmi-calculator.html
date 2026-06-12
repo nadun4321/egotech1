@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Java සහ JavaFX ব্যবহার করে Desktop Application එකක් නිර්මාණය කරන ආකාරය සිංහලෙන් ඉගෙන ගන්න. මෙම JavaFX Sinhala tutorial එක මගින් සරල BMI Calculator එකක් මුල සිට පියවරෙන් පියවර ගොඩනගයි.">
+    <meta name="keywords" content="javafx sinhala, sinhala java tutorial, javafx tutorial, java desktop application sinhala, bmi calculator java">
+    <title>JavaFX Sinhala Tutorial | BMI Calculator Example</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; font-size: 1.1rem; }
+        h1, h2, h3, h4 { color: #f89820; font-weight: 600; }
+        h2 { border-bottom: 2px solid #5382a1; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; color: #5382a1; }
+        code { background-color: #f0f0f0; padding: 3px 6px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+        pre { color: #000; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; font-size: 1em; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        .alert-success { background-color: #e8f5e9; border-left-color: #4caf50; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center" style="background-color: #f0f8ff;">
+        <h1 class="display-4">JavaFX Sinhala Tutorial</h1>
+        <p class="lead">Java හි බලය භාවිතා කර, Windows, Mac, සහ Linux මත ක්‍රියාත්මක වන අලංකාර Desktop යෙදුමක් (Application) ගොඩනගමු.</p>
+    </div>
+
+    <p>වෙබ් යෙදුම් (Web Applications) ලෝකය শাসন කරන අතර, පරිගණකය මත සෘජුවම ක්‍රියාත්මක වන Desktop යෙදුම් වලට තවමත් ඉතා වැදගත් ස්ථානයක් හිමිවේ. **Java** යනු "Write Once, Run Anywhere" (එක් වරක් ලියන්න, ඕනෑම තැනක ක්‍රියාත්මක කරන්න) යන ආ мото वाक्यය යටතේ, ලොව පුරා දැවැන්ත ව්‍යාපාරික පද්ධති, Android යෙදුම්, සහ විද්‍යාත්මක ගණනය කිරීම් සඳහා භාවිතා වන අතිශය බලවත් සහ ස්ථාවර ක්‍රමලේඛන භාෂාවකි.</p>
+    <p><strong>JavaFX** යනු Java භාෂාව භාවිතා කර, නවීන, ආකර්ෂණීය, සහ cross-platform (Windows, Mac, Linux යන සියල්ලේම ක්‍රියාත්මක වන) desktop යෙදුම් නිර්මාණය කිරීමට ඇති නිල රාමුවයි (Framework). එය, පරිශීලක අතුරුමුහුණත් (User Interfaces) නිර්මාණය කිරීම සඳහා අවශ්‍ය සියලුම මෙවලම් (බොත්තම්, පෙළ ක්ෂේත්‍ර, වගු) අපට සපයයි.</p>
+    
+    <div class="alert alert-info">
+        <strong>සරල උපමාව:</strong> Java යනු මෝටර් රථයක එන්ජිම, චැසිය, සහ ගියර් පද්ධතිය වැනි මූලික ඉංජිනේරුමය කොටස් නම්, JavaFX යනු එම මෝටර් රථයේ අලංකාර බඳ (body), පරිශීලකයාට පෙනෙන උපකරණ පුවරුව (dashboard), සහ සුක්කානම වැනි පාලන උපාංග වේ.
+    </div>
+
+    <p>මෙම නිබන්ධනයෙන්, අපි Java සහ JavaFX ලෝකයට පිවිසෙමින්, සරල නමුත් ප්‍රායෝගික **ශරීර ස්කන්ධ දර්ශක (Body Mass Index - BMI) කැල්කියුලේටරයක්** මුල සිටම නිර්මාණය කරමු. මෙම පාඩම අවසානයේදී, ඔබට JavaFX ව්‍යාපෘතියක් ආරම්භ කර, දෘශ්‍යමය වශයෙන් (visually) අතුරුමුහුණතක් නිර්මාණය කර, පරිශීලක ක්‍රියාකාරකම් වලට (button clicks) ප්‍රතිචාර දක්වන කේතයක් ලිවීමට හැකි වනු ඇත.</p>
+
+    <hr>
+
+    <h2>1 වන කොටස: සංවර්ධන පරිසරය සකසා ගැනීම (Setting Up the Environment) 🛠️</h2>
+    <p>JavaFX සමඟ වැඩ කිරීම, Python හෝ PHP වලට වඩා මදක් සංකීර්ණ සකස් කිරීමක් අවශ්‍ය කරයි. නමුත්, නිවැරදි මෙවලම් සමඟ මෙය ඉතා පහසු කරගත හැක.</p>
+    
+    <h3>1.1 JDK (Java Development Kit) ස්ථාපනය කිරීම</h3>
+    <p>Java කේත ලිවීමට සහ ක්‍රියාත්මක කිරීමට අපට JDK එකක් අවශ්‍ය වේ. JavaFX සමඟ වැඩ කිරීම පහසු කිරීම සඳහා, අපි JavaFX දැනටමත් ඇතුළත් කර ඇති විශේෂ JDK බෙදාහැරීමක් භාවිතා කරමු.</p>
+    <ol>
+        <li>ඔබගේ වෙබ් බ්‍රව්සරයෙන් <a href="https://bell-sw.com/pages/downloads/" target="_blank">BellSoft Liberica JDK</a> වෙබ් අඩවියට පිවිසෙන්න.</li>
+        <li>"Java Version" එකක් ලෙස (උදා: 17 LTS), "Operating System" එක ලෙස ඔබගේ OS එක (උදා: Windows), සහ "Package Type" එක ලෙස **"Full JDK"** (JavaFX ඇතුළත්) තෝරන්න.</li>
+        <li>බාගත කරගත් ගොනුව ක්‍රියාත්මක කර, සාමාන්‍ය මෘදුකාංගයක් මෙන් ස්ථාපනය කරගන්න.</li>
+    </ol>
+    
+    <h3>1.2 IDE (Integrated Development Environment) එකක් ස්ථාපනය කිරීම</h3>
+    <p>Java කේත ලිවීම, දෝෂ නිරාකරණය (debug), සහ ව්‍යාපෘති කළමනාකරණය සඳහා IDE එකක් අත්‍යවශ්‍ය වේ. අපි මේ සඳහා ලොව ජනප්‍රියම Java IDE එක වන **IntelliJ IDEA** හි නොමිලේ ලබා දෙන Community Edition එක භාවිතා කරමු.</p>
+    <ol>
+        <li><a href="https://www.jetbrains.com/idea/download/" target="_blank">JetBrains IntelliJ IDEA</a> වෙබ් අඩවියට ගොස්, Community Edition එක බාගත කර ස්ථාපනය කරගන්න.</li>
+    </ol>
+
+    <h3>1.3 ඔබගේ පළමු JavaFX ව්‍යාපෘතිය නිර්මාණය කිරීම</h3>
+    <ol>
+        <li>IntelliJ IDEA විවෘත කර, `New Project` ක්ලික් කරන්න.</li>
+        <li>වම් පස ඇති ලැයිස්තුවෙන් `JavaFX` තෝරන්න.</li>
+        <li>Project එක සඳහා නමක් ලබා දෙන්න (උදා: `BMICalculator`).</li>
+        <li>`JDK` යටතේ ඇති drop-down මෙනුවෙන්, ඔබ මීට පෙර ස්ථාපනය කළ Liberica JDK (හෝ JavaFX සහිත වෙනත් JDK) එක තෝරාගෙන ඇති බවට වග බලා ගන්න.</li>
+        <li>`Create` බොත්තම ක්ලික් කරන්න.</li>
+    </ol>
+    <p>IntelliJ IDEA මගින්, JavaFX යෙදුමකට අවශ්‍ය මූලික ගොනු ව්‍යුහය (`src` ෆෝල්ඩරය, `HelloApplication.java`, සහ `hello-view.fxml` වැනි) ස්වයංක්‍රීයව නිර්මාණය කර දෙනු ඇත.</p>
+    
+    <hr>
+    
+    <h2>2 වන කොටස: අතුරුමුහුණත නිර්මාණය - FXML සහ Scene Builder 🎨</h2>
+    <p>JavaFX හිදී, යෙදුමේ පෙනුම (UI), එහි තර්කනයෙන් (Logic) වෙන් කර තැබීමේ හැකියාව ඇත. පෙනුම නිර්මාණය කිරීමට අපි **FXML** නම් XML-පාදක භාෂාවක් භාවිතා කරන අතර, තර්කනය ලිවීමට Java භාවිතා කරමු.</p>
+    
+    <h3>2.1 Scene Builder - දෘශ්‍ය නිර්මාණ මෙවලම</h3>
+    <p>FXML කේතය අතින් ලිවීම වෙනුවට, අපට **Scene Builder** නම් දෘශ්‍යමය, drag-and-drop මෙවලම භාවිතා කළ හැක. IntelliJ IDEA හි නවතම සංස්කරණ වල Scene Builder අන්තර්ගතව ඇත.</p>
+    
+    <h3>2.2 BMI කැල්කියුලේටරයේ අතුරුමුහුණත ගොඩනැගීම</h3>
+    <ol>
+        <li>VS Code හි Explorer පැනලයෙන්, `src/main/resources/com/example/bmicalculator/hello-view.fxml` (ඔබගේ පැකේජ නම අනුව මෙය වෙනස් විය හැක) ගොනුව මත දකුණු-ක්ලික් කර, `Open in Scene Builder` තෝරන්න.</li>
+        <li>Scene Builder හි වම්පස `Controls` පැනලයෙන්, පහත උපාංග (components) එකින් එක මැද ඇති ප්‍රධාන අවකාශයට ඇදගෙන එන්න (drag and drop):
+            <ul>
+                <li>මාතෘකාවක් සඳහා `Label` එකක්. එහි `Text` property එක "BMI Calculator" ලෙස වෙනස් කරන්න.</li>
+                <li>බර ඇතුළත් කිරීමට `Label` එකක් ("Weight (kg):") සහ ඊට ඉදිරියෙන් `TextField` එකක්.</li>
+                <li>උස ඇතුළත් කිරීමට `Label` එකක් ("Height (cm):") සහ ඊට ඉදිරියෙන් `TextField` එකක්.</li>
+                <li>ගණනය කිරීමට `Button` එකක්. එහි `Text` property එක "Calculate BMI" ලෙස වෙනස් කරන්න.</li>
+                <li>ප්‍රතිඵලය පෙන්වීමට තවත් `Label` එකක්. මුලදී එහි `Text` property එක හිස්ව තබන්න.</li>
+            </ul>
+        </li>
+        <li>මෙම සියලුම උපාංග පිළිවෙලට තැබීමට, ඒවා සියල්ලම තෝරා, `VBox` වැනි layout container එකක් තුළට දමන්න. VBox මගින් උපාංග සිරස් අතට (vertically) පිළිවෙලට සකස් කරයි.</li>
+    </ol>
+    
+    <h3>2.3 UI එක කේතය සමඟ සම්බන්ධ කිරීම (`fx:id`)</h3>
+    <p>අපගේ Java කේතයට මෙම UI උපාංග පාලනය කිරීමට නම්, අප ඒවාට අනන්‍ය නම් (IDs) ලබා දිය යුතුය.</p>
+    <ol>
+        <li>Scene Builder හි, බර ඇතුළත් කරන `TextField` එක තෝරන්න.</li>
+        <li>දකුණු පස ඇති `Code` පැනලයට ගොස්, `fx:id` කොටුවේ `weightField` ලෙස ටයිප් කර <span class="key-shortcut">Enter</span> ඔබන්න.</li>
+        <li>ඒ ආකාරයටම, උස ඇතුළත් කරන `TextField` එකට `heightField`, `Button` එකට `calculateButton`, සහ ප්‍රතිඵලය පෙන්වන `Label` එකට `resultLabel` ලෙස `fx:id` ලබා දෙන්න.</li>
+        <li>ප්‍රධාන VBox container එක තෝරා, එහි `Controller` class එක ලෙස, IntelliJ මගින් සාදන ලද controller පන්තිය (උදා: `com.example.bmicalculator.HelloController`) ලබා දෙන්න.</li>
+        <li>ගොනුව Save කරන්න (<span class="key-shortcut">Ctrl</span>+<span class="key-shortcut">S</span>).</li>
+    </ol>
+    
+    <hr>
+    
+    <h2>3 වන කොටස: තර්කනය ලිවීම - The Java Controller 🧠</h2>
+    <p>දැන් අපි පරිශීලකයා බර සහ උස ඇතුළත් කර බොත්තම එබූ විට, BMI අගය ගණනය කර පෙන්වන Java කේතය ලියමු.</p>
+    
+    <h3>3.1 FXML උපාංග Controller එකට සම්බන්ධ කිරීම</h3>
+    <p>ඔබගේ IntelliJ IDEA ව්‍යාපෘතියේ, `HelloController.java` ගොනුව විවෘත කරන්න. FXML හි අප ලබා දුන් `fx:id` වලට අදාළව, Controller පන්තිය තුළ ක්ෂේත්‍ර (fields) නිර්මාණය කළ යුතුය.</p>
+    <pre><code>package com.example.bmicalculator;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Button;
+
+public class HelloController {
+    @FXML
+    private TextField weightField;
+
+    @FXML
+    private TextField heightField;
+
+    @FXML
+    private Button calculateButton;
+
+    @FXML
+    private Label resultLabel;
+}
+</code></pre>
+    <p>මෙහි `@FXML` annotation එක මගින්, මෙම Java ක්ෂේත්‍රය, FXML ගොනුවේ ඇති අදාළ `fx:id` එක සමඟ සම්බන්ධ වන බව JavaFX හට දන්වයි.</p>
+
+    <h3>3.2 බොත්තම එබූ විට ක්‍රියාත්මක වන Method එක සෑදීම</h3>
+    <p>Scene Builder වෙත නැවත ගොස්, `Button` එක තෝරන්න. `Code` පැනලයේ, `On Action` කොටුවේ, method එකක් සඳහා නමක් (උදා: `calculateBMI`) ටයිප් කර <span class="key-shortcut">Enter</span> ඔබන්න. ඉන්පසු, `HelloController.java` ගොනුවේ, එම නමින් method එකක් නිර්මාණය කරමු.</p>
+    <pre><code>public class HelloController {
+    // ... আগের fields ...
+
+    @FXML
+    protected void calculateBMI() {
+        // ගණනය කිරීමේ තර්කනය මෙතනට එයි
+    }
+}
+</code></pre>
+    
+    <h3>3.3 BMI ගණනය කිරීමේ තර්කනය</h3>
+    <p>දැන් අපි `calculateBMI` method එක සම්පූර්ණ කරමු.</p>
+    <pre><code>@FXML
+protected void calculateBMI() {
+    try {
+        // 1. TextField වලින් string අගයන් ලබා ගැනීම
+        String weightStr = weightField.getText();
+        String heightStr = heightField.getText();
+
+        // 2. String අගයන් double (දශම සංඛ්‍යා) බවට පරිවර්තනය කිරීම
+        double weight = Double.parseDouble(weightStr);
+        double heightInCm = Double.parseDouble(heightStr);
+
+        // 3. උස cm සිට m වලට හැරවීම
+        double heightInM = heightInCm / 100.0;
+        
+        // 4. BMI අගය ගණනය කිරීම (Formula: weight / (height * height))
+        double bmi = weight / (heightInM * heightInM);
+        
+        // 5. ප්‍රතිඵලය දශමස්ථාන දෙකකට සීමා කිරීම
+        String formattedBmi = String.format("%.2f", bmi);
+        
+        // 6. ප්‍රතිඵලය සහ වර්ගීකරණය resultLabel එකේ පෙන්වීම
+        String category = getBmiCategory(bmi);
+        resultLabel.setText("Your BMI is: " + formattedBmi + "\nCategory: " + category);
+
+    } catch (NumberFormatException e) {
+        // පරිශීලකයා සංඛ්‍යා නොවන දෙයක් ඇතුළත් කළහොත්...
+        resultLabel.setText("Please enter valid numbers for weight and height.");
+    }
+}
+
+// BMI වර්ගීකරණය ලබා දෙන සහායක method එකක්
+private String getBmiCategory(double bmi) {
+    if (bmi < 18.5) {
+        return "Underweight";
+    } else if (bmi < 24.9) {
+        return "Normal weight";
+    } else if (bmi < 29.9) {
+        return "Overweight";
+    } else {
+        return "Obesity";
+    }
+}
+</code></pre>
+    <p>මෙහිදී `try-catch` block එකක් භාවිතා කර ඇත්තේ, පරිශීලකයා අකුරු වැනි සංඛ්‍යා නොවන දෙයක් ඇතුළත් කළහොත්, වැඩසටහන බිඳ නොවැටී (crash), දෝෂ පණිවිඩයක් පෙන්වීමටය. මෙය ශක්තිමත් (robust) යෙදුම් නිර්මාණය කිරීමේදී ඉතා වැදගත් වේ.</p>
+    
+    <hr>
+    
+    <h2>4 වන කොටස: යෙදුම ක්‍රියාත්මක කිරීම (Running the Application) ▶️</h2>
+    <p>දැන් සියල්ල සූදානම්! IntelliJ IDEA හි ඉහළ දකුණු කෙළවරේ ඇති කොළ පැහැති "Run" බොත්තම (▶) ක්ලික් කරන්න. ඔබගේ BMI Calculator යෙදුම නව කවුළුවකින් විවෘත වනු ඇත. විවිධ බර සහ උස අගයන් ඇතුළත් කර, "Calculate BMI" බොත්තම ඔබා එය නිවැරදිව ක්‍රියා කරන්නේදැයි පරීක්ෂා කරන්න.</p>
+    
+
+    <hr>
+    
+    <h2>සාරාංශය සහ මීළඟ පියවර ✨</h2>
+    <p>සුබ පැතුම්! ඔබ Java සහ JavaFX භාවිතා කර, ඔබගේ පළමු, සම්පූර්ණ, cross-platform desktop යෙදුම සාර්ථකව නිර්මාණය කළා. මෙම ක්‍රියාවලියේදී, ඔබ ඉතා වැදගත් සංකල්ප රැසක් ප්‍රායෝගිකව අත්විඳා ඇත.</p>
+    <ul>
+        <li>JDK සහ IntelliJ IDEA වැනි Java සංවර්ධන පරිසරයක් සකසා ගන්නා ආකාරය.</li>
+        <li>FXML සහ Scene Builder භාවිතා කර, යෙදුමේ තර්කනයෙන් වෙන්ව, දෘශ්‍යමය වශයෙන් අතුරුමුහුණතක් නිර්මාණය කරන ආකාරය.</li>
+        <li>`@FXML` annotation එක භාවිතා කර, UI උපාංග Java Controller පන්තියකට සම්බන්ධ කරන ආකාරය.</li>
+        <li>බොත්තමක් එබීම වැනි පරිශීලක ක්‍රියාකාරකමකට (event) ප්‍රතිචාර දක්වන කේතයක් ලියන ආකාරය.</li>
+        <li>පරිශීලක ආදානයන් ලබාගෙන, ගණනය කිරීම් සිදු කර, ප්‍රතිඵලය නැවත UI එකේ පෙන්වන ආකාරය.</li>
+    </ul>
+    <p>මෙය desktop යෙදුම් නිර්මාණ ලෝකයේ ඔබ තැබූ පළමු පියවරයි. ඔබට මෙම යෙදුම තවදුරටත් දියුණු කළ හැක: CSS භාවිතයෙන් යෙදුම අලංකාර කිරීම, විවිධ මිනුම් ඒකක (pounds, inches) සඳහා සහාය එක් කිරීම, හෝ ප්‍රතිඵල ඉතිහාසයක් (history) සටහන් කර තබා ගැනීම වැනි දේ අත්හදා බලන්න.</p>
+    <p><strong>ඊළඟට කුමක්ද?</strong> Desktop යෙදුම් වලින් නැවත වෙබ් ලෝකයට පිවිසෙමින්, අපගේ මීළඟ නිබන්ධනයෙන්, PHP භාෂාව සහ MySQL දත්ත සමුදාය භාවිතා කර, දත්ත සමුදායක දත්ත ඇතුළත් කරන, වෙනස් කරන, සහ මකා දමන (CRUD) සරල වෙබ් යෙදුමක් ගොඩනගන ආකාරය ඉගෙන ගනිමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

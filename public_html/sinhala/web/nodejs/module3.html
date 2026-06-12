@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Understanding npm & Project Setup</title>
+    <meta name="description" content="Learn how to set up a Node.js project using npm. This Sinhala guide covers npm init, installing dependencies, and using scripts in package.json.">
+    <meta name="keywords" content="npm, node.js, package.json, npm init, npm install, sinhala, backend course">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            color: #c7254e;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 3: Understanding npm & Project Setup</h2>
+        <hr>
+
+        <h3>1. npm (Node Package Manager) යනු කුමක්ද? 📦</h3>
+
+        <p>ඔබ Node.js install කරන විට, ඒ සමඟම **npm** නමැති ඉතා වැදගත් මෙවලමක්ද install වන බව අපි පෙර පාඩමේදී ඉගෙන ගත්තා. **npm** යනු ලොව විශාලතම මෘදුකාංග ලේඛනාගාරයයි (software registry). සරලවම කිවහොත්, එය JavaScript වැඩසටහන්කරුවන් විසින් ලියන ලද, නැවත නැවතත් භාවිතා කළ හැකි කේත කොටස් (code packages) මිලියන ගණනක් අඩංගු දැවැන්ත පුස්තකාලයක් වැනිය.</p>
+        
+        <p>උදාහරණයක් ලෙස, ඔබට ඔබේ application එකේදී তারিখ සහ වෙලාවන් සමඟ වැඩ කිරීමට අවශ්‍ය නම්, ඒ සඳහා මුල සිට code ලියනවා වෙනුවට, ඒ සඳහාම නිර්මාණය කරන ලද <code class="highlight">moment.js</code> හෝ <code class="highlight">date-fns</code> වැනි package එකක් npm හරහා install කරගත හැකිය. මෙය අපගේ කාලය ඉතිරි කරන අතර, වඩාත් ස්ථාවර සහ පරීක්ෂා කරන ලද කේත භාවිතා කිරීමට අවස්ථාව ලබා දේ.</p>
+
+        <h4>npm හි ප්‍රධාන කොටස් දෙකකි:</h4>
+        <ol>
+            <li>**The Command-Line Interface (CLI):** අපේ terminal එකේ <code class="highlight">npm</code> command එක භාවිතයෙන් packages install කිරීමට, update කිරීමට සහ කළමනාකරණය කිරීමට භාවිතා කරන මෙවලම.</li>
+            <li>**The npm Registry:** packages මිලියන ගණනක් ගබඩා කර ඇති online database එක (<a href="https://www.npmjs.com/" target="_blank">npmjs.com</a>).</li>
+        </ol>
+
+        <hr>
+        
+        <h3>2. Node.js Project එකක් ආරම්භ කිරීම (`npm init`)</h3>
+        <p>අපි Node.js project එකක් ආරම්භ කරන විට, එහි තොරතුරු සහ ඊට අදාළ packages කළමනාකරණය කිරීමට <code class="highlight">package.json</code> නමින් file එකක් සාදාගත යුතුය. මෙම file එක project එකේ හඳුනාගැනීමේ පත (ID card) වැනිය. එය <code class="highlight">npm init</code> command එක මගින් ඉතා පහසුවෙන් සාදාගත හැක.</p>
+
+        <h4>පියවරෙන් පියවර උපදෙස්:</h4>
+        <ol>
+            <li>පළමුව, ඔබේ project එක සඳහා අලුත් folder එකක් සාදාගන්න. (උදා: `my-project`).</li>
+            <li>Terminal එක open කර, එම folder එකට පිවිසෙන්න: <pre><code>cd path/to/my-project</code></pre></li>
+            <li>දැන්, පහත command එක run කරන්න:</li>
+        </ol>
+        <pre><code>npm init</code></pre>
+
+        <p>මෙම command එක run කළ පසු, npm ඔබෙන් project එක පිළිබඳ ප්‍රශ්න කිහිපයක් අසනු ඇත. ඔබට enter යතුර එබීමෙන් default අගයන් භාරගත හැකිය, නැතහොත් ඔබේම අගයන් ඇතුළත් කළ හැකිය.</p>
+        
+        <ul>
+            <li><strong>package name:</strong> (my-project) - project එකේ නම.</li>
+            <li><strong>version:</strong> (1.0.0) - project එකේ version එක.</li>
+            <li><strong>description:</strong> - project එක පිළිබඳ කෙටි විස්තරයක්.</li>
+            <li><strong>entry point:</strong> (index.js) - project එකේ ප්‍රධාන file එක.</li>
+            <li><strong>test command:</strong> - testing සඳහා run කළ යුතු command එක.</li>
+            <li><strong>git repository:</strong> - project එකේ git repository link එක.</li>
+            <li><strong>keywords:</strong> - project එක හඳුනාගැනීමට අදාළ වචන.</li>
+            <li><strong>author:</strong> - නිර්මාතෘගේ නම.</li>
+            <li><strong>license:</strong> (ISC) - බලපත්‍රය.</li>
+        </ul>
+        <p>සියලු ප්‍රශ්න වලට පිළිතුරු දුන් පසු, npm විසින් ඔබ ලබාදුන් තොරතුරු ඇතුළත් <code class="highlight">package.json</code> file එකක් සාදනු ඇත.</p>
+
+        <h4>නිමවූ `package.json` File එක:</h4>
+        <pre><code>
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "description": "A simple Node.js project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Your Name",
+  "license": "ISC"
+}
+        </code></pre>
+        <p>💡 **ඉක්මන් ක්‍රමය:** ඔබෙන් කිසිදු ප්‍රශ්නයක් නොඅසා, default අගයන් සමඟ <code class="highlight">package.json</code> file එකක් සෑදීමට <code class="highlight">npm init -y</code> command එක භාවිතා කළ හැක.</p>
+
+        <hr>
+
+        <h3>3. Dependencies Install කිරීම (`npm install`)</h3>
+        <p>Dependencies යනු අපේ project එකට අවශ්‍ය වන බාහිර packages වේ. මේවා ප්‍රධාන වර්ග දෙකකි.</p>
+        
+        <ul>
+            <li><strong>Dependencies:</strong> Application එක ක්‍රියාත්මක වීමට අත්‍යවශ්‍ය packages. (උදා: Express.js).</li>
+            <li><strong>Dev Dependencies (Development Dependencies):</strong> Development කිරීමේදී පමණක් අවශ්‍ය වන packages. Application එක run වීමට මේවා අවශ්‍ය නැත. (උදා: `nodemon` - code එකේ වෙනසක් වූ සැණින් server එක auto-restart කරන package එකකි).</li>
+        </ul>
+
+        <h4>Package එකක් Install කිරීම:</h4>
+        <p>අපි උදාහරණයක් ලෙස, array, numbers, objects, strings සමඟ වැඩ කිරීම පහසු කරන ඉතා ජනප්‍රිය package එකක් වන <code class="highlight">lodash</code> install කර බලමු.</p>
+        <pre><code>npm install lodash</code></pre>
+        <p>නැතහොත් කෙටියෙන්:</p>
+        <pre><code>npm i lodash</code></pre>
+
+        <p>මෙම command එක run කළ පසු, දේවල් දෙකක් සිදු වේ:</p>
+        <ol>
+            <li><code class="highlight">node_modules</code> නමින් folder එකක් සෑදී, එහි `lodash` package එක සහ ඊට අදාළ අනෙකුත් packages download වේ.</li>
+            <li><code class="highlight">package.json</code> file එක update වී, `dependencies` යටතේ `lodash` සහ එහි version එක ඇතුළත් වේ.</li>
+            <li><code class="highlight">package-lock.json</code> නමින් file එකක් සෑදේ. මෙම file එක මගින් install කරන ලද සෑම package එකකම නිශ්චිත version එක සහ ඒවායේ dependencies පිළිබඳව සටහනක් තබා ගනී.これにより, වෙනත් අයෙක් ඔබේ project එක install කරන විට, ඔවුන්ටද ඔබ භාවිතා කළේම version එක ලැබෙන බවට සහතික වේ.</li>
+        </ol>
+
+        <h4>Dev Dependency එකක් Install කිරීම:</h4>
+        <p>Development සඳහා පමණක් අවශ්‍ය <code class="highlight">nodemon</code> වැනි package එකක් install කිරීමට <code class="highlight">--save-dev</code> හෝ <code class="highlight">-D</code> flag එක භාවිතා කළ යුතුය.</p>
+        <pre><code>npm install nodemon --save-dev</code></pre>
+        <p>නැතහොත් කෙටියෙන්:</p>
+        <pre><code>npm i nodemon -D</code></pre>
+        <p>මෙමගින් `nodemon` package එක `package.json` file එකේ `devDependencies` යටතේ ලැයිස්තුගත වේ.</p>
+        
+        <hr>
+
+        <h3>4. `package.json` හි Scripts භාවිතය</h3>
+        <p>නිතර භාවිතා කරන commands, scripts ලෙස <code class="highlight">package.json</code> file එකේ ඇතුළත් කර, ඒවා කෙටි නම් වලින් run කිරීමට අපට හැකිය. මෙය project එක කළමනාකරණය ඉතා පහසු කරයි.</p>
+
+        <p>අපි අපේ `package.json` file එකේ `scripts` කොටස මෙසේ වෙනස් කරමු:</p>
+        <pre><code>
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+}
+        </code></pre>
+        <p>මෙහිදී:</p>
+        <ul>
+            <li><code class="highlight">start</code>: `node index.js` command එක run කර, application එක production mode එකෙන් start කරයි.</li>
+            <li><code class="highlight">dev</code>: `nodemon index.js` command එක run කර, development mode එකෙන් start කරයි. `index.js` file එකේ යම් වෙනසක් save කළ සැණින් server එක auto-restart වේ.</li>
+        </ul>
+
+        <h4>Scripts Run කිරීම:</h4>
+        <p>`start` script එක run කිරීමට:</p>
+        <pre><code>npm start</code></pre>
+        
+        <p>වෙනත් ඕනෑම script එකක් (උදා: `dev`) run කිරීමට `run` යන වචනය යෙදිය යුතුය:</p>
+        <pre><code>npm run dev</code></pre>
+
+        <p>මෙමගින්, දිගු command මතක තබා ගැනීමකින් තොරව, සරල command එකකින් අපේ application එකේ විවිධ කාර්යයන් සිදු කරගත හැක.</p>
+
+        <hr>
+
+        <a href="module2.html" class="btn btn-primary mt-4">Go Back to Module 2</a>
+        <a href="module4.html" class="btn btn-success mt-4">Go to Module 4</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

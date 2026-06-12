@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 1 – හැඳින්වීම සහ පිහිටුවීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 1</h1>
+            <p class="lead">හැඳින්වීම සහ මෘදුකාංග පරිසරය පිහිටුවීම</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>මෘදුකාංග පරිසරය (Development Environment) සූදානම් කර, ව්‍යාපෘතියේ මූලික කරුණු සහ PHP, MySQL සම්බන්ධතාවය පිළිබඳව පැහැදිලි අවබෝධයක් ලබා ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> XAMPP ස්ථාපනය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>අපගේ සුපිරි වෙළඳසැල් පද්ධතිය දේශීයව (locally) ක්‍රියාත්මක කිරීමට අපට වෙබ් සර්වර් එකක්, PHP, සහ MySQL දත්ත සමුදායක් අවශ්‍ය වේ. XAMPP මගින් මේ සියල්ලම එකම පැකේජයක් ලෙස අපට ලබා දේ.</p>
+                <ul>
+                    <li><strong>A</strong>pache - වෙබ් සර්වර් එක.</li>
+                    <li><strong>M</strong>ariaDB (MySQL) - දත්ත සමුදාය.</li>
+                    <li><strong>P</strong>HP - ක්‍රමලේඛන භාෂාව (Programming Language).</li>
+                    <li><strong>P</strong>erl - තවත් ක්‍රමලේඛන භාෂාවක්.</li>
+                </ul>
+                <a href="https://www.apachefriends.org/index.html" target="_blank" class="btn btn-success">XAMPP බාගත කරන්න</a>
+                <p class="mt-2">බාගත කරගත් පසු, එය සාමාන්‍ය මෘදුකාංගයක් මෙන් ස්ථාපනය කර, XAMPP Control Panel එක විවෘත කර <strong>Apache</strong> සහ <strong>MySQL</strong> මොඩියුල Start කරන්න.</p>
+                 
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> ව්‍යාපෘති ෆෝල්ඩර ව්‍යුහය</h5>
+            </div>
+            <div class="card-body">
+                <p>හොඳ ෆෝල්ඩර ව්‍යුහයක් පවත්වා ගැනීමෙන් ව්‍යාපෘතිය කළමනාකරණය පහසු වේ. ඔබගේ XAMPP ස්ථාපනය කර ඇති ෆෝල්ඩරය තුළ `htdocs` නමින් ෆෝල්ඩරයක් ඇත. එහි `supermarket` නමින් නව ෆෝල්ඩරයක් සාදන්න. අපගේ සියලුම ගොනු (files) තැන්පත් කරන්නේ මෙම ෆෝල්ඩරය තුළය.</p>
+                <div class="code-block">
+supermarket/
+├── css/                 (Bootstrap වැනි CSS ගොනු සඳහා)
+├── js/                  (JavaScript ගොනු සඳහා)
+├── images/              (පින්තූර සඳහා)
+├── includes/            (Database connection වැනි පොදු ගොනු සඳහා)
+└── index.php            (ප්‍රධාන ගොනුව)
+                </div>
+            </div>
+        </div>
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">3</span> PHP මූලික කරුණු</h5>
+            </div>
+            <div class="card-body">
+                <p>PHP යනු සර්වර්-පැත්තේ (server-side) ක්‍රියාත්මක වන භාෂාවකි. PHP කේත `&lt;?php ... ?&gt;` ටැග් අතර ලියනු ලැබේ.</p>
+                <h6>විචල්‍ය (Variables)</h6>
+                <p>PHP හි විචල්‍ය ඩොලර් ($) සලකුණෙන් ආරම්භ වේ.</p>
+                <div class="code-block">
+&lt;?php
+    $supermarket_name = "Gemini Super";
+    $year = 2025;
+    echo "Welcome to " . $supermarket_name . "!";
+?&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: "Hello Supermarket"</h4>
+            <p>දැන් අපි අපගේ පළමු PHP පිටුව සාදා එය දත්ත සමුදායට (database) සම්බන්ධ කරමු.</p>
+            
+            <p><strong>පියවර 1: දත්ත සමුදාය සෑදීම</strong></p>
+            <p>වෙබ් බ්‍රව්සරයේ `http://localhost/phpmyadmin` වෙත පිවිස `supermarket_db` නමින් නව දත්ත සමුදායක් සාදන්න.</p>
+             
+
+            <p><strong>පියවර 2: දත්ත සමුදා සම්බන්ධතා ගොනුව (`db_connect.php`) සෑදීම</strong></p>
+            <p>`supermarket/includes/` ෆෝල්ඩරය තුළ `db_connect.php` නමින් ගොනුවක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+&lt;?php
+// Database credentials
+$servername = "localhost";
+$username = "root"; // XAMPP හි default username
+$password = "";     // XAMPP හි default password
+$dbname = "supermarket_db";
+
+// Create connection
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+
+// Check connection
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+?&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: ප්‍රධාන පිටුව (`index.php`) සෑදීම</strong></p>
+            <p>`supermarket` ෆෝල්ඩරය තුළ `index.php` ගොනුව සාදා පහත කේතය ඇතුළත් කරන්න. මෙමගින් අප සෑදූ සම්බන්ධතා ගොනුව include කර, සම්බන්ධතාවය සාර්ථකදැයි පරීක්ෂා කරයි.</p>
+            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Hello Supermarket&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h1&gt;Hello Supermarket!&lt;/h1&gt;
+        &lt;?php
+            // Include the database connection file
+            include 'includes/db_connect.php';
+
+            // Check if the connection variable is set and not null
+            if ($conn) {
+                echo '&lt;div class="alert alert-success"&gt;Database connection successful!&lt;/div&gt;';
+                // Close the connection
+                mysqli_close($conn);
+            } else {
+                echo '&lt;div class="alert alert-danger"&gt;Failed to connect to the database.&lt;/div&gt;';
+            }
+        ?&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            <p class="mt-3">දැන්, ඔබගේ වෙබ් බ්‍රව්සරයේ `http://localhost/supermarket/` වෙත පිවිසෙන්න. "Database connection successful!" ලෙස පණිවිඩයක් දිස්වන්නේ නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="index.html" class="btn btn-secondary">‹‹ ප්‍රධාන පිටුවට යන්න</a>
+            <a href="module2.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 2) ››</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

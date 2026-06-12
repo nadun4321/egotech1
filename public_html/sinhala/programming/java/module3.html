@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Java පාඨමාලාවේ 3 වන කොටස. Arithmetic, Assignment, Comparison, සහ Logical Operators (ක්‍රියාකරුවන්) භාවිතයෙන් ගණනය කිරීම් සහ තීරණ ගන්නා ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Java Operators Sinhala, arithmetic operators, comparison operators, logical operators, learn Java, ego-techworld">
+    <title>Module 3: Operators - Java Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header {
+            background: linear-gradient(to right, #5382a1, #e86f00);
+            color: white;
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-java"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #5382a1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 3 – Operators</h1>
+            <p class="mb-0">ක්‍රියාකරුවන්</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Operators යනු කුමක්ද?</h2>
+                <p>Operators යනු variables සහ අගයන් මත විවිධ මෙහෙයුම් (operations) සිදු කිරීමට භාවිතා කරන විශේෂ සංකේත වේ. උදාහරණයක් ලෙස, <code>+</code> operator එක අංක දෙකක් එකතු කිරීමට භාවිතා කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. ප්‍රධාන Operator වර්ග</h2>
+                <p>Java හි Operator වර්ග කිහිපයක් ඇත. අපි බහුලවම භාවිතා වන වර්ග කිහිපයක් දෙස බලමු.</p>
+                <ul>
+                    <li><strong>Arithmetic Operators:</strong> ගණිතමය ගණනය කිරීම් සඳහා යොදා ගනී. (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>)</li>
+                    <li><strong>Assignment Operators:</strong> Variables වලට අගයන් පැවරීමට යොදා ගනී. (<code>=</code>, <code>+=</code>, <code>-=</code>, etc.)</li>
+                    <li><strong>Comparison Operators:</strong> අගයන් දෙකක් සංසන්දනය කර <code>true</code> හෝ <code>false</code> ලෙස ප්‍රතිඵල ලබා දේ. (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>)</li>
+                    <li><strong>Logical Operators:</strong> කොන්දේසි සහිත ප්‍රකාශන (conditional statements) එකට සම්බන්ධ කිරීමට යොදා ගනී. (<code>&&</code>, <code>||</code>, <code>!</code>)</li>
+                </ul>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. Arithmetic Operators (ගණිතමය ක්‍රියාකරුවන්)</h5><p>සරල ගණිත කර්ම කිහිපයක් සිදු කර බලමු.</p><pre><code class="language-java">public class Example1 {
+    public static void main(String[] args) {
+        int x = 15;
+        int y = 4;
+        System.out.println("x + y = " + (x + y)); // එකතු කිරීම
+        System.out.println("x - y = " + (x - y)); // අඩු කිරීම
+        System.out.println("x * y = " + (x * y)); // ගුණ කිරීම
+        System.out.println("x / y = " + (x / y)); // පූර්ණ සංඛ්‍යා බෙදීම
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>x + y = 19</code><br><code>x - y = 11</code><br><code>x * y = 60</code><br><code>x / y = 3</code> (int බෙදීමේදී දශම කොටස නොසලකා හරී)</div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Modulus Operator (%)</h5><p><code>%</code> operator එක මගින් එක් අංකයක් අනෙකකින් බෙදූ විට ලැබෙන ඉතිරිය (remainder) ලබා දෙයි.</p><pre><code class="language-java">public class Example2 {
+    public static void main(String[] args) {
+        int number = 17;
+        int remainder = number % 2;
+        System.out.println("Remainder when 17 is divided by 2 is: " + remainder);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Remainder when 17 is divided by 2 is: 1</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Assignment Operators (පැවරුම් ක්‍රියාකරුවන්)</h5><p><code>+=</code> වැනි operators මගින් variable එකක අගය යාවත්කාලීන කිරීම කෙටි කර ගත හැක.</p><pre><code class="language-java">public class Example3 {
+    public static void main(String[] args) {
+        int score = 100;
+        score += 50; // This is same as: score = score + 50;
+        System.out.println("New score is: " + score);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>New score is: 150</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Comparison Operator: Equal (==)</h5><p>අංක දෙකක් සමාන දැයි පරීක්ෂා කිරීමට <code>==</code> භාවිතා කරයි.</p><pre><code class="language-java">public class Example4 {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 10;
+        boolean areEqual = (a == b);
+        System.out.println("Are a and b equal? " + areEqual);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Are a and b equal? true</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Comparison Operator: Greater Than (&gt;)</h5><p>එක් අගයක් අනෙකට වඩා වැඩි දැයි පරීක්ෂා කරමු.</p><pre><code class="language-java">public class Example5 {
+    public static void main(String[] args) {
+        int userAge = 20;
+        int votingAge = 18;
+        if (userAge >= votingAge) {
+            System.out.println("Eligible to vote.");
+        } else {
+            System.out.println("Not eligible to vote.");
+        }
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Eligible to vote.</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. String සංසන්දනය (`.equals()`)</h5><p>Java වලදී Strings සංසන්දනය කිරීමට <code>==</code> වෙනුවට <code>.equals()</code> method එක භාවිතා කිරීම වඩාත් නිවැරදියි.</p><pre><code class="language-java">public class Example6 {
+    public static void main(String[] args) {
+        String password = "Java123";
+        String userInput = "Java123";
+        if (userInput.equals(password)) {
+            System.out.println("Login successful.");
+        } else {
+            System.out.println("Incorrect password.");
+        }
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Login successful.</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Logical Operator: AND (`&&`)</h5><p><code>&&</code> operator එක මගින් කොන්දේසි දෙකම සත්‍ය (true) නම් පමණක් සමස්ත ප්‍රකාශනයම true වේ.</p><pre><code class="language-java">public class Example7 {
+    public static void main(String[] args) {
+        int age = 25;
+        boolean hasLicense = true;
+        if (age >= 18 && hasLicense) {
+            System.out.println("You are allowed to drive.");
+        } else {
+            System.out.println("You are not allowed to drive.");
+        }
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You are allowed to drive.</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Logical Operator: OR (`||`)</h5><p><code>||</code> operator එක මගින් කොන්දේසි දෙකෙන් එකක් හෝ සත්‍ය (true) නම් සමස්ත ප්‍රකාශනයම true වේ.</p><pre><code class="language-java">public class Example8 {
+    public static void main(String[] args) {
+        boolean isWeekend = true;
+        boolean isHoliday = false;
+        if (isWeekend || isHoliday) {
+            System.out.println("You don't have to go to work today!");
+        } else {
+            System.out.println("Time to go to work.");
+        }
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You don't have to go to work today!</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Logical Operator: NOT (`!`)</h5><p><code>!</code> operator එක මගින් boolean අගයක ප්‍රතිඵලය අනෙක් අතට හරවයි (true නම් false, false නම් true).</p><pre><code class="language-java">public class Example9 {
+    public static void main(String[] args) {
+        boolean isLoggedIn = false;
+        if (!isLoggedIn) {
+            System.out.println("Please log in to continue.");
+        }
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Please log in to continue.</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Increment Operator (`++`)</h5><p>Variable එකක අගය 1කින් වැඩි කිරීමට `++` භාවිතා කරයි.</p><pre><code class="language-java">public class Example10 {
+    public static void main(String[] args) {
+        int counter = 0;
+        counter++; // counter is now 1
+        counter++; // counter is now 2
+        System.out.println("The counter is: " + counter);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The counter is: 2</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ කොටස: Control Flow →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

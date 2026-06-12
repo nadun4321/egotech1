@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 2.2: ලූප - Python පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .output-block {
+            background-color: #e9ecef;
+            color: #000000;
+            padding: 1rem;
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Python පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-primary">2. පාලන ව්‍යුහ (Control Structures)</h1>
+                <h2 class="card-subtitle mb-4 text-muted">පාඩම 2.2: ලූප (Loops)</h2>
+
+                <p>ලූපයක් යනු යම් කේත කොටසක් නැවත නැවතත් ක්‍රියාත්මක කිරීමට යොදාගන්නා ක්‍රමයකි. කේතය නැවත නැවත ලිවීම වෙනුවට, අපට එය ලූපයක් තුළට දමා අවශ්‍ය වාර ගණනක් ක්‍රියාත්මක කළ හැක.</p>
+
+                <h3 class="mt-5 text-primary">for ලූපය (for Loop)</h3>
+                <p><code>for</code> ලූපය ප්‍රධාන වශයෙන් යම් අනුපිළිවෙලක් (sequence) හරහා ගමන් කිරීමට භාවිතා කරයි. මෙම අනුපිළිවෙල ලැයිස්තුවක් (list), ටපල් එකක් (tuple), හෝ ස්ට්‍රින්ග් එකක් (string) විය හැක.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <div class="code-block">
+                    <pre><code>for item in sequence:
+    # sequence එකේ ඇති සෑම item එකක් සඳහාම මෙම කේතය ක්‍රියාත්මක වේ</code></pre>
+                </div>
+
+                <h4>උදාහරණය 1: ලැයිස්තුවක් හරහා ගමන් කිරීම</h4>
+                <div class="code-block">
+                    <pre><code>names = ["කමල්", "නිමලා", "සුනිල්", "සෝමා"]
+for name in names:
+    print(f"ආයුබෝවන්, {name}!")</code></pre>
+                </div>
+                <p><strong>ප්‍රතිඵලය:</strong></p>
+                <div class="output-block">
+                    <pre><code>ආයුබෝවන්, කමල්!
+ආයුබෝවන්, නිමලා!
+ආයුබෝවන්, සුනිල්!
+ආයුබෝවන්, සෝමා!</code></pre>
+                </div>
+
+                <h4>range() ශ්‍රිතය සමඟ for ලූපය</h4>
+                <p>සමහර විට අපට නිශ්චිත වාර ගණනක් ලූපයක් ක්‍රියාත්මක කිරීමට අවශ්‍ය වේ. ඒ සඳහා <code>range()</code> ශ්‍රිතය ඉතා ප්‍රයෝජනවත් වේ.</p>
+                <div class="code-block">
+                    <pre><code>for number in range(5):
+    print(f"මෙය {number + 1} වන වාරයයි.")</code></pre>
+                </div>
+                <p><strong>ප්‍රතිඵලය:</strong></p>
+                <div class="output-block">
+                    <pre><code>මෙය 1 වන වාරයයි.
+මෙය 2 වන වාරයයි.
+මෙය 3 වන වාරයයි.
+මෙය 4 වන වාරයයි.
+මෙය 5 වන වාරයයි.</code></pre>
+                </div>
+
+                <hr class="my-5">
+
+                <h3 class="mt-5 text-primary">while ලූපය (while Loop)</h3>
+                <p><code>for</code> ලූප මෙන් නොව, <code>while</code> ලූපයක් යම් කොන්දේසියක් සත්‍ය (<code>True</code>) ව පවතින තාක් කල් ක්‍රියාත්මක වේ.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <div class="code-block">
+                    <pre><code>while condition:
+    # condition එක True වන තාක් කල් මෙම කේතය ක්‍රියාත්මක වේ</code></pre>
+                </div>
+                <p><strong>අවවාදයයි:</strong> <code>while</code> ලූපයේ කොන්දේසිය කිසිවිටෙක <code>False</code> නොවන්නේ නම්, එය අනන්ත ලූපයක් (infinite loop) බවට පත්වී වැඩසටහන නතර නොවී ක්‍රියාත්මක වේ. එබැවින් ලූපය තුළ කොන්දේසිය වෙනස් වන ආකාරයක් සැකසීම වැදගත් වේ.</p>
+                <p><strong>උදාහරණය:</strong></p>
+                <div class="code-block">
+                    <pre><code>count = 1
+while count <= 5:
+    print(count)
+    count = count + 1
+print("ලූපය අවසන්.")</code></pre>
+                </div>
+                <p><strong>ප්‍රතිඵලය:</strong></p>
+                <div class="output-block">
+                    <pre><code>1
+2
+3
+4
+5
+ලූපය අවසන්.</code></pre>
+                </div>
+                <p>සුබ පැතුම්! ඔබ දැන් Python වල ප්‍රධාන පාලන ව්‍යුහ දෙකම (<code>if/else</code> සහ <code>for/while</code>) ඉගෙනගෙන අවසන්.</p>
+                
+                <div class="navigation-buttons">
+                    <a href="lesson2-1-conditional.html" class="btn btn-secondary">&larr; පෙර පාඩම</a>
+                    <a href="lesson3-1-lists.html" class="btn btn-primary">ඊළඟ පාඩම: දත්ත ව්‍යුහ (Lists) &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+      <div class="text-center p-3">
+        © 2025 Python පාඨමාලාව
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

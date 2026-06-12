@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Project: Notes API Backend</title>
+    <meta name="description" content="A complete project guide to building a secure Notes API with Node.js, Express, and MongoDB. This Sinhala tutorial covers everything from setup to implementation.">
+    <meta name="keywords" content="node.js project, express api, mongodb, jwt authentication, notes api, sinhala, fullstack">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c7254e;
+        }
+        .project-goal {
+            background-color: #eaf7ff;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 9: Project: Notes API Backend 🛠️</h2>
+        <hr>
+
+        <h3>1. Project Goal: අපි හදන්නේ මොකක්ද?</h3>
+        <div class="project-goal">
+            <p>මෙම project එකේ අරමුණ වන්නේ, පසුගිය modules වලින් අප ඉගෙන ගත් සියලුම දේ (Express, MongoDB, Mongoose, JWT Authentication, Error Handling, Validation) ප්‍රායෝගිකව යොදාගෙන, සම්පූර්ණ backend API එකක් මුල සිට ගොඩනැගීමයි.</p>
+            <p><strong>අප නිර්මාණය කරන Notes API එකේ ප්‍රධාන features:</strong></p>
+            <ul>
+                <li>පරිශීලකයින්ට register වීමට සහ login වීමට හැකියාව.</li>
+                <li>Login වූ පරිශීලකයින්ට පමණක් තමන්ගේ private notes සෑදීමට, බැලීමට, update කිරීමට සහ delete කිරීමට හැකියාව.</li>
+                <li>එක් පරිශීලකයෙකුට තවත් පරිශීලකයෙකුගේ notes බැලීමට නොහැකි වීම.</li>
+                <li>ආරක්ෂිත password hashing සහ JWT-based authentication.</li>
+                <li>ශක්තිමත් input validation සහ ක්‍රමවත් error handling.</li>
+            </ul>
+        </div>
+
+        <h3>2. Project Structure: Code එක සංවිධානය කිරීම</h3>
+        <p>හොඳ project එකකදී code එක ක්‍රමවත්ව සංවිධානය කිරීම ඉතා වැදගත් වේ. අපි පහත folder structure එක භාවිතා කරමු:</p>
+        <pre>
+/notes-api
+|-- /config
+|   |-- db.js             # Database connection logic
+|-- /middleware
+|   |-- auth.js           # JWT authentication middleware
+|   |-- errorHandler.js   # Custom error handler
+|-- /models
+|   |-- Note.js           # Note Mongoose model
+|   |-- User.js           # User Mongoose model
+|-- /routes
+|   |-- auth.js           # Authentication routes (register, login)
+|   |-- notes.js          # CRUD routes for notes
+|-- .env                  # Environment variables (DB URI, JWT Secret)
+|-- .gitignore            # Git ignore file
+|-- package.json
+|-- server.js             # Main server entry point
+        </pre>
+
+        <hr>
+
+        <h3>3. Project Setup: පියවරෙන් පියවර</h3>
+        
+        <h4>Step 1: Initialize Project and Install Dependencies</h4>
+        <p>Terminal එකේ පහත commands run කරන්න:</p>
+        <pre><code>
+mkdir notes-api
+cd notes-api
+npm init -y
+npm install express mongoose bcryptjs jsonwebtoken dotenv joi
+npm install --save-dev nodemon
+        </code></pre>
+        <p>ඔබේ <code class="inline">package.json</code> file එකේ, "scripts" කොටසට <code class="inline">"start": "node server.js"</code> සහ <code class="inline">"dev": "nodemon server.js"</code> ලෙස එකතු කරගන්න.</p>
+        
+        <h4>Step 2: Create Folder Structure</h4>
+        <p>ඉහත පෙන්වා ඇති පරිදි <code class="inline">config</code>, <code class="inline">middleware</code>, <code class="inline">models</code>, සහ <code class="inline">routes</code> folders සාදාගන්න.</p>
+
+        <h4>Step 3: Setup Environment Variables</h4>
+        <p>Project එකේ root එකේ <code class="inline">.env</code> නමින් file එකක් සාදා, ඔබේ MongoDB connection string එක සහ JWT secret key එක ඇතුළත් කරන්න.</p>
+        <p><strong><code class="inline">.env</code> file එක:</strong></p>
+        <pre><code>
+MONGO_URI=mongodb://localhost:27017/notesApiProject
+JWT_SECRET=thisisareallylongandsecuresecretkey
+PORT=5000
+        </code></pre>
+        <p>⚠️ <strong>වැදගත්:</strong> <code class="inline">.gitignore</code> file එකක් සාදා, එහි <code class="inline">node_modules</code> සහ <code class="inline">.env</code> යන දෙකම ඇතුළත් කරන්න. <code class="inline">.env</code> file එකේ ඇති රහස්‍ය තොරතුරු කිසිවිටෙකත් Git repository එකකට commit නොකළ යුතුය.</p>
+
+        <hr>
+
+        <h3>4. The Code: Files එකින් එක ගොඩනගමු</h3>
+
+        <h4>1. Config: Database Connection (<code class="inline">config/db.js</code>)</h4>
+        <pre><code>
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log('MongoDB Connected...');
+    } catch (err) {
+        console.error(err.message);
+        process.exit(1); // Exit process with failure
+    }
+};
+
+module.exports = connectDB;
+        </code></pre>
+        
+        <h4>2. Models: User and Note (<code class="inline">models/User.js</code> & <code class="inline">models/Note.js</code>)</h4>
+        <p>User model එක අපි 7 වන module එකේදී සාදන ලදී. Note model එකට, එය කුමන user ට අයිතිද යන්න track කිරීමට `user` field එකක් එකතු කරමු.</p>
+        <p><strong><code class="inline">models/Note.js</code> file එක:</strong></p>
+        <pre><code>
+const mongoose = require('mongoose');
+
+const NoteSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User', // 'User' model එකට සම්බන්ධ කිරීම
+        required: true,
+    },
+    title: {
+        type: String,
+        required: true,
+        trim: true,
+    },
+    content: {
+        type: String,
+        required: true,
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+    },
+});
+
+module.exports = mongoose.model('Note', NoteSchema);
+        </code></pre>
+        
+        <h4>3. Middleware: Auth & Error Handling</h4>
+        <p>Module 7 සහ 8 හි නිර්මාණය කළ <code class="inline">middleware/auth.js</code> සහ <code class="inline">middleware/errorHandler.js</code> files ඒ ආකාරයෙන්ම භාවිතා කළ හැක.</p>
+
+        <h4>4. Routes: Auth & Notes</h4>
+        <p><strong><code class="inline">routes/auth.js</code> file එක:</strong></p>
+        <p>Module 7 හි JWT සහ bcrypt සමඟ නිර්මාණය කළ registration සහ login routes මෙහි ඇතුළත් කරන්න.</p>
+
+        <p><strong><code class="inline">routes/notes.js</code> file එක:</strong></p>
+        <p>මෙය අපේ project එකේ ප්‍රධානතම කොටසයි. මෙහිදී අපි note එකක් create, read, update, සහ delete කිරීමේදී, `auth` middleware එක යොදාගෙන, login වූ user ට පමණක් එම ක්‍රියාවන් කිරීමට ඉඩ ලබා දෙනවා.</p>
+        <pre><code>
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
+const Note = require('../models/Note');
+const Joi = require('joi');
+
+// Note validation schema
+const noteSchema = Joi.object({
+    title: Joi.string().min(3).required(),
+    content: Joi.string().min(5).required(),
+});
+
+// @route   POST api/notes
+// @desc    Create a new note
+// @access  Private
+router.post('/', auth, async (req, res, next) => {
+    try {
+        await noteSchema.validateAsync(req.body);
+        const { title, content } = req.body;
+        const newNote = new Note({
+            user: req.user.id,
+            title,
+            content,
+        });
+        const note = await newNote.save();
+        res.status(201).json(note);
+    } catch (error) {
+        if (error.isJoi) return res.status(400).json({ message: error.details[0].message });
+        next(error);
+    }
+});
+
+// @route   GET api/notes
+// @desc    Get all notes for a user
+// @access  Private
+router.get('/', auth, async (req, res, next) => {
+    try {
+        const notes = await Note.find({ user: req.user.id }).sort({ createdAt: -1 });
+        res.json(notes);
+    } catch (err) {
+        next(err);
+    }
+});
+
+// @route   PUT api/notes/:id
+// @desc    Update a note
+// @access  Private
+router.put('/:id', auth, async (req, res, next) => {
+    try {
+        await noteSchema.validateAsync(req.body);
+        let note = await Note.findById(req.params.id);
+        if (!note) return res.status(404).json({ message: 'Note not found' });
+        // User තමන්ගේම note එකක් update කරනවාදැයි පරීක්ෂා කිරීම
+        if (note.user.toString() !== req.user.id) {
+            return res.status(401).json({ message: 'Not authorized' });
+        }
+        note = await Note.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
+        res.json(note);
+    } catch (error) {
+        if (error.isJoi) return res.status(400).json({ message: error.details[0].message });
+        next(error);
+    }
+});
+
+// @route   DELETE api/notes/:id
+// @desc    Delete a note
+// @access  Private
+router.delete('/:id', auth, async (req, res, next) => {
+    try {
+        let note = await Note.findById(req.params.id);
+        if (!note) return res.status(404).json({ message: 'Note not found' });
+        if (note.user.toString() !== req.user.id) {
+            return res.status(401).json({ message: 'Not authorized' });
+        }
+        await Note.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Note removed' });
+    } catch (err) {
+        next(err);
+    }
+});
+
+module.exports = router;
+        </code></pre>
+
+        <h4>5. Main Server File (<code class="inline">server.js</code>)</h4>
+        <p>අවසාන වශයෙන්, අපි මේ සියලු කොටස් එකට සම්බන්ධ කර server එක run කරමු.</p>
+        <pre><code>
+const express = require('express');
+const dotenv = require('dotenv');
+const connectDB = require('./config/db');
+const errorHandler = require('./middleware/errorHandler');
+
+// Load env vars
+dotenv.config();
+
+// Connect to database
+connectDB();
+
+const app = express();
+
+// Body Parser Middleware
+app.use(express.json());
+
+// Mount routers
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/notes', require('./routes/notes'));
+
+// Error Handler Middleware (must be last)
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+        </code></pre>
+
+        <hr>
+
+        <h3>5. API එක Test කිරීම</h3>
+        <p>Postman වැනි API client එකක් භාවිතා කර, ඔබේ endpoints test කරන්න.
+        <ol>
+            <li><strong>Register:</strong> `POST` request එකක් `/api/auth/register` වෙත යවා user කෙනෙක් සාදන්න.</li>
+            <li><strong>Login:</strong> `POST` request එකක් `/api/auth/login` වෙත යවා, response එකේ එන JWT token එක copy කරගන්න.</li>
+            <li><strong>Create Note:</strong> `POST` request එකක් `/api/notes` වෙත යවන්න. Headers වල, `x-auth-token` නමින් key එකක් සාදා, එහි value එක ලෙස copy කරගත් token එක paste කරන්න. Body එකේ note එකේ title සහ content යවන්න.</li>
+            <li><strong>Get Notes:</strong> Token එක සමඟ `GET` request එකක් `/api/notes` වෙත යවන්න.</li>
+        </ol>
+        
+
+        <hr>
+
+        <a href="module8.html" class="btn btn-primary mt-4">Go Back to Module 8</a>
+        <a href="module10.html" class="btn btn-success mt-4">Go to Module 10</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

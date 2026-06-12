@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 5: Analog Inputs සහ Outputs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        code { background-color: #eee; padding: 2px 4px; border-radius: 4px; color: #d63384;}
+        pre code { display: block; padding: 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 5: Analog Inputs සහ Outputs</h1>
+            <p class="lead">Digital සංඥා (HIGH/LOW) මෙන් නොව, Analog සංඥා යනු අගයන් පරාසයක් අතර ನಿರಂತರව වෙනස් වන සංඥා වේ. මෙම පාඩමෙන් Arduino හි analog pins (A0, A1, ...) භාවිතයෙන් එවැනි සංඥා කියවන ආකාරය සහ PWM තාක්ෂණය භාවිතයෙන් analog ප්‍රතිදානයන් ලබාදෙන ආකාරය ඉගෙන ගනිමු.</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module5Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Analog සංඥා යනු මොනවාද?</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                           Digital සංඥාවල ඇත්තේ ON සහ OFF යන තත්ව දෙක පමණි. නමුත් analog සංඥා යනු උෂ්ණත්වය, ආලෝකයේ තීව්‍රතාව, ශබ්දය වැනි ನೈಜ ලෝකයේ ඇති ನಿರಂತರව වෙනස් වන අගයන් නිරූපණය කරයි.
+                            <br><br>
+                            Arduino හි ඇති Analog-to-Digital Converter (ADC) මගින් මෙම analog වෝල්ටීයතා අගයන් (0V සිට 5V දක්වා) <strong>0 සිට 1023 දක්වා</strong> වූ පූර්ණ සංඛ්‍යා (integer) බවට පරිවර්තනය කරයි. 0V යනු 0 ට ද, 5V යනු 1023 ට ද අනුරූප වේ.
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Potentiometer එකකින් Analog අගයන් කියවීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                            Potentiometer යනු එහි knob එක කරකැවීමෙන් ප්‍රතිරෝධය වෙනස් කළ හැකි උපාංගයකි. මෙය analog input ලබාගැනීමට ඇති කදිම උපාංගයකි.
+                            <ul>
+                                <li><strong>සම්බන්ධ කිරීම:</strong> Potentiometer එකේ අග්‍ර තුනක් ඇත. දෙපස අග්‍ර 5V සහ GND වලටද, මැද අග්‍රය Arduino හි A0 වැනි analog input pin එකකටද සම්බන්ධ කරන්න.</li>
+                                <li><strong>කේතය:</strong> <code>analogRead(pin)</code> ශ්‍රිතය භාවිතයෙන් එම pin එකේ වෝල්ටීයතාවයට අනුරූප 0-1023 අතර අගය ලබාගත හැක.</li>
+                            </ul>
+<pre><code>int sensorValue = analogRead(A0); // A0 pin එකේ අගය කියවයි
+Serial.println(sensorValue);      // එම අගය Serial Monitor එකේ පෙන්වයි
+</code></pre>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. analogWrite() සහ PWM මගින් LED දීප්තිය පාලනය</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                            Arduino වලට සැබෑ analog output එකක් ලබාදිය නොහැක. ඒ වෙනුවට, එය <strong>PWM (Pulse Width Modulation)</strong> නමැති තාක්ෂණය භාවිතා කරයි. මෙහිදී digital pin එකක් ඉතා වේගයෙන් ON සහ OFF කිරීම මගින් analog අගයක් අනුකරණය කරයි.
+                            <ul>
+                                <li><strong>PWM Pins:</strong> Arduino Uno බෝඩ් එකේ <strong>~</strong> සලකුණ ඇති pins (3, 5, 6, 9, 10, 11) පමණක් PWM සඳහා භාවිතා කළ හැක.</li>
+                                <li><strong>analogWrite() ශ්‍රිතය:</strong> <code>analogWrite(pin, value)</code> ශ්‍රිතය භාවිතයෙන් PWM ප්‍රතිදානයක් ලබා දිය හැක. මෙහි <code>value</code> යනු <strong>0 (සම්පූර්ණයෙන්ම OFF) සිට 255 (සම්පූර්ණයෙන්ම ON) දක්වා</strong> අගයකි.</li>
+                            </ul>
+                            අගය 127 ක් ලබාදීමෙන් LED එක අර්ධ දීප්තියෙන් දල්වා තැබිය හැක.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>💡 ව්‍යාපෘතිය: Potentiometer එකකින් LED දීප්තිය පාලනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module4Accordion">
+                        <div class="accordion-body">
+                            මෙම ව්‍යාපෘතියේදී, potentiometer එක කරකවන විට LED එකක දීප්තිය අඩු වැඩි වන සේ සකසමු.
+                            <ol>
+                                <li><strong>පරිපථය:</strong> Potentiometer එකක් A0 pin එකටද, LED එකක් pin 9 (PWM pin) එකටද සම්බන්ධ කරන්න.</li>
+                                <li><strong>කේතය:</strong>
+                                    <ul>
+                                        <li><code>loop()</code> එක තුළදී, <code>analogRead(A0)</code> මගින් potentiometer අගය (0-1023) කියවා විචල්‍යයකට (variable) දමාගන්න.</li>
+                                        <li><code>analogWrite()</code> ශ්‍රිතයට අවශ්‍ය වන්නේ 0-255 අතර අගයක් නිසා, අපට ලැබුණු 0-1023 අගය 0-255 පරාසයට පරිවර්තනය කළ යුතුය. <code>map()</code> ශ්‍රිතය මේ සඳහා ඉතා පහසුය: <code>outputValue = map(sensorValue, 0, 1023, 0, 255);</code></li>
+                                        <li>අවසානයේ, <code>analogWrite(9, outputValue);</code> ලෙස LED එකේ දීප්තිය සකසන්න.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            මෙමගින් analog input එකක් ලබාගෙන, එයට අනුරූපව analog output එකක් (PWM මගින්) පාලනය කරන ආකාරය ඔබට පැහැදිලි වනු ඇත.
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="module4.html" class="btn btn-secondary">&larr; පෙර පාඩම: Digital Inputs & Outputs</a>
+             <a href="module6.html" class="btn btn-primary">ඊළඟ පාඩම: Sensors සමඟ වැඩ කිරීම &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

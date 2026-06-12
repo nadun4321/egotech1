@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Database Design & Implementation | Bakery Management System Course</title>
+    <meta name="description" content="Module 2 of the Bakery Management System course. Learn to design the database schema and create the tables using SQL and phpMyAdmin.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, database design, sql, phpmyadmin">
+    <meta name="author" content="Ego Tech World">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures long lines wrap */
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Ego Tech World</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#course-outline">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 2: Database Design & Implementation</h1>
+            <p class="lead">Now for the foundation of our application. We'll design the database schema and create the necessary tables.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>The Blueprint of Our Application</h2>
+                        <p>Every dynamic web application needs a database to store and retrieve information. A well-designed database is efficient, scalable, and easy to maintain. In this module, we will plan out the structure of our bakery's data and then bring it to life using SQL.</p>
+                        <p>We'll be using <strong>phpMyAdmin</strong>, a graphical tool included with XAMPP, to manage our database and execute the SQL commands.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: Planning the Database Schema</h3>
+                        <p>First, let's identify the core components (or "entities") of our bakery management system. What information do we need to store?</p>
+                        <ul>
+                            <li><strong>Users:</strong> To manage admins and staff who will use the system.</li>
+                            <li><strong>Categories:</strong> To organize our products (e.g., "Cakes," "Breads," "Pastries").</li>
+                            <li><strong>Products:</strong> The actual items we sell, each belonging to a category.</li>
+                            <li><strong>Orders:</strong> To track customer purchases.</li>
+                            <li><strong>Order Items:</strong> The specific products and quantities included in each order.</li>
+                        </ul>
+                        <p>This plan gives us a clear structure. The `products` table will have a link (a "foreign key") to the `categories` table, and the `order_items` table will link both the `orders` and `products` tables together.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: Creating the Database in phpMyAdmin</h3>
+                        <p>With our plan in place, let's create the database container.</p>
+                        <ol>
+                            <li><strong>Open phpMyAdmin:</strong> Open your browser and go to <code>http://localhost/phpmyadmin</code>.</li>
+                            <li><strong>Create a New Database:</strong> Click on the "New" link in the left sidebar.</li>
+                            <li><strong>Enter Database Name:</strong> In the "Database name" field, type <code>bakery_db</code>.</li>
+                            <li><strong>Set Collation:</strong> For the collation, choose <code>utf8mb4_general_ci</code>. This is a good standard for handling a wide range of characters.</li>
+                            <li><strong>Click Create:</strong> Click the "Create" button. Your database is now ready for tables!</li>
+                        </ol>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 3: Writing the SQL to Create Our Tables</h3>
+                        <p>Below is the complete SQL script to create all the tables we planned. This script defines each column's data type, sets primary keys for unique identification, and establishes the relationships between tables using foreign keys.</p>
+                        <div class="code-block">
+                            <pre>
+--
+-- Table structure for table `users`
+--
+CREATE TABLE `users` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(50) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `role` ENUM('admin','staff') NOT NULL DEFAULT 'staff',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `categories`
+--
+CREATE TABLE `categories` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL,
+  `description` TEXT,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `products`
+--
+CREATE TABLE `products` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `category_id` INT(11) NOT NULL,
+  `name` VARCHAR(100) NOT NULL,
+  `description` TEXT,
+  `price` DECIMAL(10, 2) NOT NULL,
+  `image_url` VARCHAR(255),
+  `stock` INT(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `orders`
+--
+CREATE TABLE `orders` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `customer_name` VARCHAR(100) NOT NULL,
+  `total_amount` DECIMAL(10, 2) NOT NULL,
+  `order_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `status` ENUM('pending','completed','cancelled') NOT NULL DEFAULT 'pending',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `order_items`
+--
+CREATE TABLE `order_items` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `order_id` INT(11) NOT NULL,
+  `product_id` INT(11) NOT NULL,
+  `quantity` INT(11) NOT NULL,
+  `price` DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 4: Running the SQL Script</h3>
+                        <p>The final step is to execute this script in phpMyAdmin.</p>
+                        <ol>
+                            <li>Make sure you have selected the <code>bakery_db</code> database in the left sidebar.</li>
+                            <li>Click on the <strong>"SQL"</strong> tab at the top of the page.</li>
+                            <li>Copy the entire SQL script from the code block above and paste it into the text area.</li>
+                            <li>Click the <strong>"Go"</strong> button at the bottom right.</li>
+                        </ol>
+                        <p>If successful, you will see a success message, and your new tables will appear in the left sidebar under the `bakery_db` database. Congratulations, your database is now structured and ready for data!</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="module1.html" class="btn btn-outline-secondary">&laquo; Back to Module 1</a>
+                        <a href="module3.html" class="btn btn-primary">Go to Module 3 &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

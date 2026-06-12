@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Final Project – Full-Stack App - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ අවසාන ව්‍යාපෘතිය. Auth system, CRUD API, Database, සහ Tailwind CSS සමඟින් Full-Stack Blog හෝ Notes යෙදුමක් නිර්මාණය කර Vercel වෙත deploy කරන්න.">
+    <meta name="keywords" content="Next.js final project sinhala, full-stack next.js app, next.js blog project, nextauth.js project, crud api next.js, deploy to vercel, next.js module 10, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module10.html">
+    <meta property="og:title" content="Module 10: Final Project – Full-Stack App | EgoTechWorld">
+    <meta property="og:description" content="පාඨමාලාව පුරා ඉගෙන ගත් සියලු දේ ප්‍රායෝගිකව යොදා ගනිමින්, සම්පූර්ණ Full-Stack Next.js යෙදුමක් මුල සිටම ගොඩනගමු.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module10.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module10.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: linear-gradient(rgba(220, 53, 69, 0.8), rgba(220, 53, 69, 0.8)), url('https://images.unsplash.com/photo-1522252234503-e356532cafd5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDR8fGNvZGluZyUyMHByb2plY3R8ZW58MHx8fHwxNjgxMTExNTI5&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .feature-list li {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        .badge-custom {
+            font-size: 1rem;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld - Next.js Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Module 10: අවසාන ව්‍යාපෘතිය – Full-Stack Next.js App</h1>
+            <p class="lead my-4">සුභ පැතුම්! ඔබ පාඨමාලාවේ අවසාන අදියරට පැමිණ ඇත. දැන් කාලයයි, ඔබ ඉගෙනගත් සියලු දැනුම එකට එකතු කර, සම්පූර්ණ, සජීවී වෙබ් යෙදුමක් නිර්මාණය කිරීමට.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>ව්‍යාපෘති දළ විශ්ලේෂණය: Full-Stack Blog හෝ Notes යෙදුම</h2>
+                <p>
+                    මෙම ව්‍යාපෘතියේ අරමුණ වන්නේ, ඔබ පෙර modules 9 පුරාවටම ඉගෙනගත් සංකල්ප ප්‍රායෝගිකව යොදාගැනීමයි. ඔබට කැමති මාතෘකාවක් තෝරාගත හැක - සරල Blog එකක්, To-Do List එකක්, නැතහොත් ব্যক্তিগত Notes තබාගැනීමේ යෙදුමක්. ප්‍රධානම දේ වන්නේ පහත සඳහන් තාක්ෂණයන් සහ features එහි අඩංගු වීමයි.
+                </p>
+                <p>
+                    මෙය ඔබගේ portfolio එකට එකතු කරගත හැකි, ඔබගේ Next.js ችሎታ පෙන්වන කදිම නිර්මාණයක් වනු ඇත.
+                </p>
+                
+                <h2>අනිවාර්ය Features (Core Requirements)</h2>
+                <div class="card my-4">
+                    <div class="card-body">
+                        <ul class="list-unstyled feature-list">
+                            <li><span class="badge bg-primary badge-custom">Module 7</span> <strong>Authentication:</strong> පරිශීලකයින්ට register වීමට සහ login/logout වීමට හැකි විය යුතුය. අපි මේ සඳහා <strong>NextAuth.js</strong> භාවිතා කරමු.</li>
+                            <li><span class="badge bg-warning text-dark badge-custom">Module 6</span> <strong>CRUD API Routes:</strong> Login වූ පරිශීලකයින්ට Posts/Notes නිර්මාණය කිරීමට (<strong>C</strong>reate), බැලීමට (<strong>R</strong>ead), යාවත්කාලීන කිරීමට (<strong>U</strong>pdate), සහ මැකීමට (<strong>D</strong>elete) හැකි විය යුතුය. මේ සඳහා අපි Next.js API Routes ගොඩනගමු.</li>
+                            <li><span class="badge bg-success badge-custom">Module 4, 5</span> <strong>Database Integration:</strong> දත්ත ස්ථිරව තැන්පත් කිරීමට database එකක් භාවිතා කළ යුතුය. MongoDB Atlas (Mongoose සමග), Supabase (PostgreSQL), හෝ PlanetScale (MySQL) වැනි නොමිලේ ලබා දෙන cloud database එකක් භාවිතා කිරීම වඩාත් සුදුසුය.</li>
+                             <li><span class="badge bg-info text-dark badge-custom">Module 3</span> <strong>Styling:</strong> යෙදුමේ UI එක <strong>Tailwind CSS</strong> භාවිතයෙන් අලංකාරවත්ව නිර්මාණය කළ යුතුය. Responsive design (mobile-friendly) بودن අනිවාර්ය වේ.</li>
+                            <li><span class="badge bg-secondary badge-custom">Module 2</span> <strong>Routing:</strong> සියලුම posts පෙන්වන පිටුවක් (`/posts`), එක් post එකක් පෙන්වන dynamic පිටුවක් (`/posts/[id]`), සහ නව post එකක් සාදන පිටුවක් (`/posts/new`) වැනි routes තිබිය යුතුය.</li>
+                            <li><span class="badge bg-danger badge-custom">Module 9</span> <strong>Deployment:</strong> අවසන් යෙදුම <strong>Vercel</strong> වෙත deploy කර, සජීවී URL එකක් ලබා ගත යුතුය.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>ව්‍යාපෘතිය නිම කිරීමට යෝජිත පියවර (Suggested Steps)</h2>
+                <ol>
+                    <li>
+                        <strong>Project Setup:</strong>
+                        <p>
+                            `npx create-next-app@latest my-final-project --typescript --tailwind --eslint` command එක භාවිතයෙන් Tailwind CSS සමඟ නව Next.js project එකක් සාදාගන්න. ඉන්පසු එය GitHub repository එකකට push කරන්න.
+                        </p>
+                    </li>
+                     <li>
+                        <strong>Database සහ Schema Setup:</strong>
+                        <p>
+                            ඔබ තෝරාගත් cloud database provider (උදා: MongoDB Atlas) හි account එකක් සාදා, database එකක් නිර්මාණය කරගන්න. Prisma වැනි ORM (Object-Relational Mapper) එකක් භාවිතා කර `User` සහ `Post` (or `Note`) සඳහා schema (models) නිර්මාණය කරගන්න. Prisma මගින් database migrations සහ type-safe queries සිදු කිරීම ඉතා පහසු කරයි.
+                        </p>
+                    </li>
+                    <li>
+                        <strong>Authentication (NextAuth.js):</strong>
+                        <p>
+                            NextAuth.js install කර, `[...nextauth].js` file එක සකසන්න. Credentials Provider (email/password) සහ GitHub/Google වැනි OAuth provider එකක් හෝ දෙකක් එකතු කරන්න. Register/Login UI එක නිර්මාණය කරන්න.
+                        </p>
+                    </li>
+                    <li>
+                        <strong>API Routes (CRUD):</strong>
+                        <p>
+                            `/api/posts` සහ `/api/posts/[id]` වැනි API endpoints නිර්මාණය කරන්න. එක් එක් endpoint එකේදී, අදාළ HTTP method එකට (`GET`, `POST`, `PUT`, `DELETE`) අනුව database එක සමඟ communicate කිරීමට Prisma Client එක භාවිතා කරන්න. API routes, `getSession` භාවිතයෙන් ආරක්ෂා කිරීමට අමතක නොකරන්න.
+                        </p>
+                    </li>
+                    <li>
+                        <strong>Frontend Pages සහ Components:</strong>
+                        <p>
+                            UI එක ගොඩනගන්න.
+                        </p>
+                        <ul>
+                            <li><strong>Layout:</strong> Navbar සහ Footer සහිත ප්‍රධාන layout එකක් සාදන්න. Navbar එකේ login status එකට අනුව "Login" හෝ "Logout" button එකක් පෙන්වන්න.</li>
+                            <li><strong>Post List Page (`/posts`):</strong> `getServerSideProps` හෝ `getStaticProps` භාවිතයෙන් සියලුම posts fetch කර පෙන්වන්න.</li>
+                            <li><strong>Single Post Page (`/posts/[id]`):</strong> අදාළ post එකේ සම්පූර්ණ විස්තර පෙන්වන්න. Post එකේ හිමිකරුට පමණක් "Edit" සහ "Delete" buttons පෙනෙන සේ සකසන්න.</li>
+                            <li><strong>New/Edit Post Form:</strong> Post එකක් සෑදීමට සහ edit කිරීමට form එකක් සහිත component එකක් සාදන්න. Form submission එකේදී, `fetch` API එක භාවිතයෙන් අපේ backend API routes වලට `POST` හෝ `PUT` requests යවන්න.</li>
+                        </ul>
+                    </li>
+                     <li>
+                        <strong>Deployment:</strong>
+                        <p>
+                           GitHub repository එක Vercel වෙත import කරන්න. Database connection string සහ NextAuth secret වැනි Environment Variables ටික Vercel project settings වලට එකතු කරන්න. Deploy කර, ඔබේ සජීවී යෙදුම ලෝකය සමඟ බෙදාගන්න!
+                        </p>
+                    </li>
+                </ol>
+
+                <h2>ඔබට සුභ පැතුම්!</h2>
+                <p>
+                    මෙම පාඨමාලාව සාර්ථකව නිම කිරීම ගැන ඔබට අපගේ උණුසුම් සුභ පැතුම්! ඔබ දැන් React සහ Next.js හි මූලික සිද්ධාන්ත වල සිට, full-stack යෙදුමක් ගොඩනගා, එය deploy කරන මට්ටම දක්වා විශාල දැනුමක් ලබාගෙන ඇත.
+                </p>
+                <p>
+                    මෙම ව්‍යාපෘතිය අභියෝගයක් ලෙස සලකා, නිර්මාණශීලීව සිතා, ඔබ ඉගෙනගත් සියලු දේ යොදාගනිමින් එය නිම කරන්න. මතක තබා ගන්න, හොඳම ඉගෙනුම ලැබෙන්නේ ප්‍රායෝගිකව යමක් ගොඩනැගීමෙනි.
+                </p>
+                <p>
+                    <strong>Keep building, keep learning!</strong>
+                </p>
+                
+                <div class="nav-buttons">
+                    <a href="module9.html" class="btn btn-outline-secondary">&laquo; Module 9: Deployment & Optimization</a>
+                    <a href="index.html" class="btn btn-success">පාඨමාලාව අවසන් &raquo; මුල් පිටුවට</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Tutorial: Full-Stack Pizza App with Next.js & MySQL | EgoTechWorld</title>
+    <meta name="description" content="A step-by-step tutorial to build a complete, full-stack pizza ordering application using Next.js for the frontend and backend, Prisma as the ORM, and MySQL for the database. Styled with Tailwind CSS.">
+    <meta name="keywords" content="next.js project tutorial, pizza ordering app, next.js mysql, prisma tutorial, full-stack next.js, tailwind css project, egotechworld, sinhala tutorial">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/projects/pizza-app.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .project-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+        }
+        .step-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld Projects</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="project-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Full-Stack Pizza Ordering App එකක් හදමු</h1>
+            <p class="lead my-4">Next.js, Prisma, MySQL, සහ Tailwind CSS භාවිතා කර, මුල සිට අග දක්වා සම්පූර්ණ Pizza Ordering web application එකක් ගොඩනගන ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-9 mx-auto content-section">
+
+                <div class="text-center mb-5">
+                    <p class="lead">මෙම ව්‍යාපෘතිය අවසානයේ, ඔබට මෙවැනි පෙනුමක් ඇති, සම්පූර්ණයෙන්ම ක්‍රියාත්මක වන යෙදුමක් ලැබෙනු ඇත:</p>
+                    
+                </div>
+
+                <h2><span class="badge bg-primary step-badge me-2">1</span> ಪೂರ್ವ-අවශ්‍යතා සහ Setup</h2>
+                <p>ව්‍යාපෘතිය ආරම්භ කිරීමට පෙර, ඔබේ පරිගණකයේ පහත දෑ install කර ඇති බවට වග බලා ගන්න:</p>
+                <ul>
+                    <li><strong>Node.js</strong> (v18.17 or higher)</li>
+                    <li><strong>MySQL Server:</strong> ඔබට local MySQL server එකක් හෝ PlanetScale වැනි නොමිලේ cloud-based MySQL database එකක් භාවිතා කළ හැක.</li>
+                    <li><strong>VS Code</strong> (Recommended Code Editor)</li>
+                </ul>
+
+                <h3>Project එක ආරම්භ කිරීම</h3>
+                <p>පළමුව, Tailwind CSS සමඟ නව Next.js project එකක් සාදාගන්න.</p>
+                <div class="code-block"><pre><code>npx create-next-app@latest pizza-app --tailwind --eslint</code></pre></div>
+                
+                <p>Project directory එකට ගොස්, Prisma install කරගන්න.</p>
+                <div class="code-block"><pre><code>cd pizza-app
+npm install prisma --save-dev
+npx prisma init</code></pre></div>
+                <p>මෙමගින් `prisma` නමින් folder එකක් සහ `.env` file එකක් හැදෙනවා. දැන් `.env` file එක open කර, ඔබේ MySQL database connection string එක `DATABASE_URL` එකට ලබා දෙන්න.</p>
+                <div class="code-block">
+<pre><code># .env file
+DATABASE_URL="mysql://USER:PASSWORD@HOST:PORT/DATABASE"
+</code></pre>
+                </div>
+
+                <h2><span class="badge bg-primary step-badge me-2">2</span> Database Schema (Prisma සමඟ)</h2>
+                <p>දැන් `prisma/schema.prisma` file එක open කර, අපේ Pizza සහ Order models සඳහා schema එක නිර්මාණය කරමු.</p>
+                <div class="code-block">
+<pre><code>// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Pizza {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String
+  price       Float
+  imageUrl    String
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  totalPrice   Float
+  items        Json // Storing pizza details as JSON
+  createdAt    DateTime @default(now())
+}
+</code></pre>
+                </div>
+                <p>Schema එක නිර්මාණය කළ පසු, පහත command එක run කර database එකේ අදාළ tables ටික හදාගන්න. මෙය Prisma Client එකද generate කරයි.</p>
+                <div class="code-block"><pre><code>npx prisma migrate dev --name init</code></pre></div>
+
+                <h2><span class="badge bg-primary step-badge me-2">3</span> Backend: API Routes නිර්මාණය</h2>
+                <p>දැන් අපේ frontend එකට data ලබා දීමට සහ orders භාර ගැනීමට අවශ්‍ය API endpoints ටික හදමු.</p>
+                
+                <h3>සියලුම Pizzas ලබාගැනීමේ API (`/api/pizzas`)</h3>
+                <p>`pages/api/pizzas.js` file එක සාදා, database එකෙන් සියලුම pizza වර්ග fetch කරන logic එක ලියන්න.</p>
+                <div class="code-block">
+<pre><code>// pages/api/pizzas.js
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    try {
+      const pizzas = await prisma.pizza.findMany();
+      res.status(200).json(pizzas);
+    } catch (error) {
+      res.status(500).json({ message: 'Something went wrong!' });
+    }
+  }
+}
+</code></pre>
+                </div>
+
+                <h3>Order එකක් භාරගැනීමේ API (`/api/orders`)</h3>
+                <p>`pages/api/orders.js` file එක සාදා, නව order එකක් database එකේ save කරන logic එක ලියන්න.</p>
+                 <div class="code-block">
+<pre><code>// pages/api/orders.js
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export default async function handler(req, res) {
+  if (req.method === 'POST') {
+    try {
+      const { customerName, totalPrice, items } = req.body;
+      const order = await prisma.order.create({
+        data: {
+          customerName,
+          totalPrice,
+          items,
+        },
+      });
+      res.status(201).json(order);
+    } catch (error) {
+      res.status(500).json({ message: 'Could not create order.' });
+    }
+  }
+}
+</code></pre>
+                </div>
+
+                <h2><span class="badge bg-primary step-badge me-2">4</span> Frontend: UI එක ගොඩනැගීම</h2>
+                <p>දැන් backend එක தயார். අපි frontend එක හදන්න පටන් ගමු.</p>
+                
+                <h3>Pizzas පෙන්වීම (`pages/index.js`)</h3>
+                <p>මුල් පිටුවේදී, `getServerSideProps` භාවිතයෙන් pizza data ටික fetch කර, Tailwind CSS වලින් style කරපු card එකක පෙන්වමු.</p>
+                <div class="code-block">
+<pre><code>// pages/index.js
+export default function HomePage({ pizzas }) {
+  return (
+    &lt;div className="container mx-auto p-4"&gt;
+      &lt;h1 className="text-4xl font-bold text-center my-8"&gt;Our Pizzas&lt;/h1&gt;
+      &lt;div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"&gt;
+        {pizzas.map(pizza => (
+          &lt;div key={pizza.id} className="border rounded-lg shadow-lg"&gt;
+            {/* Pizza Card Component content here */}
+            &lt;img src={pizza.imageUrl} alt={pizza.name} className="w-full h-48 object-cover rounded-t-lg" /&gt;
+            &lt;div className="p-4"&gt;
+              &lt;h2 className="text-2xl font-semibold"&gt;{pizza.name}&lt;/h2&gt;
+              &lt;p className="text-gray-600 mt-2"&gt;{pizza.description}&lt;/p&gt;
+              &lt;p className="text-xl font-bold mt-4"&gt;Rs. {pizza.price.toFixed(2)}&lt;/p&gt;
+              &lt;button className="mt-4 w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700"&gt;
+                Add to Cart
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export async function getServerSideProps() {
+  // In a real app, fetch from your own API endpoint
+  // For simplicity, we directly use Prisma here
+  const { PrismaClient } = require('@prisma/client');
+  const prisma = new PrismaClient();
+  const pizzas = await prisma.pizza.findMany();
+  
+  // You might want to seed your database with some pizza data first!
+
+  return {
+    props: { pizzas },
+  };
+}
+</code></pre>
+                </div>
+
+                <h3>Shopping Cart (React Context API)</h3>
+                <p>Cart එකේ state එක globalව manage කරන්න, React Context එකක් හදමු. `context/CartContext.js` file එක සාදන්න.</p>
+                <div class="code-block">
+<pre><code>// context/CartContext.js
+import { createContext, useState, useContext } from 'react';
+
+const CartContext = createContext();
+
+export function useCart() {
+  return useContext(CartContext);
+}
+
+export function CartProvider({ children }) {
+  const [cartItems, setCartItems] = useState([]);
+
+  const addToCart = (pizza) => {
+    // Logic to add pizza to cart
+  };
+
+  const placeOrder = async () => {
+    const orderDetails = { /* ... */ };
+    await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderDetails),
+    });
+    setCartItems([]); // Clear cart after order
+  };
+
+  const value = { cartItems, addToCart, placeOrder };
+
+  return &lt;CartContext.Provider value={value}&gt;{children}&lt;/CartContext.Provider&gt;;
+}
+</code></pre>
+                </div>
+                <p>ඉන්පසු, `pages/_app.js` file එකේ ඔබේ app එක `CartProvider` එකෙන් wrap කරන්න.</p>
+                
+                <h2><span class="badge bg-primary step-badge me-2">5</span> Deployment</h2>
+                <p>ඔබේ app එක සම්පූර්ණ වූ පසු, එය ලෝකයටම පෙනෙන සේ deploy කරමු.</p>
+                <ol>
+                    <li>ඔබේ project code එක GitHub repository එකකට push කරන්න.</li>
+                    <li>Vercel.com වෙත ගොස්, ඔබේ GitHub account එකෙන් sign up/login වන්න.</li>
+                    <li>Vercel dashboard එකේ "New Project" click කර, ඔබේ GitHub repository එක import කරන්න.</li>
+                    <li><strong>වැදගත්ම දේ:</strong> Vercel Project Settings > Environment Variables යටතේ, ඔබේ `.env` file එකේ ඇති `DATABASE_URL` එක add කරන්න.</li>
+                    <li>"Deploy" button එක click කරන්න. මිනිත්තු කිහිපයකින් ඔබේ Pizza App එක සජීවීව ක්‍රියාත්මක වනු ඇත!</li>
+                </ol>
+
+                <h2>ඊළඟට කුමක්ද?</h2>
+                <p>සුභ පැතුම්! ඔබ දැන් සම්පූර්ණ Full-Stack යෙදුමක් නිර්මාණය කර ඇත. ඔබට මෙය තවදුරටත් දියුණු කළ හැක:</p>
+                <ul>
+                    <li><strong>User Authentication:</strong> NextAuth.js එකතු කර, orders user accounts වලට link කරන්න.</li>
+                    <li><strong>Order History:</strong> Login වූ userට තමන්ගේ පැරණි orders බැලීමට පිටුවක් හදන්න.</li>
+                    <li><strong>Admin Dashboard:</strong> ලැබෙන orders බැලීමට සහ pizza menu එක update කිරීමට admin පැනල් එකක් හදන්න.</li>
+                </ul>
+                <p class="mt-4 text-center fw-bold">Happy Coding!</p>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

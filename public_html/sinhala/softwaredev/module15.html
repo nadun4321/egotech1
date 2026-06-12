@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git සහ GitHub සමඟ අනුවාද පාලනය (Version Control) | මොඩියුලය 15</title>
+    <meta name="description" content="වෘත්තීය මෘදුකාංග සංවර්ධනයේ අත්‍යවශ්‍යම මෙවලම ඉගෙන ගන්න. අනුවාද පාලනය (Version Control) යනු කුමක්ද? Git සහ GitHub භාවිතයෙන් කණ්ඩායමක් ලෙස කේත කළමනාකරණය කරන ආකාරය, commit, push, pull, සහ branching වැනි මූලික සංකල්ප ඉගෙන ගන්න.">
+    <meta name="keywords" content="git sinhala, github sinhala, version control sinhala, what is git, git tutorial sri lanka, git commands, git push pull, branching merging, අනුවාද පාලනය, git ඉගෙනුම">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .concept-card code {
+            background-color: #e8eaf6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 15: Git සහ GitHub සමඟ අනුවාද පාලනය (Version Control)</h1>
+            <p class="lead mb-0">කණ්ඩායම් ක්‍රියාකාරීත්වයේ සහ කේත කළමනාකරණයේ කොඳු නාරටිය.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>අනුවාද පාලනය (Version Control) යනු කුමක්ද?</h3>
+            <p>
+                ඔබ ඇතුළු සංවර්ධකයන් දස දෙනෙකුගෙන් යුත් කණ්ඩායමක් එකම මෘදුකාංග ව්‍යාපෘතියක වැඩ කරන බව සිතන්න. සෑම කෙනෙක්ම එකම කේත ගොනු (code files) වෙනස් කරයි. එක් අයෙකු කළ වෙනසක් නිසා තවකෙකුගේ කේතය ක්‍රියා විරහිත වුවහොත් කුමක් සිදුවේද? ඔබ අතින් වැරදීමකින් වැදගත් කේත කොටසක් මකා දැමුවහොත්, එය නැවත ලබා ගන්නේ කෙසේද?
+            </p>
+            <p>
+                මෙම ගැටළු වලට විසඳුම තමයි <strong>අනුවාද පාලන පද්ධතිය (Version Control System - VCS)</strong>. VCS යනු කාලයත් සමග ඔබගේ කේතයේ සිදුවන සියලුම වෙනස්කම් "snapshots" ලෙස වාර්තා කර තබා ගන්නා පද්ධතියකි. එය ඔබගේ කේතය සඳහා වන "කාල යන්ත්‍රයක්" (Time Machine) වැනිය. ඔබට ඕනෑම අවස්ථාවක අතීත අනුවාදයකට ආපසු යාමට, කවුරුන් විසින්, කුමන වෙනසක්, කවදාද සිදු කළේ දැයි බැලීමට, සහ ගැටුම් වලින් තොරව කණ්ඩායමක් ලෙස එකට වැඩ කිරීමට හැකියාව ලැබේ.
+            </p>
+
+            <h3>Git සහ GitHub: වෙනස කුමක්ද?</h3>
+            <p>මෙම නම් දෙක බොහෝවිට එකට භාවිතා වුවත්, ඒවායේ කාර්යයන් දෙකකි.</p>
+            <ul>
+                <li><strong>Git:</strong> මෙය ඔබගේ පරිගණකයේ ස්ථාපනය කරන මෘදුකාංගයකි. එය ඔබගේ කේතයේ වෙනස්කම් track කරන, ලොව ජනප්‍රියම අනුවාද පාලන පද්ධතියයි. Git යනු <strong>මෙවලමයි (Tool)</strong>.</li>
+                <li><strong>GitHub:</strong> මෙය ඔබගේ Git ව්‍යාපෘති (Repositories) අන්තර්ජාලයේ ගබඩා කර තැබීමට සහ අන් අය සමග බෙදා ගැනීමට සලසන වෙබ් අඩවියකි. එය ඔබගේ කේතය සඳහා වන cloud storage සේවාවක් සහ සහයෝගීතා වේදිකාවකි (collaboration platform). GitHub යනු <strong>සේවාවයි (Service)</strong>.</li>
+            </ul>
+
+            <h3>මූලික Git ක්‍රියාවලිය (The Basic Workflow)</h3>
+            <p>වෘත්තීය සංවර්ධකයෙකු දිනපතා භාවිතා කරන මූලික ක්‍රියාවලිය පියවරෙන් පියවර මෙසේය:</p>
+            <ol>
+                <li>ඔබගේ දේශීය පරිගණකයේ කේත ගොනු වෙනස් කිරීම (Edit files).</li>
+                <li><strong>Staging Area එකට එකතු කිරීම (<code>git add</code>):</strong> ඔබ සිදු කළ වෙනස්කම් වලින්, ඊළඟ snapshot එකට (commit) ඇතුලත් කිරීමට අවශ්‍ය ගොනු මොනවාදැයි Git ට පැවසීම.</li>
+                <li><strong>Snapshot එකක් ගැනීම (<code>git commit</code>):</strong> Staging area එකේ ඇති වෙනස්කම්, ඔබගේ දේශීය ගබඩාවේ (local repository) ඉතිහාසයට ස්ථිරවම සටහන් කිරීම. සෑම commit එකකටම, ඔබ සිදු කළ වෙනස විස්තර කරන පණිවිඩයක් (commit message) යෙදිය යුතුය.</li>
+                <li><strong>GitHub වෙත යැවීම (<code>git push</code>):</strong> ඔබගේ දේශීය ගබඩාවේ ඇති commits, දුරස්ථ ගබඩාව (remote repository - GitHub) වෙත යැවීම. එමගින් ඔබගේ කණ්ඩායමේ අනෙක් අයට ඔබගේ වෙනස්කම් ලබා ගත හැක.</li>
+                <li><strong>GitHub වෙතින් ලබා ගැනීම (<code>git pull</code>):</strong> කණ්ඩායමේ අනෙක් අය විසින් සිදු කර GitHub වෙත push කළ නවතම වෙනස්කම්, ඔබගේ දේශීය ගබඩාවට ලබා ගැනීම.</li>
+            </ol>
+
+            <div class="concept-card">
+                <h4>Branching සහ Merging: Git හි සුපිරි බලය</h4>
+                <p>
+                    Git හි ඇති ප්‍රබලම සංකල්පයකි. ඔබගේ ව්‍යාපෘතියේ ප්‍රධාන කේතය <code>main</code> නමැති ශාඛාවේ (branch) ඇතැයි සිතන්න. ඔබට නව feature එකක් නිර්මාණය කිරීමට අවශ්‍ය වූ විට, ඔබ <code>main</code> branch එකට සෘජුවම බලපෑමක් නොවන පරිදි, එයින් අලුත් ශාඛාවක් (උදා: <code>new-feature-branch</code>) සාදා, එහි වැඩ කරයි.
+                </p>
+                <p>
+                    ඔබගේ feature එක සම්පූර්ණ කර, පරීක්ෂා කර අවසන් වූ පසු, ඔබ එම නව ශාඛාව නැවත <code>main</code> ශාඛාව සමග ඒකාබද්ධ කරයි (Merge). යම් හෙයකින් එම feature එක අසාර්ථක වුවහොත්, ඔබට එම ශාඛාව පහසුවෙන්ම මකා දැමිය හැක. <code>main</code> branch එකට කිසිදු හානියක් සිදු නොවේ. මෙමගින්, ප්‍රධාන කේතය සැමවිටම ස්ථාවරව (stable) තබා ගනිමින්, නව අත්හදා බැලීම් කිරීමට හැකියාව ලැබේ.
+                </p>
+            </div>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                Git සහ GitHub යනු අද දවසේ ඕනෑම මෘදුකාංග සංවර්ධකයෙකුට අත්‍යවශ්‍යම කුසලතාවයන් දෙකකි. එය කණ්ඩායම් ක්‍රියාකාරීත්වය සක්‍රීය කරනවා පමණක් නොව, ඔබගේ වෘත්තීය කළඹ (professional portfolio) ලෙසද ක්‍රියා කරයි. ඔබගේ GitHub profile එක, ඔබගේ කුසලතා ප්‍රදර්ශනය කරන ප්‍රබලතම සාක්ෂියක් විය හැක.
+            </p>
+            <p>
+                දැන් අපි කේත පදනමක් (codebase) කළමනාකරණය කරන ආකාරය දන්නා නිසා, ඊළඟට අප ඉගෙන ගත යුත්තේ එම කේත පදනම තුළ, කේතයම උසස් ප්‍රමිතියකින්, නඩත්තු කිරීමට පහසු සහ පරිමාණය කළ හැකි (scalable) ලෙස ව්‍යුහගත කරන්නේ කෙසේද යන්නයි. ඒ සඳහා, අපි ඊළඟ මොඩියුලයෙන් <strong>"මෘදුකාංග ගෘහ නිර්මාණ ශිල්පය සහ සැලසුම් රටා (Software Architecture & Design Patterns)"</strong> පිළිබඳව සාකච්ඡා කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

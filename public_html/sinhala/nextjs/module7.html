@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Authentication in Next.js - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ හත්වන ඒකකය. NextAuth.js භාවිතයෙන් පරිශීලක සත්‍යාපනය (Authentication) ක්‍රියාත්මක කරන ආකාරය, පිටු සහ API routes ආරක්ෂා කිරීම (protecting pages), සහ session management ගැන ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js authentication sinhala, nextauth.js tutorial sinhala, jwt next.js, user login next.js, protect routes next.js, session management, next.js module 7, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module7.html">
+    <meta property="og:title" content="Module 7: Authentication in Next.js | EgoTechWorld">
+    <meta property="og:description" content="ඔබේ Next.js යෙදුමට පරිශීලක ලියාපදිංචිය සහ ඇතුල්වීම (Login/Registration) එක් කරන්න. NextAuth.js සමඟින් authentication පහසුවෙන් ක්‍රියාත්මක කරමු.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module7.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module7.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .highlight {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 7: Authentication in Next.js</h1>
+            <p class="lead my-3">ඔබේ යෙදුමට ආරක්ෂාව එක් කර, පරිශීලකයින් කළමනාකරණය කරන ආකාරය ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>1. Authentication යනු කුමක්ද?</h2>
+                <p>
+                    <strong>Authentication</strong> (සත්‍යාපනය) යනු යම් පරිශීලකයෙකු තමා කියන පුද්ගලයාම බව තහවුරු කරගැනීමේ ක්‍රියාවලියයි. සරලවම, "ඔබ කවුද?" යන ප්‍රශ්නයට පිළිතුරු සෙවීමයි. වෙබ් යෙදුමකදී, මෙය සාමාන්‍යයෙන් සිදුවන්නේ username/password, social login (Google, Facebook), හෝ magic links වැනි ක්‍රම මගිනි.
+                </p>
+                <p>
+                    Dashboard, user profile වැනි පිටු access කිරීමට අවසර දීමට පෙර, පරිශීලකයා login වී ඇත්දැයි පරීක්ෂා කිරීම අත්‍යවශ්‍ය වේ. Next.js යෙදුමක authentication ක්‍රියාත්මක කිරීම මුල සිටම ගොඩනැගීම තරමක් සංකීර්ණ කාර්යයක් විය හැකිය. නමුත් වාසනාවකට මෙන්, අපිට මේ සඳහා ඉතාමත් ප්‍රබල සහ පහසු library එකක් තිබේ: <strong>NextAuth.js</strong>.
+                </p>
+                
+                <h2>2. NextAuth.js: Next.js සඳහා සරලම විසඳුම</h2>
+                <p>
+                    <strong>NextAuth.js</strong> (දැන් Auth.js ලෙසද හඳුන්වයි) යනු Next.js සඳහාම නිර්මාණය වූ, සම්පූර්ණ authentication විසඳුමකි. මෙය භාවිතා කර, ඉතා අඩු code ප්‍රමාණයකින්, සංකීර්ණ authentication පද්ධතියක් අපේ යෙදුමට එකතු කරගත හැක.
+                </p>
+                <strong>NextAuth.js හි වාසි:</strong>
+                <ul>
+                    <li><strong>සරල Setup එක:</strong> ඉතා ඉක්මනින් project එකට එකතු කරගත හැක.</li>
+                    <li><strong>විවිධ Providers:</strong> Google, GitHub, Facebook වැනි social logins මෙන්ම, email/password (Credentials), සහ passwordless (Email) වැනි ක්‍රම රැසකට සහාය දක්වයි.</li>
+                    <li><strong>ආරක්ෂාව:</strong> JWT (JSON Web Tokens), signed cookies, CSRF protection වැනි ආරක්ෂක ක්‍රමවේදයන් default ලෙසම ක්‍රියාත්මක වේ.</li>
+                    <li><strong>නම්‍යශීලීබව:</strong> Database සමග හෝ database-less ක්‍රමයට ක්‍රියාත්මක කළ හැක.</li>
+                </ul>
+                
+                <h3>NextAuth.js Setup කිරීම</h3>
+                <p>අපි NextAuth.js අපේ project එකට install කර configure කරමු.</p>
+                <ol>
+                    <li>
+                        <strong>Install කිරීම:</strong> Terminal එකේ පහත command එක run කරන්න.
+                        <div class="code-block"><pre><code>npm install next-auth</code></pre></div>
+                    </li>
+                    <li class="mt-2">
+                        <strong>Catch-all API Route එක සෑදීම:</strong>
+                        <p>
+                            NextAuth.js හි සියලුම server-side logic (login, logout, session management) හැසිරවෙන්නේ එකම API route එකක් මගිනි. <span class="highlight">pages/api/auth/[...nextauth].js</span> නමින් file එකක් සාදා පහත code එක ඇතුළත් කරන්න.
+                        </p>
+                        <div class="code-block">
+<pre><code>// File: pages/api/auth/[...nextauth].js
+import NextAuth from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+
+export default NextAuth({
+  providers: [
+    CredentialsProvider({
+      name: 'Credentials',
+      credentials: {
+        email: { label: "Email", type: "text" },
+        password: { label: "Password", type: "password" }
+      },
+      async authorize(credentials, req) {
+        // Here you would check credentials against your database
+        // For this example, we'll use a dummy user
+        if (credentials.email === 'user@example.com' && credentials.password === 'password') {
+          return { id: '1', name: 'Test User', email: 'user@example.com' };
+        } else {
+          // If you return null, an error will be displayed
+          return null;
+        }
+      }
+    })
+  ],
+  session: {
+    strategy: 'jwt', // Use JSON Web Tokens for session management
+  },
+  secret: process.env.NEXTAUTH_SECRET, // A secret key for signing tokens
+});
+</code></pre>
+                        </div>
+                        <p class="mt-2">ඔබේ project root එකේ <span class="highlight">.env.local</span> file එකක් සාදා, <span class="highlight">NEXTAUTH_SECRET</span> නමින් random string එකක් එකතු කරන්න. (උදා: `openssl rand -base64 32` command එකෙන් secret එකක් generate කරගන්න පුළුවන්).</p>
+                    </li>
+                    <li class="mt-2">
+                        <strong>Session Provider එක එකතු කිරීම:</strong>
+                        <p>
+                            Client-side එකේ session data access කරන්න නම්, අපේ app එක <span class="highlight">SessionProvider</span> එකකින් wrap කරන්න ඕන. <span class="highlight">pages/_app.js</span> file එකට ගොස් එය modify කරන්න.
+                        </p>
+                        <div class="code-block">
+<pre><code>// File: pages/_app.js
+import { SessionProvider } from 'next-auth/react';
+import '../styles/globals.css'; // Your global styles
+
+function MyApp({ Component, pageProps: { session, ...pageProps } }) {
+  return (
+    &lt;SessionProvider session={session}&gt;
+      &lt;Component {...pageProps} /&gt;
+    &lt;/SessionProvider&gt;
+  );
+}
+
+export default MyApp;
+</code></pre>
+                        </div>
+                    </li>
+                </ol>
+
+                <h2>3. Pages සහ API Routes ආරක්ෂා කිරීම</h2>
+                <p>
+                    Authentication system එකක් හැදුවට පස්සේ, වැදගත්ම දේ තමයි login නොවූ පරිශීලකයින්ට access විය නොහැකි ලෙස pages සහ API endpoints ආරක්ෂා කිරීම.
+                </p>
+                <h3>Client-Side Protection (`useSession` hook)</h3>
+                <p>
+                    Component එකක් තුළ user login වෙලාද කියලා දැනගන්න <span class="highlight">useSession</span> hook එක භාවිතා කරන්න පුළුවන්.
+                </p>
+                <div class="code-block">
+<pre><code>import { useSession, signIn, signOut } from 'next-auth/react';
+
+export default function MyComponent() {
+  const { data: session, status } = useSession();
+
+  if (status === 'loading') {
+    return &lt;p&gt;Loading...&lt;/p&gt;;
+  }
+
+  if (session) {
+    return (
+      &lt;&gt;
+        Signed in as {session.user.email} &lt;br /&gt;
+        &lt;button onClick={() => signOut()}&gt;Sign out&lt;/button&gt;
+      &lt;/&gt;
+    );
+  }
+
+  return (
+    &lt;&gt;
+      Not signed in &lt;br /&gt;
+      &lt;button onClick={() => signIn()}&gt;Sign in&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+                </div>
+
+                <h3 class="mt-4">Server-Side Protection (`getServerSideProps`)</h3>
+                <p>
+                    Client-side protection එකේදී, page එකේ content එක මොහොතකට unauthenticated userට පෙනී, පසුව redirect වෙන්න පුළුවන්. මෙය වළක්වා, server එකේදීම page එක ආරක්ෂා කරන්න <span class="highlight">getSession</span> function එක `getServerSideProps` තුළ භාවිතා කරන්න පුළුවන්.
+                </p>
+                <div class="code-block">
+<pre><code>// File: pages/dashboard.js
+import { getSession } from 'next-auth/react';
+
+export default function Dashboard({ user }) {
+  return &lt;h1&gt;Welcome to your Dashboard, {user.name}!&lt;/h1&gt;;
+}
+
+export async function getServerSideProps(context) {
+  const session = await getSession(context);
+
+  // If there's no session, redirect to the login page
+  if (!session) {
+    return {
+      redirect: {
+        destination: '/api/auth/signin', // Default NextAuth signin page
+        permanent: false,
+      },
+    };
+  }
+
+  // If there is a session, pass the user data to the page
+  return {
+    props: {
+      user: session.user,
+    },
+  };
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    දැන් login නොවූ කෙනෙක් `/dashboard` වෙත යන්න උත්සාහ කළොත්, server එකෙන්ම ඔහුව login page එකට redirect කරයි.
+                </p>
+
+                <h2>4. Hands-on: Login & Registration (with NextAuth.js)</h2>
+                <p>
+                    අපි ఇప్పుడు ඉහත `getServerSideProps` උදාහරණය භාවිතා කර, ආරක්ෂිත dashboard page එකක් සහ login/logout functionality එකක් හදමු.
+                </p>
+                <ol>
+                    <li>
+                        <strong>NextAuth.js Setup කිරීම:</strong>
+                        <p>ඉහත පියවර 2 හි "NextAuth.js Setup කිරීම" කොටසේ ඇති සියලුම දේ (install, API route, `_app.js` modification, `.env.local` file) ඔබේ project එකේ ක්‍රියාත්මක කරන්න.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>ආරක්ෂිත Dashboard Page එක සෑදීම:</strong>
+                        <p>`pages/dashboard.js` නමින් file එකක් සාදා, ඉහත "Server-Side Protection" කොටසේ ඇති code එක ඇතුළත් කරන්න.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>Login/Logout Buttons එකතු කිරීම:</strong>
+                        <p>ඔබේ Navbar එකට හෝ homepage එකට, ඉහත "Client-Side Protection" කොටසේ ඇති `MyComponent` උදාහරණයේ code එක එකතු කර, login/logout buttons පෙන්වන්න.</p>
+                        <div class="code-block">
+<pre><code>// Example: Add this to your Navbar.js
+import { useSession, signIn, signOut } from 'next-auth/react';
+
+// Inside your Navbar component...
+const { data: session } = useSession();
+
+// ...
+// In your JSX
+{session ? (
+  &lt;button onClick={() => signOut()}&gt;Sign Out&lt;/button&gt;
+) : (
+  &lt;button onClick={() => signIn()}&gt;Sign In&lt;/button&gt;
+)}
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-3">
+                        <strong>පරීක්ෂා කිරීම:</strong>
+                        <ul>
+                            <li>මුලින්ම, <a href="http://localhost:3000/dashboard" target="_blank">http://localhost:3000/dashboard</a> වෙත යන්න. ඔබව login page එකට redirect විය යුතුයි.</li>
+                            <li>"Sign In" button එක click කරන්න. ඔබව NextAuth.js හි default login page එකට ගෙන යනු ඇත.</li>
+                            <li>Email: `user@example.com` සහ Password: `password` (අපි API route එකේ hard-code කළ dummy user) ඇතුළත් කර sign in වන්න.</li>
+                            <li>දැන් ඔබව නැවත app එකට ගෙන ආ පසු, නැවත `/dashboard` වෙත යන්න. මෙවර ඔබට "Welcome to your Dashboard, Test User!" යන පණිවිඩය පෙනෙනු ඇත.</li>
+                            <li>"Sign Out" button එක click කර, නැවත `/dashboard` වෙත ගියොත්, ඔබව නැවත login page එකට redirect විය යුතුයි.</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="nav-buttons">
+                    <a href="module6.html" class="btn btn-outline-secondary">&laquo; Module 6: API Routes</a>
+                    <a href="module8.html" class="btn btn-primary">Module 8: State Management &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

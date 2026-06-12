@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මානව පෝෂණය (Human Nutrition)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', sans-serif;
+            background-color: #f4f4f9;
+        }
+        .hero-section {
+            background-color: #4CAF50;
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        .section-title {
+            color: #2E7D32;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #2E7D32;
+            margin: 10px auto 0;
+        }
+        .card-header-custom {
+            background-color: #388E3C;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .table-responsive {
+            margin-top: 1rem;
+        }
+        .nutrient-card {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">නිරෝගී දිවියකට නිවැරදි පෝෂණය</h1>
+            <p class="lead">මිනිසාගේ වර්ධනයට, ශක්තිය ලබාගැනීමට සහ දේහ කොටස් යථා තත්ත්වයට පත් කිරීමට අත්‍යවශ්‍ය පෝෂක, ආහාර මගින් සපයාගැනීම අතිශයින් වැදගත් වේ.</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section id="nutrients">
+            <h2 class="section-title">5.1 පෝෂක සංඝටක (Nutrient Components)</h2>
+            <p>ආහාරයක අඩංගු විය යුතු ප්‍රධාන පෝෂක සංඝටක කිහිපයකි. ආහාරයක බහුලව අඩංගු වන්නේ ප්‍රෝටීන, ලිපිඩ හා කාබෝහයිඩ්‍රේට වන අතර, ඊට අමතරව ඛනිජ, විටමින් සහ ජලය ද අත්‍යවශ්‍ය වේ.</p>
+            
+            <div class="row">
+                <div class="col-lg-6 nutrient-card">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">කාබෝහයිඩ්‍රේට</div>
+                        <div class="card-body">
+                            <p>ප්‍රධාන වශයෙන් කාබන්, හයිඩ්‍රජන් හා ඔක්සිජන් වලින් සමන්විත වන අතර, හයිඩ්‍රජන් හා ඔක්සිජන් 2:1 අනුපාතයට පවතී. ප්‍රධාන ශක්ති ප්‍රභවයකි. කාබෝහයිඩ්‍රේට ග්‍රෑමයකින් කිලෝ කැලරි 4ක ශක්තියක් නිපදවේ. ධාන්‍ය හා අල බෝගවල පිෂ්ඨය ලෙස බහුලව ඇත.</p>
+                            <strong>ප්‍රධාන වර්ග:</strong>
+                            <ul>
+                                <li><strong>මොනොසැකරයිඩ (සරල සීනි):</strong> ග්ලූකෝස්, පෘක්ටෝස්, ගැලැක්ටෝස්.</li>
+                                <li><strong>ඩයිසැකරයිඩ:</strong> සුක්‍රෝස් (උක් සීනි), ලැක්ටෝස් (කිරි සීනි), මෝල්ටෝස්.</li>
+                                <li><strong>පොලිසැකරයිඩ:</strong> පිෂ්ඨය, ග්ලයිකොජන් (සත්ත්ව පිෂ්ඨය), සෙලියුලෝස් (තන්තු).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 nutrient-card">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">ප්‍රෝටීන</div>
+                        <div class="card-body">
+                            <p>ඇමයිනෝ අම්ල බහු අවයවීකරණය වීමෙන් සෑදී ඇත. දේහ සෛල හා පටක නිර්මාණයට, වර්ධනයට, සහ ගෙවී ගිය කොටස් අලුත්වැඩියාවට අත්‍යවශ්‍ය වේ.</p>
+                            <strong>වැදගත්කම:</strong>
+                            <ul>
+                                <li>හෝර්මෝන හා එන්සයිම නිෂ්පාදනය.</li>
+                                <li>ප්‍රතිදේහ නිෂ්පාදනය.</li>
+                                <li>හිමොග්ලොබින් නිෂ්පාදනය.</li>
+                            </ul>
+                             <strong>අඩංගු ආහාර:</strong> මස්, මාළු, කිරි, බිත්තර සහ සෝයා, කඩල වැනි මාෂ බෝග.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 nutrient-card">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">ලිපිඩ (මේද හා තෙල්)</div>
+                        <div class="card-body">
+                             <p>කාමර උෂ්ණත්වයේදී ඝන තත්ත්වයේ පවතින ඒවා මේද ලෙසත්, ද්‍රව තත්ත්වයේ ඇති ඒවා තෙල් ලෙසත් හැඳින්වේ. වැඩිම ශක්ති ජනක අගය (ග්‍රෑමයකට කිලෝ කැලරි 9) ඇත්තේ ලිපිඩ වලය.</p>
+                             <strong>වැදගත්කම:</strong>
+                            <ul>
+                                <li>ශක්ති ප්‍රභවයක් ලෙස ක්‍රියා කිරීම.</li>
+                                <li>දේහ උෂ්ණත්වය රැක ගැනීම.</li>
+                                <li>අභ්‍යන්තර ඉන්ද්‍රියයන් ආරක්ෂා කිරීම.</li>
+                                <li>මේද ද්‍රාව්‍ය විටමින් (A, D, E, K) සංශ්ලේෂණයට උපකාරී වීම.</li>
+                            </ul>
+                            <strong>අඩංගු ආහාර:</strong> රට කජු, මාගරින්, පොල්, තල.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 nutrient-card">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">ජලය</div>
+                        <div class="card-body">
+                             <p>පෝෂකයක් ලෙස නොසැලකුනද, මිනිස් සිරුරේ බරින් 70%ක් පමණ ජලය වේ. ආහාර නොමැතිව සති කිහිපයක් ජීවත් විය හැකි වුවත්, ජලය නොමැතිව දින 2-3කට වඩා ජීවත් විය නොහැකිය.</p>
+                            <strong>ප්‍රයෝජන:</strong>
+                            <ul>
+                                <li>සියලු පරිවෘත්තීය ක්‍රියා සඳහා මාධ්‍යයක් ලෙස ක්‍රියා කිරීම.</li>
+                                <li>ආහාර ජීර්ණයට හා අවශෝෂණයට උපකාරී වීම.</li>
+                                <li>අපද්‍රව්‍ය බැහැර කිරීමේ මාධ්‍යයක් ලෙස ක්‍රියා කිරීම.</li>
+                            </ul>
+                            <p>සාමාන්‍ය පුද්ගලයෙකු දිනකට ජලය ලීටර් 2-3ක් බැහැර කරන බැවින්, ප්‍රමාණවත් පරිදි ජලය පානය කිරීම අත්‍යවශ්‍ය වේ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card nutrient-card shadow-sm">
+                 <div class="card-header card-header-custom">විටමින් සහ ඛනිජ</div>
+                 <div class="card-body">
+                    <p>ශරීරයේ ජෛව රසායනික ක්‍රියාවලි සඳහා විටමින් අත්‍යවශ්‍ය වන අතර, පටක නිර්මාණය සහ රසායනික ක්‍රියාවලි සඳහා ඛනිජ ලවණ අවශ්‍ය වේ.</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                             <thead>
+                                <tr>
+                                    <th>විටමිනය/ඛනිජය</th>
+                                    <th>ක්‍රියාකාරිත්වය</th>
+                                    <th>ඌනතා ලක්ෂණ</th>
+                                    <th>අඩංගු ආහාර</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>විටමින් A</strong></td>
+                                    <td>වර්ධනය, සමේ හා අක්ෂිවල නිරෝගීතාවය</td>
+                                    <td>රාත්‍රී අන්ධතාවය, බ්‍රීටෝ ලප ඇතිවීම</td>
+                                    <td>බිත්තර කහමදය, කොළ සහ කහ පැහැති එළවළු, පළතුරු</td>
+                                </tr>
+                                 <tr>
+                                    <td><strong>විටමින් C</strong></td>
+                                    <td>වර්ධනය, විදුරු මස් නිරෝගීතාව, ලේ කැටි ගැසීමට අවශ්‍ය කොලැජන් නිපදවීම</td>
+                                    <td>විදුරු මස් ආබාධ, අභ්‍යන්තර ලේ ගැලීම</td>
+                                    <td>දොඩම් කුලයේ පළතුරු, නෙල්ලි, පේර, තක්කාලි</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>යකඩ</strong></td>
+                                    <td>හිමෝග්ලොබින් නිෂ්පාදනය</td>
+                                    <td>රක්ත හීනතාව, අලස බව</td>
+                                    <td>මස්, තද කොළ පැහැති එළවළු, පළතුරු</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>කැල්සියම්</strong></td>
+                                    <td>දත් හා අස්ථි වර්ධනය</td>
+                                    <td>අස්ථි හා දත් දුර්වල වීම, රිකට්සියාව</td>
+                                    <td>කිරි ආහාර, බිත්තර, කුඩා මාළු, තද කොළ පැහැති එළවළු</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>අයඩීන්</strong></td>
+                                    <td>තයිරොක්සින් හෝර්මෝනය නිෂ්පාදනය</td>
+                                    <td>බුද්ධි වර්ධනය අඩාල වීම, ගලගණ්ඩය</td>
+                                    <td>මුහුදු ආහාර, අයඩින් යෙදූ ලුණු</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        
+        <section id="problems">
+            <h2 class="section-title">5.2 ශ්‍රී ලංකාවේ පෝෂණ ගැටලු</h2>
+            <p>පුද්ගලයෙකු ගන්නා ආහාරයේ අත්‍යවශ්‍ය පෝෂක නියමිත ප්‍රමාණයට වඩා අඩුවෙන් හෝ වැඩියෙන් තිබීම දුපෝෂණය (Malnutrition) ලෙස හැඳින්වේ. මෙය මන්දපෝෂණය සහ අධිපෝෂණය ලෙස ආකාර දෙකකි.</p>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">මන්දපෝෂණය (Undernutrition)</div>
+                        <div class="card-body">
+                            <p>පෝෂක එකක් හෝ කිහිපයක් නියමිත ප්‍රමාණයට වඩා අඩුවෙන් තිබීමයි. ළදරුවන්, ළමුන්, ගර්භණී හා කිරිදෙන මව්වරුන් దీనిට බහුලව ගොදුරු වේ.</p>
+                            <strong>ප්‍රධාන ඌනතා:</strong>
+                            <ul>
+                                <li><strong>ප්‍රෝටීන-ශක්ති මන්දපෝෂණය (PEM):</strong> දිගුකලක් පැවතීමෙන් මැරැස්මස් හා ක්වෝෂියොකෝර් රෝග තත්ත්ව ඇතිවේ.</li>
+                                <li><strong>විටමින් A ඌනතාව:</strong> රාත්‍රී අන්ධතාව, ඇස් වියළීම සහ නිතර ශ්වසන රෝග වැළඳීම దీనిට හේතුවේ.</li>
+                                <li><strong>යකඩ ඌනතාව:</strong> රක්ත හීනතාවයට හේතුවන අතර ශ්‍රී ලංකාවේ බහුලව පවතී.</li>
+                                <li><strong>අයඩින් ඌනතාව:</strong> ගලගණ්ඩය රෝගයට සහ බුද්ධි වර්ධනය අඩාල වීමට හේතු වේ.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                     <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">අධිපෝෂණය (Overnutrition)</div>
+                        <div class="card-body">
+                            <p>ප්‍රධාන පෝෂක, විශේෂයෙන් කාබෝහයිඩ්‍රේට හා ලිපිඩ, සීමාවකින් තොරව පරිභෝජනය කිරීම සහ ශාරීරික ක්‍රියාකාරකම් අඩු වීම దీనిට හේතුවේ.</p>
+                            <strong>ප්‍රධාන ප්‍රතිඵලය - ස්ථුලතාව (Obesity):</strong>
+                            <p>නියමිත උසට සාපේක්ෂව බර වැඩි වීමයි. වැඩිපුර ගන්නා කාබෝහයිඩ්‍රේට මේදය බවට පත්වී ශරීරයේ තැන්පත් වීමෙන් තරබාරු වීම සිදුවේ.</p>
+                             <strong>සෞඛ්‍ය ගැටලු:</strong>
+                            <ul>
+                                <li>හෘදයාබාධ.</li>
+                                <li>සන්ධිගත ආබාධ.</li>
+                                <li>අංශභාගය.</li>
+                                <li>මානසික අසහනය.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bmi">
+            <h2 class="section-title">ශරීර ස්කන්ධ දර්ශකය (Body Mass Index - BMI)</h2>
+            <p>ලෝක සෞඛ්‍ය සංවිධානය මගින් පුද්ගලයන්ගේ පෝෂණ තත්ත්වය මැනීම සඳහා ශරීර ස්කන්ධ දර්ශකය (BMI) හඳුන්වා දී ඇත.</p>
+            <p class="text-center lead"><strong>BMI = ශරීර බර (kg) / [උස (m) x උස (m)]</strong></p>
+            
+            <h5 class="text-center mt-4">වැඩිහිටියන් සඳහා BMI අගයන්</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>පෝෂණ තත්ත්වය</th>
+                            <th>ආසියාතික රටවල BMI අගය</th>
+                            <th>ජාත්‍යන්තර BMI අගය</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>බර අඩු</td>
+                            <td>18.5 ට අඩු</td>
+                            <td>18.5 ට අඩු</td>
+                        </tr>
+                         <tr>
+                            <td>සුදුසු බර</td>
+                            <td>18.5 - 22.9</td>
+                            <td>18.5 - 24.9</td>
+                        </tr>
+                         <tr>
+                            <td>බර වැඩි</td>
+                            <td>23.0 - 26.9</td>
+                            <td>25.0 - 29.9</td>
+                        </tr>
+                        <tr>
+                            <td>ස්ථුලතාව / තරබාරු</td>
+                            <td>27.0 ට වැඩි</td>
+                            <td>30.0 ට වැඩි</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="diet">
+             <h2 class="section-title">සමබල ආහාර වේලක් සහ යහපත් සෞඛ්‍යය</h2>
+             <p>මනා සෞඛ්‍ය තත්ත්වයක් පවත්වා ගැනීමට, දෛනික ආහාර වේලෙහි අඩංගු විය යුතු පෝෂක සංඝටක ප්‍රතිශතය පිළිබඳ අවබෝධයක් තිබීම වැදගත් වේ. පරිපූර්ණ ආහාර වේලක ශක්තිය සඳහා කාබෝහයිඩ්‍රේට හා ලිපිඩ, වර්ධනය සඳහා ප්‍රෝටීන සහ ආරක්ෂාව සඳහා විටමින් හා ඛනිජ අඩංගු විය යුතුය.</p>
+             <div class="card text-center shadow-sm">
+                 <div class="card-header card-header-custom">දෛනික ආහාර වේලක තිබිය යුතු පෝෂක ප්‍රතිශතය</div>
+                 <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>කාබෝහයිඩ්‍රේට:</strong> 45% - 65%</li>
+                        <li class="list-group-item"><strong>ලිපිඩ:</strong> 10% - 15%</li>
+                        <li class="list-group-item"><strong>ප්‍රෝටීන්:</strong> 10% - 25%</li>
+                    </ul>
+                 </div>
+                 <div class="card-footer text-muted">
+                    දිනකට ගන්නා ලුණු ප්‍රමාණය 5g කට සීමා කළ යුතුය.
+                 </div>
+             </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center mt-5">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Human Nutrition Guide. Information sourced from the provided educational material.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

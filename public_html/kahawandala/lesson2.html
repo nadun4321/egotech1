@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>කෘෂිකාර්මික කටයුතු කෙරෙහි දේශගුණික සාධකවල බලපෑම</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/414493/pexels-photo-414493.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+}
+.section-title {
+    border-bottom: 3px solid #0d6efd;
+    padding-bottom: 10px;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #0d6efd;
+    font-weight: bold;
+}
+.card-header {
+    background-color: #e9ecef;
+    font-weight: 500;
+}
+img.img-fluid {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0.3rem;
+}
+.assignment-box {
+    border-left: 5px solid #17a2b8;
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 0.3rem;
+}
+.table-responsive {
+    margin-top: 1rem;
+}
+footer {
+    background-color: #343a40;
+    color: #ffffff;
+    padding: 1rem 0;
+}
+footer p {
+    margin: 0;
+}
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<div class="container my-5">
+    <div class="hero text-center">
+        <h1 class="display-4">02: කෘෂිකාර්මික කටයුතු කෙරෙහි දේශගුණික සාධකවල බලපෑම</h1>
+        <p class="lead">දේශගුණය සහ කාලගුණය බෝග වගාවට බලපාන ආකාරය පිළිබඳ විස්තරාත්මක අධ්‍යයනයක්.</p>
+    </div>
+
+    <div class="card mb-4">
+         <div class="card-body">
+            <h5 class="card-title">මෙම පාඩම අධ්‍යයනය කිරීමෙන් ලැබෙන නිපුණතා:</h5>
+            <ul>
+                <li>ප්‍රශස්ත අස්වැන්නක් ලබා ගැනීම සඳහා කාලගුණික පරාමිතිවල බලපෑම දැන ගැනීම.</li>
+                <li>කාලගුණික පරාමිතිවලට අනුව බෝග වගා කළ යුතු කාලය තීරණය කිරීම.</li>
+                <li>දේශගුණික තත්ත්වවලට ගැලපෙන බෝග තෝරා ගැනීම.</li>
+                <li>අහිතකර කාලගුණික තත්ත්ව හේතුවෙන් බෝග වගාවට සිදු විය හැකි බලපෑම් අවම කර ගැනීම.</li>
+            </ul>
+        </div>
+    </div>
+    <p>බෝගයක අස්වැන්න තීරණය වන්නේ එහි ජානමය සංයුතිය සහ එය වගා කරන පරිසරය අනුවය. උසස් ගුණාත්මයෙන් යුතු අස්වැන්නක් සඳහා බෝගයට වඩාත් සුදුසු පරිසර සාධක ලබා දිය යුතු අතර, දේශගුණය යනු ඉන් එක් වැදගත් සාධකයකි. ප්‍රදේශයකට ගැලපෙන බෝග තෝරා ගැනීමට, අස්වනු වැඩි කර ගැනීමට සහ බෝග හානි අවම කර ගැනීමට දේශගුණය පිළිබඳ දැනුම අත්‍යවශ්‍ය වේ.</p>
+
+    <hr>
+
+    <h2 class="section-title">2.1 කාලගුණය හා දේශගුණය</h2>
+    
+    <h3>කාලගුණය (Weather)</h3>
+    <p>යම් ප්‍රදේශයක කෙටි කාලයක් තුළ වායුගෝලයේ පවතින ස්වභාවය (වර්ෂාපතනය, උෂ්ණත්වය, සුළඟ ආදිය) එම ප්‍රදේශයේ කාලගුණය ලෙස හැඳින්වේ.</p>
+    <div class="alert alert-secondary">
+        <strong>උදාහරණය:</strong> ගත වූ පැය 24 තුළ පොළොන්නරුවට මිලි මීටර 90 ක වර්ෂාපතනයක් ලැබුණු අතර සුළගේ වේගය පැයට කිලෝමීටර 27 ක් විය.
+    </div>
+
+    <h3>දේශගුණය (Climate)</h3>
+    <p>යම් ප්‍රදේශයක දීර්ඝ කාලයක් පුරා කාලගුණික දත්ත අධ්‍යයනය කර, ඒ ඇසුරෙන් දක්වන සාමාන්‍ය පරිසර තත්ත්වය දේශගුණය ලෙස හැඳින්වේ. එය කාලගුණික තත්ත්වවල දිගු කාලීන සාමාන්‍යයයි.</p>
+     <div class="alert alert-secondary">
+        <strong>උදාහරණය:</strong> පොළොන්නරුව වියළි දේශගුණයක් සහිත ප්‍රදේශයකි.
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">බෝග වගාවේ දී වැදගත් වන දේශගුණික සාධක</div>
+        <div class="card-body">
+            <ul>
+                <li>වර්ෂාපතනය </li>
+                <li>උෂ්ණත්වය </li>
+                <li>ආලෝකය </li>
+                <li>සාපේක්ෂ ආර්ද්‍රතාව </li>
+                <li>සුළඟ </li>
+            </ul>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3 class="section-title">2.1.1 වර්ෂාපතනය (Rainfall)</h3>
+    <p>වර්ෂාව ලෙස පොළොවට පතිත වන ජලය, ගලා නොගොස් එකතු වූයේ නම් එම ජල මට්ටමේ උස වර්ෂාපතනය ලෙස හැඳින්වේ. එය මිලිමීටර (mm) වලින් මනිනු ලැබේ.</p>
+    
+    <h4>වර්ෂාපතනය මැනීම</h4>
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <p>වර්ෂාපතනය මැනීම සඳහා <strong>වර්ෂාමාන (Rain gauges)</strong> භාවිත කෙරේ. මේවා ප්‍රධාන ආකාර දෙකකි:</p>
+            <ol>
+                <li><strong>සරල වර්ෂාමාන (Simple rain gauge):</strong> දෛනිකව පාඨාංක සටහන් කරගත යුතුය.</li>
+                <li><strong>ස්වයංක්‍රීය වර්ෂාමාන (Recording rain gauge):</strong> වර්ෂාපතනය ප්‍රස්තාර කඩදාසියක ස්වයංක්‍රීයව සටහන් වේ.</li>
+            </ol>
+            <p>නිවැරදි පාඨාංක ලබා ගැනීමට වර්ෂාමානය එළිමහන් ස්ථානයක, ආසන්නයේ ඇති ගස් හෝ ගොඩනැගිලිවල උස මෙන් දෙගුණයක් දුරින්, පොළොවේ සිට සෙ.මී. 30ක් උසින් සවිකළ යුතුය.</p>
+        </div>
+        <div class="col-md-5">
+                                <p class="text-center small mt-2">සරල වර්ෂාමානය සහ ක්‍රමාංකිත මිනුම් සරාව</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3 class="section-title">2.1.2 උෂ්ණත්වය (Temperature)</h3>
+    <p>වායුගෝලීය උෂ්ණත්වය, පොළොවේ සිට මීටර් 1.2 ක උසකින් තැබූ උෂ්ණත්වමානයකින් මනිනු ලැබේ. ඒකක ලෙස සෙල්සියස් (°C) හෝ ෆැරන්හයිට් (°F) භාවිත කරයි.</p>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">සාමාන්‍ය උෂ්ණත්වමානය</h5>
+                    <p>යම් මොහොතක වායුගෝලයේ උෂ්ණත්වය මැනීමට භාවිත කෙරේ.</p>
+                                    </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+             <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">උපරිම-අවම උෂ්ණත්වමානය</h5>
+                    <p>නියමිත කාල පරාසයක් තුළ පැවති උපරිම සහ අවම උෂ්ණත්ව මැනීමට භාවිත කෙරේ.</p>
+                                    </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3 class="section-title">2.1.3 ආලෝකය (Light)</h3>
+    <p>පෘථිවියේ ප්‍රධාන ආලෝක ප්‍රභවය සූර්යයා වේ. බෝග වගාව කෙරෙහි ආලෝකයේ බලපෑම ආකාර තුනකින් අධ්‍යයනය කෙරේ: <strong>ආලෝක තීව්‍රතාව</strong>, <strong>ආලෝකය පවතින කාල සීමාව</strong>, සහ <strong>ආලෝකයේ ගුණාත්මය</strong>.</p>
+    <ul>
+        <li><strong>ආලෝක තීව්‍රතාව (Light Intensity):</strong> සූර්යාලෝකයේ සැර බවයි. මෙය ලක්ස් (lux) ඒකකයෙන් මනිනු ලබන අතර ඒ සඳහා සූර්ය විකිරණමාන (Light meters) භාවිත කරයි.</li>
+        <li><strong>ආලෝකය පවතින කාල සීමාව (Light Duration):</strong> දවසක ආලෝකය ලැබෙන කාලය හෙවත් දිවා කාලයේ දිගයි. මෙය මැනීමට සූර්ය දීප්තමානය (Sunshine recorder) භාවිත කරයි.</li>
+        <li><strong>ආලෝකයේ ගුණාත්මය (Light Quality):</strong> සූර්යයාගෙන් ලැබෙන විවිධ තරංග ආයාම සහිත කිරණවල සංයුතියයි.</li>
+    </ul>
+     <div class="alert alert-info">
+        <strong>අමතර දැනුමට:</strong> ශ්‍රී ලංකාවේ දිගම දිනය ජූනි 21 (පැය 12 මිනි. 30) වන අතර කෙටිම දිනය දෙසැම්බර් 21 (පැය 11 මිනි. 40) වේ.
+    </div>
+
+    <hr>
+
+    <h3 class="section-title">2.1.4 සාපේක්ෂ ආර්ද්‍රතාව (Relative Humidity)</h3>
+    <p>වායුගෝලයේ ඇති ජල වාෂ්ප ප්‍රමාණය ආර්ද්‍රතාව ලෙස හැඳින්වේ. <strong>සාපේක්ෂ ආර්ද්‍රතාව</strong> යනු, නිශ්චිත උෂ්ණත්වයකදී වාත පරිමාවක ඇති ජල වාෂ්ප ප්‍රමාණය, එම වාත පරිමාව සංතෘප්ත කිරීමට අවශ්‍ය ජල වාෂ්ප ප්‍රමාණයට දක්වන අනුපාතය ප්‍රතිශතයක් ලෙස දැක්වීමයි.</p>
+    <p>මෙය මැනීමට <strong>තෙත් හා වියළි බල්බ උෂ්ණත්වමානය (Wet and Dry Bulb Thermometer)</strong> හෝ වෙනත් ආර්ද්‍රතාමාන (Hygrometers) භාවිත කෙරේ.</p>
+    
+    <h4>සාපේක්ෂ ආර්ද්‍රතාව ගණනය කිරීම</h4>
+    <p>තෙත් හා වියළි බල්බ උෂ්ණත්වමාන පාඨාංක දෙක ලබාගෙන, ඒවායේ වෙනස ගණනය කර, විශේෂ වගුවක් ආධාරයෙන් සාපේක්ෂ ආර්ද්‍රතාව සොයා ගනු ලැබේ.</p>
+    <p><strong>උදාහරණය:</strong></p>
+    <ul>
+        <li>වියළි බල්බ පාඨාංකය = 30°C </li>
+        <li>තෙත් බල්බ පාඨාංකය = 28°C </li>
+        <li>පාඨාංක අතර වෙනස = 30 - 28 = 2°C </li>
+        <li>වගුවට අනුව, වියළි බල්බ උෂ්ණත්වය 30°C වන විට සහ වෙනස 2.0°C වන විට අදාළ සාපේක්ෂ ආර්ද්‍රතාව = <strong>86%</strong>.</li>
+    </ul>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <caption class="caption-top">වගුව 2.1: සාපේක්ෂ ආර්ද්‍රතාව (%) ගණනය කිරීමේ වගුව (උපුටා ගැනීමකි)</caption>
+            <thead class="table-dark">
+                <tr>
+                    <th rowspan="2" class="align-middle text-center">වියළි බල්බ උෂ්ණත්වමාන පාඨාංකය (°C)</th>
+                    <th colspan="6" class="text-center">වියළි බල්බ හා තෙත් බල්බ උෂ්ණත්වමාන පාඨාංක අතර වෙනස (°C)</th>
+                </tr>
+                <tr>
+                    <th>0.5</th>
+                    <th>1.0</th>
+                    <th>1.5</th>
+                    <th>2.0</th>
+                    <th>2.5</th>
+                    <th>3.0</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>28</td><td>96</td><td>93</td><td>89</td><td>85</td><td>82</td><td>78</td></tr>
+                <tr><td>29</td><td>96</td><td>93</td><td>89</td><td>86</td><td>82</td><td>79</td></tr>
+                <tr><td><b>30</b></td><td>96</td><td>93</td><td>89</td><td><b>86</b></td><td>83</td><td>79</td></tr>
+                <tr><td>31</td><td>96</td><td>93</td><td>89</td><td>86</td><td>83</td><td>80</td></tr>
+                <tr><td>32</td><td>96</td><td>93</td><td>90</td><td>86</td><td>83</td><td>80</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr>
+
+    <h3 class="section-title">2.1.5 සුළඟ (Wind)</h3>
+    <p>වායුගෝලයේ එක් ස්ථානයක සිට තවත් ස්ථානයකට වාතය ගමන් කිරීම සුළඟ ලෙස හැඳින්වේ. මෙහිදී <strong>සුළගේ වේගය</strong> සහ <strong>දිශාව</strong> මනිනු ලැබේ.</p>
+    <div class="row">
+        <div class="col-md-6 text-center">
+            <p><strong>සුළගේ වේගය</strong> මැනීමට <strong>අනිලමානය (Anemometer)</strong> භාවිත කරයි. වේගය පැයට කිලෝමීටර (km/h) වලින් මනිනු ලැබේ.</p>
+                    </div>
+        <div class="col-md-6 text-center">
+            <p><strong>සුළගේ දිශාව</strong> මැනීමට <strong>සුළං දිශා දර්ශකය (Wind Vane)</strong> භාවිත කරයි. ඊ හිස සුළඟ හමා එන දිශාවට යොමු වේ.</p>
+                    </div>
+    </div>
+
+    <hr>
+    
+    <h2 class="section-title">2.2 බෝග වගාවට දේශගුණික සාධකවල බලපෑම්</h2>
+    <p>බිම් සැකසීමේ සිට අස්වනු නෙළීම දක්වා සියලු කෘෂිකාර්මික ක්‍රියාවලි සහ ප්‍රභාසංස්ලේෂණය වැනි ශාක ක්‍රියාවලි කෙරෙහි දේශගුණික සාධක ඍජුව හා වක්‍රව බලපායි. යම් සාධකයක් අවශ්‍ය ප්‍රමාණයට වඩා අඩු වීම හෝ වැඩි වීම බෝග වගාවට අහිතකර වේ. සෑම ජීව ක්‍රියාවලියක් සඳහාම දේශගුණික සාධකයක <strong>ප්‍රශස්ත පරාසයක් (Optimal range)</strong> පවතී.</p>
+    
+    <h3>2.2.1 වර්ෂාපතනයේ බලපෑම</h3>
+    <p>ශ්‍රී ලංකාවේ දේශගුණය කෙරෙහි බලපාන ප්‍රධාන සාධකය වර්ෂාපතනයයි.</p>
+    <h4>ශ්‍රී ලංකාවට වර්ෂාපතනය ලැබෙන ක්‍රම</h4>
+    <p>වර්ෂාව ලැබෙන ප්‍රධාන ක්‍රම තුනකි:</p>
+    <ul>
+        <li><strong>මෝසම් වැසි (Monsoonal Rains):</strong>
+            <ul>
+                <li><strong>නිරිත දිග මෝසම:</strong> මැයි සිට සැප්තැම්බර් දක්වා, ප්‍රධාන වශයෙන් දිවයිනේ නිරිත දිග ප්‍රදේශයට හා කඳුකරයට වැසි ලැබේ.</li>
+                <li><strong>ඊසාන දිග මෝසම:</strong> නොවැම්බර් සිට පෙබරවාරි දක්වා, ප්‍රධාන වශයෙන් දිවයිනේ නැගෙනහිර සහ උතුරු මැද ප්‍රදේශවලට වැසි ලැබේ.</li>
+            </ul>
+        </li>
+        <li><strong>සංවහන වැසි (Convectional Rains):</strong> අන්තර් මෝසම් කාලවලදී (මාර්තු-අප්‍රේල් සහ සැප්තැම්බර්-නොවැම්බර්) සවස් කාලයේ ඇතිවන ගිගුරුම් සහිත වැසි.</li>
+        <li><strong>වා සුළි වැසි (Cyclonic Rains):</strong> වායුගෝලයේ පීඩන අවපාත නිසා ඇතිවන තද සුළං සහිත නොකඩවා පවතින වර්ෂාවයි.</li>
+    </ul>
+    
+    <h4>වර්ෂාපතන රටා හා වගා කන්න</h4>
+    <p>වර්ෂාපතන රටාව අනුව ශ්‍රී ලංකාවේ ප්‍රධාන වගා කන්න දෙකක් හඳුනාගෙන ඇත:</p>
+    <ul>
+        <li><strong>යල කන්නය:</strong> පළමු අන්තර් මෝසම් (මාර්තු-අප්‍රේල්) සහ නිරිත දිග මෝසම් (මැයි-සැප්තැම්බර්) වර්ෂාව මත රඳා පවතී.</li>
+        <li><strong>මහ කන්නය:</strong> දෙවන අන්තර් මෝසම් (ඔක්තෝබර්-නොවැම්බර්) සහ ඊසාන දිග මෝසම් (දෙසැම්බර්-පෙබරවාරි) වර්ෂාව මත රඳා පවතී.</li>
+    </ul>
+    <p>මෙම වර්ෂාපතන රටාව නිසා ශ්‍රී ලංකාවේ මාසික වර්ෂාපතන ව්‍යාප්තිය <strong>ද්වී ශීර්ෂාකාර (bi-modal)</strong> හැඩයක් ගනී.</p>
+    
+    <div class="row mt-4">
+        <div class="col-lg-6">
+            <div class="card border-success h-100">
+                <div class="card-header bg-success text-white">වර්ෂාපතනයේ හිතකර බලපෑම්</div>
+                <div class="card-body">
+                    <ul>
+                        <li>මඳ වැසි බිම් සැකසීමට සහ බීජ ප්‍රරෝහණයට හිතකරය.</li>
+                        <li>පැළ වර්ධනයට තරමක් වැඩි වර්ෂාවක් සුදුසුය.</li>
+                        <li>අස්වනු මෝරන කාලයට වියළි දේශගුණයක් තිබීම හිතකරය.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-danger h-100">
+                <div class="card-header bg-danger text-white">වර්ෂාපතනයේ අහිතකර බලපෑම්</div>
+                <div class="card-body">
+                    <ul>
+                        <li>අධික වර්ෂාව බිම් සැකසීමට අපහසු කරයි, බීජ කුණු වීමට හේතු වේ.</li>
+                        <li>මල් පිපෙන විට තද වැසි ලැබීමෙන් පරාග සේදී යයි.</li>
+                        <li>අධික වර්ෂාව නිසා ධාන්‍ය අස්වනු මේරීම ප්‍රමාද වන අතර පලතුරුවල පැණි රස අඩු වේ.</li>
+                        <li>ජල ගැලීම් නිසා පැළ මිය යා හැකිය.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>2.2.3 ආලෝකයේ බලපෑම</h3>
+    <p>ආලෝක තීව්‍රතාව, ගුණාත්මය සහ පවතින කාල සීමාව බෝග වගාවට බලපායි.</p>
+    <ul>
+        <li><strong>ආලෝක තීව්‍රතාව:</strong> ප්‍රභාසංස්ලේෂණයට අත්‍යවශ්‍ය වේ. සමහර ශාක (උදා: මිරිස්, වී) වැඩි ආලෝක තීව්‍රතාවකට ප්‍රිය කරන අතර තවත් ශාක (උදා: ඇන්තූරියම්, කෝපි) අඩු තීව්‍රතාවකට ප්‍රිය කරයි.</li>
+        <li><strong>ආලෝකයේ ගුණාත්මය:</strong> නිල් සහ රතු ආලෝකය ප්‍රභාසංස්ලේෂණයටත්, රතු ආලෝකය බීජ ප්‍රරෝහණයටත් හිතකර වේ. පාරජම්බුල (UV) කිරණ ශාක සෛලවලට හානි කරයි.</li>
+        <li><strong>ආලෝකය පවතින කාල සීමාව (ප්‍රභා අවධි සංවේදීතාව - Photoperiodism):</strong> ශාකවල මල් හට ගැනීමට දිවා කාලයේ දිග බලපායි.
+            <ul>
+                <li><strong>කෙටි දින ශාක (Short-day plants):</strong> මල් පිපීමට කෙටි දිවා කාලයක් අවශ්‍ය වේ (උදා: උක්, මුං, ස්ට්‍රෝබෙරි). මේවා මහ කන්නයේ වගාවට සුදුසුය.</li>
+                <li><strong>දිගු දින ශාක (Long-day plants):</strong> මල් පිපීමට දිගු දිවා කාලයක් අවශ්‍ය වේ (උදා: කැරට්, බීට්, රාබු). මේවා යල කන්නයේ වගාවට සුදුසුය.</li>
+                <li><strong>දින උදාසීන ශාක (Day-neutral plants):</strong> මල් පිපීමට දිවා කාලයේ දිග බලපාන්නේ නැත (උදා: නව වී ප්‍රභේද, තක්කාලි, මිරිස්). මේවා ඕනෑම කන්නයක වගා කළ හැකිය.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h2 class="section-title">2.3 ශ්‍රී ලංකාවේ කෘෂි දේශගුණික කලාප</h2>
+    <p>පරිසර සාධක සමඟ වගා කටයුතු ගලපා ගැනීමේ පහසුව සඳහා ශ්‍රී ලංකාව විවිධ කලාපවලට බෙදා ඇත.</p>
+    
+    <h4>ප්‍රධාන දේශගුණික කලාප</h4>
+    <p>වාර්ෂික වර්ෂාපතනය පදනම් කරගෙන ශ්‍රී ලංකාව ප්‍රධාන දේශගුණික කලාප 3කට බෙදේ:</p>
+    <ul>
+        <li><strong>තෙත් කලාපය (Wet Zone):</strong> වාර්ෂික වර්ෂාපතනය 2500 mm ට වැඩි.</li>
+        <li><strong>අතරමැදි කලාපය (Intermediate Zone):</strong> වාර්ෂික වර්ෂාපතනය 1750 - 2500 mm අතර.</li>
+        <li><strong>වියළි කලාපය (Dry Zone):</strong> වාර්ෂික වර්ෂාපතනය 1750 mm ට අඩු.</li>
+    </ul>
+    
+    <h4>කෘෂි දේශගුණික කලාප</h4>
+    <p>ඉහත දේශගුණික කලාප, මුහුදු මට්ටමේ සිට උස (උච්චත්වය) අනුව තවදුරටත් උප කලාපවලට බෙදීමෙන් <strong>කෘෂි දේශගුණික කලාප 7ක්</strong> නිර්මාණය කර ඇත.</p>
+    <ul>
+        <li><strong>උඩරට (Up Country):</strong> උස මීටර් 900 ට වැඩි </li>
+        <li><strong>මැදරට (Mid Country):</strong> උස මීටර් 300 - 900 අතර </li>
+        <li><strong>පහතරට (Low Country):</strong> උස මීටර් 300 ට අඩු </li>
+    </ul>
+    <p>උදාහරණ: උඩරට තෙත් කලාපය (WU), පහතරට වියළි කලාපය (DL).</p>
+    
+    <h4>කෘෂි පාරිසරික කලාප</h4>
+    <p>කෘෂි දේශගුණික කලාප, තවදුරටත් භූ විෂමතාව, පස් වර්ගය, සහ භූමි භාවිතය වැනි කරුණු පදනම් කරගෙන <strong>කෘෂි පාරිසරික කලාප 46කට</strong> බෙදා ඇත. මෙම වර්ගීකරණය මගින් ඒ ඒ කලාපයට සුදුසු බෝග නිර්දේශ කිරීම, වගා කටයුතු සැලසුම් කිරීම සහ කෘෂිකාර්මික ව්‍යාපෘති ක්‍රියාත්මක කිරීම පහසු වේ.</p>
+    
+    
+    <hr>
+
+    <div class="card assignment-box my-5">
+        <div class="card-header bg-info text-white">අභ්‍යාස</div>
+        <div class="card-body">
+            <p><strong>01.</strong> පසුගිය දින කිහිපය තුළ අනුරාධපුරය, මඩකලපුව හා අම්පාර දිස්ත්‍රික්කවලට ධාරානිපාත වර්ෂාව ලැබී ඇත. దీనిට හේතුව ඊසාන දිග මෝසම සක්‍රීය වීමයි.</p>
+            <ol type="i">
+                <li>මෙම ප්‍රවෘත්ති ප්‍රකාශය කර ඇත්තේ වර්ෂයේ කුමන මාසයක විය හැකි ද? </li>
+                <li>මෙම වර්ෂාව පදනම් කරගෙන වගා කෙරෙන වගා කන්නය කුමක්ද? </li>
+                <li>ඊසාන දිග මෝසම් වර්ෂාව වැඩිපුර ලැබෙන්නේ දිවයිනේ කුමන දේශගුණික කලාපයටද? </li>
+            </ol>
+            <hr>
+            <p><strong>02.</strong></p>
+             <ol type="i">
+                <li>සුළගේ වේගය හා දිශාව මැනීමට භාවිත කරන උපකරණ වෙන් වෙන්ව නම් කරන්න.</li>
+                <li>නිරිත දිශාවෙන් සුළං හමා එන විට සුළං දිශා දර්ශකයේ ඊ හිස යොමුව ඇත්තේ කුමන දිශාවට ද? පැහැදිලි කරන්න.</li>
+                <li>බෝග වගාවට සුළඟ මගින් ඇතිවන හිතකර බලපෑම් දෙකක් සඳහන් කරන්න.</li>
+            </ol>
+            <hr>
+            <p><strong>03.</strong> තෙත් හා වියළි බල්බ උෂ්ණත්වමානයකින් ආර්ද්‍රතාව මැනීමේ දී වියළි බල්බ පාඨාංකය 32°C ක් ද, තෙත් බල්බ පාඨාංකය 28°C ක් ද නම්, ආර්ද්‍රතා වගුව ආධාරයෙන් සාපේක්ෂ ආර්ද්‍රතාව සොයන්න.</p>
+            <hr>
+            <p><strong>05.</strong> කෘෂි පාරිසරික කලාප වර්ගීකරණයේ වැදගත්කම පැහැදිලි කරන්න.</p>
+        </div>
+    </div>
+    
+    <hr>
+
+    <h2 class="section-title">පාරිභාෂික ශබ්දමාලාව</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr><th>සිංහල පදය</th><th>English Term</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>කාලගුණය</td><td>Weather </td></tr>
+                <tr><td>දේශගුණය</td><td>Climate </td></tr>
+                <tr><td>වර්ෂාපතනය</td><td>Rainfall </td></tr>
+                <tr><td>උෂ්ණත්වය</td><td>Temperature </td></tr>
+                <tr><td>ආලෝක තීව්‍රතාව</td><td>Light intensity </td></tr>
+                <tr><td>ආලෝකය පවතින කාල සීමාව</td><td>Light duration </td></tr>
+                <tr><td>ආලෝකයේ ගුණාත්මය</td><td>Light quality </td></tr>
+                <tr><td>සාපේක්ෂ ආර්ද්‍රතාව</td><td>Relative humidity </td></tr>
+                <tr><td>නිරිත දිග මෝසම</td><td>South west monsoon </td></tr>
+                <tr><td>ඊසාන දිග මෝසම</td><td>North east monsoon </td></tr>
+                <tr><td>ප්‍රභා අවධි සංවේදීතාව</td><td>Photoperiodism </td></tr>
+                <tr><td>දේශගුණික කලාප</td><td>Climatic zones </td></tr>
+                <tr><td>කෘෂි දේශගුණික කලාප</td><td>Agro climatic zones </td></tr>
+                <tr><td>කෘෂි පාරිසරික කලාප</td><td>Agro ecological zones </td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center p-3 mt-5">
+    <p>&copy; 2025 - කෘෂිකර්ම අධ්‍යයන සටහන</p>
+</footer>
+
+<script src="[https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js](https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js)"></script>
+
+
+</body>
+</html>

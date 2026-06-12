@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Live Data Delete - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+        .btn-delete {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="p-5 mb-4 bg-danger text-white rounded-3">
+            <div class="container-fluid py-4">
+                <h1 class="display-5 fw-bold">Module 9: Live Data Delete කිරීම</h1>
+                <p class="col-md-10 fs-5">
+                    පරිශීලකයාට දත්ත මැකීමට ඉඩ සලසමු. වැරදීමකින් දත්ත මැකීම වැළැක්වීමට confirmation modal එකක්ද භාවිතා කරමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                
+                <h2>1. Delete Interface එක (HTML Table & Confirmation Modal)</h2>
+                <p>
+                    Users ලා පෙන්වන table එකේ, દરેક row එකට අදාලව "Delete" බොත්තමක් ඇතුළත් කරමු. එම බොත්තම click කල විට, තහවුරු කිරීමේ modal එකක් pop-up විය යුතුය.
+                </p>
+                <p>
+                    ඔබගේ project folder එකේ, <code>live-delete.html</code> නමින් අලුත් file එකක් සාදා පහත <strong>HTML කේතය</strong> ඇතුලත් කරන්න.
+                </p>
+
+                <div class="code-block">
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;Live Data Delete&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="container mt-5"&gt;
+    &lt;h1&gt;User Management&lt;/h1&gt;
+    &lt;p&gt;Click the "Delete" button on any row to remove a user.&lt;/p&gt;
+
+    &lt;div id="messageDiv"&gt;&lt;/div&gt;
+    &lt;div id="userTableDiv"&gt;Loading users...&lt;/div&gt;
+
+    &lt;!-- Bootstrap Confirmation Modal --&gt;
+    &lt;div class="modal fade" id="deleteConfirmModal" tabindex="-1"&gt;
+        &lt;div class="modal-dialog"&gt;
+            &lt;div class="modal-content"&gt;
+                &lt;div class="modal-header"&gt;
+                    &lt;h5 class="modal-title"&gt;Confirm Deletion&lt;/h5&gt;
+                    &lt;button type="button" class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class="modal-body"&gt;
+                    &lt;p&gt;Are you sure you want to delete this user? This action cannot be undone.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="modal-footer"&gt;
+                    &lt;button type="button" class="btn btn-secondary" data-bs-dismiss="modal"&gt;Cancel&lt;/button&gt;
+                    &lt;!-- This button will trigger the actual deletion --&gt;
+                    &lt;button type="button" id="confirmDeleteBtn" class="btn btn-danger"&gt;Yes, Delete&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script src="delete-script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <hr class="my-4">
+
+                <h2>2. Delete ක්‍රියාවලිය සඳහා JavaScript</h2>
+                <p>
+                    මෙම JavaScript කේතය, Delete බොත්තම click කල විට modal එක පෙන්වීම, පරිශීලකයා delete කිරීම තහවුරු කල විට Ajax request එක යැවීම, සහ සාර්ථක වූ විට table එකෙන් row එක ඉවත් කිරීම පාලනය කරයි.
+                </p>
+                <p><code>delete-script.js</code> නමින් අලුත් file එකක් සාදා පහත කේතය ඇතුලත් කරන්න.</p>
+                <div class="code-block">
+<pre><code>document.addEventListener('DOMContentLoaded', function() {
+    const userTableDiv = document.getElementById('userTableDiv');
+    const messageDiv = document.getElementById('messageDiv');
+    const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    let userIdToDelete = null;
+
+    // --- Function to fetch and display users ---
+    function fetchUsers() {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', 'fetch-data.php', true);
+        xhr.onload = function() {
+            if (this.status === 200) {
+                const users = JSON.parse(this.responseText);
+                let output = `&lt;table class="table table-striped"&gt;&lt;thead&gt;&lt;tr&gt;
+                              &lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;
+                              &lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;`;
+                users.forEach(function(user) {
+                    output += `&lt;tr id="user-${user.id}"&gt;
+                                &lt;td&gt;${user.id}&lt;/td&gt;
+                                &lt;td&gt;${user.name}&lt;/td&gt;
+                                &lt;td&gt;${user.email}&lt;/td&gt;
+                                &lt;td&gt;&lt;button class="btn btn-danger btn-delete" data-id="${user.id}"&gt;Delete&lt;/button&gt;&lt;/td&gt;
+                               &lt;/tr&gt;`;
+                });
+                output += '&lt;/tbody&gt;&lt;/table&gt;';
+                userTableDiv.innerHTML = output;
+            }
+        };
+        xhr.send();
+    }
+
+    // --- Show confirmation modal when a delete button is clicked ---
+    userTableDiv.addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn-delete')) {
+            userIdToDelete = e.target.getAttribute('data-id');
+            deleteConfirmModal.show();
+        }
+    });
+
+    // --- Send Ajax request when the final delete button is clicked ---
+    confirmDeleteBtn.addEventListener('click', function() {
+        if (userIdToDelete) {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete-data.php', true);
+            xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (this.status === 200) {
+                    const response = JSON.parse(this.responseText);
+                    messageDiv.innerHTML = `&lt;div class="alert alert-${response.status}"&gt;${response.message}&lt;/div&gt;`;
+                    if (response.status === 'success') {
+                        // Remove the user row from the table
+                        document.getElementById('user-' + userIdToDelete).remove();
+                    }
+                }
+                deleteConfirmModal.hide();
+                userIdToDelete = null; // Reset the ID
+            };
+            xhr.send('id=' + userIdToDelete);
+        }
+    });
+
+    fetchUsers(); // Initial fetch
+});
+</code></pre>
+                </div>
+                
+                <hr class="my-4">
+
+                <h2>3. දත්ත Delete කරන PHP Backend එක</h2>
+                <p>
+                    JavaScript වෙතින් එවන user ID එක භාරගෙන, database එකෙන් අදාල record එක මකා දැමීමට PHP script එකක් අවශ්‍යයි. <code>delete-data.php</code> නමින් අලුත් file එකක් සාදා පහත කේතය ඇතුලත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>&lt;?php
+require_once 'db.php'; // Include database connection
+$response = ['status' => 'error', 'message' => 'An error occurred.'];
+
+// Check if it's a POST request and if the user ID is set
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && !empty($_POST['id'])) {
+    
+    $id = $_POST['id'];
+
+    try {
+        // Prepare SQL to prevent SQL injection
+        $sql = "DELETE FROM users WHERE id = ?";
+        $stmt = $pdo->prepare($sql);
+        
+        if ($stmt->execute([$id])) {
+            // Check if any row was actually deleted
+            if ($stmt->rowCount() > 0) {
+                $response['status'] = 'success';
+                $response['message'] = 'User deleted successfully!';
+            } else {
+                $response['message'] = 'User not found or already deleted.';
+            }
+        } else {
+            $response['message'] = 'Failed to execute delete statement.';
+        }
+    } catch (PDOException $e) {
+        $response['message'] = 'Database error: ' . $e->getMessage();
+    }
+} else {
+    $response['message'] = 'Invalid request or missing user ID.';
+}
+
+header('Content-Type: application/json');
+echo json_encode($response);
+?&gt;
+</code></pre>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="module8.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                    <a href="module10.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center p-3">
+        <p class="mb-0">&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

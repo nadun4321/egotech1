@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy: Python හි සංඛ්‍යාත්මක බලය (විස්තීර්ණ මාර්ගෝපදේශය)</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .hero-section {
+            background: linear-gradient(45deg, #4e54c8, #8f94fb);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0.75rem;
+        }
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out;
+            margin-bottom: 2rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            background-color: #343a40;
+            color: white;
+            font-weight: bold;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+        }
+        pre {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code .comment { color: #8d96a0; }
+        code .function { color: #20c997; }
+        code .keyword { color: #fd7e14; }
+        code .string { color: #ffc107; }
+        code .number { color: #339af0; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <!-- Hero Header -->
+        <div class="p-5 mb-5 text-center hero-section">
+            <h1 class="display-4 fw-bold">NumPy (Numerical Python)</h1>
+            <p class="fs-4">Python හි විද්‍යාත්මක සහ සංඛ්‍යාත්මක ගණනය කිරීම් වල අත්තිවාරම.</p>
+        </div>
+
+        <!-- What is NumPy? -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-question-circle-fill"></i> NumPy යනු කුමක්ද?</h5>
+            </div>
+            <div class="card-body p-4">
+                <p><strong>NumPy</strong> යනු Python සඳහා ඇති මූලිකම library එකකි. එහි ප්‍රධානම අංගය වන්නේ <strong>`ndarray` (N-dimensional array)</strong> නමැති බලවත් දත්ත ව්‍යුහයයි. සරලව කිවහොත්, NumPy යනු Python වලට "ගණිතමය සුපිරි බලයක්" ලබා දෙන මෙවලමකි.</p>
+                <p>සාමාන්‍ය Python list එකකට වඩා NumPy array එකක් ඉතා වේගවත් වන අතර, මතකයද වඩාත් කාර්යක්ෂමව භාවිතා කරයි. AI, Data Science, සහ ඉංජිනේරු විද්‍යාවේදී සිදුකරන මිලියන ගණනක් වන ගණනය කිරීම් සඳහා NumPy අත්‍යවශ්‍ය වේ.</p>
+                <div class="alert alert-primary mt-3"><strong>ඇනලොජිය:</strong> සාමාන්‍ය Python list එකක් යනු එක එක ප්‍රමාණයේ ගල් කැට පිරවූ මල්ලක් වැනිය. NumPy array එකක් යනු එකම ප්‍රමාණයේ සහ බරැති ගඩොල් පිළිවෙලට අසුරන ලද තට්ටුවක් වැනිය. දෙවැන්න හැසිරවීම, ගණනය කිරීම සහ ගබඩා කිරීම වඩාත් පහසු සහ කාර්යක්ෂම වේ.</div>
+            </div>
+        </div>
+
+        <!-- Why NumPy is Essential -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-lightning-charge-fill"></i> AI සඳහා NumPy අත්‍යවශ්‍ය ඇයි?</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-md-4 text-center p-3">
+                        <i class="bi bi-speedometer2 fs-1 text-primary"></i>
+                        <h6 class="mt-2 fw-bold">අතිශය වේගවත්</h6>
+                        <p class="small">NumPy හි ගණනය කිරීම් C වැනි වේගවත් භාෂාවලින් ලියා ඇති නිසා, සාමාන්‍ය Python වලට වඩා 50x හෝ ඊටත් වඩා වේගවත් වේ.</p>
+                    </div>
+                    <div class="col-md-4 text-center p-3">
+                        <i class="bi bi-calculator-fill fs-1 text-success"></i>
+                        <h6 class="mt-2 fw-bold">බලවත් ගණිතමය ශ්‍රිත</h6>
+                        <p class="small">Mean, Median, Standard Deviation වැනි සංඛ්‍යානමය ශ්‍රිත වල සිට, Matrix Algebra සඳහා අවශ්‍ය සියලුම මෙවලම් NumPy සතුව ඇත.</p>
+                    </div>
+                    <div class="col-md-4 text-center p-3">
+                        <i class="bi bi-stack fs-1 text-danger"></i>
+                        <h6 class="mt-2 fw-bold">අනෙකුත් Libraries වල පදනම</h6>
+                        <p class="small">Pandas, Scikit-learn, TensorFlow වැනි සියලුම ප්‍රධාන Data Science සහ AI libraries නිර්මාණය කර ඇත්තේ NumPy මත පදනම්වය.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-code-slash"></i> මූලික භාවිතයන් සහ කේත උදාහරණ</h5>
+            </div>
+            <div class="card-body p-4">
+                <h6 class="fw-bold">1. NumPy Array එකක් නිර්මාණය කිරීම</h6>
+                <p>විවිධ ක්‍රම භාවිතයෙන් NumPy arrays නිර්මාණය කළ හැක.</p>
+<pre><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># A. Python list එකකින්</span>
+arr_from_list = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>])
+<span class="function">print</span>(<span class="string">f"List වලින්: {arr_from_list}"</span>)
+
+<span class="comment"># B. নির্দিষ্ট පරාසයක සංඛ්‍යා (range) - np.arange(start, stop, step)</span>
+arr_arange = np.arange(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>) <span class="comment"># 0 සිට 10 දක්වා 2න් 2ට</span>
+<span class="function">print</span>(<span class="string">f"arange වලින්: {arr_arange}"</span>)
+
+<span class="comment"># C. බිංදු (zeros) සහ එක (ones) වලින් පිරවූ arrays</span>
+arr_zeros = np.zeros((<span class="number">2</span>, <span class="number">3</span>)) <span class="comment"># පේළි 2ක් සහ තීරු 3ක් ඇති බිංදු matrix එකක්</span>
+arr_ones = np.ones(<span class="number">5</span>)
+<span class="function">print</span>(<span class="string">f"Zeros array:\n{arr_zeros}"</span>)
+
+<span class="comment"># D. අහඹු සංඛ්‍යා (random numbers)</span>
+arr_random = np.random.rand(<span class="number">3</span>, <span class="number">3</span>) <span class="comment"># 0 සහ 1 අතර අහඹු සංඛ්‍යා matrix එකක්</span>
+<span class="function">print</span>(<span class="string">f"Random array:\n{arr_random}"</span>)</code></pre>
+
+                <hr class="my-4">
+                <h6 class="fw-bold">2. Array සමඟ ගණිතමය ක්‍රියා සිදු කිරීම (Vectorization)</h6>
+                <p>NumPy මගින් array එකක ඇති සියලුම உறுப்புகள் මත එකවර ගණනය කිරීම් කිරීමට ඉඩ සලසයි (loop අවශ්‍ය නොවේ). මෙය "Vectorization" ලෙස හැඳින්වේ.</p>
+<pre><code>arr = np.array([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>])
+
+<span class="comment"># සෑම අගයකටම 5ක් එකතු කිරීම</span>
+<span class="function">print</span>(<span class="string">"Addition:"</span>, arr + <span class="number">5</span>)
+
+<span class="comment"># සෑම අගයකම වර්ගමූලය ගැනීම</span>
+<span class="function">print</span>(<span class="string">"Square Root:"</span>, np.sqrt(arr))</code></pre>
+                
+                <hr class="my-4">
+                <h6 class="fw-bold">3. දත්ත වෙත ප්‍රවේශ වීම (Indexing & Slicing)</h6>
+                <p>Python lists වල මෙන්, array වල ඇති දත්ත වලටද index අංකය මගින් ප්‍රවේශ විය හැක. නමුත් NumPy වලදී මෙය වඩාත් බලවත් වේ.</p>
+<pre><code><span class="comment"># 2D Array එකක් (Matrix)</span>
+matrix = np.array([
+    [<span class="number">11</span>, <span class="number">12</span>, <span class="number">13</span>, <span class="number">14</span>],
+    [<span class="number">21</span>, <span class="number">22</span>, <span class="number">23</span>, <span class="number">24</span>],
+    [<span class="number">31</span>, <span class="number">32</span>, <span class="number">33</span>, <span class="number">34</span>],
+    [<span class="number">41</span>, <span class="number">42</span>, <span class="number">43</span>, <span class="number">44</span>]
+])
+
+<span class="comment"># දෙවන පේළිය, තුන්වන තීරුවේ ඇති අගය (row 1, column 2)</span>
+element = matrix[<span class="number">1</span>, <span class="number">2</span>] <span class="comment"># ප්‍රතිඵලය: 23</span>
+<span class="function">print</span>(<span class="string">f"Element at (1,2): {element}"</span>)
+
+<span class="comment"># කොටසක් (sub-matrix) ලබා ගැනීම (Slicing)</span>
+<span class="comment"># පේළි 1 සහ 2, තීරු 2 සහ 3 ලබාගැනීම</span>
+sub_matrix = matrix[<span class="number">1</span>:<span class="number">3</span>, <span class="number">2</span>:<span class="number">4</span>]
+<span class="function">print</span>(<span class="string">f"Sub-matrix:\n{sub_matrix}"</span>)
+
+<span class="comment"># කොන්දේසියක් මත පදනම්ව දත්ත තේරීම (Boolean Indexing)</span>
+<span class="comment"># matrix එකේ 30ට වඩා වැඩි සියලුම අගයන්</span>
+greater_than_30 = matrix[matrix > <span class="number">30</span>]
+<span class="function">print</span>(<span class="string">f"30ට වඩා වැඩි අගයන්: {greater_than_30}"</span>)</code></pre>
+            </div>
+        </div>
+
+        <!-- Advanced Operations -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-gear-wide-connected"></i> සංඛ්‍යානමය මෙහෙයුම් සහ හැඩය වෙනස් කිරීම</h5>
+            </div>
+            <div class="card-body p-4">
+                <h6 class="fw-bold">1. සංඛ්‍යානමය ශ්‍රිත (Statistical Functions)</h6>
+                <p>NumPy හි ඇති `sum`, `mean`, `std` වැනි ශ්‍රිත, සම්පූර්ණ array එකට හෝ නිශ්චිත අක්ෂයක් (axis) දිගේ යෙදිය හැක. `axis=0` යනු තීරු (columns) දිගේ වන අතර `axis=1` යනු පේළි (rows) දිගේ වේ.</p>
+<pre><code>data = np.array([
+    [<span class="number">80</span>, <span class="number">85</span>], <span class="comment"># ශිෂ්‍යයා 1: ගණිතය, විද්‍යාව ලකුණු</span>
+    [<span class="number">92</span>, <span class="number">88</span>], <span class="comment"># ශිෂ්‍යයා 2</span>
+    [<span class="number">75</span>, <span class="number">79</span>]  <span class="comment"># ශිෂ්‍යයා 3</span>
+])
+
+<span class="comment"># සම්පූර්ණ array එකේ සාමාන්‍යය</span>
+<span class="function">print</span>(<span class="string">f"සමස්ත සාමාන්‍යය: {np.mean(data):.2f}"</span>)
+
+<span class="comment"># එක් එක් විෂයෙහි සාමාන්‍ය ලකුණු (තීරු දිගේ)</span>
+subject_means = np.mean(data, axis=<span class="number">0</span>)
+<span class="function">print</span>(<span class="string">f"විෂයයන්ගේ සාමාන්‍ය (ගණිතය, විද්‍යාව): {subject_means}"</span>)
+
+<span class="comment"># එක් එක් ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු (පේළි දිගේ)</span>
+student_means = np.mean(data, axis=<span class="number">1</span>)
+<span class="function">print</span>(<span class="string">f"ශිෂ්‍යයන්ගේ සාමාන්‍ය: {student_means}"</span>)</code></pre>
+
+                <hr class="my-4">
+                <h6 class="fw-bold">2. Array හැඩය වෙනස් කිරීම (Reshaping)</h6>
+                <p>Machine Learning වලදී දත්ත, මොඩලයට අවශ්‍ය ආකෘතියට (format) ගැලපීම සඳහා `reshape` ශ්‍රිතය නිතරම භාවිතා වේ. උදාහරණයක් ලෙස, රූපයක් යනු 2D array එකක් වන අතර, එය මොඩලයට ලබා දීමට පෙර 1D array එකක් බවට පත් කිරීමට අවශ්‍ය විය හැක.</p>
+<pre><code><span class="comment"># 1 සිට 12 දක්වා සංඛ්‍යා ඇති 1D array එකක්</span>
+long_array = np.arange(<span class="number">1</span>, <span class="number">13</span>)
+<span class="function">print</span>(<span class="string">f"මුල් array එක: {long_array.shape} -> {long_array}"</span>)
+
+<span class="comment"># එය පේළි 3ක් සහ තීරු 4ක් ඇති 2D array (matrix) එකක් බවට පත් කිරීම</span>
+reshaped_matrix = long_array.reshape(<span class="number">3</span>, <span class="number">4</span>)
+<span class="function">print</span>(<span class="string">f"නව හැඩය: {reshaped_matrix.shape}\n{reshaped_matrix}"</span>)</code></pre>
+            </div>
+        </div>
+        
+        <!-- Real World Example -->
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h5><i class="bi bi-robot"></i> AI සඳහා ප්‍රායෝගික භාවිතය: දත්ත ප්‍රමිතිකරණය (Data Normalization)</h5>
+            </div>
+            <div class="card-body p-4">
+                <p>Machine learning මොඩලයක් පුහුණු කිරීමට පෙර, විවිධ ඒකක සහ පරාසයන් ඇති දත්ත (උදා: වයස (10-80) සහ ආදායම (50,000-5,000,000)) එකම පරිමාණයකට ගෙන ඒම ඉතා වැදගත් වේ. මෙය "Normalization" හෝ "Standardization" ලෙස හැඳින්වේ. NumPy භාවිතයෙන් මෙය පහසුවෙන් කළ හැක.</p>
+                <p>ප්‍රමිතිකරණ සූත්‍රය: $ Z = \frac{X - \mu}{\sigma} $ (මෙහි $\mu$ යනු මධ්‍යන්‍යය වන අතර $\sigma$ යනු සම්මත අපගමනයයි)</p>
+<pre><code><span class="comment"># උදාහරණ දත්ත: පුද්ගලයන් 5 දෙනෙකුගේ වයස සහ ආදායම (ලක්ෂ වලින්)</span>
+<span class="comment"># තීරු: [වයස, ආදායම]</span>
+feature_data = np.array([
+    [<span class="number">25</span>, <span class="number">4.9</span>],
+    [<span class="number">45</span>, <span class="number">8.0</span>],
+    [<span class="number">30</span>, <span class="number">6.5</span>],
+    [<span class="number">52</span>, <span class="number">11.0</span>],
+    [<span class="number">22</span>, <span class="number">3.5</span>]
+])
+
+<span class="comment"># 1. එක් එක් තීරුවේ (feature) මධ්‍යන්‍යය (mean) ගණනය කිරීම</span>
+mean_values = np.mean(feature_data, axis=<span class="number">0</span>)
+<span class="function">print</span>(<span class="string">f"Mean (වයස, ආදායම): {mean_values}"</span>)
+
+<span class="comment"># 2. එක් එක් තීරුවේ සම්මත අපගමනය (std dev) ගණනය කිරීම</span>
+std_values = np.std(feature_data, axis=<span class="number">0</span>)
+<span class="function">print</span>(<span class="string">f"Std Dev (වයස, ආදායම): {std_values}"</span>)
+
+<span class="comment"># 3. Vectorization භාවිතයෙන් දත්ත ප්‍රමිතිකරණය කිරීම</span>
+normalized_data = (feature_data - mean_values) / std_values
+<span class="function">print</span>(<span class="string">f"\nප්‍රමිතිකරණය කළ දත්ත:\n{normalized_data.round(2)}"</span>)
+
+<span class="comment"># ප්‍රතිඵලය සැලකිල්ලට ගන්න: දැන් සියලුම දත්ත ආසන්න වශයෙන් -2 සහ +2 අතර කුඩා පරාසයක පවතී.
+# මෙමගින් AI මොඩලයට සියලුම features වලට සමාන වැදගත්කමක් ලබා දීමට හැකිවේ.</span></code></pre>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="alert alert-dark text-center">
+            <h5 class="alert-heading">සාරාංශය</h5>
+            <p>NumPy යනු Python හි දත්ත විද්‍යාවේ සහ AI හි කොඳු නාරටියයි. එහි වේගවත්, කාර්යක්ෂම array ව්‍යුහය, vectorization හැකියාව සහ බලවත් ගණිතමය ශ්‍රිත නිසා, දත්ත සැකසීමේ සිට සංකීර්ණ AI මොඩල නිර්මාණය දක්වා සෑම පියවරකදීම එය අත්‍යවශ්‍ය මෙවලමකි.</p>
+        </div>
+    </div>
+</body>
+</html>

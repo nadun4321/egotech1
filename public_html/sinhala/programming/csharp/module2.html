@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C# පාඨමාලාවේ 2 වන කොටස. Variables (විචල්‍යයන්) සහ int, double, string, bool වැනි මූලික Data Types (දත්ත වර්ග) උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C# Variables Sinhala, C# Data Types, int, double, string, bool, Console.ReadLine, learn C#, ego-techworld">
+    <title>Module 2: C# මූලික කරුණු - C# Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-csharp"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 2 – විචල්‍යයන් සහ දත්ත වර්ග</h1>
+            <p class="mb-0">Variables & Data Types</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Section 1: Variables -->
+            <section>
+                <h2 class="mb-3">1. Variables (විචල්‍යයන්)</h2>
+                <p>Variable (විචල්‍යයක්) යනු දත්ත ගබඩා කිරීම සඳහා මතකයේ (memory) වෙන් කරගත් ස්ථානයකට ලබා දෙන නමකි. C# වලදී, variable එකක් ප්‍රකාශයට පත් කරන විට (declare), එහි දත්ත වර්ගය (data type) ද නිශ්චිතවම සඳහන් කළ යුතුය. </p>
+                <p><strong>ව්‍යුහය (Syntax):</strong> <code>&lt;data type&gt; &lt;variableName&gt; = &lt;value&gt;;</code></p>
+                <div class="card example-card mt-3"><div class="card-body">
+                    <h5 class="card-title">ප්‍රධාන දත්ත වර්ග (Common Data Types)</h5>
+                    <ul>
+                        <li><code>int</code>: පූර්ණ සංඛ්‍යා සඳහා (e.g., 10, -5)</li>
+                        <li><code>double</code>: දශම සංඛ්‍යා සඳහා (e.g., 19.99, 3.14)</li>
+                        <li><code>char</code>: තනි අකුරක් සඳහා (e.g., 'A', 'b')</li>
+                        <li><code>string</code>: වචන හෝ වාක්‍ය සඳහා (e.g., "Hello World")</li>
+                        <li><code>bool</code>: <code>true</code> (සත්‍ය) හෝ <code>false</code> (අසත්‍ය) යන අගයන් සඳහා</li>
+                    </ul>
+                    <pre><code class="language-csharp">// Declaring and initializing variables
+int age = 25;
+string name = "Nimal";
+double marks = 75.5;
+bool isStudent = true;
+char grade = 'A';</code></pre>
+                </div></div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Section 2: Input/Output -->
+            <section>
+                <h2 class="mb-3">2. ආදාන සහ ප්‍රතිදාන (Input & Output)</h2>
+                <p>පරිශීලකයා සමඟ අන්තර්ක්‍රියා කිරීමට (තිරයේ යමක් පෙන්වීමට සහ පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට) අපි <code>Console</code> class එක භාවිතා කරමු.</p>
+                <div class="card example-card mt-3"><div class="card-body">
+                    <h5 class="card-title">උදාහරණය: නම සහ වයස පෙන්වීම</h5>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        string name = "Kamala";
+        int age = 30;
+
+        // Console.WriteLine() prints text to the console
+        Console.WriteLine("Your name is: " + name);
+        Console.WriteLine("Your age is: " + age);
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Your name is: Kamala</code><br><code>Your age is: 30</code></div>
+                </div></div>
+
+                <div class="card example-card mt-4"><div class="card-body">
+                    <h5 class="card-title">උදාහරණය: පරිශීලකයාගෙන් නම ලබා ගැනීම</h5>
+                    <p><code>Console.ReadLine()</code> මගින් පරිශීලකයා යමක් type කර Enter එබූ විට, එම අගය <code>string</code> එකක් ලෙස ලබා දෙයි.</p>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        Console.WriteLine("Please enter your name:");
+        string userName = Console.ReadLine();
+        Console.WriteLine("Hello, " + userName + "!");
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය (උදාහරණයක්):</strong><br><code>Please enter your name:</code><br><code>Sunil</code><br><code>Hello, Sunil!</code></div>
+                </div></div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- Section 3: Type Conversion -->
+            <section>
+                 <h2 class="mb-3">3. දත්ත වර්ග පරිවර්තනය (Type Conversion)</h2>
+                 <p><code>Console.ReadLine()</code> මගින් දත්ත ලබාගන්නේ හැමවිටම <code>string</code> එකක් ලෙසයි. අපට එම අගය සමඟ ගණිත කර්ම කිරීමට අවශ්‍ය නම්, එය පළමුව <code>int</code> හෝ <code>double</code> වැනි සංඛ්‍යාත්මක දත්ත වර්ගයකට පරිවර්තනය (convert) කළ යුතුය.</p>
+                 <div class="card example-card mt-3"><div class="card-body">
+                    <h5 class="card-title">උදාහරණය: වයස ලබාගෙන, ලබන වසරේ වයස පෙන්වීම</h5>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        Console.WriteLine("Enter your current age:");
+        
+        // Read the age as a string
+        string ageString = Console.ReadLine();
+        
+        // Convert the string to an integer
+        int age = Convert.ToInt32(ageString);
+        
+        // Now we can do math
+        int nextYearAge = age + 1;
+        
+        Console.WriteLine("Next year, you will be " + nextYearAge + " years old.");
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය (උදාහරණයක්):</strong><br><code>Enter your current age:</code><br><code>25</code><br><code>Next year, you will be 26 years old.</code></div>
+                 </div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module1.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module3.html" class="btn btn-primary">ඊළඟ කොටස: Operators →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

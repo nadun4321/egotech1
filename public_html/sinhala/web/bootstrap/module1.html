@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Bootstrap හැඳින්වීම | Bootstrap 5 සිංහල පාඨමාලාව</title>
+
+    <meta name="description" content="Bootstrap 5 පාඨමාලාවේ පළමු මොඩියුලය. Bootstrap යනු කුමක්ද, එහි වාසි, සහ আপনার project එකට එය CDN හෝ Local ආකාරයට එක් කරගන්නේ කෙසේදැයි සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="bootstrap 5 introduction sinhala, what is bootstrap sinhala, bootstrap setup sinhala, bootstrap cdn, bootstrap local setup, web design for beginners sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/bootstrap/module1.html">
+
+    <meta property="og:title" content="Module 1: Bootstrap හැඳින්වීම">
+    <meta property="og:description" content="Bootstrap 5 යනු කුමක්ද? එහි ඉතිහාසය, වාසි සහ එය ඔබගේ වෙබ් ව්‍යාපෘතියට එක් කරගන්නා ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/web/bootstrap/module1.html">
+    <meta property="og:image" content="https://egotechworld.com/images/bootstrap-module1.jpg"> <meta property="og:site_name" content="EgoTechWorld">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 960px;
+            margin: auto;
+            overflow: auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        header, footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        h1, h2, h3 {
+            color: #0d6efd; /* Bootstrap Primary Color */
+        }
+        .content-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            font-family: "Fira Code", "Courier New", monospace;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-links a {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Module 1: Bootstrap හැඳින්වීම</h1>
+    </header>
+
+    <div class="container">
+        <main>
+            <section class="content-section" id="what-is-bootstrap">
+                <h2>1. Bootstrap යනු කුමක්ද?</h2>
+                <p>Bootstrap යනු වෙබ් අඩවි සහ වෙබ් යෙදුම් (web applications) වේගවත්ව සහ පහසුවෙන් නිර්මාණය කිරීම සඳහා භාවිතා කරන, ලොව ජනප්‍රියම **CSS Framework** එකයි. සරලවම කිවහොත්, Bootstrap යනු අපට නැවත නැවතත් භාවිතා කළ හැකි, කලින් සකසන ලද CSS සහ JavaScript කේත එකතුවකි.</p>
+                <p>මෙය මුලින්ම Twitter ආයතනය විසින් ඔවුන්ගේ අභ්‍යන්තර භාවිතය සඳහා නිර්මාණය කරන ලද්දක් වන අතර, පසුව එය open-source ව්‍යාපෘතියක් ලෙස ලොවට නිකුත් කරන ලදී. Bootstrap හි ප්‍රධාන අරමුණ වන්නේ ඕනෑම තිරයකට (mobile, tablet, desktop) මනාව ගැලපෙන **"Responsive Web Design"** ක්‍රියාවලිය පහසු කිරීමයි.</p>
+            </section>
+
+            <section class="content-section" id="history-and-versions">
+                <h2>2. ඉතිහාසය සහ Bootstrap 5</h2>
+                <p>Bootstrap 2011 දී නිකුත් වූ දා සිට අද දක්වා අනුවාද කිහිපයක් හරහා පැමිණ ඇත. සෑම අනුවාදයකින්ම නවීන වෙබ් තාක්ෂණයට ගැලපෙන ලෙස නව features සහ වැඩිදියුණු කිරීම් හඳුන්වා දෙන ලදී.</p>
+                <ul>
+                    <li><strong>Bootstrap 2:</strong> Responsive design සංකල්පය ප්‍රචලිත කරන ලදී.</li>
+                    <li><strong>Bootstrap 3:</strong> "Mobile-first" ප්‍රවේශය හඳුන්වා දෙන ලදී.</li>
+                    <li><strong>Bootstrap 4:</strong> Flexbox, Sass වැනි නවීන CSS තාක්ෂණයන් යොදාගන්නා ලදී.</li>
+                    <li><strong>Bootstrap 5:</strong> jQuery මත රඳා පැවැත්ම සම්පූර්ණයෙන්ම ඉවත් කර, Vanilla JavaScript වෙත මාරු විය. තවද, නව components සහ වේගවත් ක්‍රියාකාරීත්වයක් හඳුන්වා දෙන ලදී. <strong>මෙම පාඨමාලාවේදී අපි සම්පූර්ණයෙන්ම අවධානය යොමු කරන්නේ නවතම සහ ස්ථාවර අනුවාදය වන Bootstrap 5 වෙතයි.</strong></li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="advantages">
+                <h2>3. Bootstrap භාවිතා කිරීමේ වාසි</h2>
+                <p>සාමාන්‍ය පරිදි CSS මුල සිට ලියනවට වඩා Bootstrap භාවිතා කිරීමේ වාසි රැසක් ඇත:</p>
+                <ul>
+                    <li><strong>වේගවත් සංවර්ධනය (Rapid Development):</strong> කලින් සකසන ලද components (Buttons, Navbars, Cards) නිසා ඉතා ඉක්මනින් වෙබ් අඩවියක මූලික සැකිල්ල ගොඩනගා ගත හැක.</li>
+                    <li><strong>පහසු Responsive Design:</strong> Grid පද්ධතිය නිසා ඕනෑම තිරයකට ගැලපෙන layouts නිර්මාණය කිරීම ඉතා පහසුය.</li>
+                    <li><strong>Browser Compatibility:</strong> සියලුම ප්‍රධාන වෙබ් බ්‍රව්සර් (Chrome, Firefox, Safari, Edge) සමඟ හොඳින් ක්‍රියා කරයි.</li>
+                    <li><strong>විශාල ප්‍රජාව සහ ලේඛන (Large Community & Documentation):</strong> ගැටළුවක් ඇති වූ විට උපකාර ලබාගැනීමට විශාල ප්‍රජාවක් සහ ඉතා හොඳින් ලියා ඇති නිල ලේඛන (official documentation) ඇත.</li>
+                    <li><strong>අභිරුචිකරණය (Customization):</strong> Bootstrap හි මූලික style එක අපට අවශ්‍ය පරිදි ඉතා පහසුවෙන් වෙනස් කරගත හැක.</li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="installation">
+                <h2>4. Bootstrap ස්ථාපනය (Installation)</h2>
+                <p>අපගේ වෙබ් ව්‍යාපෘතියට Bootstrap එක් කරගැනීමට ප්‍රධාන ක්‍රම දෙකක් ඇත. මෙම පාඨමාලාව පුරාවට අපි භාවිතා කරන්නේ පළමු සහ පහසුම ක්‍රමය වන CDN ක්‍රමයයි.</p>
+                
+                <h3>ක්‍රමය 1: CDN (Content Delivery Network) භාවිතා කිරීම</h3>
+                <p>මෙය ඉතාමත් පහසු සහ නිර්දේශිත ක්‍රමයයි. මෙහිදී අපට කිසිදු ගොනුවක් download කරගැනීමට අවශ්‍ය නැත. අන්තර්ජාල සම්බන්ධතාවයක් පමණක් ප්‍රමාණවත් වේ. Bootstrap සතු CSS සහ JavaScript ගොනු, ඔවුන්ගේ වේගවත් server හරහා අපගේ වෙබ් පිටුවට සෘජුවම සම්බන්ධ කරගැනීම මෙහිදී සිදුවේ.</p>
+                <p>පහත දැක්වෙන <code>&lt;link&gt;</code> සහ <code>&lt;script&gt;</code> tags ඔබේ HTML ගොනුවේ <code>&lt;head&gt;</code> සහ <code>&lt;body&gt;</code> tags තුලට පිටපත් කර අලවන්න.</p>
+                <pre><code>&lt;!doctype html&gt;
+&lt;html lang="si"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Bootstrap CDN Example&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+
+    &lt;!-- Bootstrap JavaScript Bundle with Popper --&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <h3>ක්‍රමය 2: Local Setup (ගොනු Download කරගැනීම)</h3>
+                <p>ඔබට අන්තර්ජාල සම්බන්ධතාවයක් නොමැතිව වැඩ කිරීමට අවශ්‍ය නම්, Bootstrap හි සම්පාදනය කරන ලද (compiled) CSS සහ JS ගොනු download කර, ඔබේ project folder එකට එක් කරගත හැක.</p>
+                <ol>
+                    <li><a href="https://getbootstrap.com/" target="_blank">getbootstrap.com</a> වෙබ් අඩවියට පිවිසෙන්න.</li>
+                    <li>"Download" බොත්තම click කර "Compiled CSS and JS" කොටස download කරගන්න.</li>
+                    <li>ලැබෙන zip ගොනුව extract කර, එහි ඇති <strong>css</strong> සහ <strong>js</strong> folders ඔබේ project folder එකට copy කරගන්න.</li>
+                    <li>පහත ආකාරයට එම ගොනු ඔබේ HTML පිටුවට සම්බන්ධ කරන්න.</li>
+                </ol>
+                <pre><code>&lt;!doctype html&gt;
+&lt;html lang="si"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Bootstrap Local Setup&lt;/title&gt;
+    &lt;!-- Link to local CSS file --&gt;
+    &lt;link href="css/bootstrap.min.css" rel="stylesheet"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, local world!&lt;/h1&gt;
+
+    &lt;!-- Link to local JS file --&gt;
+    &lt;script src="js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </section>
+            
+            <div class="nav-links">
+                <a href="index.html">🏠 මුල් පිටුවට</a>
+                <a href="module2.html">ඊළඟට: Module 2 ➡️</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 9: භාවිතාව පරීක්ෂා කිරීම සහ පුනරාවර්තනය - UI/UX පාඨමාලාව</title>
+    <meta name="description" content="Usability Testing යනු කුමක්දැයි ඉගෙන ගෙන, අපගේ Figma නිර්මාණය සැබෑ පරිශීලකයින් ලවා පරීක්ෂා කර, ඔවුන්ගේ ප්‍රතිචාර මත පදනම්ව එය වැඩිදියුණු කරමු.">
+    <meta name="keywords" content="usability testing sinhala, user testing sinhala, design iteration, user feedback, figma prototype testing">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/uiux/module9.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .content-wrapper {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            max-width: 900px; /* Constrains the width for better readability */
+            margin: auto; /* Centers the content block */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld | UI/UX පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="content-wrapper">
+
+            <div class="pb-3 mb-4 border-bottom">
+                <a href="index.html" class="text-decoration-none mb-3 d-inline-block">&larr; සියලුම ඒකක වෙත යන්න</a>
+                <h1 class="display-5"><span class="badge bg-primary me-2">09</span> භාවිතාව පරීක්ෂා කිරීම සහ පුනරාවර්තනය (Iteration)</h1>
+                <p class="lead text-muted">අපගේ නිර්මාණය කෙතරම් හොඳදැයි තීරණය කරන්නේ අප නොව, එය භාවිතා කරන පරිශීලකයින්ය. දැන් ඔවුන්ගෙන් අදහස් විමසීමට කාලයයි.</p>
+            </div>
+
+            <section class="mb-5">
+                <h2 class="mb-3">භාවිතාව පරීක්ෂා කිරීම (Usability Testing) යනු කුමක්ද?</h2>
+                <p>Usability Testing යනු අපගේ ඉලක්කගත පරිශීලකයින් නියෝජනය කරන පිරිසක් ලවා අපගේ නිර්මාණය (prototype) භාවිතා කරවා, ඔවුන් මුහුණ දෙන ගැටලු සහ අපහසුතා නිරීක්ෂණය කිරීමේ ක්‍රියාවලියයි. අපගේ උපකල්පන නිවැරදිද, පරිශීලකයින්ට පහසුවෙන් කාර්යයන් ඉටු කර ගත හැකිද යන්න තහවුරු කර ගැනීමට ඇති හොඳම ක්‍රමය මෙයයි.</p>
+                <div class="alert alert-light border">
+                    <strong><i class="bi bi-lightbulb-fill text-warning"></i> ප්‍රධාන අරමුණ:</strong> "පරිශීලකයා නිවැරදිද?" යන්න සෙවීම නොව, "අපගේ නිර්මාණයේ වැරදි කොතැනද?" යන්න සොයා ගැනීමයි.
+                </div>
+            </section>
+            
+            <section class="mb-5">
+                <h2 class="mb-3">සරල පරීක්ෂණයක් පවත්වන ආකාරය</h2>
+                <p>ඔබට මෙය ඉතා සරලව, ඔබේ මිතුරන්, පවුලේ අය, හෝ පන්තියේ මිතුරන් 2-3 දෙනෙකු සමඟ සිදු කළ හැකිය.</p>
+                <ol>
+                    <li><strong>සූදානම් වන්න:</strong> ඔබගේ Figma prototype link එක සූදානම් කරගන්න. ඔවුන්ගෙන් ඇසිය යුතු ප්‍රශ්න කිහිපයක් සහ ඔවුන්ට ලබා දෙන කාර්යයන් කිහිපයක් ලියාගන්න.</li>
+                    <li><strong>පැහැදිලි කරන්න:</strong> ඔබ පරීක්ෂා කරන්නේ ඔවුන්ව නොව, වෙබ් අඩවියේ නිර්මාණය බව පැහැදිලි කර දෙන්න. ඔවුන්ගේ අවංක අදහස් ඉතා වැදගත් බව කියන්න.</li>
+                    <li><strong>කාර්යයක් ලබා දෙන්න:</strong> ඔවුන්ට සෘජු උපදෙස් දෙනවා වෙනුවට, "ඔබට නව සටහනක් එක් කිරීමට අවශ්‍ය නම්, ඔබ කුමක් කරන්නේද?" වැනි විවෘත කාර්යයක් ලබා දෙන්න.</li>
+                    <li><strong>නිරීක්ෂණය කරන්න:</strong> ඔවුන් ක්‍රියා කරන ආකාරය සහ පවසන දේට සවන් දෙන්න. ඔවුන් අතරමං වන ස්ථාන, අපහසු වන ස්ථාන සටහන් කර ගන්න.</li>
+                </ol>
+            </section>
+
+            <section class="mb-5">
+                <h2 class="mb-3"><i class="bi bi-person-check-fill"></i> ප්‍රායෝගික ක්‍රියාකාරකම: ඔබේ නිර්මාණය පරීක්ෂා කරන්න</h2>
+                <p>දැන් ඔබගේ Figma නිර්මාණය සැබෑ පරිශීලකයින් ලවා පරීක්ෂා කර බැලීමට කාලයයි.</p>
+                
+                <div class="card bg-light border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">ඔබේ කාර්යය:</h5>
+                        <ol class="mt-3">
+                            <li>ඔබේ මිතුරන් හෝ පන්තියේ මිතුරන් <strong>2-3 දෙනෙකු</strong> සොයා ගන්න.</li>
+                            <li>ඔවුන්ට ඔබේ Figma prototype link එක පෙන්වා පහත කාර්යයන් ලබා දෙන්න:
+                                <ul>
+                                    <li>මෙම වෙබ් අඩවියේ අරමුණ කුමක්දැයි ඔබට සිතෙන්නේ කුමක්ද?</li>
+                                    <li>පිවිසුම් (Login) වීමට ඔබ කුමක් කරන්නේද? එය පැහැදිලිව පෙනෙනවාද?</li>
+                                    <li>(අනාගතයේදී) නව සටහනක් එක් කිරීමට බොත්තම කොහේ ඇතැයි ඔබ අපේක්ෂා කරන්නේද?</li>
+                                </ul>
+                            </li>
+                            <li>ඔවුන්ගේ ප්‍රතිචාර සහ ඔවුන් පැකිළෙන ස්ථාන සටහන් කරගන්න. උදාහරණයක් ලෙස, ඔවුන් "Login" බොත්තම සොයා ගැනීමට වැඩි වේලාවක් ගත්තාද?</li>
+                            <li><strong>වැඩිදියුණු කරන්න (Iterate):</strong> ලැබුණු ප්‍රතිචාර මත පදනම්ව, ඔබේ Figma නිර්මාණයේ එක් කුඩා වෙනසක් හෝ කරන්න. (උදා: Login බොත්තම විශාල කිරීම, එහි වර්ණය වෙනස් කිරීම, හෝ එය වෙනත් ස්ථානයක තැබීම).</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                <a href="module8.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-short"></i> පෙර ඒකකය</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ ඒකකය: Portfolio සහ වෘත්තීය සූදානම <i class="bi bi-arrow-right-short"></i></a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-4 mt-5">
+        <div class="container">
+            <p class="text-muted mb-0">&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

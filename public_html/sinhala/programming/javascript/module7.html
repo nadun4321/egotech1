@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් JavaScript පාඨමාලාවේ 7 වන කොටස. Functions (ශ්‍රිත) යනු කුමක්ද, ඒවා සාදාගන්නේ කෙසේද, සහ නැවත භාවිත කළ හැකි කේත ලියන ආකාරය ප්‍රායෝගික උදාහරණ 10ක් සමඟ ඉගෙන ගන්න.">
+    <meta name="keywords" content="JavaScript Functions Sinhala, js functions, parameters, return value, learn JavaScript, ego-techworld">
+    <title>Module 7: Functions (ශ්‍රිත) - JS පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6f42c1; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #6f42c1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 7 – Functions</h1>
+            <p class="mb-0">ශ්‍රිත (Reusable Code)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Function (ශ්‍රිතයක්) යනු කුමක්ද?</h2>
+                <p>Function එකක් යනු නිශ්චිත කාර්යයක් ඉටු කිරීම සඳහා නිර්මාණය කරන ලද, නැවත නැවත භාවිත කළ හැකි කේත කොටසකි (reusable block of code). අපට අවශ්‍ය ඕනෑම විටක ශ්‍රිතයේ නම අඬගැසීමෙන් (calling) එම කේත කොටස ක්‍රියාත්මක කරවිය හැක.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. ශ්‍රිතයක් නිර්මාණය කිරීම සහ අඬගැසීම (Defining and Calling)</h2>
+                <p><code>function</code> යන මූල පදය (keyword) භාවිතයෙන් ශ්‍රිතයක් නිර්මාණය කරයි. ඉන්පසු එයට නමක් ලබා දී, වරහන් <code>()</code> යොදා, அதன் කේතය රැලි වරහන් <code>{}</code> තුළ ලියනු ලැබේ.</p>
+                <pre><code class="language-js">// 'sayHello' නමින් ශ්‍රිතයක් නිර්මාණය කිරීම
+function sayHello() {
+  console.log("Hello, World!");
+}
+
+// ශ්‍රිතය අඬගැසීම (calling the function)
+sayHello(); // ප්‍රතිඵලය: "Hello, World!"</code></pre>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Parameters සහ Arguments</h2>
+                <p>ශ්‍රිතයකට පිටතින් දත්ත ලබා දීමට <strong>Parameters</strong> භාවිතා කරයි. ශ්‍රිතය නිර්වචනය කිරීමේදී වරහන් තුළ ලබාදෙන විචල්‍යයන් parameters වේ. ශ්‍රිතය අඬගසන විට එම parameters සඳහා ලබාදෙන සැබෑ අගයන් <strong>Arguments</strong> ලෙස හැඳින්වේ.</p>
+                 <pre><code class="language-js">function greet(name) { // 'name' is a parameter
+  console.log("Hello, " + name);
+}
+
+greet("Kamal"); // "Kamal" is an argument
+greet("Nimala"); // "Nimala" is an argument</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">4. අගයක් ආපසු ලබා දීම (`return` statement)</h2>
+                <p>ශ්‍රිතයකට යම් ගණනය කිරීමක් කර, එහි ප්‍රතිඵලය ආපසු ලබා දීමට <code>return</code> ප්‍රකාශය භාවිතා කරයි. <code>return</code> කළ අගය විචල්‍යයකට ලබා ගැනීමට හෝ වෙනත් තැනක භාවිත කිරීමට හැකිය.</p>
+                 <pre><code class="language-js">function add(num1, num2) {
+  return num1 + num2; // num1 සහ num2 එකතු කර ප්‍රතිඵලය ආපසු ලබා දෙයි
+}
+
+let sum = add(5, 10); // add ශ්‍රිතයෙන් return වන අගය 'sum' විචල්‍යයට ලැබේ
+console.log(sum); // ප්‍රතිඵලය: 15</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික HTML උදාහරණ 10ක්</h2>
+                     <p class="lead mb-4">Functions සහ HTML</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල සුබ පැතුමක්</h5><p>බොත්තම click කළ විට, කිසිදු දත්තයක් පිටතින් ලබා නොගන්නා සරල function එකක් ක්‍රියාත්මක වේ.</p><button onclick="showMessage()" class="btn btn-primary">පණිවිඩය පෙන්වන්න</button><p id="ex1Result" class="mt-2 fw-bold"></p><div class="alert alert-light mt-3"><strong>සටහන:</strong> <code>showMessage()</code> ශ්‍රිතය මගින් නිශ්චිත HTML අංගයක් තෝරා එහි අන්තර්ගතය වෙනස් කරයි.</div></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;button onclick="showMessage()"&gt;පණිවිඩය පෙන්වන්න&lt;/button&gt;
+&lt;p id="ex1Result"&gt;&lt;/p&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function showMessage() {
+  document.getElementById('ex1Result').textContent = "EgoTECH වෙත ඔබව සාදරයෙන් පිළිගනිමු!";
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. නම ඇතුළත් කර සුබ පැතුමක් (Parameter)</h5><p>මෙහිදී text box එකේ ඇතුළත් කරන නම, argument එකක් ලෙස function එකට යවා, එය parameter එකක් මගින් ලබාගෙන ප්‍රතිඵලය පෙන්වයි.</p><input type="text" id="ex2Input" class="form-control mb-2" placeholder="ඔබේ නම ඇතුළත් කරන්න"><button onclick="callGreet()" class="btn btn-primary">සුබ පතන්න</button><p id="ex2Result" class="mt-2 fw-bold"></p><div class="alert alert-light mt-3"><strong>සටහන:</strong> <code>greetByName(name)</code> ශ්‍රිතයේ <code>name</code> යනු parameter එකයි. <code>callGreet()</code> ශ්‍රිතය මගින් input එකේ අගය ලබාගෙන එය argument එකක් ලෙස <code>greetByName</code> වෙත ලබා දෙයි.</div></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;input type="text" id="ex2Input" placeholder="ඔබේ නම"&gt;
+&lt;button onclick="callGreet()"&gt;සුබ පතන්න&lt;/button&gt;
+&lt;p id="ex2Result"&gt;&lt;/p&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function greetByName(name) {
+  document.getElementById('ex2Result').textContent = `ආයුබෝවන්, ${name}!`;
+}
+function callGreet() {
+  const name = document.getElementById('ex2Input').value;
+  greetByName(name);
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. අංක දෙකක් එකතු කිරීම (Return Value)</h5><p>අංක දෙකක් එකතු කර, ප්‍රතිඵලය <code>return</code> කරන ශ්‍රිතයක් මෙහි ඇත. එම return කළ අගය HTML පිටුවේ පෙන්වයි.</p><input type="number" id="ex3Num1" class="form-control mb-2" placeholder="අංක 1" value="10"><input type="number" id="ex3Num2" class="form-control mb-2" placeholder="අංක 2" value="25"><button onclick="callAdd()" class="btn btn-primary">එකතු කරන්න</button><p id="ex3Result" class="mt-2 fw-bold"></p><div class="alert alert-light mt-3"><strong>සටහන:</strong> <code>addNumbers(n1, n2)</code> ශ්‍රිතය <code>return n1 + n2;</code> මගින් එකතුව ආපසු ලබා දෙයි. <code>callAdd()</code> ශ්‍රිතය එම අගය ලබාගෙන HTML එකට ඇතුළත් කරයි.</div></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;input type="number" id="ex3Num1" value="10"&gt;
+&lt;input type="number" id="ex3Num2" value="25"&gt;
+&lt;button onclick="callAdd()"&gt;එකතු කරන්න&lt;/button&gt;
+&lt;p id="ex3Result"&gt;&lt;/p&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function addNumbers(n1, n2) {
+  return n1 + n2;
+}
+function callAdd() {
+  const num1 = parseInt(document.getElementById('ex3Num1').value);
+  const num2 = parseInt(document.getElementById('ex3Num2').value);
+  const sum = addNumbers(num1, num2);
+  document.getElementById('ex3Result').textContent = `එකතුව: ${sum}`;
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. වර්ගඵලය සෙවීම</h5><input type="number" id="ex4Width" class="form-control mb-2" placeholder="පළල (Width)"><input type="number" id="ex4Height" class="form-control mb-2" placeholder="උස (Height)"><button onclick="displayArea()" class="btn btn-primary">වර්ගඵලය සොයන්න</button><p id="ex4Result" class="mt-2"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function calculateArea(width, height) { return width * height; } function displayArea() { const w = document.getElementById('ex4Width').value; const h = document.getElementById('ex4Height').value; const area = calculateArea(w, h); document.getElementById('ex4Result').textContent = `වර්ගඵලය වර්ග ඒකක ${area} කි.`; }&lt;/script&gt;</code></pre>
+
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. වර්ණය වෙනස් කිරීම</h5><div id="ex5Box" class="p-3 my-2 bg-light border rounded">මෙම කොටුවේ වර්ණය වෙනස් කරන්න</div><button onclick="changeColor('ex5Box', 'lightblue')" class="btn btn-info btn-sm">නිල්</button> <button onclick="changeColor('ex5Box', 'lightgreen')" class="btn btn-success btn-sm">කොළ</button> <button onclick="changeColor('ex5Box', '#f8f9fa')" class="btn btn-secondary btn-sm">Reset</button></div></div>
+                <pre><code class="language-html">&lt;script&gt;function changeColor(elementId, color) { document.getElementById(elementId).style.backgroundColor = color; }&lt;/script&gt;</code></pre>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. සෙල්සියස්, ෆැරන්හයිට් බවට පරිවර්තනය</h5><input type="number" id="ex6Input" class="form-control mb-2" placeholder="සෙල්සියස් අගය"><button onclick="convertTemp()" class="btn btn-primary">පරිවර්තනය කරන්න</button><p id="ex6Result" class="mt-2"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function toFahrenheit(celsius) { return (celsius * 9/5) + 32; } function convertTemp() { const c = document.getElementById('ex6Input').value; const f = toFahrenheit(c); document.getElementById('ex6Result').textContent = `${c}°C යනු ${f.toFixed(2)}°F වේ.`; }&lt;/script&gt;</code></pre>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. ඉරට්ටේ ද ඔත්තේ ද යන්න සෙවීම</h5><input type="number" id="ex7Input" class="form-control mb-2" placeholder="අංකයක් ඇතුළත් කරන්න"><button onclick="checkNumber()" class="btn btn-primary">පරීක්ෂා කරන්න</button><p id="ex7Result" class="mt-2"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function checkEvenOdd(num) { return num % 2 === 0 ? 'ඉරට්ටේ (Even)' : 'ඔත්තේ (Odd)'; } function checkNumber() { const n = document.getElementById('ex7Input').value; document.getElementById('ex7Result').textContent = `මෙම අංකය ${checkEvenOdd(n)} වේ.`; }&lt;/script&gt;</code></pre>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. අහඹු අංකයක් ජනනය කිරීම</h5><p>1 සහ 100 අතර අහඹු අංකයක් ජනනය කරයි.</p><button onclick="showRandom()" class="btn btn-primary">අහඹු අංකයක් ලබා ගන්න</button><p id="ex8Result" class="mt-2 h4 text-center"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function getRandomNumber(max) { return Math.floor(Math.random() * max) + 1; } function showRandom() { document.getElementById('ex8Result').textContent = getRandomNumber(100); }&lt;/script&gt;</code></pre>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. සම්පූර්ණ නම සෑදීම</h5><input type="text" id="ex9First" class="form-control mb-2" placeholder="මුල් නම"><input type="text" id="ex9Last" class="form-control mb-2" placeholder="අග නම"><button onclick="displayFullName()" class="btn btn-primary">නම සාදන්න</button><p id="ex9Result" class="mt-2"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function getFullName(firstName, lastName) { return `${firstName} ${lastName}`; } function displayFullName() { const first = document.getElementById('ex9First').value; const last = document.getElementById('ex9Last').value; document.getElementById('ex9Result').textContent = `සම්පූර්ණ නම: ${getFullName(first, last)}`; }&lt;/script&gt;</code></pre>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. ක්ෂේත්‍රය හිස් දැයි පරීක්ෂා කිරීම</h5><p>Input field එකේ අගයක් ඇතුළත් කර ඇත්දැයි function එකක් මගින් පරීක්ෂා කරයි.</p><input type="text" id="ex10Input" class="form-control mb-2" placeholder="යමක් ලියන්න..."><button onclick="validateInput()" class="btn btn-primary">තහවුරු කරන්න</button><p id="ex10Result" class="mt-2"></p></div></div>
+                <pre><code class="language-html">&lt;script&gt;function isEmpty(text) { return text.trim() === ''; } function validateInput() { const input = document.getElementById('ex10Input').value; const resultP = document.getElementById('ex10Result'); if (isEmpty(input)) { resultP.textContent = "මෙම ක්ෂේත්‍රය හිස්ව තැබිය නොහැක!"; resultP.style.color = 'red'; } else { resultP.textContent = "තහවුරු කිරීම සාර්ථකයි!"; resultP.style.color = 'green'; } }&lt;/script&gt;</code></pre>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module6.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module8.html" class="btn btn-primary">ඊළඟ කොටස: Objects →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

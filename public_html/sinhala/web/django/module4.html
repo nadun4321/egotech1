@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 4: Database Models | Django පාඨමාලාව</title>
+    <meta name="description" content="Django Model එකක් යනු කුමක්ද, notes app එක සඳහා model එකක් සාදා, makemigrations සහ migrate විධාන භාවිතයෙන් එය database එකට ඇතුළත් කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="Django models, Django database, makemigrations, migrate, Django ForeignKey, Sinhala Django tutorial">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+        }
+        .explanation-box {
+            background-color: #e9ecef;
+            border-left: 5px solid #6f42c1; /* Indigo accent color */
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="module3.html">ඒකකය 3</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 4</li>
+            </ol>
+        </nav>
+
+        <article class="bg-white p-4 p-md-5 rounded border">
+            <header>
+                <h1 class="display-5 mb-4">4 වන ඒකකය: Database Models නිර්මාණය</h1>
+                <p class="lead">අපි දැන් අපේ "සටහන් යෙදුමේ" හදවත නිර්මාණය කරන්නයි යන්නේ. ඒ කියන්නේ, එක සටහනක (Note) මොන වගේ තොරතුරුද ගබඩා වෙන්න ඕන කියලා Django වලට කියන එක. මේකට තමයි අපි **Model** එකක් හදන්නේ.</p>
+            </header>
+            
+            <hr class="my-4">
+            
+            <section id="what-is-model">
+                <h2 class="h3">Model එකක් කියන්නේ මොකක්ද?</h2>
+                <div class="explanation-box">
+                    හිතන්න, ඔයාට ජෙලි හදන්න ඕන කියලා. ඔයාට ජෙලි මිශ්‍රණය දාලා හඩගස්වගන්න **"අච්චුවක්" (Mold)** ඕන වෙනවා නේද? Django වල Model එකක් කියන්නෙත් අන්න ඒ වගේ අච්චුවක්. අපි Python කේතයෙන් මේ අච්චුව නිර්වචනය කරනවා. Django ඒ අච්චුව පාවිච්චි කරලා, database එකේ දත්ත ගබඩා කරන්න නියමිත ව්‍යුහය (table) හදනවා.
+                </div>
+            </section>
+
+            <section id="create-model" class="mt-4">
+                <h2 class="h3">පියවර 1: `notes/models.py` ගොනුවේ `Note` Model එක සෑදීම</h2>
+                <p>අපේ `notes` app එක ඇතුළේ තියෙන `models.py` file එක open කරගෙන, පහත කේතය ඒකට ඇතුළත් කරන්න.</p>
+                <pre class="code-block"><code>from django.db import models
+from django.contrib.auth.models import User
+
+# අපේ සටහන් සඳහා 'අච්චුව' (Model)
+class Note(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+</code></pre>
+                <h4 class="mt-4">කේතය තේරුම් ගනිමු:</h4>
+                <ul>
+                    <li><strong>`class Note(models.Model):`</strong>: අපි `Note` නමින් අලුත් model එකක් හදන බව Django වලට කියනවා.</li>
+                    <li><strong>`user = models.ForeignKey(User, ...)`</strong>: මේක තමයි වැදගත්ම කොටස. හැම සටහනක්ම අයිති කාටද කියලා හඳුනාගන්න, අපි ඒක `User` model එකට <strong>සම්බන්ධ කරනවා (link)</strong>. `on_delete=models.CASCADE` කියන්නේ user කෙනෙක්ව delete කළොත්, එයාගේ සටහනුත් ඉබේම delete වෙන්න කියන එකයි.</li>
+                    <li><strong>`title = models.CharField(...)`</strong>: සටහනේ මාතෘකාව (කෙටි වාක්‍යයක්) සඳහා. `max_length=200` මගින් උපරිම අකුරු ගණන සීමා කරනවා.</li>
+                    <li><strong>`content = models.TextField()`</strong>: සටහනේ සම්පූර්ණ විස්තරය (දිගු වාක්‍ය) සඳහා.</li>
+                    <li><strong>`created_at = models.DateTimeField(...)`</strong>: සටහනක් සෑදූ වෙලාව ඉබේම සටහන් කරගන්න. `auto_now_add=True` නිසා අපිට මේක අතින් ඇතුළත් කරන්න අවශ්‍ය නෑ.</li>
+                </ul>
+            </section>
+
+            <section id="migrations" class="mt-4">
+                <h2 class="h3">පියවර 2: Migrations - "අච්චුවෙන්" Database Table එක හැදීම</h2>
+                <p>අපි දැන් Python කේතයෙන් අච්චුව හැදුවට, database එකේ තාම ඒකට අදාළ table එක හැදිලා නෑ. ඒ වැඩේ කරන්න පියවර දෙකක් තියෙනවා.</p>
+                
+                <h5 class="mt-3">2a. `makemigrations` - උපදෙස් මාලාව සකස් කිරීම</h5>
+                <p>මේ command එකෙන් වෙන්නේ, Django අපි හදපු model එක දිහා බලලා, database table එක හදන්න ඕන "උපදෙස් මාලාවක්" (migration file) හදන එකයි.</p>
+                <pre class="code-block"><code>python manage.py makemigrations</code></pre>
+
+                <h5 class="mt-3">2b. `migrate` - උපදෙස් ක්‍රියාත්මක කිරීම</h5>
+                <p>දැන් අර හදපු උපදෙස් මාලාව ක්‍රියාත්මක කරලා, database එක ඇතුළේ නියම table එක හදන්න මේ command එක run කරන්න.</p>
+                <pre class="code-block"><code>python manage.py migrate</code></pre>
+                <p>දැන් අපේ `Note` model එකට අදාළ table එක database එකේ සූදානම්!</p>
+            </section>
+            
+            <section id="register-admin" class="mt-4">
+                <h2 class="h3">පියවර 3: Model එක Admin Panel එකට එකතු කිරීම</h2>
+                <p>අපිට Admin Panel එකෙන් අපේ සටහන් බලන්න, එකතු කරන්න, මකන්න ඕන නම්, අපි මේ model එක admin එකේ register කරන්න ඕන.</p>
+                <p>`notes/admin.py` file එක open කරලා, පහත කේතය ඇතුළත් කරන්න.</p>
+                 <pre class="code-block"><code>from django.contrib import admin
+from .models import Note # අපේ Note model එක import කරගන්න
+
+# Note model එක admin site එකේ register කරන්න
+admin.site.register(Note)
+</code></pre>
+                <div class="alert alert-success mt-3">
+                    <strong>දැන් පරීක්ෂා කර බලන්න!</strong> Server එක run කරලා (`python manage.py runserver`), Admin Panel එකට (<a href="http://127.0.0.1:8000/admin" target="_blank">/admin</a>) ගිහින් බලන්න. "Notes" කියලා අලුත් section එකක් එකතු වෙලා තියෙනවා දකින්න පුළුවන්.
+                </div>
+            </section>
+
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a href="module3.html" class="btn btn-outline-secondary">&laquo; පෙර ඒකකය: පරිශීලක සත්‍යාපනය</a>
+                <a href="module5.html" class="btn btn-primary">ඊළඟ ඒකකය: Views සහ Templates &raquo;</a>
+            </div>
+            
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5 bg-white border-top">
+        <div class="container text-center text-muted">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

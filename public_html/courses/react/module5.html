@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: State & useState - React Tutorial</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .tutorial-container {
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">EgoTECH</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+        </ul>
+        <a href="https://egotechworld.com/" class="btn btn-outline-dark">Login</a>
+      </div>
+    </div>
+  </nav>
+    <div class="container tutorial-container my-5">
+        
+        <header class="pb-3 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 5</li>
+                </ol>
+            </nav>
+            <h1 class="h2">Module 5: State & the `useState` Hook</h1>
+            <p class="lead text-muted">It's time to make our components interactive. Learn how components can remember things using "state".</p>
+        </header>
+
+        <main>
+            <section id="props-vs-state" class="mb-5">
+                <h2 class="h4">1. Props vs. State 🤔</h2>
+                <p>So far, we've learned that **props** are passed *into* a component from its parent. A component cannot change its own props—they are read-only.</p>
+                <p>But what if a component needs to remember something that can change over time? For example, the current count in a counter, or the text in an input field. For this, we use **state**.</p>
+                <ul>
+                    <li><strong>Props</strong> are for data passed from a parent.</li>
+                    <li><strong>State</strong> is for data that is managed *by the component itself*.</li>
+                </ul>
+                <p>When a component's state changes, React will automatically re-render the component to reflect the new data. This is the key to making UIs interactive.</p>
+            </section>
+
+            <section id="usestate-hook" class="mb-5">
+                <h2 class="h4">2. Introducing the `useState` Hook</h2>
+                <p>In functional components, we add state by using a special function called a **hook**. The most important hook is `useState`.</p>
+                <p>To use it, you first need to import it from React. Then you call it inside your component to create a "state variable".</p>
+                
+                <h5>How `useState` works:</h5>
+                <p>Calling `useState` does two things:</p>
+                <ol>
+                    <li>It declares a state variable and gives you its current value.</li>
+                    <li>It gives you a special function to update that value.</li>
+                </ol>
+                <p>We use "array destructuring" to get both of these in one line:</p>
+<pre><code class="language-javascript">
+import { useState } from 'react'; // Or just React.useState
+
+// Inside your component:
+const [count, setCount] = useState(0);
+</code></pre>
+                <ul>
+                    <li>`count`: This is our state variable. Its initial value is `0` (the argument we passed to `useState`).</li>
+                    <li>`setCount`: This is the function we will call to update `count`.</li>
+                </ul>
+            </section>
+
+            <section id="counter-example" class="mb-5">
+                <h2 class="h4">3. Example: Building a Simple Counter</h2>
+                <p>Let's build a component that uses `useState` to manage a counter. The component will display a number and a button. When the button is clicked, the number will increase.</p>
+<pre><code class="language-javascript">
+const { useState } = React; // Destructuring from the global React object
+
+function Counter() {
+  // 1. Create the state variable `count` and the `setCount` function
+  const [count, setCount] = useState(0);
+
+  // 2. Create a function to handle the button click
+  const increment = () => {
+    // 3. Use the setter function to update the state
+    setCount(count + 1);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Current count: {count}&lt;/p&gt;
+      &lt;button onClick={increment}&gt;Click me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Render the Counter component
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(&lt;Counter /&gt;);
+</code></pre>
+                <div class="alert alert-info mt-3">
+                    <strong>What's happening here?</strong>
+                    <ol>
+                        <li>The component first renders with `count` as 0.</li>
+                        <li>When you click the button, the `increment` function is called.</li>
+                        <li>`setCount(count + 1)` tells React to update the state.</li>
+                        <li>React re-renders the `Counter` component with the new `count` value (1, then 2, and so on).</li>
+                    </ol>
+                </div>
+            </section>
+
+            <nav class="d-flex justify-content-between mt-5">
+                <a href="module4.html" class="btn btn-outline-secondary">&larr; Back to Module 4</a>
+                <a href="module6.html" class="btn btn-primary">Go to Module 6: Rendering Lists &rarr;</a>
+            </nav>
+        </main>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

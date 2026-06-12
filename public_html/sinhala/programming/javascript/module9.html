@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් JavaScript පාඨමාලාවේ 9 වන කොටස. DOM Manipulation මගින් HTML අංග තෝරාගැනීම, වෙනස් කිරීම, සහ events භාවිතා කරන ආකාරය ප්‍රායෝගික උදාහරණ 10ක් සමඟ ඉගෙන ගන්න.">
+    <meta name="keywords" content="JavaScript DOM Sinhala, DOM Manipulation, getElementById, querySelector, learn JavaScript, ego-techworld">
+    <title>Module 9: DOM Manipulation - JS පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #0dcaf0; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #0dcaf0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 9 – DOM Manipulation</h1>
+            <p class="mb-0">HTML අංග හැසිරවීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. DOM (Document Object Model) යනු කුමක්ද?</h2>
+                <p>වෙබ් බ්‍රව්සරය HTML ලේඛනයක් පූරණය (load) කරන විට, එය එම ලේඛනය සඳහා මතකය තුළ ගසක් වැනි ව්‍යුහයක් (tree-like structure) නිර්මාණය කරයි. මෙය <strong>Document Object Model</strong> හෙවත් <strong>DOM</strong> ලෙස හැඳින්වේ. මෙම DOM එක හරහා JavaScript වලට HTML පිටුවේ ඇති සියලුම අංග (elements) වෙත පිවිසීමට, ඒවා වෙනස් කිරීමට, අලුතින් එකතු කිරීමට, සහ ඉවත් කිරීමට හැකියාව ලැබේ.</p>
+                
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. HTML Elements තෝරාගැනීම (Selecting Elements)</h2>
+                <p>JavaScript මගින් HTML අංගයක් වෙනස් කිරීමට පෙර, එය මුලින්ම තෝරාගත යුතුය. ඒ සඳහා ප්‍රධාන ක්‍රම කිහිපයක් ඇත:</p>
+                <ul>
+                    <li><code>getElementById('id')</code>: ලබාදෙන ID එකට අදාළ element එක තෝරාගනී. (වඩාත් බහුලව භාවිතා වේ)</li>
+                    <li><code>querySelector('selector')</code>: CSS selector එකකට ගැලපෙන පළමු element එක තෝරාගනී. (උදා: <code>'#myId'</code>, <code>'.myClass'</code>, <code>'p'</code>)</li>
+                    <li><code>querySelectorAll('selector')</code>: CSS selector එකකට ගැලපෙන සියලුම elements ලැයිස්තුවක් (NodeList) ලෙස ලබා දෙයි.</li>
+                </ul>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Element වල අන්තර්ගතය සහ Styles වෙනස් කිරීම</h2>
+                <p>Element එකක් තෝරාගත් පසු, එහි අන්තර්ගතය සහ පෙනුම වෙනස් කළ හැකිය.</p>
+                 <ul>
+                    <li><strong>අන්තර්ගතය වෙනස් කිරීම:</strong>
+                        <ul>
+                            <li><code>element.innerHTML</code>: Element එක තුළ ඇති සම්පූර්ණ HTML අන්තර්ගතය වෙනස් කරයි.</li>
+                            <li><code>element.textContent</code>: Element එක තුළ ඇති පෙළ (text) පමණක් වෙනස් කරයි.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Styles වෙනස් කිරීම:</strong>
+                         <ul>
+                            <li><code>element.style.property = 'value'</code>: Element එකේ CSS style එකක් වෙනස් කරයි. (උදා: <code>element.style.color = 'red';</code>)</li>
+                         </ul>
+                    </li>
+                    <li><strong>Attributes වෙනස් කිරීම:</strong>
+                         <ul>
+                             <li><code>element.setAttribute('attribute', 'value')</code>: Element එකක attribute එකක් (උදා: <code>src</code>, <code>href</code>) වෙනස් කරයි.</li>
+                         </ul>
+                    </li>
+                </ul>
+            </section>
+             <hr class="my-5">
+            <section>
+                <h2 class="mb-3">4. Elements එකතු කිරීම සහ ඉවත් කිරීම</h2>
+                <p>JavaScript මගින් HTML පිටුවට නව elements ගතිකව එකතු කිරීමට සහ පවතින ඒවා ඉවත් කිරීමට හැකිය.</p>
+                 <ul>
+                    <li><code>document.createElement('tagName')</code>: නව HTML element එකක් නිර්මාණය කරයි. (උදා: <code>'p'</code>, <code>'div'</code>)</li>
+                    <li><code>parentElement.appendChild(newElement)</code>: නිර්මාණය කළ නව element එක, වෙනත් element එකක අවසානයට එකතු කරයි.</li>
+                    <li><code>parentElement.removeChild(childElement)</code>: Element එකක් ඉවත් කරයි.</li>
+                </ul>
+            </section>
+
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික HTML උදාහරණ 10ක්</h2>
+                     <p class="lead mb-4">DOM සහ HTML</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. ඡේදයක අන්තර්ගතය වෙනස් කිරීම</h5><p id="ex1Para">මෙය මුල් පාඨයයි.</p><button onclick="ex1()" class="btn btn-primary">පාඨය වෙනස් කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;p id="ex1Para"&gt;මෙය මුල් පාඨයයි.&lt;/p&gt;
+&lt;button onclick="ex1()"&gt;පාඨය වෙනස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex1() {
+  const paragraph = document.getElementById('ex1Para');
+  paragraph.textContent = "පාඨය දැන් වෙනස් වී ඇත!";
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. රූපයක් වෙනස් කිරීම</h5><img id="ex2Image" src="https://placehold.co/200x100/0dcaf0/white?text=Image+1" class="img-fluid mb-2"><br><button onclick="ex2()" class="btn btn-primary">රූපය වෙනස් කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;img id="ex2Image" src="https://placehold.co/200x100/0dcaf0/white?text=Image+1"&gt;
+&lt;br&gt;
+&lt;button onclick="ex2()"&gt;රූපය වෙනස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex2() {
+  const image = document.getElementById('ex2Image');
+  image.src = "https://placehold.co/200x100/d63384/white?text=Image+2";
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Style (පෙනුම) වෙනස් කිරීම</h5><p id="ex3Text">මෙම වාක්‍යයේ වර්ණය සහ අකුරු ප්‍රමාණය වෙනස් කරන්න.</p><button onclick="ex3()" class="btn btn-primary">Style වෙනස් කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;p id="ex3Text"&gt;මෙම වාක්‍යයේ වර්ණය සහ අකුරු ප්‍රමාණය වෙනස් කරන්න.&lt;/p&gt;
+&lt;button onclick="ex3()"&gt;Style වෙනස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex3() {
+  const text = document.getElementById('ex3Text');
+  text.style.color = 'blue';
+  text.style.fontSize = '24px';
+  text.style.fontWeight = 'bold';
+}
+&lt;/script&gt;</code></pre>
+                
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Input ක්ෂේත්‍රයක අගය ලබා ගැනීම</h5><input type="text" id="ex4Input" class="form-control mb-2" placeholder="මෙහි යමක් ලියන්න"><button onclick="ex4()" class="btn btn-primary">අගය පෙන්වන්න</button><p id="ex4Result" class="mt-2"></p></div></div>
+                 <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;input type="text" id="ex4Input" class="form-control" placeholder="මෙහි යමක් ලියන්න"&gt;
+&lt;button onclick="ex4()"&gt;අගය පෙන්වන්න&lt;/button&gt;
+&lt;p id="ex4Result" class="mt-2"&gt;&lt;/p&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex4() {
+  const inputValue = document.getElementById('ex4Input').value;
+  document.getElementById('ex4Result').textContent = `ඔබ ඇතුළත් කළේ: ${inputValue}`;
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. ලැයිස්තුවට නව අයිතමයක් එකතු කිරීම</h5><ul id="ex5List" class="list-group mb-2"><li class="list-group-item">Item 1</li></ul><button onclick="ex5()" class="btn btn-primary">නව අයිතමයක් එකතු කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;ul id="ex5List" class="list-group mb-2"&gt;
+    &lt;li class="list-group-item"&gt;Item 1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button onclick="ex5()"&gt;නව අයිතමයක් එකතු කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+let itemCount = 1;
+function ex5() {
+  const list = document.getElementById('ex5List');
+  const newItem = document.createElement('li');
+  newItem.className = 'list-group-item';
+  itemCount++;
+  newItem.textContent = `Item ${itemCount}`;
+  list.appendChild(newItem);
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Element එකක් සඟවා පෙන්වීම (Toggle Visibility)</h5><p id="ex6Para" class="alert alert-info">මෙම පණිවිඩය සඟවන්න සහ පෙන්වන්න.</p><button onclick="ex6()" class="btn btn-primary">Toggle කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;p id="ex6Para" class="alert alert-info"&gt;මෙම පණිවිඩය සඟවන්න සහ පෙන්වන්න.&lt;/p&gt;
+&lt;button onclick="ex6()"&gt;Toggle කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex6() {
+  const para = document.getElementById('ex6Para');
+  if (para.style.display === 'none') {
+    para.style.display = 'block';
+  } else {
+    para.style.display = 'none';
+  }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. CSS Class එකක් එකතු කිරීම/ඉවත් කිරීම</h5><p id="ex7Text" class="p-2 border rounded">මෙම කොටුව Highlight කරන්න.</p><button onclick="ex7()" class="btn btn-primary">Toggle Highlight</button></div></div>
+                <pre><code class="language-html">&lt;!-- CSS (for example) --&gt;
+&lt;style&gt; .highlight { background-color: yellow; font-weight: bold; } &lt;/style&gt;
+
+&lt;!-- HTML --&gt;
+&lt;p id="ex7Text" class="p-2 border rounded"&gt;මෙම කොටුව Highlight කරන්න.&lt;/p&gt;
+&lt;button onclick="ex7()"&gt;Toggle Highlight&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex7() {
+  const text = document.getElementById('ex7Text');
+  text.classList.toggle('highlight');
+}
+&lt;/script&gt;</code></pre>
+                
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. QuerySelectorAll භාවිතය</h5><p>සියලුම list items වල වර්ණය වෙනස් කරමු.</p><ul id="ex8List"><li class="ex8-item">List Item 1</li><li class="ex8-item">List Item 2</li><li class="ex8-item">List Item 3</li></ul><button onclick="ex8()" class="btn btn-primary">සියල්ල වෙනස් කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;ul id="ex8List"&gt;
+    &lt;li class="ex8-item"&gt;List Item 1&lt;/li&gt;
+    &lt;li class="ex8-item"&gt;List Item 2&lt;/li&gt;
+    &lt;li class="ex8-item"&gt;List Item 3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button onclick="ex8()"&gt;සියල්ල වෙනස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex8() {
+  const items = document.querySelectorAll('.ex8-item');
+  for (let i = 0; i < items.length; i++) {
+    items[i].style.color = '#0dcaf0';
+    items[i].style.fontWeight = 'bold';
+  }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Link (href) එකක් වෙනස් කිරීම</h5><a id="ex9Link" href="https://www.google.com" target="_blank">Google වෙත යන්න</a><br><br><button onclick="ex9()" class="btn btn-primary">Link එක වෙනස් කරන්න</button></div></div>
+                <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;a id="ex9Link" href="https://www.google.com" target="_blank"&gt;Google වෙත යන්න&lt;/a&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;button onclick="ex9()"&gt;Link එක වෙනස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex9() {
+  const link = document.getElementById('ex9Link');
+  link.href = "https://www.bing.com";
+  link.textContent = "Bing වෙත යන්න";
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. ලැයිස්තුව හිස් කිරීම (Clear List)</h5><ul id="ex10List" class="list-group"><li class="list-group-item">A</li><li class="list-group-item">B</li><li class="list-group-item">C</li></ul><br><button onclick="ex10()" class="btn btn-danger">ලැයිස්තුව හිස් කරන්න</button></div></div>
+                 <pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;ul id="ex10List" class="list-group"&gt;
+    &lt;li class="list-group-item"&gt;A&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;B&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;C&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br&gt;
+&lt;button onclick="ex10()" class="btn btn-danger"&gt;ලැයිස්තුව හිස් කරන්න&lt;/button&gt;
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+function ex10() {
+  const list = document.getElementById('ex10List');
+  list.innerHTML = ""; // Set the inner HTML to an empty string
+}
+&lt;/script&gt;</code></pre>
+
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ කොටස: Final Project →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

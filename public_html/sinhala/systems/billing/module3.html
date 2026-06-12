@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 3 – පරිපාලක පිවිසුම සහ උපකරණ පුවරුව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 3</h1>
+            <p class="lead">පරිපාලක පිවිසුම (Login) සහ උපකරණ පුවරුව (Dashboard)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>PHP සෙෂන්ස් (sessions) භාවිතයෙන් සුරක්ෂිත පිවිසුම් සහ පිටවීමේ පද්ධතියක් නිර්මාණය කිරීම, මුරපද ආරක්ෂා කිරීම සහ Bootstrap භාවිතයෙන් පරිපාලක උපකරණ පුවරුවක් සැකසීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> සෙෂන්ස් (Sessions) සමඟ Login/Logout පද්ධතිය</h5>
+            </div>
+            <div class="card-body">
+                <p>පරිශීලකයෙක් ලොග් වූ පසු, ඔහු වෙබ් අඩවියේ විවිධ පිටු අතර ගමන් කරන විට ඔහුව හඳුනා ගැනීමට සෙෂන්ස් භාවිතා කරයි. එය හරියට සාදයකට ඇතුළු වන විට ඔබට දෙන අතේ බෑන්ඩ් එකක් වැනිය. ඔබ සාදය තුළ සිටින තුරු, එම බෑන්ඩ් එක නිසා ඔබව හඳුනාගත හැක.</p>
+                <h6>ක්‍රියාවලිය:</h6>
+                <ol>
+                    <li>පරිශීලකයා පිවිසුම් ෆෝරමය පුරවා submit කරයි.</li>
+                    <li>සර්වර් එක, දත්ත සමුදායේ ඇති තොරතුරු සමඟ සසඳා ඒවා නිවැරදි දැයි පරීක්ෂා කරයි.</li>
+                    <li>තොරතුරු නිවැරදි නම්, සර්වර් එක `session_start()` මගින් සෙෂන් එකක් ආරම්භ කර, පරිශීලකයාගේ ID සහ role එක වැනි දත්ත `$_SESSION` විචල්‍යයේ ගබඩා කරයි.</li>
+                    <li>ඉන්පසු පරිශීලකයාව උපකරණ පුවරුව (dashboard) වෙත යොමු කරයි.</li>
+                    <li>පිටවීම (Logout) සඳහා, සෙෂන් එක `session_destroy()` මගින් විනාශ කර පිවිසුම් පිටුවට යොමු කරයි.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> මුරපද හැෂ් කිරීම (Password Hashing)</h5>
+            </div>
+            <div class="card-body">
+                <p class="alert alert-danger"><strong>ඉතා වැදගත්:</strong> කිසිවිටෙකත් මුරපද (passwords) සාමාන්‍ය TEXT ලෙස දත්ත සමුදායේ ගබඩා නොකරන්න. දත්ත සමුදාය හැකර්වරයෙකු අතට පත් වුවහොත්, සියලුම පරිශීලකයන්ගේ මුරපද ඔහුට දැකගත හැක.</p>
+                <p>ඒ වෙනුවට, අපි මුරපදය <strong>හැෂ් (hash)</strong> කරමු. මෙය එක්-මාර්ග ක්‍රියාවලියකි. එනම්, මුරපදයකින් හැෂ් එකක් සෑදිය හැකි නමුත්, හැෂ් එකකින් නැවත මුල් මුරපදය ලබාගත නොහැක.</p>
+                
+                <h6>මුරපදයක් හැෂ් කිරීම:</h6>
+                <div class="code-block">
+&lt;?php
+$password = 'admin123';
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+// මෙම $hashed_password අගය දත්ත සමුදායේ ගබඩා කරන්න.
+?&gt;
+                </div>
+
+                <h6>ලොග් වන විට මුරපදය සත්‍යාපනය කිරීම:</h6>
+                <div class="code-block">
+&lt;?php
+$submitted_password = 'admin123'; // ෆෝරමයෙන් ලැබෙන මුරපදය
+$hashed_password_from_db = '...'; // දත්ත සමුදායෙන් ලබාගත් හැෂ් එක
+
+if (password_verify($submitted_password, $hashed_password_from_db)) {
+    echo 'Password is valid!';
+} else {
+    echo 'Invalid password.';
+}
+?&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: Login පිටුව සහ Dashboard එක නිර්මාණය කිරීම</h4>
+            
+            <p><strong>පියවර 1: පරිපාලක (Admin) පරිශීලකයෙක් ඇතුළත් කිරීම</strong></p>
+            <p>පළමුව, අපට ලොග් වීමට පරිශීලකයෙක් අවශ්‍යයි. පහත PHP කේතය ක්‍රියාත්මක කර `'admin123'` යන මුරපදයට අදාළ හැෂ් එක ලබාගන්න. (ඔබට මෙය කිරීමට වෙනම PHP ගොනුවක් තාවකාලිකව සාදාගත හැක).</p>
+            <div class="code-block">
+&lt;?php echo password_hash('admin123', PASSWORD_DEFAULT); ?&gt;
+            </div>
+            <p>ඉහත කේතයෙන් ලැබෙන දිගු හැෂ් අගය copy කරගෙන, phpMyAdmin හි `users` වගුවට පහත SQL විධානය මගින් admin කෙනෙක් ඇතුළත් කරන්න. (ලැබුණු හැෂ් අගය 'YOUR_HASHED_PASSWORD_HERE' වෙනුවට ආදේශ කරන්න).</p>
+            <div class="code-block">
+INSERT INTO `users` (`name`, `email`, `password`, `role`) VALUES
+('Admin User', 'admin@supermarket.com', 'YOUR_HASHED_PASSWORD_HERE', 'admin');
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: පිවිසුම් ෆෝරමය (`login.php`) සෑදීම</strong></p>
+            <p>ඔබගේ `supermarket` ප්‍රධාන ෆෝල්ඩරය තුළ `login.php` නමින් ගොනුවක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="bg-light"&gt;
+&lt;div class="container"&gt;
+    &lt;div class="row justify-content-center"&gt;
+        &lt;div class="col-md-5 mt-5"&gt;
+            &lt;div class="card"&gt;
+                &lt;div class="card-header text-center"&gt;
+                    &lt;h3&gt;Supermarket Login&lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;form action="handle_login.php" method="POST"&gt;
+                        &lt;div class="mb-3"&gt;
+                            &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+                            &lt;input type="email" name="email" class="form-control" required&gt;
+                        &lt;/div&gt;
+                        &lt;div class="mb-3"&gt;
+                            &lt;label for="password" class="form-label"&gt;Password&lt;/label&gt;
+                            &lt;input type="password" name="password" class="form-control" required&gt;
+                        &lt;/div&gt;
+                        &lt;button type="submit" class="btn btn-primary w-100"&gt;Login&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            
+            <p class="mt-3"><strong>පියවර 3: Login ක්‍රියාවලිය හැසිරවීම (`handle_login.php`)</strong></p>
+             <p>`supermarket` ෆෝල්ඩරය තුළ `handle_login.php` නමින් ගොනුවක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+&lt;?php
+session_start();
+include 'includes/db_connect.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $sql = "SELECT id, name, password, role FROM users WHERE email = ?";
+    $stmt = mysqli_prepare($conn, $sql);
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    if (mysqli_num_rows($result) == 1) {
+        $user = mysqli_fetch_assoc($result);
+        // Verify password
+        if (password_verify($password, $user['password'])) {
+            // Password is correct, start session
+            $_SESSION['loggedin'] = true;
+            $_SESSION['id'] = $user['id'];
+            $_SESSION['name'] = $user['name'];
+            $_SESSION['role'] = $user['role'];
+            
+            header("location: dashboard.php");
+        } else {
+            echo "Invalid password.";
+        }
+    } else {
+        echo "No account found with that email.";
+    }
+    mysqli_stmt_close($stmt);
+}
+mysqli_close($conn);
+?&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 4: උපකරණ පුවරුව (`dashboard.php`) සහ පිටවීම (`logout.php`)</strong></p>
+            <p>`dashboard.php` ගොනුව සාදන්න. මෙය ලොග් වූ පරිශීලකයින්ට පමණක් පිවිසිය හැකි පිටුවයි.</p>
+            <div class="code-block">
+&lt;?php
+session_start();
+// If user is not logged in, redirect to login page
+if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+    header("location: login.php");
+    exit;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Dashboard&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;div class="mt-5"&gt;
+        &lt;h1&gt;Welcome, &lt;?php echo htmlspecialchars($_SESSION["name"]); ?&gt;!&lt;/h1&gt;
+        &lt;p&gt;Your role is: &lt;strong&gt;&lt;?php echo $_SESSION["role"]; ?&gt;&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;This is your dashboard.&lt;/p&gt;
+        &lt;a href="logout.php" class="btn btn-danger"&gt;Logout&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            <p>අවසාන වශයෙන්, `logout.php` ගොනුව සාදන්න.</p>
+             <div class="code-block">
+&lt;?php
+session_start();
+$_SESSION = array(); // Unset all session variables
+session_destroy(); // Destroy the session
+header("location: login.php");
+exit;
+?&gt;
+            </div>
+            <p class="mt-2">දැන් `http://localhost/supermarket/login.php` වෙත ගොස් ඔබ සෑදූ admin ගිණුමෙන් ලොග් වී බලන්න. ඔබව dashboard එක වෙත යොමු කරන්නේ නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module2.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 2)</a>
+            <a href="module4.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 4) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

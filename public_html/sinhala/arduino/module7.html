@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 7: ක්‍රියාකාරක (Actuators) සමඟ වැඩ කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        code { background-color: #eee; padding: 2px 4px; border-radius: 4px; color: #d63384;}
+        pre code { display: block; padding: 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 7: ක්‍රියාකාරක (Actuators) සමඟ වැඩ කිරීම</h1>
+            <p class="lead">සෙන්සර් මගින් පරිසරයෙන් දත්ත ලබාගන්නා සේම, ක්‍රියාකාරක (Actuators) යනු විද්‍යුත් සංඥා භෞතික චලනයන් බවට පත් කරන උපාංග වේ. සරලව කිවහොත්, Arduino ව්‍යාපෘතියකට බාහිර ලෝකය සමඟ "ක්‍රියා කිරීමට" ඉඩ දෙන්නේ ක්‍රියාකාරක මගිනි. මෙම පාඩමෙන් මෝටර් වර්ග පාලනය කරන ආකාරය ඉගෙන ගනිමු.</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module7Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. ක්‍රියාකාරක (Actuators) යනු මොනවාද?</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module7Accordion">
+                        <div class="accordion-body">
+                           Actuator යනු ශක්තිය (බොහෝ විට විද්‍යුත්) චලනය බවට පරිවර්තනය කරන ඕනෑම උපාංගයකි. Arduino ව්‍යාපෘති වලදී බහුලවම භාවිතා වන ක්‍රියාකාරක වර්ග නම්:
+                            <ul>
+                                <li><strong>DC Motors:</strong> වේගයෙන් භ්‍රමණය වන මෝටර් (e.g., සෙල්ලම් කාර්, පංකා).</li>
+                                <li><strong>Servo Motors:</strong> නිශ්චිත කෝණයකට (0° සිට 180° දක්වා) භ්‍රමණය කළ හැකි මෝටර් (e.g., රොබෝ අත්).</li>
+                                <li><strong>Stepper Motors:</strong> නිශ්චිත පියවර (steps) ගණනකින් භ්‍රමණය වන මෝටර් (e.g., 3D printers).</li>
+                                <li><strong>Relays:</strong> අඩු වෝල්ටීයතාවකින් වැඩි වෝල්ටීයතාවයක් (e.g., 230V විදුලි බුබුලක්) පාලනය කිරීමට යොදාගන්නා විද්‍යුත් ස්විචයකි.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. DC මෝටරයක් Arduino සමඟ පාලනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module7Accordion">
+                        <div class="accordion-body">
+                           DC මෝටරයක් Arduino pin එකකට කෙලින්ම සම්බන්ධ කිරීමෙන් Arduino බෝඩ් එකට හානි සිදුවිය හැක. මන්ද, මෝටර් ක්‍රියාත්මක වීමට වැඩි ධාරාවක් අවශ්‍ය වන බැවිනි.
+                           <br><br>
+                           එබැවින්, මෝටරය පාලනය කිරීමට <strong>මෝටර් ධාවකයක් (Motor Driver)</strong>, උදාහරණයක් ලෙස <strong>L298N module</strong> එකක්, භාවිතා කළ යුතුය.
+                            <ul>
+                                <li><strong>Motor Driver එකේ කාර්යය:</strong> Arduino වෙතින් ලැබෙන අඩු ධාරා සංඥා (low-current signals) මෝටරයට අවශ්‍ය වැඩි ධාරාවක් (high-current) බවට පත් කිරීමයි.</li>
+                                <li><strong>පාලනය:</strong> Motor Driver එකට සම්බන්ධ digital pins දෙකක් HIGH/LOW කිරීමෙන් මෝටරය ඉදිරියට සහ පසුපසට කරකැවිය හැක. <code>analogWrite()</code> භාවිතයෙන් එහි වේගයද පාලනය කළ හැක.</li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. Servo මෝටර් භාවිතය (Servo.h library)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module7Accordion">
+                        <div class="accordion-body">
+                            Servo මෝටර් පාලනය කිරීම ඉතා පහසුය. Arduino IDE එක සමඟ එන <code>Servo.h</code> library එක මේ සඳහා භාවිතා කළ හැක.
+                            <ul>
+                                <li><strong>සම්බන්ධ කිරීම:</strong> Servo මෝටරයේ වයර් 3ක් ඇත. රතු (Power), දුඹුරු/කළු (GND) සහ තැඹිලි/කහ (Signal). Power සහ GND පිළිවෙලින් 5V සහ GND වලටද, Signal වයරය PWM digital pin එකකටද (e.g., pin 9) සම්බන්ධ කරන්න.</li>
+                                <li><strong>කේතය:</strong>
+                                    <ol>
+                                        <li><code>#include &lt;Servo.h&gt;</code> ලෙස library එක ඇතුළත් කරන්න.</li>
+                                        <li><code>Servo myservo;</code> ලෙස servo object එකක් සාදන්න.</li>
+                                        <li><code>setup()</code> තුළ, <code>myservo.attach(9);</code> ලෙස servo එක සම්බන්ධ කළ pin එක සඳහන් කරන්න.</li>
+                                        <li><code>myservo.write(angle);</code> ශ්‍රිතය භාවිතයෙන් servo එක 0° සහ 180° අතර කැමති කෝණයකට (angle) කරකැවිය හැක. (e.g., <code>myservo.write(90);</code>)</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>💡 ව්‍යාපෘතිය: Potentiometer එකකින් Servo මෝටරයක් පාලනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module7Accordion">
+                        <div class="accordion-body">
+                           මෙම ව්‍යාපෘතියේදී, potentiometer එක කරකවන විට servo මෝටරයේ දණ්ඩ (arm) ඒ හා සමානව 0° සිට 180° දක්වා භ්‍රමණය වන සේ සකසමු.
+                            <ol>
+                                <li><strong>පරිපථය:</strong> Potentiometer එකක් A0 pin එකටද, Servo මෝටරයේ signal වයරය pin 9 ටද සම්බන්ධ කරන්න.</li>
+                                <li><strong>කේතය:</strong>
+                                    <ul>
+                                        <li><code>loop()</code> එක තුළදී, <code>analogRead(A0)</code> මගින් potentiometer අගය (0-1023) කියවන්න.</li>
+                                        <li>Servo මෝටරයට අවශ්‍ය වන්නේ 0-180 අතර කෝණයක් නිසා, potentiometer අගය <code>map()</code> ශ්‍රිතය භාවිතයෙන් පරිවර්තනය කරන්න: <code>angle = map(potValue, 0, 1023, 0, 180);</code></li>
+                                        <li>අවසානයේ, <code>myservo.write(angle);</code> ලෙස servo මෝටරයේ කෝණය සකසන්න.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            මෙය analog input එකක් මගින් actuator එකක් ඉතා නිරවද්‍ය ලෙස පාලනය කරන ආකාරය පෙන්වන හොඳ උදාහරණයකි.
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="module6.html" class="btn btn-secondary">&larr; පෙර පාඩම: Sensors සමඟ වැඩ කිරීම</a>
+             <a href="module8.html" class="btn btn-primary">ඊළඟ පාඩම: LCD සහ Displays &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

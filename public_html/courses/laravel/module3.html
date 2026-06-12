@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 3: Blade Templating Engine | Free Laravel Course</title>
+    <meta name="description" content="Learn to build dynamic front-ends with Laravel's Blade Templating Engine. Master layouts, control structures (@if, @foreach), and passing data from controllers to views.">
+    <meta name="keywords" content="laravel blade, blade templating engine, laravel views, @yield, @section, @extends, laravel foreach loop, pass data to view laravel, free laravel course">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 3: Blade Templating Engine | Free Laravel Course">
+    <meta property="og:description" content="Master the art of creating clean, reusable, and dynamic user interfaces with Laravel's powerful Blade templating engine.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/module3.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 3: The Presentation Layer</h1>
+                <p class="lead">Views and the Blade Templating Engine.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-file-code text-success me-2"></i>Bringing Your Data to Life</h2>
+                                <p>Welcome to Module 3! So far, you've set up a Laravel project and learned how to manage its data with Eloquent. But how do you actually show that data to a user? That's the job of the "View" layer, and in Laravel, this is powered by the brilliant <strong>Blade Templating Engine</strong>. Blade allows you to write clean, readable, and powerful templates that combine HTML with your application's data. It provides elegant shortcuts for common PHP functions and promotes code reuse through layouts, saving you from writing messy PHP inside your HTML.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Blade Fundamentals: From Data to Display</h2>
+                                <p>At its core, Blade is about one thing: getting data from your back-end logic into your front-end HTML. All Blade files are stored in the `resources/views` directory and use the `.blade.php` extension.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Displaying Data</h4>
+                                <p>The most common thing you'll do is "echo" data. Instead of writing `<?php echo $variable; ?>`, Blade gives you a much cleaner syntax: `{{ $variable }}`.</p>
+                                <pre><code>&lt;h1&gt;Post Title: {{ $post->title }}&lt;/h1&gt;</code></pre>
+                                <p class="mt-3">An incredibly important feature of the `{{ }}` syntax is that it <strong>automatically protects you from XSS attacks</strong> by passing the data through PHP's `htmlspecialchars` function. This prevents malicious users from injecting harmful scripts into your pages.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Control Structures</h4>
+                                <p>Blade provides simple directives for all of PHP's control structures, making your views far more readable.</p>
+                                <p><strong>If Statements:</strong></p>
+                                <pre><code>@if (count($posts) === 1)
+    I have one post!
+@elseif (count($posts) > 1)
+    I have multiple posts!
+@else
+    I don't have any posts.
+@endif</code></pre>
+                                <p class="mt-3"><strong>Loops:</strong> The `@foreach` directive is perfect for iterating over data collections from your database.</p>
+                                <pre><code>&lt;ul&gt;
+    @foreach ($posts as $post)
+        &lt;li&gt;{{ $post->title }}&lt;/li&gt;
+    @endforeach
+&lt;/ul&gt;</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Template Inheritance: The DRY Principle</h2>
+                                <p>DRY stands for "Don't Repeat Yourself". Most websites have a common layout: a header, a navigation bar, a main content area, and a footer. It would be incredibly inefficient to rewrite this structure for every single page. Blade solves this with <strong>template inheritance</strong>.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Creating a Master Layout</h4>
+                                <p>First, we create a master layout file. Let's create a new folder `resources/views/layouts` and add a file called `app.blade.php`. This file will contain all the shared HTML.</p>
+                                <pre><code><span class="comment">&lt;!-- resources/views/layouts/app.blade.php --&gt;</span>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My Awesome Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Website Header&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        @yield('content')
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2025 My Awesome Blog&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                                <p class="mt-3">The key here is the `@yield('content')` directive. This is a placeholder that tells Blade: "A child page will provide the content for this section."</p>
+
+                                <h4 class="h5 fw-bold mt-4">Extending the Layout</h4>
+                                <p>Now, we can create a page-specific view, like `resources/views/posts/index.blade.php`, that "extends" the master layout and provides the content.</p>
+                                <pre><code><span class="comment">&lt;!-- resources/views/posts/index.blade.php --&gt;</span>
+
+@extends('layouts.app') <span class="comment">// Tells Blade to use the app.blade.php layout</span>
+
+@section('content') <span class="comment">// Starts defining the 'content' section</span>
+    &lt;h2&gt;All Blog Posts&lt;/h2&gt;
+    &lt;p&gt;Here is a list of all our posts!&lt;/p&gt;
+@endsection <span class="comment">// Ends the section</span></code></pre>
+                                <p class="mt-3">When Laravel renders this view, it will take the content from the `@section` and inject it into the `@yield` placeholder in the master layout, giving you a complete HTML page. This is an incredibly powerful and clean way to manage your UIs.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Putting It All Together: A Practical Example</h2>
+                                <p>Let's connect everything we've learned from all three modules. We will create a page that fetches all posts from the database (Module 2) and displays them in a Blade view (Module 3).</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">1. Create a Route</h4>
+                                <p>First, define a URL for our posts page. Open `routes/web.php` and add a new route. We'll link this route to a method in a controller, which is the best practice for organizing your code.</p>
+                                <pre><code>use App\Http\Controllers\PostController;
+
+Route::get('/posts', [PostController::class, 'index']);</code></pre>
+                                
+                                <h4 class="h5 fw-bold mt-4">2. Create a Controller</h4>
+                                <p>A controller's job is to handle incoming requests, fetch data, and return a response (like a view). Let's create a `PostController` using Artisan:</p>
+                                <pre><code>php artisan make:controller PostController</code></pre>
+                                <p class="mt-3">This creates the file `app/Http/Controllers/PostController.php`. Now, let's add the `index` method to it. Inside this method, we'll use our `Post` model to get all posts and then pass them to our Blade view.</p>
+                                <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Post; <span class="comment">// Important: Import the Post model</span>
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    public function index()
+    {
+        $posts = Post::all(); <span class="comment">// 1. Fetch all posts from the database</span>
+
+        return view('posts.index', ['posts' => $posts]); <span class="comment">// 2. Return the view and pass the data</span>
+    }
+}</code></pre>
+                                <p class="mt-3">The `view()` function takes two arguments: the name of the view file (using dot notation for directories) and an array of data to make available to that view.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">3. Create the View</h4>
+                                <p>Finally, let's update our `resources/views/posts/index.blade.php` file to use the `$posts` variable we passed from the controller.</p>
+                                <pre><code>@extends('layouts.app')
+
+@section('content')
+    &lt;h1&gt;Our Blog Posts&lt;/h1&gt;
+
+    @forelse ($posts as $post)
+        &lt;div class="post-item"&gt;
+            &lt;h2&gt;{{ $post->title }}&lt;/h2&gt;
+            &lt;p&gt;{{ $post->content }}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;hr&gt;
+    @empty
+        &lt;p&gt;No posts found!&lt;/p&gt;
+    @endforelse
+@endsection</code></pre>
+                                <p class="mt-3">(Note: `@forelse` is a handy Blade directive that's like `@foreach` but includes an `@empty` block that runs if the array is empty.)</p>
+                                <div class="alert alert-success mt-4" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i><strong>Mission Accomplished!</strong> Now, if you run `php artisan serve` and visit `http://127.0.0.1:8000/posts` in your browser, you will see a list of all the blog posts you created in your database. You have successfully connected your back-end data to your front-end presentation!
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="module2.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Database & Eloquent
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module1.html">1</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module2.html">2</a>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="module3.html">3</a>
+                                </li>
+                                <li class="page-item" aria-current="page">
+                                    <a class="page-link" href="module4.html">4</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">
+                                        Next: Coming Soon<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

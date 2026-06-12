@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 9 – පරිශීලක සහ කාර්යභාර කළමනාකරණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 9</h1>
+            <p class="lead">පරිශීලක (User) සහ කාර්යභාර (Role) කළමනාකරණය</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>පද්ධතියේ පරිශීලකයින් ආරක්ෂිතව කළමනාකරණය කිරීම සඳහා පරිපාලක-පමණි (admin-only) අතුරුමුහුණතක් නිර්මාණය කිරීම. පරිශීලකයින් එකතු කිරීම, සංස්කරණය කිරීම, ඉවත් කිරීම සහ ඔවුන්ට 'admin' හෝ 'cashier' ලෙස කාර්යභාර පැවරීම මෙයට ඇතුළත් වේ.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> භූමිකාව-මත-පදනම් වූ ප්‍රවේශ පාලනය (RBAC)</h5>
+            </div>
+            <div class="card-body">
+                <p>Role-Based Access Control (RBAC) යනු පද්ධතියක ආරක්ෂාව තහවුරු කරන ප්‍රධාන ක්‍රමවේදයකි. මෙහිදී, සෑම පරිශීලකයෙකුටම කාර්යභාරයක් (role) පවරනු ලබන අතර, එම කාර්යභාරය මත පදනම්ව ඔහුට හෝ ඇයට ප්‍රවේශ විය හැකි පිටු සහ ක්‍රියාකාරකම් තීරණය වේ.</p>
+                <p>අපගේ පද්ධතියේ ප්‍රධාන කාර්යභාර දෙකකි:</p>
+                <ul>
+                    <li>👨‍💼 <strong>Admin (පරිපාලක):</strong> සියලුම ක්‍රියාකාරකම් සඳහා පූර්ණ ප්‍රවේශය ඇත. (නිෂ්පාදන, පරිශීලකයින්, වාර්තා කළමනාකරණය, POS).</li>
+                    <li>🛒 <strong>Cashier (අයකැමි):</strong> ප්‍රවේශය POS (බිල්පත්) පිටුවට පමණක් සීමා වේ. ඔවුන්ට වාර්තා බැලීමට හෝ නිෂ්පාදන කළමනාකරණය කිරීමට නොහැක.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> සෙෂන් කාර්යභාර (Session Roles) භාවිතයෙන් පිටු සීමා කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>පරිශීලකයෙක් ලොග් වූ විට, ඔහුගේ කාර්යභාරය (`role`) අපි සෙෂන් විචල්‍යයක (`$_SESSION['role']`) ගබඩා කළෙමු. දැන්, පරිපාලක සඳහා පමණක් වන සෑම පිටුවකම (උදා: `products.php`, `reports.php`, `inventory.php`) ආරම්භයේදීම මෙම සෙෂන් විචල්‍යය පරීක්ෂා කළ යුතුය.</p>
+                <h6>ආරක්ෂක කේතය:</h6>
+                <p>මෙම PHP කේතය admin-only පිටුවල ඉහළින්ම යොදන්න.</p>
+                <div class="code-block">
+&lt;?php
+session_start();
+
+// Check if user is logged in
+if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+    header("location: login.php");
+    exit;
+}
+
+// Check if user is an admin
+if ($_SESSION["role"] !== 'admin') {
+    // If not admin, show an error or redirect to their allowed page (e.g., POS)
+    die("Access Denied: You do not have permission to view this page.");
+    // or header("location: pos.php"); exit;
+}
+?&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: "පරිශීලක කළමනාකරණ" පිටුව නිර්මාණය කර, කාර්යභාර සීමා කිරීම් පරීක්ෂා කිරීම</h4>
+            <p>මෙම කාර්යයේදී, පරිශීලකයින් සඳහා සම්පූර්ණ CRUD ක්‍රියාවලියක් සහිත පිටුවක් නිර්මාණය කර, අප විසින් සකස් කළ ආරක්ෂක ක්‍රමවේදය පරීක්ෂා කර බලමු.</p>
+
+            <p><strong>පියවර 1: `users.php` ගොනුව නිර්මාණය කිරීම</strong></p>
+            <p>මෙය පරිපාලක සඳහා පමණක් වන පිටුවකි. මෙහිදී නව පරිශීලකයින් එකතු කිරීමට ෆෝරමයක් සහ පවතින පරිශීලකයින්ගේ ලැයිස්තුවක් පෙන්වයි.</p>
+            <div class="code-block">
+&lt;?php
+// users.php
+// Place the security check code from above here
+
+include 'includes/db_connect.php';
+
+// Handle form submission (add/edit user)
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $role = $_POST['role'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT); // Always hash passwords!
+    
+    // SQL to INSERT new user
+    // ...
+}
+
+// Fetch all users to display
+$result = mysqli_query($conn, "SELECT id, name, email, role FROM users");
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Manage Users&lt;/title&gt;&lt;!-- Bootstrap CSS --&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;h1&gt;Manage Users&lt;/h1&gt;
+    &lt;!-- Form to add a new user (fields: name, email, password, role dropdown) --&gt;
+
+    &lt;h3 class="mt-5"&gt;Existing Users&lt;/h3&gt;
+    &lt;table class="table table-bordered"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php while($row = mysqli_fetch_assoc($result)): ?&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;?php echo $row['id']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['name']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['email']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;span class="badge bg-&lt;?php echo $row['role'] == 'admin' ? 'success' : 'secondary'; ?&gt;"&gt;&lt;?php echo $row['role']; ?&gt;&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href="#" class="btn btn-sm btn-primary"&gt;Edit&lt;/a&gt;
+                    &lt;!-- An admin should not be able to delete their own account --&gt;
+                    &lt;?php if ($_SESSION['id'] != $row['id']): ?&gt;
+                        &lt;a href="delete_user.php?id=&lt;?php echo $row['id']; ?&gt;" class="btn btn-sm btn-danger"&gt;Delete&lt;/a&gt;
+                    &lt;?php endif; ?&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;?php endwhile; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: කාර්යභාර සීමා කිරීම් පරීක්ෂා කිරීම</strong></p>
+            <ol>
+                <li><strong>නව අයකැමි (Cashier) ගිණුමක් සාදන්න:</strong> `users.php` පිටුවට ගොස්, `role` එක 'cashier' ලෙස තෝරා නව පරිශීලකයෙක් සාදන්න. (උදා: email: cashier@supermarket.com, password: cashier123).</li>
+                <li><strong>Admin ගිණුමෙන් ලොග්අවුට් වන්න.</strong></li>
+                <li><strong>Cashier ගිණුමෙන් ලොග් වන්න:</strong> ඔබ දැන් සෑදූ cashier ගිණුමේ තොරතුරු භාවිතා කර `login.php` හරහා පද්ධතියට පිවිසෙන්න.</li>
+                <li><strong>ප්‍රවේශය පරීක්ෂා කරන්න:</strong> දැන්, බ්‍රව්සරයේ ලිපින තීරුවේ (address bar) admin-only පිටුවක ලිපිනයක් ටයිප් කර පිවිසීමට උත්සාහ කරන්න. (උදා: `http://localhost/supermarket/products.php` හෝ `http://localhost/supermarket/reports.php`).</li>
+            </ol>
+            <p>ඔබ ඉහත ආරක්ෂක කේතය නිවැරදිව යොදා ඇත්නම්, ඔබට "Access Denied" පණිවිඩය දිස්විය යුතුය, නැතහොත් ඔබව වෙනත් පිටුවකට යොමු කළ යුතුය. Cashier ගිණුමෙන් `pos.php` වෙත සාර්ථකව පිවිසිය හැකි දැයි තහවුරු කරගන්න. එසේ නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module8.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 8)</a>
+            <a href="module10.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 10) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

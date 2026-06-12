@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 3: UX මූලධර්ම සහ තොරතුරු ගෘහ නිර්මාණ ශිල්පය - UI/UX පාඨමාලාව</title>
+    <meta name="description" content="Navigation (පරිශීලක සංචලනය), Hierarchy (ධූරාවලිය) සහ Information Architecture වැනි අත්‍යවශ්‍ය UX මූලධර්ම ඉගෙන ගෙන වෙබ් අඩවියේ සැලැස්මක් (Site Map) සකස් කරමු.">
+    <meta name="keywords" content="information architecture sinhala, site map sinhala, ux principles sinhala, navigation design, hierarchy in web design">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/uiux/module3.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .new-code {
+            background-color: #2c5c2d;
+            border-radius: 4px;
+        }
+        .site-map-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #dee2e6;
+            border-radius: .25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld | UI/UX පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <div class="pb-3 mb-4 border-bottom">
+            <a href="index.html" class="text-decoration-none">&larr; සියලුම ඒකක වෙත යන්න</a>
+            <h1 class="display-5 mt-3"><span class="badge bg-primary me-2">03</span> UX මූලධර්ම සහ තොරතුරු ගෘහ නිර්මාණ ශිල්පය</h1>
+            <p class="lead">පරිශීලකයෙකුට වෙබ් අඩවියක් තුළ අතරමං නොවී, පහසුවෙන් තමන්ට අවශ්‍ය තොරතුරු සොයා ගැනීමට සලස්වන්නේ කෙසේද? අපි ඒ ගැන ඉගෙන ගනිමු.</p>
+        </div>
+
+        <section class="mb-5">
+            <h2 class="mb-3">තොරතුරු ගෘහ නිර්මාණ ශිල්පය (Information Architecture - IA)</h2>
+            <p>Information Architecture යනු වෙබ් අඩවියක හෝ යෙදුමක තොරතුරු සංවිධානය කිරීමේ සහ ව්‍යුහගත කිරීමේ කලාවයි. එහි ප්‍රධාන අරමුණ වන්නේ පරිශීලකයින්ට තොරතුරු සොයා ගැනීමට සහ ඔවුන්ගේ කාර්යයන් සම්පූර්ණ කිරීමට පහසු කිරීමයි.</p>
+            <div class="alert alert-info">
+                <strong><i class="bi bi-building"></i> උදාහරණයක්:</strong> සුපිරි වෙළඳසැලක භාණ්ඩ (එළවළු, කිරි නිෂ්පාදන, පිරිසිදු කිරීමේ ද්‍රව්‍ය) පිළිවෙලකට වර්ග කර ඇති ආකාරය ගැන සිතන්න. හොඳ IA එකක් මඟින් වෙබ් අඩවියක තොරතුරු ද ඒ ආකාරයටම තාර්කිකව සංවිධානය කරයි.
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3">ප්‍රධාන සංකල්ප</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-sign-turn-right-fill text-primary"></i> Navigation (සංචලනය)</h5>
+                            <p class="card-text">පරිශීලකයින්ට වෙබ් අඩවියේ විවිධ පිටු අතර ගමන් කිරීමට ඉඩ සලසන පද්ධතියයි. මෙනු, ලින්ක්ස්, සහ breadcrumbs ഇതിന് ഉദാഹരണങ്ങളാണ്.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-diagram-3-fill text-primary"></i> Hierarchy (ධූරාවලිය)</h5>
+                            <p class="card-text">වඩාත්ම වැදගත් තොරතුරු දෘශ්‍යමය වශයෙන් ඉස්මතු කර දැක්වීමයි. විශාල ශීර්ෂ පාඨ (Headings), වර්ණ සහ පිටුවේ ඉහළින්ම යමක් තැබීම මගින් මෙය සිදු කළ හැකිය.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-5">
+            <h2 class="mb-3">වෙබ් අඩවි සිතියමක් (Site Map) ඇඳීම</h2>
+            <p>Site Map යනු වෙබ් අඩවියේ සියලුම පිටු සහ ඒවා එකිනෙකට සම්බන්ධ වන ආකාරය පෙන්වන දෘශ්‍ය සැලැස්මකි. අපගේ "Student Notes Website" සඳහා සරල site map එකක් මෙසේ විය හැකිය:</p>
+                        <div class="text-center p-3 border rounded">
+                <strong>මුල් පිටුව (Homepage)</strong>
+                <br> | <br>
+                +--- <strong>සටහන් පිටුව (Notes Page)</strong> --- (ලොග් වූ පසු) <br>
+                | &nbsp;&nbsp;&nbsp;&nbsp; | <br>
+                | &nbsp;&nbsp;&nbsp;&nbsp; +--- නව සටහනක් එක් කිරීම (Add Note Form) <br>
+                | <br>
+                +--- <strong>අප ගැන පිටුව (About Page)</strong> <br>
+                | <br>
+                +--- <strong>පිවිසුම (Login Page)</strong>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3"><i class="bi bi-code-slash"></i> ප්‍රායෝගික ක්‍රියාකාරකම: Navigation Bar එකක් එක් කිරීම</h2>
+            <p>දැන් අපි පරිශීලකයින්ට වෙබ් අඩවියේ සැරිසැරීමට උපකාර වන මූලික navigation bar එකක් අපගේ ව්‍යාපෘතියට එක් කරමු.</p>
+            
+            <div class="card bg-light">
+                <div class="card-body">
+                    <p><strong>උපදෙස්:</strong></p>
+                    <ol>
+                        <li>ඔබේ <code>student-notes-v2.html</code> ගොනුව විවෘත කරන්න.</li>
+                        <li>පහත දැක්වෙන කේතයේ <strong>අලුතින් එකතු කළ කොටස</strong> එයට එක් කරන්න. මෙය <code>&lt;body&gt;</code> ටැගයට පසුව සහ <code>&lt;h1&gt;</code> ටැගයට පෙර යෙදිය යුතුය.</li>
+                        <li>ගොනුව <code>student-notes-v3.html</code> ලෙස අලුතින් save කරන්න.</li>
+                    </ol>
+
+                    <p><strong>HTML කේතය:</strong></p>
+                    <div class="code-block">
+                        <code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Student Notes&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+<span class="new-code">
+&lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt; |
+    &lt;a href="#"&gt;Notes&lt;/a&gt; |
+    &lt;a href="#"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+&lt;hr&gt;
+</span>
+    &lt;h1&gt;Welcome to Student Notes Website&lt;/h1&gt;
+    &lt;p&gt;A simple place to store your notes online.&lt;/p&gt;
+    &lt;button&gt;Login&lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+                        </code>
+                    </div>
+                    
+                    <p class="mt-3"><strong>නව පිටපත (New Output):</strong></p>
+                    <p>ඔබේ වෙබ් පිටුවේ ඉහළින්ම දැන් navigation links පෙනෙනු ඇත.</p>
+                    <div class="border p-4">
+                        <nav>
+                            <a href="#">Home</a> |
+                            <a href="#">Notes</a> |
+                            <a href="#">About</a>
+                        </nav>
+                        <hr>
+                        <h1>Welcome to Student Notes Website</h1>
+                        <p>A simple place to store your notes online.</p>
+                        <button class="btn btn-secondary">Login</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module2.html" class="btn btn-secondary"><i class="bi bi-arrow-left-short"></i> පෙර ඒකකය</a>
+            <a href="module4.html" class="btn btn-primary">ඊළඟ ඒකකය: Wireframing සහ Prototyping <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8 - Complete POS Functionality</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+
+        /* CHANGE: Removed all custom code and command-block styles. Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #d4edda;
+            border-left: 5px solid #155724;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 8: Complete POS Functionality</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>1. Save Sale Records to Database</h4></div>
+        <div class="card-body">
+            <p>Module 7 හිදී සෑදූ UI එකෙන් cart එකේ දත්ත server එකට යවා database එකේ save කරමු. මේ සඳහා සම්පූර්ණ cart එකම form එකක් ලෙස යැවිය යුතුය.</p>
+            <p>පළමුව, <code>routes/web.php</code> file එකේ sale එක save කිරීමට <code>POST</code> route එකක් සාදමු.</p>
+            <pre><code class="language-php">
+// In routes/web.php
+// ...
+Route::post('/sales', [SaleController::class, 'store'])->name('sales.store')->middleware('auth');
+            </code></pre>
+
+            <p>දැන්, <code>sales/create.blade.php</code> file එකේ, UI එක <code>&lt;form&gt;</code> tag එකක් තුලට දමන්න. JavaScript මගින් cart එකට item එකක් එකතු කරන විට, එම දත්ත form එක සමග යැවීමට <strong>hidden input fields</strong> ද නිර්මාණය කළ යුතුය.</p>
+            
+            <p><strong>Controller Logic:</strong> <code>SaleController.php</code> එකට <code>store</code> method එක එකතු කරමු.</p>
+            <pre><code class="language-php">
+// In SaleController.php
+use Illuminate\Support\Facades\DB; // Import DB Facade
+use App\Models\Sale; // Import Sale model
+
+// ... create() method ...
+
+public function store(Request $request)
+{
+    // Validate the request
+    $request->validate([
+        'products' => 'required|array',
+        'products.*.id' => 'required|exists:products,id',
+        'products.*.quantity' => 'required|integer|min:1',
+    ]);
+
+    // This is where we will process the sale
+    // We will use a database transaction to ensure data integrity
+
+    return redirect()->route('sales.create')->with('success', 'Sale completed successfully!');
+}
+            </code></pre>
+            <p>ඉහත code එක මගින් form එකෙන් එන <code>products</code> array එක validate කරයි.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>2. Update Stock After Each Sale using a Database Transaction</h4></div>
+        <div class="card-body">
+            <p>Sale එකක් සිදු වූ විට, විකිණුනු භාණ්ඩ ප්‍රමාණය product stock එකෙන් අඩු කළ යුතුය. මෙම ක්‍රියාවලිය අතරතුර යම් දෝෂයක් ඇති වුවහොත්, දත්ත අතර නොගැලපීම් ඇතිවිය හැක. මෙය වැළැක්වීමට <strong>Database Transaction</strong> එකක් භාවිතා කරමු.</p>
+            <p><code>store</code> method එක තුල, sale එක process කරන logic එක <code>DB::transaction()</code> block එකක් තුල ලියමු.</p>
+            <p><strong>Controller Logic:</strong> <code>SaleController.php</code> (Updated <code>store</code> method)</p>
+            <pre><code class="language-php">
+public function store(Request $request)
+{
+    $request->validate([ /* ... validation rules ... */ ]);
+    
+    try {
+        DB::transaction(function () use ($request) {
+            foreach ($request->products as $productData) {
+                $product = Product::findOrFail($productData['id']);
+
+                // 1. Check if stock is sufficient
+                if ($product->quantity < $productData['quantity']) {
+                    // This will throw an exception and automatically roll back the transaction
+                    throw new \Exception('Not enough stock for product: ' . $product->name);
+                }
+
+                // 2. Create Sale Record
+                Sale::create([
+                    'product_id' => $product->id,
+                    'quantity' => $productData['quantity'],
+                    'total_price' => $product->price * $productData['quantity'],
+                ]);
+
+                // 3. Update Product Stock
+                $product->quantity -= $productData['quantity'];
+                $product->save();
+            }
+        });
+    } catch (\Exception $e) {
+        // If transaction fails, redirect back with an error
+        return back()->withErrors(['error' => $e->getMessage()]);
+    }
+
+    return redirect()->route('sales.create')->with('success', 'Sale completed successfully!');
+}
+            </code></pre>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>3. Generate Bill/Invoice Page</h4></div>
+        <div class="card-body">
+            <p>සාර්ථක sale එකකින් පසු, පාරිභෝගිකයාට ලබා දීමට bill එකක් හෝ invoice එකක් සහිත page එකකට redirect කිරීම වඩාත් සුදුසුය.</p>
+            <p>මේ සඳහා, එක transaction එකකට අදාළ සියලුම sale items එකට කාණ්ඩ කිරීමට <code>invoices</code> table එකක් වැනි ව්‍යුහයක් භාවිතා කළ හැක. නමුත්, මෙම පාඩම සරලව තබා ගැනීමට, අපි සාර්ථක වූ බවට පණිවිඩයක් සමග නැවත New Sale page එකට redirect කරමු.</p>
+            <p>සැබෑ ලෝකයේදී, ඔබ නව <code>Invoice</code> model/migration එකක් සාදා, <code>store</code> method එකේදී නව invoice record එකක් සාදා, සියලුම sale records ඒ invoice ID එකට සම්බන්ධ කර, අවසානයේ එම invoice එකේ "show" page එකට redirect කරනු ඇත.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>4. Sinhala Explanation: Transactions in Laravel</h4></div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Database Transaction යනු කුමක්ද?</h5>
+                <p>Transaction එකක් යනු "සියල්ලම සාර්ථකව සිදු විය යුතුය, නැතහොත් කිසිවක් සිදු නොවිය යුතුය" යන නීතිය මත ක්‍රියාත්මක වන database මෙහෙයුම් සමූහයකි.</p>
+                <p><strong>බැංකු උදාහරණය:</strong></p>
+                <p>ඔබේ ගිණුමෙන් (A) ඔබේ මිතුරෙකුගේ ගිණුමට (B) රු. 1000ක් මාරු කරනවා යැයි සිතන්න. මෙහිදී database එකේ පියවර දෙකක් සිදුවේ:</p>
+                <ol>
+                    <li>ඔබේ ගිණුමෙන් (A) රු. 1000ක් අඩු කිරීම.</li>
+                    <li>මිතුරාගේ ගිණුමට (B) රු. 1000ක් එකතු කිරීම.</li>
+                </ol>
+                <p>හිතන්න, 1 වෙනි පියවර සිදු වූ පසු, computer system එකේ දෝෂයක් නිසා 2 වෙනි පියවර සිදු වුනේ නැහැ. එවිට ඔබේ මුදල් අඩු වී ඇත, නමුත් මිතුරාට ලැබී නැත. මුදල් අතුරුදහන් වෙලා!</p>
+                <p><strong>Transaction එකකින් වෙන්නේ මෙහෙමයි:</strong>
+                    Transaction එකක් මෙම පියවර දෙකම එකට බඳිනවා. එය database එකට කියනවා, "මේ පියවර දෙකම සාර්ථකව අවසන් වුනොත් විතරක් වෙනස්කම් ස්ථිර කරන්න (<strong>COMMIT</strong>). අතරමගදී එක පියවරක් හරි අසාර්ථක වුනොත්, කරපු හැම වෙනස්කමක්ම අහෝසි කරලා, මුලින් තිබුණු තත්වයටම ගේන්න (<strong>ROLLBACK</strong>)."
+                </p>
+                <p>අපේ POS system එකේදී, sale record එකක් හදලා, stock එක update කරන්න බැරි වුනොත්, transaction එක නිසා sale record එක හැදීමත් ඉබේම අහෝසි වෙනවා. එමගින් අපගේ දත්ත 100% නිවැරදිව හා ස්ථාවරව පවත්වා ගැනීමට හැකි වේ.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module7.html" class="btn btn-secondary">&larr; Previous: Module 7</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 9 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

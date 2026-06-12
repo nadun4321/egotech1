@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 වන ඒකකය: පළමු අනාවැකි ආකෘතිය (සරල සංඛ්‍යානය)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #6f42c1; /* Purple */
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #6f42c1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+        .alert-secondary {
+            border-left: 5px solid #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">5 වන ඒකකය: පළමු අනාවැකි ආකෘතිය (සරල සංඛ්‍යානය)</h1>
+            <p class="lead">සංකීර්ණ AI ආකෘති තැනීමට පෙර, සරල ක්‍රම දෙකක් භාවිතයෙන් මූලික අනාවැකි පළ කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">5 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">"Baseline Model" එකක් යනු කුමක්ද? 📏</h2>
+                <p class="text-justify">
+                    අපි ඉතා දියුණු, සංකීර්ණ ස්නායුක ජාල (Neural Network) ආකෘතියක් ගොඩනැගීමට පෙර, අපි මුලින්ම ඉතා සරල, පොදු බුද්ධියට එකඟ වන ක්‍රම කිහිපයක් අත්හදා බැලිය යුතුයි. මෙම සරල ආකෘති වලට අපි කියන්නේ **"මූලික ආකෘති" (Baseline Models)** කියලා.
+                </p>
+                <p class="text-justify">
+                    මෙය හරියට රේස් කාර් එකක් හදනවා වගේ වැඩක්. ඔබ අධිවේගී රේස් කාර් එකක් හැදුවට පස්සේ, ඒක සාමාන්‍ය පවුලේ මෝටර් රථයකට වඩා වේගවත්ද කියලා පරීක්ෂා කරන්න ඕන. ඔබේ රේස් කාර් එක සාමාන්‍ය කාර් එකකටවත් වඩා වේගයෙන් යන්න බැරිනම්, ඔබේ නිර්මාණයේ යම්කිසි වැරැද්දක් තියෙනවා. ඒ වගේම, අපේ දියුණු AI ආකෘතිය, මේ සරල මූලික ආකෘති වලට වඩා හොඳ ප්‍රතිඵල ලබා දිය යුතුමයි. නැතිනම්, ඒ තරම් සංකීර්ණ ආකෘතියක් හැදීමෙන් වැඩක් නැහැ.
+                </p>
+                <p>
+                    මෙම ඒකකයේදී අපි එවැනි සරල මූලික ආකෘති දෙකක් නිර්මාණය කරමු:
+                </p>
+                <ol>
+                    <li><strong>ව්‍යාප්තිය-මත-පදනම් වූ ආකෘතිය (Frequency-Based Predictor):</strong> වැඩියෙන්ම ඇදී ඇති අංක තෝරා ගැනීම.</li>
+                    <li><strong>අහඹු ආකෘතිය (Random Predictor):</strong> කිසිදු දත්තයක් නොබලා අහඹු ලෙස අංක තෝරා ගැනීම.</li>
+                </ol>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">ආකෘතිය 1: ව්‍යාප්තිය-මත-පදනම් වූ අනාවැකිය (Frequency-Based)</h2>
+                <p class="text-justify">
+                    මෙය ඉතාම සරල සහ බොහෝ දෙනෙකුට මුලින්ම සිතෙන ක්‍රමයයි. මෙහි තර්කය නම්: "ඉතිහාසයේ යම් අංක වැඩි වාර ගණනක් ඇදී ඇත්නම්, සමහරවිට අනාගතයේදීත් එම අංක ඇදීමේ සම්භාවිතාව වැඩි විය හැක." අපි 4 වන ඒකකයේදී කළ ව්‍යාප්ති විශ්ලේෂණය (frequency analysis) මත පදනම්ව මෙම ආකෘතිය ගොඩනගමු.
+                </p>
+                <p>
+                    Jupyter Notebook එකේ පහත කේතය ක්‍රියාත්මක කර, වැඩියෙන්ම ඇදී ඇති අංක 5 මොනවාදැයි සොයා ගනිමු.
+                </p>
+                <div class="code-block">
+                    <code>
+import pandas as pd
+
+# දත්ත ලබා ගනිමු
+df = pd.read_csv('lottery_data.csv')
+
+# සියලුම අංක එකම ලැයිස්තුවකට දමා ගනිමු
+number_cols = ['number_1', 'number_2', 'number_3', 'number_4', 'bonus']
+all_numbers = df[number_cols].values.flatten()
+
+# එක් එක් අංකය කොපමණ වාරයක් ඇත්දැයි ගණනය කරමු
+frequency_counts = pd.Series(all_numbers).value_counts()
+
+# අනාවැකි කීමට අවශ්‍ය අංක ගණන
+NUM_TO_PREDICT = 5
+
+# වැඩිම වාර ගණනක් ඇදී ඇති අංක (අපේ අනාවැකිය)
+predicted_numbers = frequency_counts.head(NUM_TO_PREDICT).index.tolist()
+
+print(f"ව්‍යාප්තිය මත පදනම් වූ අනාවැකිය (වැඩියෙන්ම ඇදී ඇති අංක {NUM_TO_PREDICT}):")
+print(sorted(predicted_numbers)) # පිළිවෙළකට පෙන්වමු
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="alert alert-secondary mt-3">
+                    <strong>වාසි:</strong> තේරුම් ගැනීමට සහ ක්‍රියාත්මක කිරීමට ඉතා පහසුයි. සැබෑ ඓතිහාසික දත්ත මත පදනම් වේ.<br>
+                    <strong>අවාසි:</strong> ලොතරැයියක් සම්පූර්ණයෙන්ම අහඹු නම්, අතීත ව්‍යාප්තිය අනාගතයට බලපෑමක් නැත යන මූලික තර්කය මත බිඳ වැටේ. දිනුම් ඇදීම් වල අනුක්‍රමය (sequence) කිසිසේත්ම සලකා බලන්නේ නැත.
+                </div>
+                
+                <hr class="my-5">
+                
+                <h2 class="section-title">ආකෘතිය 2: අහඹු අනාවැකි ආකෘතිය (Random)</h2>
+                <p class="text-justify">
+                    මෙම ආකෘතියේ තර්කය නම්: "ලොතරැයියක් යනු අහඹු ක්‍රියාවලියක් බැවින්, කිසිදු රටාවක් සෙවීම තේරුමක් නැත. කළ හැකි හොඳම දේ නම් අහඹු ලෙස අංක තේරීමයි." මෙම ආකෘතිය අපේ දත්ත කට්ටලය දෙස බලන්නේවත් නැත. එය හුදෙක් ලබා දී ඇති පරාසයකින් (range) අහඹු ලෙස අංක තෝරා ගනී.
+                </p>
+                <p>
+                    Python හි `random` library එක භාවිතයෙන් මෙය නිර්මාණය කරමු.
+                </p>
+                <div class="code-block">
+                    <code>
+import random
+
+# ලොතරැයියේ තිබිය හැකි කුඩාම සහ විශාලම අංක
+MIN_NUMBER = 1
+MAX_NUMBER = 40  # උදාහරණයක් ලෙස
+NUM_TO_PREDICT = 5
+
+# තිබිය හැකි සියලුම අංක ලැයිස්තුවක් සාදා ගනිමු
+number_pool = list(range(MIN_NUMBER, MAX_NUMBER + 1))
+
+# එම ලැයිස්තුවෙන් එකිනෙකට වෙනස් අංක 5ක් අහඹු ලෙස තෝරා ගනිමු
+random_prediction = random.sample(number_pool, NUM_TO_PREDICT)
+
+print(f"අහඹු ලෙස තේරූ අනාවැකිය:")
+print(sorted(random_prediction)) # පිළිවෙළකට පෙන්වමු
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="alert alert-secondary mt-3">
+                    <strong>වාසි:</strong> ලොතරැයියේ අහඹු ස්වභාවය පිළිගනී. ක්‍රියාත්මක කිරීමට ඉතාම සරලයි.<br>
+                    <strong>අවාසි:</strong> අප কষ্টப்பட்டு එකතු කරගත් දත්ත වලින් කිසිදු ප්‍රයෝජනයක් ගන්නේ නැත. මෙය හුදෙක් අනුමාන කිරීමකි.
+                </div>
+                
+                <hr class="my-5">
+
+                <h2 class="section-title">සීමාවන් සහ ඉදිරි පියවර ➡️</h2>
+                <p class="text-justify">
+                    දැන් අපි ඉතා සරල අනාවැකි ආකෘති දෙකක් සාදා අවසන්. නමුත් මේ දෙකෙහිම බරපතල සීමාවන් තිබෙන බව පැහැදිලියි.
+                </p>
+                <ul>
+                    <li>ව්‍යාප්ති ආකෘතිය <strong>"කුමන අංකද"</strong> යන්න ගැන පමණක් සිතුවත්, <strong>"කුමන අනුපිළිවෙලකටද"</strong> හෝ <strong>"කවදාද"</strong> යන්න ගැන සිතන්නේ නැත.</li>
+                    <li>අහඹු ආකෘතිය කිසිවක් ගැන සිතන්නේම නැත.</li>
+                </ul>
+                <p class="text-justify">
+                    මෙම ආකෘති දෙකටම කළ නොහැකි, නමුත් අපේ දියුණු AI ආකෘතියට කළ හැකි විශේෂ දෙයක් තිබේ: <strong>අනුක්‍රමික රටා (Sequential Patterns) හඳුනා ගැනීම.</strong>
+                </p>
+                <p class="text-justify">
+                    එනම්, "අවසන් දිනුම් ඇදීම් 10 තුළ ඇදී ඇති අංක මේවා නම්, 11 වන දිනුම් ඇදීමේදී පැමිණීමට වැඩි ඉඩක් ඇත්තේ කුමන අංක වලටද?" යන සංකීර්ණ ප්‍රශ්නයට පිළිතුරු සෙවීමට උත්සාහ කිරීමයි. අපගේ LSTM ස්නායුක ජාලය නිර්මාණය කර ඇත්තේද මෙවැනි අනුක්‍රමික දත්ත වලින් ඉගෙන ගැනීමටයි.
+                </p>
+                <p class="fw-bold">
+                    ඊළඟ ඒකකයේ සිට, අපි මෙම සරල ක්‍රම පසෙකලා, Machine Learning ලෝකයට පිවිස, අපගේ දත්ත ස්නායුක ජාලයකට ලබා දීමට සූදානම් කරන ආකාරය ඉගෙන ගනිමු!
+                </p>
+                
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module4.html" class="btn btn-secondary">&laquo; 4 වන ඒකකයට යන්න</a>
+            <a href="module6.html" class="btn btn-primary">6 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

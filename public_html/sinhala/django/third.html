@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django පාඨමාලාව: 3 වන කොටස</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .jumbotron {
+            padding: 2rem 1rem;
+            background-color: #e9ecef;
+            border-radius: 0.3rem;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #0c63e4;
+            background-color: #e7f1ff;
+        }
+        code {
+            background-color: #eee;
+            border-radius: 3px;
+            font-family: courier, monospace;
+            padding: 0 3px;
+        }
+        pre code {
+            display: block;
+            padding: 1rem;
+            background-color: #212529;
+            color: #fff;
+            border-radius: 0.3rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .explanation-list li {
+            margin-bottom: 0.5rem;
+        }
+        .text-muted-light {
+            color: #6c757d !important;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <div class="jumbotron mb-4">
+            <h1 class="display-5">3 වන කොටස: Django Admin Panel</h1>
+            <p class="lead">කේත නොලියා, දත්ත කළමනාකරණය කරන ආකාරය.</p>
+            <hr class="my-4">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">අරමුණ</h4>
+                <p>Django මගින් ස්වයංක්‍රීයව ජනනය කරන ලද පරිපාලක පැනලය (Admin Panel) භාවිතා කර, කිසිදු වෙබ් පිටුවක් නිර්මාණය නොකර, අපගේ දත්ත (පීසා වර්ග, ඇණවුම්) පහසුවෙන් කළමනාකරණය කරන ආකාරය ඉගෙන ගැනීම.</p>
+            </div>
+        </div>
+
+        <div class="accordion" id="djangoTutorialAccordionPart3">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOneP3">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOneP3" aria-expanded="true" aria-controls="collapseOneP3">
+                        <strong>1. Django Admin Panel යනු කුමක්ද? 🎛️</strong>
+                    </button>
+                </h2>
+                <div id="collapseOneP3" class="accordion-collapse collapse show" aria-labelledby="headingOneP3" data-bs-parent="#djangoTutorialAccordionPart3">
+                    <div class="accordion-body">
+                        <p>Django Admin Panel යනු ඔබගේ යෙදුමේ දත්ත කළමනාකරණය කිරීම සඳහා Django විසින් සූදානම් කර ඇති, නිෂ්පාදන මට්ටමේ (production-ready) වෙබ් අතුරු මුහුණතකි.</p>
+                        <p>වෙනත් වචන වලින් කිවහොත්, දත්ත ඇතුලත් කිරීමට (Create), බැලීමට (Read), යාවත්කාලීන කිරීමට (Update), සහ මැකීමට (Delete) අවශ්‍ය වෙබ් පිටු අප විසින්ම නිර්මාණය කිරීම වෙනුවට, Django අපට මේ සියල්ල සඳහා සූදානම් පද්ධතියක් ලබා දෙයි. මෙය අපගේ <strong>සංවර්ධන කාලය (development time) විශාල ලෙස ඉතිරි කරයි.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwoP3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwoP3" aria-expanded="false" aria-controls="collapseTwoP3">
+                        <strong>2. Superuser කෙනෙක් නිර්මාණය කිරීම 🧑‍💼</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwoP3" class="accordion-collapse collapse" aria-labelledby="headingTwoP3" data-bs-parent="#djangoTutorialAccordionPart3">
+                    <div class="accordion-body">
+                        <p>Admin Panel එකට ඇතුල් වීමට (log in) නම්, අපට පරිපාලක බලතල සහිත පරිශීලක ගිණුමක් (user account) අවශ්‍ය වේ. Django හි මෙය <strong>Superuser</strong> ලෙස හැඳින්වේ.</p>
+                        <h5>ක්‍රියාවලිය:</h5>
+                        <p>ඔබගේ project එකේ terminal එක විවෘත කර, පහත විධානය (command) ක්‍රියාත්මක කරන්න.</p>
+                        <pre><code>python manage.py createsuperuser</code></pre>
+                        <p>ඉන්පසු, Django ඔබෙන් පහත දේ අසනු ඇත:</p>
+                        <ul>
+                            <li><strong>Username:</strong> පරිශීලක නාමය (උදා: <code>admin</code>)</li>
+                            <li><strong>Email address:</strong> විද්‍යුත් තැපැල් ලිපිනය</li>
+                            <li><strong>Password:</strong> මුරපදය (ආරක්ෂාව සඳහා ඔබ ටයිප් කරන විට මෙය නොපෙනේ)</li>
+                            <li><strong>Password (again):</strong> මුරපදය නැවත ටයිප් කරන්න</li>
+                        </ul>
+                         <p>මෙම පියවර සාර්ථකව අවසන් වූ පසු, ඔබගේ Superuser ගිණුම නිර්මාණය වනු ඇත.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThreeP3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThreeP3" aria-expanded="false" aria-controls="collapseThreeP3">
+                        <strong>3. Admin වෙත Models Register කිරීම 📝</strong>
+                    </button>
+                </h2>
+                <div id="collapseThreeP3" class="accordion-collapse collapse" aria-labelledby="headingThreeP3" data-bs-parent="#djangoTutorialAccordionPart3">
+                    <div class="accordion-body">
+                        <p>අපි <code>models.py</code> ගොනුවේ <code>Pizza</code> සහ <code>Order</code> යන models නිර්මාණය කළද, ඒවා තවමත් Admin Panel එකේ දර්ශනය නොවේ. ඒවා එහි පෙන්වීම සඳහා අප විසින් Django වෙත දැනුම් දිය යුතුය.</p>
+                        <h5>ක්‍රියාවලිය:</h5>
+                        <p><code>orders/admin.py</code> ගොනුව විවෘත කර, පහත කේතය ඇතුලත් කරන්න.</p>
+                        <pre><code>from django.contrib import admin
+from .models import Pizza, Order # අපගේ models import කරගැනීම
+
+# ඔබගේ models මෙහි register කරන්න.
+admin.site.register(Pizza)
+admin.site.register(Order)</code></pre>
+                        <p class="mt-3">මෙම සරල කේත පේළි දෙක මගින් Django වෙත දන්වන්නේ <code>Pizza</code> සහ <code>Order</code> යන models දෙක Admin Panel එක හරහා කළමනාකරණය කිරීමට අවශ්‍ය බවයි.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFourP3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourP3" aria-expanded="false" aria-controls="collapseFourP3">
+                        <strong>4. Admin Panel එක භාවිතා කර පීසා ඇතුලත් කිරීම ⚙️</strong>
+                    </button>
+                </h2>
+                <div id="collapseFourP3" class="accordion-collapse collapse" aria-labelledby="headingFourP3" data-bs-parent="#djangoTutorialAccordionPart3">
+                    <div class="accordion-body">
+                        <p>දැන් සියල්ල සූදානම්! Admin Panel එක ක්‍රියාත්මක කර අපගේ පීසා වර්ග දෙක ඇතුලත් කරමු.</p>
+                        <ol>
+                            <li><strong>Server එක Run කරන්න:</strong> Terminal එකේ පහත විධානය ක්‍රියාත්මක කරන්න.
+                                <pre><code>python manage.py runserver</code></pre>
+                            </li>
+                            <li><strong>Admin Panel වෙත පිවිසෙන්න:</strong> Web browser එකක් විවෘත කර <a href="http://127.0.0.1:8000/admin/" target="_blank">http://127.0.0.1:8000/admin/</a> යන ලිපිනයට යන්න.</li>
+                            <li><strong>Login වන්න:</strong> ඔබ මීට පෙර නිර්මාණය කළ Superuser ගේ username සහ password භාවිතා කර ඇතුල් වන්න.</li>
+                            <li><strong>දත්ත ඇතුලත් කරන්න:</strong>
+                                <ul>
+                                    <li>Login වූ පසු ඔබට Admin Dashboard එක පෙනෙනු ඇත. එහි "ORDERS" යටතේ "Pizzas" යනුවෙන් link එකක් පෙනෙනු ඇත. එය මත click කරන්න.</li>
+                                    <li>ඉන්පසු, දකුණු පස ඉහළ ඇති "ADD PIZZA +" බොත්තම click කරන්න.</li>
+                                    <li>විවෘත වන form එකේ, පීසා එකේ නම (Name) සහ මිල (Price) ඇතුලත් කර "SAVE" කරන්න.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        <div class="alert alert-light">
+                            <strong>උදාහරණයක් ලෙස:</strong>
+                            <ul class="list-group mt-2">
+                                <li class="list-group-item"><strong>Pizza 1:</strong> Name: <code>Chicken Bacon</code>, Price: <code>2500.00</code></li>
+                                <li class="list-group-item"><strong>Pizza 2:</strong> Name: <code>Sausage Delight</code>, Price: <code>2300.00</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFiveP3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiveP3" aria-expanded="false" aria-controls="collapseFiveP3">
+                        <strong>5. Admin Panel එක වැඩි දියුණු කිරීම (Customize) ✨ <small class="text-muted-light">(අත්‍යවශ්‍ය නොවේ)</small></strong>
+                    </button>
+                </h2>
+                <div id="collapseFiveP3" class="accordion-collapse collapse" aria-labelledby="headingFiveP3" data-bs-parent="#djangoTutorialAccordionPart3">
+                    <div class="accordion-body">
+                         <p>Default Admin Panel එක ඉතා ප්‍රයෝජනවත් වුවත්, අපට එය තවදුරටත් වැඩි දියුණු කළ හැක. උදාහරණයක් ලෙස, <code>Order</code> ලැයිස්තුව පෙන්වන විට, එහි වැදගත් තොරතුරු කිහිපයක් පෙන්වීමට සහ පහසුවෙන් සෙවීමට (search) සලස්වමු.</p>
+                         <p><code>orders/admin.py</code> ගොනුව පහත පරිදි යාවත්කාලීන කරන්න.</p>
+                         <pre><code>from django.contrib import admin
+from .models import Pizza, Order
+
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'pizza', 'status', 'created_at')
+    list_filter = ('status', 'created_at')
+    search_fields = ('user__username', 'pizza__name')
+
+admin.site.register(Pizza)
+admin.site.register(Order, OrderAdmin) # Order register කිරීමේදී OrderAdmin class එක ලබාදීම</code></pre>
+                        <hr>
+                        <h6>වැඩි දියුණු කිරීම් පැහැදිලි කිරීම:</h6>
+                        <ul class="list-unstyled explanation-list">
+                            <li><code>list_display:</code> <code>Order</code> ලැයිස්තුවේ පෙන්විය යුතු තීරු (columns) මොනවාදැයි නියම කරයි.</li>
+                            <li><code>list_filter:</code> ඇණවුම් <code>status</code> එක හෝ <code>created_at</code> දිනය අනුව filter කිරීමට දකුණු පසින් sidebar එකක් එක් කරයි.</li>
+                            <li><code>search_fields:</code> පරිශීලක නාමය (<code>user__username</code>) හෝ පීසා නාමය (<code>pizza__name</code>) අනුව ඇණවුම් සෙවීමට search bar එකක් එක් කරයි.</li>
+                        </ul>
+                        <div class="alert alert-success">දැන් Admin Panel එක refresh කර බැලූ විට, ඔබට <code>Order</code> පිටුව වඩාත් තොරතුරු සහිතව සහ භාවිතා කිරීමට පහසුවෙන් දිස්වනු ඇ
+                        ත.</div>
+                    </div>
+                    <div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong><a href="forth.html">Next Lesson</a>සන්!</strong></p>
+        </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

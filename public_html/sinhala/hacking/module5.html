@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 05: පද්ධති පරිලෝකනය සහ ගවේෂණය | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ පස්වන පාඩම. Nmap වැනි මෙවලම් භාවිතයෙන් පද්ධති පරිලෝකනය (System Scanning) කරන ආකාරය, Port Scanning, TCP three-way handshake, සහ Enumeration ගැන සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="system scanning sinhala, port scanning sinhala, nmap tutorial sinhala, what is enumeration sinhala, tcp three-way handshake explained sinhala, active reconnaissance sinhala">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module5.html">
+
+    <meta property="og:title" content="පාඩම 05: පද්ධති පරිලෝකනය සහ ගවේෂණය (Scanning & Enumeration)">
+    <meta property="og:description" content="ඉලක්කගත පද්ධතියට සෘජුවම සම්බන්ධ වී එහි දුර්වලතා සෙවීමේ ඊළඟ පියවර. Nmap භාවිතය පිළිබඳ හැඳින්වීමක්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module5.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module5.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+        }
+        .analogy-card {
+            background-color: #eef7ff;
+            border-left: 5px solid #0d6efd;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 05: පද්ධති පරිලෝකනය සහ ගවේෂණය</h1>
+            <p class="lead">ඉලක්කයේ දොරට තට්ටු කර, විවෘතව ඇත්තේ කුමන දොරවල්දැයි සොයා බලන අදියර.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">5.1 පද්ධති පරිලෝකනය (System Scanning) යනු කුමක්ද?</h3>
+                    <p>පෙර පාඩමේදී අප ඉගෙනගත් Passive Reconnaissance මගින් ඉලක්කය පිළිබඳ මූලික තොරතුරු (IP ලිපින, domain නම්) ලබා ගත්තෙමු. දැන්, <strong>පද්ධති පරිලෝකනය</strong> හෙවත් Active Reconnaissance හිදී, එම තොරතුරු භාවිතා කර ඉලක්කගත පද්ධතියට සෘජුවම ඉල්ලීම් (requests) යවමින් වැඩිදුර තොරතුරු ලබා ගැනීමට උත්සාහ කරයි. මෙය හරියට ඔබ යම් ගොඩනැගිල්ලක් ගැන පිටතින් බලා තොරතුරු ලබාගත් පසු, දැන් එම ගොඩනැගිල්ලට ඇතුළු වී එහි ඇති දොරවල්, ජනෙල් සහ කාමර පරීක්ෂා කරනවා වැනිය.</p>
+                    <p>මෙම අදියරේ ප්‍රධාන අරමුණු වනුයේ:</p>
+                    <ul>
+                        <li>ජාලයේ ක්‍රියාකාරීව ඇති උපාංග (Live Hosts) මොනවාදැයි හඳුනා ගැනීම.</li>
+                        <li>එම උපාංගවල විවෘතව ඇති Ports මොනවාදැයි සොයා බැලීම (Port Scanning).</li>
+                        <li>එම Ports වල ක්‍රියාත්මක වන සේවාවන් (Services) සහ ඒවායේ අනුවාදයන් (Versions) හඳුනා ගැනීම.</li>
+                        <li>උපාංගවල ක්‍රියාත්මක වන මෙහෙයුම් පද්ධතිය (Operating System) කුමක්දැයි අනුමාන කිරීම.</li>
+                    </ul>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">5.2 Port Scanning සහ TCP Three-Way Handshake</h3>
+                    <p>පද්ධතියක ඇති විවෘත ports සොයා බැලීම <strong>Port Scanning</strong> ලෙස හැඳින්වේ. මෙම ක්‍රියාවලිය තේරුම් ගැනීමට, පරිගණක දෙකක් TCP (Transmission Control Protocol) නම් protocol එක භාවිතයෙන් සම්බන්ධ වන ආකාරය දැන සිටීම වැදගත් වේ. එය <strong>"Three-Way Handshake"</strong> නම් පියවර තුනක ක්‍රියාවලියක් හරහා සිදු වේ.</p>
+                    
+                    <div class="card p-4 analogy-card">
+                        <h5 class="card-title">සරල උපමාවක්: දුරකථන ඇමතුමක්</h5>
+                        <p>TCP Three-Way Handshake එක විධිමත් දුරකථන ඇමතුමකට සමාන කළ හැකිය:</p>
+                        <ol>
+                            <li><strong>SYN (Synchronize):</strong> ඔබ (පරිගණකය A) මිතුරෙකුට (පරිගණකය B) කතා කර, "Hello, ඔබට මාව ඇහෙනවාද?" (Can you hear me?) කියා අසයි.</li>
+                            <li><strong>SYN/ACK (Synchronize/Acknowledge):</strong> ඔබේ මිතුරා (පරිගණකය B) ඊට පිළිතුරු දෙමින්, "ඔව්, මට ඔබව ඇහෙනවා. ඔබට මාව ඇහෙනවාද?" (Yes, I can hear you. Can you hear me?) කියා අසයි.</li>
+                            <li><strong>ACK (Acknowledge):</strong> ඔබ (පරිගණකය A) අවසන් වශයෙන්, "ඔව්, මටත් ඔබව ඇහෙනවා" (Yes, I can hear you too) කියා පවසයි.</li>
+                        </ol>
+                        <p class="fw-bold mb-0">මෙම පියවර තුන සම්පූර්ණ වූ පසු, දෙදෙනා අතර ස්ථාවර සම්බන්ධතාවයක් (established connection) ගොඩනැගේ. Port එකක් විවෘතව (Open) ඇත්නම්, එය මෙම Handshake එක සම්පූර්ණ කරයි.</p>
+                    </div>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">5.3 Nmap: The Network Mapper</h3>
+                    <p><strong>Nmap (Network Mapper)</strong> යනු ජාල ගවේෂණය සහ ආරක්ෂක විගණනය (security auditing) සඳහා භාවිතා කරන අතිශය බලවත්, නොමිලේ සහ විවෘත මූලාශ්‍ර (open-source) මෙවලමකි. සදාචාරාත්මක හැකර්වරුන්, ජාල පරිපාලකයන් සහ ආරක්ෂක වෘත්තිකයන් විසින් බහුලවම භාවිතා කරන මෙවලම් වලින් එකකි. Nmap භාවිතයෙන් ඉහත සඳහන් කළ සියලුම පරිලෝකන කාර්යයන් ඉතා පහසුවෙන් කරගත හැකිය.</p>
+
+                    <h5>මූලික Nmap Scan එකක්</h5>
+                    <p>Nmap, Kali Linux වැනි මෙහෙයුම් පද්ධතිවල පෙර-ස්ථාපනය (pre-installed) කර ඇත. සරලම Nmap ස්කෑන් එකක් සිදු කිරීමට, terminal එක විවෘත කර පහත විධානය ලබා දෙන්න (මෙහි `[target IP or domain]` යනු ඔබට ස්කෑන් කිරීමට අවශ්‍ය ඉලක්කයයි).</p>
+                    <div class="code-block">
+                        <p class="mb-1">$ nmap [target IP or domain]</p>
+                        <p class="mb-0 text-muted"># උදාහරණයක් ලෙස: nmap scanme.nmap.org</p>
+                    </div>
+                    <p class="mt-3">මෙම විධානය මගින් ඉලක්කයේ පොදුවේ භාවිතා වන ports 1000ක් පරිලෝකනය කර, විවෘතව ඇති ports (Open), ඒවායේ ක්‍රියාත්මක වන සේවාවන් (Services) සහ ඒවායේ තත්ත්වය (State) පිළිබඳ වාර්තාවක් ලබා දේ.</p>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mt-5 mb-4">5.4 ගවේෂණය (Enumeration)</h3>
+                    <p><strong>Enumeration</strong> යනු scanning අදියරෙන් පසුව එන, වඩාත් ගැඹුරු තොරතුරු රැස් කිරීමේ ක්‍රියාවලියයි. Scanning මගින් අපට විවෘතව ඇති ports සහ සේවාවන් මොනවාදැයි දැනගන්නට ලැබුණි. Enumeration හිදී, එම සේවාවන් සමඟ සෘජුවම අන්තර්ක්‍රියා කරමින්, වඩාත් සවිස්තරාත්මක තොරතුරු ලබා ගැනීමට උත්සාහ කරයි.</p>
+                    <p>උදාහරණයක් ලෙස:</p>
+                    <ul>
+                        <li><strong>පරිශීලක නාම (Usernames):</strong> පද්ධතියේ ඇති පරිශීලක ගිණුම් මොනවාදැයි සොයා ගැනීම.</li>
+                        <li><strong>ජාල සම්පත් (Network Shares):</strong> ජාලයේ හුවමාරු වන ෆෝල්ඩර සහ ලිපිගොනු මොනවාදැයි සොයා ගැනීම.</li>
+                        <li><strong>සේවාවන්හි අනුවාද (Service Versions):</strong> Web server (උදා: Apache 2.4.1), Database (උදා: MySQL 5.7) වැනි සේවාවන්ගේ නිශ්චිත අනුවාද අංක සොයා ගැනීම. (මෙම තොරතුරුවලට අදාළව දන්නා දුර්වලතා (exploits) තිබේදැයි පසුව සෙවිය හැක.)</li>
+                    </ul>
+                    <p>Enumeration යනු හැකර්වරයාට පද්ධතියට ප්‍රහාරයක් එල්ල කිරීමට අවශ්‍ය නිශ්චිත ඉලක්ක (attack vectors) සොයාගැනීමට උපකාරී වන ඉතා වැදගත් පියවරකි.</p>
+
+                    <div class="nav-buttons">
+                        <a href="module4.html" class="btn btn-secondary">&laquo; පාඩම 04 වෙත යන්න</a>
+                        <a href="module6.html" class="btn btn-primary">පාඩම 06 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Exploratory Data Analysis (EDA) | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Exploratory Data Analysis (EDA) යනු කුමක්ද? Descriptive Statistics, Correlation Analysis, සහ දත්ත වල Trends & Patterns හඳුනාගන්නා ආකාරය සිංහලෙන් ඉගෙන ගන්න. Pandas සහ Seaborn භාවිතයෙන් ප්‍රායෝගික උදාහරණ.">
+    <meta name="keywords" content="exploratory data analysis sinhala, eda tutorial sinhala, descriptive statistics python, correlation analysis pandas, data trends patterns, දත්ත ගවේෂණය, EDA යනු, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module7.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .code-block .comment {
+            color: #6c757d;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-left: 5px solid #0d6efd;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 07 – Exploratory Data Analysis (EDA)</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 07: Exploratory Data Analysis (EDA)</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">እስካሁን අප දත්ත පිරිසිදු කිරීමට (Module 5) සහ ඒවා ප්‍රස්තාරගත කිරීමට (Module 6) ඉගෙන ගත්තා. දැන්, එම කුසලතා දෙකම එකට එකතු කර, දත්ත කට්ටලයක් (dataset) ගැඹුරින් ගවේෂණය කරන ආකාරය ඉගෙන ගැනීමට කාලයයි. මෙම ක්‍රියාවලිය **Exploratory Data Analysis (EDA)** හෙවත් **ගවේෂණාත්මක දත්ත විශ්ලේෂණය** ලෙස හැඳින්වේ.</p>
+                    
+                    <div class="alert alert-info mt-3">
+                        <h4 class="alert-heading"><i class="bi bi-search"></i> දත්ත විශ්ලේෂකයා රහස් පරීක්ෂකයෙකු මෙන්</h4>
+                        <p>EDA ක්‍රියාවලිය, රහස් පරීක්ෂකයෙකු අපරාධ ස්ථානයක් පරීක්ෂා කරනවාට සමාන කළ හැකිය. ඔහු කිසිදු නිගමනයකට ඒමට පෙර, සියලු සාක්ෂි එකතු කරයි, හෝඩුවාවන් සොයයි, විවිධ පුද්ගලයන්ගෙන් ප්‍රශ්න කරයි, සහ සිදුවීම් අතර සම්බන්ධතා ගොඩනගයි. ඒ ආකාරයටම, දත්ත විශ්ලේෂකයෙක් EDA වලදී දත්ත වලින් ප්‍රශ්න අසයි, එහි ඇති මූලික ලක්ෂණ සාරාංශගත කරයි, සහ දෘශ්‍යකරණය (visualization) මගින් සැඟවුණු රටා සහ සම්බන්ධතා මතු කර ගනී.</p>
+                    </div>
+
+                    <p>EDA හි ප්‍රධාන අරමුණ වන්නේ, කිසියම් විධිමත් ආකෘති නිර්මාණයක් (formal modeling) හෝ උපකල්පන පරීක්ෂාවක් (hypothesis testing) කිරීමට පෙර, දත්ත ගැන හොඳ අවබෝධයක් ලබා ගැනීමයි.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">1. Descriptive Statistics (විස්තරාත්මක සංඛ්‍යානය)</h2>
+                    <p>EDA හි පළමු පියවර වන්නේ දත්ත කට්ටලයේ මූලික සංඛ්‍යානමය සාරාංශය ලබා ගැනීමයි. Pandas DataFrame එකක ඇති `.describe()` ශ්‍රිතය මේ සඳහා ඉතා ප්‍රයෝජනවත් වේ. එය සංඛ්‍යාත්මක තීරු සඳහා ප්‍රධාන සංඛ්‍යාන මිනුම් ස්වයංක්‍රීයව ගණනය කර පෙන්වයි.</p>
+                    <div class="code-block">
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                        <span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+                        <span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+                        <span class="comment"># උදාහරණයක් ලෙස 'tips' dataset එක load කරගනිමු (Seaborn සමඟ එන dataset එකක්)</span>
+                        tips_df = sns.load_dataset('tips')
+                        
+                        <span class="comment"># මුල් පේළි කිහිපය බලමු</span>
+                        <span class="function">print</span>("Sample Data:")
+                        <span class="function">print</span>(tips_df.head())
+
+                        <span class="comment"># Descriptive Statistics ලබාගැනීම</span>
+                        <span class="function">print</span>("\nDescriptive Statistics:")
+                        <span class="function">print</span>(tips_df.describe())
+                    </div>
+                    <p>`.describe()` ප්‍රතිදානයෙන් අපට ලැබෙන දේ:</p>
+                    <ul>
+                        <li><strong>count:</strong> හිස් නොවන අගයන් ගණන.</li>
+                        <li><strong>mean:</strong> මධ්‍යන්‍යය (සාමාන්‍ය අගය).</li>
+                        <li><strong>std:</strong> සම්මත අපගමනය (Standard Deviation) - දත්ත, මධ්‍යන්‍යය වටා කොතරම් පැතිරී ඇත්දැයි පෙන්වයි.</li>
+                        <li><strong>min:</strong> අවම අගය.</li>
+                        <li><strong>25%, 50%, 75%:</strong> දත්ත වල පිළිවෙලින් 25%, 50% (මධ්‍යස්ථය - median) සහ 75% වන ස්ථාන වල අගයන්.</li>
+                        <li><strong>max:</strong> උපරිම අගය.</li>
+                    </ul>
+                    <p>මෙම සරල command එක මගින්, dataset එකේ ඇති මුළු බිල (`total_bill`), ટીપ (`tip`) එක, සහ මේසයේ සිටි ප්‍රමාණය (`size`) පිළිබඳව ඉක්මන් චිත්‍රයක් මවාගත හැකිය.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">2. Correlation Analysis (සහසම්බන්ධතා විශ්ලේෂණය)</h2>
+                    <p>Correlation මගින් විචල්‍යයන් (variables) දෙකක් අතර ඇති සම්බන්ධතාවයේ ශක්තිය සහ දිශාව මනිනු ලැබේ. සරලවම කිවහොත්, එක් විචල්‍යයක් වෙනස් වන විට අනෙක් විචල්‍යය වෙනස් වන්නේ කෙසේද යන්නයි.</p>
+                    <ul>
+                        <li><strong>Positive Correlation:</strong> එක් විචල්‍යයක් වැඩි වන විට, අනෙකද වැඩි වේ (e.g., total_bill සහ tip).</li>
+                        <li><strong>Negative Correlation:</strong> එක් විචල්‍යයක් වැඩි වන විට, අනෙක අඩු වේ.</li>
+                        <li><strong>No Correlation:</strong> විචල්‍යයන් දෙක අතර පැහැදිලි සම්බන්ධයක් නොමැත.</li>
+                    </ul>
+                    <p>Pandas හි `.corr()` ශ්‍රිතය මගින් සංඛ්‍යාත්මක තීරු අතර correlation matrix එකක් ලබාගත හැකි අතර, Module 6 හිදී ඉගෙනගත් පරිදි, Heatmap එකක් මගින් එය දෘශ්‍යමාන කිරීම ඉතා ඵලදායී වේ.</p>
+                    <div class="code-block">
+                        <span class="comment"># සංඛ්‍යාත්මක තීරු වල correlation matrix එක ගණනය කිරීම</span>
+                        correlation_matrix = tips_df[['total_bill', 'tip', 'size']].corr()
+
+                        <span class="comment"># Heatmap එකක් නිර්මාණය කිරීම</span>
+                        plt.figure(figsize=(8, 6))
+                        sns.heatmap(correlation_matrix, annot=True, cmap='viridis')
+                        plt.title('Correlation Matrix of Tips Dataset')
+                        plt.show()
+                    </div>
+                    <p>මෙම Heatmap එක බැලූ විට, `total_bill` සහ `tip` අතර 0.68 ක (ශක්තිමත් ධන) සහසම්බන්ධතාවක් ඇති බව පැහැදිලිව පෙනේ. එනම්, බිල වැඩි වන තරමට, ලැබෙන ટીપ එකද වැඩි වීමේ ප්‍රවණතාවක් ඇත.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">3. Trends සහ Patterns හඳුනාගැනීම</h2>
+                    <p>EDA හි හදවත වන්නේ දෘශ්‍යකරණය (visualization) හරහා දත්ත වල සැඟවුණු ප්‍රවණතා සහ රටා හඳුනාගැනීමයි. මෙහිදී අපි දත්ත වලින් විවිධ ප්‍රශ්න අසමින්, ඊට පිළිතුරු සෙවීමට ප්‍රස්තාර නිර්මාණය කරමු.</p>
+                    <p><strong>ප්‍රශ්නය 1: දුම් පානය කරන සහ නොකරන අයගෙන් වැඩිපුරම ટીપ දෙන්නේ කවුද?</strong> (Box Plot)</p>
+                     <div class="code-block">
+                        sns.boxplot(x='smoker', y='tip', data=tips_df)
+                        plt.title('Tip Amount by Smoking Status')
+                        plt.show()
+                    </div>
+                    <p><strong>ප්‍රශ්නය 2: සතියේ කුමන දිනයේදී ලැබෙන මුළු බිල වැඩිමද?</strong> (Bar Plot)</p>
+                    <div class="code-block">
+                        sns.barplot(x='day', y='total_bill', data=tips_df)
+                        plt.title('Total Bill by Day of the Week')
+                        plt.show()
+                    </div>
+                    <p>මෙවැනි ප්‍රශ්න ඇසීමෙන් සහ ඊට අදාළ ප්‍රස්තාර නිර්මාණය කිරීමෙන්, දත්ත කට්ටලය පිළිබඳව අපට ගැඹුරු, ගුණාත්මක අවබෝධයක් ලබාගත හැකි අතර, ඉදිරි විශ්ලේෂණයන් සඳහා මග පෙන්වීමක්ද ලැබේ.</p>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module6.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 06 වෙත</a>
+                    <a href="module8.html" class="btn btn-primary">Module 08 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle"></i> EDA යනු කුමක්දැයි හඳුනාගැනීම.</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle"></i> `.describe()` මගින් Descriptive Statistics ලබාගැනීම.</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle"></i> `.corr()` සහ Heatmap මගින් සහසම්බන්ධතා විශ්ලේෂණය.</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle"></i> දත්ත වලින් ප්‍රශ්න අසා, Visualization මගින් පිළිතුරු සෙවීම.</li>
+                                <li class="list-group-item"><i class="bi bi-5-circle"></i> දත්ත වල සැඟවුණු Trends සහ Patterns මතු කරගැනීම.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Introduction to Express.js</title>
+    <meta name="description" content="Learn the basics of Express.js in Sinhala. This module covers setting up Express, creating GET and POST routes, and understanding middleware.">
+    <meta name="keywords" content="express.js, node.js, web framework, routing, middleware, sinhala, backend course">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            color: #c7254e;
+        }
+        .analogy {
+            background-color: #e9f7fd;
+            border-left: 5px solid #0dcaf0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 4: Introduction to Express.js</h2>
+        <hr>
+
+        <h3>1. Express.js යනු කුමක්ද? 🚀</h3>
+
+        <p>අපි 2 වන Module එකේදී Node.js හි `http` module එක භාවිතයෙන් web server එකක් සෑදුවා. එය සරල server එකක් සඳහා ප්‍රමාණවත් වුවත්, routes විශාල ප්‍රමාණයක්, database සම්බන්ධතා, user authentication වැනි සංකීර්ණ දේවල් සහිත විශාල application එකක් සෑදීමේදී `http` module එක පමණක් භාවිතා කිරීම ඉතා අපහසු සහ සංකීර්ණ වේ.</p>
+        
+        <p><strong>Express.js</strong> යනු මෙම ක්‍රියාවලිය ඉතා පහසු කරවන, Node.js සඳහා නිර්මාණය කරන ලද **web application framework** එකකි. එය Node.js මත ගොඩනගා ඇති අතර, web applications සහ APIs නිර්මාණය කිරීමට අවශ්‍ය මෙවලම් සහ features රාශියක් සපයයි.</p>
+
+        <div class="analogy">
+            <h4>සරල උපමාවක්:</h4>
+            <p>හිතන්න ඔබ නිවසක් හදනවා කියා. Node.js හි `http` module එක භාවිතා කිරීම, ගඩොල්, සිමෙන්ති, වැලි වැනි අමුද්‍රව්‍ය පමණක් භාවිතා කර මුල සිටම නිවසක් හදනවා වැනිය. එය කළ හැකි වුවත්, ඉතා කාලයක් ගතවන සහ අපහසු කාර්යයකි.</p>
+            <p><strong>Express.js</strong> භාවිතා කිරීම, පෙර-නිමි සැලසුමක් (blueprint), අත්තිවාරමක්, සහ බිත්ති වැනි කොටස් සහිතව නිවසක් හදනවා වැනිය. එය අපේ කාර්යය ඉතා වේගවත් සහ ක්‍රමවත් කරයි.</p>
+        </div>
+
+        <h4>Express.js හි ප්‍රධාන වාසි:</h4>
+        <ul>
+            <li><strong>Minimal and Unopinionated:</strong> Express මගින් ඔබට code ලිවිය යුතු ආකාරය ගැන දැඩි නීති පනවන්නේ නැත. එය ඔබට අවශ්‍ය පරිදි application එක ගොඩනැගීමට නිදහස ලබා දේ.</li>
+            <li><strong>Routing:</strong> විවිධ URL paths සහ HTTP methods (GET, POST, etc.) සඳහා ප්‍රතිචාර දැක්වීම ඉතා පහසු කරයි.</li>
+            <li><strong>Middleware:</strong> Request-response cycle එක අතරතුර විවිධ කාර්යයන් කිරීමට ඉඩ සලසන ප්‍රබල feature එකකි.</li>
+            <li><strong>Performance:</strong> ඉතා සැහැල්ලු (lightweight) සහ වේගවත් framework එකකි.</li>
+        </ul>
+
+        <hr>
+
+        <h3>2. Express Install කර Setup කිරීම</h3>
+        <p>Express යනු බාහිර package එකක් නිසා, එය npm භාවිතයෙන් අපේ project එකට install කරගත යුතුය.</p>
+
+        <ol>
+            <li>ඔබේ project folder එකේ terminal එක open කර, <code class="text-dark">npm init -y</code> command එක මගින් `package.json` file එකක් සාදාගන්න.</li>
+            <li>දැන්, Express install කිරීමට පහත command එක run කරන්න:</li>
+        </ol>
+        <pre><code>npm install express</code></pre>
+        <p>මෙමගින් Express package එක download වී `node_modules` folder එකට එකතු වන අතර, `package.json` file එකේ `dependencies` යටතේ ලැයිස්තුගත වේ.</p>
+
+        <h4>"Hello World" Express App එක:</h4>
+        <p>දැන් අපි `index.js` නමින් file එකක් සාදා, සරලම Express server එකක් ලියා බලමු.</p>
+        <pre><code>
+// 1. Express module එක import කරගැනීම
+const express = require('express');
+
+// 2. Express application එකක් නිර්මාණය කරගැනීම
+const app = express();
+
+// 3. Server එක run විය යුතු port එක නියම කිරීම
+const port = 3000;
+
+// 4. GET request එකක් සඳහා route එකක් නිර්මාණය කිරීම
+// '/' යනු homepage එකයි (root URL)
+app.get('/', (req, res) => {
+    // res.send() මගින් browser එකට response එකක් යැවීම
+    res.send('Hello World with Express!');
+});
+
+// 5. Server එකට port එකෙන් listen කිරීමට සැලැස්වීම
+app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+});
+        </code></pre>
+
+        <p>Terminal එකේ <code class="text-dark">node index.js</code> ලෙස run කර, ඔබේ browser එකෙන් <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> වෙත පිවිසෙන්න. "Hello World with Express!" ලෙස ඔබට දිස්වනු ඇත. `http` module එකට වඩා Express සමඟ server එකක් සෑදීම කොතරම් පහසුදැයි බලන්න!</p>
+        
+        <hr>
+
+        <h3>3. Routes නිර්මාණය කිරීම (GET, POST)</h3>
+        <p><strong>Routing</strong> යනු application එකක්, client (browser) එකකින් එවන συγκεκριμένη URL path (endpoint) එකකට සහ HTTP method (GET, POST වැනි) එකකට ප්‍රතිචාර දක්වන ආකාරය තීරණය කිරීමයි.</p>
+        
+        <h4>Routing හි මූලික ව්‍යුහය:</h4>
+        <pre><code>app.METHOD(PATH, HANDLER)</code></pre>
+        <ul>
+            <li>`app` යනු Express instance එකයි.</li>
+            <li>`METHOD` යනු HTTP request method එකයි (උදා: `get`, `post`, `put`, `delete`).</li>
+            <li>`PATH` යනු server එකේ path එකයි (URL).</li>
+            <li>`HANDLER` යනු route එකට request එකක් ආ විට ක්‍රියාත්මක වන function එකයි.</li>
+        </ul>
+
+        <h4>GET සහ POST Routes සඳහා උදාහරණ:</h4>
+        <p>අපි අපේ `index.js` file එකට තවත් routes කිහිපයක් එකතු කරමු.</p>
+        <pre><code>
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// Homepage Route (GET request)
+app.get('/', (req, res) => {
+    res.send('This is the Homepage!');
+});
+
+// About Page Route (GET request)
+app.get('/about', (req, res) => {
+    res.send('This is the About Page.');
+});
+
+// API Route - Get list of users (GET request)
+app.get('/api/users', (req, res) => {
+    // සාමාන්‍යයෙන් මෙතනදී database එකෙන් data අරන් JSON විදිහට යවනවා
+    res.json([{ id: 1, name: 'John' }, { id: 2, name: 'Jane' }]);
+});
+
+// Submit Form Route (POST request)
+app.post('/submit-form', (req, res) => {
+    res.send('Your data has been submitted!');
+});
+
+app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+});
+        </code></pre>
+
+        <p>දැන් ඔබට browser එකෙන් <a href="http://localhost:3000/about" target="_blank">http://localhost:3000/about</a> සහ <a href="http://localhost:3000/api/users" target="_blank">http://localhost:3000/api/users</a> වෙත පිවිසීමෙන් එම routes ක්‍රියා කරන ආකාරය දැකගත හැක. POST request එකක් browser එකෙන් කෙලින්ම යැවිය නොහැකි නිසා, ඒ සඳහා Postman වැනි මෙවලමක් අවශ්‍ය වේ (ඒ ගැන ඉදිරි පාඩම් වලදී කතා කරමු).</p>
+
+        <hr>
+
+        <h3>4. Middleware Basics</h3>
+        <p><strong>Middleware</strong> යනු Express හි ඇති ඉතාම වැදගත් සහ ප්‍රබල සංකල්පයකි. සරලවම කිවහොත්, Middleware යනු request එකක් අපේ route handler එකට (අවසාන ගමනාන්තයට) ළඟා වීමට පෙර, ඒ අතරමගදී ක්‍රියාත්මක වන functions වේ.</p>
+
+        <div class="analogy">
+            <h4>සරල උපමාවක්:</h4>
+            <p>Middleware යනු කර්මාන්ත ශාලාවක ඇති assembly line එකක් වැනිය. අමුද්‍රව්‍යයක් (request) එක තැනකින් ඇතුළු වී, විවිධ ස්ථාන (middleware functions) හරහා ගොස්, එක් එක් ස්ථානයේදී යම් යම් වෙනස්කම් වලට භාජනය වී, අවසානයේ නිමි භාණ්ඩය (response) ලෙස එළියට පැමිණේ.</p>
+            <p>එක් එක් middleware function එකට request එක පරීක්ෂා කිරීමට, එය වෙනස් කිරීමට, හෝ request එක ඉදිරියට යැවීම නවතා error එකක් යැවීමට පවා හැකිය.</p>
+        </div>
+        
+        <p>සෑම middleware function එකකටම arguments 3ක් ලැබේ:</p>
+        <ul>
+            <li>`req` (Request object)</li>
+            <li>`res` (Response object)</li>
+            <li>`next` (ඊළඟ middleware function එකට control එක pass කරන function එක)</li>
+        </ul>
+
+        <p><strong>`next()` function එක ඉතා වැදගත් වේ.</strong> middleware function එකක වැඩ අවසන් වූ පසු, `next()` call නොකළහොත්, request එක එතන නැවතී, application එක freeze වනු ඇත.</p>
+
+        <h4>සරල Logger Middleware එකක්:</h4>
+        <p>අපේ server එකට එන සෑම request එකකම method එක (GET, POST) සහ URL එක console එකේ log කරන සරල middleware එකක් ලියා බලමු.</p>
+        <pre><code>
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// Custom Logger Middleware
+const logger = (req, res, next) => {
+    console.log(`Request Method: ${req.method}, Request URL: ${req.originalUrl}`);
+    next(); // ඊළඟ middleware එකට හෝ route handler එකට control එක pass කිරීම
+};
+
+// app.use() මගින් middleware එක application එකට යෙදීම
+// මෙම middleware එක, මෙයට පහළින් ඇති සියලුම routes සඳහා ක්‍රියාත්මක වේ.
+app.use(logger);
+
+// Routes
+app.get('/', (req, res) => {
+    res.send('Homepage');
+});
+
+app.get('/about', (req, res) => {
+    res.send('About Page');
+});
+
+app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+});
+        </code></pre>
+        <p>දැන් server එක run කර, browser එකෙන් <a href="http://localhost:3000/" target="_blank">http://localhost:3000/</a> සහ <a href="http://localhost:3000/about" target="_blank">http://localhost:3000/about</a> වෙත පිවිසෙන්න. ඔබේ terminal එකේ පහත ආකාරයේ log පණිවිඩ දිස්වනු ඇත:</p>
+        <pre>
+Request Method: GET, Request URL: /
+Request Method: GET, Request URL: /about
+        </pre>
+        <p>Express හි `express.json()`, `express.urlencoded()` වැනි built-in middleware මෙන්ම, `cors`, `helmet` වැනි third-party middleware ද බහුලව භාවිතා වේ. ඒවා ගැන අපි ඉදිරියේදී ඉගෙන ගනිමු.</p>
+
+        <hr>
+
+        <a href="module3.html" class="btn btn-primary mt-4">Go Back to Module 3</a>
+        <a href="module5.html" class="btn btn-success mt-4">Go to Module 5</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

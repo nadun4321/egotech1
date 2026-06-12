@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Single-file PDF Editor (JavaScript)</title>
+  <style>
+    :root{--toolbar-height:56px}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:#f4f6f8;color:#111}
+    header{height:var(--toolbar-height);display:flex;align-items:center;gap:12px;padding:8px 12px;background:#fff;border-bottom:1px solid #e1e4e8}
+    header input[type=file]{display:none}
+    .btn{background:#0b79ff;color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    .btn.secondary{background:#e6eefb;color:#0b79ff}
+    .tools{display:flex;gap:8px;align-items:center}
+    .page-container{padding:12px;display:flex;flex-direction:column;gap:18px}
+    .page{background:#fff;padding:12px;border-radius:10px;box-shadow:0 2px 8px rgba(20,20,30,0.04);display:inline-block}
+    .canvas-wrap{position:relative}
+    .pdf-canvas{display:block}
+    .annot-canvas{position:absolute;left:0;top:0}
+    .controls{display:flex;gap:8px;align-items:center}
+    .color-input{width:36px;height:36px;padding:0;border-radius:8px;border:1px solid #ddd}
+    .small{padding:6px 8px;font-size:14px}
+    .spacer{flex:1}
+    footer{padding:10px 12px;text-align:center;color:#666;font-size:13px}
+    label.tool{display:inline-flex;align-items:center;gap:6px;padding:8px;border-radius:8px;background:#f7f9fb;border:1px solid #e6eef4;cursor:pointer}
+    input[type=range]{width:120px}
+  </style>
+</head>
+<body>
+  <header>
+    <label class="btn" id="openBtn">Open PDF<input type="file" id="fileInput" accept="application/pdf"></label>
+    <div class="tools">
+      <label class="tool"><input type="radio" name="tool" value="pen" checked> Pen</label>
+      <label class="tool"><input type="radio" name="tool" value="text"> Text</label>
+      <label class="tool"><input type="radio" name="tool" value="rect"> Rectangle</label>
+      <label class="tool"><input type="radio" name="tool" value="eraser"> Eraser</label>
+      <button class="btn secondary small" id="undoBtn">Undo</button>
+      <button class="btn secondary small" id="clearBtn">Clear</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="controls">
+      <input type="color" id="color" class="color-input" title="Stroke / text color" value="#ff0000">
+      <label class="tool">Size <input type="range" id="size" min="1" max="40" value="3"></label>
+      <button class="btn" id="saveBtn">Save as PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="pageContainer" class="page-container"></div>
+  </main>
+
+  <footer>How to use: Open a PDF → annotate with tools (pen / text / rectangle / eraser) → Save as PDF. Works fully in browser.</footer>
+
+  <!-- Libraries: PDF.js (render) + pdf-lib (generate) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+  <script>
+    // Basic single-file JavaScript PDF editor.
+    // Features: open PDF, render pages, annotate (freehand, text, rectangle, eraser), undo/clear, save merged PDF using pdf-lib.
+
+    const fileInput = document.getElementById('fileInput');
+    const pageContainer = document.getElementById('pageContainer');
+    const saveBtn = document.getElementById('saveBtn');
+    const colorInput = document.getElementById('color');
+    const sizeInput = document.getElementById('size');
+    const undoBtn = document.getElementById('undoBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // PDF.js worker setup (cdn path)
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+    let currentPdfBytes = null;
+    let pages = []; // {pdfPage, scale, width, height, canvas, annotCanvas, history:[]}
+
+    fileInput.addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const arr = await f.arrayBuffer();
+      currentPdfBytes = arr;
+      await renderPdf(arr);
+    });
+
+    document.getElementById('openBtn').addEventListener('click', ()=> fileInput.click());
+
+    async function renderPdf(pdfArrayBuffer){
+      pageContainer.innerHTML = '';
+      pages = [];
+      const loadingTask = pdfjsLib.getDocument({data: pdfArrayBuffer});
+      const pdf = await loadingTask.promise;
+      for(let i=1;i<=pdf.numPages;i++){
+        const pdfPage = await pdf.getPage(i);
+        // use scale 1.5 for readable rendering on screen
+        const scale = 1.5;
+        const viewport = pdfPage.getViewport({scale});
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.className = 'pdf-canvas';
+
+        const ctx = canvas.getContext('2d');
+        const renderContext = {canvasContext: ctx, viewport};
+        await pdfPage.render(renderContext).promise;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'page';
+        const canvasWrap = document.createElement('div');
+        canvasWrap.className = 'canvas-wrap';
+        canvasWrap.style.width = canvas.width + 'px';
+        canvasWrap.style.height = canvas.height + 'px';
+
+        // annotation canvas
+        const annot = document.createElement('canvas');
+        annot.width = canvas.width;
+        annot.height = canvas.height;
+        annot.className = 'annot-canvas';
+        annot.style.pointerEvents = 'auto';
+        annot.style.width = canvas.width + 'px';
+        annot.style.height = canvas.height + 'px';
+
+        canvasWrap.appendChild(canvas);
+        canvasWrap.appendChild(annot);
+        wrap.appendChild(canvasWrap);
+        pageContainer.appendChild(wrap);
+
+        const pageObj = {pdfPage, scale, width: canvas.width, height: canvas.height, canvas, annot, history: []};
+        pages.push(pageObj);
+
+        initAnnotCanvas(pageObj);
+      }
+    }
+
+    // Tool handling
+    let tool = 'pen';
+    document.querySelectorAll('input[name="tool"]').forEach(r=> r.addEventListener('change', e=> tool = e.target.value));
+
+    function initAnnotCanvas(page){
+      const c = page.annot;
+      const ctx = c.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      let drawing = false;
+      let last = null;
+      let currentAction = null; // store points or rect
+
+      function pushHistory(action){
+        page.history.push(action);
+        // limit history length
+        if(page.history.length>200) page.history.shift();
+      }
+
+      function redraw(){
+        ctx.clearRect(0,0,c.width,c.height);
+        for(const a of page.history){
+          replayAction(ctx,a);
+        }
+      }
+
+      function replayAction(ctx, a){
+        ctx.save();
+        ctx.globalCompositeOperation = a.mode||'source-over';
+        ctx.lineWidth = a.size;
+        ctx.strokeStyle = a.color;
+        ctx.fillStyle = a.color;
+        if(a.type==='pen'){
+          ctx.beginPath();
+          for(let i=0;i<a.points.length;i++){
+            const p = a.points[i];
+            if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+          }
+          ctx.stroke();
+        } else if(a.type==='rect'){
+          const x = a.x; const y=a.y; const w=a.w; const h=a.h;
+          ctx.globalAlpha = 0.25;
+          ctx.fillRect(x,y,w,h);
+          ctx.globalAlpha = 1;
+          ctx.strokeRect(x,y,w,h);
+        } else if(a.type==='text'){
+          ctx.font = (a.size*8)+'px sans-serif';
+          ctx.fillText(a.text,a.x,a.y);
+        }
+        ctx.restore();
+      }
+
+      c.addEventListener('pointerdown', (ev)=>{
+        ev.preventDefault();
+        drawing = true;
+        const rect = c.getBoundingClientRect();
+        const x = (ev.clientX - rect.left) * (c.width/rect.width);
+        const y = (ev.clientY - rect.top) * (c.height/rect.height);
+        if(tool==='pen'){
+          currentAction = {type:'pen', points:[{x,y}], color:colorInput.value, size: parseInt(sizeInput.value), mode:'source-over'};
+        } else if(tool==='eraser'){
+          currentAction = {type:'pen', points:[{x,y}], color:'#ffffff', size: parseInt(sizeInput.value)*4, mode:'destination-out'};
+        } else if(tool==='rect'){
+          currentAction = {type:'rect', x, y, w:0, h:0, color:colorInput.value, size: parseInt(sizeInput.value)};
+        } else if(tool==='text'){
+          // place text immediately: prompt for text
+          const txt = prompt('Enter text');
+          if(!txt) return;
+          const a = {type:'text', x, y, text:txt, size: parseInt(sizeInput.value), color:colorInput.value};
+          pushHistory(a);
+          redraw();
+          currentAction = null;
+          drawing = false;
+        }
+      });
+
+      c.addEventListener('pointermove', (ev)=>{
+        if(!drawing || !currentAction) return;
+        const rect = c.getBoundingClientRect();
+        const x = (ev.clientX - rect.left) * (c.width/rect.width);
+        const y = (ev.clientY - rect.top) * (c.height/rect.height);
+        if(currentAction.type==='pen'){
+          currentAction.points.push({x,y});
+        } else if(currentAction.type==='rect'){
+          currentAction.w = x - currentAction.x;
+          currentAction.h = y - currentAction.y;
+        }
+        // temporary draw: redraw history + current action
+        ctx.clearRect(0,0,c.width,c.height);
+        for(const a of page.history) replayAction(ctx,a);
+        replayAction(ctx,currentAction);
+      });
+
+      c.addEventListener('pointerup', (ev)=>{
+        if(!drawing) return;
+        drawing = false;
+        if(currentAction){
+          pushHistory(currentAction);
+          currentAction = null;
+        }
+      });
+
+      // undo
+      undoBtn.addEventListener('click', ()=>{
+        if(page.history.length>0){
+          page.history.pop();
+          redraw();
+        }
+      });
+
+      // clear
+      clearBtn.addEventListener('click', ()=>{
+        if(confirm('Clear all annotations on this page?')){
+          page.history = [];
+          redraw();
+        }
+      });
+
+      // watch for changes in color/size to simply affect next actions
+    }
+
+    // Merge canvases and save as PDF using pdf-lib
+    saveBtn.addEventListener('click', async ()=>{
+      if(!currentPdfBytes){ alert('Open a PDF first'); return; }
+      saveBtn.disabled = true; saveBtn.textContent = 'Saving...';
+      try{
+        const uint8 = new Uint8Array(currentPdfBytes);
+        const pdfDoc = await PDFLib.PDFDocument.create();
+
+        for(const p of pages){
+          // create a merged canvas
+          const merge = document.createElement('canvas');
+          merge.width = p.width; merge.height = p.height;
+          const mctx = merge.getContext('2d');
+          // draw original rendered PDF page
+          mctx.drawImage(p.canvas,0,0);
+          // draw annotations (they already match size)
+          mctx.drawImage(p.annot,0,0);
+
+          // get png data
+          const dataUrl = merge.toDataURL('image/png');
+          const imgBytes = dataURLToUint8Array(dataUrl);
+          // embed image into pdf-lib
+          const image = await pdfDoc.embedPng(imgBytes);
+          const {width, height} = image.size();
+          const page = pdfDoc.addPage([width, height]);
+          page.drawImage(image, {x:0,y:0,width,height});
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        downloadBytes(pdfBytes, 'edited.pdf');
+      }catch(err){
+        console.error(err); alert('Save failed: '+err.message);
+      }finally{
+        saveBtn.disabled = false; saveBtn.textContent = 'Save as PDF';
+      }
+    });
+
+    // utility: convert dataURL to Uint8Array
+    function dataURLToUint8Array(dataURL){
+      const base64 = dataURL.split(',')[1];
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for(let i=0;i<len;i++) bytes[i]=binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function downloadBytes(bytes, filename){
+      const blob = new Blob([bytes], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // small UX improvement: allow drag-and-drop of PDF onto page
+    document.addEventListener('dragover', e=> e.preventDefault());
+    document.addEventListener('drop', async (e)=>{
+      e.preventDefault();
+      const f = e.dataTransfer.files[0];
+      if(f && f.type==='application/pdf'){
+        const arr = await f.arrayBuffer(); currentPdfBytes = arr; await renderPdf(arr);
+      }
+    });
+
+    // Notes / limitations: this single-file editor keeps everything client-side.
+    // - Does not currently support editing existing PDF text layers (it rasterizes pages then re-embeds as images).
+    // - If you need selectable/searchable text in output, a different approach (rebuilding PDF with original PDF page content + annotation overlay) is required.
+    // - Works best for annotation workflows (scribbles, stamps, text overlays, highlights).
+  </script>
+</body>
+</html>

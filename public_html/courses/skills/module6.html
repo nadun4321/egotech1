@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Performance & Data Mastery | Egotechworld</title>
+    <meta name="description" content="Learn performance and data mastery in 2025: SQL, NoSQL, data pipelines, caching, indexing, and strategies for building scalable applications.">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #f9fafb;
+        }
+        .navbar-brand { font-weight: 700; }
+        .blog-post img { max-height: 300px; object-fit: cover; }
+        .alert-info, .alert-danger, .alert-success { font-size: 1rem; }
+        footer { background-color: #212529; color: #fff; }
+        footer a { color: #0d6efd; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php">EgoTECH</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav me-3">
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+                    </ul>
+                    <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-5">
+        <!-- Hero Section -->
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Module 6: Performance & Data Mastery</h1>
+                <p class="col-md-8 fs-4">Data drives everything. Mastering SQL, NoSQL, caching, indexing, and data pipelines will help you build fast, scalable, and reliable applications in 2025.</p>
+            </div>
+        </div>
+
+        <!-- Blog Content -->
+        <article class="blog-post">
+            <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?crop=entropy&cs=tinysrgb&fit=crop&h=300&w=600" class="img-fluid rounded mb-4" alt="Database diagram with SQL and NoSQL icons">
+
+            <h2 class="blog-post-title mb-3">Every Application is a Data Application</h2>
+            <p>Whether building a web app or a distributed system, data is at the core. Knowing how to model, store, retrieve, and analyze data efficiently separates senior developers from juniors.</p>
+            <p><strong>Actionable Tip:</strong> Always start by understanding the data your application will generate and consume before writing code.</p>
+
+            <h2 class="mt-4">SQL is Still King</h2>
+            <p>Relational databases like PostgreSQL and MySQL remain essential. Advanced SQL skills go beyond `SELECT` and `INSERT`:</p>
+            <ul>
+                <li><strong>`JOIN` operations:</strong> Understand `INNER`, `LEFT`, `RIGHT`, and `FULL` joins for combining datasets.</li>
+                <li><strong>Window Functions:</strong> Use `ROW_NUMBER()`, `LEAD()`, `LAG()` for analytics and reporting.</li>
+                <li><strong>Common Table Expressions (CTEs):</strong> Write clean, readable, and maintainable complex queries.</li>
+                <li><strong>Indexing:</strong> Use `EXPLAIN` to analyze query performance and add indexes to optimize critical queries.</li>
+                <li><strong>Transactions & Isolation Levels:</strong> Understand `ACID` principles and transaction isolation to prevent race conditions.</li>
+            </ul>
+
+            <h2 class="mt-4">The NoSQL Landscape</h2>
+            <p>NoSQL databases shine when relational rigidity becomes a bottleneck. Each type has trade-offs:</p>
+            <ul>
+                <li><strong>Document Databases (MongoDB, DynamoDB):</strong> Flexible schema, great for evolving content.</li>
+                <li><strong>Key-Value Stores (Redis, etcd):</strong> Ultra-fast caching, session management, and high-speed lookups.</li>
+                <li><strong>Wide-Column Stores (Cassandra, HBase):</strong> Ideal for massive, write-heavy workloads across multiple nodes.</li>
+                <li><strong>Graph Databases (Neo4j, Amazon Neptune):</strong> Best for relationships, social networks, and recommendation systems.</li>
+            </ul>
+
+            <h2 class="mt-4">Caching Strategies</h2>
+            <p>Reading from the database for every request is slow. Learn caching techniques to reduce load and improve latency:</p>
+            <ul>
+                <li>In-memory caches: Redis or Memcached.</li>
+                <li>Browser-side caching for static assets.</li>
+                <li>Database query result caching.</li>
+                <li>Cache invalidation strategies: write-through, write-back, or time-based expiry.</li>
+            </ul>
+
+            <h2 class="mt-4">Basics of Data Pipelines</h2>
+            <p>Even if you're not a data engineer, understand how data flows:</p>
+            <ul>
+                <li>ETL: Extract data from a source, Transform it, Load it into a destination.</li>
+                <li>Streaming pipelines: Kafka, Kinesis for real-time processing.</li>
+                <li>Analytics integration: building applications that feed into dashboards, ML models, or monitoring systems.</li>
+            </ul>
+
+            <div class="alert alert-info mt-4" role="alert">
+                <strong>Pro Tip:</strong> Think about data first. Design your database and queries before optimizing application code.
+            </div>
+
+            <div class="alert alert-success mt-4" role="alert">
+                <strong>Performance Mindset:</strong> Measure, benchmark, and profile. Always know your bottlenecks and optimize where it matters most.
+            </div>
+
+            <div class="alert alert-danger mt-4" role="alert">
+                <strong>Critical Caveat:</strong> Over-engineering early is a trap. Optimize after measuring real workloads, not just assumptions.
+            </div>
+        </article>
+
+        <!-- Navigation -->
+        <nav class="d-flex justify-content-between mt-5 mb-5">
+            <a href="module5.html" class="btn btn-outline-secondary">&laquo; Previous Module</a>
+            <a href="module7.html" class="btn btn-primary">Next: Monitoring & Observability &raquo;</a>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-5 bg-dark">
+        <div class="container">
+            <p>&copy; 2025 Egotechworld</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මූලික සැලසුම්කරණය සහ Frontend සංවර්ධනය - Egotechworld</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light grey background for modern feel */
+            color: #333;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            background-color: #ffffff; /* White color background */
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        h1, h2 {
+            color: #007bff; /* Blue color for headings */
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        .section-separator {
+            border-top: 2px solid #ddd;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        .pizza-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            transition: box-shadow 0.3s ease;
+        }
+        .pizza-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        .pizza-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .btn-order {
+            background-color: #ff6347; /* Tomato color */
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-order:hover {
+            background-color: #e5533d;
+            transform: translateY(-2px);
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul li::before {
+            content: "🍕";
+            margin-right: 0.5rem;
+            color: #ff6347;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="text-center mb-5">
+        <h1 class="display-4">මූලික සැලසුම්කරණය සහ Frontend සංවර්ධනය</h1>
+        <p class="lead">අලංකාර සහ ක්‍රියාකාරී Pizza වෙබ් අඩවියක් නිර්මාණය කිරීමේ පියවර</p>
+    </header>
+
+    <div class="section-separator"></div>
+
+    <section id="introduction-frontend" class="mb-5">
+        <h2>හැඳින්වීම</h2>
+        <p>
+            නවීන වෙබ් අඩවියක් නිර්මාණය කිරීමේදී එහි පෙනුම සහ පරිශීලකයාට එය හැසිරවීමට ඇති පහසුව (User Experience - UX) අතිශයින් වැදගත් වේ. විශේෂයෙන්ම ආහාර ඇණවුම් කිරීමේ වැනි ක්ෂේත්‍රයකදී, වෙබ් අඩවියක පෙනුම, විශ්වාසය සහ සන්නාමයේ ගුණාත්මකභාවය පිළිබඳව පාරිභෝගිකයාට ඇති හැඟීම කෙරෙහි සෘජුවම බලපායි. **Frontend සංවර්ධනය** යනු පරිශීලකයෙකු වෙබ් බ්‍රව්සරයක දකින සහ අන්තර්ක්‍රියා කරන සියලුම කොටස් නිර්මාණය කිරීමේ ක්‍රියාවලියයි. අපගේ **Pizza Ordering System** පාඨමාලාවේ මෙම කොටසේදී, අපි ඔබට එම අත්‍යවශ්‍ය කුසලතා, ප්‍රායෝගිකව යෙදවීම පිළිබඳව පියවරෙන් පියවර මඟ පෙන්වමු.
+        </p>
+        <p>
+            අපගේ පාඨමාලාවේ ප්‍රධාන අවධානය යොමු වන්නේ, වෙබ් අඩවියක අලංකාරය පමණක් නොව, එය ඕනෑම උපාංගයක (ජංගම දුරකථනය, ටැබ්ලටය, පරිගණකය) පරිපූර්ණව දර්ශනය වන පරිදි සකස් කිරීමයි. අපි භාවිතා කරන **Modern Light Design** එක සහ **White Color Background** එක මඟින් පරිශීලකයන්ට සුවපහසු සහ පැහැදිලි අත්දැකීමක් ලබා දේ. මෙම සරල නමුත් ආකර්ෂණීය සැලසුම, පරිශීලකයාගේ අවධානය අනවශ්‍ය දේවල් වෙතින් ඉවත් කර, පීසා ඇණවුම් කිරීමේ ප්‍රධාන අරමුණ කෙරෙහි යොමු කරයි.
+        </p>
+        <p>
+            මෙම මූලික Frontend කොටස, පසුකාලීනව Laravel වැනි Backend Framework එකක් සමග ඉතා පහසුවෙන් සම්බන්ධ කළ හැකි ආකාරයට සැලසුම් කිරීම අත්‍යවශ්‍ය වේ. නිවැරදිව සැලසුම් කරන ලද Frontend එකක් මඟින් මුළු ව්‍යාපෘතියම වඩාත් පහසු සහ කාර්යක්ෂම කරයි.
+        </p>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <section id="html-bootstrap-design" class="mb-5">
+        <h2>HTML සහ Bootstrap භාවිතයෙන් සැලසුම් කිරීමේ ක්‍රියාවලිය</h2>
+        <p>
+            අපගේ Pizza වෙබ් අඩවියේ Frontend කොටස නිර්මාණය කිරීම සඳහා, අපි ලොව බහුලවම භාවිතා වන Frontend Framework එකක් වන **Bootstrap** භාවිතා කරමු. Bootstrap මඟින්, පෙර-නිර්මිත CSS සහ JavaScript සංරචක (components) රැසක් ලබා දෙන අතර, එමඟින් අපට ඉක්මනින් සහ පහසුවෙන් ආකර්ශනීය සහ Responsive වෙබ් අඩවි නිර්මාණය කළ හැකිය.
+        </p>
+
+        <h3>1. ආරම්භක සැලසුම්කරණය සහ Wireframing</h3>
+        <p>
+            කේත ලිවීමට පෙර, අපි වෙබ් අඩවිය පෙනෙන්නේ කෙසේද යන්න පිළිබඳව දළ අදහසක් ලබා ගනිමු. මෙය **Wireframing** ලෙස හැඳින්වේ. අපි කඩදාසියක හෝ Wireframing මෙවලමක (උදා: Figma, Balsamiq) ප්‍රධාන කොටස් වන Header, Pizza Cards, සහ Footer එක පිහිටන ආකාරය සටහන් කරමු. මෙය කේතකරණ ක්‍රියාවලිය වඩාත් පැහැදිලි සහ කාර්යක්ෂම කරයි.
+        </p>
+
+        <h3>2. HTML5 හි කාර්යභාරය: ව්‍යුහය සහ අන්තර්ගතය</h3>
+        <p>
+            HTML (HyperText Markup Language) යනු වෙබ් අඩවියක ව්‍යුහය සකස් කරන මූලිකම භාෂාවයි. අපි **Semantic HTML** භාවිත කරමු. මෙහිදී, අප අන්තර්ගතය සඳහා නිවැරදිම tags යොදා ගනිමු. උදාහරණ ලෙස:
+            <ul>
+                <li><strong><code>&lt;header&gt;</code>:</strong> වෙබ් අඩවියේ ඉහළ කොටස, සන්නාමයේ නම සහ navigation සඳහා.</li>
+                <li><strong><code>&lt;section&gt;</code>:</strong> වෙබ් අඩවියේ විවිධ කොටස් වෙන් කිරීම සඳහා (උදා: Introduction, Syllabus).</li>
+                <li><strong><code>&lt;article&gt;</code>:</strong> ස්වාධීන අන්තර්ගතයන් සඳහා (උදා: එක් එක් පීසා වර්ගය).</li>
+                <li><strong><code>&lt;footer&gt;</code>:</strong> වෙබ් අඩවියේ පහළ කොටස, පිටු තොරතුරු සහ copyright සඳහා.</li>
+            </ul>
+            නිවැරදි Semantic HTML භාවිතයෙන් අපගේ වෙබ් අඩවිය සෙවුම් යන්ත්‍ර (Search Engines) සහ Screen Readers වැනි තාක්ෂණයන්ට පහසුවෙන් හඳුනා ගැනීමට උපකාරී වේ.
+        </p>
+
+        <h3>3. Bootstrap භාවිතයෙන් පෙනුම සහ Responsive සැලසුම්කරණය</h3>
+        <p>
+            අපගේ වෙබ් අඩවිය අලංකාර කිරීමට සහ ඕනෑම උපාංගයකට ගැලපෙන පරිදි සකස් කිරීමට Bootstrap Framework එක අතිශයින් උපකාරී වේ.
+            <ul>
+                <li><strong>Grid System:</strong> Bootstrap හි Grid System එක (rows and columns) භාවිතයෙන් අපි පීසා වර්ග දෙක සඳහා පිටුවක් නිර්මාණය කරමු. මෙය මඟින්, පරිගණක තිරයේදී පීසා දෙක එක පැත්තකටත්, ජංගම දුරකථන තිරයේදී එකකට යටින් එකක් ලෙසත් ස්වයංක්‍රීයව පෙන්වනු ලැබේ.</li>
+                <li><strong>Components:</strong> Bootstrap Card component එක භාවිතා කරමින් අපි එක් එක් පීසා වර්ගය සඳහා තොරතුරු පෙන්වමු. Card එකක් තුළ රූපයක්, මාතෘකාවක්, විස්තරයක්, මිලක් සහ ඇණවුම් බොත්තමක් පහසුවෙන් එක් කළ හැකිය.</li>
+                <li><strong>Utility Classes:</strong> අපි `text-center`, `mb-4` (margin-bottom), සහ `p-3` (padding) වැනි සරල Utility Classes භාවිතයෙන් කේතය අවම කර, ඉක්මනින් සහ පහසුවෙන් සැලසුම්කරණය සිදු කරමු.</li>
+                <li><strong>Buttons:</strong> ආකර්ෂණීය බොත්තම් නිර්මාණය කිරීමට Bootstrap `btn` සහ `btn-primary` වැනි classes යොදා ගනිමු.</li>
+            </ul>
+        </p>
+
+        <p>
+            සෑම සැලසුමක්ම සකස් කිරීමේදී, අපි සරල නමුත් ආකර්ශනීය පෙනුමකට වැඩි අවධානයක් යොමු කරමු. සුදු පසුබිම, පැහැදිලි අකුරු සහ සීමිත වර්ණ භාවිතය, පරිශීලකයාගේ ඇසට සුවපහසුවක් ලබා දෙයි.
+        </p>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <section id="pizza-examples" class="mb-5">
+        <h2>අපගේ Pizza නිර්මාණ උදාහරණ: HTML කේත ව්‍යුහය</h2>
+        <p>
+            මෙම කොටසින් අපගේ පාඨමාලාවේදී නිර්මාණය කරන පීසා වර්ග දෙකක දෘශ්‍ය නිරූපණයක් දැකිය හැකිය. මෙහිදී අපි පීසා Card එකක මූලික ව්‍යුහය HTML සහ Bootstrap යොදා ගනිමින් ගොඩනගා ඇත්තෙමු. මෙහි ඇති සෑම අංගයක්ම, Laravel Framework එක සමග සම්බන්ධ කිරීමේදී භාවිතා වන දත්ත සමුදායේ (Database) තොරතුරු සමඟ සම්බන්ධ කරනු ලැබේ.
+        </p>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pizza-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Classic+Pepperoni+Pizza" alt="Classic Pepperoni Pizza">
+                    <h5>Classic Pepperoni Pizza</h5>
+                    <p class="text-muted">සුවිශේෂී pepperoni, 100% Mozzarella චීස් සහ අපගේම රහස් සෝස් සමගින් සකස් කළ අපේ ප්‍රියතම පීසා. සෑම කටගැස්මකදීම සැබෑ ඉතාලියානු රසය.</p>
+                    <p><strong>මිල: රු. 2,500.00</strong></p>
+                    <button class="btn btn-order">දැන් ඇණවුම් කරන්න</button>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pizza-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Veggie+Supreme+Pizza" alt="Veggie Supreme Pizza">
+                    <h5>Veggie Supreme Pizza</h5>
+                    <p class="text-muted">නැවුම්, තෝරාගත් එළවළු වර්ග, කළු ඔලිව්, ළූණු සහ තක්කාලි සෝස් සමගින් සකස් කළ පෝෂණීය එළවළු පීසා.</p>
+                    <p><strong>මිල: රු. 2,300.00</strong></p>
+                    <button class="btn btn-order">දැන් ඇණවුම් කරන්න</button>
+                </div>
+            </div>
+        </div>
+        <p class="mt-4">
+            මෙම HTML ව්‍යුහය තුළ ඇති `<p>` සහ `<h5>` වැනි tags සඳහා අවශ්‍ය දත්ත, Backend කොටසේදී MySQL දත්ත සමුදායෙන් ලබාගෙන ස්වයංක්‍රීයව පූරණය කරනු ලැබේ. මෙය Laravel හි Blade templating engine භාවිතයෙන් ඉතා පහසුවෙන් සිදු කළ හැකිය.
+        </p>
+    </section>
+
+    <footer class="text-center mt-5 text-muted">
+        <p>&copy; 2025 Egotechworld. සියලුම හිමිකම් ඇවිරිණි. මෙම පිටුව Egotechworld පාඨමාලාවේ frontend සංවර්ධන ක්‍රියාවලිය විස්තර කිරීමට සකස් කර ඇත.</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

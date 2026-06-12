@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Project Setup - Flask Pizza Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-size: 1.1rem; }
+        .navbar-brand { font-weight: bold; }
+        .module-header { background-color: #198754; color: white; padding: 3rem 1.5rem; border-radius: 0.5rem; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-block { background-color: #212529; color: #f8f9fa; padding: 1rem; border-radius: 0.25rem; font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; }
+        .accordion-button:not(.collapsed) { background-color: #d1e7dd; color: #0f5132; }
+        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .alert-success { background-color: #d1e7dd; border-color: #badbcc; color: #0f5132; }
+    </style>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Flask Pizza Ordering System Course</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <div class="module-header text-center mb-5">
+            <h1 class="display-4">Module 2: Laying the Foundation</h1>
+            <p class="lead">From an Empty Folder to a Running Web Server</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Let the Building Begin!</h2>
+            <p>Welcome to Module 2! In the last section, we covered the theory—the "what" and the "why." Now, it's time to transition from concepts to code. This module is all about action. We will set up a professional, clean, and scalable project environment from scratch. This is one of the most critical steps in a developer's workflow.</p>
+            <p>A solid foundation makes the rest of the building process smoother, more organized, and easier to manage. We'll create a dedicated workspace for our project, organize our files logically, and finish with the traditional "Hello, World!" moment: seeing our very own web application running live in the browser. Let's get our tools ready and start building.</p>
+        </div>
+
+        <div class="content-section">
+            <div class="accordion" id="moduleAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. The Virtual Environment: Your Project's Private Workshop</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>Why Bother with a Virtual Environment?</h4>
+                            <p>Imagine you're a chef. You have two very different recipes to prepare. One is a spicy curry that requires a specific set of rare spices. The other is a delicate cake that requires fine baking powder. You wouldn't just throw all your ingredients together on one counter, right? You'd keep them separate to avoid mixing flavors. A **virtual environment** is a dedicated, clean kitchen for each of your Python projects.</p>
+                            <p>Every project has its own "dependencies"—external libraries like Flask that it depends on. By creating a virtual environment, we ensure that the dependencies for our pizza project don't conflict with dependencies for another project. It's a fundamental best practice for professional Python development.</p>
+
+                            <h4>Step-by-Step Guide</h4>
+                            <p>Open your computer's terminal (Command Prompt or PowerShell on Windows, Terminal on Mac/Linux). Navigate to where you want to store your project, and let's begin.</p>
+                            
+                            <p><strong>1. Create the environment:</strong></p>
+                            <div class="code-block">python3 -m venv venv</div>
+                            <small class="d-block mt-2 text-muted">
+                                <strong>Breaking it down:</strong>
+                                <ul>
+                                    <li><code>python3</code>: We're using the Python 3 interpreter.</li>
+                                    <li><code>-m venv</code>: We're telling Python to run its built-in <code>venv</code> module.</li>
+                                    <li><code>venv</code>: This is the name we're giving to the folder that will contain our virtual environment. It's a common convention to name it "venv".</li>
+                                </ul>
+                            </small>
+
+                            <p class="mt-3"><strong>2. Activate the environment:</strong></p>
+                            <p>This "turns on" the isolated environment. The command is different for Windows vs. Mac/Linux.</p>
+                            <p><em>On Mac/Linux:</em></p>
+                            <div class="code-block">source venv/bin/activate</div>
+                            <p><em>On Windows (Command Prompt):</em></p>
+                            <div class="code-block">.\venv\Scripts\activate</div>
+                            <small class="d-block mt-2 text-muted">You'll know it's working because your terminal prompt will change to show <code>(venv)</code> at the beginning. This is your visual cue that the private workshop is active!</small>
+                            
+                            <p class="mt-3"><strong>3. Install Flask:</strong></p>
+                            <p>Now that our environment is active, we can install our main library using <code>pip</code>, Python's package manager.</p>
+                            <div class="code-block">pip install Flask Flask-SQLAlchemy Flask-Login Flask-WTF</div>
+                             <small class="d-block mt-2 text-muted">We're installing all our major dependencies at once. This command tells <code>pip</code> to fetch these packages from the Python Package Index (PyPI) and install them *inside* our active `venv` folder, leaving our global Python installation untouched.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. The Blueprint: A Scalable Project Structure</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>The Importance of Good Architecture</h4>
+                            <p>You could put all your code in a single file, but as the application grows, it would become an unmanageable mess. A well-organized file structure is like the blueprint for a house: it ensures every room has its place, making it easy to find things and add new rooms later.</p>
+                            <p>We will use a common and scalable pattern where our main application logic lives inside a dedicated package (the `app` folder). Create the following folders and files inside your main project directory (e.g., `pizza_project`).</p>
+                            <div class="code-block">
+pizza_project/
+├── venv/                 <-- Our virtual environment (ignore this)
+├── app/                  <-- The heart of our application
+│   ├── __init__.py       <-- Makes 'app' a package, initializes the app
+│   ├── models.py         <-- For our database tables (User, Pizza, etc.)
+│   ├── routes.py         <-- Defines our website URLs (e.g., /menu)
+│   ├── templates/        <-- All our HTML files will go here
+│   │   └── base.html     
+│   └── static/           <-- For CSS, JavaScript, and images
+│       └── css/
+│           └── style.css
+└── run.py                <-- A simple script to start our application
+                            </div>
+                            <div class="alert alert-success mt-4" role="alert">
+                                <strong>Why this separation?</strong>
+                                <ul>
+                                    <li><strong><code>run.py</code> is the entry point.</strong> Its only job is to start the server. It's clean and simple.</li>
+                                    <li><strong>The <code>app/</code> folder contains the application itself.</strong> This makes the core logic portable and well-organized. This structure avoids "circular imports" and is a hallmark of professional Flask development.</li>
+                                    <li><strong><code>__init__.py</code></strong> is a special file. It runs automatically when the `app` package is imported and is the perfect place to create our Flask application instance and configure it.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. The "Hello, World!" Moment: Our First App</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>It's time to write our first lines of Flask code. This simple application will start a web server and display a message in your browser, confirming that our setup is correct.</p>
+                            
+                            <h4>Populating the Files</h4>
+                            <p>We'll add code to two files: `app/__init__.py` to create the app, and `run.py` to run it.</p>
+
+                            <p><strong>1. In <code>app/__init__.py</code>, add the following:</strong></p>
+                            <div class="code-block">
+from flask import Flask
+
+# Create the Flask application instance
+app = Flask(__name__)
+
+# Import the routes
+from app import routes
+                            </div>
+                             <small class="d-block mt-2 text-muted">
+                                <strong>Line by Line:</strong>
+                                <ul>
+                                    <li><code>from flask import Flask</code>: We import the main <code>Flask</code> class.</li>
+                                    <li><code>app = Flask(__name__)</code>: This is the magic line. We create an object named `app` from the `Flask` class. Flask uses the `__name__` variable to determine the root path of the application so it can find resource files (like templates).</li>
+                                    <li><code>from app import routes</code>: We import our routes file. This might seem strange (it's at the bottom), but it's to avoid circular import errors, as our `routes.py` file will in turn need to import the `app` variable we just created.</li>
+                                </ul>
+                            </small>
+                            
+                            <p class="mt-3"><strong>2. In `app/routes.py`, add the following:</strong></p>
+                            <div class="code-block">
+from app import app
+
+# This is a route decorator
+@app.route('/')
+def index():
+    return '&lt;h1&gt;Hello, Pizza Lovers!&lt;/h1&gt;'
+                            </div>
+                             <small class="d-block mt-2 text-muted">
+                                <strong>Line by Line:</strong>
+                                <ul>
+                                    <li><code>from app import app</code>: Here, we import the `app` instance we created in our `__init__.py`.</li>
+                                    <li><code>@app.route('/')</code>: This is a Python "decorator." It's a special syntax that links a URL to a Python function. Here, we're linking the root URL of our site (`/`) to the `index` function below it.</li>
+                                    <li><code>def index():</code>: This is our "view function."</li>
+                                    <li><code>return '...'</code>: Whatever a view function returns is what the user's browser will receive. For now, it's just a simple string of HTML.</li>
+                                </ul>
+                            </small>
+
+                            <p class="mt-3"><strong>3. In the top-level `run.py`, add the following:</strong></p>
+                            <div class="code-block">
+from app import app
+
+if __name__ == '__main__':
+    app.run(debug=True)
+                            </div>
+                             <small class="d-block mt-2 text-muted">
+                                <strong>Line by Line:</strong>
+                                <ul>
+                                    <li><code>from app import app</code>: We import our application instance from the `app` package.</li>
+                                    <li><code>if __name__ == '__main__':</code>: This is a standard Python construct. It ensures the code inside this block only runs when you execute the file directly (<code>python run.py</code>).</li>
+                                    <li><code>app.run(debug=True)</code>: This command starts Flask's built-in development web server. Setting <code>debug=True</code> is a lifesaver: it provides detailed error pages and automatically reloads the server every time you save a file.</li>
+                                </ul>
+                            </small>
+
+                            <h4>Time to Launch! 🚀</h4>
+                            <p>Make sure your virtual environment is still active (`(venv)` should be in your prompt). In your terminal, at the root of your `pizza_project` folder, run the command:</p>
+                            <div class="code-block">python run.py</div>
+                            <p>You should see output that looks something like this:</p>
+                            <div class="code-block" style="color:#adb5bd;">
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+                            </div>
+                            <p>Open your web browser and navigate to <strong>http://127.0.0.1:5000</strong>. You should see "Hello, Pizza Lovers!" displayed on the page. Congratulations, you've just built and launched your first web application!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Checkpoint Reached</h2>
+            <p>Excellent work! This was a dense but incredibly important module. You have successfully created a professional project structure, learned the critical role of virtual environments, and launched a live web server on your machine. This robust skeleton will now support the rest of our application's features.</p>
+            <p class="lead">In the next module, we will bring our application to life by designing our database and connecting it to our Flask app. This is where we start working with real data.</p>
+        </div>
+
+        <nav aria-label="Module navigation" class="mt-5">
+            <ul class="pagination justify-content-between">
+                <li class="page-item"><a class="page-link" href="module1.html"><strong>&larr; Previous: Module 1 - Introduction</strong></a></li>
+                <li class="page-item"><a class="page-link" href="module3.html"><strong>Next: Module 3 - Database Models &rarr;</strong></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

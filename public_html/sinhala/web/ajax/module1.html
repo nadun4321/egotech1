@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Introduction to Ajax - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Module 1: Ajax සහ Live Data හැඳින්වීම</h1>
+                <p class="col-md-8 fs-4">Ajax යනු කුමක්ද සහ එය නවීන වෙබ් අඩවි සඳහා වැදගත් වන්නේ ඇයි දැයි ඉගෙන ගනිමු.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h2>Ajax යනු කුමක්ද? (What is Ajax?)</h2>
+                <p>
+                    Ajax යනු <strong>Asynchronous JavaScript and XML</strong> යන්නෙහි කෙටි නාමයයි. සරලවම කිවහොත්, වෙබ් පිටුවක් සම්පූර්ණයෙන්ම refresh නොකර server එක සමඟ පසුබිමින් දත්ත හුවමාරු කර ගැනීමට ඉඩ සලසන තාක්ෂණයකි.
+                </p>
+                <p>
+                    ඔබ Facebook, Google Maps, හෝ Gmail භාවිතා කරන විට, පිටුව refresh නොවී නව දත්ත (new posts, map sections, new emails) දිස්වන ආකාරය දැක ඇති. මේ සියල්ල ක්‍රියාත්මක වන්නේ Ajax මගිනි.
+                </p>
+
+                <hr class="my-4">
+
+                <h2>Ajax වැදගත් වන්නේ ඇයි? (Why is Ajax Important?)</h2>
+                <ul>
+                    <li><strong>වඩා හොඳ පරිශීලක අත්දැකීමක් (Better User Experience):</strong> පිටුව සම්පූර්ණයෙන් නැවත පූරණය (reload) වන තෙක් බලා සිටීමට අවශ්‍ය නැත. වෙනස් විය යුතු කොටස පමණක් යාවත්කාලීන වේ.</li>
+                    <li><strong>වේගවත් ප්‍රතිචාර (Faster Response):</strong> අවශ්‍ය දත්ත පමණක් server එකෙන් ඉල්ලන නිසා, වෙබ් අඩවිය වේගවත් වේ.</li>
+                    <li><strong>අන්තර්ක්‍රියාකාරීත්වය (Increased Interactivity):</strong> Live search, auto-complete suggestions, live notifications වැනි අංග නිර්මාණය කිරීමට හැකිවේ.</li>
+                </ul>
+
+                <hr class="my-4">
+
+                <h2>Ajax ක්‍රියාත්මක වන ආකාරය (How Ajax Works)</h2>
+                <p>Ajax ක්‍රියාවලිය සරල පියවර කිහිපයකින් සමන්විත වේ:</p>
+                <ol>
+                    <li><strong>Event එකක් සිදුවේ (An event occurs):</strong> පරිශීලකයෙක් බොත්තමක් ක්ලික් කිරීම, form එකක් submit කිරීම හෝ search box එකක ටයිප් කිරීම වැනි ක්‍රියාවක් සිදු කරයි.</li>
+                    <li><strong>JavaScript මගින් Request එකක් නිර්මාණය වේ (A request is created):</strong> JavaScript හි XMLHttpRequest object එකක් මගින් server එකට යැවිය යුතු request එකක් නිර්මාණය කරයි.</li>
+                    <li><strong>Request එක Server එකට යැවේ (Request sent to the server):</strong> මෙම request එක පසුබිමින් (in the background) server එක වෙත යවනු ලැබේ.</li>
+                    <li><strong>Server එක Request එකට ප්‍රතිචාර දක්වයි (Server responds):</strong> Server එක (උදා: PHP script එකක්) දත්ත සමුදායෙන් (database) අවශ්‍ය දත්ත ලබාගෙන XML, JSON හෝ HTML ආකාරයෙන් ප්‍රතිචාරයක් (response) එවයි.</li>
+                    <li><strong>ප්‍රතිචාරය නැවත පිටුවට ලැබේ (Response is received):</strong> JavaScript මගින් එම ප්‍රතිචාරය ලබාගෙන, වෙබ් පිටුවේ අවශ්‍ය කොටස පමණක් යාවත්කාලීන (update) කරයි.</li>
+                </ol>
+                <div class="text-center">
+                    <img src="https://i.imgur.com/8Q0b15S.png" class="img-fluid" alt="Ajax Flowchart">
+                </div>
+                
+                <hr class="my-4">
+                
+                <h2>මෙම පාඨමාලාවේදී අප ඉගෙන ගන්නේ කුමක්ද?</h2>
+                <p>මෙම පාඨමාලාව අවසානයේ, ඔබට කිසිදු page reload එකකින් තොරව දත්ත ඇතුළත් කිරීමට (insert), ප්‍රදර්ශනය කිරීමට (view), යාවත්කාලීන කිරීමට (update) සහ මැකීමට (delete) හැකි සම්පූර්ණ Live CRUD (Create, Read, Update, Delete) යෙදුමක් නිර්මාණය කිරීමට හැකිවනු ඇත.</p>
+                
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="index.html" class="btn btn-secondary">&laquo; Course Home</a>
+                    <a href="module2.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container mt-4 text-center">
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

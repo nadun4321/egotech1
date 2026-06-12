@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 2: ඉලෙක්ට්‍රොනික විද්‍යාවේ මූලිකාංග</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 2: ඉලෙක්ට්‍රොනික විද්‍යාවේ මූලිකාංග</h1>
+            <p class="lead">Arduino සමඟ වැඩ කිරීමට පෙර, ඉලෙක්ට්‍රොනික පරිපථ (circuits) සම්බන්ධ මූලික සංකල්ප තේරුම් ගැනීම ඉතා වැදගත්. මෙම පාඩමෙන් වෝල්ටීයතාව, ධාරාව, ප්‍රතිරෝධය සහ breadboard එකක් භාවිතා කරන ආකාරය ගැන ඉගෙන ගනිමු.</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module2Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. විදුලිය තේරුම් ගැනීම: වෝල්ටීයතාව (Voltage), ධාරාව (Current), ප්‍රතිරෝධය (Resistance)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module2Accordion">
+                        <div class="accordion-body">
+                           සරලව කිවහොත්, මේවා ජල නල පද්ධතියකට සමාන කළ හැකියි.
+                            <ul>
+                                <li><strong>වෝල්ටීයතාව (Voltage - V):</strong> මෙය ජල පීඩනය වැනිය. විද්‍යුත් ආරෝපණ තල්ලු කරන බලයයි. මෙය Volts (V) වලින් මනිනු ලැබේ. Arduino බෝඩ් එක සාමාන්‍යයෙන් 5V මත ක්‍රියා කරයි.</li>
+                                <li><strong>ධාරාව (Current - I):</strong> මෙය නලයක් හරහා ගලා යන ජල ප්‍රවාහය වැනිය. විද්‍යුත් ආරෝපණ ගලායාමයි. මෙය Amperes (A) වලින් මනිනු ලැබේ.</li>
+                                <li><strong>ප්‍රතිරෝධය (Resistance - R):</strong> මෙය නලයේ පටු වීමක් වැනිය. ධාරාව ගලායාමට දක්වන බාධාවයි. මෙය Ohms ($\Omega$) වලින් මනිනු ලැබේ.</li>
+                            </ul>
+                            මෙම තුන අතර සම්බන්ධය <strong>ඕම්ගේ නියමය (Ohm's Law)</strong> මගින් පෙන්වයි: $V = I \times R$.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Breadboards සහ Jumper Wires භාවිතය</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module2Accordion">
+                        <div class="accordion-body">
+                            Breadboard යනු ඉලෙක්ට්‍රොනික උපාංග පාස්සන්නේ (soldering) නැතිව තාවකාලිකව සම්බන්ධ කර පරිපථ සෑදීමට භාවිතා කරන පුවරුවකි. 
+                            <ul>
+                                <li><strong>შიდა සම්බන්ධතා (Internal Connections):</strong> breadboard එකේ ඇතුලත තීරු (columns) සහ පේළි (rows) එකිනෙකට සම්බන්ධ කර ඇත. සාමාන්‍යයෙන් මැද ඇති තීරු සිරස්වද, දෙපස ඇති power rails තිරස්වද සම්බන්ධ වේ.</li>
+                                <li><strong>Jumper Wires:</strong> breadboard එකේ ඇති උපාංග සහ Arduino බෝඩ් එක අතර සම්බන්ධතා ඇති කිරීමට jumper wires භාවිතා කරයි.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. ප්‍රතිරෝධක (Resistors), LED සහ Push Buttons හැඳින්වීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module2Accordion">
+                        <div class="accordion-body">
+                            මේවා Arduino ව්‍යාපෘති වලදී බහුලවම භාවිතා වන මූලික උපාංග වේ.
+                            <ul>
+                                <li><strong>LED (Light Emitting Diode):</strong> විදුලිය සැපයූ විට ආලෝකය විහිදුවන උපාංගයකි. ഇതിന് දිග කකුල (Anode, +) සහ කොට කකුල (Cathode, -) ලෙස අග්‍ර දෙකක් ඇත. அதிகப்படியான ධාරාවෙන් ආරක්ෂා කිරීමට ሁልጊዜ ප්‍රතිරෝධකයක් (resistor) සමඟ සම්බන්ධ කළ යුතුය.</li>
+                                <li><strong>ප්‍රතිරෝධක (Resistor):</strong> පරිපථයක ධාරාව සීමා කිරීමට භාවිතා කරයි. එහි අගය වර්ණ කේත (color codes) මගින් හඳුනාගත හැක.</li>
+                                <li><strong>Push Button:</strong> පරිපථයක් සම්පූර්ණ කිරීමට හෝ බිඳ දැමීමට (close/open a circuit) භාවිතා කරන සරල ස්විචයකි.</li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>4. බල සැපයුමේ මූලික කරුණු (USB, Batteries, Adapters)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module2Accordion">
+                        <div class="accordion-body">
+                           Arduino බෝඩ් එකට සහ පරිපථයට බලය සැපයීමට ක්‍රම කිහිපයක් ඇත.
+                            <ul>
+                                <li><strong>USB Cable:</strong> පරිගණකයට සම්බන්ධ කළ විට, කේත upload කිරීමට මෙන්ම 5V බල සැපයුමක් ලබා දීමටද මෙය භාවිතා කළ හැක.</li>
+                                <li><strong>Battery:</strong> 9V බැටරියක් වැනි බාහිර බල සැපයුමක් Arduino බෝඩ් එකේ barrel jack එකට සම්බන්ධ කළ හැක.</li>
+                                <li><strong>AC Adapter:</strong> බිත්ති සොකට් එකකින් බලය ලබාගැනීමට 7-12V AC-to-DC ඇඩැප්ටරයක් භාවිතා කළ හැක.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                            <strong>5. ආරක්ෂිත පූර්වාරක්ෂාවන් (Safety Precautions) ⚡</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#module2Accordion">
+                        <div class="accordion-body">
+                            ඉලෙක්ට්‍රොනික උපාංග සමඟ වැඩ කිරීමේදී ආරක්ෂාව ඉතා වැදගත් වේ.
+                            <ul>
+                                <li>Arduino භාවිතා කරන වෝල්ටීයතාව (5V) අඩු නිසා විදුලි සැර වැදීමේ අවධානමක් නැති තරම්ය.</li>
+                                <li>උපාංග වැරදියට සම්බන්ධ කිරීමෙන් (e.g., + සහ - මාරු කිරීම) ඒවාට හානි සිදුවිය හැක. පරිපථයට බලය සැපයීමට පෙර සම්බන්ධතා දෙපාරක් පරීක්ෂා කරන්න.</li>
+                                <li>LED වැනි උපාංග නිසි ප්‍රතිරෝධකයක් නොමැතිව සම්බන්ධ නොකරන්න. එසේ කළහොත් ඒවා පිලිස්සී යා හැක.</li>
+                                <li>පරිපථයේ වෙනස්කම් සිදු කිරීමට පෙර සෑම විටම බල සැපයුම විසන්ධි කරන්න.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="module1.html" class="btn btn-secondary">&larr; පෙර පාඩම: Arduino හැඳින්වීම</a>
+             <a href="module3.html" class="btn btn-primary">ඊළඟ පාඩම: Programming මුල් පියවර &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

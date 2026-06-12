@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සත්ත්ව පාලනය (Livestock Management) - Part 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        .section-title {
+            color: #0d6efd;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #0d6efd;
+            margin: 10px auto 0;
+        }
+        .card-header-custom {
+            background-color: #0d6efd;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .table-responsive {
+            margin-top: 1rem;
+        }
+        .sub-header {
+            color: #0a58ca;
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">සත්ත්ව පාලනය: කළමනාකරණය සහ සෞඛ්‍ය</h1>
+            <p class="lead">මෙය "සත්ත්ව පාලනය" පිළිබඳ සවිස්තරාත්මක සටහනේ දෙවන සහ අවසාන කොටසයි. මෙහිදී ගව සහ කුකුළු පාලන කළමනාකරණය සහ රෝග පාලනය පිළිබඳව ගැඹුරින් සාකච්ඡා කෙරේ.</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section id="cattle-management">
+            <h2 class="section-title">8.4 ගව පාලනය (Cattle Management)</h2>
+
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.4.1 ගවයන් ඇති කිරීමේ ක්‍රම</div>
+                <div class="card-body">
+                    <h5 class="sub-header">නිදැලි ක්‍රමය (Free Range System)</h5>
+                    <p>මෙම ක්‍රමය ශ්‍රී ලංකාවේ වියළි කලාපීය ප්‍රදේශවල බහුලව දැකිය හැක. දිවා කාලයේ සතුන් නිදැල්ලේ උලාකමින් පෝෂණ අවශ්‍යතා සපුරා ගනියි. රාත්‍රී කාලයේදී ගවයන් එළිමහනේ ගාල් කර තැබීම හෝ ගස්වල ගැට ගැසීම සිදු කරයි. නිවාස සැපයීමක් සිදු නොවන අතර රාත්‍රී කාලයේ ආහාර හෝ ජලය සැපයීමක්ද සිදු නොකරයි. </p>
+                    
+                    <h5 class="sub-header">අඩ සියුම් ක්‍රමය (Semi-Intensive System)</h5>
+                    <p>ගවයින් දිවා කාලයේ එළිමහනේ දිගේලි කර තැබීම හෝ නිදැල්ලේ උලා කෑමට ඉඩ සලස්වයි. රාත්‍රී කාලයේ ලැගීමට ගාලක් භාවිතා කරන අතර, එම අවස්ථාවේදී අමතර ආහාර හා සාන්ද්‍ර ආහාර සපයනු ලැබේ. නිදැලි ක්‍රමයට වඩා කිරි නිෂ්පාදනය වැඩිය. </p>
+
+                    <h5 class="sub-header">සියුම් ක්‍රමය (Intensive System)</h5>
+                    <p>මෙම ක්‍රමයේදී සතුන් පූර්ණ කාලීනව නිවසක් තුළ ඇති කරනු ලබයි. ආහාර, ජලය ඇතුළු සියලු පහසුකම් නිවාස තුළදීම සපයනු ලැබේ. නාගරික හා අර්ධ නාගරික ප්‍රදේශවලට යෝග්‍ය වන අතර, වැඩි නිෂ්පාදනයක් ලබා දෙන දෙනුන් ඇති කිරීමට සුදුසුය. </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.4.2 ගව නිවාස (Housing for Cattle)</div>
+                <div class="card-body">
+                    <h5 class="sub-header">නිවාස සැපයීමේ පරමාර්ථ</h5>
+                    <ul>
+                        <li>අව්ව, වැස්ස, සුළං වැනි අහිතකර කාලගුණික තත්ත්ව වලින් ආරක්ෂා කර ගැනීම. </li>
+                        <li>රෝග වලින් ආරක්ෂා කර ගැනීම. </li>
+                        <li>සොර සතුරු උවදුරු වලින් ආරක්ෂා කර ගැනීම. </li>
+                        <li>පිරිසිදු කිරි නිෂ්පාදනයක් ලබා ගැනීම. </li>
+                    </ul>
+                    <h5 class="sub-header">නිවාස වර්ග</h5>
+                    <p>සියුම් ක්‍රමයේදී නිවාස ආකාර දෙකකි: 1. සතුන් බැඳ තබන නිවාස (Tie-up housing) සහ 2. නිදහස් ක්‍රමය (Loose barn system). </p>
+                    <ul>
+                        <li><b>සතුන් බැඳ තබන නිවාස:</b> තනි පේළි ක්‍රමය (කුඩා ගොවිපොළ සඳහා) සහ දෙපේළි ක්‍රමය ලෙස පවතී. දෙපේළි ක්‍රමය, හිසට හිස (ආහාර වේදිකාව මැදින්) සහ වලිගයට වලිගය (ඇවිදින වේදිකාව මැදින්) ලෙස ආකාර දෙකකි. </li>
+                        <li><b>නිදහස් ක්‍රමය:</b> මෙම නිවාසවල සතුන් නිදැල්ලේ සිටින අතර, දෙපසින් වැතිරී සිටීමට ස්ථාන ඇත. </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.4.3 ගව දෙනුන් පාලනය</div>
+                <div class="card-body">
+                    <h5 class="sub-header">නෑම්බියන් පාලනය සහ මද චක්‍රය</h5>
+                    <p>යුරෝපීය වර්ග මාස 8-12 දීත්, ඉන්දියානු වර්ග මාස 20-25 දීත් ලිංගික පරිණතියට පත්වේ. නෑම්බියන් පරිණත ශරීර බරින් 60-65% වූ පසු මද ලක්ෂණ (පට්ටි ලකුණු) පෙන්වූ විගස ගැබ් ගැන්වීමට යොමු කරයි. දින 21කට වරක් චක්‍රානුකූලව සිදුවන මෙම ක්‍රියාවලිය මද චක්‍රයයි. </p>
+                    <h6>මද ලක්ෂණ (පට්ටි ලකුණු)</h6>
+                    <ul>
+                        <li>නොසන්සුන් බව, නිතර කෑ ගැසීම, ආහාර ගැනීම අඩු කිරීම. </li>
+                        <li>යෝනිය ඉදිමී රතු පැහැ වීම හා පැහැදිලි, උකු ස්‍රාවයක් වැගිරීම. </li>
+                        <li>වෙනත් සතුන්ට තම පිට උඩ නැගීමට ඉඩ දීම. </li>
+                    </ul>
+                    <h5 class="sub-header">ගැබ් දෙනුන් පාලනය සහ ප්‍රසූතිය</h5>
+                    <p>ගව දෙනකගේ ගැබ් කාලය දින 280ක් පමණ වේ. පැටවා ලැබීමට මාස දෙකකට පෙර කිරි දෙවීම නතර කළ යුතුය (වියළි කාලය). ප්‍රසූතියට පැය 24කට පෙර වලිගය දෙපස බන්ධනි බුරුල් වීම වැනි ලක්ෂණ පෙන්වයි. පැටවා ඉපදී පැය භාගයක් ඇතුළත මුල්කිරි (කොලෙස්ට්‍රම්) ලබා දීම අත්‍යවශ්‍ය වේ. </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="poultry-management">
+            <h2 class="section-title">8.5 කුකුළු පාලනය</h2>
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.5.1 කුකුළන් ඇති කිරීමේ ක්‍රම</div>
+                <div class="card-body">
+                    <h5 class="sub-header">නිදැලි ක්‍රමය (Free Range System)</h5>
+                    <p>සතුන් නිදැල්ලේ ඇති කරන අතර රාත්‍රී කාලයේ පමණක් ලැගුම් ස්ථානයක් සපයයි. මූලික වියදම අඩු අතර ආහාර සඳහා මුදල් වැය නොවේ. නමුත් බිත්තර නිෂ්පාදනය අඩු අතර, විලෝපික හානි වැඩිය. </p>
+                    
+                    <h5 class="sub-header">සියුම් ක්‍රමය (Intensive System)</h5>
+                    <p>සතුන් නිවාස තුළම ඇති කරන අතර, සියලු පහසුකම් සපයනු ලැබේ. ඒකීය භූමියක වැඩි සතුන් සංඛ්‍යාවක් ඇති කළ හැක. దీనిට ප්‍රධාන ආකාර තුනකි:</p>
+                    <ul>
+                        <li><b>ඝන ආස්තරණ ක්‍රමය (Deep Litter System):</b> ශ්‍රී ලංකාවේ බහුලව යොදා ගැනේ. නිවසේ බිමට දහයියා වැනි අතුරණුවක් යොදා ඒ මත කුකුළන් ඇති කරයි. </li>
+                        <li><b>තට්ටු ක්‍රමය (Slat System):</b> සතුන් කම්බි දැල් හෝ ලී රීප්ප යෙදූ තට්ටුවක් මත ඇති කරයි. </li>
+                        <li><b>කූඩු ක්‍රමය (Cage System):</b> සතුන් කූඩු තුළ ඇති කරන අතර, කුඩා ඉඩක විශාල සතුන් ප්‍රමාණයක් ඇති කළ හැක. පාලනය පහසු අතර වැඩි බිත්තර ප්‍රමාණයක් ලබාගත හැක. </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.5.3 බිත්තර සඳහා කිකිළියන් පාලනය</div>
+                <div class="card-body">
+                    <h5 class="sub-header">පැටව් අවධිය (සති 0-8) සහ බෲඩරය</h5>
+                    <p>දිනක් වයසේ පැටවුන් පරිසර උෂ්ණත්වයට හුරු වන තුරු බෲඩරයක් තුළ රැකබලා ගනී. පළමු සතියේ උෂ්ණත්වය 33°C-35°C විය යුතු අතර, ක්‍රමයෙන් අඩු කරයි. ප්‍රශස්ත උෂ්ණත්වයේදී පැටවුන් බෲඩරය පුරා ඒකාකාරව පැතිරී සිටී. </p>
+
+                    <h5 class="sub-header">වර්ධක අවධිය (සති 8-18)</h5>
+                    <p>මෙම අවධියේදී ආහාර සීමා කිරීම සහ ආලෝක පැය ගණන අඩු කිරීම සිදු කරයි. සති 10-12 දී හොට කැපීම (Beak Trimming) සිදු කරන්නේ ඇන කොටා ගැනීම සහ ආහාර අපතේ යාම අඩු කිරීමටයි. </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-header card-header-custom">8.5.4 මස් සඳහා කුකුළන් (බ්‍රොයිලර්) පාලනය</div>
+                <div class="card-body">
+                    <p>බ්‍රොයිලර් යනු දින 42ක් වැනි කෙටි කාලයකදී උපරිම වර්ධනයක් ලබා ගන්නා මස් සඳහා ඇති කරන දෙමුහුන් දර්ශ වේ. </p>
+                    <p><b>පාලනය:</b> දින 1 සිට 21 දක්වා බ්‍රොයිලර් ආරම්භක සලාකය ද, දින 21 සිට 42 දක්වා බ්‍රොයිලර් අවසාන සලාකය ද ලබා දේ. වර්ධනය උපරිම කිරීම සඳහා රිසි පරිදි (Ad libitum) ආහාර ලබා දෙන අතර, රාත්‍රී කාලයේද ආලෝකය සපයයි. </p>
+                    <h6>බ්‍රොයිලර් එන්නත් වැඩසටහන</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead><tr><th>වයස</th><th>එන්නත</th><th>රෝගය</th><th>ලබාදිය යුතු ආකාරය</th></tr></thead>
+                            <tbody>
+                                <tr><td>දින 07</td><td>B1 පළමු එන්නත</td><td>රැනිකට්</td><td>ඇස් බිංදු</td></tr>
+                                <tr><td>දින 12</td><td>ගම්බෝරෝ 1</td><td>ගම්බෝරෝ</td><td>බොන වතුර සමඟ</td></tr>
+                                <tr><td>දින 19</td><td>ගම්බෝරෝ 2</td><td>ගම්බෝරෝ</td><td>බොන වතුර සමඟ</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="animal-health">
+            <h2 class="section-title">8.6 ගව සහ කුකුළු රෝග පාලනය</h2>
+            <div class="card shadow-sm">
+                 <div class="card-header card-header-custom">ප්‍රධාන ගව රෝග</div>
+                 <div class="card-body">
+                    <h5 class="sub-header">බුරුළු ප්‍රදාහය (Mastitis)</h5>
+                    <p>බැක්ටීරියා මගින් හටගන්නා රෝගයකි. බුරුල්ල ඉදිමීම, රත් පැහැ ගැන්වීම, උණුසුම් වීම සහ කිරිවල වෙනස්කම් (කැටි ගැසීම, වර්ණය වෙනස් වීම) රෝග ලක්ෂණ වේ. ගවගාලේ පිරිසිදුකම සහ නිසි කිරි දෙවීමේ පිළිවෙත් මගින් රෝගය වළක්වා ගත හැක. </p>
+
+                    <h5 class="sub-header">කුර හා මුඛ රෝග (FMD)</h5>
+                    <p>ඉතා ශීඝ්‍රයෙන් පැතිරෙන වෛරස් රෝගයකි. මුඛය, දිව, සහ කුර ආශ්‍රිතව බිබිලි හටගෙන තුවාල ඇතිවීම ප්‍රධාන ලක්ෂණයයි. කිරි නිෂ්පාදනය විශාල ලෙස අඩු වේ. වසරකට වරක් එන්නත් කිරීම එකම වැළැක්වීමේ ක්‍රමයයි. </p>
+                    
+                    <h5 class="sub-header">පරිවෘත්තීය රෝග</h5>
+                    <ul>
+                        <li><b>කිරි උණ (Milk Fever):</b> කැල්සියම් ඌනතාව නිසා ඇති වේ. සතා බිම ඇද වැටීම, බෙල්ල පිටුපසට හරවාගෙන සිටීම සහ ශරීර උෂ්ණත්වය පහළ යාම ලක්ෂණ වේ. </li>
+                        <li><b>බඩ පිපුම (Bloat):</b> ප්‍රෝටීන් බහුල ආහාර (රනිල ශාක) වැඩිපුර ගැනීම නිසා ආමාශය තුළ වායු එක්රැස් වීමෙන් ඇති වේ. උදරය විශාල වීම සහ ශ්වසන අපහසුතා ලක්ෂණ වේ. </li>
+                    </ul>
+                 </div>
+            </div>
+            <div class="card shadow-sm">
+                 <div class="card-header card-header-custom">ප්‍රධාන කුකුළු රෝග</div>
+                 <div class="card-body">
+                    <h5 class="sub-header">රැනිකට් රෝගය (Newcastle Disease)</h5>
+                    <p>වෛරසයකින් බෝවන අතර ප්‍රතිකාර නොමැත. ශ්වසන අපහසුතා, බිත්තර නිෂ්පාදනය අඩුවීම සහ ඉහළ මරණ අනුපාතයක් පෙන්වයි. එන්නත් කිරීම මගින් පාලනය කළ හැක. </p>
+
+                    <h5 class="sub-header">පුල්ලෝරම් රෝගය (Pullorum Disease)</h5>
+                    <p>*Salmonella Pullorum* නම් බැක්ටීරියාව මගින් ඇතිවේ. පැටවුන් අතර මරණ අනුපාතය වැඩිය. සුදු පැහැයට මලපහ කිරීම (White Diarrhea) ප්‍රධාන ලක්ෂණයකි. නිරෝගී මව් සතුන්ගෙන් පැටවුන් ලබාගැනීම වැදගත්ය. </p>
+                    
+                    <h5 class="sub-header">කොක්සිඩියෝසිස් රෝගය (Coccidiosis)</h5>
+                    <p>ප්‍රෝටසෝවාවන් මගින් ඇති කරයි. ලේ මිශ්‍ර පාචනය ප්‍රධාන රෝග ලක්ෂණයයි. කුකුළු නිවාසවල මනා සෞඛ්‍ය තත්ත්වයක් සහ වියළි අතුරණුවක් පවත්වා ගැනීමෙන් රෝගය පාලනය කළ හැක. </p>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center mt-5">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Livestock Management Guide. Information sourced from the provided educational material. This is Part 2 of the note.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 7 of the EgoTECH World Python course. Master string manipulation with powerful methods and f-string formatting. Learn file I/O to read from and write to files using context managers.">
+    <meta name="keywords" content="Python strings, f-strings, string methods, file I/O, open file python, read file, write file, with open, context manager, Module 7">
+    <meta name="author" content="EgoTECH World">
+    <link rel="canonical" href="https://egotechworld.com/courses/programming/module7.html">
+
+    <title>Module 7: Strings & File I/O | EgoTECH World</title>
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .content-section {
+            padding: 2.5rem 0;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures code wraps */
+        }
+        .key-concept {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.3rem;
+        }
+        .next-module-link {
+            transition: transform 0.2s ease-in-out;
+            display: inline-block;
+        }
+        .next-module-link:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTECH World Python Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#capstone">Capstone Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header mb-5">
+            <h1 class="display-5 fw-bold">Module 7: Working with Strings and File I/O</h1>
+            <p class="lead col-lg-8 mx-auto">Real-world programs need to process text and save data. This module dives into two essential skills: manipulating strings like a pro and making your programs read from and write to files.</p>
+        </header>
+
+        <section class="content-section">
+            <h2>1. Advanced String Manipulation</h2>
+            <p>We've used strings since Module 2, but they are far more powerful than we've seen. Python provides a rich set of built-in **methods** to help you process, parse, and format text data with ease. Remember that strings are **immutable**—these methods don't change the original string; they return a new, modified one.</p>
+            
+            <h4>Common and Useful String Methods</h4>
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.upper()</code> / <code>.lower()</code></td>
+                        <td>Converts the string to all uppercase or all lowercase.</td>
+                        <td><code>'Hello'.upper()</code> &rarr; <code>'HELLO'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>.strip()</code></td>
+                        <td>Removes any leading and trailing whitespace.</td>
+                        <td><code>'  some text  '.strip()</code> &rarr; <code>'some text'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>.replace(old, new)</code></td>
+                        <td>Replaces all occurrences of a substring with a new one.</td>
+                        <td><code>'I like cats'.replace('cats', 'dogs')</code> &rarr; <code>'I like dogs'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>.split(delimiter)</code></td>
+                        <td>Splits the string into a list of substrings based on a delimiter.</td>
+                        <td><code>'apple,banana,cherry'.split(',')</code> &rarr; <code>['apple', 'banana', 'cherry']</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>delimiter.join(list)</code></td>
+                        <td>Joins the elements of a list into a single string, separated by the delimiter.</td>
+                        <td><code>'-'.join(['a', 'b', 'c'])</code> &rarr; <code>'a-b-c'</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Modern String Formatting with f-strings</h4>
+            <p>You've seen us use f-strings before, and for good reason. **Formatted string literals**, or **f-strings**, are the modern, clean, and most efficient way to embed expressions inside string literals.</p>
+            <p>To create an f-string, simply prefix the string with the letter `f` or `F`. Then, you can place any valid Python expression inside curly braces `{}` directly in the string, and it will be evaluated and inserted.</p>
+            <div class="code-block">
+                user_name = "Charlie"
+                item_count = 5
+                price_per_item = 10.50
+
+                # Old, clumsy way using concatenation
+                # message_old = "Hello, " + user_name + ". You have " + str(item_count) + " items."
+
+                # The clean, modern f-string way
+                message_new = f"Hello, {user_name}. You have {item_count} items."
+                print(message_new)
+
+                # You can even do calculations inside the braces!
+                total_cost_message = f"Your total cost is ${item_count * price_per_item}."
+                print(total_cost_message)
+            </div>
+            <p class="mt-3">Always prefer f-strings for formatting. They are more readable and faster than other methods.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>2. File I/O: Making Your Data Persistent</h2>
+            <p>When your program finishes, all the data stored in variables is lost. To save data permanently, you need to write it to a **file**. **File I/O** (Input/Output) is the process of reading from and writing to files on your computer's storage.</p>
+            
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The `with` Statement</h4>
+                <p>The standard and safest way to work with files in Python is using the `with` statement. This is known as a **context manager**. It automatically handles opening the file and, more importantly, **closing it** when you're done, even if errors occur. Forgetting to close a file can lead to data corruption or other issues, so always use `with`!</p>
+                <p class="mb-0">The syntax is: `with open('filename.txt', 'mode') as file_variable:`</p>
+            </div>
+
+            <h4>Reading From a File</h4>
+            <p>To read data from a file, you open it in read mode (`'r'`). Let's assume we have a file named `greetings.txt` with the content "Hello from the file!".</p>
+            <div class="code-block">
+                # Reading the entire file at once
+                try:
+                    with open('greetings.txt', 'r') as file:
+                        content = file.read()
+                        print("File content:")
+                        print(content)
+                except FileNotFoundError:
+                    print("The file 'greetings.txt' was not found.")
+            </div>
+            <p class="mt-3">The `try...except` block is good practice to gracefully handle cases where the file doesn't exist.</p>
+
+            <h4>Writing to a File</h4>
+            <p>Writing to files is just as easy, but you must be careful with the mode you choose.</p>
+            <ul>
+                <li><strong>Write Mode (`'w'`)</strong>: Opens a file for writing. If the file already exists, its contents are **erased and overwritten**. If the file doesn't exist, it is created.</li>
+                <li><strong>Append Mode (`'a'`)</strong>: Opens a file for writing. If the file exists, new data is **added to the end**. If the file doesn't exist, it is created.</li>
+            </ul>
+
+            <h4>Example: Writing and Appending</h4>
+            <div class="code-block">
+                # Example 1: Writing to a file (overwrites existing content)
+                with open('notes.txt', 'w') as file:
+                    file.write("This is the first line.\n")
+                    file.write("This will overwrite everything that was there before.\n")
+                
+                print("Wrote to notes.txt")
+
+                # Example 2: Appending to the same file
+                with open('notes.txt', 'a') as file:
+                    file.write("This line is appended to the end.\n")
+
+                print("Appended to notes.txt")
+            </div>
+            <p class="mt-3">After running this code, a file named `notes.txt` will be created (or overwritten) in the same directory as your script. It will contain three lines of text.</p>
+        </section>
+
+        <section class="text-center py-5">
+            <h2>You've Completed Module 7!</h2>
+            <p class="lead">Excellent work! You now have the skills to manipulate text data effectively and to make your programs save and load information from files. This ability to persist data is a massive step towards building real, useful applications.</p>
+            <p>Now that you've mastered the fundamentals, it's time to learn a new way of structuring your code that will prepare you for large-scale projects: Object-Oriented Programming.</p>
+            <a href="module8.html" class="btn btn-success btn-lg mt-3 next-module-link">
+                On to Module 8: Introduction to OOP &rarr;
+            </a>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTECH World. All Rights Reserved. Building your programming future, one module at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

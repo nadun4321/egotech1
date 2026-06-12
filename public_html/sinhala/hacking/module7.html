@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 07: මුරපද ආරක්ෂාව සහ බිඳ දැමීම | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ හත්වන පාඩම. මුරපද ගබඩා කරන ආකාරය (Password Hashing), Brute Force, Dictionary Attacks වැනි මුරපද බිඳ දැමීමේ ක්‍රම සහ ශක්තිමත් මුරපද නිර්මාණය කරන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="password security sinhala, password cracking sinhala, what is password hashing sinhala, brute force attack sinhala, dictionary attack, strong password rules, මුරපද ආරක්ෂාව">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module7.html">
+
+    <meta property="og:title" content="පාඩම 07: මුරපද ආරක්ෂාව සහ බිඳ දැමීම">
+    <meta property="og:description" content="පද්ධතියක ප්‍රධාන දොරටුව වන මුරපදය ආරක්ෂා කරගන්නේ කෙසේද සහ හැකර්වරුන් එය බිඳ දමන්නේ කෙසේද?">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module7.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module7.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .analogy {
+            background-color: #eef7ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .password-rules-card {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 07: මුරපද ආරක්ෂාව සහ බිඳ දැමීම</h1>
+            <p class="lead">ඩිජිටල් ලෝකයේ ඔබගේ අනන්‍යතාවය තහවුරු කරන යතුර. එය කෙතරම් ශක්තිමත්ද?</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">7.1 මුරපද (Passwords) වැදගත් වන්නේ ඇයි?</h3>
+                    <p>මුරපද යනු පරිගණක පද්ධතියකට, වෙබ් අඩවියකට හෝ යෙදුමකට ප්‍රවේශ වීමේදී ඔබගේ අනන්‍යතාවය තහවුරු කරන (Authentication) ප්‍රධානතම ක්‍රමවේදයයි. සරලවම, එය ඔබගේ ඩිජිටල් දොරටුවේ යතුරයි. යම් හෙයකින් හැකර්වරයෙකුට ඔබගේ මුරපදය ලබාගත හැකි වුවහොත්, ඔහුට ඔබගේ ගිණුමට ඇතුළු වී ඔබගේ පෞද්ගලික දත්ත සොරකම් කිරීමට, ඔබ ලෙස පෙනී සිටිමින් අන් අයව රැවටීමට, හෝ මූල්‍ය වංචා සිදු කිරීමට හැකියාව ලැබේ. මේ නිසා මුරපද බිඳ දැමීම හැකර්වරුන්ගේ ප්‍රධාන ඉලක්කයකි.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">7.2 මුරපද ගබඩා කරන ආකාරය: Hashing</h3>
+                    <p>වගකීම් සහගත කිසිදු වෙබ් අඩවියක් හෝ පද්ධතියක් ඔබගේ මුරපදය ඒ ආකාරයෙන්ම (Plain text) ඔවුන්ගේ දත්ත සමුදායේ ගබඩා කරන්නේ නැත. එසේ කළහොත්, එම දත්ත සමුදාය හැකර්වරයෙකුගේ අතට පත් වූ විට, සියලුම පරිශීලකයන්ගේ මුරපද ඔහුට පහසුවෙන් දැකගත හැකිය. </p>
+                    <p>ඒ වෙනුවට, ඔවුන් භාවිතා කරන්නේ <strong>"Hashing"</strong> නම් ක්‍රියාවලියකි. Hashing යනු, ඔබගේ මුරපදය ගෙන, එය ගණිතමය ඇල්ගොරිතමයක් (mathematical algorithm) හරහා යවා, ස්ථාවර දිගකින් යුතු, කියවිය නොහැකි අක්ෂර මාලාවක් (hash) බවට පත් කිරීමයි.</p>
+
+                    <div class="analogy">
+                        <p class="fw-bold">සරල උපමාවක්: ඇඟිලි සලකුණ (Fingerprint)</p>
+                        <p>Hash එකක් හරියට ඇඟිලි සලකුණක් වැනිය.
+                            <br>1. <strong>එය අනන්‍ය වේ (Unique):</strong> 'password123' යන මුරපදයට ලැබෙන hash එක සැමවිටම එකක් වන අතර, 'password124' ට ලැබෙන්නේ සම්පූර්ණයෙන්ම වෙනස් hash එකකි.
+                            <br>2. <strong>එය ආපසු හැරවිය නොහැක (Irreversible):</strong> ඔබට කෙනෙකුගේ ඇඟිල්ලෙන් ඇඟිලි සලකුණක් ලබාගත හැකි නමුත්, ඇඟිලි සලකුණකින් නැවත ඇඟිල්ලක් නිර්මාණය කළ නොහැක. ඒ ආකාරයටම, මුරපදයකින් hash එකක් සෑදිය හැකි නමුත්, hash එකකින් නැවත මුල් මුරපදය ලබා ගැනීම (න්‍යායාත්මකව) කළ නොහැකිය.
+                        </p>
+                    </div>
+
+                    <p class="mt-3">උදාහරණයක් ලෙස, `P@ssword1!` යන මුරපදය SHA-256 නම් Hashing ඇල්ගොරිතමයට ඇතුළත් කළ විට ලැබෙන hash එක මෙසේය:</p>
+                    <div class="code-block">
+                        a2a5113b2e718d76a7458ec9715d5f2a96a1b255d61e479c450c22e4d7729158
+                    </div>
+                    <p class="mt-2">ඔබ login වන විට, ඔබ ඇතුළත් කරන මුරපදය hash කර, දත්ත සමුදායේ ඇති hash එක සමඟ සසඳා බලයි. hash දෙකම සමාන නම්, ඔබට ප්‍රවේශය ලැබේ.</p>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">7.3 මුරපද බිඳ දැමීමේ (Password Cracking) ක්‍රම</h3>
+                    <p>හැකර්වරයෙකුට දත්ත සමුදායේ ඇති මෙම hash ලැයිස්තුව අතට පත් වූ විට, ඔහු කරන්නේ එම hash එකට ගැලපෙන මුල් මුරපදය කුමක්දැයි අනුමාන කිරීමට උත්සාහ කිරීමයි. මේ සඳහා ඔවුන් විවිධ ක්‍රම භාවිතා කරයි.</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">ප්‍රහාරයේ නම</th>
+                                    <th scope="col">ක්‍රියාත්මක වන ආකාරය</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">Brute Force Attack</td>
+                                    <td>හැකි සෑම අක්ෂර සංයෝජනයක්ම (aa, ab, ac, ... aA, aB, ...) එකින් එක යොදා බලමින් නිවැරදි මුරපදය සොයා ගැනීමට උත්සාහ කිරීම. මෙය ඉතා කාලය ගතවන ක්‍රමයකි.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Dictionary Attack</td>
+                                    <td>විශාල වචන ලැයිස්තුවක් (dictionary) ගෙන, එහි ඇති සෑම වචනයක්ම මුරපදය ලෙස යොදා බැලීම. බොහෝ දෙනෙක් සරල වචන මුරපද ලෙස භාවිතා කරන නිසා මෙය සාර්ථක වීමේ ඉඩකඩ වැඩිය.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Rainbow Table Attack</td>
+                                    <td>කලින් ගණනය කර සකස් කරන ලද මුරපද සහ ඒවාට අදාළ hash අඩංගු දැවැන්ත වගු (Rainbow Tables) භාවිතා කර, සොරාගත් hash එකට ගැලපෙන මුරපදය ඉක්මනින් සොයා ගැනීම.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mt-5 mb-4">7.4 ශක්තිමත් මුරපදයක් නිර්මාණය කරන්නේ කෙසේද?</h3>
+                    <p>ඉහත ප්‍රහාර වලින් ආරක්ෂා වීමට ඇති හොඳම ක්‍රමය නම්, හැකර්වරයෙකුට පහසුවෙන් අනුමාන කළ නොහැකි, ශක්තිමත් මුරපදයක් භාවිතා කිරීමයි.</p>
+                    <div class="card p-4 password-rules-card">
+                        <h5 class="card-title">ශක්තිමත් මුරපදයක ලක්ෂණ:</h5>
+                        <ul>
+                            <li>🔐 <strong>දිග (Length):</strong> අවම වශයෙන් <strong>අක්ෂර 12ක්</strong> වත් දිගු විය යුතුය. දිග වැඩි වන තරමට ආරක්ෂාවද වැඩි වේ.</li>
+                            <li>🔄 <strong>සංකීර්ණ බව (Complexity):</strong> ඉංග්‍රීසි ලොකු අකුරු (A-Z), කුඩා අකුරු (a-z), ඉලක්කම් (0-9) සහ විශේෂ අක්ෂර (!, @, #, $, %) යන <strong>සියල්ලේම සංකලනයක්</strong> විය යුතුය.</li>
+                            <li>❓ <strong>අනුමාන කළ නොහැකි බව (Unpredictability):</strong> ඔබගේ නම, උපන් දිනය, දුරකථන අංකය, 'password', '123456' වැනි පහසුවෙන් අනුමාන කළ හැකි දේවල් කිසිවිටෙක භාවිතා නොකරන්න.</li>
+                            <li>☝️ <strong>අනන්‍ය බව (Uniqueness):</strong> සෑම වෙබ් අඩවියකටම හෝ සේවාවකටම <strong>වෙන වෙනම මුරපද</strong> භාවිතා කරන්න. එකම මුරපදය හැමතැනම භාවිතා කිරීමෙන් වළකින්න.</li>
+                        </ul>
+                        <hr>
+                        <p class="fw-bold">හොඳම විසඳුම: මුරපද කළමනාකරුවෙක් (Password Manager)</p>
+                        <p class="mb-0">Bitwarden, 1Password, LastPass වැනි මුරපද කළමනාකරුවෙකු (Password Manager) භාවිතා කිරීමෙන් ඔබට සෑම සේවාවක් සඳහාම ශක්තිමත්, අනන්‍ය මුරපද නිර්මාණය කර, ඒවා සුරක්ෂිතව ගබඩා කර තබා ගත හැකිය. ඔබට මතක තබා ගැනීමට අවශ්‍ය වන්නේ එම මුරපද කළමනාකරුගේ ප්‍රධාන මුරපදය (Master Password) පමණි.</p>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <a href="module6.html" class="btn btn-secondary">&laquo; පාඩම 06 වෙත යන්න</a>
+                        <a href="module8.html" class="btn btn-primary">පාඩම 08 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

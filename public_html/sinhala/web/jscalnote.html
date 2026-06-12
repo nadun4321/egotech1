@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Calculator ක්‍රියාකාරීත්වය | Egotech World</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 4px solid #1d4ed8;
+    }
+    header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    article {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-top: 2rem;
+    }
+    pre {
+      background: #f3f4f6;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .note {
+      background: #fef3c7;
+      border-left: 5px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .bodmas-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    .bodmas-table th, .bodmas-table td {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .bodmas-table th {
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><i class="fa-brands fa-js-square"></i> JavaScript Calculator ක්‍රියාකාරීත්වය</h1>
+  <p>JavaScript භාවිතයෙන් කැල්කියුලේටරයක් ගණනය කරන්නේ කෙසේදැයි පියවරෙන් පියවර ඉගෙන ගනිමු.</p>
+</header>
+
+<main class="container">
+  <article>
+    <h2>🔍 Calculator යනු මොනවාද?</h2>
+    <p>
+      Calculator යනු පහසු ලෙස:
+      <ol>
+        <li>පරිශීලකයාගෙන් <strong>ආදාන</strong> (input) ගන්නවා</li>
+        <li>ඒ ආදාන <strong>ගබඩා</strong> කරගන්නවා</li>
+        <li>ගණිත නීති අනුව <strong>සම්පිණ්ඩනය</strong> (process) කරනවා</li>
+        <li>අවසාන ප්‍රතිඵලය <strong>ප්‍රදර්ශනය</strong> කරනවා</li>
+      </ol>
+      JavaScript මගින් මේ වැඩසටහන ක්‍රියාත්මක වන්නේ event listeners, variables සහ functions මතයි.
+    </p>
+
+    <h2>1️⃣ පළමු පියවර: ආදාන (Input) ලබාගැනීම</h2>
+    <p>
+      ඔබ <code>5</code> හෝ <code>+</code> වැනි බොත්තමක් ඔබන විට, JavaScript හි <strong>event listener</strong> එකක් එය අල්ලා ගනී.
+    </p>
+<pre>
+button.addEventListener("click", function() {
+    appendToDisplay("5");
+});
+</pre>
+    <p>
+      මෙහිදී <code>appendToDisplay()</code> function එක display හි තියෙන දත්තට “5” එකතු කරයි.
+    </p>
+
+    <h2>2️⃣ දෙවන පියවර: ප්‍රකාශනය (Expression) ගොඩනැගීම</h2>
+    <p>
+      Calculator එකේ screen එකේ අගයන් String එකක් ලෙස එකට ගොඩවෙයි:
+    </p>
+<pre>
+[ආරම්භය]   ""
+Click 5 → "5"
+Click + → "5+"
+Click 3 → "5+3"
+Click * → "5+3*"
+Click 2 → "5+3*2"
+</pre>
+
+    <h2>3️⃣ තෙවන පියවර: BODMAS නීතිය</h2>
+    <p>
+      JavaScript ගණනය කිරීමේදී BODMAS නීතිය (ගුණ/භාග කිරීම පළමුව, එකතු/අඩු කිරීම පසුව) අනුගමනය කරයි.
+    </p>
+    <table class="bodmas-table">
+      <tr><th>අකුර</th><th>අර්ථය</th><th>ප්‍රමුඛතාව</th></tr>
+      <tr><td>B</td><td>Brackets (අගල්)</td><td>ඉහලම</td></tr>
+      <tr><td>O</td><td>Orders (ඇතිරීම්, වර්ගමුල)</td><td>ඉහල</td></tr>
+      <tr><td>D</td><td>Division</td><td>මධ්‍යම</td></tr>
+      <tr><td>M</td><td>Multiplication</td><td>මධ්‍යම</td></tr>
+      <tr><td>A</td><td>Addition</td><td>අඩු</td></tr>
+      <tr><td>S</td><td>Subtraction</td><td>අඩු</td></tr>
+    </table>
+
+    <h2>4️⃣ සිව්වන පියවර: ගණනය කිරීම</h2>
+    <p>
+      සරල calculator එකක, <code>eval()</code> භාවිතා කර String එක actual ගණනයක් ලෙස ක්‍රියාත්මක කරයි.
+    </p>
+<pre>
+let expression = "5+3*2";
+let result = eval(expression); // ප්‍රතිඵලය = 11
+</pre>
+    <p>
+      මෙහිදී 3*2 = 6, එවිට 5+6 = 11.
+    </p>
+
+    <h2>5️⃣ පහවන පියවර: ප්‍රතිඵලය පෙන්වීම</h2>
+    <p>
+      ගණනයෙන් ලැබුණු ප්‍රතිඵලය display හි value ලෙස සකස් කරයි:
+    </p>
+<pre>
+display.value = result;
+</pre>
+
+    <h2>💡 වැරදි ආදාන පාලනය</h2>
+    <p>
+      සත්‍ය calculator එකක් පහත වැරදි වලින් වලක්වා ගත යුතුය:
+      <ul>
+        <li>අඛණ්ඩ operators (උදා: <code>5++3</code>)</li>
+        <li>Operator එකකින් ආරම්භ කිරීම</li>
+        <li>ශූන්‍යෙන් බෙදීම</li>
+        <li>හිස් ආදානය</li>
+      </ul>
+    </p>
+<pre>
+if (expression.includes("/0")) {
+    alert("ශූන්‍යෙන් බෙදිය නොහැක!");
+}
+</pre>
+
+    <div class="note">
+      <h4>⚠️ <code>eval()</code> පිළිබඳ අවවාදය</h4>
+      <p>
+        <code>eval()</code> මගින් ඕනෑම code ක්‍රියාත්මක කළ හැකි බැවින්,  
+        පරිශීලකයාගෙන් ලබන data ආරක්ෂාකාරී ලෙස parse කර ගත යුතුය.
+        Math.js වැනි library එකක් හෝ ඔබේම ගණිත parser එකක් භාවිතා කිරීම ආරක්ෂිතයි.
+      </p>
+    </div>
+
+    <h2>🛠 සත්‍ය කැල්කියුලේටර ක්‍රියාකාරීත්වය</h2>
+    <p>
+      භෞතික කැල්කියුලේටර circuit මගින් binary ගණිතය කරයි.  
+      Programming තුළ අප එය variables, functions සහ logic මගින් simulation කරයි.
+      <br>
+      මූලධර්මය එකමයි: <strong>ආදාන → සම්පිණ්ඩනය → ප්‍රතිදානය</strong>.
+    </p>
+  </article>
+</main>
+
+<footer class="text-center mt-5 mb-3">
+  <small>© 2025 Egotech World — අධ්‍යාපනමය අන්තර්ගතය</small>
+</footer>
+
+</body>
+</html>
+

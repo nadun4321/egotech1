@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 3: Python for AI & Machine Learning | Setup and First Steps</title>
+    <meta name="description" content="A beginner's guide to setting up Python for machine learning. Learn to install Anaconda, use Jupyter Notebooks, and understand essential libraries like NumPy, Pandas, and Matplotlib.">
+    <meta name="keywords" content="Python for machine learning, Anaconda setup, Jupyter Notebook tutorial, NumPy for beginners, Pandas basics, Matplotlib tutorial, Python data science, AI coding">
+    <link rel="canonical" href="https://www.yourwebsite.com/module3.html" /> <meta property="og:title" content="Module 3: Python for AI & Machine Learning | Setup and First Steps" />
+    <meta property="og:description" content="Your hands-on guide to getting started with Python for AI. Set up your environment and write your first lines of code to analyze data." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yourwebsite.com/module3.html" /> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .sidebar .card {
+            position: sticky;
+            top: 80px;
+        }
+        h2, h3 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 80px;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline-code {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .alert-info {
+            border-left: 5px solid #0dcaf0;
+        }
+    </style>
+</head>
+<body>
+
+    
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-robot"></i>
+                AI & ML Course
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Back to All Modules</a>
+        </div>
+    </nav>
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="h6">Module 3</p>
+            <h1 class="display-5 fw-bold">Python for AI/ML: Getting Your Hands Dirty</h1>
+            <p class="lead">From theory to practice. Let's set up your workshop and build something real.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article>
+                    <p class="lead">Welcome to the most practical module yet. The theory and concepts from the last two modules are your map and compass. Now, it's time to get your vehicle ready. In the world of data science and AI, that vehicle is Python. It's the undisputed king due to its simplicity, readability, and, most importantly, its incredible ecosystem of libraries that do the heavy lifting for us.</p>
+                    <p>This module is all about action. We will guide you step-by-step through setting up a professional coding environment, introduce the essential Python basics you'll actually use, and tour the "Big Three" libraries that are the foundation of nearly every machine learning project.</p>
+                    
+                    <section id="setup">
+                        <h2>Setting Up Your Lab: Anaconda and Jupyter Notebook</h2>
+                        <p>Before you can write code, you need a place to write and run it. Manually installing Python and all the necessary data science libraries can be a frustrating experience for beginners. This is where **Anaconda** comes to the rescue.</p>
+                        
+                        <h3>Why Anaconda? Your All-in-One Toolkit 📦</h3>
+                        <p>Think of Anaconda as a master toolkit for data scientists. It's a free, open-source distribution that bundles Python, all the essential AI/ML libraries (like NumPy, Pandas, Matplotlib, Scikit-learn, etc.), and helpful tools into a single, easy installation. It saves you the headache of managing countless packages and dependencies yourself.</p>
+                        <p><strong>To get started:</strong></p>
+                        <ol>
+                            <li>Visit the <a href="https://www.anaconda.com/download" target="_blank">Anaconda Distribution download page</a>.</li>
+                            <li>Download the installer for your operating system (Windows, macOS, or Linux).</li>
+                            <li>Run the installer and follow the on-screen instructions. It's best to stick with the default settings unless you have a specific reason to change them.</li>
+                        </ol>
+
+                        <h3>Jupyter Notebook: Your Interactive Lab 👩‍🔬</h3>
+                        <p>Included with Anaconda is an incredible tool called **Jupyter Notebook**. Forget writing long scripts and running them from a black-and-white terminal. A Jupyter Notebook is an interactive, web-based environment that lets you write and run code in small, manageable blocks called **cells**. You can mix code, text, equations, and visualizations in a single document. This makes it the perfect tool for exploring data, testing ideas, and sharing your results.</p>
+                        
+                        
+                        
+                        <p><strong>To launch a Jupyter Notebook:</strong></p>
+                        <ol>
+                            <li>Open the "Anaconda Navigator" application that was installed.</li>
+                            <li>From the Navigator's home screen, click the "Launch" button under the Jupyter Notebook icon.</li>
+                            <li>This will open a new tab in your web browser, showing a file directory. From here, you can navigate to your project folder and create a new notebook.</li>
+                        </ol>
+                    </section>
+
+                    <section id="python-basics">
+                        <h2>Python Basics for Machine Learning: Just What You Need</h2>
+                        <p>You don't need to be a Python guru to start with machine learning. You just need a solid grasp of the fundamentals. Here are the core concepts you'll use every day.</p>
+                        
+                        <h3>Variables and Data Types</h3>
+                        <p>A variable is a container for storing a value. You can store numbers, text, and other data types.</p>
+<pre><code class="language-python"># A number (integer)
+num_bedrooms = 4
+
+# A number with a decimal (float)
+house_price = 350000.50
+
+# Text (string)
+address = "123 Python Lane"
+
+# A list of numbers
+prices = [250000, 270000, 310000]
+
+print(f"The house at {address} has {num_bedrooms} bedrooms.")</code></pre>
+
+                        <h3>Loops: Repeating Actions</h3>
+                        <p>Loops are essential for performing repetitive tasks, like processing every item in a list or every row in a dataset.</p>
+<pre><code class="language-python"># A list of house prices
+prices = [250000, 270000, 310000, 500000]
+
+# Let's increase each price by $10,000 for a market adjustment
+for price in prices:
+    new_price = price + 10000
+    print(f"The new price is: ${new_price}")</code></pre>
+
+                        <h3>Functions: Creating Reusable Tools</h3>
+                        <p>Functions are blocks of reusable code that perform a specific action. You define it once and can use it over and over. This keeps your code organized and efficient.</p>
+<pre><code class="language-python"># A function to calculate the price per square foot
+def calculate_price_per_sqft(price, sqft):
+    if sqft > 0:
+        return price / sqft
+    else:
+        return 0
+
+# Use the function
+price1 = 300000
+sqft1 = 1500
+pps_1 = calculate_price_per_sqft(price1, sqft1)
+
+print(f"The price per square foot is: ${pps_1:.2f}")</code></pre>
+                    </section>
+
+                    <section id="libraries">
+                        <h2>The Holy Trinity of Data Science Libraries</h2>
+                        <p>While basic Python is great, these three libraries are what make it a data science powerhouse. They are pre-installed with Anaconda, so you just need to `import` them into your notebook.</p>
+                        
+                        <h3>1. NumPy: The Foundation for Numerical Computing</h3>
+                        <p>NumPy (Numerical Python) is the bedrock library for anything involving numbers. Its main feature is the powerful **NumPy array**, which is a more efficient and capable version of a standard Python list. It's the object that our vectors and matrices from Module 2 will actually be stored in. All the major ML libraries are built on top of NumPy.</p>
+<pre><code class="language-python">import numpy as np
+
+# Create a NumPy array from a list
+prices = np.array([250000, 270000, 310000, 500000])
+
+# Perform mathematical operations on the entire array at once
+prices_in_thousands = prices / 1000
+print(prices_in_thousands)  # Output: [250. 270. 310. 500.]
+
+# Calculate statistics easily
+print(f"Average price: ${np.mean(prices):.2f}")
+print(f"Standard deviation: ${np.std(prices):.2f}")</code></pre>
+
+                        <h3>2. Pandas: Your Data's Spreadsheet 🐼</h3>
+                        <p>Pandas is the ultimate tool for data manipulation and analysis. It introduces the **DataFrame**, which is essentially a programmable spreadsheet or an SQL table inside Python. It's the primary way you'll load, clean, explore, and prepare your data.</p>
+<pre><code class="language-python">import pandas as pd
+
+# Create a DataFrame from a dictionary
+data = {
+    'Bedrooms': [3, 4, 2, 5],
+    'SquareFootage': [1500, 2100, 1100, 3000],
+    'Price': [300000, 450000, 250000, 650000]
+}
+df = pd.DataFrame(data)
+
+# Display the DataFrame
+print(df)
+
+# Get quick statistics on all numerical columns
+print("\n--- Descriptive Statistics ---")
+print(df.describe())
+
+# Select a single column (a Pandas 'Series')
+prices_column = df['Price']
+print("\n--- Prices Column ---")
+print(prices_column)</code></pre>
+                        
+                        <h3>3. Matplotlib: The Premier Visualizer</h3>
+                        <p>Matplotlib is the most widely used library for creating plots and charts in Python. A picture is worth a thousand words, especially in data analysis. Matplotlib allows you to visualize your data to find patterns, spot outliers, and communicate your findings effectively.</p>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+# Using the DataFrame from the Pandas example
+plt.figure(figsize=(8, 6))  # Set the figure size
+plt.scatter(df['SquareFootage'], df['Price']) # Create a scatter plot
+plt.title('House Price vs. Square Footage')
+plt.xlabel('Square Footage')
+plt.ylabel('Price ($)')
+plt.grid(True)
+plt.show() # Display the plot</code></pre>
+                    </section>
+
+                    <section id="first-exercise">
+                        <h2>First Coding Exercise: Load and Visualize a Dataset</h2>
+                        <p>Let's put it all together. The best way to learn is by doing. For this exercise, we'll use a famous built-in dataset about California housing prices. Your goal is to load it, inspect it, and create a visualization.</p>
+                        <p>Create a new Jupyter Notebook and type the following code into the cells.</p>
+                        
+                        <h4>Step 1: Import Libraries</h4>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_california_housing</code></pre>
+                        
+                        <h4>Step 2: Load the Dataset</h4>
+<pre><code class="language-python"># scikit-learn has some built-in datasets for practice
+housing = fetch_california_housing()
+
+# Convert it into a Pandas DataFrame for easier use
+df = pd.DataFrame(housing.data, columns=housing.feature_names)
+df['MedHouseVal'] = housing.target # Add the target variable (median house value)</code></pre>
+
+                        <h4>Step 3: Inspect the Data</h4>
+<pre><code class="language-python"># Look at the first 5 rows of the data
+print("--- First 5 Rows ---")
+print(df.head())
+
+# Get a summary of the dataset
+print("\n--- Data Info ---")
+df.info()</code></pre>
+                        
+                        <h4>Step 4: Visualize the Data</h4>
+<pre><code class="language-python"># Let's see the relationship between median income and house value
+plt.figure(figsize=(10, 7))
+plt.scatter(df['MedInc'], df['MedHouseVal'], alpha=0.2) # alpha makes points transparent
+plt.title('Median House Value vs. Median Income in California')
+plt.xlabel('Median Income (in tens of thousands)')
+plt.ylabel('Median House Value (in hundreds of thousands)')
+plt.grid(True)
+plt.show()</code></pre>
+                    </section>
+                    
+                    <hr class="my-5">
+                    <div class="alert alert-success">
+                        <h4>You're a Coder Now! 🚀</h4>
+                        <p>Congratulations! You have successfully set up a professional data science environment, written Python code, and used the most important libraries to load, inspect, and visualize a real dataset. You've taken the biggest step from being a spectator to being a practitioner.</p>
+                        <p class="mb-0">In the next module, we'll dive deeper into the world of Pandas and Matplotlib. You'll learn the crucial techniques for cleaning and preparing your data—the most important and time-consuming part of any real-world machine learning project.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol"></i> Table of Contents
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><a href="#setup">Setup: Anaconda & Jupyter</a></li>
+                                <li><a href="#python-basics">Python Basics for ML</a></li>
+                                <li><a href="#libraries">The Core Data Libraries</a></li>
+                                <li><a href="#first-exercise">First Coding Exercise</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-key-fill"></i> Key Tools
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>Anaconda:</strong> Your all-in-one Python distribution.</li>
+                                <li><strong>Jupyter Notebook:</strong> Your interactive coding lab.</li>
+                                <li><strong>NumPy:</strong> For efficient numerical arrays and math.</li>
+                                <li><strong>Pandas:</strong> For data manipulation with DataFrames.</li>
+                                <li><strong>Matplotlib:</strong> For creating plots and visualizations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 AI & Machine Learning Course. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

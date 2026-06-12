@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: කන්ජි හැඳින්වීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+            background-color: #ffffff;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        .container {
+             max-width: 960px;
+        }
+        .module-header {
+            color: #d9534f;
+            border-bottom: 3px solid #d9534f;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+        h2 {
+            color: #0056b3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #5bc0de;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .kanji-char { 
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            font-size: 4em; 
+            color: #c9302c; 
+            font-weight: bold;
+        }
+        .japanese { 
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            font-size: 1.3em; 
+            color: #c9302c; 
+        }
+        .romaji { 
+            color: #0275d8; 
+            font-style: italic;
+        }
+        .sinhala { 
+            color: #5cb85c; 
+            font-weight: bold;
+        }
+        .table th, .table td { 
+            vertical-align: middle;
+            text-align: center;
+        }
+        .table th {
+            background-color: #f8f9fa;
+        }
+        .highlight-box {
+            background-color: #eef7ff;
+            border: 1px solid #cce5ff;
+            border-left: 5px solid #007bff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body><nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <h1 class="mb-4 module-header text-center">Module 7: කන්ජි හැඳින්වීම (Introduction to Kanji)</h1>
+        <p class="lead text-center">ඔබ ජපන් භාෂාවේ ලිවීමේ ක්‍රම දෙකක් වන හිරගනා සහ කතකනා සාර්ථකව ඉගෙන ගත්තා. දැන්, තුන්වන සහ ඉතාම වැදගත් ක්‍රමය වන කන්ජි (漢字) ලෝකයට පිවිසීමට කාලයයි. කන්ජි මුලදී බිය උපදවන සුළු බවක් පෙනුනත්, ඒවා ජපන් භාෂාවට ගැඹුර සහ කාර්යක්ෂමතාව ලබා දෙන අලංකාර සංකේත පද්ධතියකි. අපි මේවා සරලව තේරුම් ගනිමු.</p>
+
+        <h2>1. කන්ජි යනු කුමක්ද? (What are Kanji?)</h2>
+        <p>කන්ජි යනු චීනයෙන් ලබාගත් සංකේතාත්මක අක්ෂර (logographic characters) වේ. හිරගනා මෙන් ශබ්දයක් පමණක් නියෝජනය කරනවා වෙනුවට, සෑම කන්ජි අක්ෂරයකටම <strong>අර්ථයක්</strong> ඇත. උදාහරණයක් ලෙස, <span class="japanese">木</span> යන කන්ජි අක්ෂරය 'ගස' යන අදහස නියෝජනය කරයි.</p>
+        <p><strong>කන්ජි භාවිතා කරන්නේ ඇයි?</strong></p>
+        <ul>
+            <li><strong>කියවීම පහසු කරයි:</strong> කන්ජි භාවිතය නිසා වාක්‍යයක වචන වෙන් කර හඳුනාගැනීම පහසු වේ. හිරගනා පමණක් භාවිතා කළහොත්, වාක්‍යය කියවීමට අපහසු විය හැක.</li>
+            <li><strong>අර්ථය පැහැදිලි කරයි:</strong> ජපන් භාෂාවේ එකම ශබ්දය ඇති නමුත් වෙනස් අර්ථ ඇති වචන (homophones) රාශියක් ඇත. කන්ජි මගින් නිවැරදි අර්ථය පැහැදිලිවම පෙන්වයි.</li>
+            <li><strong>කාර්යක්ෂමතාව:</strong> එක කන්ජි අක්ෂරයකින් සම්පූර්ණ වචනයක් හෝ අදහසක් ප්‍රකාශ කළ හැකි නිසා, ලිවීම වේගවත් සහ ඉඩකඩ ඉතිරි වේ.</li>
+        </ul>
+        <div class="highlight-box">
+            <p><strong>හිරගනා පමණි:</strong> <span class="japanese">わたしはかわでさかなをみます。</span></p>
+            <p><strong>කන්ජි සමඟ:</strong> <span class="japanese">私は川で魚を見ます。</span> (<span class="romaji">Watashi wa kawa de sakana o mimasu.</span> - මම ගඟේ මාළු දකිනවා.)</p>
+            <p>දෙවන වාක්‍යය කියවීමට සහ තේරුම් ගැනීමට කොතරම් පහසුදැයි බලන්න!</p>
+        </div>
+
+        <h2>2. On'yomi සහ Kun'yomi: ද්විත්ව උච්චාරණ</h2>
+        <p>බොහෝ කන්ජි අක්ෂර වලට උච්චාරණ ක්‍රම දෙකක් ඇත. මෙය මුලදී ව්‍යාකූල බවක් පෙනුනත්, ඒවා භාවිතා වන අවස්ථා තේරුම් ගත් විට පහසු වේ.</p>
+        <ul>
+            <li><strong>Kun'yomi (訓読み) - ජපන් උච්චාරණය:</strong> මෙය කන්ජි අක්ෂරයේ අර්ථයට අදාළ මුල් ජපන් වචනයයි. සාමාන්‍යයෙන් කන්ජි අක්ෂරය තනිවම හෝ හිරගනා සමඟ යෙදෙන විට මෙම උච්චාරණය භාවිතා වේ. (උදා: <span class="japanese">水 (mizu)</span> - වතුර)</li>
+            <li><strong>On'yomi (音読み) - චීන උච්චාරණය:</strong> මෙය කන්ජි අක්ෂරය චීනයෙන් ලබාගන්නා විට ඊට සමානව යොදාගත් චීන උච්චාරණයයි. සාමාන්‍යයෙන් කන්ජි අක්ෂර දෙකක් හෝ වැඩි ගණනක් එකට යෙදී සංයුක්ත වචන (compound words) සෑදෙන විට මෙම උච්චාරණය භාවිතා වේ. (උදා: <span class="japanese">水曜日 (<strong>sui</strong>youbi)</span> - බදාදා)</li>
+        </ul>
+
+        <h2>3. අඳින පිළිවෙළ (Stroke Order) - ස්වර්ණමය නීතිය</h2>
+        <p>කන්ජි අක්ෂරයක් ලිවීමේදී නිශ්චිත අඳින පිළිවෙළක් (stroke order) අනුගමනය කිරීම ඉතා වැදගත් වේ. නිවැරදි පිළිවෙළට ලිවීමෙන් අක්ෂරය සමබරව, පිළිවෙලට සහ පහසුවෙන් හඳුනාගත හැකි ලෙස ලිවිය හැක. මූලික නීති කිහිපයක් මෙසේය:</p>
+        <ol>
+            <li><strong>ඉහළ සිට පහළට (Top to bottom)</strong></li>
+            <li><strong>වමේ සිට දකුණට (Left to right)</strong></li>
+            <li><strong>තිරස් ඉරි සිරස් ඉරි වලට පෙර (Horizontal before vertical)</strong></li>
+            <li><strong>පිටත කොටස ඇතුළත කොටසට පෙර (Outside before inside)</strong></li>
+            <li><strong>කොටුව අවසානයේ වසන්න (Close the box at the end)</strong></li>
+        </ol>
+
+        <h2>4. ඔබේ පළමු කන්ජි! (Your First Kanji)</h2>
+        <p>අපි දැන් මූලික සහ බහුලව භාවිතා වන කන්ජි කිහිපයක් ඉගෙන ගනිමු.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Kanji</th>
+                        <th>තේරුම</th>
+                        <th>Kun'yomi (ජපන්)</th>
+                        <th>On'yomi (චීන)</th>
+                        <th>උදාහරණ වචන</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="kanji-char">一</span></td><td>එක</td><td>hito(tsu)</td><td>ICHI</td><td><span class="japanese">一年 (ichinen)</span> - වසරක්</td></tr>
+                    <tr><td><span class="kanji-char">二</span></td><td>දෙක</td><td>futa(tsu)</td><td>NI</td><td><span class="japanese">二月 (nigatsu)</span> - පෙබරවාරි</td></tr>
+                    <tr><td><span class="kanji-char">三</span></td><td>තුන</td><td>mi(ttsu)</td><td>SAN</td><td><span class="japanese">三日 (mikka)</span> - දින තුනක් / 3 වෙනිදා</td></tr>
+                    <tr><td><span class="kanji-char">日</span></td><td>ඉර, දවස</td><td>hi, -bi, -ka</td><td>NICHI, JITSU</td><td><span class="japanese">日本 (Nihon)</span> - ජපානය, <span class="japanese">毎日 (mainichi)</span> - සෑම දිනකම</td></tr>
+                    <tr><td><span class="kanji-char">月</span></td><td>සඳ, මාසය</td><td>tsuki</td><td>GETSU, GATSU</td><td><span class="japanese">月曜日 (getsuyoubi)</span> - සඳුදා, <span class="japanese">一月 (ichigatsu)</span> - ජනවාරි</td></tr>
+                    <tr><td><span class="kanji-char">火</span></td><td>ගින්දර</td><td>hi</td><td>KA</td><td><span class="japanese">火曜日 (kayoubi)</span> - අඟහරුවාදා, <span class="japanese">火山 (kazan)</span> - ගිනි කන්ද</td></tr>
+                    <tr><td><span class="kanji-char">水</span></td><td>වතුර</td><td>mizu</td><td>SUI</td><td><span class="japanese">水曜日 (suiyoubi)</span> - බදාදා</td></tr>
+                    <tr><td><span class="kanji-char">木</span></td><td>ගස</td><td>ki</td><td>MOKU</td><td><span class="japanese">木曜日 (mokuyoubi)</span> - බ්‍රහස්පතින්දා</td></tr>
+                    <tr><td><span class="kanji-char">山</span></td><td>කන්ද</td><td>yama</td><td>SAN</td><td><span class="japanese">富士山 (Fujisan)</span> - ෆූජි කන්ද</td></tr>
+                    <tr><td><span class="kanji-char">川</span></td><td>ගඟ</td><td>kawa</td><td>SEN</td><td><span class="japanese">ナイル川 (Nairu-gawa)</span> - නයිල් ගඟ</td></tr>
+                    <tr><td><span class="kanji-char">人</span></td><td>පුද්ගලයා</td><td>hito</td><td>JIN, NIN</td><td><span class="japanese">日本人 (Nihon-jin)</span> - ජපන් ජාතිකයා, <span class="japanese">三人 (san-nin)</span> - තිදෙනෙක්</td></tr>
+                    <tr><td><span class="kanji-char">口</span></td><td>කට</td><td>kuchi</td><td>KOU</td><td><span class="japanese">入口 (iriguchi)</span> - ඇතුල් වන දොරටුව</td></tr>
+                    <tr><td><span class="kanji-char">目</span></td><td>ඇස</td><td>me</td><td>MOKU</td><td><span class="japanese">一つ目 (hitotsume)</span> - පළමුවැන්න</td></tr>
+                    <tr><td><span class="kanji-char">上</span></td><td>ඉහළ</td><td>ue</td><td>JOU</td><td><span class="japanese">机の上 (tsukue no ue)</span> - මේසය මත</td></tr>
+                    <tr><td><span class="kanji-char">下</span></td><td>පහළ</td><td>shita</td><td>KA, GE</td><td><span class="japanese">地下鉄 (chikatetsu)</span> - උමං දුම්රිය</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module6.html" class="btn btn-secondary btn-lg">⬅️ Previous Module</a>
+            <a href="module8.html" class="btn btn-primary btn-lg">Next Module: කියවීම සහ අවබෝධය ➡️</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

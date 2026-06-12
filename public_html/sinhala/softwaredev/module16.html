@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Architecture & Design Patterns | මොඩියුලය 16</title>
+    <meta name="description" content="හොඳින් ලියූ කේතයක් සහ විශිෂ්ට මෘදුකාංගයක් අතර වෙනස ඉගෙන ගන්න. මෘදුකාංග ගෘහ නිර්මාණ ශිල්පය යනු කුමක්ද? Monolithic සහ Microservices අතර වෙනස. MVC, Singleton වැනි සුලභ සැලසුම් රටා (Design Patterns) ඉගෙන ගන්න.">
+    <meta name="keywords" content="software architecture sinhala, design patterns sinhala, monolithic vs microservices, mvc pattern sinhala, singleton pattern, factory pattern, software design principles, ගෘහ නිර්මාණ ශිල්පය, සැලසුම් රටා">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .arch-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .arch-card h4 { font-weight: 600; }
+        .mono-card { border-left: 5px solid #6c757d; }
+        .micro-card { border-left: 5px solid #0d6efd; }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 16: මෘදුකාංග ගෘහ නිර්මාණ ශිල්පය සහ සැලසුම් රටා</h1>
+            <p class="lead mb-0">කල්පවතින, නඩත්තු කිරීමට පහසු සහ පරිමාණය කළ හැකි මෘදුකාංග නිර්මාණය කිරීමේ රහස්.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>කේත ලිවීමෙන් ඔබ්බට සිතීම</h3>
+            <p>
+                මේ වන විට, අපි ක්‍රියාත්මක වන මෘදුකාංගයක් නිර්මාණය කිරීමට අවශ්‍ය තාක්ෂණික කුසලතා රාශියක් ඉගෙන ගෙන ඇත. නමුත්, ක්‍රියාත්මක වන කේතයක් ලිවීම සහ <strong>හොඳ මෘදුකාංගයක්</strong> නිර්මාණය කිරීම අතර විශාල වෙනසක් ඇත. හොඳ මෘදුකාංගයක් යනු නඩත්තු කිරීමට පහසු, කාලයත් සමග වර්ධනය වන අවශ්‍යතා සඳහා පහසුවෙන් වෙනස් කළ හැකි (scalable), සහ අනෙකුත් සංවර්ධකයන්ට තේරුම් ගැනීමට පහසු එකකි.
+            </p>
+            <p>
+                මෙම ගුණාංග ලබා ගැනීමට අපට උපකාරී වන ඉහළ මට්ටමේ සංකල්ප දෙකක් තමයි <strong>ගෘහ නිර්මාණ ශිල්පය (Architecture)</strong> සහ <strong>සැලසුම් රටා (Design Patterns)</strong>. මෙය හරියට නිවසක් තැනීම වැනිය:
+            </p>
+            <ul>
+                <li><strong>ගෘහ නිර්මාණ ශිල්පය:</strong> මෙය නිවසේ සමස්ත සැලැස්මයි. එය තනි මහලක්ද, මහල් නිවාස සංකීර්ණයක්ද, ප්‍රධාන ජල සහ විදුලි පද්ධති යන්නේ කොහෙන්ද වැනි මූලික තීරණ මීට අයත් වේ.</li>
+                <li><strong>සැලසුම් රටා:</strong> මේවා නිවස තුළ ඇති පොදු ගැටළු සඳහා වන ඔප්පු කරන ලද විසඳුම් වේ. උදාහරණයක් ලෙස, ආරක්ෂිත පඩිපෙළක් නිර්මාණය කරන ආකාරය, කාමරයක විදුලි පද්ධතිය සකසන ආකාරය වැනි දේ සඳහා සම්මත "රටා" ඇත.</li>
+            </ul>
+
+            <h3>මෘදුකාංග ගෘහ නිර්මාණ ශිල්පය (Software Architecture)</h3>
+            <p>මෙය මෘදුකාංගයේ ඉහළම මට්ටමේ ව්‍යුහයයි. අපි ප්‍රධාන ගෘහ නිර්මාණ ශිල්පීය රටා දෙකක් සලකා බලමු.</p>
+
+            <div class="arch-card mono-card">
+                <h4>1. ඒකලිතික ගෘහ නිර්මාණ ශිල්පය (Monolithic Architecture)</h4>
+                <p>සම්ප්‍රදායික ක්‍රමයයි. මෙහිදී, යෙදුමේ සියලුම කොටස් (Frontend, Backend, Database logic) එකම, විශාල ඒකකයක් ලෙස නිර්මාණය කර, එකට deploy කරනු ලැබේ.
+                <br><strong>උපමාව:</strong> සෑම දෙයක්ම (ඇඳුම්, ඉලෙක්ට්‍රොනික උපකරණ, ආහාර) එකම වහලක් යට ඇති විශාල දෙපාර්තමේන්තු ගබඩාවක්.
+                <br><strong>වාසි:</strong> ආරම්භ කිරීමට සහ deploy කිරීමට පහසුය.
+                <br><strong>අවාසි:</strong> යෙදුම විශාල වන විට, කුඩා වෙනසක් කිරීම පවා සංකීර්ණ වේ. එක කොටසක ඇතිවන දෝෂයක්, සම්පූර්ණ යෙදුමම බිඳ වැටීමට හේතු විය හැක.
+                </p>
+            </div>
+
+            <div class="arch-card micro-card">
+                <h4>2. ක්ෂුද්‍ර සේවා ගෘහ නිර්මාණ ශිල්පය (Microservices Architecture)</h4>
+                <p>නූතන ක්‍රමයයි. මෙහිදී, විශාල යෙදුම, කුඩා, ස්වාධීන සේවාවන් (services) කිහිපයකට කඩනු ලැබේ. සෑම සේවාවක්ම නිශ්චිත ව්‍යාපාරික කාර්යයක් සඳහා වගකිව යුතුය (උදා: User Service, Payment Service). මෙම සේවා API හරහා එකිනෙක සන්නිවේදනය කරයි.
+                <br><strong>උපමාව:</strong> විවිධ වෙළඳසැල් (services) ඇති විශාල සාප්පු සංකීර්ණයක්. එක් වෙළඳසැලක් අලුත්වැඩියා කරන විට, අනෙක් ඒවාට බලපෑමක් නැත.
+                <br><strong>වාසි:</strong> නම්‍යශීලී වේ. එක් සේවාවක් වෙනස් කිරීමට හෝ update කිරීමට පහසුය. එක් සේවාවක් බිඳ වැටුනද, අනෙක් සේවා දිගටම ක්‍රියාත්මක වේ.
+                <br><strong>අවාසි:</strong> කළමනාකරණයට සහ deploy කිරීමට වඩා සංකීර්ණ වේ.
+                </p>
+            </div>
+
+            <h3>සැලසුම් රටා (Design Patterns)</h3>
+            <p>මේවා ක්‍රමලේඛනයේදී නිතර හමුවන පොදු ගැටළු සඳහා වන, නැවත නැවත භාවිතා කළ හැකි, ඔප්පු කරන ලද විසඳුම් වේ. ඒවා නිශ්චිත කේතයක් නොව, ගැටළුවක් විසඳිය යුතු ආකාරය පිළිබඳ මාර්ගෝපදේශයකි.</p>
+            <ul>
+                <li><strong>MVC (Model-View-Controller) Pattern:</strong> යෙදුමේ දත්ත (Model), පරිශීලකයා දකින දේ (View), සහ පරිශීලක ආදාන හසුරුවන තර්කනය (Controller) එකිනෙකින් වෙන් කර තැබීමේ රටාවකි. මෙය ආපනශාලාවක මුළුතැන්ගෙය (Model), කෑම මේසය (View), සහ වේටර්වරයා (Controller) වැනිය.</li>
+                <li><strong>Singleton Pattern:</strong> යම් පන්තියකින් (class) නිර්මාණය කළ හැක්කේ එකම එක වස්තුවක් (object) පමණක් බවට සහතික වන රටාවකි. (උදා: දත්ත සමුදා සම්බන්ධතාවය - Database Connection).</li>
+                <li><strong>Factory Pattern:</strong> කුමන වර්ගයේ වස්තුවක් නිර්මාණය කළ යුතුද යන්න තීරණය කිරීමේ සංකීර්ණ තර්කනය, එම වස්තුව භාවිතා කරන කේතයෙන් වෙන් කර තබන රටාවකි.</li>
+            </ul>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                ගෘහ නිර්මාණ ශිල්පය සහ සැලසුම් රටා අවබෝධ කර ගැනීම, ඔබව හුදෙක් කේත ලියන්නෙකුගේ සිට, ශක්තිමත්, කල්පවතින සහ අලංකාර විසඳුම් නිර්මාණය කරන මෘදුකාංග ඉංජිනේරුවෙකු බවට පත් කරයි. එය "වැඩ කරන කේතය" සහ "හොඳින් නිර්මාණය කළ කේතය" අතර ඇති වෙනසයි.
+            </p>
+            <p>
+                දැන් අපි හොඳින් ව්‍යුහගත කළ මෘදුකාංගයක් නිර්මාණය කර ඇති නිසා, ඊළඟට අප මුහුණ දෙන අභියෝගය වන්නේ, මෙම මෘදුකාංගය සංවර්ධකයාගේ පරිගණකයේ සිට, පරිශීලකයන්ට භාවිතා කළ හැකි නිෂ්පාදන පරිසරය (production environment) දක්වා වේගවත්ව, ස්වයංක්‍රීයව සහ විශ්වාසනීයව ගෙන යන්නේ කෙසේද යන්නයි. එම ක්‍රියාවලිය, එනම් සංවර්ධනය (Development) සහ මෙහෙයුම් (Operations) අතර පාලම තනන <strong>"DevOps සහ CI/CD ක්‍රියාවලිය"</strong> පිළිබඳව අපි ඊළඟ මොඩියුලයෙන් ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

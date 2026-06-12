@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Validator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="A free and secure online tool to validate credit card numbers using the Luhn algorithm. Instantly check if a credit card number is potentially valid. No data is stored.">
+    <meta name="keywords" content="credit card validator, luhn algorithm checker, validate cc number, credit card check, online tool, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/credit-card-validator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/credit-card-validator.html">
+    <meta property="og:title" content="Credit Card Validator | EgoTECH">
+    <meta property="og:description" content="A free and secure online tool to validate credit card numbers using the Luhn algorithm.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/credit-card-validator.html">
+    <meta property="twitter:title" content="Credit Card Validator | EgoTECH">
+    <meta property="twitter:description" content="A free and secure online tool to validate credit card numbers using the Luhn algorithm.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💳</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        #cc-number-input {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .card-icon {
+            font-size: 2rem;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        .card-icon.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-xxl-9">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-dark mb-2">Credit Card Validator</h1>
+                    <p class="text-muted fs-5">Check if a credit card number is valid using the Luhn algorithm.</p>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5">
+                    <div class="mb-3">
+                        <label for="cc-number-input" class="form-label fw-semibold">Enter Credit Card Number:</label>
+                        <div class="input-group">
+                            <input type="text" id="cc-number-input" class="form-control form-control-lg text-center" placeholder="•••• •••• •••• ••••" inputmode="numeric">
+                            <span class="input-group-text d-none d-sm-flex gap-2">
+                                <i id="visa-icon" class="bi bi-credit-card-2-front card-icon"></i>
+                                <i id="mastercard-icon" class="bi bi-credit-card-2-front-fill card-icon"></i>
+                                <i id="amex-icon" class="bi bi-credit-card-fill card-icon"></i>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mb-3">
+                        <button id="validate-btn" class="btn btn-primary btn-lg">Validate</button>
+                    </div>
+
+                    <div id="result-alert" class="alert d-none" role="alert"></div>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5 mt-5">
+                    <div class="card-body text-muted">
+                        <h2 class="text-dark fw-bold mb-3">What is the Luhn Algorithm?</h2>
+                        <p>The Luhn algorithm (also known as the "modulus 10" or "mod 10" algorithm) is a simple checksum formula used to validate a variety of identification numbers, such as credit card numbers, IMEI numbers, and more. Its purpose is to provide a quick check against accidental errors, like typos, during data entry.</p>
+                        <h4 class="text-dark fw-semibold mt-4">How it Works:</h4>
+                        <ol>
+                            <li><strong>Double Every Second Digit:</strong> Starting from the second-to-last digit and moving left, double the value of every second digit.</li>
+                            <li><strong>Sum the Digits:</strong> If doubling a digit results in a two-digit number, add those two digits together to get a single-digit number (e.g., 14 becomes 1 + 4 = 5).</li>
+                            <li><strong>Add All Digits:</strong> Sum all the digits of the new number sequence (including the digits you didn't double).</li>
+                            <li><strong>Check for Modulo 10:</strong> If the total sum is perfectly divisible by 10 (i.e., the total modulo 10 is 0), the number is considered valid according to the Luhn algorithm.</li>
+                        </ol>
+                        <p class="mt-3"><strong>Important:</strong> This tool only checks if a number conforms to the Luhn algorithm. It does <strong>not</strong> verify if the card is active, has funds, or is a real, issued credit card. It is for validation and testing purposes only.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const ccInput = document.getElementById('cc-number-input');
+        const validateBtn = document.getElementById('validate-btn');
+        const resultAlert = document.getElementById('result-alert');
+        const cardIcons = {
+            visa: document.getElementById('visa-icon'),
+            mastercard: document.getElementById('mastercard-icon'),
+            amex: document.getElementById('amex-icon')
+        };
+        
+        // --- Event Listeners ---
+        validateBtn.addEventListener('click', handleValidation);
+        ccInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleValidation();
+        });
+        ccInput.addEventListener('input', detectCardType);
+
+        function handleValidation() {
+            const ccNumber = ccInput.value.replace(/\s+/g, '');
+            
+            if (!/^\d+$/.test(ccNumber)) {
+                showResult(false, 'Please enter only numbers.');
+                return;
+            }
+
+            if (isValidLuhn(ccNumber)) {
+                showResult(true, `<strong>Valid!</strong> The card number passes the Luhn algorithm check.`);
+            } else {
+                showResult(false, `<strong>Invalid.</strong> The card number fails the Luhn algorithm check.`);
+            }
+        }
+        
+        function detectCardType() {
+            const ccNumber = ccInput.value.replace(/\s+/g, '');
+            Object.values(cardIcons).forEach(icon => icon.classList.remove('active'));
+
+            if (/^4/.test(ccNumber)) {
+                cardIcons.visa.classList.add('active');
+            } else if (/^5[1-5]/.test(ccNumber)) {
+                cardIcons.mastercard.classList.add('active');
+            } else if (/^3[47]/.test(ccNumber)) {
+                cardIcons.amex.classList.add('active');
+            }
+        }
+
+        function showResult(isValid, message) {
+            resultAlert.classList.remove('d-none', 'alert-success', 'alert-danger');
+            if (isValid) {
+                resultAlert.classList.add('alert-success');
+            } else {
+                resultAlert.classList.add('alert-danger');
+            }
+            resultAlert.innerHTML = message;
+        }
+
+        // --- Luhn Algorithm Logic ---
+        function isValidLuhn(cc) {
+            let sum = 0;
+            let shouldDouble = false;
+            // Iterate backwards through the string
+            for (let i = cc.length - 1; i >= 0; i--) {
+                let digit = parseInt(cc.charAt(i));
+
+                if (shouldDouble) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit = (digit % 10) + 1;
+                    }
+                }
+                
+                sum += digit;
+                shouldDouble = !shouldDouble;
+            }
+            return (sum % 10) === 0;
+        }
+    </script>
+</body>
+</html>

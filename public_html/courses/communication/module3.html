@@ -1,0 +1,40 @@
+<article class="blog-post">
+    <img src="http://googleusercontent.com/image_collection/image_retrieval/42419326732898517_0" class="img-fluid rounded mb-4" alt="A developer focused on writing clear and concise documentation on a laptop.">
+    
+    <h2 class="blog-post-title mb-3">Your Writing is a Gift to Your Future Self</h2>
+    <p>Good technical writing isn't about being a novelist; it's about clarity, conciseness, and empathy. The primary audience for your documentation, commits, and pull requests is often a future developer (which might be you!) who needs to understand your code quickly.</p>
+
+    <h2 class="mt-4">The Anatomy of a Perfect Commit Message</h2>
+    <p>A commit message should explain the "why," not the "what." The code shows what you did. The message explains why you did it.</p>
+    
+    <div class="card bg-light mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Good Commit Message Structure</h5>
+            <p class="card-text">
+                <span class="fw-bold">Subject Line (imperative, <50 chars):</span> `Fix: Prevent user logout on page refresh`<br>
+                <br>
+                <span class="fw-bold">Body (optional, explains the 'why' and 'how'):</span><br>
+                `The previous implementation did not persist the session token in local storage, causing the user state to reset on every refresh.`<br>
+                <br>
+                `This change moves the token to `localStorage` and hydrates the user state from there on initial app load. This resolves issue #241.`
+            </p>
+        </div>
+    </div>
+
+    <h2 class="mt-4">Writing Effective Pull Requests (PRs)</h2>
+    <p>The goal of a PR description is to make the reviewer's job as easy as possible.</p>
+    <ul>
+        <li><strong>Provide Context:</strong> Link to the ticket or issue. Briefly explain the problem you are solving.</li>
+        <li><strong>Explain Your Solution:</strong> Describe your approach. Why did you choose this solution over others?</li>
+        <li><strong>Include a "How to Test":</strong> Provide step-by-step instructions for the reviewer to verify your changes.</li>
+        <li><strong>Use Visuals:</strong> A screenshot or GIF of the UI change is worth a thousand words.</li>
+    </ul>
+
+    <h2 class="mt-4">Documentation: Write for the Newcomer</h2>
+    <p>When writing documentation (e.g., in a README), assume the reader knows nothing about the project. Cover the essentials:</p>
+    <ul>
+        <li>What does this project do? (A one-sentence summary)</li>
+        <li>How do I get it set up and running? (Step-by-step installation guide)</li>
+        <li>How do I use it? (A simple "Hello World" example)</li>
+    </ul>
+</article>

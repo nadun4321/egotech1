@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 10 වන සහ අවසාන කොටස. මෙතෙක් ඉගෙන ගත් සියලු දේ භාවිතයෙන් සම්පූර්ණ Command-Line Student Roster System එකක් මුල සිට නිර්මාණය කරමු.">
+    <meta name="keywords" content="C++ Final Project Sinhala, C++ Student Roster, C++ project, learn C++, ego-techworld">
+    <title>Module 10: Final Project (Student Roster) - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .code-output {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .explanation-block {
+            background-color: #eef7ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 10 – Final Project</h1>
+            <p class="mb-0">අවසාන ව්‍යාපෘතිය: සරල ශිෂ්‍ය ලේඛනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction -->
+            <section>
+                <h2 class="mb-3">සුබ පැතුම්! ඔබ අවසානයට පැමිණ ඇත!</h2>
+                <p>මෙම පාඨමාලාව පුරාවට ඔබ ලබාගත් දැනුම ප්‍රායෝගිකව යොදා ගැනීමට කාලයයි. අපි දැන් සරල නමුත් ඉතා ප්‍රයෝජනවත් Command-Line (Terminal) එකේ ක්‍රියාත්මක වන Student Roster (ශිෂ්‍ය ලේඛනය) එකක් මුල සිටම, පියවරෙන් පියවර ගොඩනගමු.</p>
+                <div class="alert alert-success">
+                    <strong>මෙම ව්‍යාපෘතියෙන් ඔබ භාවිතා කරන සංකල්ප:</strong>
+                    <ul>
+                        <li>OOP (Classes and Objects): `Student` object නිර්මාණය කිරීමට.</li>
+                        <li>Vectors: `Student` objects ගබඩා කිරීමට.</li>
+                        <li>Functions: කේතය සංවිධානය කිරීමට.</li>
+                        <li>Loops: ශිෂ්‍ය ලැයිස්තුව පෙන්වීමට සහ මෙනුව ක්‍රියාත්මක කිරීමට.</li>
+                        <li>Control Flow (If/Else): පරිශීලකයාගේ තේරීම් කළමනාකරණය කිරීමට.</li>
+                        <li>User Input (`cin`): පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට.</li>
+                        <li>Headers (`.h` files): Class definitions වෙන් කිරීමට.</li>
+                    </ul>
+                </div>
+            </section>
+            <hr class="my-5">
+
+            <!-- Project Setup -->
+            <section>
+                 <h2 class="text-center mb-4">ව්‍යාපෘතිය සකසා ගැනීම (Project Setup)</h2>
+                 <div class="explanation-block">
+                    <h4>පූර්ව-අවශ්‍යතා (Prerequisites)</h4>
+                    <p>මෙම ව්‍යාපෘතිය ආරම්භ කිරීමට පෙර, ඔබ Module 1 හි සඳහන් කළ පරිදි, ඔබගේ පරිගණකයේ <strong>MinGW C++ Compiler</strong> සහ <strong>Visual Studio Code</strong> (C/C++ extension සමඟ) ස්ථාපනය කර ඇති බවට වග බලා ගන්න.</p>
+                 </div>
+                 
+                 <h4 class="mt-4">පියවර 1: ව්‍යාපෘති ෆෝල්ඩරය සහ ගොනු සෑදීම</h4>
+                 <ol>
+                    <li>ඔබගේ පරිගණකයේ කැමති තැනක <code>cpp-roster-app</code> වැනි නමකින් නව ෆෝල්ඩරයක් සාදන්න.</li>
+                    <li>VS Code විවෘත කර, එම ෆෝල්ඩරය Open කරන්න (File > Open Folder...).</li>
+                    <li>VS Code තුළ, පහත සඳහන් ගොනු ව්‍යුහය සාදා ගන්න. (Explorer හි New File අයිකනය භාවිත කරන්න).</li>
+                 </ol>
+                 <pre><code class="language-plaintext">cpp-roster-app/
+├── Student.h
+└── main.cpp
+</code></pre>
+                 <div class="alert alert-warning"><strong>වැදගත්:</strong> මෙම <code>Student.h</code> සහ <code>main.cpp</code> යන ගොනු දෙකම එකම ෆෝල්ඩරය තුළ තිබිය යුතුය.</div>
+            </section>
+            
+            <hr class="my-5">
+            
+            <!-- App UI Preview -->
+            <section>
+                 <h2 class="text-center mb-4">අපේ යෙදුම ක්‍රියාත්මක වන ආකාරය (App Preview)</h2>
+                 <p>මෙම වැඩසටහන ක්‍රියාත්මක කළ විට, Terminal එකේ මෙවැනි මෙනුවක් දිස්වනු ඇත:</p>
+                 <div class="code-output">
+                    Student Roster Menu:<br>
+                    1. Add a new student<br>
+                    2. View all students<br>
+                    3. Exit<br>
+                    Enter your choice: 
+                 </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- Code Explanation -->
+            <section>
+                <h2 class="text-center mb-4">ව්‍යාපෘතියේ කේතය පියවරෙන් පියවර</h2>
+
+                <!-- Student.h -->
+                <h3 class="mb-3">පියවර 2: `Student.h` (Header File)</h3>
+                <div class="explanation-block">
+                    <p>C++ හි හොඳම පිළිවෙතක් (best practice) වන්නේ class definitions, header files (`.h` or `.hpp`) වල තැබීමයි. මෙම ගොනුවේ, `Student` class එකේ සැලසුම (blueprint) අඩංගු වේ. එනම්, එහි attributes (ගුණාංග) සහ member functions (ශ්‍රිත) මොනවාද යන්න මෙහි define කරයි.</p>
+                </div>
+                <pre><code class="language-cpp">// File: Student.h
+
+// '#pragma once' is a preprocessor directive that ensures this file is only included once during compilation.
+// This prevents errors if multiple files include the same header.
+#pragma once 
+
+// We need the 'string' type, so we include its library.
+#include &lt;string&gt;
+
+class Student {
+// 'private' members can only be accessed by other member functions inside this class.
+// This is a key concept of Encapsulation, protecting our data.
+private:
+    std::string name;
+    int grade;
+
+// 'public' members can be accessed from anywhere outside the class.
+public:
+    // This is the Constructor. It's a special function that runs when we create a new Student object.
+    // It's used to initialize the object's attributes.
+    Student(std::string studentName, int studentGrade) {
+        name = studentName;
+        grade = studentGrade;
+    }
+
+    // This is a "Getter" method. It allows controlled, read-only access to the private 'name' attribute.
+    std::string getName() {
+        return name;
+    }
+
+    // Another "Getter" method for the private 'grade' attribute.
+    int getGrade() {
+        return grade;
+    }
+};
+</code></pre>
+
+                <!-- main.cpp -->
+                <h3 class="mt-5 mb-3">පියවර 3: `main.cpp` (Source File)</h3>
+                <div class="explanation-block">
+                    <p>මෙය අපගේ යෙදුමේ ප්‍රධාන කොටසයි (main logic). මෙනුව පෙන්වීම, පරිශීලක දත්ත ලබා ගැනීම, සහ අනෙකුත් සියලුම ක්‍රියාකාරකම් මෙහි අඩංගු වේ. <code>#include "Student.h"</code> මගින්, අපි පෙර පියවරේදී සෑදූ `Student` class එකේ සැලසුම මෙම ගොනුවට සම්බන්ධ කරගනී.</p>
+                </div>
+                <pre><code class="language-cpp">// File: main.cpp
+
+// Include necessary standard libraries
+#include &lt;iostream&gt; // For input/output (cin, cout)
+#include &lt;vector&gt;   // For using the dynamic array 'vector'
+#include &lt;string&gt;   // For using the 'string' type
+
+// Include our custom Student class definition from the header file.
+// We use "" instead of <> for our own header files.
+#include "Student.h" 
+
+// A function to display the menu options to the user.
+void displayMenu() {
+    std::cout << "\nStudent Roster Menu:" << std::endl;
+    std::cout << "1. Add a new student" << std::endl;
+    std::cout << "2. View all students" << std::endl;
+    std::cout << "3. Exit" << std::endl;
+    std::cout << "Enter your choice: ";
+}
+
+int main() {
+    // A vector is a dynamic array that can grow in size.
+    // We create a vector to hold all of our Student objects.
+    std::vector&lt;Student&gt; students; 
+    int choice;
+
+    // This 'while(true)' loop will run forever until we explicitly 'break' out of it.
+    while (true) {
+        displayMenu();
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::string name;
+            int grade;
+            
+            std::cout << "Enter student name: ";
+            // This part is tricky. When we read 'choice' with `std::cin >> choice;`, 
+            // the newline character (\n) is left in the input buffer. 
+            // `std::cin.ignore()` clears it, so `getline` can correctly read the full name.
+            std::cin.ignore(); 
+            std::getline(std::cin, name); // `getline` reads a full line of text, including spaces.
+
+            std::cout << "Enter student grade: ";
+            std::cin >> grade;
+
+            // Create a new Student object and add it to the end of our vector.
+            students.push_back(Student(name, grade));
+            std::cout << "Student added successfully!" << std::endl;
+
+        } else if (choice == 2) {
+            std::cout << "\n--- Student Roster ---" << std::endl;
+            // Check if the vector is empty before trying to display students.
+            if (students.empty()) {
+                std::cout << "No students in the roster." << std::endl;
+            } else {
+                // Use a range-based for loop to iterate through each Student object in the vector.
+                // We use '&' to pass by reference, which is more efficient.
+                for (Student &s : students) {
+                    std::cout << "Name: " << s.getName() << ", Grade: " << s.getGrade() << std::endl;
+                }
+            }
+        } else if (choice == 3) {
+            std::cout << "Exiting program. Goodbye!" << std::endl;
+            break; // This keyword exits the 'while' loop and ends the program.
+        } else {
+            std::cout << "Invalid choice. Please try again." << std::endl;
+        }
+    }
+
+    return 0; // Indicates the program finished successfully.
+}
+</code></pre>
+
+                <h3 class="mt-5 mb-3">පියවර 4: ව්‍යාපෘතිය Compile කර ක්‍රියාත්මක කිරීම</h3>
+                <ol>
+                    <li>ඔබගේ VS Code Terminal එක විවෘත කර, ඔබ ගොනු සුරැකූ ෆෝල්ඩරය තුළ සිටින බවට වග බලා ගන්න.</li>
+                    <li>පහත විධානය ක්‍රියාත්මක කර, ගොනු දෙකම compile කරන්න.</li>
+                </ol>
+                <pre><code class="language-bash">g++ main.cpp -o roster</code></pre>
+                 <div class="explanation-block">
+                    <p>මෙම විධානය මගින්: <code>g++</code> (compiler එක) <code>main.cpp</code> ගොනුව කියවයි. <code>main.cpp</code> ගොනුව <code>Student.h</code> එක include කරන නිසා, compiler එක එය ද ස්වයංක්‍රීයව සොයාගෙන compile කරයි. <code>-o roster</code> මගින්, ප්‍රතිඵලයක් ලෙස ලැබෙන ක්‍රියාත්මක කළ හැකි ගොනුවට (executable file) <code>roster</code> යන නම ලබා දේ.</p>
+                 </div>
+                 <ol start="3">
+                    <li>Compile වීම සාර්ථක නම් (කිසිදු error පණිවිඩයක් නොපෙන්වයි නම්), වැඩසටහන ක්‍රියාත්මක කිරීමට Terminal එකේ <code>./roster</code> (Mac/Linux) හෝ <code>roster.exe</code> (Windows) ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>දැන් ඔබට මෙනුව දිස්වනු ඇත! 1, 2, හෝ 3 ටයිප් කර Enter එබීමෙන් වැඩසටහන භාවිතා කළ හැක.</li>
+                </ol>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module9.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="index.html" class="btn btn-success">පාඨමාලා මුල් පිටුවට →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

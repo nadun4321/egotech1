@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 වන ඒකකය: Machine Learning ප්‍රවේශය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #d63384; /* Pink */
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #d63384;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+        .alert-info {
+            border-left: 5px solid #0dcaf0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">6 වන ඒකකය: Machine Learning ප්‍රවේශය</h1>
+            <p class="lead">අපගේ දත්ත, ස්නායුක ජාලයකට "තේරුම්ගත හැකි" භාෂාවකට පරිවර්තනය කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">6 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">නව චින්තනයක්: අනුක්‍රම (Sequences) ලෙස සිතීම 🧠</h2>
+                <p class="text-justify">
+                    5 වන ඒකකයේදී අපි හැදූ සරල ආකෘති, සියලුම දත්ත දෙස එකවර බැලුවා. නමුත් ස්නායුක ජාල, විශේෂයෙන්ම අපි භාවිතා කිරීමට යන <strong>LSTM (Long Short-Term Memory)</strong> ආකෘතිය, එසේ වැඩ කරන්නේ නැහැ. එය හරියට මිනිස් මොළය වගේ, සිදුවීම්වල <strong>අනුපිළිවෙල (order of events)</strong> ගැන සැලකිලිමත් වෙනවා.
+                </p>
+                <p class="text-justify">
+                    උදාහරණයක් ලෙස, "බල්ලා මිනිහව හැපුවා" සහ "මිනිහා බල්ලව හැපුවා" යන වාක්‍ය දෙකේ වචන ටික එකම වුවත්, ඒවායේ අනුපිළිවෙල වෙනස් නිසා අර්ථය සම්පූර්ණයෙන්ම වෙනස්. LSTM ආකෘතියටත් මේ අනුපිළිවෙල තේරුම් ගැනීමේ විශේෂ හැකියාවක් තිබෙනවා. එම නිසා, අපි අපේ දත්ත, එයට තේරුම් ගත හැකි අනුක්‍රම (sequences) බවට පරිවර්තනය කළ යුතුයි.
+                </p>
+                <p>
+                    මෙම ඒකකයේ අපගේ ඉලක්කය වන්නේ:
+                </p>
+                <ul>
+                    <li><strong>ආදානය (Input - X):</strong> පසුගිය දිනුම් ඇදීම් 10ක ප්‍රතිඵල.</li>
+                    <li><strong>ප්‍රතිදානය (Output - y):</strong> 11 වන දිනුම් ඇදීමේ ප්‍රතිඵලය.</li>
+                </ul>
+                <p>
+                    මේ ආකාරයට දත්ත සකස් කිරීමෙන්, අපි ආකෘතියට උගන්වන්නේ, "මේ වගේ අනුක්‍රමයක් දුටුවිට, ඊළඟට පැමිණීමට වැඩිම ඉඩක් ඇත්තේ මෙවැනි ප්‍රතිඵලයක්" යන්නයි.
+                </p>
+                
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: දත්ත Normalization කිරීම</h2>
+                <p class="text-justify">
+                    ස්නායුක ජාල ගණිතමය ක්‍රියාවලි මත දැඩිව රඳා පවතී. ඒවා වඩාත් කාර්යක්ෂමව සහ ස්ථාවරව ක්‍රියා කරන්නේ, අප ලබා දෙන සියලුම සංඛ්‍යාත්මක දත්ත <strong>0 සහ 1 අතර කුඩා පරාසයකට</strong> පරිවර්තනය කළ විටයි. මෙම ක්‍රියාවලියට <strong>Normalization</strong> යැයි කියනු ලැබේ.
+                </p>
+                <p class="text-justify">
+                    මෙය හරියට විවිධ රටවල මුදල් වර්ග (රුපියල්, ඩොලර්, යෙන්) එකිනෙක සංසන්දනය කිරීමට පෙර, ඒ සියල්ලම පොදු සම්මතයකට (උදා: රත්තරන් වල වටිනාකමට) පරිවර්තනය කරනවා වැනිය. අපගේ ලොතරැයි අංක (උදා: 1 සිට 40 දක්වා) ද, අපි 0 සහ 1 අතර අගයන් බවට පරිවර්තනය කරමු. මේ සඳහා `scikit-learn` library හි `MinMaxScaler` භාවිතා කරමු.
+                </p>
+                <div class="code-block">
+                    <code>
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+import numpy as np
+
+df = pd.read_csv('lottery_data.csv')
+number_cols = ['number_1', 'number_2', 'number_3', 'number_4', 'bonus']
+
+# අපට normalize කිරීමට අවශ්‍ය දත්ත ලබා ගනිමු
+data_to_scale = df[number_cols].values
+
+# Scaler එකක් නිර්මාණය කරමු
+scaler = MinMaxScaler(feature_range=(0, 1))
+
+# දත්ත 0 සහ 1 අතර අගයන් බවට පරිවර්තනය කරමු
+scaled_data = scaler.fit_transform(data_to_scale)
+
+print("මුල් දත්ත (පළමු පේළිය):")
+print(data_to_scale[0])
+print("\\nNormalized දත්ත (පළමු පේළිය):")
+print(scaled_data[0])
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <hr class="my-5">
+                
+                <h2 class="section-title">පියවර 2: පුහුණු කිරීමේ අනුක්‍රම (Training Sequences) සකස් කිරීම</h2>
+                <p class="text-justify">
+                    දැන් අප සතුව 0 සහ 1 අතර අගයන් බවට පත්කළ දත්ත තිබේ. ඊළඟට, අපි මෙම දත්ත වලින් අපගේ ආදාන (X) සහ ප්‍රතිදාන (y) යුගල නිර්මාණය කළ යුතුය. අපි මෙය කරන්නේ "sliding window" (ලිස්සා යන කවුළුවක්) නම් ක්‍රමවේදයක් මගිනි.
+                </p>
+                <p>
+                    මෙය සිතාගන්න:
+                </p>
+                <ul>
+                    <li>අපි මුලින්ම දිනුම් ඇදීම් 1 සිට 10 දක්වා දත්ත "කවුළුව" තුළට ගෙන, එය අපේ පළමු <strong>ආදානය (X1)</strong> ලෙස සලකමු.</li>
+                    <li>එයට අදාළ <strong>ප්‍රතිදානය (y1)</strong> වන්නේ 11 වන දිනුම් ඇදීමේ ප්‍රතිඵලයයි.</li>
+                    <li>ඉන්පසු, අපි "කවුළුව" එක පියවරක් ඉදිරියට ගෙන, දිනුම් ඇදීම් 2 සිට 11 දක්වා දත්ත අපේ දෙවන <strong>ආදානය (X2)</strong> ලෙස සලකමු.</li>
+                    <li>එයට අදාළ <strong>ප්‍රතිදානය (y2)</strong> වන්නේ 12 වන දිනුම් ඇදීමේ ප්‍රතිඵලයයි.</li>
+                </ul>
+                <p>
+                    අප සතුව ඇති සම්පූර්ණ දත්ත කට්ටලය අවසන් වන තුරු අපි මෙම ක්‍රියාවලිය නැවත නැවතත් සිදු කරමු.
+                </p>
+
+                <div class="code-block">
+                    <code>
+# අනුක්‍රමයක දිග (පසුගිය දිනුම් ඇදීම් කීයක් සලකනවාද?)
+SEQUENCE_LENGTH = 10 
+
+X = []
+y = []
+
+for i in range(SEQUENCE_LENGTH, len(scaled_data)):
+    # ආදානය: i ට පෙර ඇති SEQUENCE_LENGTH ගණනක දත්ත
+    X.append(scaled_data[i-SEQUENCE_LENGTH:i])
+    # ප්‍රතිදානය: i හි ඇති දත්ත
+    y.append(scaled_data[i])
+
+# Python lists, NumPy arrays බවට පත් කරමු
+X = np.array(X)
+y = np.array(y)
+
+print("X හි හැඩය (shape):", X.shape)
+print("y හි හැඩය (shape):", y.shape)
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="alert alert-info mt-3">
+                    <strong>`X.shape` එක තේරුම් ගනිමු:</strong><br>
+                    ඔබට ලැබෙන `X.shape` එක (උදා: `(490, 10, 5)`) මෙසේ තේරුම් ගත හැක:
+                    <ul>
+                        <li>`490`: අප සතුව පුහුණු කිරීමේ උදාහරණ (sequences) 490ක් ඇත.</li>
+                        <li>`10`: එක් උදාහරණයක් (sequence එකක්) දිනුම් ඇදීම් 10ක් දිගය.</li>
+                        <li>`5`: එක් දිනුම් ඇදීමක අංක 5ක් (features) ඇත.</li>
+                    </ul>
+                    මෙම 3D ව්‍යුහය, LSTM ආකෘතියට දත්ත ලබා දීම සඳහා පරිපූර්ණව ගැලපේ.
+                </div>
+                
+                <hr class="my-5">
+
+                <h2 class="section-title">අවසාන ප්‍රතිඵලය: AI ආකෘතියට සූදානම් කළ ආහාර 🍲</h2>
+                <p class="text-justify">
+                    සුභ පැතුම්! ඔබ දැන් Machine Learning ව්‍යාපෘතියක ඇති වැදගත්ම සහ අභියෝගාත්මකම පියවරක් සාර්ථකව නිම කර ඇත. අප දැන් සතුව, අපගේ AI ආකෘතියට "ආහාර" ලෙස ලබා දීමට හැකි, පරිපූර්ණව සකස් කළ දත්ත කට්ටල දෙකක් තිබේ:
+                </p>
+                <ul>
+                    <li><strong>X:</strong> අනුක්‍රමික රටා අඩංගු ආදාන දත්ත.</li>
+                    <li><strong>y:</strong> එම එක් එක් රටාවට අදාළ නිවැරදි පිළිතුරු අඩංගු ප්‍රතිදාන දත්ත.</li>
+                </ul>
+                <p class="fw-bold">
+                    දැන් අපේ "අමුද්‍රව්‍ය" සියල්ල සූදානම්. ඊළඟ ඒකකයේදී, අපි මෙම අමුද්‍රව්‍ය භාවිතා කර, මේවායින් ඉගෙන ගත හැකි "මොළයක්", එනම් අපේ LSTM ස්නායුක ජාල ආකෘතිය, Keras භාවිතයෙන් ගොඩනගන ආකාරය ඉගෙන ගනිමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module5.html" class="btn btn-secondary">&laquo; 5 වන ඒකකයට යන්න</a>
+            <a href="module7.html" class="btn btn-primary">7 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

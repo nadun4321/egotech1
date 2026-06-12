@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word Counter - Free Online Character & Sentence Count Tool | EgoTECH</title>
+    <meta name="description" content="Instantly count words, characters, sentences, paragraphs, and estimate reading time with our free online word counter. Perfect for writers, students, and SEO professionals.">
+    <meta name="keywords" content="word counter, character counter, sentence counter, reading time calculator, text analysis tool, seo word count, essay word count, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        #text-input {
+            min-height: 300px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .stat-card {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-left: 5px solid #0d6efd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-4">
+        <h1 class="display-5 fw-bold">Online Word Counter</h1>
+        <p class="lead text-muted">Paste your text below to get a detailed, real-time analysis of your content.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="row g-3 text-center mb-4">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="words" class="stat-value">0</div>
+                        <div class="stat-label">Words</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="characters" class="stat-value">0</div>
+                        <div class="stat-label">Characters</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="sentences" class="stat-value">0</div>
+                        <div class="stat-label">Sentences</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="paragraphs" class="stat-value">0</div>
+                        <div class="stat-label">Paragraphs</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="reading-time" class="stat-value">0s</div>
+                        <div class="stat-label">Reading Time</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="stat-card p-3 rounded">
+                        <div id="speaking-time" class="stat-value">0s</div>
+                        <div class="stat-label">Speaking Time</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <textarea id="text-input" class="form-control" placeholder="Start typing or paste your text here..."></textarea>
+                    <button id="clear-btn" class="btn btn-outline-danger mt-3">Clear Text</button>
+                </div>
+            </div>
+
+            <div class="card mt-4 shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Top Keywords</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Count</th>
+                                    <th>Density</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keyword-table">
+                                <tr><td colspan="3" class="text-center text-muted">Enter text to see keyword density.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">Why Does Word Count Matter?</h2>
+                <p>Word count is more than just a number; it's a critical metric in various fields, from digital marketing to academia. Understanding the length of your text helps you meet specific requirements and optimize your content for your intended audience.</p>
+                
+                <h3 class="h4 mt-4">For SEO & Content Marketing</h3>
+                <p>While there's no "magic number" for word count in SEO, studies often show a correlation between longer, in-depth content and higher search engine rankings. Longer articles (e.g., 1,500+ words) can cover a topic more comprehensively, attract more backlinks, and keep users on your page longer—all positive signals to Google. This tool helps you track your content length and ensure your keyword density is natural, not spammy.</p>
+
+                <h3 class="h4 mt-4">For Academic Writing</h3>
+                <p>Students and researchers frequently face strict word count limits for essays, research papers, and dissertations. Exceeding or falling short of these limits can lead to penalties. A reliable word counter is an essential tool for ensuring your work adheres to these crucial guidelines.</p>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. How is reading time calculated?</p>
+                <p>Reading time is typically estimated based on an average reading speed of 225 words per minute (WPM). This is a standard benchmark for adult reading comprehension.</p>
+
+                <p class="faq-question mt-3">2. How is speaking time calculated?</p>
+                <p>Speaking time is estimated using an average public speaking rate of 180 words per minute (WPM). This is a comfortable pace for presentations and speeches, allowing the audience to follow along easily.</p>
+
+                <p class="faq-question mt-3">3. Does character count include spaces?</p>
+                <p>Yes, our character counter includes all characters, including letters, numbers, symbols, and spaces. This is the standard way character counts are measured for platforms with character limits, like X (formerly Twitter).</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const textInput = document.getElementById('text-input');
+        const clearBtn = document.getElementById('clear-btn');
+        const stats = {
+            words: document.getElementById('words'),
+            characters: document.getElementById('characters'),
+            sentences: document.getElementById('sentences'),
+            paragraphs: document.getElementById('paragraphs'),
+            readingTime: document.getElementById('reading-time'),
+            speakingTime: document.getElementById('speaking-time')
+        };
+        const keywordTableBody = document.getElementById('keyword-table');
+        
+        const stopWords = ["a","able","about","across","after","all","almost","also","am","among","an","and","any","are","as","at","be","because","been","but","by","can","cannot","could","dear","did","do","does","either","else","ever","every","for","from","get","got","had","has","have","he","her","hers","him","his","how","however","i","if","in","into","is","it","its","just","least","let","like","likely","may","me","might","most","must","my","neither","no","nor","not","of","off","often","on","only","or","other","our","own","rather","said","say","says","she","should","since","so","some","than","that","the","their","them","then","there","these","they","this","tis","to","too","twas","us","wants","was","we","were","what","when","where","which","while","who","whom","why","will","with","would","yet","you","your"];
+
+        const formatTime = (timeInMinutes) => {
+            if (timeInMinutes < 1) {
+                return Math.round(timeInMinutes * 60) + 's';
+            }
+            const minutes = Math.floor(timeInMinutes);
+            const seconds = Math.round((timeInMinutes - minutes) * 60);
+            return `${minutes}m ${seconds}s`;
+        };
+
+        const analyzeText = () => {
+            const text = textInput.value;
+
+            const characterCount = text.length;
+            stats.characters.textContent = characterCount.toLocaleString();
+
+            const wordMatches = text.trim().match(/\s+/g);
+            const wordCount = text.trim() === '' ? 0 : (wordMatches ? wordMatches.length + 1 : 1);
+            stats.words.textContent = wordCount.toLocaleString();
+
+            const sentenceMatches = text.match(/[^\.!\?]+[\.!\?]+/g);
+            const sentenceCount = sentenceMatches ? sentenceMatches.length : 0;
+            stats.sentences.textContent = sentenceCount.toLocaleString();
+            
+            const paragraphCount = text.trim() === '' ? 0 : text.split(/\n+/).filter(p => p.trim().length > 0).length;
+            stats.paragraphs.textContent = paragraphCount.toLocaleString();
+
+            const readingTime = wordCount / 225;
+            const speakingTime = wordCount / 180;
+            stats.readingTime.textContent = formatTime(readingTime);
+            stats.speakingTime.textContent = formatTime(speakingTime);
+
+            if (wordCount > 0) {
+                const cleanText = text.toLowerCase().replace(/[^a-z\s']/g, '');
+                const words = cleanText.split(/\s+/).filter(word => word.length > 1 && !stopWords.includes(word));
+                
+                const frequencies = words.reduce((map, word) => {
+                    map[word] = (map[word] || 0) + 1;
+                    return map;
+                }, {});
+
+                const sortedKeywords = Object.entries(frequencies).sort(([,a], [,b]) => b - a).slice(0, 10);
+                
+                keywordTableBody.innerHTML = '';
+                if (sortedKeywords.length > 0) {
+                    sortedKeywords.forEach(([keyword, count]) => {
+                        const density = ((count / wordCount) * 100).toFixed(2);
+                        const row = document.createElement('tr');
+                        row.innerHTML = `<td>${keyword}</td><td>${count}</td><td>${density}%</td>`;
+                        keywordTableBody.appendChild(row);
+                    });
+                } else {
+                    keywordTableBody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No significant keywords found.</td></tr>';
+                }
+            } else {
+                keywordTableBody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Enter text to see keyword density.</td></tr>';
+            }
+        };
+
+        textInput.addEventListener('input', analyzeText);
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            analyzeText();
+        });
+        
+        analyzeText();
+    });
+</script>
+</body>
+</html>

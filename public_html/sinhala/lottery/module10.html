@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 වන ඒකකය: පරිශීලක අතුරු මුහුණතක් තැනීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #6c757d; /* Gray */
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #6c757d;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #5a6268;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #495057;
+        }
+        .terminal-output {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">10 වන ඒකකය: පරිශීලක අතුරු මුහුණතක් තැනීම (User Interface)</h1>
+            <p class="lead">අපේ AI ආකෘතිය, ඕනෑම කෙනෙකුට පහසුවෙන් භාවිතා කළ හැකි සරල වැඩසටහනක් බවට පත් කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">10 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">අපේ AI ආකෘතියට දොරක් 🚪</h2>
+                <p class="text-justify">
+                    මේ දක්වා, අපේ AI ආකෘතිය සහ අනාවැකි ලබා ගැනීමේ ක්‍රියාවලිය පැවතියේ Jupyter Notebook එකක් තුළයි. එය අපට, එනම් නිර්මාණකරුවාට, ඉතා පහසු වුවත්, සාමාන්‍ය පරිශීලකයෙකුට එය භාවිතා කිරීම අපහසුයි. අපේ ව්‍යාපෘතිය සැබවින්ම ප්‍රයෝජනවත් වීමට නම්, කේත ගැන නොදන්නා කෙනෙකුට වුවද අනාවැකියක් ලබා ගත හැකි ක්‍රමයක් අප සෑදිය යුතුයි.
+                </p>
+                <p class="text-justify">
+                    මේ සඳහා අපි **පරිශීලක අතුරු මුහුණතක් (User Interface - UI)** නිර්මාණය කරමු. මෙම ඒකකයේදී, අපි ඉතා සරල නමුත් ප්‍රබල **Command-Line Interface (CLI)** එකක් ගොඩනගමු. CLI එකක් යනු, පරිශීලකයාට text විධාන (commands) මගින් පරිගණකය සමඟ සෘජුවම සන්නිවේදනය කිරීමට ඉඩ සලසන අතුරු මුහුණතකි.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: අවශ්‍ය ගොනු එක තැනකට ගැනීම</h2>
+                <p class="text-justify">
+                    අපේ CLI වැඩසටහන සෑදීමට, අපට මේ දක්වා නිර්මාණය කළ ප්‍රධාන කොටස් තුනක් අවශ්‍ය වේ:
+                </p>
+                <ol>
+                    <li><strong>පුහුණු කළ ආකෘතිය:</strong> `lottery_predictor_model.keras` ලෙස 8 වන ඒකකයේදී අප save කළ ගොනුව.</li>
+                    <li><strong>Scaler Object එක:</strong> දත්ත normalize කිරීමට භාවිතා කළ scaler එක. <strong>වැදගත්:</strong> අලුත් දත්ත normalize කිරීමට, අපි පුහුණු කිරීමේදී භාවිතා කළ **එම scaler එකම** භාවිතා කළ යුතුය.</li>
+                    <li><strong>දත්ත ගොනුව:</strong> අවසන් දිනුම් ඇදීම් 10 ලබා ගැනීමට `lottery_data.csv` ගොනුව.</li>
+                </ol>
+                <p>
+                    අපි මුලින්ම, පුහුණු කිරීමේදී භාවිතා කළ scaler එක ගොනුවක් ලෙස save කරගත යුතුයි. මේ සඳහා අපි `joblib` නම් library එක භාවිතා කරමු. (එය ස්ථාපනය වී නොමැතිනම්, `pip install joblib` මගින් ස්ථාපනය කරගන්න).
+                </p>
+                <div class="code-block">
+                    <code>
+# ඔබගේ පුහුණු කිරීමේ Notebook එකේ, scaler එක fit කළාට පසුව මෙම කේතය යොදන්න.
+import joblib
+
+# scaler එක 'scaler.gz' නමින් ගොනුවකට save කිරීම
+joblib.dump(scaler, 'scaler.gz')
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+
+                <hr class="my-5">
+                
+                <h2 class="section-title">පියවර 2: Command-Line Script එක (`predict.py`)</h2>
+                <p class="text-justify">
+                    දැන්, ඔබගේ ව්‍යාපෘති folder එකේ `predict.py` නමින් අලුත් Python ගොනුවක් සාදා, පහත සම්පූර්ණ කේතය එහි ඇතුළත් කරන්න. මෙම කේතය, අවශ්‍ය ගොනු load කරගෙන, දත්ත සකස් කර, අනාවැකිය ලබා දී, ප්‍රතිඵලය පෙන්වීමේ සම්පූර්ණ ක්‍රියාවලියම සිදු කරයි.
+                </p>
+
+                <div class="code-block">
+                    <code>
+import pandas as pd
+import numpy as np
+import tensorflow as tf
+import joblib
+import warnings
+warnings.filterwarnings('ignore') # අනවශ්‍ය warnings පෙන්වීම නැවැත්වීමට
+
+# --- නියතයන් (Constants) ---
+MODEL_PATH = 'lottery_predictor_model.keras'
+SCALER_PATH = 'scaler.gz'
+DATA_PATH = 'lottery_data.csv'
+SEQUENCE_LENGTH = 10 
+# ඔබගේ දත්ත වලට අදාළව number columns ගණන වෙනස් කරන්න
+NUM_FEATURES = 5 
+number_cols = ['number_1', 'number_2', 'number_3', 'number_4', 'bonus']
+
+def make_prediction():
+    try:
+        print("--- අනාවැකි ලබා ගැනීමේ ක්‍රියාවලිය ආරම්භ විය ---")
+        
+        # 1. ආකෘතිය සහ scaler load කිරීම
+        print(f"'{MODEL_PATH}' වෙතින් ආකෘතිය load කරමින්...")
+        model = tf.keras.models.load_model(MODEL_PATH)
+        print(f"'{SCALER_PATH}' වෙතින් scaler load කරමින්...")
+        scaler = joblib.load(SCALER_PATH)
+
+        # 2. ආදාන දත්ත ලබා ගැනීම
+        print(f"'{DATA_PATH}' වෙතින් දත්ත ලබා ගනිමින්...")
+        df = pd.read_csv(DATA_PATH)
+        
+        if len(df) < SEQUENCE_LENGTH:
+            print(f"Error: දත්ත ගොනුවේ අවම වශයෙන් දිනුම් ඇදීම් {SEQUENCE_LENGTH}ක් වත් තිබිය යුතුය.")
+            return
+
+        last_sequence_df = df.tail(SEQUENCE_LENGTH)
+        
+        # 3. දත්ත සූදානම් කිරීම
+        print("අනාවැකිය සඳහා දත්ත සූදානම් කරමින්...")
+        scaled_input = scaler.transform(last_sequence_df[number_cols])
+        input_for_prediction = np.reshape(scaled_input, (1, SEQUENCE_LENGTH, NUM_FEATURES))
+        
+        # 4. අනාවැකිය ලබා ගැනීම
+        print("AI ආකෘතියෙන් අනාවැකිය ලබා ගනිමින්...")
+        predicted_scaled_output = model.predict(input_for_prediction)
+        
+        # 5. ප්‍රතිඵලය සැබෑ අංක බවට පත් කිරීම
+        predicted_numbers = scaler.inverse_transform(predicted_scaled_output)
+        final_prediction = np.round(predicted_numbers).astype(int)
+        
+        # 6. ප්‍රතිඵලය පෙන්වීම
+        print("\\n" + "="*40)
+        print("        🔮 AI අනාවැකිය 🔮")
+        print("="*40)
+        print(f"ඊළඟ දිනුම් ඇදීම සඳහා විය හැකි අංක:")
+        print(f"➡️  {sorted(final_prediction[0])}")
+        print("="*40)
+        print("\\nසටහන: මෙය අධ්‍යාපනික අරමුණු සඳහා පමණි.")
+        print("ජයග්‍රහණය සහතික නොවේ.")
+
+    except FileNotFoundError as e:
+        print(f"\\nError: ගොනුවක් සොයාගත නොහැක - {e.filename}")
+        print("කරුණාකර `predict.py`, `lottery_predictor_model.keras`, `scaler.gz`, සහ `lottery_data.csv` යන සියලුම ගොනු එකම folder එකක ඇති බවට වග බලා ගන්න.")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
+if __name__ == "__main__":
+    make_prediction()
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <hr class="my-5">
+
+                <h2 class="section-title">Script එක ක්‍රියාත්මක කරන ආකාරය</h2>
+                <p>
+                    දැන්, `predict.py`, `lottery_predictor_model.keras`, `scaler.gz`, සහ `lottery_data.csv` යන ගොනු හතරම එකම folder එකක ඇති බවට වග බලා ගන්න. ඉන්පසු, පහත පියවර අනුගමනය කරන්න:
+                </p>
+                <ol>
+                    <li>ඔබේ පරිගණකයේ <strong>Command Prompt</strong> (Windows) හෝ <strong>Terminal</strong> (macOS/Linux) විවෘත කරන්න.</li>
+                    <li>`cd` විධානය භාවිතා කර, ඔබගේ ව්‍යාපෘති ගොනු ඇති folder එකට යන්න. (උදා: `cd Desktop/Lottery_Project`)</li>
+                    <li>පහත විධානය type කර Enter යතුර ඔබන්න:</li>
+                </ol>
+                <div class="code-block">
+                    <code>python predict.py</code>
+                </div>
+                <p class="mt-3">
+                    සියල්ල නිවැරදිව සිදුවුවහොත්, ඔබට මෙවැනි ප්‍රතිඵලයක් දැකගත හැකි වනු ඇත:
+                </p>
+                <div class="terminal-output">
+                    <pre>
+--- අනාවැකි ලබා ගැනීමේ ක්‍රියාවලිය ආරම්භ විය ---
+'lottery_predictor_model.keras' වෙතින් ආකෘතිය load කරමින්...
+'scaler.gz' වෙතින් scaler load කරමින්...
+'lottery_data.csv' වෙතින් දත්ත ලබා ගනිමින්...
+අනාවැකිය සඳහා දත්ත සූදානම් කරමින්...
+AI ආකෘතියෙන් අනාවැකිය ලබා ගනිමින්...
+
+========================================
+        🔮 AI අනාවැකිය 🔮
+========================================
+ඊළඟ දිනුම් ඇදීම සඳහා විය හැකි අංක:
+➡️  [5, 12, 19, 28, 35]
+========================================
+
+සටහන: මෙය අධ්‍යාපනික අරමුණු සඳහා පමණි.
+ජයග්‍රහණය සහතික නොවේ.
+                    </pre>
+                </div>
+                
+                <p class="fw-bold mt-4">
+                    දැන් ඔබ, ඕනෑම අවස්ථාවක එක විධානයකින් අනාවැකියක් ලබා ගත හැකි, නැවත භාවිතා කළ හැකි වැඩසටහනක් සාර්ථකව නිර්මාණය කර ඇත!
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module9.html" class="btn btn-secondary">&laquo; 9 වන ඒකකයට යන්න</a>
+            <a href="module11.html" class="btn btn-primary">11 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

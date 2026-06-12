@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: රියදුරු ලියාපදිංචි කිරීමේ ක්‍රියාවලිය - Laravel 11 Course</title>
+
+    <meta name="description" content="Build a complete driver registration system in Laravel 11. Learn to handle forms, validate user input, and save data to the database using a controller.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module5.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item"><a href="module4.html">Module 4</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 5</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 5: රියදුරු ලියාපදිංචි කිරීමේ ක්‍රියාවලිය (Driver Registration)</h1>
+            <p class="fs-5 text-muted mt-2">දැන් අපි ප්‍රායෝගික ක්‍රියාකාරකමකට පිවිසෙමු. මෙම මොඩියුලයේදී, රියදුරෙකුට පද්ධතියේ ලියාපදිංචි වීමට අවශ්‍ය සම්පූර්ණ ක්‍රියාවලිය මුල සිට අග දක්වා නිර්මාණය කරමු.</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module5Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 5.1 & 5.2: Registration Form එක පෙන්වීම (Route, Controller, View)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                            <p>පළමුව, රියදුරු ලියාපදිංචි වීමේ form එක පෙන්වීමට අවශ්‍ය Route, Controller function, සහ View file එක සකස් කරමු.</p>
+                            
+                            <h5 class="mt-4">1. Route එක නිර්මාණය කිරීම</h5>
+                            <p><code>routes/web.php</code> ගොනුවට ගොස්, <code>/drivers/create</code> URL එකට පිවිසුණු විට `DriverController` හි `create` function එක ක්‍රියාත්මක වන ලෙස Route එකක් ලියන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>// routes/web.php
+use App\Http\Controllers\DriverController;
+
+Route::get('/drivers/create', [DriverController::class, 'create'])->name('drivers.create');</code></pre>
+
+                            <h5 class="mt-4">2. Controller Function එක ලිවීම</h5>
+                            <p><code>app/Http/Controllers/DriverController.php</code> ගොනුවේ, `create` නමින් function එකක් සාදා, එමගින් `drivers.create` view එක ආපසු යවන්න (return).</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// app/Http/Controllers/DriverController.php
+public function create()
+{
+    return view('drivers.create');
+}</code></pre>
+                            
+                            <h5 class="mt-4">3. View File (Blade Form) එක නිර්මාණය කිරීම</h5>
+                            <p><code>resources/views</code> තුළ `drivers` නමින් ෆෝල්ඩරයක් සාදන්න. එහි `create.blade.php` නමින් file එකක් සාදා, පහත Bootstrap form කේතය ඇතුළත් කරන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>@extends('layouts.app')
+
+@section('title', 'Register as a Driver')
+
+@section('content')
+    &lt;h1&gt;Driver Registration&lt;/h1&gt;
+    &lt;form action="/drivers" method="POST"&gt;
+        @csrf
+        &lt;!-- Name, Phone, National ID, Vehicle Type, Vehicle ID Inputs --&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+@endsection
+</code></pre>
+                            <div class="alert alert-info mt-3">මෙහි <code>@csrf</code> යනු Laravel මගින් Cross-Site Request Forgery (CSRF) ප්‍රහාර වලින් ආරක්ෂා වීමට යොදන, අනිවාර්යය token එකකි.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 5.3 & 5.4: Form Data ලබාගැනීම සහ Validate කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                            <p>Form එක submit කළ පසු, එම දත්ත භාරගෙන ඒවා නිවැරදිදැයි පරීක්ෂා කිරීමට (validate) අවශ්‍ය පියවර දැන් සකස් කරමු.</p>
+
+                            <h5 class="mt-4">1. POST Route එක නිර්මාණය කිරීම</h5>
+                            <p><code>routes/web.php</code> ගොනුවට, form එකේ දත්ත `POST` request එකක් ලෙස භාරගැනීමට `DriverController` හි `store` function එකට යොමු වන Route එකක් එක් කරන්න.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// routes/web.php
+Route::post('/drivers', [DriverController::class, 'store'])->name('drivers.store');</code></pre>
+
+                            <h5 class="mt-4">2. Controller Function එකේ දත්ත Validate කිරීම</h5>
+                            <p>`DriverController.php` ගොනුවේ `store` function එක සාදා, Laravel හි build-in validator එක භාවිතා කරමු. <code>Request</code> object එක function එකට inject කර, `validate` method එක call කරන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>// app/Http/Controllers/DriverController.php
+use Illuminate\Http\Request;
+
+public function store(Request $request)
+{
+    $validatedData = $request->validate([
+        'name' => 'required|string|max:255',
+        'phone' => 'required|string|unique:drivers|max:15',
+        'national_id' => 'required|string|unique:drivers|max:20',
+        'vehicle_type' => 'required|string',
+        'vehicle_id' => 'required|string|unique:drivers|max:20',
+    ]);
+
+    // Validation passed, continue to save data...
+}
+</code></pre>
+                            <div class="alert alert-warning mt-3">Validation එක අසමත් වුවහොත්, Laravel ස්වයංක්‍රීයව පරිශීලකයා නැවත form එක වෙතටම redirect කර, error messages පෙන්වයි. අපට ඒ සඳහා අමතර කේත ලිවීමට අවශ්‍ය නැත!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 5.5 & 5.6: දත්ත Save කර Redirect කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module5Accordion">
+                        <div class="accordion-body">
+                            <p>Validation සාර්ථක වූ පසු, එම දත්ත අපගේ `Driver` Model එක හරහා database එකට save කර, පරිශීලකයා වෙනත් පිටුවකට යොමු කරමු.</p>
+                            
+                            <h5 class="mt-4">1. දත්ත Database එකට Save කිරීම</h5>
+                            <p>`DriverController` හි `store` function එකේ validation කොටසට පසුව, පහත කේතය එක් කරන්න. මෙය `Driver` Model එකේ `create` method එක භාවිතා කර, validate කළ දත්ත එකවර database එකට ඇතුළත් කරයි.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// ... inside store() function after validation
+use App\Models\Driver;
+
+Driver::create($validatedData);
+
+// ... redirect to another page
+</code></pre>
+                            
+                            <h5 class="mt-4">2. Success Message එකක් සමඟ Redirect කිරීම</h5>
+                            <p>දත්ත සාර්ථකව save වූ පසු, පරිශීලකයාට "Successfully Registered!" වැනි පණිවුඩයක් පෙන්වා, drivers ලා සියලු දෙනාම පෙන්වන පිටුවකට යොමු කරමු.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// ... at the end of store() function
+
+return redirect('/drivers')->with('success', 'Driver registered successfully!');
+</code></pre>
+                             <div class="alert alert-success mt-3">දැන් රියදුරු ලියාපදිංචි කිරීමේ සම්පූර්ණ ක්‍රියාවලියම අවසන්! ඊළඟ මොඩියුලයේදී අපි සියලුම drivers ලා ලැයිස්තුවක් ලෙස පෙන්වන ආකාරය සහ පාරිභෝගික ලියාපදිංචිය සකස් කරමු.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="module4.html" class="btn btn-secondary">← Previous Module: MVC</a>
+                <a href="module6.html" class="btn btn-primary">Next Module: Customer & Booking →</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

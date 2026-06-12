@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 10: දත්ත මැකීම, දත්ත වෙනස් කිරීම සහ තනි දත්ත පිටුව (CRUD)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .code-box {
+            background-color: #212529; /* Black background */
+            color: #f8f9fa;           /* White text */
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            font-size: 0.9rem;
+        }
+        .card-header h4 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <div class="container my-5">
+        <header class="pb-3 mb-4 border-bottom">
+            <h1 class="display-6">🛠️ පාඩම් මාලාව 10: දත්ත මැකීම, දත්ත වෙනස් කිරීම සහ තනි දත්ත පිටුව (CRUD)</h1>
+        </header>
+
+        <main>
+            <p class="lead">පෙර පාඩම් වලදී අපි දත්ත database එකට ඇතුළත් කිරීමට (<strong>C</strong>reate) සහ සියලු දත්ත බැලීමට (<strong>R</strong>ead) ඉගෙන ගත්තා. මෙම පාඩමේදී, අපි සම්පූර්ණ CRUD (Create, Read, Update, Delete) ක්‍රියාවලිය සම්පූර්ණ කරමු. එනම්, පවතින දත්ත වෙනස් කිරීමට (<strong>U</strong>pdate) සහ මැකීමට (<strong>D</strong>elete) ඉගෙන ගනිමු.</p>
+            <p><strong>අද ඉලක්ක:</strong></p>
+            <ul>
+                <li>ලැයිස්තුවේ ඇති එක් එක් නම මත click කළ විට, එයට අදාළ තොරතුරු වෙනම පිටුවක පෙන්වීම (Show).</li>
+                <li>දැනටමත් ඇතුළත් කර ඇති නමක් වෙනස් කිරීම (Edit & Update).</li>
+                <li>ඇතුළත් කර ඇති නමක් database එකෙන් ඉවත් කිරීම (Delete).</li>
+            </ul>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>පියවර 1: එක් එක් නම සඳහා වෙනම පිටුවක් (Show View)</h4>
+                </div>
+                <div class="card-body">
+                    <p>පළමුව, නම් ලැයිස්තුවේ ඇති නමක් මත click කළ විට, එම නමට අදාළව නව පිටුවක් විවෘත කරමු.</p>
+                    <p><b>1. Route එක සෑදීම (<code>routes/web.php</code>):</b><br>
+                    URL එකේදී greeting එකේ ID එක ලබාගැනීමට `{greeting}` ලෙස route parameter එකක් යොදමු.</p>
+<pre class="code-box"><code>// routes/web.php
+use App\Http\Controllers\GreetingController;
+
+// ...පෙර routes...
+Route::get('/greeting/{greeting}', [GreetingController::class, 'singleShow'])->name('greeting.show');
+</code></pre>
+                    <p class="mt-2">මෙහි <code>{greeting}</code> යනු wildcard එකකි. Laravel ස්වයංක්‍රීයව මෙම ID එකට අදාළ `Greeting` Model instance එක Controller method එකට ලබා දෙයි (Route Model Binding).</p>
+
+                    <p class="mt-3"><b>2. Controller Method එක සෑදීම (<code>GreetingController.php</code>):</b><br>
+                    Route එකෙන් ලැබෙන `Greeting` object එක view එකට යවමු.</p>
+<pre class="code-box"><code>// GreetingController.php
+
+public function singleShow(Greeting $greeting)
+{
+    // Route Model Binding නිසා Laravel විසින් ID එකට අදාළ Greeting object එක $greeting විචල්‍යයට ලබාදේ.
+    return view('greeting-show', ['greeting' => $greeting]);
+}
+</code></pre>
+                    <p class="mt-3"><b>3. නව View එක සෑදීම (<code>resources/views/greeting-show.blade.php</code>):</b><br>
+                    මේ සඳහා අලුත් blade file එකක් සාදා, Controller එකෙන් එවන දත්ත පෙන්වමු.</p>
+<pre class="code-box"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;{{ $greeting->name }} ගේ විස්තර&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;div class="card"&gt;
+            &lt;div class="card-header"&gt;
+                &lt;h4&gt;Greeting Details&lt;/h4&gt;
+            &lt;/div&gt;
+            &lt;div class="card-body"&gt;
+                &lt;h5 class="card-title"&gt;නම: {{ $greeting->name }}&lt;/h5&gt;
+                &lt;p class="card-text"&gt;මෙම නම ඇතුළත් කළේ: {{ $greeting->created_at->format('Y-m-d H:i') }}&lt;/p&gt;
+                &lt;a href="/" class="btn btn-primary"&gt;&lt;-- ආපසු මුල් පිටුවට&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                    <p class="mt-3"><b>4. මුල් View එකේ Link එක යෙදීම (<code>greeting.blade.php</code>):</b><br>
+                    දැන්, අපේ නම් ලැයිස්තුවේ ඇති එක් එක් නම, අදාළ show පිටුවට link කරමු.</p>
+<pre class="code-box"><code>&lt;!-- greeting.blade.php --&gt;
+@foreach ($greetings as $greeting)
+    &lt;a href="{{ route('greeting.show', $greeting->id) }}" class="list-group-item list-group-item-action"&gt;
+        {{ $greeting->name }}
+    &lt;/a&gt;
+@endforeach
+</code></pre>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>පියවර 2: දත්ත මැකීම (Delete)</h4>
+                </div>
+                <div class="card-body">
+                    <p>දැන් අපි එක් එක් නම поруч මැකීමට button එකක් එකතු කර, එය ක්‍රියාත්මක වන ආකාරය සකස් කරමු.</p>
+                    <p><b>1. Route එක සෑදීම (<code>routes/web.php</code>):</b><br>
+                    දත්ත මැකීම සඳහා අපි HTTP DELETE method එක භාවිතා කරමු.</p>
+<pre class="code-box"><code>// routes/web.php
+Route::delete('/greeting/{greeting}', [GreetingController::class, 'destroy'])->name('greeting.destroy');
+</code></pre>
+                    <p class="mt-3"><b>2. Controller Method එක සෑදීම (<code>GreetingController.php</code>):</b><br>
+                    Route එකෙන් ලැබෙන `Greeting` object එකේ <code>delete()</code> method එක call කර, නැවත redirect කරමු.</p>
+<pre class="code-box"><code>// GreetingController.php
+
+public function destroy(Greeting $greeting)
+{
+    $greeting->delete();
+    return redirect('/')->with('success', 'නම සාර්ථකව ඉවත් කරන ලදී!');
+}
+</code></pre>
+                    <p class="mt-3"><b>3. View එකට Delete Button එක එකතු කිරීම (<code>greeting.blade.php</code>):</b><br>
+                    HTML form එකක් DELETE request එකක් напряму යවන්නේ නැති නිසා, අපි Blade <code>@method('DELETE')</code> directive එක භාවිතා කරමු. එක් එක් නම поруч මෙම form එක එකතු කරන්න.</p>
+<pre class="code-box"><code>&lt;!-- greeting.blade.php --&gt;
+&lt;ul class="list-group"&gt;
+    @foreach ($greetings as $greeting)
+        &lt;li class="list-group-item d-flex justify-content-between align-items-center"&gt;
+            {{ $greeting->name }}
+            &lt;form action="{{ route('greeting.destroy', $greeting->id) }}" method="POST"&gt;
+                @csrf
+                @method('DELETE')
+                &lt;button type="submit" class="btn btn-danger btn-sm"&gt;Delete&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/li&gt;
+    @endforeach
+&lt;/ul&gt;
+</code></pre>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                 <div class="card-header">
+                    <h4>පියවර 3: දත්ත වෙනස් කිරීම (Update)</h4>
+                </div>
+                <div class="card-body">
+                    <p>අවසාන වශයෙන්, පවතින නමක් වෙනස් කිරීමට අවශ්‍ය පියවර සකස් කරමු. මෙය පියවර දෙකකින් සමන්විතයි: <strong>Edit</strong> form එක පෙන්වීම සහ එම form එකෙන් එන දත්ත <strong>Update</strong> කිරීම.</p>
+                    <p><b>1. Edit සහ Update සඳහා Routes සෑදීම (<code>routes/web.php</code>):</b></p>
+<pre class="code-box"><code>// routes/web.php
+
+// Edit form එක පෙන්වීමට Route (GET request)
+Route::get('/greeting/{greeting}/edit', [GreetingController::class, 'edit'])->name('greeting.edit');
+
+// Form එකෙන් එන දත්ත භාරගෙන update කිරීමට Route (PUT request)
+Route::put('/greeting/{greeting}', [GreetingController::class, 'update'])->name('greeting.update');
+</code></pre>
+                    <p class="mt-3"><b>2. Controller Methods සෑදීම (<code>GreetingController.php</code>):</b></p>
+<pre class="code-box"><code>// GreetingController.php
+
+// Edit form එකට දත්ත යවා view එක return කිරීම
+public function edit(Greeting $greeting)
+{
+    return view('greeting-edit', ['greeting' => $greeting]);
+}
+
+// දත්ත update කිරීම
+public function update(Request $request, Greeting $greeting)
+{
+    // 1. Validation
+    $request->validate([
+        'name' => 'required|string|max:255',
+    ]);
+
+    // 2. Update a record
+    $greeting->update([
+        'name' => $request->name,
+    ]);
+
+    // 3. Redirect with success message
+    return redirect('/')->with('success', 'නම සාර්ථකව යාවත්කාලීන විය!');
+}
+</code></pre>
+                    <p class="mt-3"><b>3. Edit View එක සෑදීම (<code>resources/views/greeting-edit.blade.php</code>):</b><br>
+                    මෙම view එකේදී, පවතින නම input field එකේ value එක ලෙස පෙන්වමු.</p>
+<pre class="code-box"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;Edit Name&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;div class="card"&gt;
+            &lt;div class="card-header"&gt;
+                &lt;h4&gt;නම වෙනස් කරන්න&lt;/h4&gt;
+            &lt;/div&gt;
+            &lt;div class="card-body"&gt;
+                &lt;form action="{{ route('greeting.update', $greeting->id) }}" method="POST"&gt;
+                    @csrf
+                    @method('PUT') &lt;!-- HTTP PUT method එක භාවිතා කිරීමට --&gt;
+                    
+                    &lt;div class="mb-3"&gt;
+                        &lt;label for="name" class="form-label"&gt;නව නම&lt;/label&gt;
+                        &lt;input type="text" class="form-control" id="name" name="name" value="{{ $greeting->name }}" required&gt;
+                    &lt;/div&gt;
+                    
+                    &lt;button type="submit" class="btn btn-success"&gt;Update&lt;/button&gt;
+                    &lt;a href="/" class="btn btn-secondary"&gt;Cancel&lt;/a&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                    <p class="mt-3"><b>4. මුල් View එකට Edit Button එක එකතු කිරීම (<code>greeting.blade.php</code>):</b></p>
+<pre class="code-box"><code>&lt;!-- greeting.blade.php --&gt;
+&lt;li class="list-group-item d-flex justify-content-between align-items-center"&gt;
+    &lt;a href="{{ route('greeting.show', $greeting->id) }}"&gt;{{ $greeting->name }}&lt;/a&gt;
+    &lt;div&gt;
+        &lt;a href="{{ route('greeting.edit', $greeting->id) }}" class="btn btn-warning btn-sm"&gt;Edit&lt;/a&gt;
+        &lt;form action="{{ route('greeting.destroy', $greeting->id) }}" method="POST" class="d-inline"&gt;
+            @csrf
+            @method('DELETE')
+            &lt;button type="submit" class="btn btn-danger btn-sm"&gt;Delete&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/li&gt;
+</code></pre>
+                </div>
+            </div>
+
+            <div class="card bg-light border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">🎉 සුබ පැතුම්!</h5>
+                    <p class="card-text">ඔබ දැන් Laravel හි මූලික CRUD (Create, Read, Update, Delete) ක්‍රියාවලිය සම්පූර්ණ කර ඇත. <code>php artisan serve</code> ක්‍රියාත්මක කර ඔබගේ යෙදුමේ නව හැකියාවන් අත්හදා බලන්න!</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+                <a href="module9.html" class="btn btn-secondary">❮ පෙර පාඩම</a>
+                <a href="index.html" class="btn btn-primary">පාඩම් මාලාව අවසන් ❯</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

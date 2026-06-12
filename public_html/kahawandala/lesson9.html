@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09: පළිබෝධ පාලනය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.pexels.com/photos/1400249/pexels-photo-1400249.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .section-title {
+            border-bottom: 3px solid #dc3545;
+            padding-bottom: 10px;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .card-header {
+            background-color: #e9ecef;
+            font-weight: 500;
+        }
+        img.img-fluid {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .flowchart-box {
+            border: 1px solid #dee2e6;
+            padding: 1rem;
+            margin: 0.5rem;
+            text-align: center;
+            background-color: #fff;
+            border-radius: .25rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">09: පළිබෝධ පාලනය (Pest Control)</h1>
+            <p class="lead">බෝග වගාවට හානි කරන වල් පැළෑටි, රෝග සහ සත්ත්ව පළිබෝධ හඳුනා ගැනීම සහ ඒවායේ කළමනාකරණය.</p>
+        </div>
+
+        <p class="lead">**පළිබෝධ (Pest)** යනු මිනිසාට, වගා කරන බෝගවලට, ඇති කරන සතුන්ට හෝ පරිහරණය කරන ද්‍රව්‍යවලට හානි පමුණුවන ඕනෑම ජීවියෙකි. බෝග වගාවේ ඵලදායිතාව අඩු වීමට පළිබෝධ හානි ප්‍රබල සාධකයකි.</p>
+
+        <div class="card my-4">
+            <div class="card-header">බෝග වගාවේ ප්‍රධාන පළිබෝධ වර්ග</div>
+            <div class="card-body row text-center">
+                <div class="col-md-4">
+                    <h5>වල් පැළෑටි</h5>
+                    <p>උදා: නිදිකුම්බා, බටදැල්ල </p>
+                </div>
+                <div class="col-md-4">
+                    <h5>රෝග කාරක ජීවීන්</h5>
+                    <p>උදා: දිලීර, බැක්ටීරියා, වෛරස් </p>
+                </div>
+                <div class="col-md-4">
+                    <h5>කෘමීන් හා කෘමි නොවන සතුන්</h5>
+                    <p>උදා: ගොයම් මකුණා, ඉල්මැස්සා, ගොළුබෙල්ලා </p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">9.1 වල් පැළෑටි (Weeds)</h2>
+        <p>වගා කරන ලද බෝගය හැරුණු විට එම වගා බිමෙහි වැඩෙන ඕනෑම පැළෑටියක් වල් පැළෑටියක් ලෙස හැඳින්වේ.</p>
+        
+        <h4>වල් පැළෑටි මගින් සිදුවන හානි</h4>
+        <ul>
+            <li>පෝෂක, හිරු එළිය, ජලය හා ඉඩකඩ සඳහා බෝගය සමඟ තරඟ කිරීමෙන් අස්වැන්න අඩු වේ.</li>
+            <li>වල් බීජ අස්වැන්න සමඟ මිශ්‍ර වීමෙන් ගුණාත්මය අඩු වේ.</li>
+            <li>කටු සහිත වල් පැළෑටි නිසා ක්ෂේත්‍ර කටයුතු අපහසු වේ.</li>
+            <li>මීයන් වැනි පළිබෝධ සතුන්ට සැඟවී සිටීමට இடமளிக்கிறது.</li>
+            <li>රෝග කාරක ජීවීන්ට ධාරක ශාක ලෙස ක්‍රියා කරයි.</li>
+        </ul>
+
+        <h4>වල් පැළෑටි වර්ගීකරණය</h4>
+        <p>වල් පැළෑටි රූපාකාරය, වැඩෙන ස්ථානය සහ ජීවිත කාලය අනුව වර්ග කළ හැකිය.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr><th>වර්ගය</th><th>ලක්ෂණ</th><th>උදාහරණ</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>පළල් පත්‍ර</strong></td>
+                        <td>පත්‍ර පළල්ය, නාරටි දැලක් ආකාරය, කඳ රවුම් හෝ හතරැස්ය.</td>
+                        <td>මොනරකුඩුම්බිය, කුප්පමේනියා </td>
+                    </tr>
+                    <tr>
+                        <td><strong>තෘණ</strong></td>
+                        <td>පත්‍ර සිහින්ය, නාරටි සමාන්තරය, කඳ සිලින්ඩරාකාරය, ඇතුළත කුහර සහිතය.</td>
+                        <td>බටදැල්ල, බැලතණ, මාරුක් </td>
+                    </tr>
+                    <tr>
+                        <td><strong>පන්</strong></td>
+                        <td>පත්‍ර සිහින්ය, නාරටි සමාන්තරය, කඳ ත්‍රිකෝණාකාරය, ඇතුළත කුහර නැත.</td>
+                        <td>තුනැස්ස, කලාඳුරු </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>9.1.3 වල් පැළෑටි පාලනය</h3>
+        <p>වල් පැළෑටි පාලනයේදී ප්‍රධාන උපායමාර්ග දෙකක් අනුගමනය කෙරේ: (1) වගා බිමේ ඇති වල් පැළෑටි ගහනය හානිකර මට්ටමට වඩා අඩුවෙන් පවත්වා ගැනීම, (2) වගා බිමට අලුතින් වල් පැළ ඇතුළු වීම වැළැක්වීම.</p>
+        
+        <h4>පාලන ක්‍රම</h4>
+        <ul>
+            <li><strong>ශෂ්‍ය විද්‍යාත්මක ක්‍රම:</strong> බෝග මාරුව, මිශ්‍ර බෝග වගාව, නිසි පරතරයට සිටුවීම, ආවරණ බෝග වැවීම.</li>
+            <li><strong>යාන්ත්‍රික ක්‍රම:</strong> අතින් ගැලවීම, උදලු ගෑම, රොටරි වීඩර් භාවිතය.</li>
+            <li><strong>ජෛව විද්‍යාත්මක ක්‍රම:</strong> වල් පැළෑටි ආහාරයට ගන්නා ජීවීන් යොදා ගැනීම (උදා: සැල්වීනියා පාලනයට *Cyrtobagous salviniae* ගුල්ලා යොදා ගැනීම).</li>
+            <li><strong>රසායනික ක්‍රම:</strong> රසායනික වල් නාශක යෙදීම.</li>
+        </ul>
+
+        <h2 class="section-title">9.2 ශාක රෝග (Plant Diseases)</h2>
+        <p>ශාක රෝගයක් යනු ශාකයට පීඩාකාරී වන අසාමාන්‍ය කායික ක්‍රියාදාමයකි. මේවා රෝග කාරක ජීවීන් (ව්‍යාධිජනකයන්) නිසා හෝ පෝෂණ ඌනතා වැනි අජීවී සාධක නිසා ඇතිවිය හැකිය.</p>
+
+        <h4>ප්‍රධාන රෝග කාරකයන් සහ රෝග ලක්ෂණ</h4>
+        <div class="accordion" id="diseaseAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFungi">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFungi" aria-expanded="false" aria-controls="collapseFungi">
+                        <strong>1. දිලීර රෝග (Fungal Diseases)</strong>
+                    </button>
+                </h2>
+                <div id="collapseFungi" class="accordion-collapse collapse" aria-labelledby="headingFungi" data-bs-parent="#diseaseAccordion">
+                    <div class="accordion-body">
+                        <strong>පොදු ලක්ෂණ:</strong> පුල්ලි ඇතිවීම (Spots), අංගමාරය (Blight), මැලවීම (Wilt), කුණුවීම් (Rot), මලකඩ (Rust), පිටිපුස් (Powdery mildew).<br>
+                        <strong>උදාහරණ:</strong> දියමලන් කෑම (Damping off) , ඇන්ත්‍රැක්නෝස් (Anthracnose).
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                 <h2 class="accordion-header" id="headingBacteria">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBacteria" aria-expanded="false" aria-controls="collapseBacteria">
+                        <strong>2. බැක්ටීරියා රෝග (Bacterial Diseases)</strong>
+                    </button>
+                </h2>
+                <div id="collapseBacteria" class="accordion-collapse collapse" aria-labelledby="headingBacteria" data-bs-parent="#diseaseAccordion">
+                    <div class="accordion-body">
+                        <strong>පොදු ලක්ෂණ:</strong> ජලය උරාගත් වැනි පුල්ලි, මැලවීම, මෘදු කුණුවීම් (Soft rot), ගැටිති (Galls), කබලු (Scabs). ආසාදිත කොටසක් ජලයේ ගිල්වූ විට බැක්ටීරියා යුෂය වෑස්සීම විශේෂ ලක්ෂණයකි.<br>
+                        <strong>උදාහරණ:</strong> බැක්ටීරියා හිටුමැරීම (Bacterial wilt).
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                 <h2 class="accordion-header" id="headingVirus">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVirus" aria-expanded="false" aria-controls="collapseVirus">
+                        <strong>3. වෛරස් රෝග (Viral Diseases)</strong>
+                    </button>
+                </h2>
+                <div id="collapseVirus" class="accordion-collapse collapse" aria-labelledby="headingVirus" data-bs-parent="#diseaseAccordion">
+                    <div class="accordion-body">
+                       <strong>පොදු ලක්ෂණ:</strong> පත්‍ර කහවීම, ශාක කුරු වීම, පත්‍ර විචිත්‍රය (Mosaic), පත්‍ර විකෘති වීම. මේවා බොහෝ විට කූඩිත්තන්, සුදු මැස්සන් වැනි වාහක කෘමීන් මගින් පැතිරේ.<br>
+                       <strong>උදාහරණ:</strong> පත්‍ර විචිත්‍රය (Mosaic), කෙසෙල් වඳ පීදීම (Bunchy top).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>9.2.6 ශාක රෝග පාලනය</h3>
+        <p>ශාක රෝගයක් ඇතිවීමට **රෝග ත්‍රිකෝණය** සම්පූර්ණ විය යුතුය: එනම්, (1) රෝග කාරකයා, (2) ධාරක ශාකය, සහ (3) රෝගයට හිතකර පරිසරයක් පැවතිය යුතුය. රෝග පාලනය යනු මෙම ත්‍රිකෝණයේ එක් පාදයක් හෝ බිඳ දැමීමයි.</p>
+        
+        <h2 class="section-title">9.3 කෘමි හා කෘමි නොවන පළිබෝධ</h2>
+        <p>බෝගවලට හානි කරන සත්ත්වයින් ප්‍රධාන වශයෙන් කෘමීන් සහ කෘමි නොවන සතුන් ලෙස වර්ග කළ හැක.</p>
+
+        <h3>9.3.1 කෘමි පළිබෝධ</h3>
+        <p>කෘමීන් පාද යුගල් තුනක් තිබීමෙන් අනෙකුත් සන්ධිපාදිකයන්ගෙන් වෙන්කර හඳුනාගත හැක. ඔවුන්ගේ ජීවන චක්‍රය **රූපාන්තරණය** ලෙස හැඳින්වේ.</p>
+        <ul>
+            <li><strong>පූර්ණ රූපාන්තරණය:</strong> බිත්තර -> කීටයා -> පිළවා -> සුහුඹුලා යන අවධි හතරකින් සමන්විතය (උදා: සමනලුන්, කුරුමිණියන්).</li>
+            <li><strong>අර්ධ රූපාන්තරණය:</strong> බිත්තර -> ශිශුවා -> සුහුඹුලා යන අවධි තුනකින් සමන්විතය (උදා: මකුණන්, පළඟැටියන්).</li>
+        </ul>
+        
+        <h4>හානි කරන ආකාරය:</h4>
+        <ol>
+            <li><strong>පටක විකා කෑම:</strong> කීටයන් සහ සමහර සුහුඹුලන් පත්‍ර, ඵල, කඳන් ආදිය අනුභව කිරීම (උදා: ඉල් මැස්සා, එපිලැක්නා කුරුමිණියා).</li>
+            <li><strong>පටක විද යුෂ උරා බීම:</strong> කූඩිත්තන්, සුදු මැස්සන් වැනි කෘමීන් ශාක යුෂ උරා බීමෙන් ශාකය දුර්වල කිරීම.</li>
+            <li><strong>රෝග වාහකයන් ලෙස ක්‍රියා කිරීම:</strong> වෛරස් වැනි රෝග නිරෝගී ශාකවලට පැතිරවීම.</li>
+        </ol>
+
+        <h4>බහුලව හානි කරන කෘමි පළිබෝධ:</h4>
+        <ul>
+            <li><strong>දුඹුරු පැළ කීඩෑවා:</strong> වී වගාවට හානි කරයි. යුෂ උරා බීම නිසා "කීඩෑ පිළිස්සීම" නම් හානිය ඇතිවේ.</li>
+            <li><strong>පලතුරු මැස්සා සහ ඉල් මැස්සා:</strong> පිළිවෙලින් පලතුරු සහ කුකර්බිටේසියේ කුලයේ බෝගවල ඵල තුළ බිත්තර දමයි. කීටයන් ඵලය තුළ වැඩෙමින් එය විනාශ කරයි.</li>
+            <li><strong>රතු පොල් කුරුමිණියා:</strong> ළපටි පොල් ගස්වල කඳ තුළට කීටයා ඇතුළු වී පටක ආහාරයට ගනිමින් ගස විනාශ කරයි.</li>
+        </ul>
+        
+        <h3>9.3.3 පළිබෝධ පාලනය</h3>
+        <p>ශෂ්‍ය විද්‍යාත්මක ක්‍රම (බෝග මාරුව), යාන්ත්‍රික ක්‍රම (අතින් ඇල්ලීම), ජෛව පාලන ක්‍රම (ස්වභාවික සතුරන් ආරක්ෂා කිරීම) සහ අවශ්‍යම නම් පමණක් රසායනික ක්‍රම (කෘමි නාශක) යොදා ගනී. විවිධ ක්‍රම ඒකාබද්ධව යොදා ගැනීම **ඒකාබද්ධ පළිබෝධ පාලනය (IPM)** ලෙස හැඳින්වේ.</p>
+
+        <hr>
+        
+        <div class="card my-5">
+            <div class="card-header bg-danger text-white">අවවාදයයි: රසායනික පළිබෝධ නාශක භාවිතය</div>
+             <div class="card-body">
+                <p>රසායනික පළිබෝධ නාශක භාවිත කළ යුත්තේ වෙනත් ක්‍රමවලින් පළිබෝධ පාලනය කළ නොහැකි විටක පමණි. ඒවා පරිසරයට, හිතකර ජීවීන්ට සහ මිනිස් සෞඛ්‍යයට අහිතකර ලෙස බලපෑ හැකිය.</p>
+                <p><strong>භාවිතයේදී අනුගමනය කළ යුතු පිළිවෙත්:</strong></p>
+                <ul>
+                    <li>නිර්දේශිත සාන්ද්‍රණයටම මිශ්‍ර කිරීම.</li>
+                    <li>මුළු ශරීරයම ආවරණය වන සේ ආරක්ෂිත ඇඳුම් ඇඳීම.</li>
+                    <li>නියමිත ආරක්ෂක කාලය (අස්වනු නෙළීමට පෙර ගතවිය යුතු කාලය) ගතවන තුරු අස්වනු නෙළීමෙන් වැළකීම.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card my-5">
+            <div class="card-header">අභ්‍යාස</div>
+            <div class="card-body">
+                <ol>
+                    <li>වල් පැළෑටි වර්ගීකරණය කරන ක්‍රම දක්වන්න.</li>
+                    <li>වල් පැළෑටිවලින් ගත හැකි ප්‍රයෝජන මොනවාද? </li>
+                    <li>'පූර්ණ රූපාන්තරණය' සහ 'අර්ධ රූපාන්තරණය' උදාහරණ සහිතව පැහැදිලි කරන්න.</li>
+                    <li>ඒකාබද්ධ පළිබෝධ පාලනය යනු කුමක්ද? </li>
+                </ol>
+            </div>
+        </div>
+        
+        <hr>
+
+        <h2 class="section-title">පාරිභාෂික ශබ්දමාලාව</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr><th>සිංහල පදය</th><th>English Term</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>පළිබෝධ</td><td>Pest</td></tr>
+                    <tr><td>වල් පැළෑටි</td><td>Weeds</td></tr>
+                    <tr><td>වල් නාශක</td><td>Weedicides / Herbicides</td></tr>
+                    <tr><td>ශාක රෝග</td><td>Plant diseases</td></tr>
+                    <tr><td>රෝග කාරකයා</td><td>Pathogen</td></tr>
+                    <tr><td>රෝග වාහකයා</td><td>Vector</td></tr>
+                    <tr><td>ධාරක ශාකය</td><td>Host plant</td></tr>
+                    <tr><td>දිලීර නාශක</td><td>Fungicides</td></tr>
+                    <tr><td>රූපාන්තරණය</td><td>Metamorphosis</td></tr>
+                    <tr><td>ඒකාබද්ධ පළිබෝධ පාලනය</td><td>Integrated Pest Management (IPM)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 - කෘෂිකර්ම අධ්‍යයන සටහන</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Handling Events - React Tutorial</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .tutorial-container {
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">EgoTECH</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+        </ul>
+        <a href="https://egotechworld.com/" class="btn btn-outline-dark">Login</a>
+      </div>
+    </div>
+  </nav>
+    <div class="container tutorial-container my--5">
+        
+        <header class="pb-3 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 7</li>
+                </ol>
+            </nav>
+            <h1 class="h2">Module 7: Handling Events</h1>
+            <p class="lead text-muted">Static components are nice, but real applications need to respond to user input. Let's learn how to handle events like clicks, form submissions, and more.</p>
+        </header>
+
+        <main>
+            <section id="react-events" class="mb-5">
+                <h2 class="h4">1. How React Events Work 🖱️</h2>
+                <p>Handling events in React is very similar to handling events on regular HTML DOM elements, but with a few important syntax differences:</p>
+                <ul>
+                    <li>React event names are written in <strong>camelCase</strong> (e.g., `onclick` becomes `onClick`).</li>
+                    <li>You pass a <strong>function</strong> as the event handler, rather than a string.</li>
+                </ul>
+                
+                <p>For example, in plain HTML, you might do this:</p>
+<pre><code class="language-html">&lt;button onclick="handleClick()"&gt;Click Me&lt;/button&gt;</code></pre>
+
+                <p>In React, it looks like this:</p>
+<pre><code class="language-javascript">&lt;button onClick={handleClick}&gt;Click Me&lt;/button&gt;</code></pre>
+                <p>Notice we are passing the `handleClick` function itself inside curly braces `{}`. We are not calling it with `()`. The function will be executed by React only when the button is clicked.</p>
+            </section>
+
+            <section id="defining-handlers" class="mb-5">
+                <h2 class="h4">2. Defining an Event Handler Function</h2>
+                <p>An event handler is just a function that you define inside your component. This function will be called whenever the specified event occurs.</p>
+                <p>Let's create a simple `AlertButton` component. When you click the button, it will show a JavaScript alert.</p>
+<pre><code class="language-javascript">
+function AlertButton() {
+  // 1. Define the function that will run on click
+  const handleButtonClick = () => {
+    alert('You clicked the button!');
+  };
+
+  return (
+    // 2. Pass that function to the onClick prop of the button
+    &lt;button onClick={handleButtonClick}&gt;
+      Click for an alert
+    &lt;/button&gt;
+  );
+}
+
+// Render the component
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(&lt;AlertButton /&gt;);
+</code></pre>
+            </section>
+
+            <section id="inline-functions" class="mb-5">
+                <h2 class="h4">3. Using Inline Functions for Simple Events</h2>
+                <p>For very simple actions, it can be convenient to define the event handler function directly inside the JSX. This is called an "inline function" or a "lambda function".</p>
+                <p>This is useful when your logic is short and you don't need to reuse it elsewhere.</p>
+<pre><code class="language-javascript">
+function ConsoleLogger() {
+  return (
+    &lt;button onClick={() => console.log('Button was clicked!')}&gt;
+      Log to Console
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+                <div class="alert alert-warning mt-3">
+                    <strong>Important:</strong> We use an arrow function `() => ...` to wrap our logic. If we just wrote `onClick={console.log('...')}`, the function would execute immediately when the component renders, not when the button is clicked. The arrow function ensures it only runs after the click event.
+                </div>
+            </section>
+            
+            <nav class="d-flex justify-content-between mt-5">
+                <a href="module6.html" class="btn btn-outline-secondary">&larr; Back to Module 6</a>
+                <a href="module8.html" class="btn btn-primary">Go to Module 8: Updating State &rarr;</a>
+            </nav>
+        </main>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

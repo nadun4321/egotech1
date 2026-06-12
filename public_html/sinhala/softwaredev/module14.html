@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මෘදුකාංග පරීක්ෂාව (Testing) සහ QA | මොඩියුලය 14</title>
+    <meta name="description" content="ගුණාත්මක මෘදුකාංගයක් නිර්මාණය කිරීමේ අත්‍යවශ්‍යම පියවර ඉගෙන ගන්න. මෘදුකාංග පරීක්ෂාව සහ තත්ත්ව සහතිකය (QA) යනු කුමක්ද? Unit, Integration, සහ System Testing යන පරීක්ෂණ මට්ටම් සහ Manual vs. Automated Testing අතර වෙනස ඉගෙන ගන්න.">
+    <meta name="keywords" content="software testing sinhala, quality assurance sinhala, qa course sri lanka, unit testing, integration testing, system testing, manual testing, automated testing, what is software testing, මෘදුකාංග පරීක්ෂාව">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .level-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .level-card h4 {
+            color: #1a237e;
+        }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 14: මෘදුකාංග පරීක්ෂාව සහ තත්ත්ව සහතිකය (Testing & QA)</h1>
+            <p class="lead mb-0">අප නිර්මාණය කළ මෘදුකාංගය, පරිශීලකයා අතට දීමට පෙර එහි ගුණාත්මකභාවය තහවුරු කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>පරීක්ෂා කිරීම අවශ්‍ය වන්නේ ඇයි?</h3>
+            <p>
+                අපි මේ දක්වා මෘදුකාංගයක් සැලසුම් කර, එහි Frontend සහ Backend යන අංශ දෙකම නිර්මාණය කරන ආකාරය ඉගෙන ගත්තෙමු. නමුත්, අප ලියූ කේතය බලාපොරොත්තු වූ පරිදිම, දෝෂ රහිතව ක්‍රියාත්මක වේදැයි අප දන්නේ කෙසේද? මෘදුකාංගයක ඇති දෝෂ (Bugs) හඳුනාගෙන, එය පරිශීලක අවශ්‍යතා සපුරාලන්නේ දැයි තහවුරු කර ගැනීමේ ක්‍රියාවලිය <strong>මෘදුකාංග පරීක්ෂාව (Software Testing)</strong> ලෙස හැඳින්වේ.
+            </p>
+            <p>
+                <strong>තත්ත්ව සහතිකය (Quality Assurance - QA)</strong> යනු ඊට වඩා පුළුල් සංකල්පයකි. එහි අරමුණ දෝෂ හඳුනා ගැනීම පමණක් නොව, සංවර්ධන ක්‍රියාවලිය පුරාම ගුණාත්මකභාවය පවත්වා ගනිමින්, දෝෂ ඇතිවීම වැළැක්වීමයි. Testing යනු QA හි එක් වැදගත් කොටසකි. මෝටර් රථයක් නිර්මාණය කිරීමේදී, අවසානයේ එය පදවා බලා දෝෂ සෙවීම (Testing) වැනිය. නමුත්, නිෂ්පාදනයේදී භාවිතා කරන අමුද්‍රව්‍යවල සිට, සේවක පුහුණුව දක්වා වූ සම්පූර්ණ ක්‍රියාවලියම නිවැරදි ප්‍රමිතීන්ට අනුව සිදුවේදැයි බැලීම QA වැනිය.
+            </p>
+            <p>
+                සංවර්ධන ක්‍රියාවලියේ මුල් අවධියේදීම දෝෂයක් හඳුනා ගැනීම ඉතා ලාභදායී වේ. පරිශීලකයා අතට පත් වූ පසු දෝෂයක් හඳුනා ගතහොත්, එය නිවැරදි කිරීමට යන වියදම මෙන්ම, සමාගමේ කීර්තිනාමයට වන හානියද ඉතා ඉහළය.
+            </p>
+
+            <h3>ප්‍රධාන පරීක්ෂණ මට්ටම් (Levels of Testing)</h3>
+            <p>මෘදුකාංගයක් විවිධ මට්ටම් වලදී පරීක්ෂාවට ලක් කෙරේ. මෙය පරීක්ෂණ පිරමීඩය (Testing Pyramid) ලෙසද හැඳින්වේ.</p>
+
+            <div class="level-card">
+                <h4>1. ඒකක පරීක්ෂාව (Unit Testing)</h4>
+                <p><strong>කුමක්ද?:</strong> මෘදුකාංගයේ ඇති කුඩාම, ස්වාධීන කොටස් (උදා: තනි function එකක් හෝ class එකක්) හුදකලාව පරීක්ෂා කිරීම.
+                <br><strong>කවුරුන් විසින්ද?:</strong> කේතය ලියූ <strong>සංවර්ධකයා (Developer)</strong> විසින්ම සිදු කරයි.
+                <br><strong>උපමාව:</strong> LEGO වලින් මාලිගාවක් සෑදීමට පෙර, එක් එක් LEGO කැබැල්ල නිවැරදි හැඩයෙන් සහ වර්ණයෙන් ඇත්දැයි පරීක්ෂා කිරීම වැනිය.
+                </p>
+            </div>
+
+            <div class="level-card">
+                <h4>2. ඒකාබද්ධතා පරීක්ෂාව (Integration Testing)</h4>
+                <p><strong>කුමක්ද?:</strong> වෙන වෙනම පරීක්ෂා කළ ඒකක (units) එකට එකතු කළ විට, ඒවා එකිනෙක සමග නිවැරදිව සන්නිවේදනය කරමින්, බලාපොරොත්තු වූ පරිදි ක්‍රියා කරන්නේ දැයි පරීක්ෂා කිරීම.
+                <br><strong>කවුරුන් විසින්ද?:</strong> සංවර්ධකයන් හෝ QA ඉංජිනේරුවන් විසින් සිදු කරයි.
+                <br><strong>උපමාව:</strong> LEGO කැබලි කිහිපයක් එකට සම්බන්ධ කර, ඒවා එකිනෙකට හොඳින් සවි වේදැයි පරීක්ෂා කිරීම. (උදා: Login UI එක Authentication service එක සමග නිවැරදිව ක්‍රියා කරන්නේද?)
+                </p>
+            </div>
+
+            <div class="level-card">
+                <h4>3. පද්ධති පරීක්ෂාව (System Testing)</h4>
+                <p><strong>කුමක්ද?:</strong> සම්පූර්ණයෙන්ම එකලස් කරන ලද මෘදුකාංගය, එකම පද්ධතියක් ලෙස, ආරම්භයේ සිට අවසානය දක්වා (end-to-end) පරීක්ෂා කිරීම. මෙහිදී, මෘදුකාංගය මුල් අවශ්‍යතා (requirements) සියල්ල සපුරාලන්නේ දැයි තහවුරු කර ගනී.
+                <br><strong>කවුරුන් විසින්ද?:</strong> ප්‍රධාන වශයෙන් <strong>QA කණ්ඩායම</strong> විසින් සිදු කරයි.
+                <br><strong>උපමාව:</strong> සම්පූර්ණයෙන්ම සාදා නිම කළ LEGO මාලිගාව, පෙට්ටියේ ඇති පින්තූරය මෙන් පෙනේද, එහි දොරටු, කුළුණු නිවැරදිව ක්‍රියා කරන්නේදැයි පරීක්ෂා කිරීම වැනිය.
+                </p>
+            </div>
+
+            <h3>Manual Testing vs. Automated Testing</h3>
+            <ul>
+                <li><strong>මානව පරීක්ෂාව (Manual Testing):</strong> QA ඉංජිනේරුවෙකු සැබෑ පරිශීලකයෙකු මෙන්, යෙදුම click කරමින්, දත්ත ඇතුලත් කරමින්, එහි ක්‍රියාකාරීත්වය පරීක්ෂා කිරීම. මෙය ගවේෂණාත්මක පරීක්ෂණ (exploratory testing) සඳහා සහ පරිශීලක-හිතකාමී බව (usability) මැනීමට ඉතා වැදගත් වේ. නමුත් එය කාලය ගතවන, මිනිස් වැරදි වලට ඉඩ ඇති ක්‍රමයකි.</li>
+                <li><strong>ස්වයංක්‍රීය පරීක්ෂාව (Automated Testing):</strong> විශේෂිත මෘදුකාංග (Selenium, Cypress වැනි) සහ scripts භාවිතා කර, පරීක්ෂණ ක්‍රියාවලිය ස්වයංක්‍රීයව සිදු කිරීම. මෙය වේගවත්, විශ්වාසනීය සහ නැවත නැවත සිදු කළ හැකි ක්‍රමයකි. විශේෂයෙන්ම, නව වෙනස්කම් නිසා පැරණි ක්‍රියාකාරීත්වයන් බිඳී ඇත්දැයි පරීක්ෂා කිරීමට (Regression Testing) මෙය අත්‍යවශ්‍ය වේ.</li>
+            </ul>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                පරීක්ෂාව සහ තත්ත්ව සහතිකය යනු සංවර්ධන ක්‍රියාවලිය අවසානයේ සිදු කරන දෙයක් නොව, එය ආරම්භයේ සිට අවසානය දක්වාම අඛණ්ඩව සිදුවිය යුතු ක්‍රියාවලියකි. එමගින් අප නිර්මාණය කරන මෘදුකාංගය පිළිබඳව විශ්වාසයක් ගොඩනගා ගැනීමටත්, පරිශීලකයාට උසස් තත්ත්වයේ අත්දැකීමක් ලබා දීමටත් හැකි වේ.
+            </p>
+            <p>
+                සංවර්ධකයන් කිහිප දෙනෙකු එකම ව්‍යාපෘතියක කේත ලියමින්, පරීක්ෂණ සිදු කරමින්, වෙනස්කම් සිදු කරන විට, එම සියලු වෙනස්කම් ගැටුම් වලින් තොරව කළමනාකරණය කිරීමට ක්‍රමයක් අවශ්‍ය වේ. ඒ සඳහා භාවිතා කරන <strong>"අනුවාද පාලනය (Version Control)"</strong> සහ <strong>Git, GitHub</strong> වැනි මෙවලම් පිළිබඳව අපි ඊළඟ මොඩියුලයෙන් ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

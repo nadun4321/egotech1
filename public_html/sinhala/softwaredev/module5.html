@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 05: මෘදුකාංග ව්‍යාපෘති කළමනාකරණය</title>
+    <meta name="description" content="සාර්ථක මෘදුකාංග ව්‍යාපෘතියක් සඳහා අත්‍යවශ්‍ය වන ව්‍යාපෘති කළමනාකරණයේ මූලධර්ම ඉගෙන ගන්න. Scope, Time, Cost යන ත්‍රිකෝණාකාර සීමාව, අවදානම් කළමනාකරණය සහ Agile වැනි ක්‍රමවේද පිළිබඳව අධ්‍යයනය කරන්න.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .content-section ul {
+            padding-left: 25px;
+        }
+        .triangle-card {
+            border: 1px solid #ddd;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .triangle-card h4 {
+            font-weight: 600;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 05: මෘදුකාංග ව්‍යාපෘති කළමනාකරණය</h1>
+            <p class="lead mb-0">අදහසක්, නියමිත කාලයට සහ අයවැයට අනුව යථාර්ථයක් බවට පත්කිරීමේ කලාව.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>ව්‍යාපෘති කළමනාකරණය යනු කුමක්ද?</h3>
+            <p>
+                අපි මේ වන විට මෘදුකාංගයක් සඳහා අවශ්‍යතා (Requirements) හඳුනාගෙන, එයට අදාළ දෘශ්‍ය සැලැස්මක් (UML) නිර්මාණය කරන ආකාරය ඉගෙන ගෙන අවසන්. නමුත්, හොඳම සැලැස්ම තිබූ පමණින් ව්‍යාපෘතියක් සාර්ථක වන්නේ නැත. එම සැලැස්ම යථාර්ථයක් බවට පත්කිරීමට නම්, සම්පත්, කාලය සහ මිනිසුන් නිවැරදිව මෙහෙයවීම අත්‍යවශ්‍ය වේ. මෙම ක්‍රියාවලිය <strong>මෘදුකාංග ව්‍යාපෘති කළමනාකරණය (Software Project Management)</strong> ලෙස හැඳින්වේ.
+            </p>
+            <p>
+                සරලවම කිවහොත්, මෙය නියමිත ඉලක්ක සපුරා ගැනීම සඳහා ව්‍යාපෘතියක් <strong>සැලසුම් කිරීම, සංවිධානය කිරීම, මෙහෙයවීම සහ පාලනය කිරීමේ</strong> ක්‍රියාවලියයි. ගොඩනැගිල්ලක සැලැස්ම (blueprint) කොතරම් හොඳ වුවත්, එය නියමිත කාලයට සහ අයවැයට අනුව තනා නිම කිරීමට දක්ෂ ඉදිකිරීම් කළමනාකරුවෙකු අවශ්‍ය වන්නා සේම, මෘදුකාංග ව්‍යාපෘතියක් සාර්ථකව නිම කිරීමට දක්ෂ ව්‍යාපෘති කළමනාකරුවෙකු (Project Manager) අත්‍යවශ්‍ය වේ.
+            </p>
+
+            <h3>ව්‍යාපෘති කළමනාකරණයේ ත්‍රිකෝණාකාර සීමාව (The Triple Constraint)</h3>
+            <p>
+                සෑම ව්‍යාපෘතියක්ම මූලික සීමාවන් තුනකට යටත් වේ. මෙය "යකඩ ත්‍රිකෝණය" (Iron Triangle) ලෙසද හැඳින්වේ. ව්‍යාපෘති කළමනාකරුවෙකුගේ ප්‍රධාන අභියෝගය වන්නේ මෙම සීමාවන් තුන සමබරව පවත්වා ගැනීමයි.
+            </p>
+            <div class="triangle-card">
+                <h4>[attachment_0](attachment)</h4>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <h5>Scope (පරිමාව)</h5>
+                        <p>ව්‍යාපෘතියෙන් ඉටු කළ යුතු සියලුම කාර්යයන් සහ නිර්මාණය කළ යුතු විශේෂාංග (features) මීට අයත් වේ. "අපි ගොඩනගන්නේ කුමක්ද?" යන්න මෙයින් තීරණය වේ.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Time (කාලය)</h5>
+                        <p>ව්‍යාපෘතිය නිම කිරීමට ලබා දී ඇති කාලයයි. මෙයට අවසන් දිනය (deadline) සහ අතරමැදි සන්ධිස්ථාන (milestones) ඇතුළත් වේ.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Cost (පිරිවැය)</h5>
+                        <p>ව්‍යාපෘතිය සඳහා වෙන් කර ඇති මුදල් ප්‍රමාණය හෙවත් අයවැයයි. මෙයට සංවර්ධකයන්ගේ වැටුප්, මෘදුකාංග බලපත්‍ර සහ යටිතල පහසුකම් වියදම් ඇතුළත් වේ.</p>
+                    </div>
+                </div>
+                <hr>
+                <p class="mt-3">මෙම සීමාවන් එකිනෙකට දැඩිව සම්බන්ධයි. උදාහරණයක් ලෙස, ව්‍යාපෘතියේ <strong>Scope</strong> එක (වැඩිපුර features) වැඩි කළහොත්, එය නිම කිරීමට යන <strong>Time</strong> එක සහ <strong>Cost</strong> එකද අනිවාර්යයෙන්ම වැඩිවේ. මෙම ත්‍රිකෝණය මධ්‍යයේ <strong>ගුණාත්මකභාවය (Quality)</strong> රඳා පවතී.</p>
+            </div>
+            
+            <h3>ප්‍රධාන ව්‍යාපෘති කළමනාකරණ ක්‍රියාකාරකම්</h3>
+            <ul>
+                <li><strong>ව්‍යාපෘති සැලසුම් කිරීම සහ ඇස්තමේන්තු කිරීම:</strong> විශාල කාර්යයන් කුඩා, කළමනාකරණය කළ හැකි කොටස්වලට (Work Breakdown Structure - WBS) බෙදීම, එක් එක් කාර්යයට ගතවන කාලය සහ ශ්‍රමය ඇස්තමේන්තු කිරීම සහ Gantt Chart වැනි මෙවලම් භාවිතයෙන් කාලසටහනක් නිර්මාණය කිරීම.</li>
+                <li><strong>අවදානම් කළමනාකරණය (Risk Management):</strong> ව්‍යාපෘතියට බලපෑ හැකි අභ්‍යන්තර හා බාහිර අවදානම් (උදා: ප්‍රධාන සංවර්ධකයෙකු ඉවත්වීම, තාක්ෂණික ගැටළු) කලින් හඳුනාගෙන, ඒවාට මුහුණ දීමට සැලසුම් සකස් කිරීම.</li>
+                <li><strong>කණ්ඩායම් කළමනාකරණය:</strong> නිවැරදි කුසලතා ඇති කණ්ඩායමක් ගොඩනැගීම, ඔවුන්ට කාර්යයන් පැවරීම, ඔවුන්ව දිරිමත් කිරීම සහ ඔවුන් අතර මනා සන්නිවේදනයක් පවත්වා ගැනීම.</li>
+                <li><strong>পরিবীক্ষণ ও নিয়ন্ত্রণ (Monitoring and Control):</strong> ව්‍යාපෘතිය සැලැස්මට අනුව ක්‍රියාත්මක වන්නේදැයි නිරන්තරයෙන් නිරීක්ෂණය කිරීම. ප්‍රගතිය මැනීම සහ අවශ්‍ය විටදී සැලැස්මට ගැලපීම් සිදු කිරීම.</li>
+            </ul>
+
+            <h3>ව්‍යාපෘති කළමනාකරණ ක්‍රමවේද</h3>
+            <p>
+                SDLC ආකෘතිය මත පදනම්ව, ව්‍යාපෘති කළමනාකරණය කරන ආකාරයද වෙනස් වේ. Agile ක්‍රමවේදය වර්තමානයේ ඉතා ජනප්‍රියයි. එහිදී, සාම්ප්‍රදායික "Project Manager" කෙනෙකු වෙනුවට, ක්‍රියාවලියට සහාය වන <strong>Scrum Master</strong> කෙනෙකු සහ අවශ්‍යතා කළමනාකරණය කරන <strong>Product Owner</strong> කෙනෙකු වැනි භූමිකාවන් ඇත. කණ්ඩායම විසින්ම තම කාර්යයන් සංවිධානය කරගැනීම (self-organizing) Agile හි මූලික ලක්ෂණයකි.
+            </p>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                මෘදුකාංග ව්‍යාපෘති කළමනාකරණය යනු තාක්ෂණික සැලැස්මක්, සාර්ථක නිෂ්පාදනයක් බවට පත් කරන විනයයි. එය නොමැතිව, හොඳම අදහස් පවා අසාර්ථක ව්‍යාපෘති බවට පත්විය හැක.
+            </p>
+            <p>
+                මේ දක්වා අපි මෘදුකාංගයක් නිර්මාණය කිරීමේ ඉහළ මට්ටමේ (high-level) න්‍යායාත්මක කරුණු, සැලසුම්කරණය සහ කළමනාකරණය පිළිබඳව ඉගෙන ගත්තෙමු. දැන්, එම සැලසුම් යථාර්ථයක් බවට පත් කරන මූලිකම තාක්ෂණික කුසලතාව, එනම් ක්‍රමලේඛනය (programming) වෙත පිවිසීමට කාලයයි. අපගේ ඊළඟ මොඩියුලයෙන් <strong>"වැඩසටහන්කරණ මූලික සංකල්ප" (Programming Concepts)</strong> සමගින් අපි එම ගමන ආරම්භ කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

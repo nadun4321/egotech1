@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>තේ උත්පාදන ගණකය - සරල</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<header class="py-5 bg-success text-white text-center">
+    <div class="container">
+        <h1 class="fw-bold">තේ නිෂ්පාදන ලාභ ගණකය</h1>
+        <p class="lead">සරලව ඔබගේ වගාවේ ලාභය ගණනය කරන්න</p>
+    </div>
+</header>
+
+<main class="container my-5">
+    <div class="row g-4">
+        <!-- Input Column -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 text-center">දත්ත ඇතුල් කිරීම</h4>
+
+                    <div class="mb-3">
+                        <label class="form-label">භූමි ප්‍රමාණය (හෙක්ටයර්)</label>
+                        <input id="area" type="number" class="form-control" placeholder="උදා: 1" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">උත්පාදන අනුපාතය - හෙක්ටයරයකින් වසරකට ලැබෙන තේ ප්‍රමාණය </label>
+                        <input id="yield" type="number" class="form-control" placeholder="උදා: 1200 (kg/ha/year)" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">තේ මිල (රු / කිලෝ)</label>
+                        <input id="price" type="number" class="form-control" placeholder="උදා: 1150" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">කම්කරුවන්ගේ දින ගණන</label>
+                        <input id="labour_days" type="number" class="form-control" placeholder="උදා: 40" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">දිනකට වැටුප (රු)</label>
+                        <input id="wage" type="number" class="form-control" placeholder="උදා: 1350" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">පොහොර වියදම (රු)</label>
+                        <input id="fertilizer" type="number" class="form-control" placeholder="උදා: 30000" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">වෙනත් වියදම් (රු)</label>
+                        <input id="other_cost" type="number" class="form-control" placeholder="උදා: 20000" />
+                    </div>
+
+                    <button onclick="calculate()" class="btn btn-success w-100">ගණනය කරන්න</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Column -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 text-center">ප්‍රතිඵල</h4>
+                    <p><strong>සමස්ත වියදම්:</strong> රු <span id="out_total_cost">-</span></p>
+                    <p><strong>ආදායම:</strong> රු <span id="out_income">-</span></p>
+                    <p><strong>ලාභය:</strong> රු <span id="out_profit">-</span></p>
+                </div>
+            </div>
+
+            <!-- Example Section -->
+            <div class="card shadow-sm mt-4 bg-light">
+                <div class="card-body p-4">
+                    <h5 class="mb-3">💡 උදාහරණ ගණනය</h5>
+                    <p>යොදාගත් දත්ත:</p>
+                    <ul>
+                        <li>භූමි ප්‍රමාණය: 1 ha</li>
+                        <li>උත්පාදන අනුපාතය: 1200 kg/ha</li>
+                        <li>තේ මිල: රු 1150 / kg</li>
+                        <li>කම්කරුවන්ගේ දින ගණන: 40</li>
+                        <li>දිනකට වැටුප: රු 1350</li>
+                        <li>පොහොර වියදම: රු 30000</li>
+                        <li>වෙනත් වියදම්: රු 20000</li>
+                    </ul>
+                    <p class="mt-3"><strong>ප්‍රතිඵල:</strong></p>
+                    <ul>
+                        <li>සමස්ත වියදම්: <strong>රු 104,000</strong></li>
+                        <li>ආදායම: <strong>රු 1,380,000</strong></li>
+                        <li>ලාභය: <strong>රු 1,276,000</strong></li>
+                    </ul>
+                    <p class="text-muted small">මෙය මූලික උදාහරණයක් පමණි. ඔබගේ දත්ත ඇතුල් කර ඇත්තේ සත්‍ය ප්‍රතිඵලය වේ.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="alert alert-info mt-3">
+            <h5 class="fw-bold">කම්කරුවන්ගේ දින ගණන කියන්නේ මොකක්ද?</h5>
+            <p>
+                තේ වගාවක් නඩත්තු කරන්න, කැපීම, පළිගැනීම, පිරිසිදු කිරීම වැනි වැඩ සඳහා 
+                කම්කරුවන් භාවිතා කරන <strong>සමස්ත දින ගණන</strong> යි. 
+                මෙය <strong>man-days (මනුෂ්‍ය-දින)</strong> ලෙස ගණනය කරයි.
+            </p>
+        
+            <h6 class="fw-bold mt-3">🔍 උදාහරණයකින් පැහැදිලි කරමු</h6>
+            <ul>
+                <li>කම්කරුවන් 2 දෙනෙක් වැඩ කරනවා</li>
+                <li>ඔවුන් දෙදෙනාම දින 20ක් වැඩ කරනවා</li>
+            </ul>
+        
+            <p>
+                ✔ <strong>කම්කරුවන්ගේ දින ගණන = 2 × 20 = 40 දින</strong>
+            </p>
+        
+            <h6 class="fw-bold mt-3">🤔 මෙය ගණනයට ඇතුල් කරන්නේ මොකක්ද?</h6>
+            <p>මෙය <strong>කම්කරු වැටුප</strong> ගණනය කිරීමට භාවිතා වේ.</p>
+        
+            <p>
+                <strong>උදාහරණය:</strong><br>
+                කම්කරුවන්ගේ දින ගණන: 40<br>
+                දිනකට වැටුප: රු 1,350
+            </p>
+        
+            <p>
+                👉 <strong>කම්කරු වියදම = 40 × 1350 = රු 54,000</strong>
+            </p>
+        </div>
+    </div>
+</main>
+
+<script>
+    function calculate() {
+        let area = parseFloat(document.getElementById("area").value) || 0;
+        let yieldPerHa = parseFloat(document.getElementById("yield").value) || 0;
+        let price = parseFloat(document.getElementById("price").value) || 0;
+        let labourDays = parseFloat(document.getElementById("labour_days").value) || 0;
+        let wage = parseFloat(document.getElementById("wage").value) || 0;
+        let fertilizer = parseFloat(document.getElementById("fertilizer").value) || 0;
+        let other = parseFloat(document.getElementById("other_cost").value) || 0;
+    
+        let totalProduction = area * yieldPerHa;
+        let income = totalProduction * price;
+    
+        let totalCost = (labourDays * wage) + fertilizer + other;
+        let profit = income - totalCost;
+    
+        document.getElementById("out_total_cost").innerText = totalCost.toLocaleString();
+        document.getElementById("out_income").innerText = income.toLocaleString();
+        document.getElementById("out_profit").innerText = profit.toLocaleString();
+    }
+    </script>
+    
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 9 වන කොටස. TypeScript භාවිතයෙන් DOM (Document Object Model) එක හැසිරවීම, HTML අංග තෝරාගැනීම, සහ events භාවිතා කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript DOM Sinhala, DOM Manipulation, getElementById, querySelector, addEventListener, learn TypeScript, ego-techworld">
+    <title>Module 9: Working with the DOM - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 9 – Working with the DOM</h1>
+            <p class="mb-0">DOM සමඟ වැඩ කිරීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. DOM (Document Object Model) යනු කුමක්ද?</h2>
+                <p>වෙබ් බ්‍රව්සරය HTML ලේඛනයක් පූරණය (load) කරන විට, එය එම ලේඛනය සඳහා මතකය තුළ ගසක් වැනි ව්‍යුහයක් (tree-like structure) නිර්මාණය කරයි. මෙය <strong>Document Object Model</strong> හෙවත් <strong>DOM</strong> ලෙස හැඳින්වේ. මෙම DOM එක හරහා TypeScript (සහ JavaScript) වලට HTML පිටුවේ ඇති සියලුම අංග (elements) වෙත පිවිසීමට, ඒවා වෙනස් කිරීමට, අලුතින් එකතු කිරීමට, සහ ඉවත් කිරීමට හැකියාව ලැබේ.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Type Assertions</h2>
+                <p><code>document.getElementById('my-id')</code> වැනි ශ්‍රිතයක් මගින් ලබා දෙන element එකේ type එක TypeScript හරියටම නොදනී (එය <code>HTMLElement | null</code> ලෙස සලකයි). එම නිසා, input field එකක <code>.value</code> වැනි নির্দিষ্ট property එකකට පිවිසීමට පෙර, එම element එක කුමන වර්ගයේදැයි අප TypeScript වලට පැවසිය යුතුය. මෙය <strong>Type Assertion</strong> ලෙස හැඳින්වේ. ඒ සඳහා <code>as</code> යන keyword එක භාවිතා කරයි.</p>
+                 <pre><code class="language-typescript">// We are telling TypeScript to treat this element as an HTMLInputElement
+const myInput = document.getElementById('my-input') as HTMLInputElement;
+console.log(myInput.value);</code></pre>
+            </section>
+            
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                    <p class="text-muted">(මෙම උදාහරණ HTML ගොනුවක් තුළ script tag එකක් යටතේ ක්‍රියාත්මක කළ හැක)</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. Element එකක් තෝරාගෙන Text එක වෙනස් කිරීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;p id="greeting"&gt;Hello!&lt;/p&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const p = document.getElementById('greeting') as HTMLParagraphElement;
+    p.textContent = "Hello, TypeScript!";
+&lt;/script&gt;</code></pre></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Button Click Event එකක් හැසිරවීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;button id="myBtn"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const btn = document.getElementById('myBtn') as HTMLButtonElement;
+    btn.addEventListener('click', () =&gt; {
+        alert('Button was clicked!');
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Input Field එකකින් අගයක් ලබා ගැනීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;input type="text" id="nameInput" placeholder="Enter your name"&gt;
+&lt;button id="greetBtn"&gt;Greet&lt;/button&gt;
+&lt;p id="greetOutput"&gt;&lt;/p&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const nameInput = document.getElementById('nameInput') as HTMLInputElement;
+    const greetBtn = document.getElementById('greetBtn') as HTMLButtonElement;
+    const greetOutput = document.getElementById('greetOutput') as HTMLParagraphElement;
+
+    greetBtn.addEventListener('click', () =&gt; {
+        greetOutput.textContent = `Hello, ${nameInput.value}!`;
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Element එකක Style එක වෙනස් කිරීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;p id="colorText"&gt;This text will change color.&lt;/p&gt;
+&lt;button id="colorBtn"&gt;Change Color&lt;/button&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const colorText = document.getElementById('colorText') as HTMLParagraphElement;
+    const colorBtn = document.getElementById('colorBtn') as HTMLButtonElement;
+
+    colorBtn.addEventListener('click', () =&gt; {
+        colorText.style.color = 'blue';
+        colorText.style.fontSize = '20px';
+    });
+&lt;/script&gt;</code></pre></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. නව Element එකක් නිර්මාණය කර එකතු කිරීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;div id="container"&gt;&lt;/div&gt;
+&lt;button id="addBtn"&gt;Add Item&lt;/button&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const container = document.getElementById('container') as HTMLDivElement;
+    const addBtn = document.getElementById('addBtn') as HTMLButtonElement;
+
+    addBtn.addEventListener('click', () =&gt; {
+        const newPara = document.createElement('p');
+        newPara.textContent = 'This is a new paragraph.';
+        container.appendChild(newPara);
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. CSS Class එකක් Toggle කිරීම</h5><pre><code class="language-html">&lt;!-- CSS --&gt;
+&lt;style&gt;
+    .highlight { background-color: yellow; }
+&lt;/style&gt;
+
+&lt;!-- HTML --&gt;
+&lt;p id="toggleClassText"&gt;Click the button to highlight me.&lt;/p&gt;
+&lt;button id="toggleBtn"&gt;Toggle Highlight&lt;/button&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const textToToggle = document.getElementById('toggleClassText') as HTMLParagraphElement;
+    const toggleBtn = document.getElementById('toggleBtn') as HTMLButtonElement;
+
+    toggleBtn.addEventListener('click', () =&gt; {
+        textToToggle.classList.toggle('highlight');
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. `querySelectorAll` භාවිතය</h5><p>එකම class එක ඇති සියලුම elements තෝරාගෙන loop කරමු.</p><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;ul&gt;
+    &lt;li class="list-item"&gt;Item 1&lt;/li&gt;
+    &lt;li class="list-item"&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const listItems = document.querySelectorAll('.list-item');
+    listItems.forEach(item =&gt; {
+        // Here, TypeScript knows 'item' is a generic Element. We can cast it if needed.
+        (item as HTMLLIElement).style.color = 'green';
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Form එකක් Submit කිරීම Handle කිරීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;form id="myForm"&gt;
+    &lt;input type="text" id="todoInput" placeholder="New To-Do"&gt;
+    &lt;button type="submit"&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const form = document.getElementById('myForm') as HTMLFormElement;
+    const todoInput = document.getElementById('todoInput') as HTMLInputElement;
+
+    form.addEventListener('submit', (event: SubmitEvent) =&gt; {
+        event.preventDefault(); // Prevents the page from reloading
+        console.log(`New To-Do: ${todoInput.value}`);
+        todoInput.value = ''; // Clear the input
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Image `src` Attribute එක වෙනස් කිරීම</h5><pre><code class="language-html">&lt;!-- HTML --&gt;
+&lt;img id="myImage" src="https://placehold.co/100x100/007acc/white?text=TS"&gt;
+&lt;button id="changeImgBtn"&gt;Change Image&lt;/button&gt;
+
+&lt;!-- TypeScript --&gt;
+&lt;script&gt;
+    const image = document.getElementById('myImage') as HTMLImageElement;
+    const changeImgBtn = document.getElementById('changeImgBtn') as HTMLButtonElement;
+
+    changeImgBtn.addEventListener('click', () =&gt; {
+        image.src = 'https://placehold.co/100x100/e86f00/white?text=JS';
+    });
+&lt;/script&gt;</code></pre></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. `null` Check කිරීම</h5><p>Element එකක් පිටුවේ නොතිබිය හැකි නිසා, `getElementById` මගින් `null` return විය හැක. එබැවින්, එය භාවිතා කිරීමට පෙර `null` දැයි පරීක්ෂා කිරීම ආරක්ෂිත වේ.</p><pre><code class="language-typescript">const maybeBtn = document.getElementById('nonExistentBtn'); // This button doesn't exist
+
+if (maybeBtn) {
+    // This code will not run
+    maybeBtn.addEventListener('click', () =&gt; console.log('Clicked!'));
+} else {
+    console.log("Button not found.");
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Button not found.</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ කොටස: Final Project →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="පරිගණක ක්‍රමලේඛනයේ (Programming) අත්තිවාරම වන විචල්ය (Variables) යනු කුමක්ද? මෙම සවිස්තරාත්මක Sinhala ICT Basics මාර්ගෝපදේශය මගින් විචල්ය වර්ග, නම් කිරීමේ නීති, සහ ප්‍රායෝගික උදාහරණ ඉගෙන ගන්න. O/L සහ A/L ICT සිසුන් සඳහා විශේෂයි.">
+    <meta name="keywords" content="විචල්ය, variables in Sinhala, ICT basics, programming sinhala, ICT lessons, O/L ICT sinhala, විචල්ය යනු">
+    <title>විචල්ය යනු? | The Ultimate Guide to Variables in Sinhala for Beginners</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; }
+        h1, h2, h3 { color: #0056b3; }
+        code { background-color: #f0f0f0; padding: 2px 5px; border-radius: 4px; color: #c7254e; }
+        pre { color: #000; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert-info { background-color: #e7f3fe; border-left: 5px solid #2196F3; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center">
+        <h1 class="display-4">විචල්ය (Variable) යනු කුමක්ද?</h1>
+        <p class="lead">Programming ලෝකයට අඩිය තියන ඔබට නැතුවම බැරි වන, සරලම සහ වැදගත්ම සංකල්පය පිළිබඳ සවිස්තරාත්මක සිංහල මාර්ගෝපදේශය.</p>
+    </div>
+
+    <p>පරිගණක විද්‍යාව හෝ තොරතුරු තාක්ෂණය (ICT) ඉගෙන ගන්නා විට ඔබට නිතරම ඇසෙන වචනයක් තමයි **"විචල්ය" (Variable)** කියන්නේ. හරියට ගෙයක් හදන්න ගඩොල් ඕන වෙනවා වගේ, පරිගණක වැඩසටහනක් (Program) හදන්න විචල්යයන් නැතුවම බැහැ. ඇත්තටම මේක හිතන තරම් සංකීර්ණ දෙයක් නෙවෙයි. ඔබ O/L හෝ A/L ICT කරන ශිෂ්‍යයෙක් උනත්, Programming ඉගෙනගන්න පටන් ගත්ත කෙනෙක් උනත්, මේ ලිපිය අවසානයේ ඔබට විචල්යයන් ගැන ඉතාම පැහැදිලි අවබෝධයක් ලැබෙන බවට සහතිකයි!</p>
+    <p>මේ ලිපියෙන් අපි කතා කරන්නේ:</p>
+    <ul>
+        <li>විචල්යයක් කියන්නේ සරලවම මොකක්ද?</li>
+        <li>ඇයි අපිට Programming වලදී විචල්යයන් අවශ්‍ය වෙන්නේ?</li>
+        <li>විචල්යයක් හදාගන්නේ (create) කරන්නේ කොහොමද?</li>
+        <li>විචල්ය නම් කිරීමේදී පිළිපැදිය යුතු නීති සහ හොඳම පුරුදු මොනවද?</li>
+        <li>පොදුවේ භාවිතා වන විචල්ය වර්ග (Data Types) මොනවද?</li>
+        <li>විචල්යයක व्याප්තිය (Scope) කියන්නේ මොකක්ද?</li>
+        <li>ප්‍රායෝගික උදාහරණ සහ තවත් බොහෝ දේ!</li>
+    </ul>
+
+    <hr>
+
+    <h2>විචල්යයක් (Variable) යනු කුමක්ද? 🤔</h2>
+    <p>සරලම විදිහට කිව්වොත්, **විචල්යයක් යනු දත්තයක් (data) තාවකාලිකව ගබඩා කර තබා ගැනීමට යොදාගන්නා, නමක් සහිත මතක අවකාශයකි (named storage location).**</p>
+    <p>මේක තව ටිකක් සරල කරගමු. හිතන්න ඔබේ කාමරයේ බඩු දාන්න පාවිච්චි කරන පෙට්ටියක් (box) ගැන. [Image of a labeled cardboard box]</p>
+    <ul>
+        <li>ඔබ ඒ පෙට්ටියට නමක් දෙනවා, උදාහරණයක් විදිහට "පොත්" කියලා. මේ පෙට්ටියේ නම තමයි **විචල්යයේ නම (Variable Name)**.</li>
+        <li>ඔබ ඒ පෙට්ටිය ඇතුළට ඔබේ පොත් දානවා. ඒ පොත් තමයි **විචල්යයේ අගය (Value)**.</li>
+        <li>ඔබට ඕනෑම වෙලාවක ඒ පෙට්ටිය ඇරලා පොත් අයින් කරලා, ඒ වෙනුවට සෙල්ලම් බඩු දාන්න පුළුවන්. ඒ කියන්නේ පෙට්ටියේ අන්තර්ගතය **වෙනස් කරන්න (vary/change)** පුළුවන්.</li>
+    </ul>
+    <p>Programming වලදී විචල්යයක් කියන්නෙත් මේ වගේම දෙයක්. පරිගණකයේ මතකය (Memory/RAM) කියන විශාල ගබඩාවේ, අපේ දත්තයක් (උදා: නමක්, වයසක්, ලකුණු ගණනක්) දාලා තියන්න අපි පොඩි "ඉඩක්" වෙන් කරගන්නවා. ඒ ඉඩට අපි පහසුවෙන් මතක තියාගන්න පුළුවන් නමක් දෙනවා. අන්න ඒකට තමයි අපි **විචල්යයක්** කියන්නේ. "Variable" කියන ඉංග්‍රීසි වචනයේ තේරුම "වෙනස් විය හැකි" යන්නයි. ඒ, විචල්යයක අගය වැඩසටහන ක්‍රියාත්මක වන අතරතුරේදී අපිට අවශ්‍ය විදිහට වෙනස් කරන්න පුළුවන් නිසයි.</p>
+
+    <div class="alert alert-info">
+        <strong>මූලික කොටස් දෙක:</strong> සෑම විචල්යයකටම ප්‍රධාන කොටස් දෙකක් තියෙනවා:
+        <ol>
+            <li><strong>නාමය (Name / Identifier):</strong> අපි ඒ මතක ඉඩ හඳුනාගන්න දෙන නම (උදා: `userName`, `score`, `age`).</li>
+            <li><strong>අගය (Value):</strong> ඒ මතක ඉඩ ඇතුළේ අපි ගබඩා කරන දත්තය (උදා: `"Nimal"`, `100`, `25`).</li>
+        </ol>
+    </div>
+
+    <hr>
+
+    <h2>අපිට විචල්යයන් අවශ්ය වන්නේ ඇයි? 🧐</h2>
+    <p>විචල්යයන් නැතුව program එකක් ලියන්න බැරි තරම්. ඒවායින් ලැබෙන ප්‍රයෝජන කිහිපයක් පහත දැක්වෙනවා.</p>
+
+    <h3>1. තොරතුරු ගබඩා කිරීම (Storing Information)</h3>
+    <p>පරිගණක වැඩසටහනකට විවිධ දේවල් මතක තියාගන්න සිද්ධ වෙනවා. උදාහරණයක් විදිහට, ඔබ ෆේස්බුක් ලොග් වෙනකොට ඔබේ username එක, ගේම් එකක් ගහනකොට ඔබේ score එක, online shop එකකින් බඩුවක් ගන්නකොට ඒකේ මිල වගේ දේවල් පරිගණකය මතක තියාගන්න ඕන. මේ වගේ තොරතුරු මතකයේ තියාගන්න තමයි විචල්යයන් පාවිච්චි කරන්නේ.</p>
+    <pre><code>
+# Python Example
+user_name = "Kamal Perera"
+current_score = 4500
+item_price = 150.75
+is_logged_in = True
+    </code></pre>
+
+    <h3>2. කේතය නැවත භාවිත කිරීම (Reusability)</h3>
+    <p>හිතන්න, ඔබට ඔබේ program එකේ තැන් දහයකදී '3.14159' (π - පයි අගය) කියන අගය භාවිතා කරන්න ඕන කියලා. හැමතැනම ඒ අගය type කරනවා වෙනුවට, `pi = 3.14159` කියලා විචල්යයක් හදාගත්තාම, ඔබට අවශ්‍ය හැම තැනකම `pi` කියන නම විතරක් භාවිතා කරන්න පුළුවන්. පස්සේ කවදාහරි π අගය තවත් දශමස්ථාන ගාණකට නිවැරදි කරන්න ඕන වුනොත්, ඔබ කළ යුත්තේ අර විචල්යය හදපු තැන විතරක් වෙනස් කරන එකයි. තැන් දහයම වෙනස් කරන්න අවශ්‍ය වෙන්නේ නැහැ.</p>
+
+    <h3>3. කේතය කියවීමට සහ තේරුම් ගැනීමට පහසු කිරීම (Making Code Readable)</h3>
+    <p>හොඳට නමක් දාපු විචල්යයක් දැක්කම, ඒකෙන් මොකක්ද වෙන්නේ කියලා ලේසියෙන්ම තේරුම් ගන්න පුළුවන්. පහත උදාහරණ දෙක බලන්න.</p>
+    <p><strong>තේරුම් ගැනීමට අපහසු කේතය:</strong></p>
+    <pre><code>
+x = 15000
+y = 0.1
+z = x * y
+print(z) # ප්‍රතිදානය: 1500.0
+    </code></pre>
+    <p><strong>තේරුම් ගැනීමට පහසු කේතය:</strong></p>
+    <pre><code>
+salary = 15000
+tax_rate = 0.1
+tax_amount = salary * tax_rate
+print(tax_amount) # ප්‍රතිදානය: 1500.0
+    </code></pre>
+    <p>දෙකෙන්ම වෙන්නේ එකම දේ උනත්, `salary`, `tax_rate` වගේ තේරුමක් තියෙන නම් භාවිතා කරපුවාම කේතය කියවන ඕනම කෙනෙකුට වෙන්නේ මොකක්ද කියලා ලේසියෙන්ම තේරෙනවා.</p>
+
+    <hr>
+
+    <h2>විචල්යයක් සාදා ගන්නේ කෙසේද? (Declaring and Initializing) 🛠️</h2>
+    <p>විචල්යයක් නිර්මාණය කිරීමේදී ප්‍රධාන පියවර දෙකක් තියෙනවා. සමහර programming languages වලදී මේ දෙකම එක පාර කරන්න පුළුවන්.</p>
+    <ol>
+        <li><strong>ප්‍රකාශ කිරීම (Declaration):</strong> "මම මෙන්න මේ නමින් විචල්යයක් හදනවා" කියලා programming language එකට කියන එක. මේක හරියට පෙට්ටියක් ගෙනල්ලා, ඒකට නමක් ගහනවා වගේ වැඩක්.</li>
+        <li><strong>ආරම්භක අගයක් ලබා දීම (Initialization):</strong> ඒ හදාගත් විචල්යයට මුල්ම අගය දෙන එක. මේක හරියට අර නම ගහපු පෙට්ටියට මුලින්ම මොනවාහරි දෙයක් දානවා වගේ.</li>
+    </ol>
+    <p>මේ ක්‍රියාවලිය විවිධ programming languages වලදී පොඩි පොඩි වෙනස්කම් සහිතව සිද්ධ වෙනවා.</p>
+
+    <h3>උදාහරණ:</h3>
+    <h4>1. Python වලදී:</h4>
+    <p>Python වලදී Declaration සහ Initialization එකටම තමයි කරන්නේ. විචල්යයේ වර්ගය (Data Type) මොකක්ද කියලා කලින් කියන්න අවශ්‍ය නැහැ. දාන අගය අනුව Python ඒක තීරණය කරගන්නවා (Dynamic Typing).</p>
+    <pre><code>
+# Declaration and Initialization in one step
+name = "Sunil"
+age = 30
+    </code></pre>
+
+    <h4>2. Java හෝ C++ වලදී:</h4>
+    <p>මේ වගේ languages වලදී, විචල්යයක් හදන්න කලින් ඒකේ දාන්න යන දත්ත වර්ගය (Data Type) මොකක්ද කියලා අනිවාර්යයෙන්ම කියන්න ඕන (Static Typing). Declaration සහ Initialization එකට හෝ වෙන වෙනම කරන්න පුළුවන්.</p>
+    <pre><code>
+// Declaration
+int studentAge; 
+String studentName;
+
+// Initialization
+studentAge = 21;
+studentName = "Amara";
+
+// Declaration and Initialization together
+double price = 499.99;
+    </code></pre>
+
+    <h4>3. JavaScript වලදී:</h4>
+    <p>JavaScript වලදී `let`, `const`, හෝ `var` කියන keywords භාවිතා කරලා විචල්ය ප්‍රකාශ කරනවා.</p>
+    <pre><code>
+// Declaration
+let score;
+
+// Initialization
+score = 100;
+
+// Declaration and Initialization together
+let playerName = "Ranjan";
+    </code></pre>
+
+    <h3>අගයක් පැවරීම සහ නැවත පැවරීම (Assignment and Re-assignment)</h3>
+    <p>විචල්යයකට අගයක් ලබා දීම සඳහා සමාන ලකුණ (`=`) භාවිතා කරනවා. இதை **Assignment Operator** ලෙස හඳුන්වයි.</p>
+    <pre><code>
+score = 50  # score විචල්යයට 50 අගය පවරනවා
+score = 100 # දැන් score විචල්යයේ අගය 100 ලෙස වෙනස් වෙනවා (නැවත පැවරීම)
+score = score + 10 # දැන් score එක 110 වෙනවා (පැවති අගයට 10ක් එකතු කර නැවත පවරනවා)
+    </code></pre>
+
+    <hr>
+
+    <h2>විචල්ය නම් කිරීමේ නීති (Variable Naming Rules & Conventions) 📜</h2>
+    <p>විචල්යයකට හිතෙන හිතෙන විදිහට නමක් දෙන්න බැහැ. ඒකට අදාළ නීති මාලාවක් සහ හොඳම පුරුදු කිහිපයක් තියෙනවා.</p>
+
+    <h3>අනිවාර්යයෙන් පිළිපැදිය යුතු නීති (The Rules)</h3>
+    <ol>
+        <li><strong>අකුරකින් හෝ යටින් ඉරකින් (underscore `_`) පටන් ගත යුතුය:</strong> නමක් ඉලක්කමකින් පටන් ගන්න බැහැ.
+            <ul>
+                <li>✔️ හරි: `name`, `_name`, `name1`</li>
+                <li>❌ වැරදියි: `1name`</li>
+            </ul>
+        </li>
+        <li><strong>ඉංග්‍රීසි අකුරු (a-z, A-Z), ඉලක්කම් (0-9) සහ යටින් ඉරි (underscore `_`) පමණක් අඩංගු විය හැක:</strong> විශේෂ συμβόλων (`@`, `#`, `$`, `%`, `&`, `-`) භාවිතා කරන්න බැහැ.
+            <ul>
+                <li>✔️ හරි: `user_age`, `playerScore1`</li>
+                <li>❌ වැරදියි: `user-age`, `player@score`</li>
+            </ul>
+        </li>
+        <li><strong>Case-Sensitive වේ:</strong> Simple සහ Capital අකුරු වෙනස් විදිහට සලකනවා. `age`, `Age` සහ `AGE` කියන්නේ විචල්ය තුනක්.</li>
+        <li><strong>Reserved Keywords භාවිතා කළ නොහැක:</strong> සෑම programming language එකකටම වෙන් කරගත් වචන (Keywords) තියෙනවා (උදා: `if`, `else`, `for`, `while`, `class`). මේ වචන විචල්ය නාම ලෙස භාවිතා කරන්න බැහැ.</li>
+    </ol>
+
+    <h3>හොඳම පුරුදු සහ සම්ප්රදායන් (Best Practices & Conventions)</h3>
+    <p>මේවා නීති නොවුනත්, ලොව පුරා සිටින programmers ලා පිළිපදින සම්ප්‍රදායන් නිසා ඔබේ කේතය වෘත්තීය මට්ටමකට ගේන්න මේවා අනුගමනය කිරීම ඉතා වැදගත්.</p>
+    <ul>
+        <li><strong>තේරුමක් ඇති, විස්තරාත්මක නම් භාවිතා කරන්න:</strong> `x`, `y`, `a` වගේ නම් වෙනුවට `userName`, `totalPrice`, `numberOfStudents` වගේ දැක්ක ගමන් තේරෙන නම් භාවිතා කරන්න.</li>
+        <li><strong>නියත නාමකරණ සම්ප්‍රදායක් (Naming Convention) අනුගමනය කරන්න:</strong> වචන කිහිපයකින් හැදෙන විචල්ය නාම ලියන ප්‍රධාන විදි කිහිපයක් තියෙනවා.
+            <ul>
+                <li><strong>camelCase:</strong> පළමු වචනය simple වලින් පටන් ගෙන, ඉන්පසු එන සෑම වචනයකම පළමු අකුර capital වලින් ලියනවා. (බහුලවම Java, JavaScript වල භාවිතා වේ.)<br>උදා: `myFirstName`, `shoppingCartTotal`</li>
+                <li><strong>snake_case:</strong> සියලුම වචන simple වලින් ලියා, වචන අතර යටින් ඉරක් (`_`) යොදනවා. (බහුලවම Python වල භාවිතා වේ.)<br>උදා: `my_first_name`, `shopping_cart_total`</li>
+                <li><strong>PascalCase:</strong> සෑම වචනයකම පළමු අකුර capital වලින් ලියනවා. (බොහෝ විට Classes නම් කිරීමට භාවිතා වේ.)<br>උදා: `MyFirstName`, `ShoppingCartTotal`</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h2>විචල්යයන්ගේ පොදු දත්ත වර්ග (Common Data Types) 🔢🔤</h2>
+    <p>විචල්යයකට දාන්න පුළුවන් දත්ත එකම වර්ගයේ නැහැ. අපි ගබඩා කරන දත්තයේ ස්වභාවය අනුව එය විවිධ වර්ග (Types) වලට බෙදෙනවා. මේවාට **Data Types** කියා කියනවා. ප්‍රධානම Data Types කිහිපයක් මෙන්න.</p>
+
+    <h3>1. Integer (පූර්ණ සංඛ්යා)</h3>
+    <p>දශමස්ථාන නැති, ධන හෝ ඍණ සම්පූර්ණ සංඛ්‍යා මේ වර්ගයට අයත් වේ. බොහෝ languages වල `int` ලෙස මෙය හඳුන්වයි.</p>
+    <ul>
+        <li><strong>උදාහරණ:</strong> වයස, ශිෂ්‍යයන් ගණන, වර්ෂය.</li>
+    </ul>
+    <pre><code>
+# Python
+user_age = 28
+number_of_items = 50
+year = 2025
+
+# Java
+int userAge = 28;
+int numberOfItems = 50;
+    </code></pre>
+
+    <h3>2. Float / Double (ทศම සංඛ්යා)</h3>
+    <p>දශමස්ථාන සහිත සංඛ්‍යා මේ වර්ගයට අයත් වේ. `float` සහ `double` අතර වෙනස වන්නේ `double` එකකට ගබඩා කළ හැකි දශමස්ථාන ගණන (precision) වැඩි වීමයි. එදිනෙදා භාවිතයේදී බොහෝ විට `float` ප්‍රමාණවත් වේ.</p>
+    <ul>
+        <li><strong>උදාහරණ:</strong> භාණ්ඩයක මිල, උස (මීටර් වලින්), π අගය.</li>
+    </ul>
+    <pre><code>
+# Python
+item_price = 199.99
+pi_value = 3.14159
+height_in_meters = 1.75
+
+# Java
+float itemPrice = 199.99f; // f denotes it's a float
+double piValue = 3.1415926535;
+    </code></pre>
+
+    <h3>3. String (අක්ෂර වැල්)</h3>
+    <p>තනි අකුරක්, වචනයක්, වාක්‍යයක් හෝ අක්ෂර එකතුවක් String ලෙස හැඳින්වේ. Strings සෑම විටම උඩු කොමා (Single quotes `' '` හෝ Double quotes `" "`) ඇතුළේ ලිවිය යුතුය. බොහෝ languages වල `str` හෝ `String` ලෙස හඳුන්වයි.</p>
+    <ul>
+        <li><strong>උදාහරණ:</strong> නමක්, ලිපිනයක්, ඊමේල් ලිපිනයක්, පණිවිඩයක්.</li>
+    </ul>
+    <pre><code>
+# Python
+student_name = "Nimali Silva"
+message = 'Hello World!'
+email = "nimali@email.com"
+
+# Java
+String studentName = "Nimali Silva";
+    </code></pre>
+
+    <h3>4. Boolean (බුලියන)</h3>
+    <p>යමක් "හරි" ද "වැරදි" ද, "ඔව්" ද "නැහැ" ද, "සත්‍ය" ද "අසත්‍ය" ද යන්න නිරූපණය කිරීමට Boolean data type එක භාවිතා කරයි. මෙයට තිබිය හැක්කේ අගයන් දෙකක් පමණි: **True** (සත්‍ය) හෝ **False** (අසත්‍ය). බොහෝ languages වල `bool` හෝ `boolean` ලෙස හඳුන්වයි. මේවා තීරණ ගැනීමේදී (conditional logic) ඉතා වැදගත් වේ.</p>
+    <ul>
+        <li><strong>උදාහරණ:</strong> පරිශීලකයෙක් login වී සිටීද? (`isLoggedIn`), ගෙවීම සම්පූර්ණද? (`isPaymentComplete`).</li>
+    </ul>
+    <pre><code>
+# Python
+is_logged_in = True
+has_permission = False
+
+# Java
+boolean isLoggedIn = true;
+boolean hasPermission = false;
+    </code></pre>
+    <p><strong>භාවිතය:</strong></p>
+    <pre><code>
+if is_logged_in == True:
+    print("Welcome to your profile!")
+else:
+    print("Please log in first.")
+    </code></pre>
+
+    <hr>
+    
+    <h2>විචල්යයක व्याප්තිය (Variable Scope) 🌐</h2>
+    <p>Scope කියන්නේ ටිකක් advanced සංකල්පයක් උනත්, ICT basics ඉගෙන ගන්න ඔබට මේ ගැන මූලික අවබෝධයක් තිබීම ඉතා වැදගත්. සරලවම, **Scope එකක් කියන්නේ program එකේ යම් විචල්යයක් වලංගු වන (accessible) ප්‍රදේශයයි.**</p>
+    <p>හිතන්න ඔබේ ගෙදර Wi-Fi router එක ගැන. ඔබට ගේ ඇතුලේ ඉන්නකොට Wi-Fi signal හොඳටම තියෙනවා. ඒත් පාරට බැස්සම signal නැති වෙනවා. ඒ කියන්නේ Wi-Fi එකේ "scope" එක ඔබේ ගෙදරට සීමා වෙලා. විචල්යත් ඒ වගේ තමයි. සමහර විචල්යයන් program එකේ ඕනම තැනක ඉඳන් පාවිච්චි කරන්න පුළුවන්, සමහර ඒවා යම්කිසි කොටසකට විතරක් සීමා වෙලා.</p>
+    <p>ප්‍රධාන Scope වර්ග දෙකක් තියෙනවා.</p>
+
+    <h3>1. Global Scope</h3>
+    <p>යම් function එකක් හෝ code block එකක් ඇතුළත නොව, program එකේ ප්‍රධාන මට්ටමේ (main level) හදන විචල්යයන් Global Scope එකට අයත් වේ. මේවා program එකේ **ඕනෑම තැනක සිට** භාවිතා කළ හැක.</p>
+    <pre><code>
+# Python Example
+player_name = "Ravi"  # This is a global variable
+
+def print_player_name():
+    print("Inside the function, player is:", player_name)
+
+print_player_name()
+print("Outside the function, player is:", player_name)
+
+# Output:
+# Inside the function, player is: Ravi
+# Outside the function, player is: Ravi
+    </code></pre>
+    <p>Global variables පහසු උනත්, විශාල program වලදී এগুলো භාවිතා කිරීමෙන් අනවශ්‍ය ගැටළු (bugs) ඇතිවිය හැකි නිසා, අවශ්‍යම තැනකදී පමණක් භාවිතා කිරීම සුදුසුයි.</p>
+
+    <h3>2. Local Scope</h3>
+    <p>Function එකක් හෝ code block එකක් (`{}` වරහන් වැනි) **ඇතුළත** හදන විචල්යයන් Local Scope එකට අයත් වේ. මේවා වලංගු වන්නේ ඒවා හදපු function/block එක **ඇතුළත පමණි**. එයින් පිටතදී ඒවා භාවිතා කළ නොහැක.</p>
+    <pre><code>
+# Python Example
+def calculate_bonus():
+    bonus_amount = 5000  # This is a local variable
+    print("Bonus inside function is:", bonus_amount)
+
+calculate_bonus()
+
+# The line below will cause an ERROR because 'bonus_amount' is not defined in the global scope.
+# print(bonus_amount) 
+# NameError: name 'bonus_amount' is not defined
+    </code></pre>
+    <p>Local variables භාවිතා කිරීමෙන් program එකේ විවිධ කොටස් එකිනෙකට ස්වාධීනව ක්‍රියාත්මක වන නිසා, කේතය වඩාත් පිළිවෙල සහ ආරක්ෂිත වේ.</p>
+
+    <hr>
+
+    <h2>නියතයන් සහ විචල්යයන් (Constants vs. Variables) ⚖️</h2>
+    <p>විචල්යයක් (Variable) යනු අගය වෙනස් කළ හැකි දෙයක් බව අපි දැන් දන්නවා. නමුත් සමහර වෙලාවට program එකේදී කවදාවත් වෙනස් නොවන අගයන් අපිට භාවිතා කරන්න වෙනවා. උදාහරණයක් විදිහට π අගය (3.14159). මෙවැනි, අගය වෙනස් කළ නොහැකි විචල්යයන් **නියතයන් (Constants)** ලෙස හඳුන්වනවා.</p>
+    <p>විවිධ languages වලදී Constants හදන විදි වෙනස්.</p>
+    <ul>
+        <li><strong>JavaScript/Java:</strong> `const` (JavaScript) හෝ `final` (Java) කියන keyword එක භාවිතා කරනවා.
+            <pre><code>const PI = 3.14;</code></pre>
+        </li>
+        <li><strong>Python:</strong> Python වල Constants සඳහා විශේෂ keyword එකක් නැහැ. නමුත් සම්ප්‍රදායක් (convention) ලෙස, වෙනස් නොකළ යුතු විචල්යයන්ගේ නම් සම්පූර්ණයෙන්ම **CAPITAL අකුරු වලින්** ලියනවා.
+            <pre><code>PI = 3.14159
+TAX_RATE = 0.15</code></pre>
+        </li>
+    </ul>
+    <p>නියතයන් භාවිතා කිරීමෙන්, වැරදීමකින්වත් එම අගයන් වෙනස් වීම වළක්වා ගන්නත්, කේතය කියවන කෙනාට මෙය ස්ථිර අගයක් බව පහසුවෙන් තේරුම් ගන්නත් පුළුවන්.</p>
+
+    <hr>
+
+    <h2>ප්රායෝගික උදාහරණ (Practical Examples) 💻</h2>
+    <p>අපි මේ ඉගෙන ගත්ත දේවල් තවත් හොඳින් තහවුරු කරගන්න, සරල උදාහරණ කිහිපයක් බලමු. අපි Python language එක මේ සඳහා භාවිතා කරමු.</p>
+
+    <h3>උදාහරණය 1: සරල Calculator එකක්</h3>
+    <p>සංඛ්‍යා දෙකක් එකතු කර, අඩු කර, ගුණ කර, බෙදා ප්‍රතිඵලය පෙන්වන program එකක්.</p>
+    <pre><code>
+# 1. Declare and initialize variables for two numbers
+number1 = 20
+number2 = 5
+
+# 2. Perform calculations and store results in new variables
+sum_result = number1 + number2
+difference_result = number1 - number2
+product_result = number1 * number2
+division_result = number1 / number2
+
+# 3. Print the results to the screen with descriptive text
+print("First Number is:", number1)
+print("Second Number is:", number2)
+print("------------------------")
+print("Sum (එකතුව):", sum_result)
+print("Difference (අන්තරය):", difference_result)
+print("Product (ගුණිතය):", product_result)
+print("Division (බෙදීම):", division_result)
+    </code></pre>
+
+    <h3>උදාහරණය 2: පරිශීලක තොරතුරු ගබඩා කිරීම</h3>
+    <p>ශිෂ්‍යයෙකුගේ මූලික තොරතුරු විචල්යයන් වල ගබඩා කර, පිළිගැනීමේ පණිවිඩයක් සකසමු.</p>
+    <pre><code>
+# Store student information in variables
+student_name = "Pavan Gunarathne"
+student_age = 17
+student_grade = 12
+is_ict_student = True # A boolean variable
+
+# Create a welcome message using the variables
+welcome_message = "Welcome, " + student_name + "!"
+details_message = "You are " + str(student_age) + " years old and you are in Grade " + str(student_grade) + "."
+
+# Print the messages
+print(welcome_message)
+print(details_message)
+
+# Use the boolean variable in an if-condition
+if is_ict_student == True:
+    print("We are happy to have you in our ICT class.")
+else:
+    print("Enjoy your studies in the other streams.")
+    </code></pre>
+    <p><em>සැලකිය යුතුයි: මෙහි `str(student_age)` ලෙස භාවිතා කර ඇත්තේ integer අගයක් string එකක් සමග එකතු (concatenate) කිරීමට පෙර එය string බවට පරිවර්තනය කිරීමටයි.</em></p>
+
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>ඉතින්, විචල්ය (Variables) කියන්නේ programming වල හදවත වගේ. ඒවා නැතුව අපිට දත්ත ගබඩා කරන්න, ගණනය කිරීම් කරන්න, හෝ වැඩසටහන් වලට තර්කනයක් (logic) ගොඩනගන්න බැහැ. මෙම ලිපියෙන් ඔබ **ICT basics** වල ඉතාම වැදගත් කොටසක් වන විචල්යයන් ගැන ගැඹුරු අවබෝධයක් ලබාගන්න ඇති කියලා අපි විශ්වාස කරනවා.</p>
+    <p>අපි ඉගෙන ගත් ප්‍රධාන කරුණු:</p>
+    <ul>
+        <li><strong>විචල්යයක්</strong> යනු දත්ත ගබඩා කරන, නමක් සහිත මතක අවකාශයකි.</li>
+        <li>ඒවා දත්ත ගබඩා කිරීමට, කේතය කියවීමට පහසු කිරීමට, සහ නැවත භාවිතයට අත්‍යවශ්‍ය වේ.</li>
+        - විචල්යයක් **ප්‍රකාශ කිරීම (Declare)** සහ **ආරම්භක අගයක් දීම (Initialize)** යනු පියවර දෙකයි.</li>
+        <li>නම් කිරීමේදී නීති සහ හොඳම පුරුදු (camelCase, snake_case) අනුගමනය කිරීම වැදගත් වේ.</li>
+        <li>**Integer, Float, String, සහ Boolean** යනු බහුලවම භාවිතා වන දත්ත වර්ග වේ.</li>
+        <li>විචල්යයක් වලංගු වන ප්‍රදේශය **Scope** (Global/Local) ලෙස හැඳින්වේ.</li>
+    </ul>
+    <p>දැන් ඔබට විචල්යයන් යනු කුමක්ද යන්න පිළිබඳව පැහැදිලි චිත්‍රයක් තිබෙනවා. ඔබේ programming ගමනේ පළමු සහ වැදගත්ම පියවර ඔබ සාර්ථකව තබා අවසන්! දැන් ඉතිරිව ඇත්තේ මේවා භාවිතා කර පුහුණු වීමයි. ඉහත උදාහරණ ඔබේ පරිගණකයේ ක්‍රියාත්මක කර බලන්න, අගයන් වෙනස් කර ලැබෙන ප්‍රතිඵල අධ්‍යයනය කරන්න.</p>
+    <p><strong>ඊළඟට මොකක්ද?</strong> ඔබ විචල්යයන් ගැන හොඳින්ම දන්නා නිසා, අපේ ඊළඟ ලිපිය වන **"ලූප් (Loops) යනු කුමක්ද?"** කියවන්නට අපි ඔබට ආරාධනා කරනවා. එහිදී අපි එකම කාර්යය නැවත නැවතත් කරන්නේ කෙසේදැයි ඉගෙන ගනිමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

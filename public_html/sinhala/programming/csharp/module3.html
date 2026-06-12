@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C# පාඨමාලාවේ 3 වන කොටස. Arithmetic, Assignment, Comparison, සහ Logical Operators (ක්‍රියාකරුවන්) භාවිතයෙන් ගණනය කිරීම් සහ තීරණ ගන්නා ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C# Operators Sinhala, arithmetic operators, comparison operators, logical operators, learn C#, ego-techworld">
+    <title>Module 3: ක්‍රියාකරුවන් (Operators) - C# Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-csharp"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 3 – ක්‍රියාකරුවන්</h1>
+            <p class="mb-0">Operators</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Operators යනු කුමක්ද?</h2>
+                <p>Operators යනු variables සහ අගයන් මත විවිධ මෙහෙයුම් (operations) සිදු කිරීමට භාවිතා කරන විශේෂ සංකේත වේ. උදාහරණයක් ලෙස, <code>+</code> operator එක අංක දෙකක් එකතු කිරීමට භාවිතා කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. ප්‍රධාන Operator වර්ග</h2>
+                <p>C# හි Operator වර්ග කිහිපයක් ඇත. අපි බහුලවම භාවිතා වන වර්ග කිහිපයක් දෙස බලමු.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Operator වර්ගය</th>
+                                <th>විස්තරය</th>
+                                <th>උදාහරණ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Arithmetic Operators</strong></td>
+                                <td>ගණිතමය ගණනය කිරීම් සඳහා</td>
+                                <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Assignment Operators</strong></td>
+                                <td>Variables වලට අගයන් පැවරීමට</td>
+                                <td><code>=</code>, <code>+=</code>, <code>-=</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comparison Operators</strong></td>
+                                <td>අගයන් දෙකක් සංසන්දනය කිරීමට</td>
+                                <td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Logical Operators</strong></td>
+                                <td>කොන්දේසි එකට සම්බන්ධ කිරීමට</td>
+                                <td><code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-4"><div class="card-body">
+                    <h5 class="card-title">1. Arithmetic Operators (ගණිතමය ක්‍රියාකරුවන්)</h5>
+                    <p>සරල ගණිත කර්ම කිහිපයක් සිදු කර බලමු.</p>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        int x = 15;
+        int y = 4;
+        Console.WriteLine("Sum: " + (x + y));        // එකතු කිරීම
+        Console.WriteLine("Difference: " + (x - y)); // අඩු කිරීම
+        Console.WriteLine("Product: " + (x * y));    // ගුණ කිරීම
+        Console.WriteLine("Division: " + (x / y));    // පූර්ණ සංඛ්‍යා බෙදීම
+        Console.WriteLine("Remainder: " + (x % y));   // ඉතිරිය සෙවීම (Modulus)
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Sum: 19</code><br><code>Difference: 11</code><br><code>Product: 60</code><br><code>Division: 3</code><br><code>Remainder: 3</code></div>
+                </div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card mt-4"><div class="card-body">
+                    <h5 class="card-title">2. Assignment Operators (පැවරුම් ක්‍රියාකරුවන්)</h5>
+                    <p><code>+=</code> වැනි operators මගින් variable එකක අගය යාවත්කාලීන කිරීම කෙටි කර ගත හැක.</p>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        int score = 100;
+        score += 50; // Same as: score = score + 50;
+        Console.WriteLine("New score is: " + score);
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>New score is: 150</code></div>
+                </div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card mt-4"><div class="card-body">
+                    <h5 class="card-title">3. Comparison Operators (සංසන්දනාත්මක ක්‍රියාකරුවන්)</h5>
+                    <p>Comparison operators මගින් කොන්දේසියක් සත්‍ය නම් <code>True</code> ද, අසත්‍ය නම් <code>False</code> ද ලෙස ප්‍රතිඵල ලබා දේ.</p>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        int a = 10;
+        int b = 20;
+        Console.WriteLine(a == b); // Equal to
+        Console.WriteLine(a > b);  // Greater than
+        Console.WriteLine(a <= b); // Less than or equal to
+    }
+}</code></pre>
+                    <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>False</code><br><code>False</code><br><code>True</code></div>
+                </div></div>
+
+                <!-- Example 4 -->
+                 <div class="card example-card mt-4"><div class="card-body">
+                    <h5 class="card-title">4. Logical Operators (තාර්කික ක්‍රියාකරුවන්)</h5>
+                    <p>කොන්දේසි කිහිපයක් එකට සම්බන්ධ කර තනි `True` හෝ `False` ප්‍රතිඵලයක් ලබා ගැනීමට Logical Operators භාවිතා කරයි.</p>
+                    <pre><code class="language-csharp">using System;
+
+class Program {
+    static void Main(string[] args) {
+        int age = 25;
+        bool hasLicense = true;
+
+        // AND (&&) - දෙකම true විය යුතුය
+        Console.WriteLine("Can drive? " + (age >= 18 && hasLicense)); 
+
+        // OR (||) - එකක් හෝ true නම් සෑහේ
+        bool isWeekend = true;
+        bool isHoliday = false;
+        Console.WriteLine("Is it a day off? " + (isWeekend || isHoliday));
+
+        // NOT (!) - ප්‍රතිඵලය අනෙක් අතට හරවයි
+        bool isLoggedIn = false;
+        Console.WriteLine("Is user logged out? " + !isLoggedIn);
+    }
+}</code></pre>
+                     <div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Can drive? True</code><br><code>Is it a day off? True</code><br><code>Is user logged out? True</code></div>
+                </div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ කොටස: Control Flow →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 9: අවසන් කේතය සහ සාරාංශය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 9: අවසන් කේතය සහ සාරාංශය 📋</h1>
+        <p class="lead">අප මෙතෙක් නිර්මාණය කළ Counter App එකේ සියලුම ගොනු වල අවසන් කේතය සහ අප ඉගෙනගත් ප්‍රධාන සංකල්ප පිළිබඳ සාරාංශයක් මෙම පාඩමේ අඩංගු වේ.</p>
+        <hr>
+
+        <h2>අවසන් ෆෝල්ඩර් ව්‍යුහය</h2>
+        <p>අපගේ project එකේ අවසන් ෆෝල්ඩර් ව්‍යුහය පහත පරිදි වේ. එක් එක් ගොනුවේ සම්පූර්ණ කේතය පහතින් දක්වා ඇත.</p>
+        <pre class="bg-light p-3 rounded"><code>counter-app/
+└── src/
+    ├── components/
+    │   ├── Counter.jsx
+    │   ├── CounterActions.jsx
+    │   ├── CounterDisplay.jsx
+    │   ├── CounterDisplay.module.css
+    │   └── CounterHeader.jsx
+    ├── App.jsx
+    └── main.jsx
+</code></pre>
+        <hr>
+
+        <h2>සම්පූර්ණ කේතය</h2>
+
+        <h3>1. `CounterDisplay.module.css`</h3>
+        <p>Counter අගය සඳහා වන styles.</p>
+        <pre class="bg-light p-3 rounded"><code>/* src/components/CounterDisplay.module.css */
+
+.counterValue {
+  font-weight: 700;
+  color: #212529;
+  transition: color 0.3s ease-in-out;
+}
+
+.positiveValue {
+  color: #198754;
+}
+
+.zeroValue {
+  color: #6c757d;
+}
+</code></pre>
+
+        <h3>2. `CounterHeader.jsx`</h3>
+        <p>Card එකේ මාතෘකාව පෙන්වන component එක.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterHeader.jsx
+
+function CounterHeader() {
+  return (
+    &lt;div className="card-header"&gt;
+      React Counter App
+    &lt;/div&gt;
+  );
+}
+
+export default CounterHeader;
+</code></pre>
+
+        <h3>3. `CounterDisplay.jsx`</h3>
+        <p>Counter අගය සහ ඊට අදාළ style එක පෙන්වන component එක.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterDisplay.jsx
+
+import styles from './CounterDisplay.module.css';
+
+function CounterDisplay({ count }) {
+  let valueStyle = count > 0 ? styles.positiveValue : styles.zeroValue;
+
+  return (
+    &lt;div className="card-body"&gt;
+      &lt;h1 className={`display-1 ${styles.counterValue} ${valueStyle}`}&gt;
+        {count}
+      &lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CounterDisplay;
+</code></pre>
+
+        <h3>4. `CounterActions.jsx`</h3>
+        <p>බොත්තම් තුන සහ ඒවායේ `onClick` events අඩංගු component එක.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterActions.jsx
+
+function CounterActions({ onIncrement, onDecrement, onReset }) {
+  return (
+    &lt;div className="card-footer"&gt;
+      &lt;button className="btn btn-success me-2" onClick={onIncrement}&gt;Plus (+)&lt;/button&gt;
+      &lt;button className="btn btn-warning me-2" onClick={onReset}&gt;Reset&lt;/button&gt;
+      &lt;button className="btn btn-danger" onClick={onDecrement}&gt;Minus (-)&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CounterActions;
+</code></pre>
+
+        <h3>5. `Counter.jsx` (Parent Component)</h3>
+        <p>State සහ logic අඩංගු, අනෙකුත් කුඩා components එකලස් කරන ප්‍රධාන component එක.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/Counter.jsx
+
+import { useState } from 'react';
+import CounterHeader from './CounterHeader';
+import CounterDisplay from './CounterDisplay';
+import CounterActions from './CounterActions';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const handleIncrement = () => setCount(count + 1);
+  const handleDecrement = () => { if (count > 0) setCount(count - 1); };
+  const handleReset = () => setCount(0);
+
+  return (
+    &lt;div className="card text-center"&gt;
+      &lt;CounterHeader /&gt;
+      &lt;CounterDisplay count={count} /&gt;
+      &lt;CounterActions 
+        onIncrement={handleIncrement} 
+        onDecrement={handleDecrement} 
+        onReset={handleReset} 
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;
+</code></pre>
+
+        <h3>6. `App.jsx`</h3>
+        <p>අපගේ application එකේ ප්‍රධානතම component එක. මෙහිදී `Counter` component එක render කරනු ලැබේ.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx
+
+import Counter from './components/Counter';
+
+function App() {
+  return (
+    &lt;div className="container mt-5"&gt;
+      &lt;div className="row justify-content-center"&gt;
+        &lt;div className="col-md-6"&gt;
+          &lt;Counter /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre>
+        <hr>
+
+        <h2>අප ඉගෙනගත් ප්‍රධාන සංකල්ප (Key Concepts Learned)</h2>
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Components:</strong> UI එක නැවත භාවිතා කළ හැකි කුඩා කොටස් වලට වෙන් කිරීම.</li>
+            <li class="list-group-item"><strong>JSX:</strong> JavaScript තුල HTML වැනි syntax භාවිතයෙන් UI එක නිර්මාණය කිරීම.</li>
+            <li class="list-group-item"><strong>State (`useState`):</strong> Component එකක දත්ත තබා ගැනීමට සහ UI එක යාවත්කාලීන කිරීමට.</li>
+            <li class="list-group-item"><strong>Props:</strong> Parent component එකක සිට child component එකකට දත්ත සහ functions ගෙන යාමට.</li>
+            <li class="list-group-item"><strong>Event Handling (`onClick`):</strong> පරිශීලක ක්‍රියා (button clicks) හසුරුවා ගැනීමට.</li>
+            <li class="list-group-item"><strong>CSS Modules:</strong> Styles, අදාළ component එකට පමණක් සීමා කර (scope) ගැටුම් වළක්වා ගැනීමට.</li>
+        </ul>
+
+        <p class="alert alert-success mt-4">ඔබ දැන් React හි මෙම මූලික සහ ඉතා වැදගත් සංකල්ප පිළිබඳව හොඳ අවබෝධයක් ලබා ඇත! ඊළඟ සහ අවසන් පාඩමේදී, අපගේ දැනුම තවදුරටත් වර්ධනය කරගන්නේ කෙසේදැයි බලමු.</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

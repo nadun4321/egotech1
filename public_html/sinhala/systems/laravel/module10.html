@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 10 – Production සහ Deployment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #198754; /* Green for completion */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #cfe2ff;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 10</h1>
+            <p class="lead">Production සහ Deployment</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සංවර්ධන (development) පරිසරයේ සිට, සැබෑ පරිශීලකයින් භාවිතා කරන නිෂ්පාදන (production) පරිසරය දක්වා Laravel ව්‍යාපෘතියක් ගෙනයාමට අවශ්‍ය පියවරයන් ඉගෙන ගැනීම. ഇതിൽ යෙදුම optimize කිරීම, ආරක්ෂාව තහවුරු කිරීම සහ සජීවී සර්වරයකට යෙදවීම (deploy) ඇතුළත් වේ.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> නිෂ්පාදනය සඳහා යෙදුම සූදානම් කිරීම (Optimization)</h5>
+            </div>
+            <div class="card-body">
+                <p>සජීවී සර්වරයකට යෙදවීමට පෙර, ඔබගේ Laravel යෙදුමේ වේගය සහ කාර්යක්ෂමතාව උපරිම කිරීම සඳහා artisan විධාන කිහිපයක් ක්‍රියාත්මක කළ යුතුය.</p>
+                <h6>ප්‍රධාන Optimization විධාන:</h6>
+                <ul>
+                    <li><strong>Configuration Caching:</strong> `config` ෆෝල්ඩරයේ ඇති සියලුම ගොනු එකම ගොනුවකට සම්පාදනය කර, යෙදුම load වීමේ වේගය වැඩි කරයි.
+                        <div class="code-block">php artisan config:cache</div>
+                    </li>
+                    <li><strong>Route Caching:</strong> සියලුම web routes එකම ගොනුවකට සම්පාදනය කරයි.
+                        <div class="code-block">php artisan route:cache</div>
+                    </li>
+                    <li><strong>View Caching:</strong> සියලුම Blade views සම්පාදනය කර cache කරයි.
+                        <div class="code-block">php artisan view:cache</div>
+                    </li>
+                </ul>
+                 <p>මෙම සියලුම විධාන එකවර ක්‍රියාත්මක කිරීමට පහත විධානය භාවිතා කළ හැක:</p>
+                 <div class="code-block">
+php artisan optimize
+                </div>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> සජීවී සර්වරයක යෙදවීම (Deployment)</h5>
+            </div>
+            <div class="card-body">
+                <p>සාම්ප්‍රදායිකව FTP මගින් ගොනු upload කරනවාට වඩා, Git භාවිතයෙන් deploy කිරීම වඩාත් වෘත්තීය සහ ආරක්ෂිත ක්‍රමයයි. බොහෝ නවීන shared hosting සේවා සපයන්නන් cPanel හරහා Git deploy කිරීමට පහසුකම් සපයයි.</p>
+                <h6>සාමාන්‍ය Deployment ක්‍රියාවලිය:</h6>
+                <ol>
+                    <li><strong>Git Repository එකක් සෑදීම:</strong> ඔබගේ ව්‍යාපෘතිය GitHub හෝ Bitbucket වැනි සේවාවක private repository එකක් ලෙස push කරන්න.</li>
+                    <li><strong>සර්වරය සූදානම් කිරීම:</strong> cPanel වෙත පිවිස, නව දත්ත සමුදායක් සහ පරිශීලකයෙක් සාදන්න. `SSH Access` සක්‍රීය කරගන්න.</li>
+                    <li><strong>ව්‍යාපෘතිය Clone කිරීම:</strong> SSH මගින් සර්වරයට සම්බන්ධ වී, ඔබගේ Git repository එක `clone` කරගන්න.</li>
+                    <li><strong>`.env` ගොනුව සැකසීම:</strong> සජීවී සර්වරයට අදාළ දත්ත සමුදා තොරතුරු, යෙදුම් URL එක, සහ `APP_ENV=production`, `APP_DEBUG=false` ලෙස `.env` ගොනුව සකසන්න.</li>
+                    <li><strong>Dependencies ස්ථාපනය කිරීම:</strong> `composer install --optimize-autoloader --no-dev` විධානය ක්‍රියාත්මක කරන්න.</li>
+                    <li><strong>Database Migration:</strong> `php artisan migrate --force` විධානය ක්‍රියාත්මක කරන්න.</li>
+                    <li><strong>Optimization:</strong> `php artisan optimize` විධානය ක්‍රියාත්මක කරන්න.</li>
+                    <li><strong>Storage Link:</strong> `php artisan storage:link` විධානය ක්‍රියාත්මක කරන්න.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ අවසාන පිරික්සුම් ලැයිස්තුව (Final Checklist)</h4>
+            <p>ඔබගේ Laravel ව්‍යාපෘතිය ලෝකයට මුදා හැරීමට පෙර, මෙම අවසාන ලැයිස්තුව පරීක්ෂා කරන්න.</p>
+            <ul class="list-group">
+                <li class="list-group-item">✅ <strong>`.env` ගොනුව පරීක්ෂා කිරීම:</strong> `APP_ENV` එක `production` ලෙසත්, `APP_DEBUG` එක `false` ලෙසත් සකසා ඇති බවට වග බලා ගන්න. කිසිවිටෙකත් ඔබගේ `.env` ගොනුව Git repository එකට commit නොකරන්න.</li>
+                <li class="list-group-item">✅ <strong>සම්පූර්ණ පද්ධති පරීක්ෂාව:</strong> Admin සහ Cashier ලෙස ලොග් වී, සියලුම ක්‍රියාකාරකම් (POS, වාර්තා, ඉන්වෙන්ටරි) සජීවී පරිසරයේදී නිවැරදිව ක්‍රියා කරන්නේ දැයි පරීක්ෂා කරන්න.</li>
+                <li class="list-group-item">✅ <strong>පරිශීලක ප්‍රතිචාර (User Feedback):</strong> සාර්ථක ක්‍රියාවක් හෝ දෝෂයක් සිදු වූ විට, `session('success')` හෝ `session('error')` භාවිතයෙන් පරිශීලකයාට පැහැදිලි පණිවිඩ පෙන්වන්න.</li>
+                <li class="list-group-item">✅ <strong>කේතය Optimize කිරීම:</strong> ඉහත පෙන්වා ඇති `php artisan optimize` විධානය ක්‍රියාත්මක කරන්න.</li>
+            </ul>
+        </div>
+        
+        <div class="alert alert-success text-center mt-5">
+            <h2>🎉 සුබ පැතුම්! 🎉</h2>
+            <p class="lead">ඔබ මෙම Laravel පාඨමාලාව සාර්ථකව නිම කර ඇත. ඔබ දැන් Core PHP වලින් ඔබ්බට ගොස්, නවීන, වෘත්තීය මට්ටමේ වෙබ් යෙදුම් නිර්මාණය කිරීමට අවශ්‍ය දැනුම සහ කුසලතාවයන්ගෙන් සන්නද්ධව සිටී. මෙය ඔබගේ මෘදුකාංග ඉංජිනේරු ගමනේ විශිෂ්ට ඉදිරි පියවරකි!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module9.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 9)</a>
+            <a href="index.html" class="btn btn-primary">පාඨමාලා මුල් පිටුවට යන්න ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

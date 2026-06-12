@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වෙබ් සංවර්ධන මූලිකාංග: HTML, CSS, JavaScript | මොඩියුලය 11</title>
+    <meta name="description" content="වෙබ් සංවර්ධනයේ අත්තිවාරම වන HTML, CSS, සහ JavaScript ඉගෙන ගන්න. වෙබ් පිටුවක ව්‍යුහය (HTML), දෘශ්‍ය සැලසුම (CSS), සහ අන්තර්ක්‍රියාකාරීත්වය (JavaScript) ක්‍රියා කරන ආකාරය සරල, ප්‍රායෝගික උදාහරණ සමගින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="html sinhala, css sinhala, javascript sinhala, web development sri lanka, learn web design sinhala, what is html css javascript, frontend development sinhala, වෙබ් සංවර්ධනය, HTML CSS ඉගෙනුම">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .tech-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .tech-card h4 {
+            font-weight: 600;
+        }
+        .tech-card code {
+            display: block;
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            margin-top: 15px;
+        }
+        .html-card { border-left: 5px solid #e34f26; }
+        .css-card { border-left: 5px solid #1572b6; }
+        .js-card { border-left: 5px solid #f7df1e; }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 11: වෙබ් සංවර්ධනයේ මූලික කරුණු (HTML, CSS, JavaScript)</h1>
+            <p class="lead mb-0">පරිශීලකයා දකින සහ අන්තර්ක්‍රියා කරන වෙබ් අඩවියේ මුහුණත නිර්මාණය කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>වෙබ් අඩවියක ආත්මය: Frontend Trio</h3>
+            <p>
+                මේ දක්වා, අපි මෘදුකාංගයක "තිරය පිටුපස" ක්‍රියාත්මක වන කොටස්, එනම් දත්ත ගබඩා කිරීම (Databases) සහ තර්කනය ක්‍රියාත්මක කිරීම (Programming Logic) පිළිබඳව ඉගෙන ගත්තෙමු. දැන්, පරිශීලකයා සැබවින්ම දකින සහ භාවිතා කරන කොටස, එනම් <strong>ඉදිරිපස-අන්තය (Frontend)</strong> නිර්මාණය කිරීමට කාලයයි. ඔබ දකින සෑම වෙබ් අඩවියක්ම සහ වෙබ් යෙදුමක්ම (web application) මූලික තාක්ෂණයන් තුනක එකතුවකින් ගොඩනගා ඇත.
+            </p>
+            <p>
+                මෙම තාක්ෂණයන් තුන මිනිස් සිරුරකට උපමා කළ හැක:
+            </p>
+            <ul>
+                <li><strong>HTML (HyperText Markup Language):</strong> මෙය වෙබ් පිටුවේ <strong>ඇටසැකිල්ලයි (Skeleton) 🦴</strong>. පිටුවේ ඇති අන්තර්ගතය (මාතෘකා, ඡේද, පින්තූර) සහ එහි ව්‍යුහය නිර්වචනය කරන්නේ HTML මගිනි.</li>
+                <li><strong>CSS (Cascading Style Sheets):</strong> මෙය වෙබ් පිටුවේ <strong>පෙනුමයි (Appearance) 🎨</strong>. වර්ණ, අකුරු වර්ග, පිරිසැලසුම (layout) සහ සමස්ත දෘශ්‍ය අලංකාරය පාලනය කරන්නේ CSS මගිනි. එය හරියට සිරුරේ සම, ඇඳුම් පැළඳුම් වැනිය.</li>
+                <li><strong>JavaScript (JS):</strong> මෙය වෙබ් පිටුවේ <strong>මොළය සහ මාංශ පේශීයි (Brain & Muscles) 💪🧠</strong>. බොත්තමක් ක්ලික් කළ විට සිදුවන දේ, පෝරමයක් submit කිරීම වැනි සියලුම අන්තර්ක්‍රියාකාරී (interactive) දේ සහ ගතික හැසිරීම් පාලනය කරන්නේ JavaScript මගිනි.</li>
+            </ul>
+
+            <div class="tech-card html-card">
+                <h4>1. HTML - වෙබ් පිටුවේ ව්‍යුහය</h4>
+                <p>HTML යනු ක්‍රමලේඛන භාෂාවක් නොව, සලකුණු භාෂාවකි (Markup Language). එය <code>&lt;tag&gt;</code> නමින් හැඳින්වෙන සලකුණු භාවිතා කරමින්, "මෙය මාතෘකාවකි" (<code>&lt;h1&gt;</code>) හෝ "මෙය ඡේදයකි" (<code>&lt;p&gt;</code>) යැයි බ්‍රවුසරයට කියයි.</p>
+                <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;මගේ වෙබ් පිටුව&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;ප්‍රධාන මාතෘකාව&lt;/h1&gt;
+    &lt;p&gt;මෙය සරල ඡේදයකි.&lt;/p&gt;
+    &lt;img src="image.jpg" alt="නියැදි පින්තූරය"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+            </div>
+
+            <div class="tech-card css-card">
+                <h4>2. CSS - වෙබ් පිටුවේ මෝස්තරය</h4>
+                <p>CSS මගින් අපට HTML මූලද්‍රව්‍ය (elements) තෝරාගෙන ඒවායේ පෙනුම වෙනස් කිරීමට හැකියාව ලැබේ. මෙය අන්තර්ගතය (HTML) සහ පෙනුම (CSS) එකිනෙකින් වෙන් කර තැබීමට උපකාරී වන අතර, එමගින් වෙබ් අඩවිය නඩත්තු කිරීම පහසු වේ.</p>
+                <code>/* ඉහත HTML කේතයට අදාළ CSS */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    color: #1a237e; /* නිල් පැහැති වර්ණයක් */
+    text-align: center;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}</code>
+            </div>
+
+            <div class="tech-card js-card">
+                <h4>3. JavaScript - වෙබ් පිටුවේ හැසිරීම</h4>
+                <p>JavaScript යනු බ්‍රවුසරය තුළ ක්‍රියාත්මක වන සැබෑ ක්‍රමලේඛන භාෂාවකි. එයට HTML සහ CSS වෙනස් කිරීමට, පරිශීලක ක්‍රියාකාරකම් වලට ප්‍රතිචාර දැක්වීමට සහ සේවාදායකය (server) සමග සන්නිවේදනය කිරීමට හැකිය.</p>
+                <code>&lt;!-- HTML එකට බොත්තමක් එකතු කරමු --&gt;
+&lt;button onclick="showMessage()"&gt;මා ඔබන්න&lt;/button&gt;
+
+&lt;script&gt;
+// JavaScript කේතය
+function showMessage() {
+    alert('ආයුබෝවන්! ඔබ බොත්තම එබුවා.');
+}
+&lt;/script&gt;</code>
+            </div>
+
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                මෙම තාක්ෂණයන් තුන එකට ක්‍රියා කරන ආකාරය අවබෝධ කර ගැනීම ඕනෑම වෙබ් සංවර්ධකයෙකුට අත්‍යවශ්‍ය වේ. බ්‍රවුසරය පළමුව HTML කියවා පිටුවේ ඇටසැකිල්ල ගොඩනගයි. ඉන්පසු CSS යොදා එයට පෙනුම ලබා දේ. අවසානයේ JavaScript ක්‍රියාත්මක කර පිටුවට ජීවයක් සහ අන්තර්ක්‍රියාකාරීත්වයක් ලබා දේ.
+            </p>
+            <p>
+                දැන් අපි පරිශීලකයා දකින ඉදිරිපස-අන්තය (Client-Side) නිර්මාණය කරන ආකාරය දන්නා නිසා, අපගේ ඊළඟ පියවර වන්නේ මෙම ඉදිරිපස-අන්තය, අප කලින් ඉගෙන ගත් දත්ත සමුදා සහ ක්‍රමලේඛන තර්කනය සමග සම්බන්ධ කරන "තිරය පිටුපස" ඇති සේවාදායක-අන්තය (Server-Side) ගොඩනගන්නේ කෙසේදැයි ඉගෙන ගැනීමයි. ඒ සඳහා අපි ඊළඟ මොඩියුලයෙන් <strong>"Backend Development"</strong> පිළිබඳව අධ්‍යයනය කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

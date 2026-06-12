@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 6 – මෘදුකාංගය පැකේජ් කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .sidebar { 
+            position: sticky; 
+            top: 1rem; 
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .main-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5>📚 පාඨමාලා ඒකක</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="module1.html">ඒකකය 1 – හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module2.html">ඒකකය 2 – පරිසරය සකසා ගැනීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module3.html">ඒකකය 3 – UI නිර්මාණය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module4.html">ඒකකය 4 – Calculator ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module5.html">ඒකකය 5 – Notes App ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="module6.html">ඒකකය 6 – පැකේජ් කිරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module7.html">ඒකකය 7 – අතරමැදි විශේෂාංග</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module8.html">ඒකකය 8 – උසස් GUI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module9.html">ඒකකය 9 – බෙදාහැරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module10.html">ඒකකය 10 – අවසාන ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><hr><a class="nav-link" href="index.html">&laquo; මුල් පිටුවට යන්න</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4 main-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">ඒකකය 6 – මෘදුකාංගය බෙදාහැරීමට සූදානම් කිරීම (Packaging) 📦</h1>
+            </div>
+            <p>ඔබ නිර්මාණය කළ Notes App එක ඔබේ පරිගණකයේ ඉතා හොඳින් ක්‍රියා කරයි. නමුත්, Python ස්ථාපනය කර නොමැති ඔබේ යහළුවෙකුට එය භාවිතා කිරීමට අවශ්‍ය නම් කුමක් කළ යුතුද? ඔබ ඔවුන්ට Python install කරන්න කියා, ඉන්පසු ඔබේ `.py` ගොනුව ලබා දෙනවාද? එය ඉතා අපහසු ක්‍රියාවලියකි.</p>
+            <p><strong>පිළිතුර වන්නේ, අපගේ Python කේතය, ඕනෑම Windows පරිගණකයක ක්‍රියාත්මක වන තනි <code>.exe</code> ගොනුවක් බවට පත් කිරීමයි.</strong> මෙම ක්‍රියාවලිය <strong>"පැකේජ් කිරීම" (Packaging)</strong> ලෙස හැඳින්වේ. මේ සඳහා අපි <strong>PyInstaller</strong> නම් ඉතා ප්‍රයෝජනවත් මෙවලමක් භාවිතා කරමු.</p>
+            <p>PyInstaller මඟින් අපගේ `.py` කේත ගොනුව, එයට අවශ්‍ය සියලුම લાઇబ్రරි (tkinter වැනි), සහ Python interpreter එක පවා එකතු කර, තනි, ස්වාධීන `.exe` ගොනුවක් සාදා දෙනු ලබයි.</p>
+            
+            <hr>
+
+            <h3>පියවර 1: PyInstaller ස්ථාපනය කිරීම</h3>
+            <p>PyInstaller යනු බාහිර මෙවලමක් බැවින්, අපි එය පළමුව `pip` භාවිතයෙන් ස්ථාපනය කරගත යුතුය. ඔබේ පරිගණකයේ Command Prompt (CMD) එක විවෘත කර, පහත විධානය (command) ටයිප් කර Enter ඔබන්න.</p>
+            <pre class="bg-dark text-light p-3 rounded"><code>pip install pyinstaller</code></pre>
+            <p>මෙම විධානය මඟින් `pip` (අපේ Python App Store එක) අන්තර්ජාලයට සම්බන්ධ වී PyInstaller මෙවලම බාගත කර, ඔබේ පරිගණකයේ ස්වයංක්‍රීයව ස්ථාපනය කරනු ඇත. සාර්ථකව ස්ථාපනය වූ පසු ඔබට පණිවිඩයක් දිස්වනු ඇත.</p>
+            
+            <hr>
+
+            <h3>පියවර 2: PyInstaller විධානය ක්‍රියාත්මක කිරීම</h3>
+            <p>දැන් PyInstaller ස්ථාපනය කර ඇති නිසා, අපගේ Notes App එක `.exe` ගොනුවක් බවට පත් කිරීමට කාලයයි. (ඔබට අවශ්‍ය නම් Calculator ව්‍යාපෘතිය වුවද මෙසේ සකස් කළ හැක).</p>
+            <ol>
+                <li>පළමුව, Command Prompt (CMD) එකේ, ඔබගේ ව්‍යාපෘති ෆෝල්ඩරය ඇති ස්ථානයට යන්න. ඒ සඳහා <code>cd</code> විධානය භාවිතා කරන්න. (උදා: <code>cd Documents\PythonApps</code>)</li>
+                <li>ඉන්පසු, පහත විධානය ක්‍රියාත්මක කරන්න. මෙහි <code>myapp.py</code> වෙනුවට, ඔබ `.exe` කිරීමට බලාපොරොත්තු වන ඔබගේ Python ගොනුවේ නම යොදන්න.</li>
+            </ol>
+            <pre class="bg-dark text-light p-3 rounded"><code>pyinstaller --onefile --windowed myapp.py</code></pre>
+            
+            <h4>මෙම විධානයේ කොටස් තේරුම් ගනිමු:</h4>
+            <ul>
+                <li><strong><code>pyinstaller</code>:</strong> අප විසින් ක්‍රියාත්මක කරන මෙවලම.</li>
+                <li><strong><code>--onefile</code>:</strong> මෙම විකල්පය මඟින් සියල්ලම (කේතය, લાઇబ్రරි, etc.) එකම, තනි <code>.exe</code> ගොනුවකට අසුරන ලෙස PyInstaller වෙත දන්වයි. මෙය බෙදාහැරීම ඉතා පහසු කරයි.</li>
+                <li><strong><code>--windowed</code>:</strong> අපගේ යෙදුම GUI එකක් නිසා, එය ක්‍රියාත්මක වන විට පසුබිමෙන් එන කළු පැහැති console/CMD වින්ඩෝව නොපෙන්වා සිටීමට මෙය උපකාරී වේ.</li>
+                <li><strong><code>myapp.py</code>:</strong> ඔබ <code>.exe</code> ගොනුවක් බවට පත් කිරීමට බලාපොරොත්තු වන ඔබගේ ප්‍රධාන Python ගොනුවේ නම.</li>
+            </ul>
+            <p>මෙම විධානය ක්‍රියාත්මක කළ පසු, PyInstaller විසින් ඔබේ කේතය විශ්ලේෂණය කර, අවශ්‍ය ගොනු එකතු කර, `.exe` ගොනුව නිර්මාණය කිරීමට පටන් ගනී. මෙම ක්‍රියාවලියට මිනිත්තුවක් පමණ ගත විය හැක.</p>
+
+            <hr>
+
+            <h3>පියවර 3: .exe ගොනුව බෙදාගැනීම</h3>
+            <p>PyInstaller ක්‍රියාවලිය සාර්ථකව අවසන් වූ පසු, ඔබේ ව්‍යාපෘති ෆෝල්ඩරය තුළ <code>build</code> සහ <code>dist</code> නමින් නව ෆෝල්ඩර දෙකක් සෑදී ඇති බව ඔබට පෙනෙනු ඇත.</p>
+            <p><strong>ඔබට අවශ්‍ය ගොනුව ඇත්තේ <code>dist</code> ෆෝල්ඩරය තුළය.</strong></p>
+            <p>එම <code>dist</code> ෆෝල්ඩරය විවෘත කළ විට, ඔබගේ මෘදුකාංගයේ නමින් ඇති <code>.exe</code> ගොනුව (උදා: <code>myapp.exe</code>) ඔබට දැකගත හැක. දැන් ඔබට මෙම <code>.exe</code> ගොනුව copy කර, zip කර, ඕනෑම Windows පරිගණකයක් ඇති යහළුවෙකුට ලබා දිය හැක. ඔවුන්ට Python ස්ථාපනය කර නොතිබුණත්, එය double-click කිරීමෙන් ඔබේ මෘදුකාංගය භාවිතා කිරීමට හැකි වනු ඇත! 🚀</p>
+            
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item"><a class="page-link" href="module5.html">පෙර පිටුව</a></li>
+                    <li class="page-item"><a class="page-link" href="module7.html">ඊළඟ පිටුව</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

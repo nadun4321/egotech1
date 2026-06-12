@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Python මූලිකතා | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Data Analytics සඳහා Python මුල සිට සරල සිංහලෙන් ඉගෙන ගන්න. Anaconda සහ Jupyter Notebook ස්ථාපනය කරන ආකාරය, Variables, Data Types, Lists, Dictionaries සහ Functions පිළිබඳ මූලික හැඳින්වීම.">
+    <meta name="keywords" content="python basics sinhala, learn python for data analytics, anaconda jupyter setup, python variables sinhala, python lists dictionaries, python functions, python මූලිකතා, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module3.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529; /* Darker background */
+            color: #e9ecef; /* Lighter text */
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap; /* Wrap long lines */
+            word-wrap: break-word;
+        }
+        .code-block .comment {
+            color: #6c757d; /* Grey for comments */
+        }
+        .card-tool {
+            border: 1px solid #dee2e6;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 03 – Python මූලිකතා</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 03: Python මූලිකතා</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">Data Analytics ලෝකයේ අපේ ගමනේ ඊළඟ පියවරට ඔබව සාදරයෙන් පිළිගනිමු! දත්ත වර්ග හඳුනාගත් පසු, එම දත්ත සමග වැඩ කිරීමට, ඒවා හැසිරවීමට සහ විශ්ලේෂණය කිරීමට අපට මෙවලමක් අවශ්‍ය වෙනවා. ඒ සඳහා ලොව පුරා දත්ත විද්‍යාඥයින්ගේ සහ විශ්ලේෂකයින්ගේ ප්‍රධානතම තේරීම වන **Python** programming language එකේ මූලික කරුණු අපි මෙම මොඩියුලයෙන් ඉගෙන ගනිමු. ඔබට මීට පෙර කිසිදු programming පළපුරුද්දක් නොමැති වුවත්, මෙම පාඩම් ඔබට පහසුවෙන් අවබෝධ කරගත හැකි පරිදි සරලව සකසා ඇත.</p>
+                    
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Python පරිසරය සකසා ගැනීම (Setup)</h2>
+                    <p>Python සමග වැඩ ආරම්භ කිරීමට පෙර, අපට අවශ්‍ය මෘදුකාංග අපගේ පරිගණකයේ ස්ථාපනය කරගත යුතුය. මේ සඳහා අපි **Anaconda** නම් මෘදුකාංගය භාවිතා කරමු.</p>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card card-tool h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="bi bi-box-fill text-success"></i> ඇයි Anaconda?</h5>
+                                    <p class="card-text">Anaconda යනු Python විතරක්ම නොවේ. එය දත්ත විද්‍යාවට අවශ්‍ය Python, Pandas, Matplotlib වැනි සියලුම වැදගත් libraries සහ Jupyter Notebook වැනි මෙවලම් එකම පැකේජයක් ලෙස අපට ලබා දෙනවා. මෙය ස්ථාපනය කිරීමෙන්, අපට අවශ්‍ය සියලු දේ එකවර ලැබෙන අතර, විවිධ මෘදුකාංග වෙන වෙනම ස්ථාපනය කිරීමේ කරදරයෙන් අපට නිදහස් විය හැකිය.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card card-tool h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="bi bi-journal-code text-primary"></i> Jupyter Notebook යනු කුමක්ද?</h5>
+                                    <p class="card-text">Jupyter Notebook යනු web browser එක හරහා ක්‍රියාත්මක වන, කේත (code) ලිවීමට, ක්‍රියාත්මක කිරීමට, සටහන් සහ ප්‍රස්තාර එකම ලේඛනයක තබා ගැනීමට ඉඩ සලසන අන්තර්ක්‍රියාකාරී (interactive) පරිසරයකි. දත්ත ගවේෂණය කිරීමට සහ විශ්ලේෂණයේ එක් එක් පියවර සටහන් කර ගැනීමට මෙය ඉතාමත් සුදුසු මෙවලමකි.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-3"><strong>ස්ථාපනය කරන ආකාරය:</strong> Anaconda නිල වෙබ් අඩවියට පිවිස, ඔබේ මෙහෙයුම් පද්ධතියට (Windows/macOS) ගැලපෙන Installer එක බාගත කර, තිරයේ දිස්වන උපදෙස් පිළිපදින්න. ස්ථාපනය අවසන් වූ පසු, ඔබට Anaconda Navigator හරහා Jupyter Notebook ආරම්භ කළ හැක.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Python හි මූලික සංකල්ප</h2>
+                    <p>දැන් අපි Python කේත ලිවීමට අවශ්‍ය මූලිකම කොටස් කිහිපයක් ඉගෙන ගනිමු.</p>
+                    
+                    <h5>Variables (විචල්‍යයන්)</h5>
+                    <p>Variable එකක් යනු දත්ත ගබඩා කර තැබිය හැකි "බහාලුමක්" (container) වැනිය. අපට අවශ්‍ය අගයක් (value) නමක් දී ගබඩා කර, පසුව එම නම භාවිතා කර එම අගය ලබාගත හැක.</p>
+                    <div class="code-block">
+                        <span class="comment"># String (වචන) වර්ගයේ variable එකක්</span>
+                        name = "Saman Kumara"
+                        
+                        <span class="comment"># Integer (පූර්ණ සංඛ්‍යා) වර්ගයේ variable එකක්</span>
+                        age = 35
+
+                        <span class="comment"># මෙම variables වල අගයන් print කර බලමු</span>
+                        print(name)
+                        print(age)
+                    </div>
+
+                    <h5 class="mt-3">Data Types (දත්ත වර්ග)</h5>
+                    <p>Python වල විවිධ දත්ත වර්ග තිබේ. අපට දැනට අවශ්‍ය වන ප්‍රධාන වර්ග කිහිපයක් මෙසේය:</p>
+                    <ul>
+                        <li><strong>Integer (`int`):</strong> පූර්ණ සංඛ්‍යා (e.g., 10, -50, 435)</li>
+                        <li><strong>Float (`float`):</strong> දශම සංඛ්‍යා (e.g., 99.5, 3.14, -0.5)</li>
+                        <li><strong>String (`str`):</strong> උද්ධෘත ලකුණු (" " or ' ') තුළ ඇති ඕනෑම අකුරු, වචන හෝ වාක්‍ය.</li>
+                        <li><strong>Boolean (`bool`):</strong> `True` (සත්‍ය) හෝ `False` (අසත්‍ය) යන අගයන් දෙක පමණක් ගන්නා වර්ගයකි.</li>
+                    </ul>
+
+                    <h5 class="mt-3">Data Structures: Lists සහ Dictionaries</h5>
+                    <p>තනි අගයක් වෙනුවට, අගයන් කිහිපයක් එකට ගබඩා කිරීමට අවශ්‍ය වූ විට අපි Data Structures භාවිතා කරමු.</p>
+                    <p><strong>Lists (ලැයිස්තු):</strong> මෙය අනුපිළිවෙලකට සකස් කළ අයිතම එකතුවකි. හතරැස් වරහන් `[ ]` තුළ අයිතම, කොමාවෙන් වෙන් කර ලියනු ලැබේ.</p>
+                     <div class="code-block">
+                        <span class="comment"># විවිධ විෂයන් වල ලකුණු ඇතුළත් list එකක්</span>
+                        marks = [78, 65, 92, 81, 75]
+
+                        <span class="comment"># list එකේ පළමු අයිතමය (index 0) ලබා ගැනීම</span>
+                        print(marks[0])  <span class="comment"># Output: 78</span>
+
+                        <span class="comment"># list එකට නව අයිතමයක් එකතු කිරීම</span>
+                        marks.append(88)
+                        print(marks) <span class="comment"># Output: [78, 65, 92, 81, 75, 88]</span>
+                    </div>
+
+                    <p class="mt-2"><strong>Dictionaries:</strong> මෙය 'key-value' යුගල ලෙස දත්ත ගබඩා කරන ව්‍යුහයකි. මෙහිදී එක් එක් අගයට (value) එයටම අනන්‍ය වූ යතුරක් (key) ඇත. සඟල වරහන් `{ }` තුළ ලියනු ලැබේ.</p>
+                    <div class="code-block">
+                        <span class="comment"># ශිෂ්‍යයෙකුගේ තොරතුරු ඇතුළත් dictionary එකක්</span>
+                        student = {
+                            "name": "Nimali Silva",
+                            "age": 22,
+                            "subject": "Mathematics"
+                        }
+
+                        <span class="comment"># 'name' key එකට අදාළ value එක ලබා ගැනීම</span>
+                        print(student["name"]) <span class="comment"># Output: Nimali Silva</span>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Functions සහ Libraries හැඳින්වීම</h2>
+                    <h5>Functions (ශ්‍රිත)</h5>
+                    <p>Function එකක් යනු නිශ්චිත කාර්යයක් ඉටු කරන, නැවත නැවත භාවිතා කළ හැකි කේත කොටසකි. Python වල `print()`, `len()` (දිග මැනීමට) වැනි built-in functions රාශියක් ඇත.</p>
+
+                    <h5>Libraries (පුස්තකාල)</h5>
+                    <p>Library එකක් යනු යම් ක්ෂේත්‍රයකට අදාළව, වෙනත් අය විසින් ලියා සකස් කරන ලද functions සහ tools විශාල එකතුවකි. අපට අවශ්‍ය විට මෙම libraries අපගේ කේතයට 'import' කරගෙන, එහි ඇති functions භාවිතා කළ හැකිය. **උපමාව:** මෙය මෙවලම් පෙට්ටියක් (toolbox) වැනිය. අපට මිටියක් අවශ්‍ය වූ විට, එය මුල සිට සෑදීම වෙනුවට, මෙවලම් පෙට්ටියෙන් έτοιμος මිටියක් ගෙන භාවිතා කරනවා වැනිය.</p>
+                    <p>Data Analytics වලදී අපට නැතුවම බැරි libraries කිහිපයක් නම්:</p>
+                    <ul>
+                        <li><strong>Pandas:</strong> දත්ත වගු (DataFrames) ආකාරයෙන් හැසිරවීමට සහ විශ්ලේෂණය කිරීමට.</li>
+                        <li><strong>Matplotlib & Seaborn:</strong> දත්ත ප්‍රස්තාරගත කිරීමට (Data Visualization).</li>
+                        <li><strong>NumPy:</strong> සංඛ්‍යාත්මක සහ විද්‍යාත්මක ගණනය කිරීම් සඳහා.</li>
+                    </ul>
+                    <p>ඉදිරි මොඩියුල වලදී අපි මෙම libraries භාවිතා කරන ආකාරය ප්‍රායෝගිකව ඉගෙන ගනිමු.</p>
+
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module2.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 02 වෙත</a>
+                    <a href="module4.html" class="btn btn-primary">Module 04 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle"></i> Anaconda සහ Jupyter Notebook ස්ථාපනය.</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle"></i> Variables සහ Data Types හඳුනාගැනීම.</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle"></i> Lists සහ Dictionaries භාවිතය.</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle"></i> Functions සහ Libraries පිළිබඳ හැඳින්වීම.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

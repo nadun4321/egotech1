@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 8 – ඉන්වෙන්ටරි සහ තොග කළමනාකරණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c44; /* Darker shade for contrast */
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+        .low-stock-alert {
+            border: 2px solid #dc3545;
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 8</h1>
+            <p class="lead">ඉන්වෙන්ටරි සහ තොග කළමනාකරණය (Inventory & Stock Management)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>නිෂ්පාදන තොග මට්ටම් (stock levels) ඵලදායීව නිරීක්ෂණය කිරීම, තොග අවසන් වීමට පෙර ඇඟවීම් (alerts) ලබා දීම සහ තොග නැවත පිරවීම (restocking) සඳහා පද්ධතියක් නිර්මාණය කිරීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> තොග අඩු බවට ඇඟවීම් (Low-Stock Alerts) පෙන්වීම</h5>
+            </div>
+            <div class="card-body">
+                <p>ව්‍යාපාරයකට "භාණ්ඩ තොගයේ නොමැත" (Out of Stock) යනු අහිමි වූ ආදායමකි. මෙය වළක්වා ගැනීමට, භාණ්ඩයක් අවසන් වීමට පෙර ඒ බව කළමනාකරුට දැනුම් දිය යුතුය. මේ සඳහා අපි එක් එක් නිෂ්පාදනයට <strong>"නැවත ඇණවුම් කිරීමේ මට්ටමක්" (Re-order Level)</strong> හඳුන්වා දෙමු.</p>
+                <p>උදාහරණයක් ලෙස, කිරි පැකට් සඳහා re-order level එක 20 ලෙස සැකසූ විට, තොගයේ ප්‍රමාණය 20 හෝ ඊට අඩුවූ සැනින්, පද්ධතිය ඒ බව ඇඟවීමක් ලෙස පෙන්විය යුතුය.</p>
+                <h6>දත්ත සමුදාය වෙනස් කිරීම:</h6>
+                <p>පළමුව, අපගේ `products` වගුවට `reorder_level` නමින් නව තීරුවක් එක් කළ යුතුය.</p>
+                <div class="code-block">
+ALTER TABLE `products` ADD `reorder_level` INT(11) NOT NULL DEFAULT 10 AFTER `quantity`;
+                </div>
+                 <h6>SQL විමසුම:</h6>
+                 <p>තොග අඩු භාණ්ඩ සොයාගැනීමට මෙම සරල විමසුම භාවිතා කළ හැක.</p>
+                <div class="code-block">
+SELECT name, quantity, reorder_level FROM products WHERE quantity &lt;= reorder_level;
+                </div>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> තොග නැවත පිරවීම (Restocking) සහ අතින් සකස් කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>විකිණීමකදී තොගය ස්වයංක්‍රීයව අඩුවන බව අපි 6 වන මොඩියුලයේදී සකස් කළෙමු. එලෙසම, සැපයුම්කරුවන්ගෙන් නව තොග ලැබුණු විට, එම ප්‍රමාණය පද්ධතියට අතින් (manually) ඇතුළත් කිරීමට ක්‍රමයක් තිබිය යුතුය.</p>
+                <p>මෙම ක්‍රියාවලියේදී අදාළ නිෂ්පාදනයේ දැනට පවතින තොග ප්‍රමාණයට, 새로 ලැබුණු ප්‍රමාණය එකතු කරනු ලැබේ.</p>
+                <h6>SQL විමසුම:</h6>
+                <p>නිෂ්පාදනයක තොගය යාවත්කාලීන කිරීමට `UPDATE` විධානය භාවිතා කරයි.</p>
+                <div class="code-block">
+-- Example: Adding 50 units to product with ID 1
+UPDATE products SET quantity = quantity + 50 WHERE id = 1;
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: "ඉන්වෙන්ටරි තත්ත්ව" පිටුව සහ ඇඟවීම් නිර්මාණය කිරීම</h4>
+            <p>මෙම කාර්යයේදී අපි තොග අඩු භාණ්ඩ පෙන්වන සහ නව තොග පහසුවෙන් එකතු කළ හැකි `inventory.php` නමින් පිටුවක් නිර්මාණය කරමු.</p>
+
+            <p><strong>පියවර 1: දත්ත සමුදාය යාවත්කාලීන කිරීම</strong></p>
+            <p>phpMyAdmin හි SQL ටැබ් එකට ගොස්, ඉහත පෙන්වා ඇති `ALTER TABLE` විධානය ක්‍රියාත්මක කර `products` වගුවට `reorder_level` තීරුව එක් කරන්න.</p>
+            
+            <p class="mt-3"><strong>පියවර 2: `inventory.php` ගොනුව නිර්මාණය කිරීම</strong></p>
+            <p>මෙම ගොනුවේ කොටස් දෙකක් ඇත: තොග අඩු භාණ්ඩ සඳහා විශේෂ ඇඟවීම් පුවරුවක් සහ සියලුම භාණ්ඩවල තොග කළමනාකරණයට වගුවක්.</p>
+            <div class="code-block">
+&lt;?php
+// inventory.php
+session_start();
+// ... (Check login) ...
+include 'includes/db_connect.php';
+
+// Fetch low stock items
+$low_stock_sql = "SELECT * FROM products WHERE quantity &lt;= reorder_level";
+$low_stock_result = mysqli_query($conn, $low_stock_sql);
+
+// Fetch all items for general management
+$all_products_sql = "SELECT * FROM products ORDER BY name";
+$all_products_result = mysqli_query($conn, $all_products_sql);
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Inventory Management&lt;/title&gt;&lt;!-- Bootstrap CSS --&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;h1 class="my-4"&gt;Inventory & Stock Management&lt;/h1&gt;
+
+    &lt;!-- Low Stock Alerts Section --&gt;
+    &lt;div class="card low-stock-alert mb-4"&gt;
+        &lt;div class="card-header"&gt;&lt;h4&gt;⚠️ Low Stock Alerts&lt;/h4&gt;&lt;/div&gt;
+        &lt;div class="card-body"&gt;
+            &lt;table class="table table-sm"&gt;
+            &lt;!-- Table showing items from $low_stock_result --&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- All Products Stock Management --&gt;
+    &lt;h3&gt;Manage All Products&lt;/h3&gt;
+    &lt;table class="table table-bordered"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Current Stock&lt;/th&gt;&lt;th&gt;Add Stock&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php while($row = mysqli_fetch_assoc($all_products_result)): ?&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;?php echo $row['name']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $row['quantity']; ?&gt;&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;form action="handle_add_stock.php" method="POST" class="d-flex"&gt;
+                        &lt;input type="hidden" name="product_id" value="&lt;?php echo $row['id']; ?&gt;"&gt;
+                        &lt;input type="number" name="qty_to_add" class="form-control form-control-sm me-2" style="width: 80px;" min="1" required&gt;
+                        &lt;button type="submit" class="btn btn-primary btn-sm"&gt;Add&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;?php endwhile; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: තොග එකතු කිරීම හැසිරවීමට `handle_add_stock.php` ගොනුව</strong></p>
+            <p>මෙම ගොනුව `inventory.php` හි ඇති ෆෝරමයෙන් එවන දත්ත ලබාගෙන, අදාළ නිෂ්පාදනයේ තොග ප්‍රමාණය යාවත්කාලීන කර නැවත `inventory.php` පිටුවට යොමු කරයි.</p>
+            <div class="code-block">
+&lt;?php
+// handle_add_stock.php
+session_start();
+// ... (Check login) ...
+include 'includes/db_connect.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $product_id = $_POST['product_id'];
+    $qty_to_add = $_POST['qty_to_add'];
+
+    if (!empty($product_id) && is_numeric($qty_to_add) && $qty_to_add > 0) {
+        $sql = "UPDATE products SET quantity = quantity + ? WHERE id = ?";
+        $stmt = $conn-&gt;prepare($sql);
+        $stmt-&gt;bind_param("ii", $qty_to_add, $product_id);
+        
+        if ($stmt-&gt;execute()) {
+            // Optional: Add to inventory_logs table here
+            header("location: inventory.php?status=success");
+        } else {
+            header("location: inventory.php?status=error");
+        }
+        $stmt-&gt;close();
+    }
+}
+$conn-&gt;close();
+?&gt;
+            </div>
+             <p class="mt-2">මෙම පිටු නිර්මාණය කිරීමෙන්, කළමනාකරුවෙකුට තොග තත්ත්වය පිළිබඳව පැහැදිලි චිත්‍රයක් ලබා ගැනීමටත්, අවශ්‍ය ක්‍රියාමාර්ග ඉක්මනින් ගැනීමටත් හැකි වනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module7.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 7)</a>
+            <a href="module9.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 9) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

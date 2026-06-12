@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 1: Getting Started with Laravel | Free Laravel Course</title>
+    <meta name="description" content="Learn how to set up your local development environment, install Composer and Laravel, create your first project, and understand the core directory structure.">
+    <meta name="keywords" content="laravel setup, install laravel, laravel development environment, composer, xampp, docker, laravel directory structure, artisan serve, free laravel course module 1">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 1: Getting Started with Laravel | Free Laravel Course">
+    <meta property="og:description" content="Your first step into Laravel development. A complete guide to setting up your environment and creating your first project.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/module1.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .step-icon {
+            font-size: 2rem;
+            color: #6f42c1;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .nav-pills .nav-link.active {
+            background-color: #6f42c1;
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 1: The Foundation</h1>
+                <p class="lead">Setting up your environment and creating your first Laravel project.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-play-circle text-success me-2"></i>Welcome to Your First Step!</h2>
+                                <p>Welcome to the first module of your Laravel journey! Every great structure needs a solid foundation, and in web development, that foundation is your local development environment. This module is dedicated to getting you set up with all the necessary tools and creating your very first Laravel application. We'll move step-by-step, ensuring you understand the 'why' behind each action. By the end, you'll have a working Laravel project running on your computer.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Setting Up Your Local Environment</h2>
+                                <p>Before you can write a single line of Laravel code, you need a server environment on your local machine. This environment needs three key components: a web server (like Apache or Nginx), a database (like MySQL), and the PHP programming language itself. Instead of installing these individually, we can use a pre-packaged software stack.</p>
+                                
+                                <div class="nav nav-pills mb-3" id="v-pills-tab" role="tablist">
+                                    <button class="nav-link active" id="v-pills-xampp-tab" data-bs-toggle="pill" data-bs-target="#v-pills-xampp" type="button" role="tab">For Beginners: XAMPP / MAMP</button>
+                                    <button class="nav-link" id="v-pills-docker-tab" data-bs-toggle="pill" data-bs-target="#v-pills-docker" type="button" role="tab">Advanced: Docker & Laravel Sail</button>
+                                </div>
+                                <div class="tab-content" id="v-pills-tabContent">
+                                    <div class="tab-pane fade show active" id="v-pills-xampp" role="tabpanel">
+                                        <h4 class="h5 fw-bold mt-3"><i class="fas fa-desktop me-2"></i>Using XAMPP (Windows/Linux) or MAMP (Mac)</h4>
+                                        <p>XAMPP and MAMP are the most beginner-friendly ways to get started. They are free software packages that bundle everything you need into a single, easy-to-install application. They give you a graphical interface to start and stop your server and manage your database.</p>
+                                        <ol>
+                                            <li><strong>Download:</strong> Go to the official <a href="https://www.apachefriends.org/" target="_blank">Apache Friends website</a> and download the XAMPP installer for your operating system (Windows, Linux, or OS X). Mac users might prefer <a href="https://www.mamp.info/en/mamp/" target="_blank">MAMP</a>.</li>
+                                            <li><strong>Install:</strong> Run the installer and follow the on-screen instructions. We recommend accepting the default settings.</li>
+                                            <li><strong>Start Services:</strong> Open the XAMPP Control Panel. You will see a list of services. For Laravel, you need to start the <strong>Apache</strong> and <strong>MySQL</strong> modules. You should see their status turn green.</li>
+                                        </ol>
+                                        <div class="alert alert-success" role="alert">
+                                            <i class="fas fa-check-circle me-2"></i><strong>Success!</strong> If Apache and MySQL are running, your local server is ready to go.
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="v-pills-docker" role="tabpanel">
+                                        <h4 class="h5 fw-bold mt-3"><i class="fab fa-docker me-2"></i>Using Docker and Laravel Sail</h4>
+                                        <p>For those comfortable with the command line, Docker is a modern and powerful approach. Laravel's official tool, <strong>Sail</strong>, provides a simple command-line interface for interacting with a Docker-based Laravel environment. This isolates your project's environment in "containers," preventing conflicts with other software on your machine.</p>
+                                        <p>To use this method, you first need to <a href="https://docs.docker.com/get-docker/" target="_blank">install Docker Desktop</a>. Once Docker is installed and running, Laravel's own installer (which we'll cover next) can automatically set up Sail for you. This is the recommended method for experienced developers as it closely mirrors modern production deployments.</p>
+                                    </div>
+                                </div>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Installing Composer: PHP's Package Manager</h2>
+                                <p>Think of Composer as a manager for your project's code libraries. Laravel itself, and all the packages it depends on, are managed through Composer. It's a critical tool in modern PHP development.</p>
+                                <ol>
+                                    <li><strong>Download:</strong> Visit the official Composer website: <a href="https://getcomposer.org/download/" target="_blank">getcomposer.org</a>.</li>
+                                    <li><strong>Install:</strong> Follow the installation instructions for your operating system. For Windows, there's a handy `Composer-Setup.exe` that will automatically find your PHP installation (from XAMPP) and set up your system's PATH variable. For Mac/Linux, you'll run a few commands in your terminal.</li>
+                                    <li><strong>Verify Installation:</strong> To check if Composer is installed correctly, open a new terminal or command prompt and type:</li>
+                                </ol>
+                                <pre><code>composer --version</code></pre>
+                                <p class="mt-3">If it's working, you'll see the Composer version number printed on the screen. If you get an error, revisit the installation steps, ensuring the PATH is set correctly.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Creating Your First Laravel Project</h2>
+                                <p>With your environment and Composer ready, it's time for the exciting part! You can create a new Laravel project with a single Composer command. This command downloads the latest version of Laravel and all its dependencies into a new folder.</p>
+                                <p>Open your terminal or command prompt, navigate to the directory where you store your projects (for XAMPP users, this is typically the `htdocs` folder inside your XAMPP installation directory), and run the following command:</p>
+                                <pre><code>composer create-project laravel/laravel my-first-app</code></pre>
+                                <p class="mt-3">Let's break that down:</p>
+                                <ul>
+                                    <li><code>composer create-project</code> is the command to create a new project from a package.</li>
+                                    <li><code>laravel/laravel</code> is the official Laravel application skeleton package.</li>
+                                    <li><code>my-first-app</code> is the name of the directory that will be created for your project. You can change this to whatever you like!</li>
+                                </ul>
+                                <p>This process will take a few minutes as Composer downloads all the necessary files. Grab a coffee and watch the magic happen!</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">4</span>Running Your Application</h2>
+                                <p>Laravel comes with a built-in development server powered by PHP, managed by a tool called <strong>Artisan</strong>. Artisan is Laravel's command-line interface, and you will use it constantly. To start the server, first, navigate into your new project's directory:</p>
+                                <pre><code>cd my-first-app</code></pre>
+                                <p class="mt-3">Now, run the `serve` command:</p>
+                                <pre><code>php artisan serve</code></pre>
+                                <p class="mt-3">Your terminal will show a message like `Server running on [http://127.0.0.1:8000]`. Open this URL in your web browser. You should be greeted by the beautiful Laravel welcome page! </p>
+                                <div class="alert alert-info" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i><strong>Congratulations!</strong> You have successfully installed and run a new Laravel application. This is a huge milestone!
+                                </div>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">5</span>A Quick Tour of the Directory Structure</h2>
+                                <p>Opening your new `my-first-app` folder in a code editor like VS Code can be overwhelming. There are a lot of files and folders! Don't worry, you only need to focus on a few key directories for now:</p>
+                                <ul>
+                                    <li><code>/app</code>: This is the heart of your application. It contains your Models, Controllers, and other core PHP business logic. You'll spend most of your time here.</li>
+                                    <li><code>/routes</code>: This folder contains all the route definitions for your application. The `web.php` file is where you define the URLs for your website.</li>
+                                    <li><code>/resources/views</code>: This is where your front-end view files (your HTML) live. Laravel uses the Blade templating engine, so files will have a `.blade.php` extension.</li>
+                                    <li><code>/public</code>: This is the only folder that should be accessible from the web. It contains your front-end assets like CSS, JavaScript, and images, as well as the main `index.php` file that boots up the application.</li>
+                                    <li><code>.env</code>: This is your environment configuration file. It's where you'll store important settings like your database credentials and application keys.</li>
+                                </ul>
+                                <p>We will explore each of these in much greater detail in the upcoming modules.</p>
+
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous
+                                    </a>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="module1.html">1</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="module2.html">2</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="module3.html">3</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="module2.html">
+                                        Next: Database & Eloquent<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

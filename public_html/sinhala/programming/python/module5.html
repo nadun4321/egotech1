@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 5 වන කොටස. Lists, Tuples, සහ Dictionaries වැනි දත්ත ව්‍යුහයන් (data structures) භාවිතයෙන් දත්ත කළමනාකරණය කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Python Lists Sinhala, Python Tuples, Python Dictionaries, data structures, learn Python, ego-techworld">
+    <title>Module 5: Lists, Tuples & Dictionaries - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #d63384; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #d63384;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 5 – Data Structures</h1>
+            <p class="mb-0">Lists, Tuples & Dictionaries</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Lists (ලැයිස්තු)</h2>
+                <p>List යනු අයිතම (items) එකතුවක් ගබඩා කිරීමට භාවිතා කරන, පිළිවෙලක් සහිත (ordered) සහ වෙනස් කළ හැකි (mutable) දත්ත ව්‍යුහයකි. Lists, හතරැස් වරහන් <code>[]</code> තුළ නිර්මාණය කරයි.</p>
+                <ul>
+                    <li><strong>Ordered:</strong> අයිතම ඇතුළත් කළ පිළිවෙලටම පවතී.</li>
+                    <li><strong>Mutable:</strong> නිර්මාණය කළ පසු අයිතම එකතු කිරීමට, ඉවත් කිරීමට, සහ වෙනස් කිරීමට හැකිය.</li>
+                    <li><strong>Duplicates Allowed:</strong> එකම අගය සහිත අයිතම කිහිපයක් තිබිය හැක.</li>
+                </ul>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Tuples (ටපල්)</h2>
+                <p>Tuple එකක් ද list එකක් මෙන් පිළිවෙලක් සහිත අයිතම එකතුවකි. නමුත් ප්‍රධාන වෙනස වන්නේ Tuples වෙනස් කළ නොහැකි (immutable) වීමයි. එනම්, නිර්මාණය කළ පසු එහි අයිතම වෙනස් කළ නොහැක. Tuples, සාමාන්‍ය වරහන් <code>()</code> තුළ නිර්මාණය කරයි.</p>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Dictionaries (ශබ්දකෝෂ)</h2>
+                <p>Dictionary යනු දත්ත <code>key:value</code> යුගල ලෙස ගබඩා කරන දත්ත ව්‍යුහයකි. ඒවා පිළිවෙලක් රහිත (unordered - Python 3.7+ වලදී ordered) සහ වෙනස් කළ හැකි (mutable) වේ. Dictionaries, රැලි වරහන් <code>{}</code> තුළ නිර්මාණය කරයි.</p>
+                 <ul>
+                     <li>සෑම <code>key</code> එකක්ම අනන්‍ය (unique) විය යුතුය.</li>
+                     <li>අගයන් (values) ලබාගැනීමට key එක භාවිතා කරයි.</li>
+                 </ul>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. List එකක් සෑදීම සහ පෙන්වීම</h5><pre><code class="language-python"># පළතුරු වර්ග අඩංගු list එකක්
+fruits = ["Apple", "Banana", "Orange", "Mango"]
+print(fruits)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>['Apple', 'Banana', 'Orange', 'Mango']</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. List එකක අයිතමයකට පිවිසීම (Accessing Items)</h5><p>Index අංකය (0 සිට ආරම්භ වේ) භාවිතයෙන් අයිතම ලබාගත හැක.</p><pre><code class="language-python">fruits = ["Apple", "Banana", "Orange"]
+print("First fruit is:", fruits[0])
+print("Last fruit is:", fruits[-1])</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>First fruit is: Apple</code><br><code>Last fruit is: Orange</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. List එකකට නව අයිතමයක් එකතු කිරීම (`.append()`)</h5><pre><code class="language-python">fruits = ["Apple", "Banana", "Orange"]
+fruits.append("Grapes")
+print(fruits)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>['Apple', 'Banana', 'Orange', 'Grapes']</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. List එකකින් අයිතමයක් ඉවත් කිරීම (`.remove()`)</h5><pre><code class="language-python">fruits = ["Apple", "Banana", "Orange"]
+fruits.remove("Banana")
+print(fruits)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>['Apple', 'Orange']</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Tuple එකක් සෑදීම</h5><p>Tuple එකක් list එකක් මෙන් පෙනුනත්, එය වෙනස් කළ නොහැක.</p><pre><code class="language-python"># සතියේ දවස් අඩංගු tuple එකක්
+days = ("Sunday", "Monday", "Tuesday")
+print(days)
+print("First day is:", days[0])</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>('Sunday', 'Monday', 'Tuesday')</code><br><code>First day is: Sunday</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Tuple එකක් වෙනස් කිරීමට උත්සාහ කිරීම (Error)</h5><p>Tuple එකක අයිතමයක් වෙනස් කිරීමට උත්සාහ කළහොත් `TypeError` එකක් ලැබේ.</p><pre><code class="language-python">days = ("Sunday", "Monday", "Tuesday")
+# The following line will cause an error
+# days[0] = "Saturday" 
+# print(days) </code></pre><div class="alert alert-danger mt-2">මෙම කේතය ක්‍රියාත්මක කළහොත් <strong>TypeError</strong> එකක් ඇතිවේ, මන්ද tuple යනු immutable වේ.</div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Dictionary එකක් සෑදීම</h5><p>ශිෂ්‍යයෙකුගේ තොරතුරු `key:value` ලෙස ගබඩා කරමු.</p><pre><code class="language-python">student = {
+    "name": "Nimal",
+    "age": 15,
+    "grade": 10
+}
+print(student)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>{'name': 'Nimal', 'age': 15, 'grade': 10}</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Dictionary එකක අගයක් ලබාගැනීම (Accessing Value)</h5><p>Key එක භාවිතා කර අදාළ value එක ලබාගනිමු.</p><pre><code class="language-python">student = {"name": "Nimal", "age": 15}
+print("Student's name is:", student["name"])</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Student's name is: Nimal</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Dictionary එකකට නව අයිතමයක් එකතු කිරීම</h5><pre><code class="language-python">student = {"name": "Nimal", "age": 15}
+# Add a new key-value pair for the city
+student["city"] = "Colombo"
+print(student)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>{'name': 'Nimal', 'age': 15, 'city': 'Colombo'}</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Dictionary එකක් හරහා Loop කිරීම</h5><p>Dictionary එකක ඇති සියලුම keys සහ values පෙන්වමු.</p><pre><code class="language-python">student = {"name": "Nimal", "age": 15, "grade": 10}
+for key, value in student.items():
+    print(f"{key}: {value}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>name: Nimal</code><br><code>age: 15</code><br><code>grade: 10</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module6.html" class="btn btn-primary">ඊළඟ කොටස: Loops →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

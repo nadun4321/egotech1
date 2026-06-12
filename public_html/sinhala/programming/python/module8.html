@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 8 වන කොටස. Python භාවිතයෙන් text ගොනු (files) සාදන, කියවන, සහ ලියන ආකාරය (File Handling) උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Python File Handling Sinhala, open file python, read file, write file, learn Python, ego-techworld">
+    <title>Module 8: File Handling - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #fd7e14; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #fd7e14;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 8 – File Handling</h1>
+            <p class="mb-0">ගොනු හැසිරවීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. File Handling යනු කුමක්ද?</h2>
+                <p>File Handling යනු පරිගණකයේ ඇති ගොනු (files) සමඟ වැඩ කිරීමේ ක්‍රියාවලියයි. Python මගින් අපට text ගොනු (.txt, .csv, etc.) නිර්මාණය කිරීමට, ඒවායේ ඇති දත්ත කියවීමට, ඒවාට නව දත්ත ලිවීමට, සහ පවතින දත්ත යාවත්කාලීන කිරීමට හැකියාව ලබා දේ.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. ගොනුවක් විවෘත කිරීම (`open()` function)</h2>
+                <p>ගොනුවක් සමඟ වැඩ කිරීමට පෙර, එය <code>open()</code> ශ්‍රිතය භාවිතයෙන් විවෘත කළ යුතුය. దీనికి arguments දෙකක් අවශ්‍ය වේ: ගොනුවේ නම (filename) සහ එය විවෘත කරන ආකාරය (mode).</p>
+                <p><strong>ප්‍රධාන Modes:</strong></p>
+                <ul>
+                    <li><code>"r"</code> - <strong>Read:</strong> ගොනුව කියවීම සඳහා පමණක් විවෘත කරයි. ගොනුව නොමැති නම් error එකක් ඇතිවේ. (Default mode)</li>
+                    <li><code>"w"</code> - <strong>Write:</strong> ගොනුවට ලිවීම සඳහා විවෘත කරයි. ගොනුව නොමැති නම් එය අලුතින් නිර්මාණය කරයි. ගොනුව පවතී නම්, එහි ඇති පැරණි දත්ත මකා දමා අලුත් දත්ත ලියයි.</li>
+                    <li><code>"a"</code> - <strong>Append:</strong> ගොනුවේ අවසානයට නව දත්ත එකතු කිරීම සඳහා විවෘත කරයි. ගොනුව නොමැති නම් එය අලුතින් නිර්මාණය කරයි.</li>
+                    <li><code>"x"</code> - <strong>Create:</strong> නිශ්චිත ගොනුවක් අලුතින් නිර්මාණය කරයි. එම නමින් ගොනුවක් දැනටමත් පවතී නම් error එකක් ඇතිවේ.</li>
+                </ul>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. ගොනුවක් වැසීම (`close()`) සහ `with` statement</h2>
+                <p>ගොනුවක් සමඟ වැඩ කර අවසන් වූ පසු, <code>file.close()</code> භාවිතයෙන් එය වැසීම ඉතා වැදගත් වේ. මෙය මතක සම්පත් (memory resources) නිදහස් කිරීමට උපකාරී වේ.</p>
+                 <p>නමුත් වඩාත් හොඳම සහ ආරක්ෂිතම ක්‍රමය වන්නේ <code>with</code> ප්‍රකාශය භාවිතා කිරීමයි. <code>with</code> block එක අවසන් වූ විට Python මගින් ස්වයංක්‍රීයව ගොනුව වසා දමයි. එම නිසා අපට <code>file.close()</code> ගැන කරදර විය යුතු නැත.</p>
+                 <pre><code class="language-python"># 'with' statement is the recommended way
+with open("myfile.txt", "w") as file:
+    file.write("Hello, World!")
+# File is automatically closed here</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                    <p class="text-muted">(මෙම කේත ක්‍රියාත්මක කරන විට, ඔබගේ Python ගොනුව ඇති ස්ථානයේම අදාළ text ගොනු නිර්මාණය වනු ඇත)</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. නව ගොනුවක් සාදා එයට ලිවීම (`'w'` mode)</h5><p>`greetings.txt` නමින් නව ගොනුවක් සාදා, එහි පේළියක් ලියමු.</p><pre><code class="language-python">with open("greetings.txt", "w") as f:
+    f.write("Hello, Python File Handling!")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br>ඔබගේ ෆෝල්ඩරයේ <code>greetings.txt</code> නමින් ගොනුවක් නිර්මාණය වී, එහි "Hello, Python File Handling!" යනුවෙන් සටහන් වනු ඇත.</div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. ගොනුවක සම්පූර්ණ අන්තර්ගතය කියවීම (`.read()`)</h5><p>අපි දැන් සෑදූ <code>greetings.txt</code> ගොනුවේ ඇති දේ කියවමු.</p><pre><code class="language-python">with open("greetings.txt", "r") as f:
+    content = f.read()
+    print(content)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello, Python File Handling!</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. ගොනුවකට නව දත්ත එකතු කිරීම (`'a'` mode)</h5><p>පවතින ගොනුවට, එහි දත්ත නොමැකෙන සේ නව පේළියක් එකතු කරමු.</p><pre><code class="language-python">with open("greetings.txt", "a") as f:
+    f.write("\nThis is a new line.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>greetings.txt</code> ගොනුව විවෘත කළ විට, එහි මුල් පේළියට පහළින් නව පේළිය එකතු වී ඇති බව පෙනෙනු ඇත.</div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. ගොනුවක් පේළියෙන් පේළිය කියවීම</h5><p>ගොනුවක විශාල දත්ත ප්‍රමාණයක් ඇති විට, එය පේළියෙන් පේළිය කියවීම වඩාත් කාර්යක්ෂම වේ.</p><pre><code class="language-python"># First, let's create a file with multiple lines
+with open("lines.txt", "w") as f:
+    f.write("First line.\n")
+    f.write("Second line.\n")
+
+# Now, let's read it line by line
+with open("lines.txt", "r") as f:
+    for line in f:
+        print(line.strip()) # .strip() removes extra spaces and newlines</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>First line.</code><br><code>Second line.</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. List එකක් ගොනුවකට ලිවීම</h5><pre><code class="language-python">fruits = ["Apple", "Banana", "Cherry"]
+with open("fruits.txt", "w") as f:
+    for fruit in fruits:
+        f.write(fruit + "\n")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>fruits.txt</code> ගොනුව තුළ එක් එක් පළතුර වෙනම පේළියක සටහන් වනු ඇත.</div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. ගොනුවක ඇති පේළි List එකක් ලෙස ලබා ගැනීම (`.readlines()`)</h5><pre><code class="language-python">with open("fruits.txt", "r") as f:
+    lines_list = f.readlines()
+    print(lines_list)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>['Apple\n', 'Banana\n', 'Cherry\n']</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. ගොනුවක් නොමැති නම් දෝෂයක් (Error) ඇතිවීම</h5><p>Read (`'r'`) mode එකේදී ගොනුවක් නොමැති නම් `FileNotFoundError` එකක් ඇතිවේ.</p><pre><code class="language-python">try:
+    with open("non_existent_file.txt", "r") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("Error: The file was not found.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Error: The file was not found.</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. ගොනුවක ඇති පේළි ගණන සෙවීම</h5><pre><code class="language-python">with open("fruits.txt", "r") as f:
+    line_count = len(f.readlines())
+    print(f"The file has {line_count} lines.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The file has 3 lines.</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. ගොනුවක අන්තර්ගතය පිටපත් කිරීම</h5><p>එක් ගොනුවක ඇති දත්ත කියවා, එය තවත් ගොනුවකට ලියමු.</p><pre><code class="language-python"># Read from the source file
+with open("greetings.txt", "r") as source_file:
+    content = source_file.read()
+
+# Write to the destination file
+with open("greetings_copy.txt", "w") as dest_file:
+    dest_file.write(content)
+
+print("File copied successfully.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>greetings.txt</code> හි අන්තර්ගතයම ඇති <code>greetings_copy.txt</code> නමින් නව ගොනුවක් නිර්මාණය වනු ඇත.</div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. ගොනුවක් මකා දැමීම (`os` module)</h5><p>ගොනුවක් මකා දැමීමට Python හි `os` module එක භාවිතා කළ යුතුය.</p><pre><code class="language-python">import os
+
+# Check if the file exists before deleting
+if os.path.exists("greetings_copy.txt"):
+    os.remove("greetings_copy.txt")
+    print("File deleted successfully.")
+else:
+    print("The file does not exist.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>File deleted successfully.</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module7.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module9.html" class="btn btn-primary">ඊළඟ කොටස: Introduction to OOP →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

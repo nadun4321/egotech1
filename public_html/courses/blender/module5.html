@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Lighting & Scene Setup - Blender Course</title>
+
+    <meta name="description" content="Learn to professionally light your 3D models in Blender. This module covers the three-point lighting technique (Key, Fill, Rim lights) and basic scene setup for high-quality presentations.">
+    <meta name="keywords" content="Blender, 3D Lighting, Three-Point Lighting, Scene Setup, Rendering, 3D Prototyping, Area Light">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module5.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .card-title-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        .prop-name {
+            font-family: monospace, monospace;
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .light-name {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 5: Lighting and Scene Setup</h1>
+            <p class="lead">A great model can be let down by poor presentation. In this module, you'll learn how to set up a simple studio scene and use the classic "three-point lighting" system to make your prototypes look professional.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Video Tutorial: Three-Point Lighting Explained</h2>
+            <p>This video clearly demonstrates the purpose and placement of the Key, Fill, and Rim lights. Understanding this fundamental concept is key to creating compelling renders.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/f-XMLbV4maM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="key-concepts mb-5">
+            <h2 class="mb-4">Key Lighting Concepts 💡</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="card-title-icon">🔦</span>Common Light Types</h5>
+                            <p class="card-text">While Blender has many light types, these three are your workhorses:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><b>Point:</b> Emits light in all directions from a single point, like a bare lightbulb.</li>
+                                <li class="list-group-item"><b>Sun:</b> Simulates the sun, casting parallel rays. Good for outdoor scenes.</li>
+                                <li class="list-group-item"><b>Area:</b> Emits light from a surface (a square or circle). This is perfect for creating soft, studio-like shadows and is our primary tool for product shots.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="card-title-icon">🎬</span>The Three-Point System</h5>
+                            <p class="card-text">This classic setup uses three lights to define a subject:</p>
+                             <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><b class="light-name">Key Light:</b> The main, brightest light. Placed to one side of the camera to create shape and dimension.</li>
+                                <li class="list-group-item"><b class="light-name">Fill Light:</b> A softer light placed on the opposite side to "fill in" and soften the dark shadows created by the Key light.</li>
+                                <li class="list-group-item"><b class="light-name">Rim Light:</b> Placed behind the subject, this light creates a bright outline (rim) that separates the object from the background.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practical-exercise">
+            <h2 class="mb-4">Practice: Light Your UI Component</h2>
+            <div class="alert alert-info">
+                <h4 class="alert-heading">Your Task!</h4>
+                <p>Let's create a professional lighting setup for the toggle switch you made in Module 4.</p>
+                <hr>
+                <ol>
+                    <li>Open your toggle switch scene. Delete the default light if it's still there.</li>
+                    <li>Add a floor: Press <span class="prop-name">Shift + A</span> &rarr; Mesh &rarr; <strong>Plane</strong>. Press <span class="prop-name">S</span> and scale it up significantly (e.g., type <span class="prop-name">20</span>).</li>
+                    <li><strong>Add the Key Light:</strong> Press <span class="prop-name">Shift + A</span> &rarr; Light &rarr; <strong>Area Light</strong>. Move it up and to the front-left of your switch, angled down. In the Light Properties (lightbulb icon), set its <span class="prop-name">Power</span> to around <strong>200W</strong>.</li>
+                    <li><strong>Add the Fill Light:</strong> Add another <strong>Area Light</strong>. Move it to the front-right side. To create softer shadows, increase its <span class="prop-name">Size</span> (e.g., to 2m) and set its <span class="prop-name">Power</span> to be about half of the key light (e.g., <strong>100W</strong>).</li>
+                    <li><strong>Add the Rim Light:</strong> Add a final <strong>Area Light</strong>. Move it behind your object, facing towards it. This will create a nice highlight on the edges. You may need to increase its power significantly to see the effect.</li>
+                    <li>At the top-right of the 3D Viewport, switch to <strong>Rendered View</strong> (the far right sphere icon) to see your lighting in real-time. Adjust the position and power of your lights until you are happy with the result!</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-secondary btn-lg">&laquo; Previous: Modeling a UI Component</a>
+                <a href="module6.html" class="btn btn-success btn-lg">Next: Camera & Rendering &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

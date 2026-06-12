@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 3 of the JavaScript in Sinhala course. Learn about different JavaScript operators: Arithmetic, Assignment, Comparison, and Logical operators.">
+    <meta name="keywords" content="JavaScript Operators Sinhala, Arithmetic operators, Comparison operators, Logical operators, learn JavaScript, ego-techworld">
+    <title>Module 3: Operators & Expressions - JS Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6c757d; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+        .table th, .table td { vertical-align: middle; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 3 – Operators & Expressions</h1>
+            <p class="mb-0">ක්‍රියාකරුවන් සහ ප්‍රකාශන</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <section>
+                <h2 class="mb-3">1. Arithmetic Operators (ගණිතමය ක්‍රියාකරුවන්)</h2>
+                <p>ගණිතමය ගණනය කිරීම් සඳහා මේවා භාවිතා වේ.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-light">
+                            <tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>+</code></td><td>Addition (එකතු කිරීම)</td><td><code>5 + 2</code></td><td><code>7</code></td></tr>
+                            <tr><td><code>-</code></td><td>Subtraction (අඩු කිරීම)</td><td><code>5 - 2</code></td><td><code>3</code></td></tr>
+                            <tr><td><code>*</code></td><td>Multiplication (ගුණ කිරීම)</td><td><code>5 * 2</code></td><td><code>10</code></td></tr>
+                            <tr><td><code>/</code></td><td>Division (බෙදීම)</td><td><code>10 / 2</code></td><td><code>5</code></td></tr>
+                            <tr><td><code>%</code></td><td>Modulus (ඉතිරිය)</td><td><code>5 % 2</code></td><td><code>1</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <pre><code class="language-js">let x = 10;
+let y = 4;
+console.log(x + y); // 14
+console.log(x * y); // 40
+console.log(x % y); // 2</code></pre>
+            </section>
+
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">2. Assignment Operators ( පැවරුම් ක්‍රියාකරුවන්)</h2>
+                <p>Variables වලට අගයන් පැවරීම සඳහා භාවිතා වේ.</p>
+                <pre><code class="language-js">let score = 10; // = is the basic assignment operator
+
+score += 5; // same as score = score + 5; (score is now 15)
+score -= 3; // same as score = score - 3; (score is now 12)
+score *= 2; // same as score = score * 2; (score is now 24)</code></pre>
+            </section>
+            
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">3. Comparison Operators (සැසඳුම් ක්‍රියාකරුවන්)</h2>
+                <p>අගයන් දෙකක් සංසන්දනය කර <code>true</code> හෝ <code>false</code> යන boolean අගයක් ලබා දේ.</p>
+                 <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-light">
+                            <tr><th>Operator</th><th>Description</th><th>Example</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>==</code></td><td>Equal to (අගය සමානද?)</td><td><code>5 == '5' // true</code></td></tr>
+                            <tr><td><code>===</code></td><td>Strictly equal to (අගය සහ වර්ගය යන දෙකම සමානද?)</td><td><code>5 === '5' // false</code></td></tr>
+                            <tr><td><code>!=</code></td><td>Not equal to (අගය අසමානද?)</td><td><code>5 != 8 // true</code></td></tr>
+                            <tr><td><code>!==</code></td><td>Strictly not equal to (අගය හෝ වර්ගය අසමානද?)</td><td><code>5 !== '5' // true</code></td></tr>
+                             <tr><td><code>></code></td><td>Greater than (වඩා විශාලද?)</td><td><code>10 > 5 // true</code></td></tr>
+                            <tr><td><code>&lt;</code></td><td>Less than (වඩා කුඩාද?)</td><td><code>10 < 5 // false</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <div class="alert alert-warning mt-3">
+                    <strong> වැදගත්:</strong> <code>==</code> සහ <code>===</code> අතර වෙනස තේරුම් ගැනීම ඉතා වැදගත් වේ. සැමවිටම පාහේ <code>===</code> භාවිතා කිරීම වඩාත් ආරක්ෂිතයි.
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <section>
+                <h2 class="mb-3">4. Logical Operators (තාර්කික ක්‍රියාකරුවන්)</h2>
+                <p>Boolean අගයන් (conditions) කිහිපයක් එකට සම්බන්ධ කිරීමට භාවිතා කරයි.</p>
+                <ul>
+                    <li><code>&&</code> (AND): කොන්දේසි දෙකම <code>true</code> නම් පමණක් <code>true</code> වේ.</li>
+                    <li><code>||</code> (OR): කොන්දේසි වලින් එකක් හෝ <code>true</code> නම් <code>true</code> වේ.</li>
+                    <li><code>!</code> (NOT): <code>true</code> යන්න <code>false</code> බවටත්, <code>false</code> යන්න <code>true</code> බවටත් පත් කරයි.</li>
+                </ul>
+                <pre><code class="language-js">let age = 20;
+let hasLicense = true;
+
+// AND operator
+if (age >= 18 && hasLicense) {
+    console.log("You can drive."); // This will run
+}
+
+// OR operator
+let isWeekend = true;
+let isHoliday = false;
+if (isWeekend || isHoliday) {
+    console.log("Time to relax!"); // This will run
+}
+
+// NOT operator
+let isRaining = false;
+if (!isRaining) {
+    console.log("It's a sunny day!"); // This will run
+}</code></pre>
+            </section>
+
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary">← Previous Module</a>
+                <a href="module4.html" class="btn btn-primary">Next Module: Control Flow →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Introduction & Setup | Bakery Management System Course</title>
+    <meta name="description" content="Module 1 of the Bakery Management System course. Learn to set up your local development environment with XAMPP and create the project structure.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, xampp installation, development environment setup">
+    <meta name="author" content="Ego Tech World">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 1: Introduction & Setup</h1>
+            <p class="lead">Welcome to the first step! Here, we'll set up your local development environment to start building our Bakery Management System.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>Welcome to the Course!</h2>
+                        <p>Before we can start writing any code, it's crucial to have the right tools in place. A local development environment allows you to build and test your application on your own computer without needing a live web server. In this module, we will install all the necessary software and create a clean structure for our project files.</p>
+                        <p>By the end of this module, you will have:</p>
+                        <ul>
+                            <li>A fully functional local server running Apache and MySQL.</li>
+                            <li>A professional code editor installed and ready to go.</li>
+                            <li>A well-organized folder structure for your project.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: Setting Up the Local Server with XAMPP</h3>
+                        <p><strong>What is XAMPP?</strong> XAMPP is a completely free, easy-to-install Apache distribution containing MariaDB, PHP, and Perl. It provides a simple, lightweight local server environment that is perfect for developing PHP-based applications. The 'X' stands for cross-platform (it works on Windows, Mac, and Linux), 'A' for Apache, 'M' for MariaDB (a community-developed fork of MySQL), 'P' for PHP, and 'P' for Perl.</p>
+                        
+                        <h5>Installation Steps:</h5>
+                        <ol>
+                            <li><strong>Download XAMPP:</strong> Head over to the <a href="https://www.apachefriends.org/index.html" target="_blank">official Apache Friends website</a> and download the installer for your operating system (Windows, macOS, or Linux). We recommend downloading the latest version that includes PHP 8 or higher.</li>
+                            <li><strong>Run the Installer:</strong> Once the download is complete, run the installer. You can generally accept the default settings. The most important components to install are <strong>Apache</strong>, <strong>MySQL</strong>, and <strong>PHP</strong>.</li>
+                            <li><strong>Launch the XAMPP Control Panel:</strong> After installation, open the XAMPP Control Panel. This is your command center for managing the local server.</li>
+                            <li><strong>Start Apache and MySQL:</strong> In the control panel, click the "Start" button next to both the Apache and MySQL modules. They should turn green, indicating that they are running successfully.</li>
+                            <li><strong>Verify the Installation:</strong> Open your web browser and navigate to <code>http://localhost</code>. You should see the XAMPP dashboard, confirming that your local server is working!</li>
+                        </ol>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: Installing a Code Editor</h3>
+                        <p>While you can write code in a simple text editor, a dedicated code editor provides features like syntax highlighting, code completion, and debugging tools that will make your life much easier. For this course, we highly recommend using <strong>Visual Studio Code (VS Code)</strong>.</p>
+                        <p>VS Code is free, open-source, and has a massive library of extensions that can enhance your PHP and web development workflow.</p>
+                        <a href="https://code.visualstudio.com/" class="btn btn-secondary" target="_blank">Download Visual Studio Code</a>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 3: Creating the Project Folder Structure</h3>
+                        <p>A well-organized project is easier to manage, debug, and scale. We'll create our project inside the <code>htdocs</code> folder of your XAMPP installation (usually located at <code>C:\xampp\htdocs</code> on Windows).</p>
+                        <p>Navigate to your <code>htdocs</code> directory and create a new folder named <code>bakery-management-system</code>. Inside this folder, create the following sub-folders:</p>
+                        <div class="code-block">
+                            <pre>
+bakery-management-system/
+├── admin/            # Admin panel files
+├── assets/           # CSS, JS, images
+│   ├── css/
+│   ├── js/
+│   ├── images/
+├── includes/         # Reusable components (header, footer, db connection)
+├── modules/          # Core feature files (products, orders, users)
+└── index.php         # Main entry point of the application
+                            </pre>
+                        </div>
+                        <p class="mt-3">This structure separates our concerns: the admin area is distinct, shared assets are grouped together, and reusable code snippets are kept in one place. This will be our foundation for the entire project.</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="index.html" class="btn btn-outline-secondary">&laquo; Back to Course Outline</a>
+                        <a href="module2.html" class="btn btn-primary">Go to Module 2 &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

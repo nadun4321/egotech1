@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Data Visualization | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Data Visualization සිංහලෙන් ඉගෙන ගන්න. Python Matplotlib සහ Seaborn libraries භාවිතා කර Bar, Line, Histogram, Heatmap වැනි ප්‍රස්තාර නිර්මාණය කරන හැටි ප්‍රායෝගිකව ඉගෙන ගන්න. දත්ත වල රටා හඳුනාගන්න.">
+    <meta name="keywords" content="data visualization sinhala, matplotlib tutorial sinhala, seaborn tutorial sinhala, python charts graphs, data visualization python, දත්ත ප්‍රස්තාරගත කිරීම, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module6.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .code-block .comment {
+            color: #6c757d;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-left: 5px solid #0d6efd;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 06 – Data Visualization</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 06: Data Visualization</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">දත්ත පිරිසිදු කර, විශ්ලේෂණයට සූදානම් කළ පසු, ඊළඟ වැදගත්ම පියවර වන්නේ එම දත්ත තුළ සැඟවී ඇති කතාව දෘශ්‍යමාන කිරීමයි. **"A picture is worth a thousand words"** (චිත්‍රයක් වචන දහසක් වටී) යන කියමන දත්ත විශ්ලේෂණයටත් හොඳින්ම ගැලපේ. සංඛ්‍යාත්මක දත්ත පේළි දහස් ගණනක් දෙස බලා සිටිනවාට වඩා, එම දත්ත මනාව සකස් කළ ප්‍රස්තාරයක් (chart or graph) මගින් බැලූ විට, එහි ඇති රටා (patterns), ප්‍රවණතා (trends) සහ සම්බන්ධතා (relationships) ඉතා පහසුවෙන් හඳුනාගත හැකිය.</p>
+                    <p>මෙම ක්‍රියාවලිය **Data Visualization** ලෙස හඳුන්වයි. Python වල මේ සඳහා භාවිතා වන ප්‍රබල libraries දෙකක් වන **Matplotlib** සහ **Seaborn** ගැන අපි මෙම මොඩියුලයෙන් ඉගෙන ගනිමු.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Visualization Libraries: Matplotlib සහ Seaborn</h2>
+                    <div class="alert alert-info">
+                        <p class="mb-1"><strong>Matplotlib:</strong> මෙය Python සඳහා ඇති මූලිකම සහ පැරණිතම plotting library එකයි. ඔබට අවශ්‍ය ඕනෑම ආකාරයක ප්‍රස්තාරයක් පාහේ මුල සිට නිර්මාණය කිරීමේ හැකියාව සහ පාලනය Matplotlib මගින් ලැබේ.</p>
+                        <p class="mb-0"><strong>Seaborn:</strong> මෙය Matplotlib මත පදනම්ව නිර්මාණය කරන ලද, වඩාත් ඉහළ මට්ටමේ (high-level) library එකකි. අඩු කේත ප්‍රමාණයකින්, සංඛ්‍යානමය වශයෙන් වඩාත් තොරතුරු සහිත සහ පෙනුමෙන් ඉතා අලංකාර ප්‍රස්තාර නිර්මාණය කිරීමට Seaborn ඉඩ සලසයි.</p>
+                    </div>
+                    <p>ආරම්භකයින් ලෙස, අපි මූලික සංකල්ප තේරුම් ගැනීමට Matplotlib basics ස්වල්පයක් ඉගෙන ගෙන, පසුව වඩාත් පහසු සහ ප්‍රායෝගික වන Seaborn වෙත යොමු වෙමු.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Seaborn භාවිතයෙන් ප්‍රධාන ප්‍රස්තාර වර්ග</h2>
+                    <p>ප්‍රස්තාර නිර්මාණය කිරීමට පෙර, අපි උදාහරණයක් ලෙස Pandas DataFrame එකක් සකස් කර ගනිමු.</p>
+                    <div class="code-block">
+                        <span class="comment"># අවශ්‍ය libraries import කර ගැනීම</span>
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                        <span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+                        <span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+                        <span class="comment"># නියැදි DataFrame එකක් නිර්මාණය කිරීම</span>
+                        data = {
+                            'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                            'Sales': [150, 180, 220, 190, 240, 270],
+                            'Category': ['A', 'B', 'A', 'B', 'A', 'C'],
+                            'Customer_Age': [25, 34, 45, 22, 31, 40]
+                        }
+                        df = pd.DataFrame(data)
+                    </div>
+
+                    <h5>1. Bar Chart (තීරු ප්‍රස්තාරය)</h5>
+                    <p>විවිධ කාණ්ඩ (categories) අතර අගයන් සංසන්දනය කිරීමට Bar charts ඉතා යෝග්‍ය වේ. උදාහරණයක් ලෙස, එක් එක් කාණ්ඩයේ (`Category`) මුළු විකුණුම් (`Sales`) කොපමණදැයි බැලීමට මෙය භාවිතා කළ හැක.</p>
+                    <div class="code-block">
+                        plt.figure(figsize=(8, 6)) <span class="comment"># ප්‍රස්තාරයේ ප්‍රමාණය සැකසීම</span>
+                        sns.barplot(x='Category', y='Sales', data=df)
+                        plt.title('Total Sales by Category') <span class="comment"># ಶೀರ್ಷಿಕೆ එක් කිරීම</span>
+                        plt.xlabel('Product Category') <span class="comment"># X-අක්ෂයේ ලේබලය</span>
+                        plt.ylabel('Total Sales') <span class="comment"># Y-අක්ෂයේ ලේබලය</span>
+                        plt.show() <span class="comment"># ප්‍රස්තාරය පෙන්වීම</span>
+                    </div>
+
+                    <h5>2. Line Chart (රේඛීය ප්‍රස්තාරය)</h5>
+                    <p>කාලයත් සමඟ දත්ත වල සිදුවන වෙනස (ප්‍රවණතාව) නිරීක්ෂණය කිරීමට Line charts ඉතා සුදුසුය. උදාහරණයක් ලෙස, මාසයෙන් මාසයට විකුණුම් (`Sales`) වර්ධනය වන ආකාරය බැලීමට මෙය යොදාගත හැක.</p>
+                     <div class="code-block">
+                        plt.figure(figsize=(10, 6))
+                        sns.lineplot(x='Month', y='Sales', data=df, marker='o')
+                        plt.title('Monthly Sales Trend')
+                        plt.xlabel('Month')
+                        plt.ylabel('Sales')
+                        plt.grid(True) <span class="comment"># පසුබිමේ කොටු ජාලයක් එක් කිරීම</span>
+                        plt.show()
+                    </div>
+
+                    <h5>3. Histogram (සංඛ්‍යාත ව්‍යාප්ති සටහන)</h5>
+                    <p>සංඛ්‍යාත්මක දත්තයක ව්‍යාප්තිය (distribution) තේරුම් ගැනීමට Histogram භාවිතා කරයි. එනම්, කුමන අගය පරාසයන් තුළ දත්ත වැඩිපුරම ගොනු වී ඇත්දැයි පෙන්වයි. උදාහරණයක් ලෙස, පාරිභෝගිකයින්ගේ වයස් ව්‍යාප්තිය (`Customer_Age`) බැලීමට මෙය යොදාගත හැක.</p>
+                    <div class="code-block">
+                        plt.figure(figsize=(8, 6))
+                        sns.histplot(df['Customer_Age'], bins=5, kde=True) <span class="comment"># bins = තීරු ගණන, kde = ඝනත්ව වක්‍රය</span>
+                        plt.title('Distribution of Customer Ages')
+                        plt.xlabel('Age')
+                        plt.ylabel('Frequency (Count)')
+                        plt.show()
+                    </div>
+
+                    <h5>4. Heatmap (උෂ්ණත්ව සිතියම)</h5>
+                    <p>Heatmap එකක් මගින් දත්ත matrix එකක අගයන්, වර්ණ මගින් නිරූපණය කරයි. විචල්‍යයන් කිහිපයක් අතර ඇති සම්බන්ධතාව (correlation) බැලීමට මෙය බහුලව භාවිතා වේ. වැඩි සම්බන්ධතාවක් ඇති තැන් තද පැහැයෙන්ද, අඩු සම්බන්ධතාවක් ඇති තැන් ලා පැහැයෙන්ද දැක්වේ.</p>
+                    <div class="code-block">
+                        <span class="comment"># Heatmap සඳහා සංඛ්‍යාත්මක දත්ත පමණක් තෝරාගනිමු</span>
+                        numeric_df = df[['Sales', 'Customer_Age']]
+                        correlation_matrix = numeric_df.corr() <span class="comment"># Correlation matrix එක සෑදීම</span>
+
+                        plt.figure(figsize=(7, 5))
+                        sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm') <span class="comment"># annot=True මගින් අගයන් පෙන්වයි</span>
+                        plt.title('Correlation Heatmap')
+                        plt.show()
+                    </div>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module5.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 05 වෙත</a>
+                    <a href="module7.html" class="btn btn-primary">Module 07 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle"></i> Data Visualization වල වැදගත්කම.</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle"></i> Matplotlib සහ Seaborn හැඳින්වීම.</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle"></i> **Bar Chart:** කාණ්ඩ සංසන්දනය.</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle"></i> **Line Chart:** කාලය සමග වෙනස්වීම.</li>
+                                <li class="list-group-item"><i class="bi bi-5-circle"></i> **Histogram:** දත්ත ව්‍යාප්තිය.</li>
+                                <li class="list-group-item"><i class="bi bi-6-circle"></i> **Heatmap:** සම්බන්ධතා දැක්වීම.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

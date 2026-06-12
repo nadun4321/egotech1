@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Test: Sliding Puzzle</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .quiz-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        #timer-container {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+        #timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        #puzzle-wrapper {
+            position: relative;
+            margin: 1.5rem auto;
+        }
+        #puzzle-container {
+            position: relative; /* Crucial for positioning the tiles */
+            width: 324px;
+            height: 324px;
+            border: 2px solid #adb5bd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .puzzle-tile {
+            /* All tiles are positioned absolutely within the container */
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px; /* (324px container - 4*1px border) / 4 */
+            height: 80px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #0d6efd;
+            border: 1px solid #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+            /* This is the magic for smooth animation! ✨ */
+            transition: top 0.25s ease-in-out, left 0.25s ease-in-out;
+        }
+        .puzzle-tile:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        .empty-tile {
+           visibility: hidden; /* The empty tile is invisible */
+        }
+        /* Success Message Styling */
+        #success-message {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(25, 135, 84, 0.9);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Intelligence Test</h1>
+        <p class="lead text-muted">Solve the puzzle as quickly as you can.</p>
+        
+        <div id="timer-container" class="my-4">
+            Time Elapsed
+            <div id="timer">00:00</div>
+        </div>
+        
+        <div id="puzzle-wrapper">
+            <div id="puzzle-container" class="mx-auto">
+                </div>
+            <div id="success-message">
+                <p>Well Done!</p>
+                <small>Redirecting...</small>
+            </div>
+        </div>
+        
+        <button id="startButton" class="btn btn-primary btn-lg mt-3">Start Test</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Configuration ---
+            const REDIRECT_URL = 'https://egotechworld.com/jobs.php';
+            const gridSize = 4;
+            const TILE_SIZE = 81; // 80px width + 1px gap
+
+            // --- DOM Elements ---
+            const timerEl = document.getElementById('timer');
+            const puzzleContainer = document.getElementById('puzzle-container');
+            const startButton = document.getElementById('startButton');
+            const successMessage = document.getElementById('success-message');
+
+            // --- State Variables ---
+            let timerInterval = null;
+            let timeElapsed = 0;
+            let tiles = []; // The logical array representing the puzzle state
+            let tileElements = []; // The array of DOM elements for the tiles
+
+            // ===================================
+            // TIMER LOGIC (Stopwatch)
+            // ===================================
+            function startTimer() {
+                timeElapsed = 0;
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    timeElapsed++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeElapsed / 60);
+                const seconds = timeElapsed % 60;
+                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+
+            // ===================================
+            // PUZZLE LOGIC
+            // ===================================
+            
+            // Creates the initial DOM elements for the puzzle
+            function createTileElements() {
+                puzzleContainer.innerHTML = '';
+                tileElements = [];
+                for (let i = 1; i < gridSize * gridSize; i++) {
+                    const tile = document.createElement('div');
+                    tile.classList.add('puzzle-tile');
+                    tile.textContent = i;
+                    tile.dataset.value = i; // Store value in data attribute
+                    tile.addEventListener('click', () => handleTileClick(i));
+                    puzzleContainer.appendChild(tile);
+                    tileElements.push(tile);
+                }
+                 // Add the invisible empty tile
+                const emptyTile = document.createElement('div');
+                emptyTile.classList.add('puzzle-tile', 'empty-tile');
+                emptyTile.dataset.value = 'empty';
+                puzzleContainer.appendChild(emptyTile);
+                tileElements.push(emptyTile);
+            }
+
+            // Arranges the tiles visually based on the logical 'tiles' array
+            function positionTiles() {
+                for (let i = 0; i < tiles.length; i++) {
+                    const tileValue = tiles[i];
+                    const tileElement = tileValue === null 
+                        ? document.querySelector('.empty-tile') 
+                        : document.querySelector(`.puzzle-tile[data-value='${tileValue}']`);
+                    
+                    const row = Math.floor(i / gridSize);
+                    const col = i % gridSize;
+                    
+                    tileElement.style.top = `${row * TILE_SIZE}px`;
+                    tileElement.style.left = `${col * TILE_SIZE}px`;
+                }
+            }
+
+            // Main logic to handle a user clicking a tile
+            function handleTileClick(tileValue) {
+                const clickedIndex = tiles.indexOf(tileValue);
+                const emptyIndex = tiles.indexOf(null);
+
+                const { row: clickedRow, col: clickedCol } = getRowCol(clickedIndex);
+                const { row: emptyRow, col: emptyCol } = getRowCol(emptyIndex);
+
+                // Check if the clicked tile is adjacent to the empty space
+                if (Math.abs(clickedRow - emptyRow) + Math.abs(clickedCol - emptyCol) === 1) {
+                    swapTiles(clickedIndex, emptyIndex);
+                    positionTiles(); // This triggers the CSS animation
+                    
+                    // Check for win condition after the move
+                    if (checkWin()) {
+                        handleWin();
+                    }
+                }
+            }
+            
+            // Swaps two tiles in the logical 'tiles' array
+            function swapTiles(index1, index2) {
+                [tiles[index1], tiles[index2]] = [tiles[index2], tiles[index1]];
+            }
+            
+            // Converts a 1D array index to a 2D grid coordinate
+            function getRowCol(index) {
+                return { row: Math.floor(index / gridSize), col: index % gridSize };
+            }
+
+            // ===================================
+            // WIN CONDITION & REDIRECTION
+            // ===================================
+            function checkWin() {
+                for (let i = 0; i < tiles.length - 1; i++) {
+                    if (tiles[i] !== i + 1) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function handleWin() {
+                clearInterval(timerInterval);
+                successMessage.style.display = 'flex'; // Show success message
+                
+                setTimeout(() => {
+                    window.location.href = REDIRECT_URL;
+                }, 2500); // Wait 2.5 seconds before redirecting
+            }
+
+            // ===================================
+            // INITIALIZATION
+            // ===================================
+            function initializeTest() {
+                startButton.disabled = true;
+                startButton.textContent = 'Good Luck!';
+                successMessage.style.display = 'none';
+
+                // Create the physical tiles on the screen
+                createTileElements();
+
+                // Create the logical array and shuffle it
+                tiles = Array.from({ length: gridSize * gridSize - 1 }, (_, i) => i + 1);
+                tiles.push(null);
+                
+                const scrambleMoves = 300;
+                for (let i = 0; i < scrambleMoves; i++) {
+                    const emptyIndex = tiles.indexOf(null);
+                    const neighbors = [];
+                    const { row, col } = getRowCol(emptyIndex);
+                    if (row > 0) neighbors.push(emptyIndex - gridSize);
+                    if (row < gridSize - 1) neighbors.push(emptyIndex + gridSize);
+                    if (col > 0) neighbors.push(emptyIndex - 1);
+                    if (col < gridSize - 1) neighbors.push(emptyIndex + 1);
+                    const randNeighborIndex = neighbors[Math.floor(Math.random() * neighbors.length)];
+                    swapTiles(emptyIndex, randNeighborIndex);
+                }
+
+                positionTiles();
+                startTimer();
+            }
+
+            startButton.addEventListener('click', initializeTest);
+        });
+    </script>
+
+</body>
+</html>

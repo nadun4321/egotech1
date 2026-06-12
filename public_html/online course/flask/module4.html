@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: User Authentication - Flask Pizza Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body { background-color: #f8f9fa; font-size: 1.1rem; }
+        .navbar-brand { font-weight: bold; }
+        .module-header { background-color: #fd7e14; color: white; padding: 3rem 1.5rem; border-radius: 0.5rem; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-block { background-color: #212529; color: #f8f9fa; padding: 1rem; border-radius: 0.25rem; font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; }
+        .accordion-button:not(.collapsed) { background-color: #ffe8d1; color: #9e4f0c; }
+        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .alert-warning { background-color: #fff3cd; border-color: #ffecb5; color: #664d03; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Flask Pizza Ordering System Course</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <div class="module-header text-center mb-5">
+            <h1 class="display-4">Module 4: The Front Door</h1>
+            <p class="lead">Building a Secure User Authentication System</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Who Goes There? Identifying Your Users</h2>
+            <p>Our application now has a memory (the database), but it has no way of knowing who is using it. It's like a house with no doors or locks—anyone can wander in. In this module, we're going to build the front door, complete with a registration system, a secure lock (login), and a way to let people out (logout). This process is called **authentication**.</p>
+            <p>We will build a complete, secure, and professional authentication workflow using three key Flask extensions:</p>
+            <ul>
+                <li><strong>Flask-WTF:</strong> For creating and validating secure web forms.</li>
+                <li><strong>Werkzeug:</strong> A library that comes with Flask, which we'll use for securely hashing passwords.</li>
+                <li><strong>Flask-Login:</strong> For handling the complex logic of user sessions—logging them in, remembering them across pages, and logging them out.</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <div class="accordion" id="moduleAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Building Secure Forms with Flask-WTF</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>What is Flask-WTF and Why Do We Need It?</h4>
+                            <p>Handling form data from users is tricky. We need to validate their input (is the email address valid?), re-display the form with error messages if something is wrong, and protect against security vulnerabilities like **Cross-Site Request Forgery (CSRF)**.</p>
+                            <div class="alert alert-warning" role="alert">
+                                <strong> simplified CSRF Analogy:</strong> Imagine you're logged into your bank's website. A hacker sends you an email with a link to a "cute cat photo." When you click it, the malicious page secretly contains a hidden form that sends a request to your bank to transfer money. Because you're already logged in, the bank might honor it! Flask-WTF prevents this by embedding a unique, secret token in all our forms. If a form is submitted without this matching token, it's rejected.
+                            </div>
+                            <p>Flask-WTF integrates the powerful WTForms library to let us define our forms using simple Python classes. Create a new file in your `app` directory called <strong><code>app/forms.py</code></strong> and add the following code:</p>
+                            <div class="code-block">
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField
+from wtforms.validators import DataRequired, Email, EqualTo, Length
+
+class RegistrationForm(FlaskForm):
+    username = StringField('Username', 
+                           validators=[DataRequired(), Length(min=4, max=20)])
+    email = StringField('Email',
+                        validators=[DataRequired(), Email()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    confirm_password = PasswordField('Confirm Password',
+                                     validators=[DataRequired(), EqualTo('password')])
+    submit = SubmitField('Sign Up')
+
+class LoginForm(FlaskForm):
+    email = StringField('Email',
+                        validators=[DataRequired(), Email()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    submit = SubmitField('Login')
+                            </div>
+                            <p class="mt-3">Here, we've defined two classes, `RegistrationForm` and `LoginForm`. Each attribute represents a form field (`StringField`, `PasswordField`). The `validators` are rules that the submitted data must follow, making input validation effortless.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Building the Registration Page</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>Password Hashing: The Golden Rule of Security</h4>
+                            <p><strong>You must NEVER, EVER store passwords as plain text in your database.</strong> If your database is ever compromised, every user's password will be exposed. Instead, we store a "hash" of the password. A hash is a one-way cryptographic function: it's easy to turn a password into a hash, but virtually impossible to turn the hash back into the password.</p>
+                            <p>When a user tries to log in, we hash the password they entered and compare that hash to the one in our database. If they match, the password is correct.</p>
+
+                            <h4>The Registration Route and Template</h4>
+                            <p>First, let's create a base template that all our other pages can inherit from. This avoids repeating HTML code. Create <strong><code>app/templates/base.html</code></strong>:</p>
+                            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Flask Pizza&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Navbar Here --&gt;
+    &lt;div class="container mt-4"&gt;
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    &lt;div class="alert alert-{{ category }}"&gt;{{ message }}&lt;/div&gt;
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </div>
+                            <p>Next, create the registration page template at <strong><code>app/templates/register.html</code></strong>:</p>
+                            <div class="code-block">
+{% extends "base.html" %}
+{% block content %}
+    &lt;div class="col-md-6 offset-md-3"&gt;
+        &lt;h2&gt;Join Today&lt;/h2&gt;
+        &lt;form method="POST" action=""&gt;
+            {{ form.hidden_tag() }} &lt;!-- CSRF Token --&gt;
+            &lt;div class="mb-3"&gt;
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control") }}
+            &lt;/div&gt;
+            &lt;!-- ... other fields similarly ... --&gt;
+             &lt;div class="mb-3"&gt;
+                {{ form.submit(class="btn btn-primary") }}
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+{% endblock %}
+                            </div>
+
+                            <p>Finally, let's write the logic in <strong><code>app/routes.py</code></strong>:</p>
+                             <div class="code-block">
+from flask import render_template, url_for, flash, redirect
+from app import app, db
+from app.forms import RegistrationForm, LoginForm
+from app.models import User
+from werkzeug.security import generate_password_hash, check_password_hash
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        hashed_password = generate_password_hash(form.password.data)
+        user = User(username=form.username.data, email=form.email.data, password=hashed_password)
+        db.session.add(user)
+        db.session.commit()
+        flash('Your account has been created! You are now able to log in.', 'success')
+        return redirect(url_for('login'))
+    return render_template('register.html', form=form)
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. Implementing Login, Logout, and Session Management</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>Configuring Flask-Login</h4>
+                            <p>Flask-Login needs to be initialized and told how to find our users. Update your <strong><code>app/__init__.py</code></strong>:</p>
+                            <div class="code-block">
+# ... (previous code)
+from flask_login import LoginManager
+
+# ... (app and db setup)
+
+# --- LOGIN MANAGER SETUP ---
+login_manager = LoginManager(app)
+login_manager.login_view = 'login' # Route to redirect to for login
+login_manager.login_message_category = 'info'
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+# ... (import routes)
+                            </div>
+                            <p>The <code>@login_manager.user_loader</code> is crucial. Flask-Login stores the user's ID in a session cookie. On each subsequent request, it uses this function to load the actual `User` object from the database.</p>
+                            <p>We also need to update our <strong><code>app/models.py</code></strong> `User` class to work with Flask-Login by inheriting from `UserMixin`:</p>
+                             <div class="code-block">
+from app import db
+from flask_login import UserMixin
+
+class User(db.Model, UserMixin): # Add UserMixin here
+    # ... (rest of the model is the same)
+                            </div>
+                            
+                            <h4>Login/Logout Routes and Template</h4>
+                            <p>Create the login template at <strong><code>app/templates/login.html</code></strong> (it will be very similar to `register.html`). Then, add the login and logout routes to <strong><code>app/routes.py</code></strong>:</p>
+                            <div class="code-block">
+from flask_login import login_user, current_user, logout_user, login_required
+
+# ... (register route)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('home')) # Assuming a 'home' route exists
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(email=form.email.data).first()
+        if user and check_password_hash(user.password, form.password.data):
+            login_user(user)
+            return redirect(url_for('home'))
+        else:
+            flash('Login Unsuccessful. Please check email and password.', 'danger')
+    return render_template('login.html', form=form)
+
+@app.route('/logout')
+def logout():
+    logout_user()
+    return redirect(url_for('home'))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>4. Protecting Routes with @login_required</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>Now that we can log users in, we need to restrict access to certain pages. For example, a user's dashboard or the pizza ordering page should only be accessible after logging in. Flask-Login makes this incredibly simple with the <code>@login_required</code> decorator.</p>
+                            <p>Let's create a placeholder dashboard page to see it in action. Add this to <strong><code>app/routes.py</code></strong>:</p>
+                            <div class="code-block">
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    return render_template('dashboard.html', title='Dashboard')
+                            </div>
+                            <p>That's it! The <code>@login_required</code> line placed between the route and the function definition protects the page. If a user who is not logged in tries to visit `/dashboard`, Flask-Login will automatically redirect them to the login page (which we defined as `'login'` in our `login_manager.login_view` setting). Once they log in successfully, they will be sent to the dashboard page they were originally trying to access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Access Granted!</h2>
+            <p>Incredible work! You've just implemented one of the most fundamental and critical features of any web application. You now have a secure system for registering new users, verifying their credentials, and managing their sessions. You can now confidently distinguish between a guest and a logged-in user.</p>
+            <p class="lead">With our authentication system in place, we are ready for the fun part. In the next module, logged-in users will finally be able to view the pizza menu and place their first order!</p>
+        </div>
+
+        <nav aria-label="Module navigation" class="mt-5">
+            <ul class="pagination justify-content-between">
+                <li class="page-item"><a class="page-link" href="module3.html"><strong>&larr; Previous: Module 3 - Database Models</strong></a></li>
+                <li class="page-item"><a class="page-link" href="module5.html"><strong>Next: Module 5 - User Side (Ordering) &rarr;</strong></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Protected Routes (ආරක්ෂිත Routes) | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js Middleware, JWT, සහ httpOnly cookies ব্যবহার করে protected routes හදන හැටි සිංහලෙන් ඉගෙන ගන්න. Login නොවූ පරිශීලකයින්ව login පිටුවට redirect කරන ආකාරය.">
+    <meta name="keywords" content="Next.js protected routes Sinhala, Next.js middleware, JWT authentication, httpOnly cookies, user session, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module5.html">
+
+    <meta property="og:title" content="Module 5: Protected Routes (ආරක්ෂිත Routes)">
+    <meta property="og:description" content="Login වූ පරිශීලකයින්ට පමණක් පිවිසිය හැකි පිටු නිර්මාණය කර, app එකේ ආරක්ෂාව තහවුරු කරමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module5.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module5.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 5: Protected Routes (ආරක්ෂිත Routes) සැකසීම</h1>
+            <p class="lead">Login වූ පරිශීලකයින්ට පමණක් පිවිසිය හැකි පිටු සාදා, අනවසර පිවිසීම් වළක්වා ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. User Sessions සහ JWT (JSON Web Tokens)</h2>
+            <p>පරිශීලකයෙක් සාර්ථකව login වූ පසු, ඔහු login වී සිටින බව browser එකට "මතක තබා" ගැනීමට ක්‍රමයක් අවශ්‍යයි. මේ සඳහා අපි **JWT (JSON Web Token)** භාවිතා කරමු. JWT යනු පරිශීලකයාගේ තොරතුරු (user ID වැනි) අඩංගු, ආරක්ෂිතව sign කරන ලද digital token එකකි.</p>
+            <p>මෙම token එක අපි browser එකේ **httpOnly cookie** එකක ගබඩා කරමු. `httpOnly` යනු cookie එක JavaScript මගින් කියවීමට නොහැකි වන පරිදි සකස් කිරීමයි. එමගින් XSS (Cross-Site Scripting) වැනි ප්‍රහාර වලින් අපේ app එක ආරක්ෂා වේ.</p>
+            <p>පළමුව, අවශ්‍ය libraries install කරගනිමු. Terminal එකේ පහත command එක run කරන්න.</p>
+            <div class="code-block">npm install jsonwebtoken @types/jsonwebtoken js-cookie</div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Login API එකට Session Logic එකතු කිරීම</h2>
+            <p>දැන් අපි Module 4 හි සෑදූ Login API එක (<code>/api/auth/login/route.ts</code>) update කර, සාර්ථක login එකකදී JWT එකක් සාදා cookie එකක් ලෙස සකස් කරමු.</p>
+            
+            <h5>➡️ <code>.env.local</code> File එක සෑදීම</h5>
+            <p>JWT එක sign කිරීමට අපට රහස් යතුරක් (secret key) අවශ්‍යයි. එය project එකේ root එකේ <code>.env.local</code> නමින් file එකක් සාදා එහි ගබඩා කරමු. <strong>මෙම file එක කිසිවිටකත් Git වලට commit නොකරන්න.</strong></p>
+            <div class="code-block">JWT_SECRET=your-super-secret-key-that-is-long-and-random</div>
+            
+            <h5 class="mt-4">➡️ <code>/api/auth/login/route.ts</code> යාවත්කාලීන කිරීම</h5>
+            <p>ඔබේ login API file එක පහත පරිදි update කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { NextResponse } from 'next/server';
+import db from '@/lib/db';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
+import { cookies } from 'next/headers';
+
+export async function POST(request: Request) {
+  try {
+    const { username, password } = await request.json();
+    const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username) as any;
+
+    if (!user) {
+      return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
+    }
+
+    const isValid = await bcrypt.compare(password, user.password_hash);
+    if (!isValid) {
+      return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
+    }
+
+    // --- Create JWT Token ---
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      throw new Error('JWT secret not found in environment variables.');
+    }
+
+    const token = jwt.sign({ userId: user.id, username: user.username }, secret, {
+      expiresIn: '1h', // Token expires in 1 hour
+    });
+
+    // --- Set token in httpOnly cookie ---
+    cookies().set('session_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60, // 1 hour in seconds
+      path: '/',
+    });
+
+    return NextResponse.json({ message: 'Logged in successfully' }, { status: 200 });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: 'An error occurred' }, { status: 500 });
+  }
+}
+</pre>
+            </div>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. Next.js Middleware මගින් Routes ආරක්ෂා කිරීම</h2>
+            <p>Middleware යනු request එකක් page එකකට ළඟා වීමට පෙර run වන කේතයකි. අපට මෙය භාවිතා කර user login වී ඇත්දැයි පරීක්ෂා කර, අවශ්‍ය නම් login පිටුවට redirect කළ හැක.</p>
+            <p>Project එකේ root directory එකේ (<code>app</code> folder එකට வெளியே) <code>middleware.ts</code> නමින් file එකක් සාදන්න.</p>
+            <p>එම <code>middleware.ts</code> file එකට පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  const sessionToken = request.cookies.get('session_token')?.value;
+  const { pathname } = request.nextUrl;
+
+  // If user is not logged in and tries to access a protected route (e.g., /notes), redirect to login
+  if (!sessionToken && pathname.startsWith('/notes')) {
+    return NextResponse.redirect(new URL('/auth/login', request.url));
+  }
+
+  // If user is logged in and tries to access auth pages (login/register), redirect to notes
+  if (sessionToken && (pathname.startsWith('/auth/login') || pathname.startsWith('/auth/register'))) {
+    return NextResponse.redirect(new URL('/notes', request.url));
+  }
+
+  return NextResponse.next();
+}
+
+// See "Matching Paths" below to learn more
+export const config = {
+  matcher: ['/notes/:path*', '/auth/login', '/auth/register'],
+};
+</pre>
+            </div>
+            <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li><code>config.matcher</code>: Middleware එක run විය යුතු paths මෙහිදී define කරයි.</li>
+                <li><code>request.cookies.get('session_token')</code>: Request එකේ ඇති cookie එක ලබා ගනී.</li>
+                <li>Cookie එක නොමැතිව <code>/notes</code> වෙත පිවිසීමට උත්සාහ කළහොත්, <code>/auth/login</code> වෙත redirect කරයි.</li>
+                <li>Cookie එක ඇතිව <code>/auth/login</code> වෙත පිවිසීමට උත්සාහ කළහොත්, <code>/notes</code> වෙත redirect කරයි.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>4. Navbar එක සහ Logout ක්‍රියාවලිය</h2>
+            <p>අවසාන වශයෙන්, user login වී ඇත්නම් "Logout" button එකක්ද, එසේ නොමැති නම් "Login" සහ "Register" links ද පෙන්වන Navbar එකක් සහ logout වීමේ ක්‍රියාවලිය සකස් කරමු.</p>
+
+            <h5>➡️ Logout API Route</h5>
+            <p><code>app/api/auth/logout/route.ts</code> යන path එකට file එකක් සාදා, cookie එක clear කරන කේතය ලියමු.</p>
+            <div class="code-block">
+<pre>
+import { cookies } from 'next/headers';
+import { NextResponse } from 'next/server';
+
+export async function POST() {
+  // Clear the session cookie
+  cookies().set('session_token', '', {
+    httpOnly: true,
+    expires: new Date(0), // Set expiry date to the past
+    path: '/',
+  });
+
+  return NextResponse.json({ message: 'Logged out successfully' });
+}
+</pre>
+            </div>
+            
+            <h5 class="mt-4">➡️ Navbar Component එක</h5>
+            <p>Logout වීමට, client-side component එකකින් API route එකට request එකක් යැවිය යුතුය. ඒ සඳහා <code>components</code> නමින් folder එකක් root එකේ සාදා, ඒ තුළ <code>Navbar.tsx</code> නමින් file එකක් සාදන්න.</p>
+             <div class="code-block">
+<pre>
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
+
+export default function Navbar() {
+  const router = useRouter();
+  const sessionToken = Cookies.get('session_token');
+
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    Cookies.remove('session_token');
+    router.push('/auth/login');
+    router.refresh(); // To reflect the changes immediately
+  };
+
+  return (
+    &lt;nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4"&gt;
+      &lt;div className="container"&gt;
+        &lt;Link className="navbar-brand" href="/"&gt;NotesApp&lt;/Link&gt;
+        &lt;div className="collapse navbar-collapse"&gt;
+          &lt;ul className="navbar-nav ms-auto mb-2 mb-lg-0"&gt;
+            {sessionToken ? (
+              &lt;li className="nav-item"&gt;
+                &lt;button className="btn btn-link nav-link" onClick={handleLogout}&gt;Logout&lt;/button&gt;
+              &lt;/li&gt;
+            ) : (
+              &lt;&gt;
+                &lt;li className="nav-item"&gt;
+                  &lt;Link className="nav-link" href="/auth/login"&gt;Login&lt;/Link&gt;
+                &lt;/li&gt;
+                &lt;li className="nav-item"&gt;
+                  &lt;Link className="nav-link" href="/auth/register"&gt;Register&lt;/Link&gt;
+                &lt;/li&gt;
+              &lt;/&gt;
+            )}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  );
+}
+</pre>
+            </div>
+
+            <h5 class="mt-4">➡️ Navbar එක Layout එකට එකතු කිරීම</h5>
+            <p>දැන්, <code>app/layout.tsx</code> file එක open කර, අප සෑදූ <code>Navbar</code> component එක <code>&lt;body&gt;</code> tag එක තුළට import කරමු.</p>
+            <div class="code-block">
+<pre>
+import Navbar from '@/components/Navbar'; // Import the Navbar
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className={...}&gt;
+        &lt;Navbar /&gt; {/* Add the Navbar here */}
+        &lt;main className="container pt-4"&gt;
+          {children}
+        &lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+</pre>
+            </div>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module4.html" class="btn btn-secondary">⬅️ Module 4 වෙත ආපසු</a>
+            <a href="module6.html" class="btn btn-primary">Module 6 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

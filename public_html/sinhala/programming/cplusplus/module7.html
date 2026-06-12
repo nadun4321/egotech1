@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 7 වන කොටස. Functions (ශ්‍රිත) නිර්වචනය කරන ආකාරය, parameters, arguments, සහ return statements භාවිතය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C++ Functions Sinhala, function declaration, return, parameters, arguments, learn C++, ego-techworld">
+    <title>Module 7: Functions - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 7 – Functions</h1>
+            <p class="mb-0">ශ්‍රිත (Reusable Code)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Function (ශ්‍රිතයක්) යනු කුමක්ද?</h2>
+                <p>Function එකක් යනු නිශ්චිත කාර්යයක් ඉටු කිරීම සඳහා නිර්මාණය කරන ලද, නැවත නැවත භාවිත කළ හැකි කේත කොටසකි (reusable block of code). අපට අවශ්‍ය ඕනෑම විටක function එකේ නම අඬගැසීමෙන් (calling) එම කේත කොටස ක්‍රියාත්මක කරවිය හැක. Functions මගින් අපගේ කේතය වඩාත් සංවිධානාත්මක සහ කළමනාකරණය කිරීමට පහසු කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Function එකක් නිර්මාණය කිරීම</h2>
+                <p>C++ හි function එකක් නිර්මාණය කිරීමේදී, එහි return type (ආපසු ලබාදෙන දත්ත වර්ගය), නම, සහ වරහන් <code>()</code> තුළ parameters (පරාමිතීන්) සඳහන් කරයි. කිසිදු අගයක් ආපසු ලබා නොදෙන්නේ නම්, return type එක <code>void</code> ලෙස යොදයි.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <pre><code class="language-cpp">[returnType] [functionName]([parameter1Type] [parameter1Name], ...) {
+    // function body - the code to be executed
+}</code></pre>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Parameters සහ Arguments</h2>
+                <p>Function එකකට පිටතින් දත්ත ලබා දීමට <strong>Parameters</strong> භාවිතා කරයි. Function එක නිර්වචනය කිරීමේදී වරහන් තුළ ලබාදෙන විචල්‍යයන් parameters වේ. Function එක call කරන විට එම parameters සඳහා ලබාදෙන සැබෑ අගයන් <strong>Arguments</strong> ලෙස හැඳින්වේ.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල `void` Function එකක්</h5><p>සරල සුබ පැතුමක් පෙන්වන, කිසිවක් return නොකරන function එකක්.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+// Function declaration
+void greet() {
+    std::cout << "Hello from a function!";
+}
+
+int main() {
+    greet(); // Calling the function
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello from a function!</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Parameter එකක් සහිත Function එකක්</h5><p>නමක් parameter එකක් ලෙස ලබාගෙන, පුද්ගලික සුබ පැතුමක් පෙන්වමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+void greetPerson(std::string name) {
+    std::cout << "Hello, " << name << "!" << std::endl;
+}
+
+int main() {
+    greetPerson("Kamal"); // "Kamal" is the argument
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello, Kamal!</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. `return` මගින් `int` අගයක් ආපසු ලබා දීම</h5><p>අංක දෙකක් එකතු කර, එහි ප්‍රතිඵලය ආපසු ලබා දෙන function එකක්.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int add(int x, int y) {
+    return x + y;
+}
+
+int main() {
+    int sum = add(10, 20); // Store the returned value
+    std::cout << "The sum is: " << sum;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The sum is: 30</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Function Declaration සහ Definition</h5><p>Function එකක් `main` එකට පසුව define කරන විට, එය `main` එකට පෙර declare කළ යුතුය.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+// Function declaration (prototype)
+int multiply(int a, int b);
+
+int main() {
+    std::cout << "Product is: " << multiply(5, 5);
+    return 0;
+}
+
+// Function definition
+int multiply(int a, int b) {
+    return a * b;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Product is: 25</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Function Overloading</h5><p>එකම නම සහිත, නමුත් විවිධ parameters ඇති functions නිර්මාණය කළ හැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+
+int main() {
+    std::cout << "Integer sum: " << add(5, 10) << std::endl;
+    std::cout << "Double sum: " << add(5.5, 10.5);
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Integer sum: 15</code><br><code>Double sum: 16</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Pass by Reference</h5><p>Parameter එකකට `&` ලකුණ යෙදීමෙන්, function එක තුළදී original variable එකේ අගය වෙනස් කළ හැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+void swap(int &x, int &y) {
+    int temp = x;
+    x = y;
+    y = temp;
+}
+
+int main() {
+    int firstNum = 10;
+    int secondNum = 20;
+    swap(firstNum, secondNum);
+    std::cout << "First: " << firstNum << ", Second: " << secondNum;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>First: 20, Second: 10</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Default Arguments</h5><p>Function එක call කරන විට, argument එකක් ලබා නොදුනහොත්, default අගයක් භාවිතා කළ හැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+void showCountry(std::string country = "Sri Lanka") {
+    std::cout << country << std::endl;
+}
+
+int main() {
+    showCountry("Australia");
+    showCountry(); // Will use the default value
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Australia</code><br><code>Sri Lanka</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Recursive Function (නැවත ආවර්තන ශ්‍රිතය)</h5><p>Function එකක් තමා විසින්ම call කිරීම. (උදා: Factorial සෙවීම)</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int factorial(int n) {
+    if (n > 1) {
+        return n * factorial(n - 1);
+    } else {
+        return 1;
+    }
+}
+
+int main() {
+    std::cout << "Factorial of 5 is: " << factorial(5);
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Factorial of 5 is: 120</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Array එකක් Parameter එකක් ලෙස</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        std::cout << arr[i] << " ";
+    }
+}
+
+int main() {
+    int myNumbers[3] = {10, 20, 30};
+    printArray(myNumbers, 3);
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>10 20 30 </code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. විශාලතම අගය සෙවීමේ Function එක</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int findMax(int x, int y) {
+    if (x > y) {
+        return x;
+    } else {
+        return y;
+    }
+}
+
+int main() {
+    std::cout << "The max number is: " << findMax(100, 200);
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The max number is: 200</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module6.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module8.html" class="btn btn-primary">ඊළඟ කොටස: Pointers & References →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

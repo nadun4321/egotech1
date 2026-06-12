@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Notes CRUD – Update & Delete | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js app එකක CRUD functionality එකෙන් Update සහ Delete හදන හැටි සිංහලෙන් ඉගෙන ගන්න. Dynamic API routes ([id]), සටහන් edit කිරීම සහ delete කරන ආකාරය.">
+    <meta name="keywords" content="Next.js CRUD Sinhala, update data, delete data, dynamic api routes, Next.js edit modal, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module7.html">
+
+    <meta property="og:title" content="Module 7: Notes CRUD – Update & Delete">
+    <meta property="og:description" content="පවතින සටහන් යාවත්කාලීන කිරීමට (Edit) සහ මැකීමට (Delete) අවශ්‍ය functionality එක අපේ app එකට එකතු කරමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module7.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module7.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 7: Notes CRUD – Update & Delete</h1>
+            <p class="lead">අපේ CRUD (Create, Read, Update, Delete) ක්‍රියාවලිය සම්පූර්ණ කිරීමට අවශ්‍ය Update සහ Delete functionalities ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Dynamic API Routes (`/api/notes/[id]`)</h2>
+            <p>නිශ්චිත සටහනක් (note) update කිරීමට හෝ delete කිරීමට අපට එම සටහනේ ID එක අවශ්‍ය වේ. Next.js වලදී, URL එකේ dynamic segments (වෙනස් වන කොටස්) හසුරුවා ගැනීමට square brackets <code>[ ]</code> භාවිතා කරයි. උදාහරණයක් ලෙස, <code>/api/notes/1</code>, <code>/api/notes/45</code> වැනි requests handle කිරීමට අපි <code>[id]</code> නමින් dynamic parameter එකක් සහිත route එකක් සාදමු.</p>
+            <p><code>app/api/notes/[id]/route.ts</code> යන path එකට අලුත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න. මෙම file එක <code>PUT</code> (Update) සහ <code>DELETE</code> requests දෙකටම handle කරයි.</p>
+            <div class="code-block">
+<pre>
+import { NextRequest, NextResponse } from 'next/server';
+import db from '@/lib/db';
+import { cookies } from 'next/headers';
+import jwt from 'jsonwebtoken';
+
+interface UserPayload {
+  userId: number;
+}
+
+// Helper to get user and check ownership of the note
+function verifyUserAndNote(noteId: number) {
+  const token = cookies().get('session_token')?.value;
+  if (!token) return null;
+
+  try {
+    const user = jwt.verify(token, process.env.JWT_SECRET!) as UserPayload;
+    const note = db.prepare('SELECT user_id FROM notes WHERE id = ?').get(noteId) as { user_id: number };
+
+    // Check if the note exists and belongs to the logged-in user
+    if (note && note.user_id === user.userId) {
+      return user;
+    }
+    return null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// PUT: Update an existing note
+export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+  const noteId = parseInt(params.id, 10);
+  const user = verifyUserAndNote(noteId);
+
+  if (!user) {
+    return NextResponse.json({ error: 'Unauthorized or Note not found' }, { status: 403 });
+  }
+
+  try {
+    const { title, content } = await request.json();
+    if (!title || !content) {
+      return NextResponse.json({ error: 'Title and content are required' }, { status: 400 });
+    }
+
+    const stmt = db.prepare('UPDATE notes SET title = ?, content = ? WHERE id = ?');
+    stmt.run(title, content, noteId);
+
+    return NextResponse.json({ message: 'Note updated successfully' });
+  } catch (error) {
+    return NextResponse.json({ error: 'Failed to update note' }, { status: 500 });
+  }
+}
+
+// DELETE: Delete a note
+export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+  const noteId = parseInt(params.id, 10);
+  const user = verifyUserAndNote(noteId);
+
+  if (!user) {
+    return NextResponse.json({ error: 'Unauthorized or Note not found' }, { status: 403 });
+  }
+
+  const stmt = db.prepare('DELETE FROM notes WHERE id = ?');
+  stmt.run(noteId);
+
+  return NextResponse.json({ message: 'Note deleted successfully' });
+}
+</pre>
+            </div>
+            <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li><strong><code>{ params }</code>:</strong> Function's second argument එක මගින් URL එකේ dynamic parameter එක (<code>id</code>) ලබාගත හැක.</li>
+                <li><strong><code>verifyUserAndNote()</code>:</strong> මෙය ආරක්ෂාව සඳහා ඉතා වැදගත් function එකකි. යම් user කෙනෙක් note එකක් delete හෝ update කිරීමට පෙර, එම note එක ඔහුට/ඇයට අයිතිදැයි පරීක්ෂා කරයි.</li>
+                <li><strong><code>PUT function</code>:</strong> අදාළ <code>id</code> එක සහිත note එකේ <code>title</code> සහ <code>content</code> යාවත්කාලීන කරයි.</li>
+                <li><strong><code>DELETE function</code>:</strong> අදාළ <code>id</code> එක සහිත note එක database එකෙන් ඉවත් කරයි.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Frontend එකට Edit සහ Delete Buttons එකතු කිරීම</h2>
+            <p>දැන් අපි Module 6 හි සෑදූ notes list එකට, එක් එක් note එකට අදාළව Edit සහ Delete buttons එකතු කරමු. මේ සඳහා, අපිට notes list එක client component එකක් බවට පත් කිරීමට සිදුවේ, මන්ද user interactions (button clicks) handle කළ යුත්තේ client-side එකේදීය.</p>
+            
+            <h5>➡️ <code>NotesList.tsx</code> Component එක සෑදීම</h5>
+            <p><code>components</code> folder එක තුළ <code>NotesList.tsx</code> නමින් අලුත් file එකක් සාදන්න. <code>/notes/page.tsx</code> එකේ තිබූ list එකට අදාළ logic එක අපි මෙතැනට ගෙන එමු.</p>
+            <div class="code-block">
+<pre>
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+// Define the type for a single note
+interface Note {
+  id: number;
+  title: string;
+  content: string;
+  created_at: string;
+}
+
+// Define the props for the component
+interface NotesListProps {
+  initialNotes: Note[];
+}
+
+export default function NotesList({ initialNotes }: NotesListProps) {
+  const [notes, setNotes] = useState(initialNotes);
+  const router = useRouter();
+
+  const handleDelete = async (id: number) => {
+    // Optional: Add a confirmation dialog
+    if (confirm('Are you sure you want to delete this note?')) {
+      await fetch(`/api/notes/${id}`, { method: 'DELETE' });
+      // Remove the note from the state to update the UI instantly
+      setNotes(notes.filter(note => note.id !== id));
+    }
+  };
+
+  // We will add Edit functionality in the next step
+  const handleEdit = (note: Note) => {
+    // For now, just log to console
+    console.log('Editing note:', note);
+    alert('Edit functionality will be implemented with a modal.');
+  };
+
+  return (
+    &lt;div className="list-group"&gt;
+      {notes.length > 0 ? (
+        notes.map(note => (
+          &lt;div key={note.id} className="list-group-item list-group-item-action"&gt;
+            &lt;div className="d-flex w-100 justify-content-between"&gt;
+              &lt;h5 className="mb-1"&gt;{note.title}&lt;/h5&gt;
+              &lt;small&gt;{new Date(note.created_at).toLocaleDateString()}&lt;/small&gt;
+            &lt;/div&gt;
+            &lt;p className="mb-1"&gt;{note.content}&lt;/p&gt;
+            &lt;div className="mt-2"&gt;
+              &lt;button className="btn btn-sm btn-secondary me-2" onClick={() => handleEdit(note)}&gt;Edit&lt;/button&gt;
+              &lt;button className="btn btn-sm btn-danger" onClick={() => handleDelete(note.id)}&gt;Delete&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        ))
+      ) : (
+        &lt;p&gt;You haven't created any notes yet.&lt;/p&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>3. <code>/notes/page.tsx</code> යාවත්කාලීන කිරීම</h2>
+            <p>දැන් අපේ <code>NotesPage</code> (Server Component) එක සරල කරමු. එහිදී server එකෙන් notes fetch කර, අලුතින් සෑදූ <code>NotesList</code> (Client Component) එකට <code>props</code> ලෙස pass කරමු. මේ ක්‍රමය "Passing Server Components to Client Components" ලෙස හැඳින්වේ.</p>
+            <p><code>app/notes/page.tsx</code> file එක පහත පරිදි update කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import jwt from 'jsonwebtoken';
+import db from '@/lib/db';
+import AddNoteForm from '@/components/AddNoteForm';
+import NotesList from '@/components/NotesList'; // Import the new client component
+
+// Types remain the same
+interface Note {
+  id: number;
+  title: string;
+  content: string;
+  created_at: string;
+}
+
+interface UserPayload {
+  userId: number;
+}
+
+async function getNotesForUser(): Promise&lt;Note[]&gt; {
+  const token = cookies().get('session_token')?.value;
+  if (!token) redirect('/auth/login');
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as UserPayload;
+    return db.prepare('SELECT * FROM notes WHERE user_id = ? ORDER BY created_at DESC').all(decoded.userId) as Note[];
+  } catch (error) {
+    redirect('/auth/login');
+  }
+}
+
+export default async function NotesPage() {
+  const initialNotes = await getNotesForUser();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Notes&lt;/h1&gt;
+      &lt;AddNoteForm /&gt;
+      {/* Pass the server-fetched notes to the client component */}
+      &lt;NotesList initialNotes={initialNotes} /&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+            <p>දැන් Delete button එක click කළ විට, note එක UI එකෙන් සහ database එකෙන් ඉවත් විය යුතුය!</p>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>4. Edit Modal එක නිර්මාණය කිරීම</h2>
+            <p>Note එකක් edit කිරීමට වෙනම පිටුවකට යනවාට වඩා, එම පිටුවේම pop-up වන modal එකක් භාවිතා කිරීම user experience එකට වඩා හොඳයි. අපි <code>NotesList.tsx</code> component එකටම Edit Modal එකට අදාළ logic එක එකතු කරමු.</p>
+            <p><code>components/NotesList.tsx</code> file එක නැවතත් පහත පරිදි update කරන්න.</p>
+            <div class="code-block">
+<pre>
+'use client';
+
+import { useState, useEffect } from 'react';
+// ... other imports
+
+// (Note and NotesListProps interfaces remain the same)
+
+export default function NotesList({ initialNotes }: NotesListProps) {
+  const [notes, setNotes] = useState(initialNotes);
+  const [editingNote, setEditingNote] = useState&lt;Note | null&gt;(null);
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  
+  // When editingNote changes, update the form fields
+  useEffect(() => {
+    if (editingNote) {
+      setTitle(editingNote.title);
+      setContent(editingNote.content);
+    }
+  }, [editingNote]);
+
+  const handleDelete = async (id: number) => { /* ... same as before ... */ };
+
+  const handleEdit = (note: Note) => {
+    setEditingNote(note);
+  };
+  
+  const handleUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingNote) return;
+
+    const res = await fetch(`/api/notes/${editingNote.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, content }),
+    });
+
+    if (res.ok) {
+      // Update the note in the local state
+      setNotes(notes.map(n => (n.id === editingNote.id ? { ...n, title, content } : n)));
+      // Close the modal
+      setEditingNote(null);
+    }
+  };
+
+  return (
+    &lt;&gt;
+      {/* The Notes List (same as before) */}
+      &lt;div className="list-group"&gt;
+        {/* ... map function ... */}
+      &lt;/div&gt;
+
+      {/* Edit Modal */}
+      {editingNote && (
+        &lt;div className="modal" style={{ display: 'block', backgroundColor: 'rgba(0,0,0,0.5)' }}&gt;
+          &lt;div className="modal-dialog"&gt;
+            &lt;div className="modal-content"&gt;
+              &lt;form onSubmit={handleUpdate}&gt;
+                &lt;div className="modal-header"&gt;
+                  &lt;h5 className="modal-title"&gt;Edit Note&lt;/h5&gt;
+                  &lt;button type="button" className="btn-close" onClick={() => setEditingNote(null)}&gt;&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div className="modal-body"&gt;
+                  &lt;div className="mb-3"&gt;
+                    &lt;label className="form-label"&gt;Title&lt;/label&gt;
+                    &lt;input type="text" className="form-control" value={title} onChange={e => setTitle(e.target.value)} required /&gt;
+                  &lt;/div&gt;
+                  &lt;div className="mb-3"&gt;
+                    &lt;label className="form-label"&gt;Content&lt;/label&gt;
+                    &lt;textarea className="form-control" value={content} onChange={e => setContent(e.target.value)} required /&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div className="modal-footer"&gt;
+                  &lt;button type="button" className="btn btn-secondary" onClick={() => setEditingNote(null)}&gt;Close&lt;/button&gt;
+                  &lt;button type="submit" className="btn btn-primary"&gt;Save changes&lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/form&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/&gt;
+  );
+}
+</pre>
+            </div>
+             <p class="mt-2"><strong>නව වෙනස්කම් පැහැදිලි කිරීම:</strong></p>
+             <ul>
+                 <li><strong>State Management:</strong> <code>editingNote</code> නමින් නව state variable එකක් හඳුන්වා දී ඇත. Edit button එක click කළ විට, අදාළ note එකේ තොරතුරු මෙහි ගබඩා වේ.</li>
+                 <li><strong>Modal Display:</strong> <code>editingNote</code> හි අගයක් ඇති විට (null නොවන විට) පමණක් modal එක display වේ.</li>
+                 <li><strong><code>handleUpdate</code> function:</strong> Modal එකේ "Save changes" button එක click කළ විට, මෙම function එක run වී <code>PUT</code> request එක අපේ API එකට යවයි.</li>
+                 <li><strong>UI Update:</strong> සාර්ථක update එකකින් පසු, UI එකේ පෙනුම refresh කිරීම සඳහා local state (<code>notes</code>) එක update කරයි.</li>
+             </ul>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module6.html" class="btn btn-secondary">⬅️ Module 6 වෙත ආපසු</a>
+            <a href="module8.html" class="btn btn-primary">Module 8 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

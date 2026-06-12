@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 1 වන කොටස. C++ හැඳින්වීම සහ ඔබේ පරිගණකයේ MinGW C++ Compiler සහ VS Code ස්ථාපනය කරගන්නා ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.">
+    <meta name="keywords" content="C++ Introduction Sinhala, Install C++, C++ Setup, MinGW, learn C++, ego-techworld">
+    <title>Module 1: Introduction to C++ & Setup - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .step-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 1 – Introduction to C++ & Setup</h1>
+            <p class="mb-0"> හැඳින්වීම සහ ස්ථාපනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction to C++ -->
+            <section>
+                <h2 class="mb-3">1. C++ යනු කුමක්ද?</h2>
+                <p>C++ (C-Plus-Plus ලෙස උච්චාරණය කරයි) යනු C programming භාෂාවේ දිගුවක් ලෙස නිර්මාණය කරන ලද, ඉතා බලවත්, object-oriented programming භාෂාවකි. එහි ඇති ඉහළ කාර්යසාධනය (high performance) සහ මතකය සෘජුවම කළමනාකරණය කිරීමේ හැකියාව නිසා, C++ ඉතා සංකීර්ණ සහ වේගවත් මෘදුකාංග නිර්මාණය සඳහා බහුලව භාවිතා වේ.</p>
+                <div class="alert alert-info">
+                    <strong>C++ භාවිතා කරන ප්‍රධාන ක්ෂේත්‍ර කිහිපයක්:</strong>
+                    <ul>
+                        <li><strong>Game Development:</strong> Unreal Engine වැනි ප්‍රධාන game engines නිර්මාණය කර ඇත්තේ C++ භාවිතයෙනි.</li>
+                        <li><strong>Operating Systems:</strong> Windows සහ macOS වැනි මෙහෙයුම් පද්ධතිවල කොටස් C++ වලින් ලියා ඇත.</li>
+                        <li><strong>High-Performance Computing:</strong> මූල්‍ය වෙළඳපොළ විශ්ලේෂණය, විද්‍යාත්මක ගණනය කිරීම් වැනි අධික වේගයක් අවශ්‍ය යෙදුම්.</li>
+                        <li><strong>Embedded Systems:</strong> මෝටර් රථ, වෛද්‍ය උපකරණ වැනි උපාංගවල මෘදුකාංග සඳහා.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Setup Guide -->
+            <section>
+                <h2 class="mb-3">2. C++ පරිසරය සකසා ගැනීම</h2>
+                <p>C++ කේතය, පරිගණකයට තේරුම් ගත හැකි machine code බවට පරිවර්තනය කිරීමට (compile) අපට C++ compiler එකක් අවශ්‍ය වේ. අපි Windows සඳහා MinGW-w64 compiler එක සහ code editor එක ලෙස Visual Studio Code භාවිතා කරමු.</p>
+
+                <!-- Step 1 -->
+                <div class="card step-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 1: C++ Compiler එක ස්ථාපනය කිරීම (MinGW-w64)</h5>
+                        <p>MinGW-w64 මගින් Windows සඳහා GCC (GNU Compiler Collection) ලබා දේ.</p>
+                        <ol>
+                            <li><a href="https://www.mingw-w64.org/downloads/#mingw-builds" target="_blank">MinGW-w64 Downloads</a> වෙත පිවිසෙන්න.</li>
+                            <li>"MinGW-W64-builds" වෙත ගොස්, හෝ කෙලින්ම <a href="https://sourceforge.net/projects/mingw-w64/files/mingw-w64/mingw-w64-release/" target="_blank">SourceForge</a> වෙත ගොස්, නවතම අනුවාදය බාගත කරගන්න.</li>
+                            <li>බාගත කළ .zip ගොනුව unzip කර, ලැබෙන `mingw64` ෆෝල්ඩරය ඔබගේ C: drive එකේ root එකට (<code>C:\mingw64</code>) copy කරගන්න.</li>
+                            <li><strong>PATH එකට එකතු කිරීම (ඉතා වැදගත්):</strong>
+                                <ul>
+                                    <li>Start මෙනුවෙන් "Edit the system environment variables" ලෙස search කර එය විවෘත කරන්න.</li>
+                                    <li>"Environment Variables..." බොත්තම click කරන්න.</li>
+                                    <li>"System variables" යටතේ ඇති `Path` variable එක තෝරා "Edit..." click කරන්න.</li>
+                                    <li>"New" click කර, <code>C:\mingw64\bin</code> යන path එක එකතු කර OK කරන්න.</li>
+                                </ul>
+                            </li>
+                            <li>ස්ථාපනය සාර්ථක දැයි පරීක්ෂා කිරීමට, නව Terminal (Command Prompt) එකක් විවෘත කර <code>g++ --version</code> විධානය ක්‍රියාත්මක කරන්න. ඔබට g++ හි අනුවාද අංකය දිස්විය යුතුය.</li>
+                        </ol>
+                        
+                    </div>
+                </div>
+                
+                 <!-- Step 2 -->
+                <div class="card step-card">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 2: VS Code සහ C/C++ Extension</h5>
+                        <p>ඔබ VS Code ස්ථාපනය කර නොමැති නම්, <a href="https://code.visualstudio.com/" target="_blank">මෙතනින්</a> එය බාගත කරගන්න. ඉන්පසු, VS Code හි Extensions tab එකට ගොස්, Microsoft විසින් නිර්මාණය කරන ලද "C/C++" extension pack එක ස්ථාපනය කරගන්න.</p>
+                         
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- First Program -->
+            <section>
+                 <h2 class="mb-3">3. ඔබගේ පළමු C++ වැඩසටහන</h2>
+                 <p>දැන් අපි සරල "Hello, World!" වැඩසටහනක් ලියා, එය compile කර, ක්‍රියාත්මක කර බලමු.</p>
+                 <ol>
+                     <li>VS Code හි නව ගොනුවක් සාදා, එය <code>hello.cpp</code> ලෙස සුරකින්න (<code>.cpp</code> extension එක වැදගත් වේ).</li>
+                     <li>පහත කේතය එහි ටයිප් කරන්න:</li>
+                 </ol>
+                 <pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout << "Hello, C++ World!";
+    return 0;
+}</code></pre>
+                 <ol start="3">
+                     <li>VS Code හි Terminal එක විවෘත කර (Terminal > New Terminal), පහත විධානය ක්‍රියාත්මක කර <code>hello.cpp</code> ගොනුව compile කරන්න:</li>
+                 </ol>
+                 <pre><code class="language-bash">g++ hello.cpp -o hello</code></pre>
+                 <p class="mt-3">මෙම විධානය මගින් <code>hello.cpp</code> ගොනුව compile කර, <code>hello.exe</code> (Windows) නමින් ක්‍රියාත්මක කළ හැකි ගොනුවක් (executable file) නිර්මාණය කරයි.</p>
+                 <ol start="4">
+                    <li>අවසාන වශයෙන්, compile කරන ලද ගොනුව ක්‍රියාත්මක කරමු:</li>
+                 </ol>
+                  <pre><code class="language-bash">./hello</code></pre>
+                  <div class="alert alert-light mt-3"><strong>ප්‍රතිඵලය:</strong><br><code>Hello, C++ World!</code></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-end">
+                <a href="module2.html" class="btn btn-primary">ඊළඟ කොටස: Variables & Data Types →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

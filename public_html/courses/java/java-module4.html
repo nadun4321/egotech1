@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 4: OOP Part 2 - Pillars of OOP | Free Java Course</title>
+    <meta name="description" content="Master the core pillars of Object-Oriented Programming in Java. Learn about Inheritance, Polymorphism, and Encapsulation with clear examples.">
+    <meta name="keywords" content="java inheritance, java polymorphism, java encapsulation, extends keyword, method overriding, getters and setters, private access modifier, free java course module 4">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 4: OOP Part 2 - Pillars of OOP | Free Java Course">
+    <meta property="og:description" content="Build upon your OOP foundation by exploring Inheritance, Polymorphism, and Encapsulation, the concepts that make Java a powerful, modern language.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/java-module4.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 4: Advanced OOP Concepts</h1>
+                <p class="lead">Understanding the Three Pillars of Object-Oriented Programming.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-cubes text-success me-2"></i>Building a Solid Foundation</h2>
+                                <p>Welcome to Module 4! You've learned how to create blueprints (Classes) and build from them (Objects). Now it's time to explore the three core principles that give OOP its power and flexibility: **Inheritance**, **Polymorphism**, and **Encapsulation**. Mastering these concepts is what separates a beginner from an intermediate programmer and is essential for building robust, scalable applications.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Inheritance: Reusing and Extending Code</h2>
+                                <p><strong>Inheritance</strong> allows a new class to absorb the properties (fields) and behaviors (methods) of an existing class. This promotes code reuse. The existing class is called the **superclass** (or parent), and the new class is the **subclass** (or child).</p>
+                                <p>Imagine we have our `Dog` class. Now we want to create a `Cat` class. Dogs and cats share common traits; they are both animals. Let's create a general `Animal` superclass.</p>
+
+                                <h4 class="h5 fw-bold mt-4">Creating a Superclass and Subclass</h4>
+                                <p>The `Animal` class will contain the shared logic. The `Dog` class can then **extend** `Animal` to inherit that logic, while also adding its own specific behaviors.</p>
+                                <pre><code><span class="comment">// Superclass</span>
+public class Animal {
+    String name;
+
+    public void eat() {
+        System.out.println(name + " is eating.");
+    }
+}
+
+<span class="comment">// Subclass</span>
+public class Dog extends Animal {
+    <span class="comment">// The 'name' field and 'eat()' method are automatically inherited!</span>
+
+    <span class="comment">// Dog-specific method</span>
+    public void bark() {
+        System.out.println("Woof Woof!");
+    }
+}</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Polymorphism: One Action, Many Forms</h2>
+                                <p><strong>Polymorphism** (from Greek, meaning "many forms") is the ability of an object to take on many forms. In practice, this often means a subclass can provide its own specific implementation of a method that is already defined in its superclass. This is called **Method Overriding**.</p>
+                                <p>For example, all animals make a sound, but they do it differently. Let's add a `makeSound()` method to our `Animal` class and have `Dog` and `Cat` subclasses override it.</p>
+                                <pre><code>public class Animal {
+    public void makeSound() {
+        System.out.println("The animal makes a sound.");
+    }
+}
+
+public class Dog extends Animal {
+    @Override <span class="comment">// Annotation to indicate we are overriding</span>
+    public void makeSound() {
+        System.out.println("Woof Woof!");
+    }
+}
+
+public class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Meow!");
+    }
+}</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Encapsulation: Protecting Your Data</h2>
+                                <p><strong>Encapsulation** is the practice of bundling the data (fields) and the methods that operate on that data within a single unit (the class) and restricting access to some of the object's components. This is a protective barrier that prevents the data from being accidentally or maliciously modified.</p>
+                                <p>We achieve this by making our fields **`private`**. Private fields can only be accessed by methods within the same class.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Getters and Setters</h4>
+                                <p>To allow controlled access to these private fields, we create public methods known as **getters** (to retrieve the value) and **setters** (to change the value). Setters can include validation logic to ensure the new value is valid.</p>
+                                <pre><code>public class BankAccount {
+    <span class="comment">// This field is private and cannot be accessed directly from outside</span>
+    private double balance;
+
+    public BankAccount(double initialBalance) {
+        if (initialBalance > 0) {
+            this.balance = initialBalance;
+        }
+    }
+
+    <span class="comment">// A "getter" method to safely read the balance</span>
+    public double getBalance() {
+        return this.balance;
+    }
+
+    <span class="comment">// A "setter" method with validation</span>
+    public void deposit(double amount) {
+        if (amount > 0) {
+            this.balance += amount;
+        }
+    }
+}</code></pre>
+                                <div class="alert alert-info mt-3" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i><strong>Why is this important?</strong> Encapsulation gives you full control over your object's data. You can add validation, logging, or other logic inside your getters and setters without changing the code that uses your class. It makes your code more secure and maintainable.
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module3.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: OOP Part 1
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module3.html">3</a></li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="java-module4.html">4</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module5.html">5</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module5.html">
+                                        Next: Data Structures<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 වන ඒකකය: දත්ත ගවේෂණය කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #fd7e14; /* Orange */
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #fd7e14;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+        .alert-primary {
+            border-left: 5px solid #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">4 වන ඒකකය: දත්ත ගවේෂණය කිරීම (Data Exploration)</h1>
+            <p class="lead">අපගේ දත්ත කට්ටලයේ සැඟවුණු කතාව ප්‍රස්තාර සහ සංඛ්‍යාන මගින් අනාවරණය කරගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">4 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">දත්ත සමඟ කතාබහ කිරීම 🗣️</h2>
+                <p class="text-justify">
+                    අපි 3 වන ඒකකයේදී අපේ දත්ත ටික පිරිසිදු කරලා, පිළිවෙළකට සකස් කරගත්තා. දැන් තියෙන්නේ AI ආකෘතියක් හදන්න කලින්, ඒ දත්ත ටික හොඳින් තේරුම් ගන්න එක. මේ ක්‍රියාවලියට අපි කියන්නේ <strong>දත්ත ගවේෂණය (Data Exploration)</strong> කියලා.
+                </p>
+                <p class="text-justify">
+                    මෙය හරියට රහස් පරීක්ෂකයෙක් සාක්ෂි පුවරුවක් දිහා බලනවා වගේ වැඩක්. එකපාරටම නිගමනවලට එන්නේ නැතුව, මුලින්ම හැම සාක්ෂියක් දිහාම බලලා, ඒවා අතර තියෙන සම්බන්ධතා, අමුතු දේවල් සහ රටා මොනවද කියලා හොයනවා. මේ ඒකකයේදී, අපිත් අපේ ලොතරැයි දත්ත දිහා විමසිල්ලෙන් බලලා, වැඩියෙන්ම ඇදී ඇති අංක ("Hot Numbers" 🔥) සහ අඩුවෙන්ම ඇදී ඇති අංක ("Cold Numbers" ❄️) මොනවද කියලා හොයාගන්න යනවා. මේ සඳහා අපේ ප්‍රධානතම මෙවලම් වෙන්නේ <strong>Pandas</strong> සහ දත්ත ප්‍රස්තාර බවට පත් කරන <strong>Matplotlib</strong> සහ <strong>Seaborn</strong> libraries.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: අංකවල ව්‍යාප්තිය විශ්ලේෂණය (Frequency Analysis)</h2>
+                <p class="text-justify">
+                    අපේ පළවෙනිම කාර්යය තමයි, මේ දක්වා ඇදී ඇති සියලුම දිනුම් ඇදීම් වලදී, එක් එක් අංකය කොத்தனை වාරයක් ඇදී තිබෙනවාද යන්න ගණනය කිරීම. මේකට අපි කියන්නේ <strong>ව්‍යාප්ති විශ්ලේෂණය (Frequency Analysis)</strong> කියලා. Pandas භාවිතයෙන් මෙය ඉතාම පහසුවෙන් කරගන්න පුළුවන්.
+                </p>
+                <p>
+                    අපි 3 වන ඒකකයේදී සෑදූ `lottery_data.csv` ගොනුව භාවිතා කරමින්, Jupyter Notebook එකේ පහත කේතය ක්‍රියාත්මක කර බලමු.
+                </p>
+                <div class="code-block">
+                    <code>
+import pandas as pd
+
+# 3 වන ඒකකයේදී සෑදූ CSV ගොනුව load කරගනිමු.
+# ඔබට සැබෑ දත්ත විශාල ප්‍රමාණයක් ඇත්නම්, ප්‍රතිඵල වඩාත් රසවත් වනු ඇත.
+df = pd.read_csv('lottery_data.csv')
+
+# අපට අවශ්‍ය අංක තිබෙන තීරු (columns) පමණක් තෝරාගනිමු.
+number_cols = ['number_1', 'number_2', 'number_3', 'number_4', 'bonus']
+
+# එම තීරුවල ඇති සියලුම අංක එකම ලැයිස්තුවකට දමා ගනිමු.
+all_numbers = df[number_cols].values.flatten()
+
+# Pandas Series එකක් බවට පත් කර, එක් එක් අංකය කොපමණ වාරයක් ඇත්දැයි ගණනය කරමු.
+frequency_counts = pd.Series(all_numbers).value_counts()
+
+print("සෑම අංකයක්ම ඇදී ඇති වාර ගණන:")
+print(frequency_counts)
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="mt-2">
+                    මෙම කේතය ක්‍රියාත්මක කළ විට, ඔබට එක් එක් අංකය සහ එය ඇදී ඇති වාර ගණන දැක්වෙන ලැයිස්තුවක් ලැබේවි. වැඩිම වාර ගණනක් ඇති අංක තමයි අපේ "Hot Numbers".
+                </p>
+                
+                <hr class="my-5">
+                
+                <h2 class="section-title">පියවර 2: දත්ත දෘශ්‍යකරණය (Data Visualization) 📊</h2>
+                <p class="text-justify">
+                    "වචන දහසකට වඩා පින්තූරයක් වටිනවා" කියනවනේ. දත්ත දිහා බලන් ඉන්නවට වඩා, ඒවා ප්‍රස්තාරයක් බවට පත් කළාම අපිට රටා හඳුනාගන්න හරිම පහසුයි. අපි දැන් උඩින් හොයාගත්ත අංකවල ව්‍යාප්තිය, සරල බාර් ප්‍රස්තාරයක් (Bar Chart) බවට පත් කරමු.
+                </p>
+                <p>
+                    මේ සඳහා අපි <strong>Matplotlib</strong> සහ <strong>Seaborn</strong> භාවිතා කරනවා.
+                </p>
+                <div class="code-block">
+                    <code>
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# ප්‍රස්තාරය සඳහා style එකක් යොදාගනිමු.
+sns.set_style("whitegrid")
+
+# ප්‍රස්තාරයේ ප්‍රමාණය (size) තීරණය කරමු.
+plt.figure(figsize=(15, 8))
+
+# Seaborn භාවිතයෙන් බාර් ප්‍රස්තාරය නිර්මාණය කරමු.
+# x අක්ෂය සඳහා අංකත්, y අක්ෂය සඳහා එහි වාර ගණනත් යොදාගනිමු.
+sns.barplot(x=frequency_counts.index, y=frequency_counts.values, palette='viridis')
+
+# ප්‍රස්තාරයට මාතෘකා සහ ලේබල එක් කරමු.
+plt.title('ලොතරැයි අංක වල ව්‍යාප්තිය (Frequency of Lottery Numbers)', fontsize=18)
+plt.xlabel('අංකය (Number)', fontsize=14)
+plt.ylabel('ඇදී ඇති වාර ගණන (Frequency)', fontsize=14)
+
+# ප්‍රස්තාරය පෙන්වමු.
+plt.show()
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <p class="mt-3">
+                    ಈ ප්‍රස්තාරය දිහා බැලූ සැනින් ඔබට පෙනේවි, සමහර බාර් (bars) අනෙක් ඒවාට වඩා උසින් වැඩි බව. එම උසම බාර් වලින් නිරූපණය වෙන්නේ අපේ "Hot Numbers" වන අතර, උසින් අඩුම බාර් වලින් "Cold Numbers" නිරූපණය වේ.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">යථාර්ථය: මේ රටා ඇත්තටම නොතිබිය හැක්කේ ඇයි? 🤔</h2>
+                <div class="alert alert-primary" role="alert">
+                    <h4 class="alert-heading">සංඛ්‍යානයේ වැදගත් නියමයක්!</h4>
+                    <p class="text-justify">
+                        ලොතරැයි දිනුම් ඇදීමක් වැනි අහඹු සිදුවීමකදී, අපි දකින මේ "Hot" සහ "Cold" අංක ඇත්තටම අනාගතය ගැන අනාවැකි කියන රටා නොවෙයි. ඒවා බොහෝවිට <strong>සංඛ්‍යානමය විචලනයන් (statistical fluctuations)</strong> පමණි.
+                    </p>
+                    <hr>
+                    <p class="mb-0 text-justify">
+                        <strong>"විශාල සංඛ්‍යා නියමය" (The Law of Large Numbers)</strong> නමින් සංඛ්‍යානයේ වැදගත් නියමයක් තිබෙනවා. එයින් කියවෙන්නේ, කාසියක් උඩ දැමීම වැනි අහඹු සිදුවීමක් ඉතා විශාල වාර ගණනක් (උදා: මිලියන ගණනක්) සිදු කරන විට, එක් එක් ප්‍රතිඵලය ලැබීමේ සම්භාවිතාව එකිනෙකට සමාන වන බවයි.
+                    </p>
+                </div>
+                <p class="text-justify">
+                    උදාහරණයක් ලෙස, ඔබ කාසියක් 10 වතාවක් උඩ දැමුවොත්, 7 වතාවක් "යට" සහ 3 වතාවක් "උඩ" ලැබෙන්න පුළුවන්. එවිට "යට" යනු "Hot" ප්‍රතිඵලයයි. නමුත් ඔබ එම කාසිය වාර 100,000ක් උඩ දැමුවොත්, ඔබට ලැබෙන ප්‍රතිඵලය "යට" 50,000කට සහ "උඩ" 50,000කට ඉතා ආසන්න වනු ඇත.
+                </p>
+                <p class="text-justify">
+                    ඒ ආකාරයටම, අප සතුව දිනුම් ඇදීම් දහස් ගණනක දත්ත තිබුණත්, එය අහඹු බවේ විශාල චිත්‍රය දෙස බලන විට ඉතා කුඩා නියැදියක් පමණි. එබැවින්, අප දකින මේ රටා, අනාගතය සහතික කරන සත්‍ය රටා වලට වඩා, එම කුඩා නියැදිය තුළ පමණක් පවතින තාවකාලික තත්වයන් විය හැක.
+                </p>
+                <p>
+                    එසේනම්, අපි මේ විශ්ලේෂණය කරන්නේ ඇයි? <strong>මක්නිසාද යත්, අපගේ Machine Learning ආකෘතිය නිර්මාණය කර ඇත්තේ දත්ත තුළ ඇති මෙවැනි සංඛ්‍යානමය රටා ඉගෙන ගැනීමටයි.</strong> එයට සත්‍යය හෝ අසත්‍යය තේරුම් ගත නොහැක. එය දත්ත විශ්ලේෂණය කර, එම දත්ත මත පදනම්ව වඩාත් සම්භාවිතාවක් ඇති ප්‍රතිඵලය කුමක්දැයි අනුමාන කරයි. එබැවින් මෙම ගවේෂණය, අපගේ ආකෘතියේ "සිතන" ආකාරය තේරුම් ගැනීමට අපට උපකාරී වේ.
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module3.html" class="btn btn-secondary">&laquo; 3 වන ඒකකයට යන්න</a>
+            <a href="module5.html" class="btn btn-primary">5 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

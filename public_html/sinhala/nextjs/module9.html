@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Deployment & Optimization - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ නවවන ඒකකය. next/image සමඟින් පින්තූර optimize කිරීම, next/head සමඟින් SEO වැඩි දියුණු කිරීම, Environment Variables භාවිතය සහ Vercel/Netlify වෙත ඔබේ යෙදුම deploy කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js deployment sinhala, vercel deploy, next.js optimization, next/image, next/head seo, environment variables next.js, next.js module 9, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module9.html">
+    <meta property="og:title" content="Module 9: Deployment & Optimization | EgoTechWorld">
+    <meta property="og:description" content="ඔබේ Next.js යෙදුම ලෝකයට ගෙන යමු! Vercel වෙත deploy කරන ආකාරය සහ වෙබ් අඩවියේ වේගය සහ SEO වැඩි දියුණු කරන ආකාරය ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module9.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module9.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .highlight {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 9: Deployment & Optimization</h1>
+            <p class="lead my-3">ඔබේ නිර්මාණය ලෝකය සමඟ බෙදා ගැනීමට සහ එය උපරිම කාර්යක්ෂමතාවයෙන් ක්‍රියාත්මක කිරීමට සූදානම් කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>1. Optimization: ඔබේ යෙදුම වේගවත් කිරීම</h2>
+                <p>
+                    Deployment කිරීමට පෙර, අපේ යෙදුම හැකි උපරිම වේගයෙන් සහ කාර්යක්ෂමතාවයෙන් ක්‍රියාත්මක වන බවට වග බලා ගැනීම ඉතා වැදගත්. Next.js මේ සඳහා අපිට built-in මෙවලම් කිහිපයක්ම සපයනවා.
+                </p>
+
+                <h3>Image Optimization (`next/image`)</h3>
+                <p>
+                    වෙබ් අඩවියක වේගය අඩු වීමට ප්‍රධානම හේතුවක් තමයි විශාල, optimize නොකළ පින්තූර. සාමාන්‍ය HTML <span class="highlight">&lt;img&gt;</span> tag එක වෙනුවට, Next.js අපිට <span class="highlight">&lt;Image&gt;</span> component එක (`next/image` වලින් import කරන) ලබා දෙනවා.
+                </p>
+                <strong>`next/image` හි වාසි:</strong>
+                <ul>
+                    <li><strong>Automatic Resizing:</strong> විවිධ screen sizes (desktop, tablet, mobile) වලට ගැලපෙන ලෙස පින්තූර වල විවිධ ප්‍රමාණයේ versions ස්වයංක්‍රීයව නිර්මාණය කරයි.</li>
+                    <li><strong>Modern Formats:</strong> Browser එක සහාය දක්වන්නේ නම්, පින්තූර WebP වැනි නවීන, කුඩා file size එකක් ඇති format වලට on-the-fly convert කරයි.</li>
+                    <li><strong>Lazy Loading:</strong> පින්තූරය user ගේ viewport එකට (පෙනෙන තිරයට) එන තුරු load කරන්නේ නැත. මේ නිසා ආරම්භක page load time එක ඉතා වේගවත් වේ.</li>
+                    <li><strong>CLS (Cumulative Layout Shift) වැළැක්වීම:</strong> පින්තූරය load වීමට පෙරම ඒ සඳහා අවශ්‍ය ඉඩ වෙන් කරන නිසා, page layout එක එකපාරටම පැනීම වළක්වයි.</li>
+                </ul>
+                <div class="code-block">
+<pre><code>import Image from 'next/image';
+import profilePic from '../public/me.png'; // Image must be in the public folder
+
+export default function MyPage() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;About Me&lt;/h1&gt;
+      {/* Using the Image component */}
+      &lt;Image
+        src={profilePic}
+        alt="Picture of the author"
+        width={500} // Must provide width and height
+        height={500}
+        // placeholder="blur" // Optional: shows a blurred version while loading
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+                </div>
+
+                <h3 class="mt-4">SEO (Search Engine Optimization) `next/head` සමඟින්</h3>
+                <p>
+                    Google වැනි search engines වලට ඔබේ වෙබ් අඩවිය පහසුවෙන් සොයා ගැනීමට සහ තේරුම් ගැනීමට (index කිරීමට) හැකි වන පරිදි එය සකස් කිරීම SEO ලෙස හැඳින්වේ. මේ සඳහා HTML head tag එක තුළට title, meta description, keywords වැනි දේ එකතු කිරීම අත්‍යවශ්‍යයි.
+                </p>
+                <p>
+                    Next.js හි <span class="highlight">&lt;Head&gt;</span> component එක (`next/head` වලින් import කරන) භාවිතයෙන්, ඕනෑම page component එකක් තුළ සිට head tag එකට elements එකතු කළ හැක.
+                </p>
+                <div class="code-block">
+<pre><code>import Head from 'next/head';
+
+export default function AboutPage() {
+  return (
+    &lt;div&gt;
+      &lt;Head&gt;
+        &lt;title&gt;About Us - My Awesome Website&lt;/title&gt;
+        &lt;meta name="description" content="Learn more about our company and team." /&gt;
+        &lt;meta name="keywords" content="company, team, about us" /&gt;
+      &lt;/Head&gt;
+      &lt;h1&gt;About Our Company&lt;/h1&gt;
+      {/* ... page content ... */}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    එක් එක් පිටුවට අදාළ, වෙනස්ම title සහ description එකක් ලබා දීමෙන් SEO performance එක සැලකිය යුතු ලෙස වැඩි දියුණු කරගත හැක.
+                </p>
+
+                <h2>2. Environment Variables</h2>
+                <p>
+                    API keys, database connection strings, NextAuth secret වැනි සංවේදී තොරතුරු කිසිවිටකත් ඔබේ source code එකට කෙලින්ම ඇතුළත් නොකළ යුතුයි. මේවා <strong>Environment Variables</strong> වල තැන්පත් කළ යුතුයි.
+                </p>
+                <p>
+                    Next.js project එකක root එකේ <span class="highlight">.env.local</span> නමින් file එකක් සාදා, එහි ඔබේ variables define කළ හැක.
+                </p>
+                <div class="code-block">
+<pre><code># File: .env.local
+
+DATABASE_URL="mongodb+srv://user:password@cluster.mongodb.net/myFirstDatabase"
+NEXTAUTH_SECRET="a_very_long_and_random_secret_string"
+GOOGLE_ANALYTICS_ID="G-XXXXXXXXXX"
+
+# Variables prefixed with NEXT_PUBLIC_ are exposed to the browser
+NEXT_PUBLIC_API_URL="https://api.example.com"
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    Server-side code එකේදී (උදා: `getStaticProps`, `getServerSideProps`, API routes) මේවා <span class="highlight">process.env.DATABASE_URL</span> ලෙස access කළ හැක. Client-side code එකේදී access කිරීමට අවශ්‍ය නම්, variable එක <span class="highlight">NEXT_PUBLIC_</span> යන prefix එකෙන් ආරම්භ විය යුතුයි.
+                </p>
+                <p>
+                    <strong>වැදගත්:</strong> <span class="highlight">.env.local</span> file එක ඔබේ `.gitignore` file එකට ඇතුළත් කිරීමට වග බලා ගන්න. එවිට එය GitHub වැනි public repositories වලට upload වීම වළකියි.
+                </p>
+
+                <h2>3. Deployment: Vercel සහ Netlify වෙත</h2>
+                <p>
+                    ඔබේ Next.js යෙදුම development කර අවසන් වූ පසු, එය ලෝකයටම පෙනෙන සේ deploy කිරීමට කාලයයි. Next.js සඳහා හොඳම hosting platforms දෙකක් තමයි <strong>Vercel</strong> සහ <strong>Netlify</strong>.
+                </p>
+                <p>
+                    <strong>Vercel</strong> යනු Next.js නිර්මාතෘවරුන් විසින්ම පවත්වාගෙන යන platform එකයි. එම නිසා, Next.js හි සියලුම features (SSR, SSG, ISR, API Routes, Image Optimization) කිසිදු අමතර configuration එකක් නොමැතිව Vercel මත ඉතා හොඳින් ක්‍රියාත්මක වේ.
+                </p>
+
+                <h2>4. Hands-on: ඔබේ යෙදුම Vercel වෙත Deploy කිරීම</h2>
+                <p>
+                    Vercel වෙත deploy කිරීම ඉතාමත් සරල ක්‍රියාවලියකි.
+                </p>
+                <ol>
+                    <li>
+                        <strong>GitHub Repository එකක් සෑදීම:</strong>
+                        <p>ඔබේ Next.js project code එක GitHub (හෝ GitLab/Bitbucket) වෙත push කරන්න. මෙය deployment ක්‍රියාවලිය සඳහා පූර්ව අවශ්‍යතාවයකි.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>Vercel Account එකක් සෑදීම:</strong>
+                        <p><a href="https://vercel.com/signup" target="_blank">Vercel.com</a> වෙත ගොස්, ඔබේ GitHub account එක භාවිතයෙන්ම නොමිලේ account එකක් සාදාගන්න.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>New Project එකක් සෑදීම:</strong>
+                        <p>Vercel dashboard එකේ, "Add New..." -> "Project" click කරන්න. ඉන්පසු, "Import Git Repository" යටතේ ඔබේ GitHub account එකෙන් අදාළ repository එක import කරන්න.</p>
+                    </li>
+                     <li class="mt-3">
+                        <strong>Project එක Configure කිරීම:</strong>
+                        <p>Vercel ස්වයංක්‍රීයවම මෙය Next.js project එකක් බව හඳුනාගනී. ඔබට කිසිදු setting එකක් වෙනස් කිරීමට අවශ්‍ය නැත. නමුත්, ඔබ <span class="highlight">.env.local</span> file එකක් භාවිතා කළේ නම්, එහි ඇති Environment Variables ටික Vercel dashboard එකේ Project Settings -> Environment Variables යටතේ ඇතුළත් කළ යුතුයි.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>Deploy කිරීම:</strong>
+                        <p>"Deploy" button එක click කරන්න. Vercel විසින් ඔබේ code එක pull කර, build process එක run කර (dependencies install කිරීම, `next build` run කිරීම), ඔබේ යෙදුම deploy කරනු ඇත. මෙම ක්‍රියාවලියට මිනිත්තු කිහිපයක් ගත විය හැක.</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>සජීවීව බලමු!</strong>
+                        <p>Deployment එක අවසන් වූ පසු, Vercel ඔබට `your-project-name.vercel.app` වැනි public URL එකක් ලබා දෙනු ඇත. සුභ පැතුම්! ඔබේ Next.js යෙදුම දැන් සජීවීව ක්‍රියාත්මක වේ!</p>
+                        <p>
+                            මීට අමතරව, ඔබ GitHub repository එකට කරන සෑම `git push` එකක්ම Vercel විසින් ස්වයංක්‍රීයව හඳුනාගෙන, ඔබේ යෙදුම re-deploy කරනු ඇත (Continuous Deployment).
+                        </p>
+                    </li>
+                </ol>
+
+                <div class="nav-buttons">
+                    <a href="module8.html" class="btn btn-outline-secondary">&laquo; Module 8: State Management</a>
+                    <a href="module10.html" class="btn btn-primary">Module 10: Final Project &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

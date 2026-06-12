@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Working with Core Modules</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            color: #c7254e;
+        }
+        .concept {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 2: Working with Core Modules</h2>
+        <hr>
+
+        <h3>1. Node.js Core Modules යනු මොනවාද?</h3>
+
+        <div class="concept">
+            <p>Node.js install කරන විට, ඒ සමඟම අපේ programming කාර්යයන් පහසු කරවීම සඳහා built-in modules විශාල ප්‍රමාණයක් පැමිණේ. මේවා **Core Modules** ලෙස හැඳින්වේ. මෙම modules භාවිතා කිරීමට අපට අමතර කිසිවක් install කිරීමට අවශ්‍ය නැත. අපේ program එකට ඒවා `require()` function එක භාවිතයෙන් import කර ගැනීම පමණක් ප්‍රමාණවත්.</p>
+            <p>මෙම core modules මගින් file system එක සමඟ වැඩ කිරීමට, network connections සෑදීමට, operating system එකේ තොරතුරු ලබා ගැනීමට වැනි බොහෝ දේ සඳහා පහසුකම් සපයයි. මෙම පාඩමේදී අපි බහුලව භාවිතා වන core modules තුනක් වන <strong>fs</strong>, <strong>path</strong>, සහ <strong>http</strong> ගැන ඉගෙන ගනිමු.</p>
+        </div>
+
+        <hr>
+
+        <h3>2. `fs` (File System) Module: Files සමඟ වැඩ කිරීම</h3>
+        <p><code>fs</code> module එක මගින් අපට අපේ පරිගණකයේ ඇති files සහ folders සමඟ වැඩ කිරීමට, එනම් files සෑදීමට, කියවීමට, ලිවීමට, සහ මකා දැමීමට හැකියාව ලැබේ. මෙම module එකේ ඇති functions බොහෝමයක් non-blocking (asynchronous) සහ blocking (synchronous) යන ආකාර දෙකටම පවතී.</p>
+        
+        <h4>Asynchronous vs Synchronous</h4>
+        <ul>
+            <li><strong>Asynchronous (Non-Blocking):</strong> File operation එකක් සිදු වන අතරතුර program එකේ ඊළඟ code lines ක්‍රියාත්මක වේ. Operation එක අවසන් වූ පසු callback function එකක් call කරනු ලැබේ. විශාල applications සඳහා මෙය වඩාත් සුදුසුය.</li>
+            <li><strong>Synchronous (Blocking):</strong> File operation එක අවසන් වන තුරු program එකේ ඊළඟ code lines ක්‍රියාත්මක වීම නතර වේ. කුඩා scripts සඳහා මෙය පහසු වුවත්, server-side applications වලදී මෙය භාවිතා කිරීමෙන් performance ගැටලු ඇති විය හැක.</li>
+        </ul>
+        <p>අපි හැමවිටම පාහේ Asynchronous ක්‍රමයට මුල්තැන දිය යුතුය.</p>
+
+        <h4>File එකක් කියවීම (Reading a File)</h4>
+        <p>අපි දැන් <code>welcome.txt</code> නමින් file එකක් සාදා, එහි "Hello from file!" ලෙස සටහන් කර, එම file එක Node.js භාවිතයෙන් කියවා බලමු.</p>
+        
+        <p><strong>`welcome.txt` file එක:</strong></p>
+        <pre><code>Hello from file!</code></pre>
+
+        <p><strong>`app.js` file එක (Asynchronous):</strong></p>
+        <pre><code>
+const fs = require('fs'); // fs module එක import කර ගැනීම
+
+// readFile function එක භාවිතයෙන් file එක කියවීම
+// පළමු argument එක file path එක
+// දෙවන argument එක character encoding එක ('utf8')
+// තෙවන argument එක callback function එක
+fs.readFile('./welcome.txt', 'utf8', (err, data) => {
+    // callback function එකට arguments දෙකක් ලැබේ: err (error) සහ data (file content)
+    
+    if (err) {
+        // file එක කියවීමේදී error එකක් ඇති වුවහොත්...
+        console.error("Error reading the file:", err);
+        return;
+    }
+    
+    // error එකක් නොමැති නම්, file එකේ content එක (data) print කිරීම
+    console.log("File content:", data);
+});
+
+console.log("Reading file..."); // මෙම පේළිය file එක කියවා අවසන් වීමට පෙර print වේ.
+        </code></pre>
+        <p><strong>Output එක:</strong></p>
+        <pre>
+Reading file...
+File content: Hello from file!
+        </pre>
+        <p>මෙහිදී "Reading file..." යන පණිවිඩය පළමුව print වී, පසුව file එකේ content එක print වීමෙන් පෙනී යන්නේ <code>fs.readFile</code> function එක non-blocking බවයි.</p>
+
+        <h4>File එකකට ලිවීම (Writing to a File)</h4>
+        <p>දැන් අපි <code>output.txt</code> නමින් file එකක් සාදා, එයට Node.js මගින් content ලියා බලමු. File එක නොමැති නම්, මෙම function එක මගින් එය අලුතින් සාදනු ලැබේ. File එක දැනටමත් පවතී නම්, එහි ඇති පැරණි content එක මකා අලුත් content එක ලියනු ලැබේ.</p>
+        
+        <p><strong>`app.js` file එක (Asynchronous):</strong></p>
+        <pre><code>
+const fs = require('fs');
+
+const contentToWrite = "This content was written by Node.js!";
+
+// writeFile function එක භාවිතයෙන් file එකට ලිවීම
+fs.writeFile('./output.txt', contentToWrite, 'utf8', (err) => {
+    if (err) {
+        console.error("Error writing to file:", err);
+        return;
+    }
+    
+    console.log("File has been written successfully!");
+});
+
+console.log("Writing to file...");
+        </code></pre>
+        <p>මෙම code එක run කළ පසු, <code>output.txt</code> නමින් file එකක් සෑදී, එහි "This content was written by Node.js!" යන text එක අඩංගු වනු ඇත.</p>
+
+        <hr>
+        
+        <h3>3. `path` Module: File Paths සමඟ වැඩ කිරීම</h3>
+        <p>විවිධ operating systems (Windows, macOS, Linux) වල file paths ලියන ආකාරය වෙනස් වේ (උදා: Windows වල `\` සහ macOS/Linux වල `/` භාවිතා වේ). <code>path</code> module එක මගින් අපට OS එක කුමක් වුවත්, නිවැරදිව file paths හැසිරවීමට (manipulate) අවශ්‍ය functions සපයයි. මේ නිසා අපේ application එක ඕනෑම පරිසරයක ගැටලුවකින් තොරව ක්‍රියාත්මක වේ.</p>
+        
+        <h4>Path එකක් Join කිරීම (`path.join()`)</h4>
+        <p>මෙම function එක මගින් path segments කිහිපයක් එකතු කර, OS එකට ගැලපෙන නිවැරදි path එකක් සාදා දේ.</p>
+        <pre><code>
+const path = require('path');
+
+const finalPath = path.join('users', 'john', 'files', 'notes.txt');
+
+// macOS/Linux මත: 'users/john/files/notes.txt'
+// Windows මත: 'users\john\files\notes.txt'
+console.log(finalPath);
+        </code></pre>
+        
+        <h4>File Name එක ලබා ගැනීම (`path.basename()`)</h4>
+        <p>Path එකක අවසානයේ ඇති file එකේ හෝ folder එකේ නම ලබා දේ.</p>
+        <pre><code>
+const path = require('path');
+const filePath = '/users/john/files/notes.txt';
+
+console.log(path.basename(filePath)); // Output: 'notes.txt'
+        </code></pre>
+        
+        <h4>File Extension එක ලබා ගැනීම (`path.extname()`)</h4>
+        <p>File එකක extension එක (උදා: `.txt`, `.js`, `.html`) ලබා දේ.</p>
+        <pre><code>
+const path = require('path');
+const filePath = '/users/john/files/notes.txt';
+
+console.log(path.extname(filePath)); // Output: '.txt'
+        </code></pre>
+
+        <hr>
+
+        <h3>4. `http` Module: සරල HTTP Server එකක් සෑදීම</h3>
+        <p>Node.js හි ඇති බලවත්ම core modules වලින් එකක් වන <code>http</code> module එක මගින්, අපට web server එකක් නිර්මාණය කර, web browser එකකින් එවන requests වලට responses යැවීමට හැකියාව ලැබේ. Express.js වැනි frameworks පවා තිරය පිටුපස භාවිතා කරන්නේ මෙම `http` module එකයි.</p>
+        
+        <p>අපි දැන් "Hello World" ලෙස response එකක් browser එකට යවන සරලම server එකක් සාදා බලමු.</p>
+        
+        <p><strong>`server.js` file එක:</strong></p>
+        <pre><code>
+// 1. http module එක import කර ගැනීම
+const http = require('http');
+
+// 2. Server එක ක්‍රියාත්මක විය යුතු host සහ port එක නියම කිරීම
+const hostname = '127.0.0.1'; // localhost
+const port = 3000;
+
+// 3. createServer() function එක භාවිතයෙන් server එකක් සෑදීම
+// මෙම function එකට callback function එකක් ලබා දිය යුතු අතර,
+// server එකට request එකක් එන සෑම අවස්ථාවකම එම callback එක ක්‍රියාත්මක වේ.
+// callback function එකට arguments දෙකක් ලැබේ: req (request object) සහ res (response object)
+const server = http.createServer((req, res) => {
+    // req object එකේ request එක පිළිබඳ තොරතුරු අඩංගු වේ (url, method, headers, etc.)
+    // res object එක භාවිතයෙන් අපි client (browser) එකට response එක යවමු.
+    
+    // 4. Response Header එක set කිරීම
+    // Status code 200 යනු "OK" (සාර්ථකයි) යන්නයි.
+    // Content-Type එක 'text/plain' ලෙස යැවීමෙන් browser එකට මෙය සරල text එකක් බව දන්වයි.
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    
+    // 5. Response එකේ body එක ලියා, connection එක අවසන් කිරීම
+    res.end('Hello, World!\n');
+});
+
+// 6. Server එකට සවන් දීමට (listen) සැලැස්වීම
+// Server එක නියමිත port එකෙන් එන requests වලට සවන් දීමට පටන් ගනී.
+server.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`);
+});
+        </code></pre>
+        
+        <h4>Server එක Run කිරීම</h4>
+        <ol>
+            <li>ඔබේ terminal එක open කර, `server.js` file එක ඇති folder එකට යන්න.</li>
+            <li>පහත command එක run කරන්න:</li>
+        </ol>
+        <pre><code>node server.js</code></pre>
+        <p>ඔබේ terminal එකේ "Server running at http://127.0.0.1:3000/" ලෙස පණිවිඩයක් දිස්වේවි.</p>
+        
+        <h4>Server එක Test කිරීම</h4>
+        <p>දැන් ඔබේ web browser එක open කර, address bar එකේ <strong>http://localhost:3000</strong> ලෙස type කර enter කරන්න. ඔබට browser window එකේ "Hello, World!" ලෙස දිස්වනු ඇත.</p>
+        
+
+        <p>සුභ පැතුම්! ඔබ Node.js core modules පමණක් භාවිතයෙන් සාර්ථකව web server එකක් නිර්මාණය කර ඇත.</p>
+
+        <hr>
+
+        <a href="index.html" class="btn btn-primary mt-4">Back to Modules</a>
+        <a href="module3.html" class="btn btn-success mt-4">Go to Module 3</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

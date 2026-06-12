@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වස්තු පාදක වැඩසටහන්කරණය (OOP) - Java/Python | මොඩියුලය 07</title>
+    <meta name="description" content="නූතන මෘදුකාංග සංවර්ධනයේ හදවත වන වස්තු පාදක වැඩසටහන්කරණයේ (OOP) මූලධර්ම ඉගෙන ගන්න. Classes, Objects, Encapsulation, Inheritance, සහ Polymorphism යනු මොනවාදැයි Java සහ Python උදාහරණ සමගින් සරලව ඉගෙන ගන්න.">
+    <meta name="keywords" content="object oriented programming sinhala, oop concepts sinhala, java oop sri lanka, python oop tutorial, classes objects sinhala, encapsulation, inheritance, polymorphism, oop fundamentals, වස්තු පාදක වැඩසටහන්කරණය">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border: 1px solid #ddd;
+            border-left: 5px solid #0d6efd;
+            background-color: #fdfdff;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .concept-card h4 {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        .concept-card code {
+            display: block;
+            background-color: #e8eaf6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            border: 1px solid #c5cae9;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 07: වස්තු පාදක වැඩසටහන්කරණය (OOP) - Java/Python</h1>
+            <p class="lead mb-0">සැබෑ ලෝකය කේත බවට පත් කිරීමේ විප්ලවීය ක්‍රමවේදය.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>OOP යනු කුමක්ද? එය අවශ්‍ය වන්නේ ඇයි?</h3>
+            <p>
+                පෙර මොඩියුලයේදී, අපි ක්‍රමලේඛනයේ මූලික ගොඩනැගුම් කොටස් (variables, loops, functions) පිළිබඳව ඉගෙන ගත්තෙමු. එම ක්‍රමය, එනම් පියවරෙන් පියවර උපදෙස් ලබා දීමේ ක්‍රමය "පටිපාටිගත වැඩසටහන්කරණය" (Procedural Programming) ලෙස හැඳින්වේ. කුඩා වැඩසටහන් සඳහා එය ප්‍රමාණවත් වුවත්, බැංකු පද්ධතියක් හෝ සමාජ මාධ්‍ය ජාලයක් වැනි විශාල, සංකීර්ණ මෘදුකාංග නිර්මාණය කිරීමේදී එය ඉතා අවුල් සහගත විය හැක.
+            </p>
+            <p>
+                මෙම අභියෝගයට පිළියමක් ලෙස <strong>වස්තු පාදක වැඩසටහන්කරණය (Object-Oriented Programming - OOP)</strong> බිහි විය. OOP හිදී, අපි ගැටළුව දෙස බලන්නේ පියවර මාලාවක් ලෙස නොව, එකිනෙක සමග අන්තර්ක්‍රියා කරන "වස්තූන්" (Objects) එකතුවක් ලෙසයි. සැබෑ ලෝකයේ ඇති ඕනෑම දෙයක් (මිනිසෙකු, මෝටර් රථයක්, බැංකු ගිණුමක්) අපට වස්තුවක් ලෙස සැලකිය හැක. සෑම වස්තුවකටම ඊට අදාළ <strong>දත්ත (data/attributes)</strong> සහ <strong>හැසිරීම් (behaviors/methods)</strong> ඇත. OOP මගින් සංකීර්ණ පද්ධති වඩාත් පහසුවෙන් කළමනාකරණය කිරීමට, කේත නැවත භාවිතා කිරීමට (reusability) සහ නඩත්තු කිරීමට පහසු වන පරිදි සංවිධානය කිරීමට ඉඩ සලසයි.
+            </p>
+
+            <h3>OOP හි මූලික කුළුණු හතර (The Four Pillars of OOP)</h3>
+
+            <div class="concept-card">
+                <h4>1. පන්ති සහ වස්තූන් (Classes and Objects)</h4>
+                <p>මෙය OOP හි මූලිකම සංකල්පයයි.
+                    <ul>
+                        <li><strong>පන්තිය (Class):</strong> මෙය වස්තුවක් සඳහා වන නිල්-සිතියම (blueprint) වේ. එය වස්තුවක තිබිය යුතු පොදු ගුණාංග (attributes) සහ හැසිරීම් (methods) නිර්වචනය කරයි. උදාහරණයක් ලෙස, "Car" යනු පන්තියකි.</li>
+                        <li><strong>වස්තුව (Object):</strong> මෙය පන්තියක් මත පදනම්ව නිර්මාණය කරන ලද සැබෑ අවස්ථාවකි (instance). උදාහරණයක් ලෙස, ඔබගේ නිවසේ ඇති රතු පැහැති Toyota මෝටර් රථය, "Car" පන්තියෙන් සෑදූ වස්තුවකි. එකම පන්තියකින් වස්තූන් දහස් ගණනක් සෑදිය හැක.</li>
+                    </ul>
+                </p>
+                <code>// Java Example
+class Car {
+    String color; // Attribute
+    int speed;    // Attribute
+
+    void accelerate() { // Method
+        // Code to increase speed
+    }
+}
+
+// Creating an object from the class
+Car myCar = new Car();
+myCar.color = "Red";
+                </code>
+            </div>
+            
+            <div class="concept-card">
+                <h4>2. සංවෘත්තිය (Encapsulation)</h4>
+                <p>මෙය වස්තුවක දත්ත (attributes) සහ එම දත්ත මත ක්‍රියාත්මක වන ක්‍රම (methods) එකම ඒකකයක් (එනම්, පන්තියක්) තුළට එකට බැඳ, බාහිර ලෝකයෙන් එම දත්ත සෘජුවම වෙනස් කිරීම වැළැක්වීමයි. මෙය හරියට කැප්සියුලයක් තුළ ඖෂධ අඩංගු කර, එය බාහිර බලපෑම්වලින් ආරක්ෂා කරනවා වැනිය. දත්ත වෙත ප්‍රවේශ වීමට සහ වෙනස් කිරීමට, අප විසින්ම නිර්මාණය කළ public methods (Getters and Setters) පමණක් භාවිතා කිරීමට ඉඩ දීමෙන්, දත්තවල ආරක්ෂාව සහ නිවැරදි බව තහවුරු කළ හැක.</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>3. ප්‍රවේණිය (Inheritance)</h4>
+                <p>මෙය එක් පන්තියකට (child/subclass) තවත් පන්තියක (parent/superclass) ගුණාංග සහ හැසිරීම් උරුම කර ගැනීමට ඇති හැකියාවයි. එමගින්, එකම කේතය නැවත නැවත ලිවීමෙන් වැළකී (code reusability), පන්ති අතර ධූරාවලියක් (hierarchy) ගොඩනැගිය හැක.
+                <br><strong>උදාහරණය:</strong> "Motorcycle" සහ "Truck" යන පන්ති දෙකටම "Vehicle" නමැති මව් පන්තියේ ඇති `speed`, `color` වැනි පොදු ගුණාංග උරුම කරගත හැක. ඔවුන්ට අවශ්‍ය නම්, තමන්ටම ආවේණික වූ අමතර ගුණාංග (`hasSidecar` හෝ `cargoCapacity`) එකතු කරගත හැක.
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>4. බහුරූපතාව (Polymorphism)</h4>
+                <p>මෙම වචනයේ තේරුම "බොහෝ ආකාර" (many forms) යන්නයි. OOP හිදී, එකම නම ඇති ක්‍රමයකට (method) හෝ වස්තුවකට, සන්දර්භය අනුව විවිධ ආකාරයට හැසිරීමට ඇති හැකියාවයි.
+                <br><strong>උදාහරණය:</strong> "Animal" නමැති මව් පන්තියට `makeSound()` නමින් ක්‍රමයක් තිබිය හැක. නමුත්, "Dog" වස්තුවක් එම ක්‍රමය ඇමතූ විට "Woof" ලෙස ශබ්ද කරන අතර, "Cat" වස්තුවක් ඇමතූ විට "Meow" ලෙස ශබ්ද කරයි. ක්‍රමයේ නම එකක් වුවද, එහි ප්‍රතිඵලය වස්තුව අනුව වෙනස් වේ.
+                </p>
+            </div>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                වස්තු පාදක වැඩසටහන්කරණය යනු හුදෙක් ක්‍රමලේඛන භාෂාවක feature එකක් නොව, මෘදුකාංග නිර්මාණය කිරීමේදී අප සිතන ආකාරය වෙනස් කරන ප්‍රබල දර්ශනයකි (paradigm). එය මගින් අපට වඩාත් සංවිධානාත්මක, නම්‍යශීලී සහ පහසුවෙන් නඩත්තු කළ හැකි මෘදුකාංග ගොඩනැගීමට හැකියාව ලැබේ.
+            </p>
+            <p>
+                දැන් අපි අපගේ දත්ත සහ ක්‍රියාවලි, වස්තූන් ලෙස සංවිධානය කරන ආකාරය දන්නා නිසා, ඊළඟට අප ඉගෙන ගත යුත්තේ එම දත්ත විශාල ප්‍රමාණයක් පරිගණක මතකයේ කාර්යක්ෂමව ගබඩා කර, අවශ්‍ය විටදී ඉක්මනින් ලබාගන්නේ කෙසේද යන්නයි. ඒ සඳහා, අපි ඊළඟ මොඩියුලයෙන් <strong>"දත්ත ව්‍යුහ සහ ඇල්ගොරිතම" (Data Structures and Algorithms)</strong> පිළිබඳව ගැඹුරින් අධ්‍යයනය කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

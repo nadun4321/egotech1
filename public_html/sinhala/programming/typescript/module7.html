@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 7 වන කොටස. Generics භාවිතයෙන් නැවත භාවිත කළ හැකි, type-safe functions, classes, සහ interfaces නිර්මාණය කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript Generics Sinhala, generic functions, generic classes, type variables, learn TypeScript, ego-techworld">
+    <title>Module 7: Generics - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 7 – Generics</h1>
+            <p class="mb-0">ජෙනරික්ස් (Reusable Components)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Generics යනු කුමක්ද?</h2>
+                <p>Generics යනු functions, classes, හෝ interfaces නිර්මාණය කිරීමේදී, ඒවාට ලබා දෙන දත්ත වර්ගය (type) නිශ්චිතවම එකකට සීමා නොකර, පසුව තීරණය කිරීමට ඉඩ සලසන ක්‍රමයකි. සරලව කිවහොත්, එය type එකක් සඳහා වන placeholder එකක් වැනිය. <code>&lt;T&gt;</code> වැනි සංකේතයක් භාවිතයෙන් type variable එකක් ප්‍රකාශයට පත් කරයි. මෙහි 'T' යනු 'Type' යන්න නියෝජනය කරන සම්මතයකි.</p>
+                <p><strong>වාසි:</strong></p>
+                <ul>
+                    <li><strong>Code Reusability:</strong> එකම function එක, විවිධ data types සමඟ නැවත භාවිත කළ හැක.</li>
+                    <li><strong>Type Safety:</strong> <code>any</code> type එක භාවිතා කරනවාට වඩා, compile time එකේදීම type checking සිදු වන නිසා, දෝෂ ඇතිවීමේ අවදානම අඩු වේ.</li>
+                </ul>
+            </section>
+            
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. Generics නොමැතිව ඇතිවන ගැටළුව</h5><p>එකම කාර්යය සඳහා විවිධ types වලට වෙන වෙනම functions ලිවීමට සිදුවීම.</p><pre><code class="language-typescript">function getFirstNumber(items: number[]): number {
+    return items[0];
+}
+function getFirstString(items: string[]): string {
+    return items[0];
+}
+// We have to write a new function for every type!</code></pre></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. සරල Generic Function එකක්</h5><p>ඉහත ගැටළුවට විසඳුමක් ලෙස, ඕනෑම වර්ගයක array එකකින් පළමු අංගය ලබා දෙන තනි generic function එකක් ලියමු.</p><pre><code class="language-typescript">function getFirstElement&lt;T&gt;(items: T[]): T {
+    return items[0];
+}
+
+let numbers = [10, 20, 30];
+let firstNum = getFirstElement(numbers); // Type of firstNum is 'number'
+
+let strings = ["A", "B", "C"];
+let firstStr = getFirstElement(strings); // Type of firstStr is 'string'
+
+console.log(firstNum);
+console.log(firstStr);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>10</code><br><code>A</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Identity Function</h5><p>ලබා දෙන ඕනෑම අගයක්, එම type එකෙන්ම ආපසු ලබා දෙන සරල generic function එකකි.</p><pre><code class="language-typescript">function identity&lt;T&gt;(arg: T): T {
+    return arg;
+}
+
+let output1 = identity&lt;string&gt;("myString");
+let output2 = identity&lt;number&gt;(100);
+
+console.log(typeof output1);
+console.log(typeof output2);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>string</code><br><code>number</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Generic Types කිහිපයක් භාවිතය</h5><p>Function එකකට විවිධ generic types කිහිපයක් වුවද යෙදිය හැක.</p><pre><code class="language-typescript">function mergeObjects&lt;T, U&gt;(obj1: T, obj2: U) {
+    return { ...obj1, ...obj2 };
+}
+
+const merged = mergeObjects({ name: "Kamal" }, { age: 30 });
+console.log(merged.name);
+console.log(merged.age);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Kamal</code><br><code>30</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Generic Interface එකක්</h5><p>විවිධ වර්ගයේ දත්ත ගබඩා කළ හැකි "Container" එකක් සඳහා generic interface එකක් නිර්වචනය කරමු.</p><pre><code class="language-typescript">interface Container&lt;T&gt; {
+    value: T;
+}
+
+const numberContainer: Container&lt;number&gt; = { value: 10 };
+const stringContainer: Container&lt;string&gt; = { value: "Hello" };</code></pre></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Generic Class එකක්</h5><p>ඕනෑම වර්ගයක දත්ත එකතුවක් කළමනාකරණය කළ හැකි `DataStore` class එකක්.</p><pre><code class="language-typescript">class DataStore&lt;T&gt; {
+    private data: T[] = [];
+
+    addItem(item: T): void {
+        this.data.push(item);
+    }
+
+    getItems(): T[] {
+        return this.data;
+    }
+}
+
+const stringStore = new DataStore&lt;string&gt;();
+stringStore.addItem("TypeScript");
+stringStore.addItem("Generics");
+console.log(stringStore.getItems());
+
+const numberStore = new DataStore&lt;number&gt;();
+numberStore.addItem(100);
+console.log(numberStore.getItems());</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>["TypeScript", "Generics"]</code><br><code>[100]</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Generic Constraints (`extends`)</h5><p>Generic type එකකට තිබිය යුතු අවම ගුණාංග (properties) මොනවාද යන්න නියම කිරීමට `extends` භාවිතා කරයි.</p><pre><code class="language-typescript">interface Lengthy {
+    length: number;
+}
+
+function logLength&lt;T extends Lengthy&gt;(arg: T): void {
+    console.log(arg.length);
+}
+
+logLength("Hello World"); // String has a .length property
+logLength([1, 2, 3]);   // Array has a .length property
+// logLength(123);      // Error: number doesn't have a .length property</code></pre></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Key එකක් Object එකක පවතීදැයි පරීක්ෂා කිරීම</h5><p>Generic constraint එකක් භාවිතයෙන්, object එකක යම් key එකක් පවතීද යන්න තහවුරු කරන function එකක්.</p><pre><code class="language-typescript">function getProperty&lt;T, K extends keyof T&gt;(obj: T, key: K) {
+    return obj[key];
+}
+
+let car = { make: "Toyota", model: "Corolla", year: 2021 };
+console.log(getProperty(car, "model"));
+// console.log(getProperty(car, "color")); // Error: "color" is not a key of car</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Corolla</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Generic Type Alias</h5><p>Interface එකක් මෙන්ම, Type Alias එකක් ද generic විය හැක.</p><pre><code class="language-typescript">type Result&lt;T&gt; = {
+    success: boolean;
+    data: T | null;
+    error?: string;
+}
+
+const successResponse: Result&lt;string&gt; = { success: true, data: "User data fetched" };
+const errorResponse: Result&lt;null&gt; = { success: false, data: null, error: "Not found" };</code></pre></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. `Promise` සමඟ Generics</h5><p>Asynchronous operations වලදී, `Promise` එකකින් return වන දත්තයේ type එක generic ලෙස ප්‍රකාශ කරයි.</p><pre><code class="language-typescript">interface User {
+    id: number;
+    name: string;
+}
+
+function fetchUser(id: number): Promise&lt;User&gt; {
+    // In a real app, this would be an API call
+    return Promise.resolve({ id: id, name: "Leela" });
+}
+
+fetchUser(1).then(user => {
+    // TypeScript knows that 'user' is of type 'User'
+    console.log(user.name); 
+});</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Leela</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module6.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module8.html" class="btn btn-primary">ඊළඟ කොටස: Modules & Namespaces →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

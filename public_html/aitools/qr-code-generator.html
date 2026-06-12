@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code Generator - Free Tool to Create Custom QR Codes</title>
+    <meta name="description" content="Create custom QR codes for URLs, text, Wi-Fi access, and more with our free online QR code generator. Customize colors and download your QR code instantly as a PNG image.">
+    <meta name="keywords" content="qr code generator, create qr code, free qr code, qr code maker, custom qr code, url to qr code">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .generator-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #qrcode-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 256px;
+            background-color: #e9ecef;
+            border: 1px solid #dee2e6;
+            padding: 1rem;
+            border-radius: 0.375rem;
+        }
+        #qrcode-container img {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .color-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .color-input-wrapper input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: none;
+            padding: 0;
+            background: none;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Free QR Code Generator</h1>
+            <p class="lead">Enter any text or URL to generate your custom QR code instantly.</p>
+        </header>
+
+        <div class="card generator-card">
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <form id="qr-form">
+                            <div class="mb-3">
+                                <label for="qr-text" class="form-label fw-bold">Your Text or URL</label>
+                                <textarea id="qr-text" class="form-control" rows="5" placeholder="https://www.google.com" required></textarea>
+                            </div>
+                            <h5 class="mt-4">Customization</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="qr-size" class="form-label">Size</label>
+                                    <select id="qr-size" class="form-select">
+                                        <option value="128">128x128</option>
+                                        <option value="256" selected>256x256</option>
+                                        <option value="512">512x512</option>
+                                        <option value="1024">1024x1024</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Colors</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="color-input-wrapper">
+                                            <input type="color" id="color-dark" value="#000000">
+                                            <label for="color-dark">Dark</label>
+                                        </div>
+                                        <div class="color-input-wrapper">
+                                            <input type="color" id="color-light" value="#ffffff">
+                                            <label for="color-light">Light</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mt-3">Generate QR Code</button>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-6 d-flex flex-column align-items-center">
+                        <div id="qrcode-container" class="w-100">
+                           <p class="text-muted">Your QR Code will appear here</p>
+                        </div>
+                        <button id="download-btn" class="btn btn-success mt-3 w-100" disabled>
+                            <i class="bi bi-download"></i> Download PNG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is a QR Code?</h2>
+            <p>A <strong>QR Code</strong>, or Quick Response code, is a type of two-dimensional barcode that can store a variety of information. Unlike a traditional barcode that holds data in one direction, a QR code holds it in two (horizontally and vertically), allowing it to store significantly more data in a smaller space. They are designed to be scanned quickly and easily by smartphones and other devices.</p>
+
+            <h3>How Do QR Codes Work?</h3>
+            <p>QR codes use a pattern of black and white squares to encode data. Your phone's camera, along with a QR code reader app, can decode this pattern to reveal the stored information. Key features of the code's design, like the large squares in three corners (finder patterns), allow it to be read from any angle. They also feature built-in error correction, which means they can still be scanned even if a part of the code is damaged or dirty.</p>
+            
+            <h3>Common Uses for QR Codes</h3>
+            <ul>
+                <li><strong>Marketing & Advertising:</strong> Linking physical ads (posters, flyers, product packaging) to online content like websites, videos, or social media pages.</li>
+                <li><strong>Contactless Services:</strong> Providing access to restaurant menus, payment portals, and event check-ins without physical contact.</li>
+                <li><strong>Information Sharing:</strong> Quickly sharing Wi-Fi network credentials, contact information (vCards), or event details.</li>
+                <li><strong>Product Authentication & Tracking:</strong> Used in supply chains to track products and verify their authenticity.</li>
+                <li><strong>Personal Use:</strong> Sharing a link to your personal portfolio, social media profile, or even a simple text message.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const form = document.getElementById('qr-form');
+            const qrText = document.getElementById('qr-text');
+            const qrSize = document.getElementById('qr-size');
+            const colorDark = document.getElementById('color-dark');
+            const colorLight = document.getElementById('color-light');
+            const qrcodeContainer = document.getElementById('qrcode-container');
+            const downloadBtn = document.getElementById('download-btn');
+
+            let qrcode = null; // To hold the QRCode object instance
+
+            // --- Generate QR Code Function ---
+            const generateQRCode = (e) => {
+                e.preventDefault();
+                const text = qrText.value.trim();
+                if (!text) {
+                    alert('Please enter some text or a URL.');
+                    return;
+                }
+
+                const size = parseInt(qrSize.value, 10);
+                const dark = colorDark.value;
+                const light = colorLight.value;
+
+                // Clear previous QR code
+                qrcodeContainer.innerHTML = '';
+
+                // Create new QR Code
+                qrcode = new QRCode(qrcodeContainer, {
+                    text: text,
+                    width: size,
+                    height: size,
+                    colorDark: dark,
+                    colorLight: light,
+                    correctLevel: QRCode.CorrectLevel.H // High error correction
+                });
+
+                // Enable the download button
+                downloadBtn.disabled = false;
+            };
+
+            // --- Download QR Code Function ---
+            const downloadQRCode = () => {
+                // Find the generated canvas element
+                const canvas = qrcodeContainer.querySelector('canvas');
+                if (!canvas) {
+                    alert('Could not find the QR code canvas to download.');
+                    return;
+                }
+
+                // Create a temporary link element
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = canvas.toDataURL('image/png');
+                
+                // Trigger download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+
+            // --- Event Listeners ---
+            form.addEventListener('submit', generateQRCode);
+            downloadBtn.addEventListener('click', downloadQRCode);
+        });
+    </script>
+</body>
+</html>

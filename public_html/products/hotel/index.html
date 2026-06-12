@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System Dashboard Demo</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <meta name="description" content="Boost efficiency and guest satisfaction with Egotechworld's all-in-one Hotel Management System. Manage reservations, housekeeping, billing, and more from a single platform.">
+    <meta name="keywords" content="hotel management system, hotel management software, property management system (PMS), hotel booking software, reservation management, front desk software, Egotechworld">
+    <meta name="author" content="Egotechworld">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/products/hotel/hotel_management_system.html">
+    <meta property="og:title" content="Hotel Management System - Streamline Your Hospitality Operations | Egotechworld">
+    <meta property="og:description" content="Boost efficiency and guest satisfaction with Egotechworld's all-in-one Hotel Management System.">
+    <meta property="og:image" content="https://egotechworld.com/images/hotel-management-system-social.png">
+    <meta property="og:site_name" content="Egotechworld">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/products/hotel_management_system.html">
+    <meta property="twitter:title" content="Hotel Management System - Streamline Your Hospitality Operations | Egotechworld">
+    <meta property="twitter:description" content="Boost efficiency and guest satisfaction with Egotechworld's all-in-one Hotel Management System.">
+    <meta property="twitter:image" content="https://egotechworld.com/images/hotel-management-system-social.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #0d1b2a; /* Dark blue sidebar */
+        }
+        .main-content {
+            flex-grow: 1;
+        }
+        .sidebar .nav-link {
+            color: #e0e1dd;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        .sidebar .nav-link:hover {
+            color: #ffffff;
+            background-color: #1b263b;
+        }
+        .sidebar .nav-link.active {
+            color: #ffffff;
+            font-weight: bold;
+            background-color: #415a77;
+        }
+        .sidebar .nav-link .bi {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        .sidebar-header {
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .content-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex">
+        <div class="sidebar d-flex flex-column flex-shrink-0 p-3">
+            <a href="#" class="sidebar-header d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <i class="bi bi-building me-3"></i>
+                <span>HotelSys</span>
+            </a>
+            <hr class="text-secondary">
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-content="Dashboard">
+                        <i class="bi bi-grid-1x2-fill"></i>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-content="Reservations">
+                        <i class="bi bi-calendar-event-fill"></i>Reservations
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-content="Room Management">
+                        <i class="bi bi-door-open-fill"></i>Room Management
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="nav-link" data-content="Housekeeping">
+                        <i class="bi bi-check2-square"></i>Housekeeping
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-content="Point of Sale">
+                        <i class="bi bi-basket-fill"></i>Point of Sale
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-content="Billing & Folios">
+                        <i class="bi bi-file-earmark-ruled-fill"></i>Billing & Folios
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-content="Channel Manager">
+                        <i class="bi bi-diagram-3-fill"></i>Channel Manager
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="nav-link" data-content="Reports">
+                        <i class="bi bi-bar-chart-fill"></i>Reports
+                    </a>
+                </li>
+            </ul>
+            <hr class="text-secondary">
+            <div class="dropdown">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://i.pravatar.cc/40?img=32" alt="" width="32" height="32" class="rounded-circle me-2">
+                    <strong>Manager</strong>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Sign out</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <main class="main-content p-4">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                <h1 id="main-title" class="h2">Dashboard</h1>
+                <div class="text-end">
+                    <h5 id="current-date" class="fw-normal mb-0">Thursday, August 28, 2025</h5>
+                    <div id="current-time" class="text-muted"></div>
+                </div>
+            </div>
+
+            <section id="Dashboard-content" class="content-section" style="display: block;">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card text-bg-primary h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-uppercase">Arrivals Today</h6>
+                                <p class="display-4 fw-bold">18</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card text-bg-danger h-100">
+                             <div class="card-body">
+                                <h6 class="card-title text-uppercase">Departures Today</h6>
+                                <p class="display-4 fw-bold">12</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card text-bg-success h-100">
+                             <div class="card-body">
+                                <h6 class="card-title text-uppercase">Rooms Occupied</h6>
+                                <p class="display-4 fw-bold">45 / 60</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card text-bg-secondary h-100">
+                             <div class="card-body">
+                                <h6 class="card-title text-uppercase">Rooms to Clean</h6>
+                                <p class="display-4 fw-bold">8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h5 class="card-title mb-0">Recent Bookings & Activity</h5></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead><tr><th>Guest Name</th><th>Room No.</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td>John Doe</td><td>204</td><td>2025-08-28</td><td>2025-08-30</td><td><span class="badge text-bg-success">Checked-In</span></td></tr>
+                                    <tr><td>Jane Smith</td><td>101</td><td>2025-08-28</td><td>2025-08-29</td><td><span class="badge text-bg-primary">Arriving</span></td></tr>
+                                    <tr><td>Peter Jones</td><td>305</td><td>2025-08-26</td><td>2025-08-28</td><td><span class="badge text-bg-danger">Departing</span></td></tr>
+                                    <tr><td>Mary Silva</td><td>502</td><td>2025-08-29</td><td>2025-08-31</td><td><span class="badge text-bg-warning">Reserved</span></td></tr>
+                                    <tr><td>David Chen</td><td>210</td><td>2025-08-27</td><td>2025-08-28</td><td><span class="badge text-bg-secondary">Checked-Out</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Reservations-content" class="content-section">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Manage Reservations</h5>
+                        <button class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> New Reservation</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead><tr><th>Booking ID</th><th>Guest Name</th><th>Dates</th><th>Room Type</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr><td>#8543</td><td>John Doe</td><td>Aug 28 - Aug 30, 2025</td><td>Deluxe King</td><td><span class="badge text-bg-success">Checked-In</span></td><td><button class="btn btn-info btn-sm">View</button></td></tr>
+                                    <tr><td>#8544</td><td>Mary Silva</td><td>Aug 29 - Aug 31, 2025</td><td>Standard Twin</td><td><span class="badge text-bg-warning">Reserved</span></td><td><button class="btn btn-info btn-sm">View</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="Room Management-content" class="content-section">
+                 <div class="card">
+                    <div class="card-header"><h5 class="card-title mb-0">Room Status</h5></div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 col-lg-2 mb-3"><div class="card text-center border-success"><div class="card-header bg-success text-white">Room 101</div><div class="card-body"><p class="card-text mb-1">Deluxe King</p><h5 class="card-title"><span class="badge text-bg-success">Occupied</span></h5></div></div></div>
+                            <div class="col-md-4 col-lg-2 mb-3"><div class="card text-center border-secondary"><div class="card-header bg-secondary text-white">Room 102</div><div class="card-body"><p class="card-text mb-1">Deluxe King</p><h5 class="card-title"><span class="badge text-bg-secondary">Vacant</span></h5></div></div></div>
+                            <div class="col-md-4 col-lg-2 mb-3"><div class="card text-center border-danger"><div class="card-header bg-danger text-white">Room 103</div><div class="card-body"><p class="card-text mb-1">Standard Twin</p><h5 class="card-title"><span class="badge text-bg-danger">Needs Cleaning</span></h5></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Housekeeping-content" class="content-section">
+                <div class="card">
+                     <div class="card-header"><h5 class="card-title mb-0">Housekeeping Tasks</h5></div>
+                    <div class="card-body">
+                         <div class="table-responsive">
+                            <table class="table">
+                                <thead><tr><th>Room No.</th><th>Status</th><th>Assigned To</th><th>Notes</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td>103</td><td><span class="badge text-bg-danger">Dirty</span></td><td>Maria</td><td>Guest checkout at 11 AM</td><td><button class="btn btn-success btn-sm">Mark as Clean</button></td></tr>
+                                    <tr><td>205</td><td><span class="badge text-bg-danger">Dirty</span></td><td>Carlos</td><td>Stayover cleaning</td><td><button class="btn btn-success btn-sm">Mark as Clean</button></td></tr>
+                                    <tr><td>301</td><td><span class="badge text-bg-success">Clean</span></td><td>-</td><td>Ready for guest</td><td>-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Point of Sale-content" class="content-section">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="card">
+                            <div class="card-header"><h5 class="card-title mb-0">Restaurant POS</h5></div>
+                            <div class="card-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center"><div><h6 class="my-0">Club Sandwich</h6><small class="text-muted">Food</small></div><span class="text-muted me-3">$12.00</span><button class="btn btn-sm btn-outline-primary">Add</button></li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center"><div><h6 class="my-0">Iced Tea</h6><small class="text-muted">Beverage</small></div><span class="text-muted me-3">$3.50</span><button class="btn btn-sm btn-outline-primary">Add</button></li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center"><div><h6 class="my-0">Cheesecake</h6><small class="text-muted">Dessert</small></div><span class="text-muted me-3">$7.00</span><button class="btn btn-sm btn-outline-primary">Add</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="card">
+                            <div class="card-header"><h5 class="card-title mb-0">Current Order</h5></div>
+                            <div class="card-body">
+                                <ul class="list-group mb-3">
+                                    <li class="list-group-item d-flex justify-content-between"><span>Club Sandwich (1)</span><strong>$12.00</strong></li>
+                                    <li class="list-group-item d-flex justify-content-between"><span>Iced Tea (2)</span><strong>$7.00</strong></li>
+                                    <li class="list-group-item d-flex justify-content-between"><h6>Total (USD)</h6><strong>$19.00</strong></li>
+                                </ul>
+                                <div class="input-group">
+                                    <select class="form-select"><option selected>Post to Room...</option><option value="1">101 - Jane Smith</option><option value="2">204 - John Doe</option></select>
+                                    <button class="btn btn-primary" type="button">Post</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Billing & Folios-content" class="content-section">
+                <div class="card">
+                    <div class="card-header"><h5 class="card-title mb-0">Guest Folios</h5></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead><tr><th>Folio #</th><th>Guest Name</th><th>Room</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr><td>F-1024</td><td>John Doe</td><td>204</td><td>$354.50</td><td><span class="badge text-bg-danger">Unsettled</span></td><td><button class="btn btn-sm btn-primary">View/Settle</button></td></tr>
+                                    <tr><td>F-1023</td><td>David Chen</td><td>210</td><td>$0.00</td><td><span class="badge text-bg-success">Settled</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+                                    <tr><td>F-1022</td><td>Peter Jones</td><td>305</td><td>$50.00</td><td><span class="badge text-bg-danger">Unsettled</span></td><td><button class="btn btn-sm btn-primary">View/Settle</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Channel Manager-content" class="content-section">
+                <div class="card">
+                    <div class="card-header"><h5 class="card-title mb-0">OTA Connections</h5></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead><tr><th>Channel</th><th>Status</th><th>Last Sync</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Booking.com</td><td><span class="badge text-bg-success"><i class="bi bi-check-circle-fill me-1"></i>Connected</span></td><td>Just now</td><td><button class="btn btn-sm btn-outline-secondary">Manage</button></td></tr>
+                                    <tr><td>Expedia</td><td><span class="badge text-bg-success"><i class="bi bi-check-circle-fill me-1"></i>Connected</span></td><td>2 minutes ago</td><td><button class="btn btn-sm btn-outline-secondary">Manage</button></td></tr>
+                                    <tr><td>Agoda</td><td><span class="badge text-bg-danger"><i class="bi bi-x-circle-fill me-1"></i>Sync Error</span></td><td>1 hour ago</td><td><button class="btn btn-sm btn-outline-danger">Reconnect</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Reports-content" class="content-section">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center"><i class="bi bi-moon-stars-fill display-4 text-primary mb-3"></i><h5 class="card-title">Occupancy Report</h5><p class="card-text">View daily, weekly, and monthly occupancy rates.</p><a href="#" class="btn btn-primary">Generate Report</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center"><i class="bi bi-cash-stack display-4 text-success mb-3"></i><h5 class="card-title">Revenue Report</h5><p class="card-text">Analyze revenue by source, room type, and date range.</p><a href="#" class="btn btn-success">Generate Report</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center"><i class="bi bi-people-fill display-4 text-info mb-3"></i><h5 class="card-title">Guest Demographics</h5><p class="card-text">Breakdown of guest origins and booking patterns.</p><a href="#" class="btn btn-info text-white">Generate Report</a></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="mt-auto pt-4 text-center border-top">
+                <p class="text-muted small">
+                    Developed by <a href="https://www.egotechworld.com/" target="_blank" class="fw-bold text-decoration-none">EgoTECH</a> &copy; 2025
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Date & Clock Functionality ---
+            const timeElement = document.getElementById('current-time');
+            const dateElement = document.getElementById('current-date');
+            
+            function updateDateTime() {
+                const now = new Date();
+                const timeOptions = {
+                    timeZone: 'Asia/Colombo',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                };
+                const dateOptions = {
+                    timeZone: 'Asia/Colombo',
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric'
+                };
+
+                if (timeElement) timeElement.textContent = now.toLocaleTimeString('en-US', timeOptions);
+                if (dateElement) dateElement.textContent = now.toLocaleDateString('en-US', dateOptions);
+            }
+
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+
+            // --- Navigation Logic ---
+            const navLinks = document.querySelectorAll('.sidebar .nav-link');
+            const mainTitle = document.getElementById('main-title');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    
+                    const contentId = this.getAttribute('data-content');
+                    
+                    // Update Title
+                    mainTitle.textContent = contentId;
+                    
+                    // Update Active Link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Switch Content Section
+                    contentSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    const targetSection = document.getElementById(contentId + '-content');
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

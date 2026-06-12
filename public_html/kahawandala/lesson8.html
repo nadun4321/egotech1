@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08: ශාක පෝෂණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/1400249/pexels-photo-1400249.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .section-title {
+            border-bottom: 3px solid #6c757d;
+            padding-bottom: 10px;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #495057;
+            font-weight: bold;
+        }
+        .card-header {
+            background-color: #e9ecef;
+            font-weight: 500;
+        }
+        img.img-fluid {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .table-responsive {
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">08: ශාක පෝෂණය (Plant Nutrition)</h1>
+            <p class="lead">බෝග වර්ධනයට අත්‍යවශ්‍ය පෝෂක, ඒවායේ කාර්යයන් සහ ඌනතා ලක්ෂණ පිළිබඳව හැඳින්වීම.</p>
+        </div>
+
+        <p>ශාක තම පැවැත්ම සහ වර්ධනය සඳහා අවශ්‍ය පෝෂක අවට පරිසරයෙන් ලබා ගනී. අපේක්ෂිත අස්වැන්නක් ලබා ගැනීම සඳහා මෙම පෝෂක ඌනතාවයකින් තොරව සැපයීම **ශාක පෝෂණය** ලෙස හැඳින්වේ. ශාක වර්ධනයට අත්‍යවශ්‍ය පෝෂක මූලද්‍රව්‍ය දහසයක් (16) හඳුනාගෙන ඇත.</p>
+
+        <h2 class="section-title">8.1 බෝගවලට අවශ්‍ය පෝෂක</h2>
+        <p>ශාකවලට අවශ්‍ය වන ප්‍රමාණය අනුව මෙම අත්‍යවශ්‍ය පෝෂක ප්‍රධාන කාණ්ඩ දෙකකට බෙදේ.</p>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header">මහා පෝෂක (Macronutrients)</div>
+                    <div class="card-body">
+                        <p>ශාකයට වැඩි ප්‍රමාණවලින් අවශ්‍ය වන පෝෂක 9කි.</p>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>පෝෂක මූලද්‍රව්‍ය</th><th>ලැබෙන පරිසරය</th></tr></thead>
+                                <tbody>
+                                    <tr><td>කාබන් (C)</td><td>වායුගෝලය </td></tr>
+                                    <tr><td>හයිඩ්‍රජන් (H)</td><td>ජලය </td></tr>
+                                    <tr><td>ඔක්සිජන් (O)</td><td>වායුගෝලය, පස </td></tr>
+                                    <tr><td>නයිට්‍රජන් (N)</td><td>පස </td></tr>
+                                    <tr><td>පොස්පරස් (P)</td><td>පස </td></tr>
+                                    <tr><td>පොටෑසියම් (K)</td><td>පස </td></tr>
+                                    <tr><td>කැල්සියම් (Ca)</td><td>පස </td></tr>
+                                    <tr><td>මැග්නීසියම් (Mg)</td><td>පස </td></tr>
+                                    <tr><td>සල්ෆර් (S)</td><td>පස </td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header">ක්ෂුද්‍ර පෝෂක (Micronutrients)</div>
+                     <div class="card-body">
+                        <p>ශාකයට ඉතා අඩු ප්‍රමාණවලින් අවශ්‍ය වන පෝෂක 7කි.</p>
+                        <div class="table-responsive">
+                             <table class="table table-sm table-bordered">
+                                <thead><tr><th>පෝෂක මූලද්‍රව්‍ය</th><th>ලැබෙන පරිසරය</th></tr></thead>
+                                <tbody>
+                                    <tr><td>සින්ක් (Zn)</td><td>පස </td></tr>
+                                    <tr><td>කොපර් (Cu)</td><td>පස </td></tr>
+                                    <tr><td>මැංගනීස් (Mn)</td><td>පස </td></tr>
+                                    <tr><td>මොලිබ්ඩිනම් (Mo)</td><td>පස </td></tr>
+                                    <tr><td>බෝරෝන් (B)</td><td>පස </td></tr>
+                                    <tr><td>යකඩ (Fe)</td><td>පස </td></tr>
+                                    <tr><td>ක්ලෝරීන් (Cl)</td><td>පස </td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h3 class="mt-4">ප්‍රධාන මහා පෝෂක, ඒවායේ කෘත්‍ය සහ ඌනතා ලක්ෂණ</h3>
+        <p>කාබන්, හයිඩ්‍රජන් සහ ඔක්සිජන් වායුගෝලයෙන් හා ජලයෙන් පහසුවෙන් ලැබෙන නිසා ඌනතා ඇති නොවේ. එහෙත් නයිට්‍රජන්, පොස්පරස් සහ පොටෑසියම් පසෙන් ඉවත් වූ විට ශාක ඌනතා ලක්ෂණ පෙන්වයි.</p>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr><th>මූල ද්‍රව්‍ය</th><th>ශාක දේහය තුළ ඉටුවන කෘත්‍ය</th><th>ඌනතා ලක්‍ෂණ</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>නයිට්‍රජන්</strong></td>
+                        <td>ශාක වර්ධනයට හා අස්වනු නිෂ්පාදනයට අවශ්‍ය වේ. ඇමයිනෝ අම්ල, ප්‍රෝටීන්, න්‍යෂ්ටික අම්ල, එන්සයිම හා හරිතප්‍රදවල ප්‍රධාන සංඝටකයකි.</td>
+                        <td>මේරූ පත්‍ර කහ පාට වේ. වර්ධනය අඩු වී ශාක කුරු වේ. මල් සහ ඵල විකෘති වේ. අස්වැන්න අඩු වේ.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>පොස්පරස්</strong></td>
+                        <td>මූල පද්ධතියේ වර්ධනයට වැදගත් වේ. සෛල විභාජනයට හා ශාකය තුළ ශක්ති හුවමාරුවට අවශ්‍ය වේ.</td>
+                        <td>ශාකයේ වර්ධනය බාල වේ. මුල් සංඛ්‍යාව අඩු වී වර්ධනය බාල වේ. පත්‍ර පහසුවෙන් හැලේ. සමහර ශාකවල මේරූ පත්‍ර දම් පාට වේ.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>පොටෑසියම්</strong></td>
+                        <td>පුෂ්පීකරණය හා ඵල හට ගැනීමට අවශ්‍ය වේ. ශාකය තුළ එන්සයිම ක්‍රියාකාරිත්වයට හා පටක වර්ධනයට දායක වේ.</td>
+                        <td>පත්‍ර දාර කහ පාට වේ. පසුව පත්‍ර දාර පිළිස්සුණු ස්වභාවයක් ගනියි.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="row text-center mt-3">
+            <div class="col-md-4"> <p>නයිට්‍රජන් ඌනතාව </p></div>
+            <div class="col-md-4"> <p>පොස්පරස් ඌනතාව </p></div>
+            <div class="col-md-4"> <p>පොටෑසියම් ඌනතාව </p></div>
+        </div>
+
+        <h2 class="section-title">8.2 බෝගවලට පෝෂණය සැපයීම</h2>
+        <p>අඛණ්ඩ වගාවේදී අස්වනු මගින් පසෙන් ඉවත්වන පෝෂක නැවත පසට සැපයිය යුතුය. මේ සඳහා යොදාගන්නා ද්‍රව්‍ය **පොහොර** ලෙස හැඳින්වේ. පොහොර ප්‍රධාන වශයෙන් කාබනික සහ රසායනික ලෙස වර්ග දෙකකි.</p>
+
+        <h3>8.2.1 කාබනික පොහොර</h3>
+        <p>ශාක හෝ සත්ත්ව සම්භවයක් ඇති, පෝෂණය සැපයීමේ අරමුණින් පසට යොදන ද්‍රව්‍ය කාබනික පොහොර වේ.</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h5>කාබනික පොහොරවල වැදගත්කම</h5>
+                <ul>
+                    <li>ශාක පෝෂණයට අවශ්‍ය සියලුම පෝෂක අඩංගු වන පූර්ණ පොහොරකි.</li>
+                    <li>දිගු කාලයක් තිස්සේ පෝෂක නිදහස් කරයි.</li>
+                    <li>පසේ කැටායන හුවමාරු ධාරිතාව වැඩි දියුණු කරයි.</li>
+                    <li>පාංශු ව්‍යුහය හා ජල අවශෝෂණ ධාරිතාව වැඩි දියුණු කරයි.</li>
+                    <li>පසේ ක්ෂුද්‍ර ජීවී ගහනය වැඩි කරයි.</li>
+                    <li>පසේ pH අගය නොවෙනස්ව තබා ගැනීමට උපකාරී වේ.</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>කාබනික පොහොර යෙදීමේ ගැටලු</h5>
+                <ul>
+                    <li>අඩංගු පෝෂක ප්‍රමාණය අඩු බැවින් විශාල ප්‍රමාණ වලින් යෙදිය යුතුය.</li>
+                    <li>සකසා ගැනීමට අපහසුය.</li>
+                    <li>යෙදීමේදී කම්කරු වියදම වැඩිය.</li>
+                    <li>ගබඩා කිරීමට විශාල ඉඩක් අවශ්‍ය වේ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h4>බහුලව භාවිත කෙරෙන කාබනික පොහොර වර්ග</h4>
+        <ol>
+            <li><strong>කොළ පොහොර:</strong> ග්ලිරිසීඩියා, වල් සූරියකාන්ත වැනි ශාක කොටස් පසට යෙදීම.</li>
+            <li><strong>සත්ත්ව පොහොර:</strong> ගොම, කුකුළු පොහොර වැනි සත්ත්ව මලද්‍රව්‍ය සහ ඇටකටු වැනි අපද්‍රව්‍ය.</li>
+            <li><strong>කොම්පෝස්ට්:</strong> ශාක හා සත්ත්ව අවශේෂ ක්ෂුද්‍ර ජීවීන් මගින් වියෝජනය කර සකස් කිරීම.</li>
+            <li><strong>දියර පොහොර:</strong> කුකුළු පොහොර නිස්සාරකය වැනි දියර ලෙස සකස් කර පත්‍ර මතට ඉසීම.</li>
+        </ol>
+        
+        <div class="card my-4">
+            <div class="card-header">කොම්පෝස්ට් නිෂ්පාදනය</div>
+            <div class="card-body">
+                <p>කොම්පෝස්ට් නිෂ්පාදනය සඳහා ප්‍රධාන ක්‍රම කිහිපයක් පවතී: **ගොඩ ක්‍රමය, වළ ක්‍රමය, කෝටு රාමු ක්‍රමය, සහ බැරල් ක්‍රමය**. ගොඩ ක්‍රමය බහුලව භාවිත වන අතර, එහිදී අමුද්‍රව්‍ය (කොළ රොඩු, සත්ත්ව පොහොර) තට්ටු ලෙස අසුරා, තෙතමනය පවත්වා ගනිමින්, කලින් කලට පෙරළීම මගින් වියෝජනය වේගවත් කරයි.</p>
+                
+            </div>
+        </div>
+
+        <h3>8.2.2 රසායනික පොහොර</h3>
+        <p>කෘත්‍රිමව නිෂ්පාදනය කරන, ඉහළ පෝෂක සාන්ද්‍රණයක් සහිත පොහොර වේ.</p>
+        
+        <h4>පොහොර වර්ගීකරණය</h4>
+        <ul>
+            <li><strong>අමිශ්‍ර (සෘජු) පොහොර:</strong> N, P, K යන ප්‍රධාන පෝෂකවලින් එකක් පමණක් සපයයි. උදා: යූරියා (N), ත්‍රිත්ව සුපර් පොස්පේට් (P), මියුරියේට් ඔෆ් පොටෑෂ් (K).</li>
+            <li><strong>මිශ්‍ර පොහොර:</strong> ප්‍රධාන පෝෂක එකකට වඩා සපයයි.
+                <ul>
+                    <li><strong>පූර්ණ පොහොර මිශ්‍රණ:</strong> N, P, K යන පෝෂක තුනම අඩංගු වේ.</li>
+                    <li><strong>අර්ධ පොහොර මිශ්‍රණ:</strong> ප්‍රධාන පෝෂක තුනෙන් දෙකක් පමණක් අඩංගු වේ.</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <h4>බෝගවලට පොහොර යෙදීම</h4>
+        <p>පොහොර යොදන අවස්ථාව අනුව **මූලික පොහොර** (සිටුවීමට පෙර) සහ **මතුපිට පොහොර** (සිටවූ පසු) ලෙසත්, යොදන ක්‍රමය අනුව **පසට යෙදීම** (ඉසීම, පේළියට යෙදීම) සහ **පත්‍ර ඉස්නාවක් ලෙස යෙදීම** ලෙසත් වර්ග කෙරේ.</p>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <caption class="caption-top">වගාවේ අවස්ථාවට සුදුසු පොහොර වර්ග තෝරා ගැනීම</caption>
+                <thead class="table-dark">
+                    <tr>
+                        <th colspan="2">කෙටි කාලීන බෝග (Annual crops)</th>
+                        <th colspan="2">දිගු කාලීන බෝග (Perennial crops)</th>
+                    </tr>
+                    <tr>
+                        <th>මූලික පොහොර යෙදීම</th>
+                        <th>මතුපිට පොහොර යෙදීම</th>
+                        <th>මූලික පොහොර යෙදීම</th>
+                        <th>මතුපිට පොහොර යෙදීම</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>කාබනික පොහොර යොදනු ලැබේ. NPK තුනම අඩංගු මිශ්‍රණයක් යොදයි. බෝගයේ මුළු P අවශ්‍යතාවම එකවර ත්‍රිත්ව සුපර් පොස්පේට් (TSP) ලෙස යොදයි.</td>
+                        <td>කාබනික පොහොර යොදනු ලැබේ. N හා K අඩංගු මිශ්‍රණයක් පමණක් යොදයි. මුළු අවශ්‍යතාව වරින් වර යෙදීම ඵලදායී වේ.</td>
+                        <td>කාබනික පොහොර යොදනු ලැබේ. NPK තුනම අඩංගු මිශ්‍රණයක් යොදයි. P ලබාදීම සඳහා රොක් පොස්පේට් භාවිතය සුදුසු වේ. P අවශ්‍යතාව වරින් වර සපයනු ලැබේ.</td>
+                        <td>කාබනික පොහොර යොදනු ලැබේ. NPK තුනම අඩංගු වේ. වර්ධන කාලයේදී N ද, ඵල දරණ කාලයේදී K ද වැඩිපුර යෙදිය යුතුය. මුළු පොහොර ප්‍රමාණය කොටස් වශයෙන් වරින් වර යෙදීම ඵලදායී වේ.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <hr>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>රසායනික පොහොර භාවිතයේ වාසි</h5>
+                <ul>
+                    <li>ඉක්මනින් ශාකවලට අවශෝෂණය වේ.</li>
+                    <li>ඌනතාවලට අනුව නිශ්චිත පෝෂකය යෙදිය හැකිය.</li>
+                    <li>ක්ෂේත්‍රයට යෙදීම, ගබඩා කිරීම සහ ප්‍රවාහනය පහසුය.</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>රසායනික පොහොර භාවිතයේ අහිතකර බලපෑම්</h5>
+                <ul>
+                    <li>දිගුකාලීන භාවිතයෙන් පසේ pH අගය වෙනස් විය හැකිය.</li>
+                    <li>නිර්දේශිත ප්‍රමාණයට වඩා යෙදීමෙන් ශාක මිය යා හැකිය.</li>
+                    <li>වැඩිපුර යෙදීමෙන් භූගත ජලය දූෂණය විය හැකිය.</li>
+                    <li>මිල අධිකය.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card my-5">
+            <div class="card-header bg-light">අමතර දැනුමට: කොම්පෝස්ට් නිෂ්පාදනය</div>
+             <div class="card-body">
+                <ul>
+                    <li>කොම්පෝස්ට් සෑදීමේදී දැව අළු හෝ අළුහුණු එකතු නොකළ යුතුය. ඒවායේ භාෂ්මිකතාව නිසා වියෝජනය ප්‍රමාද වේ.</li>
+                    <li>අමුද්‍රව්‍යවල කාබන්:නයිට්‍රජන් (C/N) අනුපාතය වැදගත් වේ. C/N අනුපාතය අඩු ළපටි පත්‍ර පහසුවෙන් දිරාපත් වන අතර, C/N අනුපාතය වැඩි මේරූ ශාක කොටස් දිරාපත් වීමට අපහසුය.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card my-5">
+            <div class="card-header">අභ්‍යාස</div>
+            <div class="card-body">
+                <ol>
+                    <li>කොම්පෝස්ට් සැකසීමට යොදා ගත හැකි කොළ ද්‍රව්‍ය සහ සත්ත්ව අපද්‍රව්‍ය ලැයිස්තුගත කරන්න.</li>
+                    <li>කොම්පෝස්ට් නිපදවීමේ දී මුහුම් හා රොක් පොස්පේට් යොදා ගැනීමට හේතු පැහැදිලි කරන්න.</li>
+                    <li>කොම්පෝස්ට් නිපදවීමේ වළ ක්‍රමයට සාපේක්ෂව ගොඩ ක්‍රමයේ ඇති වාසි මොනවාද? </li>
+                    <li>බෝගවලට පොහොර යෙදීමේ විවිධ ක්‍රම උදාහරණ සහිතව පැහැදිලි කරන්න.</li>
+                    <li>ඒකාබද්ධ ශාක පෝෂක කළමනාකරණය යනු කුමක් දැයි විස්තර කරන්න.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <hr>
+
+        <h2 class="section-title">පාරිභාෂික ශබ්දමාලාව</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr><th>සිංහල පදය</th><th>English Term</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ශාක පෝෂක</td><td>Plant nutrients </td></tr>
+                    <tr><td>මහා පෝෂක</td><td>Macro nutrients </td></tr>
+                    <tr><td>ක්ෂුද්‍ර පෝෂක</td><td>Micro nutrients </td></tr>
+                    <tr><td>කාබනික පොහොර</td><td>Organic manure </td></tr>
+                    <tr><td>රසායනික පොහොර</td><td>Chemical fertilizer </td></tr>
+                    <tr><td>දියර පොහොර</td><td>Liquid fertilizer </td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 - කෘෂිකර්ම අධ්‍යයන සටහන</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Mini Course (Sinhala): Student Marks Predictor | EgoTechWorld</title>
+    <meta name="description" content="සිංහලෙන් Machine Learning ඉගෙන ගන්න. මෙම ප්‍රායෝගික පාඨමාලාවෙන් Python, Pandas, සහ Scikit-learn භාවිතා කර ශිෂ්‍ය ලකුණු විශ්ලේෂණය කර පළමු ස්ථානය ලබා ගන්නා ශිෂ්‍යයා කවුදැයි පුරෝකථනය (predict) කරමු.">
+    <meta name="keywords" content="machine learning sinhala, python sinhala, data science sri lanka, predictive analytics, student mark prediction, linear regression sinhala, scikit-learn tutorial, pandas tutorial, egotechworld, data analysis sinhala, machine learning course for beginners">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/">
+
+    <meta property="og:title" content="Machine Learning Mini Course (Sinhala): Predict 1st Place Student">
+    <meta property="og:description" content="Python සහ Machine Learning භාවිතා කර ශිෂ්‍ය ලකුණු විශ්ලේෂණය කර, පළමු ස්ථානය දිනා ගන්නා ශිෂ්‍යයාව නිවැරදිව predict කරමු.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/social-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2132&auto=format&fit=crop') center center;
+            background-size: cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .module-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .module-card .card-header {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+            padding: 1rem 1.25rem;
+        }
+        .module-card .list-group-item {
+            border-left: 0;
+            border-right: 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 600;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background-color: #0d6efd;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .content-section {
+            padding: 60px 0;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .badge {
+            font-size: 0.9rem;
+        }
+        .code-snippet {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modules">Course Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About This Course</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Machine Learning මිනි කෝස් එක: පළමු ස්ථානය දිනන ශිෂ්‍යයා කවුද?</h1>
+            <p class="lead mt-4">
+                Data Science ලෝකයට ඔබව සාදරයෙන් පිළිගනිමු! මෙම ප්‍රායෝගික පාඨමාලාව, කිසිදු පූර්ව දැනුමක් අවශ්‍ය නොවන ආරම්භකයින් සඳහාම නිර්මාණය කර ඇත. අපි සැබෑ ලෝකයේ දත්ත (student marks) භාවිතා කර, Machine Learning model එකක් ගොඩනගා, විභාගයෙන් ඉහළම ලකුණු ලබාගන්නා ශිෂ්‍යයාව පුරෝකථනය (predict) කරමු.
+            </p>
+            <a href="#modules" class="btn btn-primary btn-lg mt-4">පාඨමාලාව ආරම්භ කරන්න</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="about" class="content-section">
+            <h2 class="section-title">Why This Course? මේ පාඨමාලාව වැදගත් ඇයි?</h2>
+            <div class="row">
+                <div class="col-md-7">
+                    <p>
+                        Machine Learning (ML) සහ Artificial Intelligence (AI) කියන්නේ අද ලෝකයේ තාක්ෂණික විප්ලවයක් ඇති කරපු ක්ෂේත්‍ර දෙකක්. Netflix එකෙන් ඔබට ගැළපෙන films recommend කරන එකේ ඉඳන්, ඔබගේ email වලට එන spam ਫిల్ਟਰ කරන එක දක්වා, ML අපේ ජීවිතයේ හැම තැනකම තියෙනවා. නමුත් මේවා ඉගෙනගන්න එක අමාරුයි කියලද ඔබ හිතන්නේ? කොහෙත්ම නැහැ.
+                    </p>
+                    <p>
+                        මෙම "Predict 1st Place Student" පාඨමාලාව නිර්මාණය කර තිබෙන්නේ ML වල සංකීර්ණ theory වලින් ඔබව බය නොකර, ඉතාම සරල, ප්‍රායෝගික උදාහරණයක් (practical example) හරහා ඔබට ML වල അടിസ്ഥാനය කියා දීමටයි. මෙහිදී අපි ශිෂ්‍යයින් 10 දෙනෙකුගේ විෂය ලකුණු අරගෙන, ඒ දත්ත විශ්ලේෂණය කරලා, Python, Pandas, සහ Scikit-learn වැනි industry-standard tools භාවිතා කරලා, ඊළඟ විභාගයේදී පළවෙනියා වෙන්නේ කවුද කියලා predict කරනවා.
+                    </p>
+                    <ul>
+                        <li><strong>Beginner Friendly:</strong> ඔබට coding හෝ ML ගැන කිසිම දැනුමක් අවශ්‍ය නැහැ. අපි මුල ඉඳන් සරලව පටන් ගමු.</li>
+                        <li><strong>Practical Project:</strong> Theory වලට වඩා, අපි ඇත්තටම වැඩ කරන project එකක් මුල සිට අග දක්වාම ගොඩනගනවා.</li>
+                        <li><strong>Real-World Skills:</strong> Pandas වලින් data හසුරවන්න, Matplotlib වලින් data visualize කරන්න, Scikit-learn වලින් ML model එකක් train කරන්න ඔබ ඉගෙනගන්නවා. මේවා Data Scientist කෙනෙක්ට අත්‍යවශ්‍ය කුසලතා.</li>
+                        <li><strong>Sinhala Explanations:</strong> සියලුම සංකීර්ණ සංකල්ප ඔබට තේරෙන භාෂාවෙන්, සිංහල උදාහරණ සමඟින් පැහැදිලි කරනවා.</li>
+                    </ul>
+                    <p>
+                        මේ course එක අවසානයේදී, ඔබට Data Science project එකක් ක්‍රියාත්මක වන ආකාරය ගැන පැහැදිලි අවබෝධයක් ලැබෙනවා. ඔබට dataset එකක් අරගෙන, එය පිරිසිදු කර, model එකක් හදලා, prediction එකක් ගන්න පුළුවන් confidence එකක් ලැබෙනවා. இது Data Science ක්ෂේත්‍රයට පිවිසීමට ඔබට හොඳම ආරම්භයක් වේවි.
+                    </p>
+                </div>
+                <div class="col-md-5 d-flex align-items-center justify-content-center">
+                    <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow-lg" alt="Data Analytics Chart">
+                </div>
+            </div>
+        </section>
+
+        <section id="modules" class="content-section bg-light py-5 rounded">
+            <h2 class="section-title">Course Content: පාඨමාලා අන්තර්ගතය</h2>
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 1: Machine Learning හැඳුනුම</div>
+                        <div class="card-body">
+                            <p class="card-text">ML සහ Predictive Analytics යනු කුමක්ද? අපි මේවා සැබෑ ලෝකයේ භාවිතා කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගනිමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">ML කියන්නේ මොකක්ද?</li>
+                           <li class="list-group-item">Predictive Analytics වල බලය</li>
+                           <li class="list-group-item">Real-world use cases</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module1.html" class="btn btn-primary w-100">Start Module 1</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 2: Dataset එකක් සාදනවා</div>
+                        <div class="card-body">
+                           <p class="card-text">අපේ project එකට අවශ්‍ය දත්ත ගබඩාව (dataset) නිර්මාණය කරමු. Features සහ Target variable හඳුනා ගනිමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Student marks data නිර්මාණය</li>
+                           <li class="list-group-item">CSV vs Python Dictionary</li>
+                           <li class="list-group-item">Features (X) & Target (y)</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module2.html" class="btn btn-primary w-100">Start Module 2</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 3: DataFrames & Pandas</div>
+                        <div class="card-body">
+                           <p class="card-text">Data Science වලදී නැතුවම බැරි Python library එකක් වන Pandas භාවිතා කර දත්ත load කර විශ්ලේෂණය කරමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Pandas install සහ import</li>
+                           <li class="list-group-item">Data load කිරීම</li>
+                           <li class="list-group-item">head(), describe() භාවිතය</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module3.html" class="btn btn-primary w-100">Start Module 3</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 4: Features සහ Target වෙන් කිරීම</div>
+                        <div class="card-body">
+                           <p class="card-text">Machine Learning model එකට "උගන්වන්න" අවශ්‍ය දත්ත (X සහ y) නිවැරදිව සකස් කරගන්නා ආකාරය ඉගෙන ගනිමු.</p>
+                        </div>
+                         <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Independent variables (X)</li>
+                           <li class="list-group-item">Dependent variable (y)</li>
+                           <li class="list-group-item">Why X → y mapping is crucial</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module4.html" class="btn btn-primary w-100">Start Module 4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 5: Linear Regression Algorithm</div>
+                        <div class="card-body">
+                           <p class="card-text">අපේ prediction එක සඳහා භාවිතා කරන Linear Regression නම් ML ඇල්ගොරිතමය සරලව තේරුම් ගනිමු.</p>
+                        </div>
+                         <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Linear Regression සංකල්පය</li>
+                           <li class="list-group-item">y = mX + c සරලව සිංහලෙන්</li>
+                           <li class="list-group-item">Scikit-learn library භාවිතය</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module5.html" class="btn btn-primary w-100">Start Module 5</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 6: Model Training</div>
+                        <div class="card-body">
+                           <p class="card-text">අප සකස් කරගත් දත්ත භාවිතා කර Machine Learning model එක පුහුණු (train) කරවමු. Model එක ඉගෙනගන්නා ආකාරය බලමු.</p>
+                        </div>
+                         <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Train / Fit model using X and y</li>
+                           <li class="list-group-item">Coefficients & Intercept යනු කුමක්ද?</li>
+                           <li class="list-group-item">Training vs Testing datasets</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module6.html" class="btn btn-primary w-100">Start Module 6</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 7: Predictions ගැනීම</div>
+                        <div class="card-body">
+                           <p class="card-text">Train කරගත් model එක භාවිතා කර අපගේ ශිෂ්‍යයින් සඳහා ලකුණු පුරෝකථනය කර, සැබෑ ලකුණු සමඟ සසඳමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Predictions for all students</li>
+                           <li class="list-group-item">Add PredictedScore column</li>
+                           <li class="list-group-item">Compare Actual vs Predicted</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module7.html" class="btn btn-primary w-100">Start Module 7</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 8: Top Student (1st Place) හඳුනාගැනීම</div>
+                        <div class="card-body">
+                           <p class="card-text">අපගේ predictions අනුව, වැඩිම ලකුණු ලබාගන්නා ශිෂ්‍යයා කවුදැයි Pandas භාවිතා කර සොයා ගනිමු.</p>
+                        </div>
+                         <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Find highest predicted score</li>
+                           <li class="list-group-item">.idxmax() usage in Pandas</li>
+                           <li class="list-group-item">Display student ID + score</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module8.html" class="btn btn-primary w-100">Start Module 8</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 9: Visualization</div>
+                        <div class="card-body">
+                           <p class="card-text">අපගේ ප්‍රතිඵල තවදුරටත් තේරුම් ගැනීමට Matplotlib/Seaborn යොදාගෙන ප්‍රස්තාර (charts) නිර්මාණය කරමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Scatter plot: Actual vs Predicted</li>
+                           <li class="list-group-item">Bar chart: Students vs Scores</li>
+                           <li class="list-group-item">Communicating results visually</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module9.html" class="btn btn-primary w-100">Start Module 9</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mx-auto">
+                    <div class="card module-card h-100">
+                        <div class="card-header">Module 10: Conclusion & Extensions</div>
+                        <div class="card-body">
+                            <p class="card-text">අපගේ project එකේ සාර්ථකත්වය, එහි සීමාවන් සහ దీనిని තවත් දියුණු කළ හැකි ආකාරය ගැන සාකච්ඡා කරමු.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                           <li class="list-group-item">Does ML predict correctly?</li>
+                           <li class="list-group-item">Limitations (small dataset)</li>
+                           <li class="list-group-item">Extensions: Predict future marks</li>
+                        </ul>
+                        <div class="card-footer text-center">
+                            <a href="module10.html" class="btn btn-primary w-100">Start Module 10</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="detailed-breakdown" class="content-section">
+            <h2 class="section-title">A Deeper Look into the Modules</h2>
+            <p>මෙම පාඨමාලාව හුදෙක් code copy-paste කිරීමක් නොවේ. සෑම මොඩියුලයකදීම, අප කරන්නේ කුමක්ද, එය කරන්නේ ඇයි, සහ එයින් ලැබෙන ප්‍රතිඵලය කුමක්ද යන්න අපි ගැඹුරින් සාකච්ඡා කරන්නෙමු. පහත දැක්වෙන්නේ එක් එක් මොඩියුලය තුළ අප ආවරණය කරන දේ පිළිබඳ පුළුල් විග්‍රහයකි.</p>
+            
+            <h4 class="mt-5">Module 1-2: The Foundation (ML සහ දත්ත)</h4>
+            <p>
+                පළමු මොඩියුලයේදී, "Machine Learning" යන වචනයේ සැබෑ අර්ථය අපි බිඳ දමමු. පරිගණකයකට පැහැදිලිව program නොකර, දත්ත වලින් රටා (patterns) හඳුනාගෙන ඉගෙන ගැනීමට සැලැස්වීම තමයි ML කියන්නේ. අපි මෙය "Predictive Analytics" වලට සම්බන්ධ කරන්නේ කෙසේදැයි ඉගෙන ගනිමු. එනම්, අතීත දත්ත (past data) භාවිතා කර අනාගතය ගැන අනාවැකි (predictions) කීමයි. ශිෂ්‍ය ලකුණු, ව්‍යාපාරික විකුණුම්, කාලගුණය වැනි සැබෑ උදාහරණ හරහා මෙය කෙතරම් බලවත්දැයි ඔබ වටහා ගනු ඇත.
+                දෙවන මොඩියුලයේදී, අපි අපේම dataset එකක් නිර්මාණය කරමු. ඕනෑම ML project එකක හදවත වන්නේ දත්තයි. අපි ශිෂ්‍යයින් 10 දෙනෙකුගේ ගණිතය, විද්‍යාව සහ ඉංග්‍රීසි ලකුණු ඇතුළත් සරල දත්ත ගොන්නක් සාදන්නෙමු. CSV/Excel ගොනුවක් සහ Python Dictionary එකක් අතර ඇති වෙනසත්, Data Science වලදී Pandas DataFrame එකක් භාවිතා කිරීමේ වාසියත් අපි මෙහිදී ඉගෙන ගනිමු. `Features` (Math, Science, English වැනි model එකට input කරන දත්ත) සහ `Target` (FinalScore වැනි අපිට predict කිරීමට අවශ්‍ය දේ) යනු මොනවාදැයි පැහැදිලිව හඳුනා ගැනීම මෙහිදී අතිශයින් වැදගත් වේ.
+            </p>
+            <div class="code-snippet mt-3">
+                # Example of our student data in a Python dictionary
+                student_data = {
+                    'StudentID': [1, 2, 3, ...],
+                    'Math': [85, 92, 78, ...],
+                    'Science': [90, 88, 82, ...],
+                    'English': [75, 85, 80, ...],
+                    'FinalScore': [83, 88, 80, ...]
+                }
+            </div>
+
+            <h4 class="mt-5">Module 3-5: The Tools and The Brain (Pandas සහ Linear Regression)</h4>
+            <p>
+                තුන්වන මොඩියුලයේ සිට අපි coding වලට පිවිසෙමු. Python වල data analysis සඳහා ඇති බලවත්ම මෙවලම වන Pandas library එක install කර, අප සෑදූ dataset එක DataFrame object එකකට load කරගන්නා ආකාරය ඉගෙන ගනිමු. `df.head()` මගින් දත්තවල මුල් පේළි කිහිපය බැලීම, `df.describe()` මගින් සංඛ්‍යානමය සාරාංශයක් (statistical summary) ලබා ගැනීම වැනි මූලික විධාන හරහා අපගේ දත්ත ගැන මුල් අවබෝධයක් ලබා ගනිමු.
+            </p>
+            <p>
+                හතරවන මොඩියුලය ඉතා වැදගත් සංකල්පයක් පැහැදිලි කරයි: අපගේ model එකට දත්ත ලබා දිය යුතු ආකාරය. අපි අපගේ DataFrame එක ස්වාධීන විචල්‍යයන් (Independent Variables - X) සහ පරායත්ත විචල්‍යය (Dependent Variable - y) ලෙස කොටස් දෙකකට වෙන් කරමු. මෙහිදී X යනු අපගේ features (Math, Science, English ලකුණු) වන අතර, y යනු අපට predict කිරීමට අවශ්‍ය target (FinalScore) වේ. ML model එකකට "X දුන් විට y යනු කුමක්ද?" යන්න ඉගැන්වීම සඳහා මෙම X → y සිතියම්ගත කිරීම (mapping) අත්‍යවශ්‍ය වේ.
+            </p>
+            <p>
+                පස්වන මොඩියුලයේදී, අපි අපගේ project එකේ "මොළය" වන Linear Regression ඇල්ගොරිතමය ගැන ඉගෙන ගනිමු. මෙය ML වල ඇති සරලම සහ බහුලවම භාවිතා වන ඇල්ගොරිතමයකි. විචල්‍යයන් දෙකක් අතර ඇති රේඛීය සම්බන්ධතාවය (linear relationship) සොයා ගැනීම මෙහි මූලික අරමුණයි. අපි පාසැලේදී ඉගෙන ගත් $y = mx + c$ සරල රේඛාවේ සමීකරණය, ML වලදී prediction එකක් කිරීමට යොදාගන්නා ආකාරය, පොල් ගෙඩියක බර (X) අනුව එහි මිල (y) තීරණය වන ආකාරය වැනි ඉතා සරල සිංහල උදාහරණ හරහා පැහැදිලි කරනු ඇත. Scikit-learn නම් ප්‍රබල ML library එක භාවිතා කර මෙම ඇල්ගොරිතමය implement කරන ආකාරය අපි මෙහිදී ඉගෙන ගනිමු.
+            </p>
+
+            <h4 class="mt-5">Module 6-8: The Action (Training, Prediction, and Analysis)</h4>
+            <p>
+                හයවන මොඩියුලයේදී, අපි අපගේ ML model එක "පුහුණු" (train) කරවමු. මෙය හරියට පොතක් දීලා ශිෂ්‍යයෙකුට විභාගයට සූදානම් වෙන්න කියනවා වගේ වැඩක්. අපි අපේ X සහ y දත්ත model එකට ලබා දුන් විට, model එක එම දත්ත අතර ඇති සම්බන්ධතාවය (m සහ c හි අගයන්) ඉගෙන ගනී. මෙම ඉගෙන ගත් අගයන් `coefficients` (බර) සහ `intercept` (අන්තඃඛණ්ඩය) ලෙස හැඳින්වේ. මෙම module එකේදී, සම්පූර්ණ dataset එකම training සඳහා භාවිතා නොකර, කොටසක් training සඳහාත්, තව කොටසක් model එකේ නිරවද්‍යතාවය පරීක්ෂා කිරීමටත් (testing) වෙන් කිරීමේ වැදගත්කම (Training vs Testing split) ගැනද අපි කතා කරමු.
+            </p>
+            <p>
+                හත්වන මොඩියුලය තමයි ප්‍රතිඵල දකින තැන. අපි train කරගත් model එකට අපේ ශිෂ්‍යයින්ගේ විෂය ලකුණු (X) ලබා දී, ඔවුන්ගේ FinalScore (y) එක predict කරන ලෙස ඉල්ලා සිටිමු. ලැබෙන predictions, අපගේ DataFrame එකේ `PredictedScore` නමින් නව තීරුවක් (column) ලෙස එකතු කර, සැබෑ ලකුණු (`FinalScore`) සමඟ සසඳා බලමු. අපේ model එක කෙතරම් දුරට නිවැරදිද යන්න පිළිබඳ මූලික අදහසක් මෙයින් අපට ලැබේ.
+            </p>
+            <p>
+                අටවන මොඩියුලයේදී, අපි අපේ මුල්ම අරමුණ ඉටු කරගනිමු: පළමු ස්ථානය දිනා ගන්නා ශිෂ්‍යයාව සොයා ගැනීම. `PredictedScore` column එකේ ඇති ඉහළම අගය සොයා ගැනීමට Pandas වල ඇති `.idxmax()` වැනි functions භාවිතා කරන ආකාරය අපි ඉගෙන ගනිමු. මෙය අපට වැඩිම ලකුණු ලබාගනු ඇතැයි model එක විශ්වාස කරන ශිෂ්‍යයාගේ ID එක සහ ලකුණු ප්‍රමාණය පෙන්වනු ඇත.
+            </p>
+            <div class="code-snippet mt-3">
+                # Finding the student with the highest predicted score
+                top_student_id = predictions_df['PredictedScore'].idxmax()
+                top_student_info = predictions_df.loc[top_student_id]
+                print(f"The model predicts Student {top_student_id} will be in 1st place!")
+            </div>
+
+            <h4 class="mt-5">Module 9-10: The Insights and Future (Visualization සහ නිගමන)</h4>
+            <p>
+                නවවන මොඩියුලය දත්ත කතන්දර කීමේ (data storytelling) කලාව ගැනයි. සංඛ්‍යා දෙස බලාගෙන සිටිනවාට වඩා, ප්‍රස්තාරයක් (chart) මගින් අපට පහසුවෙන් රටා සහ සම්බන්ධතා දැකගත හැකිය. අපි Python වල ජනප්‍රිය visualization libraries වන Matplotlib සහ Seaborn භාවිතා කරමු. සැබෑ ලකුණු සහ predict කරපු ලකුණු අතර සම්බන්ධය පෙන්වීමට `Scatter Plot` එකක්ද, එක් එක් ශිෂ්‍යයාගේ ලකුණු සංසන්දනය කිරීමට `Bar Chart` එකක්ද නිර්මාණය කරමු. මේ හරහා අපගේ model එකේ ක්‍රියාකාරීත්වය දෘශ්‍යමානව (visually) තේරුම් ගැනීමට හැකි වේ.
+            </p>
+            <p>
+                අවසාන වශයෙන්, දහවන මොඩියුලයේදී අපි අපගේ project එක දෙස ආපසු හැරී බලමු. අපේ model එක සාර්ථකද? එහි සීමාවන් මොනවාද? උදාහරණයක් ලෙස, ශිෂ්‍යයින් 10 දෙනෙකුගේ කුඩා dataset එකක් මත පමණක් train කිරීම (overfitting) වැනි ගැටළු ගැන අපි සාකච්ඡා කරමු. අවසානයේදී, මෙම project එක තවත් දියුණු කළ හැක්කේ කෙසේදැයි අපි බලමු. අනාගත ලකුණු predict කිරීම, ශිෂ්‍යයින් සමත්/අසමත් (Pass/Fail) ලෙස වර්ගීකරණය (classification) කිරීම, හෝ සියලුම ශිෂ්‍යයින් ශ්‍රේණිගත (rank) කිරීම වැනි අදහස් ගැන අපි කතා කරමු.
+            </p>
+            <p>
+                මෙම මොඩියුල 10 අවසානයේ, ඔබ Machine Learning project එකක සම්පූර්ණ ජීවන චක්‍රය (lifecycle) පිළිබඳ ප්‍රායෝගික අත්දැකීමක් ලබා ඇති අතර, තවත් සංකීර්ණ ගැටළු විසඳීමට අවශ්‍ය පදනම ඔබට ලැබී ඇත.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

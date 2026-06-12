@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: අවසාන మెరుగులు සහ භාවිතය - Laravel 11 Course</title>
+
+    <meta name="description" content="Finalize your Laravel 11 application. Learn about session flashing for user feedback, installing Laravel Breeze for authentication, and understanding the final folder structure.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module8.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item"><a href="module7.html">Module 7</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 8</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 8: අවසාන మెరుగులు සහ උසස් මාතෘකා (Final Touches)</h1>
+            <p class="fs-5 text-muted mt-2">මෙම අවසාන මොඩියුලයෙන්, අපි අපගේ යෙදුම පරිපූර්ණ කිරීමට අවශ්‍ය වැදගත් කොටස් කිහිපයක් සහ යෙදුම භාවිතා කරන ආකාරය පිළිබඳව අවධානය යොමු කරමු. 🚀</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module8Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 8.1: User Feedback - Session Flashing</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module8Accordion">
+                        <div class="accordion-body">
+                            <p>පරිශීලකයෙක් යම් ක්‍රියාවක් (උදා: රියදුරෙකු ලියාපදිංචි කිරීම) සාර්ථකව සිදු කළ විට, ඒ බව ඔහුට දැනුම් දීම ඉතා වැදගත් වේ. Laravel වලදී මෙය "Session Flashing" මගින් ඉතා පහසුවෙන් සිදු කළ හැක.</p>
+                            <p>අපි දැනටමත් `DriverController` හි `store` function එකේදී මෙය භාවිතා කළෙමු:</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>return redirect('/drivers')->with('success', 'Driver registered successfully!');</code></pre>
+                            <p>මෙම `success` පණිවිඩය ඊළඟ request එක සඳහා පමණක් session එකේ ගබඩා වේ. එය view file එකේදී පෙන්වීමට, අපගේ master layout file එක වන `layouts/app.blade.php` හි `@yield('content')` එකට ඉහළින් පහත කේතය එක් කරන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>@if (session('success'))
+    &lt;div class="alert alert-success" role="alert"&gt;
+        {{ session('success') }}
+    &lt;/div&gt;
+@endif</code></pre>
+                            <div class="alert alert-info mt-3">දැන් `->with('success', ...)` ලෙස redirect කරන ඕනෑම අවස්ථාවක මෙම කොළ පැහැති alert box එක ස්වයංක්‍රීයව දර්ශනය වනු ඇත.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 8.2: Customer Authentication (Laravel Breeze)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module8Accordion">
+                        <div class="accordion-body">
+                            <p>පාරිභෝගිකයින්ට තමන්ගේම ගිණුම් සාදා, login වී, තමන්ගේ bookings බලා ගැනීමට හැකි වන පරිදි සම්පූර්ණ authentication system එකක් සෑදීම වෙහෙසකර කාර්යයකි. නමුත් **Laravel Breeze** මගින් මෙය විධාන කිහිපයකින් සිදු කළ හැක.</p>
+                            <p>Laravel Breeze යනු සූදානම් කළ (ready-made) login, registration, password reset, සහ email verification ක්‍රියාවලියක් අපගේ project එකට එක් කරන starter kit එකකි.</p>
+                            <h5 class="mt-4">Breeze Install කරන ආකාරය:</h5>
+                             <pre class="bg-dark text-white p-3 rounded"><code># 1. Install Breeze package
+composer require laravel/breeze --dev
+
+# 2. Install Breeze with Blade templates
+php artisan breeze:install
+
+# 3. Install frontend dependencies
+npm install
+
+# 4. Compile frontend assets
+npm run dev
+
+# 5. Run database migrations
+php artisan migrate</code></pre>
+                             <div class="alert alert-success mt-3">මෙම පියවරයන් අවසානයේ, ඔබගේ යෙදුමේ `/login` සහ `/register` යන URL වලට පිවිසීමෙන් සම්පූර්ණ authentication system එක ක්‍රියාත්මක වන ආකාරය දැකගත හැක!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 8.3: අවසන් ෆෝල්ඩර් ව්‍යුහය සහ භාවිතය</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module8Accordion">
+                        <div class="accordion-body">
+                            <p>මෙම පාඨමාලාව අවසානයේ, ඔබගේ project එකේ ප්‍රධාන ෆෝල්ඩර් සහ ගොනු මෙසේ දිස්විය යුතුය:</p>
+                            
+                            <pre class="bg-light p-3 rounded border"><code>car-booking-system/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AdminController.php
+│   │   │   ├── BookingController.php
+│   │   │   ├── CustomerController.php
+│   │   │   └── DriverController.php
+│   │   └── Middleware/
+│   │       └── IsAdminMiddleware.php
+│   └── Models/
+│       ├── Booking.php
+│       ├── Customer.php
+│       └── Driver.php
+├── database/
+│   └── migrations/
+├── resources/
+│   └── views/
+│       ├── admin/
+│       ├── bookings/
+│       ├── customers/
+│       ├── drivers/
+│       └── layouts/
+│           └── app.blade.php
+└── routes/
+    └── web.php
+</code></pre>
+                            <h5 class="mt-4">යෙදුම භාවිතා කරන ආකාරය (How to Use)</h5>
+                            <ol>
+                                <li><strong>Terminal එකෙන් Project එකේ Root එකට යන්න:</strong> <code>cd car-booking-system</code></li>
+                                <li><strong>Development Server එක Start කරන්න:</strong> <code>php artisan serve</code></li>
+                                <li><strong>Admin User කෙනෙක් සාදන්න:</strong> Tinker හෝ Seeder එකක් භාවිතා කර user කෙනෙක් සාදා, ඔහුගේ `is_admin` අගය `1` ලෙස database එකේ වෙනස් කරන්න.</li>
+                                <li><strong>භාවිතා කරන්න:</strong> Web browser එකෙන් <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a> වෙත පිවිසෙන්න. රියදුරන්, පාරිභෝගිකයින් ලියාපදිංචි කරන්න. Admin ලෙස login වී `/admin/dashboard` වෙත පිවිසෙන්න.</li>
+                            </ol>
+                             <div class="alert alert-success mt-3"><strong>සුභ පැතුම්!</strong> ඔබ Laravel 11 භාවිතයෙන් සම්පූර්ණ වෙබ් යෙදුමක් සාර්ථකව නිර්මාණය කර ඇත. මෙම පාඨමාලාවෙන් ලබාගත් දැනුම තවත් සංකීර්ණ යෙදුම් නිර්මාණය කිරීමට ඔබට අඩිතාලමක් වනු ඇත.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class.d-flex justify-content-between mt-4">
+                <a href="module7.html" class="btn btn-secondary">← Previous Module: Admin Panel</a>
+                <a href="module9.html" class="btn btn-success">🎉 Course Short note</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

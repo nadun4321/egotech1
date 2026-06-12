@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 8 – උසස් GUI (විකල්ප)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .sidebar { 
+            position: sticky; 
+            top: 1rem; 
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .main-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5>📚 පාඨමාලා ඒකක</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="module1.html">ඒකකය 1 – හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module2.html">ඒකකය 2 – පරිසරය සකසා ගැනීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module3.html">ඒකකය 3 – UI නිර්මාණය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module4.html">ඒකකය 4 – Calculator ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module5.html">ඒකකය 5 – Notes App ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module6.html">ඒකකය 6 – පැකේජ් කිරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module7.html">ඒකකය 7 – අතරමැදි විශේෂාංග</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="module8.html">ඒකකය 8 – උසස් GUI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module9.html">ඒකකය 9 – බෙදාහැරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module10.html">ඒකකය 10 – අවසාන ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><hr><a class="nav-link" href="index.html">&laquo; මුල් පිටුවට යන්න</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4 main-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">ඒකකය 8 – Tkinter වලින් එහාට: උසස් GUI Frameworks (විකල්ප ඒකකය) 🚀</h1>
+            </div>
+            <p>මෙම පාඨමාලාව පුරාවටම අපි භාවිතා කළේ Python සමඟම එන, ඉගෙනීමට ඉතා පහසු <strong>Tkinter</strong> લાઇబ్రරි එකයි. ආරම්භකයින් සඳහා සහ සරල මෘදුකාංග සඳහා එය විශිෂ්ටයි. නමුත්, ඔබ වෘත්තීය මට්ටමේ, නවීන පෙනුමක් ඇති, සංකීර්ණ මෘදුකාංග නිර්මාණය කිරීමට බලාපොරොත්තු වන්නේ නම්, Python ලෝකය අපට ඊට වඩා බලවත් විකල්ප (Frameworks) ලබා දේ. මෙම ඒකකය, එවැනි විකල්ප පිළිබඳව කෙටි හැඳින්වීමක් සඳහායි.</p>
+
+            <h3>⭐ PyQt5 හඳුන්වා දීම</h3>
+            <p><strong>PyQt (පයි-කියුට්)</strong> යනු වෘත්තීය ඩෙස්ක්ටොප් මෘදුකාංග නිර්මාණකරුවන් අතර ඉතා ජනප්‍රිය framework එකකි. මෙය Qt නම් වූ, C++ වලින් ලියැවුණු ඉතා බලවත් සහ පැරණි UI framework එකක් සඳහා වන Python සම්බන්ධකයකි (binding). ලෝකයේ ප්‍රසිද්ධ මෘදුකාංග වන <strong>VLC Media Player, Google Earth, VirtualBox</strong> වැනි බොහෝ මෘදුකාංග නිර්මාණය කර ඇත්තේ Qt භාවිතා කරමිනි.</p>
+            <p>PyQt භාවිතා කිරීමේ වාසි:</p>
+            <ul>
+                <li><strong>නවීන පෙනුම:</strong> PyQt මඟින් නිර්මාණය කරන මෘදුකාංග වලට ඉතා නවීන, polished පෙනුමක් ලබා දිය හැක.</li>
+                <li><strong>විශාල විජට් එකතුව:</strong> Tkinter වලට වඩා බෙහෙවින් වැඩි, දියුණු විජට් (tables, progress bars, charts) ප්‍රමාණයක් මෙහි අඩංගු වේ.</li>
+                <li><strong>CSS සමඟ පෙනුම සැකසීම:</strong> වෙබ් අඩවි නිර්මාණයේදී භාවිතා වන CSS වලට සමාන syntax (stylesheet) එකක් භාවිතයෙන්, මෘදුකාංගයේ ඇති විජට් වල පෙනුම ඉතා පහසුවෙන් වෙනස් කළ හැක.</li>
+            </ul>
+
+            <hr>
+
+            <h3>🎨 Qt Designer සමඟ Drag-and-Drop නිර්මාණකරණය</h3>
+            <p>PyQt හි ඇති ආකර්ෂණීයම අංගයක් වන්නේ <strong>Qt Designer</strong> යි. මෙය drag-and-drop ක්‍රමයට, කේත නොලියා, මෘදුකාංගයක UI එක නිර්මාණය කළ හැකි වෙනමම මෘදුකාංගයකි.</p>
+            <p>එහි ක්‍රියාවලිය මෙසේය:</p>
+            <ol>
+                <li>ඔබ Qt Designer මෘදුකාංගය විවෘත කර, අවශ්‍ය බොත්තම්, ටෙක්ස්ට් box වැනි දෑ මවුසයෙන් ඇද දමා (drag and drop) ඔබේ UI එක නිර්මාණය කරයි.</li>
+                <li>Qt Designer මඟින් එම නිර්මාණය <code>.ui</code> නමැති ගොනුවක් ලෙස save කරයි.</li>
+                <li>ඔබේ Python කේතය තුළ, ඔබ UI එක නිර්මාණය කිරීමට කේත ලියනවා වෙනුවට, මෙම <code>.ui</code> ගොනුව load කරන ලෙසට සරල විධානයක් ලබා දේ.</li>
+            </ol>
+            <p>මෙමඟින් ලැබෙන ප්‍රධානම වාසිය නම්, <strong>මෘදුකාංගයේ පෙනුම (Design) සහ එහි ක්‍රියාකාරීත්වය (Logic) සම්පූර්ණයෙන්ම වෙන් කර තැබීමට හැකි වීමයි.</strong> මෙය විශාල ව්‍යාපෘති වලදී ඉතා වැදගත් සංකල්පයකි.</p>
+            
+            <hr>
+            
+            <h3>📊 Frameworks සැසඳීම: Tkinter vs PyQt vs Kivy</h3>
+            <p>Python සමඟ භාවිතා කළ හැකි ප්‍රධාන GUI frameworks කිහිපයක් මෙසේ සාරාංශගත කළ හැක:</p>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Framework</th>
+                            <th>වඩාත් සුදුසු වන්නේ</th>
+                            <th>වාසි (Pros)</th>
+                            <th>අවාසි (Cons)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tkinter</strong></td>
+                            <td>ආරම්භකයින්, සරල මෙවලම්, ඉක්මන් ව්‍යාපෘති</td>
+                            <td>Python සමඟම ලැබේ (built-in), ඉගෙනීමට ඉතා පහසුයි, සැහැල්ලුයි</td>
+                            <td>පෙනුම තරමක් පැරණියි, විජට්ස් සීමිතයි</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PyQt / PySide</strong></td>
+                            <td>වෘත්තීය මට්ටමේ, සංකීර්ණ ඩෙස්ක්ටොප් මෘදුකාංග</td>
+                            <td>නවීන පෙනුම, Qt Designer, විශාල විජට් එකතුව, ඉතා බලවත්</td>
+                            <td>ඉගෙනීමට තරමක් සංකීර්ණයි, බලපත්‍ර ගැටළු (PyQt), Tkinter වලට වඩා විශාලයි</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kivy</strong></td>
+                            <td>Desktop සහ Mobile (Android/iOS) යන දෙකටම මෘදුකාංග නිර්මාණයට</td>
+                            <td>එකම කේතය සියලුම platform වල ක්‍රියාත්මක වේ, multi-touch සඳහා සහාය දක්වයි</td>
+                            <td>පෙනුම සාම්ප්‍රදායික ඩෙස්ක්ටොප් මෘදුකාංග වලට වඩා වෙනස්, ප්‍රජාව (community) තරමක් කුඩායි</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item"><a class="page-link" href="module7.html">පෙර පිටුව</a></li>
+                    <li class="page-item"><a class="page-link" href="module9.html">ඊළඟ පිටුව</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

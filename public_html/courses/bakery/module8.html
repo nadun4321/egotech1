@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Reporting & Analytics | Bakery Management System Course</title>
+    <meta name="description" content="Module 8 of the Bakery Management System course. Learn to build a reporting dashboard with interactive charts using PHP, MySQL, and a JavaScript charting library like Chart.js.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, reporting dashboard, php charts, data visualization, chart.js">
+    <meta name="author" content="Ego Tech World">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .file-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 8: Reporting & Analytics</h1>
+            <p class="lead">Turn data into decisions. We'll build a dashboard to visualize sales trends and key business metrics.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>Visualizing Success</h2>
+                        <p>Our application now stores a wealth of data about sales, products, and customers. However, raw data in tables can be difficult to interpret. A reporting dashboard with charts and graphs makes it easy to understand business performance at a glance.</p>
+                        <p>In this module, we will create a dedicated analytics page. We'll write PHP scripts to process and aggregate our data, and then use a powerful JavaScript library, <strong>Chart.js</strong>, to create beautiful, interactive charts to display it.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: The Dashboard Layout</h3>
+                        <p>First, create the main page for our dashboard, `reports.php`, in the `admin/` folder. This page will contain canvas elements, which are HTML elements that Chart.js will use to draw the charts.</p>
+                        <div class="code-block">
+                            <span class="file-name">admin/reports.php</span>
+                            <pre>
+&lt;?php
+session_start();
+// ... (Authentication check) ...
+?&gt;
+&lt;h2&gt;Business Analytics Dashboard&lt;/h2&gt;
+
+&lt;!-- Canvases for our charts --&gt;
+&lt;div style="width: 75%; margin: auto;"&gt;
+    &lt;h3&gt;Sales Over Time&lt;/h3&gt;
+    &lt;canvas id="salesChart"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+
+&lt;div style="width: 50%; margin: 50px auto;"&gt;
+    &lt;h3&gt;Best-Selling Products&lt;/h3&gt;
+    &lt;canvas id="topProductsChart"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+
+&lt;!-- Include Chart.js library --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;
+&lt;!-- Include jQuery for AJAX --&gt;
+&lt;script src="https://code.jquery.com/jquery-3.6.0.min.js"&gt;&lt;/script&gt;
+&lt;!-- Custom script to create the charts --&gt;
+&lt;script src="../assets/js/reports.js"&gt;&lt;/script&gt;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: Creating the Backend Data Endpoints</h3>
+                        <p>Our JavaScript needs a source for its data. We'll create a PHP file that queries the database and outputs the data in JSON format, which is perfect for JavaScript to understand. Create `get_sales_data.php` in a new `api/` folder.</p>
+                        <div class="code-block">
+                            <span class="file-name">api/get_sales_data.php</span>
+                            <pre>
+&lt;?php
+header('Content-Type: application/json');
+require_once '../includes/db.php';
+
+// Example: Get total sales per day
+$sql = "SELECT DATE(order_date) as date, SUM(total_amount) as total 
+        FROM orders 
+        WHERE status = 'completed'
+        GROUP BY DATE(order_date) 
+        ORDER BY date ASC";
+
+$result = $conn->query($sql);
+
+$data = ['labels' => [], 'values' => []];
+while ($row = $result->fetch_assoc()) {
+    $data['labels'][] = $row['date'];
+    $data['values'][] = (float)$row['total'];
+}
+
+echo json_encode($data);
+?&gt;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 3: Rendering Charts with Chart.js</h3>
+                        <p>Finally, we write the JavaScript to fetch data from our API and render the charts. This code will make an AJAX call to our PHP script, and once it receives the JSON data, it will initialize the charts. Create `reports.js` in the `assets/js/` folder.</p>
+                        <div class="code-block">
+                            <span class="file-name">assets/js/reports.js</span>
+                            <pre>
+$(document).ready(function() {
+    // AJAX call to get sales data
+    $.ajax({
+        url: '../api/get_sales_data.php',
+        method: 'GET',
+        success: function(data) {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            const salesChart = new Chart(ctx, {
+                type: 'line', // Line chart for trends
+                data: {
+                    labels: data.labels, // Dates from our API
+                    datasets: [{
+                        label: 'Total Sales ($)',
+                        data: data.values, // Sales totals from our API
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    });
+
+    // You would create a similar AJAX call and Chart instance for top products
+    // using a different API endpoint (e.g., get_top_products.php).
+});
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="module7.html" class="btn btn-outline-secondary">&laquo; Back to Module 7</a>
+                        <a href="module9.html" class="btn btn-primary">Go to Module 9 &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

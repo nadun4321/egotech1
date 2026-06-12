@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>සිංහලෙන් AI සහ Python පාඩම් | EgoTECH</title>
+
+  <meta name="description" content="කෘත්‍රිම බුද්ධිය (AI), මැෂින් ලර්නින්, Python, NumPy, සහ Pandas සිංහලෙන් ඉගෙන ගන්න. EgoTECH වෙතින් ශ්‍රී ලංකාවේ සිසුන් සහ මෘදුකාංග සංවර්ධකයින් සඳහා නොමිලේ පාඩම් මාලා." />
+  <meta name="keywords" content="සිංහලෙන් AI, මැෂින් ලර්නින් සිංහල, පයිතන් සිංහල, NumPy පාඩම්, Pandas පාඩම්, EgoTECH, ශ්‍රී ලංකා, IT අධ්‍යාපනය, programming පාඩම් සිංහල" />
+  <meta name="author" content="EgoTECH" />
+  <meta property="og:title" content="සිංහලෙන් AI සහ Python පාඩම් | EgoTECH" />
+  <meta property="og:description" content="කෘත්‍රිම බුද්ධිය සහ Python පිළිබඳ මූලික කරුණු සිංහලෙන් ඉගැන්වීම සඳහා සැකසූ නොමිලේ පාඩම් මාලාවක්." />
+  <meta property="og:image" content="https://www.egotechworld.com/images/card1.jpg" />
+  <meta property="og:url" content="https://www.egotechworld.com/sinhala/ai/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#0d6efd;
+      --muted:#6c757d;
+      --card-radius:14px;
+    }
+    html,body{height:100%}
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background: #f6f8fb;
+      padding-top: 78px; /* allow for fixed navbar */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAV */
+    .site-nav {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+      border-bottom: 1px solid rgba(13,110,253,0.03);
+    }
+    .navbar-brand{
+      font-weight:700;
+      color:var(--primary);
+      letter-spacing:0.2px;
+    }
+    .nav-link{ color:#495057; font-weight:500; transition:color .15s ease; }
+    .nav-link:hover{ color:var(--primary); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg,#0d6efd,#6610f2 70%);
+      color:white;
+      border-radius: 16px;
+      padding: 44px 28px;
+      box-shadow: 0 12px 40px rgba(13,110,253,0.12);
+      margin-bottom: 28px;
+    }
+    .hero h1{ font-weight:800; font-size:1.9rem; margin-bottom:8px; }
+    .hero p{ opacity:0.95; margin-bottom:18px; }
+
+    /* search */
+    .search-box .form-control {
+      border-radius: 12px 0 0 12px;
+      border-right: none;
+    }
+    .search-box .btn {
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* course cards */
+    .course-grid { gap:18px; }
+    .course-card {
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+      border: 1px solid rgba(16,24,40,0.04);
+      background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+      position: relative;
+      padding:18px;
+      min-height:110px;
+    }
+    /* hover effect when the anchor is hovered */
+    .course-link:hover .course-card { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(16,24,40,0.08); }
+    .course-card .title { font-weight:700; font-size:1.05rem; }
+    .course-card .desc { color:var(--muted); font-size:0.92rem; margin-top:6px; }
+    .course-card .icon {
+      width:64px; height:64px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, rgba(13,110,253,0.09), rgba(102,16,242,0.04));
+      color:var(--primary); font-size:1.5rem; margin-right:12px;
+      flex-shrink:0;
+    }
+    .course-card .meta { position:absolute; right:14px; top:14px; color:var(--muted); font-size:12px; }
+
+    /* anchor wrapping the whole card */
+    .course-link { display:block; color:inherit; text-decoration:none; }
+    .course-link:focus { outline: 2px solid rgba(13,110,253,0.18); border-radius:12px; }
+
+    /* footer */
+    footer { margin-top:34px; padding:20px 0; color:#6b7280; background:transparent; }
+
+    /* popup (glass) */
+    #popupBox {
+      display:none;
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      width:320px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(2,6,23,0.14);
+      z-index:1100;
+      padding:16px;
+      text-align:center;
+    }
+    #popupBox h3{ margin:6px 0; font-size:16px; font-weight:700; }
+    #popupBox p{ color:var(--muted); font-size:13px; margin-bottom:12px; }
+    #popupBox .close-btn { position:absolute; top:8px; right:10px; cursor:pointer; color:#444; font-weight:700; }
+
+    /* responsive tweaks */
+    @media (min-width: 992px){
+      .hero h1{ font-size:2.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg site-nav fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="bi bi-list fs-3"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-outline-primary" href="https://www.egotechworld.com/login.php">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero mt-3">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1>සිංහලෙන් කෘත්‍රිම බුද්ධිය සහ Python පාඩම්</h1>
+        <p class="lead">කෘත්‍රිම බුද්ධිය, මැෂින් ලර්නින් සහ Python ක්‍රමලේඛනයේ මූලික කරුණු ඉගෙන ගැනීමට ඔබට උපකාර කිරීම සඳහා සකස් කරන ලද අපගේ පාඩම් එකතුවට පිවිසෙන්න Call 0778543475.</p>
+        <div class="mt-3">
+          <a href="introduction.html" class="btn btn-light btn-lg me-2">ආරම්භ කරන්න</a>
+          <a href="#courses" class="btn btn-outline-light btn-lg">සියලු පාඩම් බලන්න</a>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <img src="https://www.egotechworld.com/images/card1.jpg" alt="EgoTECH AI" style="max-width:170px;border-radius:12px;box-shadow:0 8px 30px rgba(13,110,253,0.12)">
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-lg-8">
+      <div class="input-group search-box">
+        <input id="courseSearch" type="search" class="form-control" placeholder="පාඩම් සෙවීම — උදා: Python, NumPy, ML..." aria-label="Search courses">
+        <button id="clearSearch" class="btn btn-outline-secondary" type="button" title="Clear search"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+      <small class="text-muted">Found <span id="foundCount">9</span> courses</small>
+    </div>
+  </div>
+
+  <!-- COURSES GRID -->
+  <main id="courses" class="mb-4">
+    <div class="row course-grid row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
+
+      <!-- 1 -->
+      <div class="col">
+        <a class="course-link" href="introduction.html" aria-label="Open කෘත්‍රිම බුද්ධිය හැඳින්වීම">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-cpu"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">Intro</div>
+              <div class="title">කෘත්‍රිම බුද්ධිය හැඳින්වීම</div>
+              <div class="desc">AI හි මූලික සංකල්ප සමඟ ආරම්භ කරන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2 -->
+      <div class="col">
+        <a class="course-link" href="python.html" aria-label="Open Python ක්‍රමලේඛන මූලධර්ම">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-code-slash"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">Python</div>
+              <div class="title">Python ක්‍රමලේඛන මූලධර්ම</div>
+              <div class="desc">AI සඳහා භාවිතා වන Python භාෂාවේ මූලික සංකල්ප ඉගෙන ගන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 3 -->
+      <div class="col">
+        <a class="course-link" href="numpy.html" aria-label="Open NumPy හැඳින්වීම">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-graph-up"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">NumPy</div>
+              <div class="title">NumPy හැඳින්වීම</div>
+              <div class="desc">Python හි සංඛ්‍යාත්මක ගණනය කිරීම් සඳහා ඇති බලවත් library එක ගවේෂණය කරන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4 -->
+      <div class="col">
+        <a class="course-link" href="pandas.html" aria-label="Open Pandas සමඟ දත්ත හැසිරවීම">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-table"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">Pandas</div>
+              <div class="title">Pandas සමඟ දත්ත හැසිරවීම</div>
+              <div class="desc">Pandas භාවිතයෙන් දත්ත කාර්යක්ෂමව හැසිරවීමට සහ විශ්ලේෂණය කිරීමට ඉගෙන ගන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 5 -->
+      <div class="col">
+        <a class="course-link" href="mlone.html" aria-label="Open මැෂින් ලර්නින් මූලික කරුණු - 1 කොටස">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-play-btn"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">ML - 1</div>
+              <div class="title">මැෂින් ලර්නින් මූලික කරුණු - 1 කොටස</div>
+              <div class="desc">මැෂින් ලර්නින් ලෝකයට ඔබේ පළමු පියවර.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 6 -->
+      <div class="col">
+        <a class="course-link" href="mltwo.html" aria-label="Open මැෂින් ලර්නින් මූලික කරුණු - 2 කොටස">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-folder2-open"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">ML - 2</div>
+              <div class="title">මැෂින් ලර්නින් මූලික කරුණු - 2 කොටස</div>
+              <div class="desc">තවත් මූලික ML සංකල්ප සමඟ ඔබේ ගමන ඉදිරියට ගෙන යන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 7 -->
+      <div class="col">
+        <a class="course-link" href="mlthree.html" aria-label="Open මැෂින් ලර්නින් මූලික කරුණු - 3 කොටස">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-journal-text"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">ML - 3</div>
+              <div class="title">මැෂින් ලර්නින් මූලික කරුණු - 3 කොටස</div>
+              <div class="desc">මැෂින් ලර්නින් ආකෘති පිළිබඳව ගැඹුරින් හදාරමු.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 8 -->
+      <div class="col">
+        <a class="course-link" href="mlfour.html" aria-label="Open මැෂින් ලර්නින් මූලික කරුණු - 4 කොටස">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-rocket"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">ML - 4</div>
+              <div class="title">මැෂින් ලර්නින් මූලික කරුණු - 4 කොටස</div>
+              <div class="desc">ඔබේ ML ඉගෙනුම් මාවතේ උසස් මාතෘකා සහ ඊළඟ පියවර.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 9 -->
+      <div class="col">
+        <a class="course-link" href="static.html" aria-label="Open ස්ථිතික අන්තර්ගතය (Static Content)">
+          <div class="d-flex course-card">
+            <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="flex-fill position-relative">
+              <div class="meta">Static</div>
+              <div class="title">ස්ථිතික අන්තර්ගතය (Static Content)</div>
+              <div class="desc">වෙබ් ව්‍යාපෘති වලදී ස්ථිතික ගොනු වල කාර්යභාරය ගැන ඉගෙන ගන්න.</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <p class="mb-1">© 2025 EgoTECH. සියලුම හිමිකම් ඇවිරිණි.</p>
+    <a href="https://www.egotechworld.com/privacy.php" class="text-decoration-none me-3">Privacy Policy</a>
+    <a href="https://www.egotechworld.com/terms.php" class="text-decoration-none me-3">Terms of Service</a>
+    <a href="https://www.egotechworld.com/about.php" class="text-decoration-none">Contact Us</a>
+  </footer>
+
+</div> <!-- /container -->
+
+<!-- POPUP -->
+<div id="popupBox" role="dialog" aria-label="Visit EgoTECH World">
+  <span class="close-btn" onclick="closePopup()" aria-hidden="true">&times;</span>
+  <h3>Visit EgoTECH World 🌐</h3>
+  <p>Discover courses, tools, and articles at</p>
+  <a href="https://egotechworld.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Go to egotechworld.com</a>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Popup
+  function closePopup(){ document.getElementById('popupBox').style.display='none'; }
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('popupBox').style.display='block'; }, 6000);
+  });
+
+  // Simple client-side course search/filter
+  const searchInput = document.getElementById('courseSearch');
+  const clearBtn = document.getElementById('clearSearch');
+  const foundCount = document.getElementById('foundCount');
+  const cards = Array.from(document.querySelectorAll('.course-card'));
+
+  function filterCourses(){
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card=>{
+      const text = card.innerText.toLowerCase();
+      const col = card.closest('.col');
+      if (!q || text.includes(q)){
+        col.style.display = '';
+        visible++;
+      } else {
+        col.style.display = 'none';
+      }
+    });
+    foundCount.textContent = visible;
+  }
+
+  searchInput.addEventListener('input', filterCourses);
+  clearBtn.addEventListener('click', ()=>{
+    searchInput.value='';
+    filterCourses();
+    searchInput.focus();
+  });
+
+  // initialize count
+  foundCount.textContent = cards.length;
+</script>
+</body>
+</html>

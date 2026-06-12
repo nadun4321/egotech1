@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>බුද්ධි පරීක්ෂණය: ස්ලයිඩින් ප්‍රහේලිකාව</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-content {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .quiz-container {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        #timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        #puzzle-wrapper {
+            position: relative;
+            margin: 1.5rem auto;
+        }
+        #puzzle-container {
+            position: relative;
+            width: 324px;
+            height: 324px;
+            border: 2px solid #adb5bd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .puzzle-tile {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #0d6efd;
+            border: 1px solid #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: top 0.25s ease-in-out, left 0.25s ease-in-out;
+        }
+        .puzzle-tile:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        .empty-tile {
+           visibility: hidden;
+        }
+        #success-message {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(25, 135, 84, 0.9);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            z-index: 10;
+        }
+
+        /* --- Styles for Share Popups --- */
+        .modal-header .bi {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        .modal-body p {
+            font-size: 1.1rem;
+        }
+        .btn-share {
+            font-weight: bold;
+            color: white !important;
+            border: none;
+            padding: 0.75rem 1.5rem;
+        }
+        
+        .modal-header-facebook { background-color: #1877F2; color: white; }
+        .btn-facebook { background-color: #1877F2; }
+
+        .modal-header-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: white; }
+        .btn-instagram { background-color: #E4405F; }
+
+        .modal-header-linkedin { background-color: #0A66C2; color: white; }
+        .btn-linkedin { background-color: #0A66C2; }
+
+        .modal-header-reddit { background-color: #FF4500; color: white; }
+        .btn-reddit { background-color: #FF4500; }
+        
+        .modal-header-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp { background-color: #25D366; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">පිළිබඳව</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">ඇතුල් වන්න</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-12">
+                <div class="quiz-container">
+                    <h1>බුද්ධි පරීක්ෂණය</h1>
+                    <p class="lead text-muted">හැකි ඉක්මනින් ප්‍රහේලිකාව විසඳන්න.</p>
+
+                    <div id="timer-container" class="my-4">
+                        ගතවූ කාලය
+                        <div id="timer">00:00</div>
+                    </div>
+                    
+                    <div id="puzzle-wrapper">
+                        <div id="puzzle-container" class="mx-auto"></div>
+                        <div id="success-message">
+                            <p>ඉතා විශිෂ්ටයි!</p>
+                            <small>වෙනත් පිටුවකට යොමු වෙමින් පවතී...</small>
+                        </div>
+                    </div>
+                    
+                    <button id="startButton" class="btn btn-primary btn-lg mt-3">පරීක්ෂණය ආරම්භ කරන්න</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="facebookModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-facebook">
+        <h5 class="modal-title"><i class="bi bi-facebook"></i> ෆේස්බුක් හි බෙදාගන්න</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>ඔබේ මිතුරන්ට ඔවුන්ගේ මීළඟ රැකියා අවස්ථාව සොයා ගැනීමට උදව් කරන්න!</p>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.egotechworld.com%2Fapply-job.html" target="_blank" class="btn btn-share btn-facebook">
+          <i class="bi bi-share-fill"></i> දැන් බෙදාගන්න
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="instagramModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-instagram">
+        <h5 class="modal-title"><i class="bi bi-instagram"></i> ඉන්ස්ටග්‍රෑම් හි බෙදාගන්න</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>ඉන්ස්ටග්‍රෑම් සෘජුවම බෙදාගැනීමට ඉඩ නොදේ. කරුණාකර සබැඳිය පිටපත් කර ඔබගේ ස්ටෝරියෙහි හෝ බයෝ හි අලවන්න!</p>
+        <button id="copyLinkBtn" class="btn btn-share btn-instagram">
+          <i class="bi bi-clipboard-check-fill"></i> සබැඳිය පිටපත් කරන්න
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="linkedinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-linkedin">
+        <h5 class="modal-title"><i class="bi bi-linkedin"></i> ලින්ක්ඩ්ඉන් හි බෙදාගන්න</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>මෙම රැකියාව ඔබේ වෘත්තීය ජාලය සමඟ බෙදාගන්න.</p>
+        <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.egotechworld.com%2Fapply-job.html" target="_blank" class="btn btn-share btn-linkedin">
+          <i class="bi bi-share-fill"></i> ලින්ක්ඩ්ඉන් හි බෙදාගන්න
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="redditModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-reddit">
+        <h5 class="modal-title"><i class="bi bi-reddit"></i> රෙඩිට් හි බෙදාගන්න</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>මෙම අවස්ථාව රෙඩිට් හි අදාළ ප්‍රජාවක් සමඟ බෙදාගන්න.</p>
+        <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.egotechworld.com%2Fapply-job.html&title=Check%20out%20this%20job%20opportunity!" target="_blank" class="btn btn-share btn-reddit">
+          <i class="bi bi-share-fill"></i> රෙඩිට් හි පළ කරන්න
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="whatsappModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header modal-header-whatsapp">
+        <h5 class="modal-title"><i class="bi bi-whatsapp"></i> වට්ස්ඇප් හි බෙදාගන්න</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>මෙම රැකියා සබැඳිය කෙලින්ම වට්ස්ඇප් හි මිතුරෙකුට හෝ කණ්ඩායමකට යවන්න.</p>
+        <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20job%20opportunity!%20https%3A%2F%2Fwww.egotechworld.com%2Fapply-job.html" target="_blank" class="btn btn-share btn-whatsapp">
+          <i class="bi bi-send-fill"></i> පණිවිඩය යවන්න
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const REDIRECT_URL = 'https://egotechworld.com/jobs.php';
+        const gridSize = 4;
+        const TILE_SIZE = 81;
+        const POPUP_INTERVAL = 25000; // 25 seconds
+
+        const timerEl = document.getElementById('timer');
+        const puzzleContainer = document.getElementById('puzzle-container');
+        const startButton = document.getElementById('startButton');
+        const successMessage = document.getElementById('success-message');
+
+        let timerInterval = null;
+        let timeElapsed = 0;
+        let tiles = [];
+
+        function startTimer() {
+            timeElapsed = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeElapsed++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeElapsed / 60);
+            const seconds = timeElapsed % 60;
+            timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function createTileElements() {
+            puzzleContainer.innerHTML = '';
+            for (let i = 1; i < gridSize * gridSize; i++) {
+                const tile = document.createElement('div');
+                tile.classList.add('puzzle-tile');
+                tile.textContent = i;
+                tile.dataset.value = i;
+                tile.addEventListener('click', () => handleTileClick(i));
+                puzzleContainer.appendChild(tile);
+            }
+            const emptyTile = document.createElement('div');
+            emptyTile.classList.add('puzzle-tile', 'empty-tile');
+            emptyTile.dataset.value = 'empty';
+            puzzleContainer.appendChild(emptyTile);
+        }
+
+        function positionTiles() {
+            for (let i = 0; i < tiles.length; i++) {
+                const tileValue = tiles[i];
+                const tileElement = tileValue === null 
+                    ? document.querySelector('.empty-tile') 
+                    : document.querySelector(`.puzzle-tile[data-value='${tileValue}']`);
+                
+                const row = Math.floor(i / gridSize);
+                const col = i % gridSize;
+                
+                tileElement.style.top = `${row * TILE_SIZE}px`;
+                tileElement.style.left = `${col * TILE_SIZE}px`;
+            }
+        }
+
+        function handleTileClick(tileValue) {
+            if (!timerInterval) return; 
+            const clickedIndex = tiles.indexOf(tileValue);
+            const emptyIndex = tiles.indexOf(null);
+            const { row: clickedRow, col: clickedCol } = getRowCol(clickedIndex);
+            const { row: emptyRow, col: emptyCol } = getRowCol(emptyIndex);
+
+            if (Math.abs(clickedRow - emptyRow) + Math.abs(clickedCol - emptyCol) === 1) {
+                swapTiles(clickedIndex, emptyIndex);
+                positionTiles();
+                if (checkWin()) {
+                    handleWin();
+                }
+            }
+        }
+        
+        function swapTiles(index1, index2) {
+            [tiles[index1], tiles[index2]] = [tiles[index2], tiles[index1]];
+        }
+        
+        function getRowCol(index) {
+            return { row: Math.floor(index / gridSize), col: index % gridSize };
+        }
+
+        function checkWin() {
+            for (let i = 0; i < tiles.length - 1; i++) {
+                if (tiles[i] !== i + 1) return false;
+            }
+            return tiles[tiles.length - 1] === null;
+        }
+
+        function handleWin() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            successMessage.style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = REDIRECT_URL;
+            }, 2500);
+        }
+
+        function initializeTest() {
+            startButton.disabled = true;
+            startButton.textContent = 'සුභ පැතුම්!';
+            successMessage.style.display = 'none';
+            createTileElements();
+            tiles = Array.from({ length: gridSize * gridSize - 1 }, (_, i) => i + 1);
+            tiles.push(null);
+            
+            const scrambleMoves = 300;
+            for (let i = 0; i < scrambleMoves; i++) {
+                const emptyIndex = tiles.indexOf(null);
+                const neighbors = [];
+                const { row, col } = getRowCol(emptyIndex);
+                if (row > 0) neighbors.push(emptyIndex - gridSize);
+                if (row < gridSize - 1) neighbors.push(emptyIndex + gridSize);
+                if (col > 0) neighbors.push(emptyIndex - 1);
+                if (col < gridSize - 1) neighbors.push(emptyIndex + 1);
+                const randNeighborIndex = neighbors[Math.floor(Math.random() * neighbors.length)];
+                swapTiles(emptyIndex, randNeighborIndex);
+            }
+            positionTiles();
+            startTimer();
+            triggerShareModals();
+        }
+
+        function triggerShareModals() {
+            const modalElements = [
+                document.getElementById('facebookModal'),
+                document.getElementById('instagramModal'),
+                document.getElementById('linkedinModal'),
+                document.getElementById('redditModal'),
+                document.getElementById('whatsappModal')
+            ];
+            
+            const modals = modalElements.map(el => ({
+                instance: new bootstrap.Modal(el),
+                element: el
+            }));
+            
+            let currentIndex = 0;
+
+            function showNextModal() {
+                if (!timerInterval || currentIndex >= modals.length) {
+                    return;
+                }
+
+                const currentModal = modals[currentIndex];
+
+                currentModal.element.addEventListener('hidden.bs.modal', () => {
+                    if (timerInterval) {
+                        setTimeout(showNextModal, POPUP_INTERVAL);
+                    }
+                }, { once: true });
+
+                currentModal.instance.show();
+                currentIndex++;
+            }
+
+            setTimeout(showNextModal, POPUP_INTERVAL);
+        }
+        
+        document.getElementById('copyLinkBtn').addEventListener('click', function() {
+            const link = 'https://www.egotechworld.com/apply-job.html';
+            navigator.clipboard.writeText(link).then(() => {
+                this.innerHTML = '<i class="bi bi-check-circle-fill"></i> පිටපත් කරන ලදී!';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="bi bi-clipboard-check-fill"></i> සබැඳිය පිටපත් කරන්න';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        });
+
+        startButton.addEventListener('click', initializeTest);
+    });
+</script>
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="fw-bold mb-4 text-center">EgoTECH World Sitemap</h1>
+
+            <h2 class="fw-bold mt-4 mb-3 border-bottom pb-2">Main Site & User Pages</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Core Pages</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/index.php" class="list-group-item list-group-item-action">Home</a>
+                        <a href="https://www.egotechworld.com/about.php" class="list-group-item list-group-item-action">About Us</a>
+                        <a href="https://www.egotechworld.com/services.php" class="list-group-item list-group-item-action">Services</a>
+                        <a href="https://www.egotechworld.com/products.php" class="list-group-item list-group-item-action">Products</a>
+                        <a href="https://www.egotechworld.com/courses.php" class="list-group-item list-group-item-action">Courses</a>
+                        <a href="https://www.egotechworld.com/articles.php" class="list-group-item list-group-item-action">Articles</a>
+                        <a href="https://www.egotechworld.com/projects.php" class="list-group-item list-group-item-action">Projects</a>
+                        <a href="https://www.egotechworld.com/developer.php" class="list-group-item list-group-item-action">Developer</a>
+                        <a href="https://www.egotechworld.com/earn.php" class="list-group-item list-group-item-action">Earn with Us</a>
+                         <a href="https://www.egotechworld.com/sitemap.php" class="list-group-item list-group-item-action">Sitemap</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">User Account</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/login.php" class="list-group-item list-group-item-action">Login</a>
+                        <a href="https://www.egotechworld.com/register.php" class="list-group-item list-group-item-action">Register</a>
+                        <a href="https://www.egotechworld.com/dashboard.php" class="list-group-item list-group-item-action">Dashboard</a>
+                        <a href="https://www.egotechworld.com/logout.php" class="list-group-item list-group-item-action">Logout</a>
+                        <a href="https://www.egotechworld.com/users/sidebar/overview.php" class="list-group-item list-group-item-action">User Overview</a>
+                        <a href="https://www.egotechworld.com/users/sidebar/profile.php" class="list-group-item list-group-item-action">User Profile</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Jobs & Careers</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/jobs.php" class="list-group-item list-group-item-action">Find Jobs</a>
+                        <a href="https://www.egotechworld.com/postjob.php" class="list-group-item list-group-item-action">Post a Job</a>
+                        <a href="https://www.egotechworld.com/viewjobs.php" class="list-group-item list-group-item-action">View Jobs</a>
+                        <a href="https://www.egotechworld.com/view_applicants.php" class="list-group-item list-group-item-action">View Applicants</a>
+                        <a href="https://www.egotechworld.com/career-resources.php" class="list-group-item list-group-item-action">Career Resources</a>
+                        <a href="https://www.egotechworld.com/resume-builder.php" class="list-group-item list-group-item-action">Resume Builder</a>
+                    </div>
+                </div>
+                 <div class="col-md-4 mt-3">
+                    <h3 class="h5 fw-bold">Legal</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/privacy.php" class="list-group-item list-group-item-action">Privacy Policy</a>
+                        <a href="https://www.egotechworld.com/terms.php" class="list-group-item list-group-item-action">Terms of Service</a>
+                        <a href="https://www.egotechworld.com/cookies-policy.php" class="list-group-item list-group-item-action">Cookies Policy</a>
+                        <a href="https://www.egotechworld.com/returns.php" class="list-group-item list-group-item-action">Returns Policy</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">Articles</h2>
+            <div class="list-group">
+                <a href="https://www.egotechworld.com/articles/articles.html" class="list-group-item list-group-item-action">All Articles</a>
+                <a href="https://www.egotechworld.com/articles/ai-apps-no-coding-2025.html" class="list-group-item list-group-item-action">How to Create AI Apps Without Coding (2025)</a>
+                <a href="https://www.egotechworld.com/articles/best-ai-tools-social-media-2025.html" class="list-group-item list-group-item-action">Best AI Tools for Social Media (2025)</a>
+                <a href="https://www.egotechworld.com/articles/HowtoBuildaWebsitewithAIin2025.html" class="list-group-item list-group-item-action">How to Build a Website with AI (2025)</a>
+                <a href="https://www.egotechworld.com/articles/HowtoEarnMoneyUsingChatGPTin2025.html" class="list-group-item list-group-item-action">How to Earn Money Using ChatGPT (2025)</a>
+                <a href="https://www.egotechworld.com/articles/Future-of-Coding-Will-Developers-Be-Replaced-by-AI.html" class="list-group-item list-group-item-action">Future of Coding: Will Developers Be Replaced by AI?</a>
+                <a href="https://www.egotechworld.com/articles/Create-SEO-Content-with-AI-2025.html" class="list-group-item list-group-item-action">How to Create SEO Content with AI (2025)</a>
+            </div>
+
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">AI & Developer Tools</h2>
+            <div class="row">
+                <div class="col-md-4">
+                     <h3 class="h5 fw-bold">Content & SEO</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/aitools/index.html" class="list-group-item list-group-item-action">All AI Tools</a>
+                        <a href="https://www.egotechworld.com/aitools/resume_generator/index.php" class="list-group-item list-group-item-action">AI Resume Generator</a>
+                        <a href="https://www.egotechworld.com/aitools/meta-tag-generator.html" class="list-group-item list-group-item-action">Meta Tag Generator</a>
+                        <a href="https://www.egotechworld.com/aitools/article-rewriter.html" class="list-group-item list-group-item-action">Article Rewriter</a>
+                        <a href="https://www.egotechworld.com/aitools/headline-generator.html" class="list-group-item list-group-item-action">Headline Generator</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <h3 class="h5 fw-bold">Utilities</h3>
+                     <div class="list-group">
+                        <a href="https://www.egotechworld.com/aitools/qr-code-generator.html" class="list-group-item list-group-item-action">QR Code Generator</a>
+                        <a href="https://www.egotechworld.com/aitools/password-generator.html" class="list-group-item list-group-item-action">Password Generator</a>
+                        <a href="https://www.egotechworld.com/aitools/image-resizer.html" class="list-group-item list-group-item-action">Image Resizer</a>
+                        <a href="https://www.egotechworld.com/aitools/image-compressor.html" class="list-group-item list-group-item-action">Image Compressor</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <h3 class="h5 fw-bold">Calculators</h3>
+                     <div class="list-group">
+                        <a href="https://www.egotechworld.com/aitools/loan-emi-calculator.html" class="list-group-item list-group-item-action">Loan EMI Calculator</a>
+                        <a href="https://www.egotechworld.com/aitools/gst-calculator.html" class="list-group-item list-group-item-action">GST Calculator</a>
+                        <a href="https://www.egotechworld.com/aitools/roi-calculator.html" class="list-group-item list-group-item-action">ROI Calculator</a>
+                        <a href="https://www.egotechworld.com/aitools/bmi-calculator.html" class="list-group-item list-group-item-action">BMI Calculator</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">Products & Systems</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="h5 fw-bold">Management Systems</h3>
+                    <div class="list-group">
+                         <a href="https://www.egotechworld.com/products/hotel_management_system.html" class="list-group-item list-group-item-action">Hotel Management System</a>
+                         <a href="https://www.egotechworld.com/products/hospital_management_system.html" class="list-group-item list-group-item-action">Hospital Management System</a>
+                         <a href="https://www.egotechworld.com/products/school_management_system.html" class="list-group-item list-group-item-action">School Management System</a>
+                         <a href="https://www.egotechworld.com/products/pharmacy_management_system.html" class="list-group-item list-group-item-action">Pharmacy Management System</a>
+                         <a href="https://www.egotechworld.com/products/supermarket_management_system.html" class="list-group-item list-group-item-action">Supermarket Management System</a>
+                         <a href="https://www.egotechworld.com/products/erp_system.html" class="list-group-item list-group-item-action">ERP System</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 fw-bold">Specific Applications</h3>
+                     <div class="list-group">
+                        <a href="https://www.egotechworld.com/products/classmanagement/index.php" class="list-group-item list-group-item-action">Class Management System</a>
+                        <a href="https://www.egotechworld.com/products/pos/index.php" class="list-group-item list-group-item-action">Point of Sale (POS) System</a>
+                        <a href="https://www.egotechworld.com/products/bakery/index.php" class="list-group-item list-group-item-action">Bakery Management System</a>
+                        <a href="https://www.egotechworld.com/products/student/index.php" class="list-group-item list-group-item-action">Student Information System</a>
+                        <a href="https://www.egotechworld.com/products/pizza_ordering_system.php" class="list-group-item list-group-item-action">Pizza Ordering System</a>
+                     </div>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">Courses (English)</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">AI & Data Science</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/courses/aicourse/index.html" class="list-group-item list-group-item-action">Introduction to AI</a>
+                        <a href="https://www.egotechworld.com/courses/simple/simpleai.html" class="list-group-item list-group-item-action">Simple AI Projects</a>
+                        <a href="https://www.egotechworld.com/courses/simple/ml.html" class="list-group-item list-group-item-action">Machine Learning Basics</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Web Development</h3>
+                     <div class="list-group">
+                        <a href="https://www.egotechworld.com/courses/laravel/index.html" class="list-group-item list-group-item-action">Laravel Course</a>
+                        <a href="https://www.egotechworld.com/courses/java-springboot/index.html" class="list-group-item list-group-item-action">Java SpringBoot Course</a>
+                         <a href="https://www.egotechworld.com/courses/simple/flaskSQLite.html" class="list-group-item list-group-item-action">Flask with SQLite</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Core Programming</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/courses/java/index.html" class="list-group-item list-group-item-action">Java Programming</a>
+                        <a href="https://www.egotechworld.com/courses/programming/index.html" class="list-group-item list-group-item-action">Programming Fundamentals</a>
+                        <a href="https://www.egotechworld.com/courses/simple/python.html" class="list-group-item list-group-item-action">Python Basics</a>
+                        <a href="https://www.egotechworld.com/courses/git/index.html" class="list-group-item list-group-item-action">Git & Version Control</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">Courses & Tutorials (Sinhala)</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Programming & Frameworks</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/sinhala/python/index.html" class="list-group-item list-group-item-action">Python Course</a>
+                        <a href="https://www.egotechworld.com/sinhala/django/index.html" class="list-group-item list-group-item-action">Django Course</a>
+                        <a href="https://www.egotechworld.com/sinhala/laravel/index.html" class="list-group-item list-group-item-action">Laravel Course</a>
+                        <a href="https://www.egotechworld.com/sinhala/java-springboot/index.html" class="list-group-item list-group-item-action">Java SpringBoot Course</a>
+                        <a href="https://www.egotechworld.com/sinhala/react/index.html" class="list-group-item list-group-item-action">React JS Course</a>
+                         <a href="https://www.egotechworld.com/sinhala/nextjs/index.html" class="list-group-item list-group-item-action">Next.js Course</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <h3 class="h5 fw-bold">AI & Data</h3>
+                     <div class="list-group">
+                        <a href="https://www.egotechworld.com/sinhala/ai/index.html" class="list-group-item list-group-item-action">AI & Machine Learning</a>
+                        <a href="https://www.egotechworld.com/sinhala/data/index.html" class="list-group-item list-group-item-action">Data Science Course</a>
+                         <a href="https://www.egotechworld.com/sinhala/markspredict/index.html" class="list-group-item list-group-item-action">Project: Marks Prediction</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <h3 class="h5 fw-bold">Specialized Topics</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/sinhala/hacking/index.html" class="list-group-item list-group-item-action">Ethical Hacking Course</a>
+                        <a href="https://www.egotechworld.com/sinhala/softwaredev/index.html" class="list-group-item list-group-item-action">Software Development Lifecycle</a>
+                        <a href="https://www.egotechworld.com/sinhala/desktopapp/index.html" class="list-group-item list-group-item-action">Desktop App Development</a>
+                        <a href="https://www.egotechworld.com/sinhala/arduino/index.html" class="list-group-item list-group-item-action">Arduino Projects</a>
+                         <a href="https://www.egotechworld.com/sinhala/english/index.html" class="list-group-item list-group-item-action">English Language</a>
+                        <a href="https://www.egotechworld.com/sinhala/japanese/index.html" class="list-group-item list-group-item-action">Japanese Language</a>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="fw-bold mt-5 mb-3 border-bottom pb-2">Sri Lanka Travel Guides</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Cultural & Heritage Sites</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/travel/travel/sigiriya.php" class="list-group-item list-group-item-action">Sigiriya</a>
+                        <a href="https://www.egotechworld.com/travel/travel/anuradhapura.php" class="list-group-item list-group-item-action">Anuradhapura</a>
+                        <a href="https://www.egotechworld.com/travel/travel/polonnaruwa.php" class="list-group-item list-group-item-action">Polonnaruwa</a>
+                        <a href="https://www.egotechworld.com/travel/travel/dambulla.php" class="list-group-item list-group-item-action">Dambulla</a>
+                        <a href="https://www.egotechworld.com/travel/travel/galle-fort.php" class="list-group-item list-group-item-action">Galle Fort</a>
+                        <a href="https://www.egotechworld.com/travel/travel/tooth-temple.php" class="list-group-item list-group-item-action">Temple of the Tooth, Kandy</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Nature & Wildlife</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/travel/travel/yala_national_park.php" class="list-group-item list-group-item-action">Yala National Park</a>
+                        <a href="https://www.egotechworld.com/travel/travel/udawalawe_national_park.php" class="list-group-item list-group-item-action">Udawalawe National Park</a>
+                        <a href="https://www.egotechworld.com/travel/travel/horton-plains.php" class="list-group-item list-group-item-action">Horton Plains</a>
+                        <a href="https://www.egotechworld.com/travel/travel/sinharaja_rain_forest.php" class="list-group-item list-group-item-action">Sinharaja Rainforest</a>
+                        <a href="https://www.egotechworld.com/travel/travel/pinnawala_elephant_orphanage.php" class="list-group-item list-group-item-action">Pinnawala Elephant Orphanage</a>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <h3 class="h5 fw-bold">Beaches & Coastal Towns</h3>
+                    <div class="list-group">
+                        <a href="https://www.egotechworld.com/travel/travel/mirissa.php" class="list-group-item list-group-item-action">Mirissa</a>
+                        <a href="https://www.egotechworld.com/travel/travel/unawatuna_beach.php" class="list-group-item list-group-item-action">Unawatuna Beach</a>
+                        <a href="https://www.egotechworld.com/travel/travel/bentota_beach.php" class="list-group-item list-group-item-action">Bentota Beach</a>
+                        <a href="https://www.egotechworld.com/travel/travel/hikkaduwa_beach.php" class="list-group-item list-group-item-action">Hikkaduwa Beach</a>
+                        <a href="https://www.egotechworld.com/travel/travel/arugam_bay.php" class="list-group-item list-group-item-action">Arugam Bay</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 – User Side (Pizza ඇණවුම් කිරීම)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .step-heading {
+            border-left: 4px solid #ffc107;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Laravel Pizza Ordering System</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="mb-4">Module 5 – User Side (Pizza ඇණවුම් කිරීම)</h1>
+        <p class="lead">මේ කොටසේදී අපි අපේ project එකේ වැදගත්ම մասයක් නිර්මාණය කරනවා: පරිශීලකයින්ට pizza බලා, තෝරාගෙන ඇණවුම් කිරීමට හැකි පිටු සකස් කිරීම. අපි Routes, Controllers සහ Views එකට භාවිතා කරමු.</p>
+
+        <hr>
+
+        <h3 class="step-heading" id="step1">පියවර 1: Pizza Data Database එකට ඇතුළත් කිරීම (Seeder) 🍕</h3>
+        <p>Pizza පෙන්වන්න කලින්, අපේ `pizzas` table එකේ data ටිකක් තියෙන්න ඕන. මේ සඳහා අපි **Seeder** එකක් පාවිච්චි කරමු. Seeder එකකින් අපිට demo data database එකට පහසුවෙන් ඇතුළත් කරන්න පුළුවන්.</p>
+        <p>මුලින්ම Seeder file එක හදාගන්න මේ command එක run කරන්න.</p>
+        <div class="code-block"><code>php artisan make:seeder PizzaSeeder</code></div>
+        <p>දැන් `database/seeders/PizzaSeeder.php` file එක open කර `run()` function එකට මේ code එක ඇතුළත් කරන්න.</p>
+        <div class="code-block"><pre><code>use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+public function run()
+{
+    DB::table('pizzas')->insert([
+        ['name' => 'Pizza Margherita', 'price' => 1800.00],
+        ['name' => 'Pizza Pepperoni', 'price' => 2200.00],
+    ]);
+}</code></pre></div>
+        <p>දැන් `database/seeders/DatabaseSeeder.php` file එකේ `run()` function එකේ මේ seeder එක call කරන්න.</p>
+        <div class="code-block"><pre><code>public function run()
+{
+    $this->call([
+        PizzaSeeder::class,
+    ]);
+}</code></pre></div>
+        <p>අවසානයේ, seeder එක run කිරීමට මේ command එක දෙන්න.</p>
+        <div class="code-block"><code>php artisan db:seed</code></div>
+        <p>දැන් phpMyAdmin එකේ `pizzas` table එක බැලුවොත්, pizza වර්ග දෙක ඇතුළත් වී ඇති බව පෙනේවි.</p>
+        
+        <hr>
+
+        <h3 class="step-heading" id="step2">පියවර 2: Controller සහ Routes සෑදීම ⚙️</h3>
+        <p>Orders සම්බන්ධ සියලුම logic ටික තියාගන්න අපි අලුත් Controller එකක් හදමු.</p>
+        <div class="code-block"><code>php artisan make:controller OrderController</code></div>
+        <p>දැන් `routes/web.php` file එකට ගිහින්, logged in user කෙනෙකුට පමණක් පිවිසිය හැකි routes ටිකක් හදමු.</p>
+        <div class="code-block"><pre><code>use App\Http\Controllers\OrderController;
+
+// ... other routes
+
+Route::middleware(['auth'])->group(function () {
+    // Route to show the order form
+    Route::get('/order', [OrderController::class, 'create'])->name('order.create');
+
+    // Route to store the new order
+    Route::post('/order', [OrderController::class, 'store'])->name('order.store');
+
+    // Route to show user's own orders
+    Route::get('/my-orders', [OrderController::class, 'index'])->name('order.index');
+});</code></pre></div>
+
+        <hr>
+        
+        <h3 class="step-heading" id="step3">පියවර 3: Pizza පෙන්වා Order Form එක සෑදීම (View) 🧾</h3>
+        <p>දැන් අපි `OrderController.php` එකට ගිහින් pizza list එක view එකට pass කරන logic එක ලියමු.</p>
+        <div class="code-block"><pre><code>use App\Models\Pizza; // Import the Pizza model
+
+public function create()
+{
+    $pizzas = Pizza::all();
+    return view('order.create', compact('pizzas'));
+}</code></pre></div>
+        <p>දැන් `resources/views/` තුළ `order` නමින් folder එකක් සාදා, ඒ තුළ `create.blade.php` නමින් file එකක් සාදන්න. එයට පහත code එක ඇතුළත් කරන්න.</p>
+        <div class="code-block"><pre><code>&lt;!-- This would be inside your main app layout --&gt;
+&lt;h2&gt;Place a New Order&lt;/h2&gt;
+
+&lt;form action="{{ route('order.store') }}" method="POST"&gt;
+    @csrf
+    &lt;div class="mb-3"&gt;
+        &lt;label for="pizza_id" class="form-label"&gt;Choose Pizza&lt;/label&gt;
+        &lt;select name="pizza_id" id="pizza_id" class="form-control"&gt;
+            @foreach ($pizzas as $pizza)
+                &lt;option value="{{ $pizza->id }}"&gt;
+                    {{ $pizza->name }} - (Rs. {{ $pizza->price }})
+                &lt;/option&gt;
+            @endforeach
+        &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+        &lt;label for="quantity" class="form-label"&gt;Quantity&lt;/label&gt;
+        &lt;input type="number" name="quantity" id="quantity" class="form-control" min="1" value="1"&gt;
+    &lt;/div&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Place Order&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+
+        <hr>
+
+        <h3 class="step-heading" id="step4">පියවර 4: Order එක Database එකේ Save කිරීම 💾</h3>
+        <p>`OrderController.php` එකේ `store` function එකට ගොස් form එකෙන් එන data save කරන logic එක ලියමු.</p>
+        <div class="code-block"><pre><code>use App\Models\Order;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+public function store(Request $request)
+{
+    $request->validate([
+        'pizza_id' => 'required|exists:pizzas,id',
+        'quantity' => 'required|integer|min:1',
+    ]);
+
+    Order::create([
+        'user_id' => Auth::id(),
+        'pizza_id' => $request->pizza_id,
+        'quantity' => $request->quantity,
+        // Status will be 'Pending' by default from the migration
+    ]);
+
+    return redirect()->route('order.index')->with('success', 'Order placed successfully!');
+}</code></pre></div>
+
+        <hr>
+        
+        <h3 class="step-heading" id="step5">පියවර 5: User ගේ Orders පෙන්වීම (Dashboard)  Dashboard 📊</h3>
+        <p>අවසාන වශයෙන්, user ට තමන්ගේ orders ටික බලාගන්න dashboard එක හදමු. `OrderController.php` එකේ `index` function එක සකසන්න.</p>
+        <div class="code-block"><pre><code>public function index()
+{
+    $orders = Order::where('user_id', Auth::id())->with('pizza')->latest()->get();
+    return view('order.index', compact('orders'));
+}</code></pre></div>
+        <p>මේ සඳහා `Order` සහ `Pizza` models අතර සම්බන්ධයක් (`relationship`) අවශ්‍යයි. `app/Models/Order.php` file එකට ගොස් මේ function එක ඇතුළත් කරන්න.</p>
+        <div class="code-block"><pre><code>public function pizza()
+{
+    return $this->belongsTo(Pizza::class);
+}</code></pre></div>
+        <p>දැන් `resources/views/order/` තුළ `index.blade.php` file එක හදා, පහත කේතය යොදන්න.</p>
+        <div class="code-block"><pre><code>&lt;h2&gt;My Orders&lt;/h2&gt;
+
+@if(session('success'))
+    &lt;div class="alert alert-success"&gt;{{ session('success') }}&lt;/div&gt;
+@endif
+
+&lt;table class="table"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Pizza&lt;/th&gt;
+            &lt;th&gt;Quantity&lt;/th&gt;
+            &lt;th&gt;Status&lt;/th&gt;
+            &lt;th&gt;Ordered At&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        @forelse ($orders as $order)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $order->pizza->name }}&lt;/td&gt;
+                &lt;td&gt;{{ $order->quantity }}&lt;/td&gt;
+                &lt;td&gt;{{ $order->status }}&lt;/td&gt;
+                &lt;td&gt;{{ $order->created_at->format('Y-m-d H:i') }}&lt;/td&gt;
+            &lt;/tr&gt;
+        @empty
+            &lt;tr&gt;
+                &lt;td colspan="4" class="text-center"&gt;You have no orders yet.&lt;/td&gt;
+            &lt;/tr&gt;
+        @endforelse
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div>
+        <p>දැන් `/order` සහ `/my-orders` URL වලට ගොස් බලන්න! ඔබට pizza තෝරා order කර, ඒවායේ විස්තර බැලිය හැකි වේවි.</p>
+
+        <hr>
+
+        <p class="text-success fw-bold fs-5">සුභ පැතුම්! ඔබ අපේ application එකේ user සඳහා වන ප්‍රධානම කොටස සාර්ථකව නිම කළා. ඊළඟට අපි Admin ට මේ orders කළමනාකරණය කිරීමට Admin Panel එක හදමු.</p>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module-4.html" class="btn btn-secondary">&laquo; පෙර පාඩම: Database & Models</a>
+            <a href="module-6.html" class="btn btn-primary">ඊළඟ පාඩම: Admin Side &raquo;</a>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 bg-dark text-white">
+        <p>&copy; 2025 Laravel සිංහලෙන්. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

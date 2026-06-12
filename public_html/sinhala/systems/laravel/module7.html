@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 7 – විකුණුම් වාර්තා සහ Eloquent Queries</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 7</h1>
+            <p class="lead">විකුණුම් වාර්තා සහ Eloquent Queries</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සාමාන්‍ය දත්ත ලබාගැනීමෙන් ඔබ්බට ගොස්, Eloquent Query Builder හි aggregate (`sum`, `count`, `avg`) සහ filtering (`where`, `whereBetween`) methods භාවිතයෙන්, සංකීර්ණ දත්ත විශ්ලේෂණයක් සිදුකර, අර්ථවත් විකුණුම් වාර්තා නිර්මාණය කිරීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> Eloquent Query Builder හි බලය</h5>
+            </div>
+            <div class="card-body">
+                <p>Eloquent ORM මගින් සරල දත්ත ලබාගැනීම් වලට අමතරව, සංකීර්ණ SQL විමසුම් (queries) ලිවීමට අවශ්‍ය සියලුම පහසුකම් සපයයි. වාර්තා ජනනය කිරීමේදී, දත්ත පෙරීම (filtering), කාණ්ඩ කිරීම (grouping), සහ සමූහ ශ්‍රිත (aggregates) යෙදීම අත්‍යවශ්‍ය වේ.</p>
+                <h6>බහුලව භාවිතා වන Methods:</h6>
+                <ul>
+                    <li><code>where('column', 'operator', 'value')</code>: නිශ්චිත කොන්දේසියකට අනුව දත්ත පෙරීම.</li>
+                    <li><code>whereBetween('column', [start, end])</code>: දින හෝ අගයන් පරාසයකට අනුව දත්ත පෙරීම.</li>
+                    <li><code>with('relationship')</code>: N+1 ගැටළුව විසඳීමට Eager Loading.</li>
+                    <li><code>latest() / oldest()</code>: දිනයට අනුව දත්ත පිළිවෙල කිරීම.</li>
+                    <li><code>sum('column')</code>, <code>count()</code>, <code>avg('column')</code>: සමූහ ශ්‍රිත (Aggregates).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Controller තුළ වාර්තා ජනනය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>වාර්තා පිටුව සඳහා අපට වෙනම Controller එකක් (`ReportController`) සහ Route එකක් නිර්මාණය කළ හැක. පරිශීලකයා විසින් සපයන දින පරාසය (`start_date`, `end_date`) Request එකෙන් ලබාගෙන, එම දත්ත අනුව Eloquent query එක ගොඩනැගිය යුතුය.</p>
+                
+                <h6>ReportController උදාහරණය:</h6>
+                <div class="code-block">
+// In ReportController.php
+use App\Models\Sale;
+use Illuminate\Http\Request;
+
+class ReportController extends Controller
+{
+    public function index(Request $request)
+    {
+        $startDate = $request->input('start_date', now()->startOfMonth());
+        $endDate = $request->input('end_date', now());
+
+        $sales = Sale::with('user')
+                     ->whereBetween('created_at', [$startDate, $endDate])
+                     ->latest()
+                     ->get();
+
+        $totalRevenue = $sales->sum('total');
+
+        return view('reports.index', compact('sales', 'totalRevenue', 'startDate', 'endDate'));
+    }
+}
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: දින පරාස වාර්තා පිටුවක් නිර්මාණය කිරීම</h4>
+            
+            <p><strong>පියවර 1: `ReportController` සහ Route සෑදීම</strong></p>
+            <p>Command Prompt එකේ පහත විධානය ක්‍රියාත්මක කරන්න:</p>
+            <div class="code-block">
+php artisan make:controller ReportController
+            </div>
+            <p>`routes/web.php` ගොනුවේ, මෙම controller එකේ `index` method එකට යොමුවන නව route එකක් සාදන්න.</p>
+            <div class="code-block">
+// In routes/web.php
+use App\Http\Controllers\ReportController;
+
+Route::get('/reports', [ReportController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('reports.index');
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: Controller Logic එක සම්පූර්ණ කිරීම</strong></p>
+            <p>ඉහත උදාහරණයේ පෙන්වා ඇති පරිදි, `ReportController` හි `index` method එක තුළ, request එකෙන් එන දින පරාසයට අදාළ විකුණුම් (`Sales`) දත්ත ලබාගෙන, මුළු ආදායම (`totalRevenue`) ගණනය කර, එම දත්ත view එකට යැවීමට කේතය ලියන්න.</p>
+
+            <p class="mt-3"><strong>පියවර 3: වාර්තා සඳහා View එක (`reports/index.blade.php`) සෑදීම</strong></p>
+            <p>`resources/views/reports/` ෆෝල්ඩරය තුළ `index.blade.php` නමින් නව ගොනුවක් සාදන්න. මෙම ගොනුව තුළ පහත අංග ඇතුළත් විය යුතුය:</p>
+            <ul>
+                <li>දින පරාසය තෝරාගැනීමට HTML ෆෝරමයක් (`<input type="date">`).</li>
+                <li>මුළු ආදායම සහ මුළු ගනුදෙනු ගණන පෙන්වන සාරාංශ කාඩ්පත් (summary cards).</li>
+                <li>Controller එකෙන් ලැබුණු `$sales` collection එක `@foreach` loop එකක් භාවිතයෙන් Bootstrap table එකක පෙන්වීම (විකුණුම් ID, දිනය, අයකැමි, මුළු මුදල).</li>
+            </ul>
+            <div class="code-block">
+&lt;!-- In reports/index.blade.php --&gt;
+&lt;x-app-layout&gt;
+    &lt;!-- Date filter form --&gt;
+    &lt;form method="GET" action="{{ route('reports.index') }}"&gt; ... &lt;/form&gt;
+
+    &lt;!-- Summary Cards --&gt;
+    &lt;div&gt;Total Revenue: {{ $totalRevenue }}&lt;/div&gt;
+
+    &lt;!-- Sales Table --&gt;
+    &lt;table&gt;
+        @foreach($sales as $sale)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $sale->id }}&lt;/td&gt;
+                &lt;td&gt;{{ $sale->created_at->format('Y-m-d') }}&lt;/td&gt;
+                &lt;td&gt;{{ $sale->user->name }}&lt;/td&gt;
+                &lt;td&gt;{{ $sale->total }}&lt;/td&gt;
+            &lt;/tr&gt;
+        @endforeach
+    &lt;/table&gt;
+&lt;/x-app-layout&gt;
+            </div>
+            <p class="mt-2">මෙම පිටුව නිර්මාණය කිරීමෙන් පසු, ඔබට ඕනෑම කාල සීමාවකට අදාළ විකුණුම් දත්ත පහසුවෙන් විශ්ලේෂණය කර, ව්‍යාපාරය පිළිබඳව වැදගත් තොරතුරු ලබාගත හැකි වනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module6.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 6)</a>
+            <a href="module8.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 8) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

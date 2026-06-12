@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 3: Component සහ JSX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 3: React Component සහ JSX තේරුම් ගැනීම 🧩</h1>
+        <p class="lead">React app එකක මූලිකම ගොඩනැගුම් ඒකකය වන Component එක සහ HTML වලට සමාන JSX syntax එක ගැන ඉගෙන ගනිමු.</p>
+        <hr>
+
+        <h2>Project Folder ව්‍යුහය (Project Folder Structure)</h2>
+        <p>ඔබගේ `react-counter-app` folder එක code editor එකකින් open කළ විට, ඔබට ගොනු සහ ෆෝල්ඩර් කිහිපයක් දැකගත හැක. අපගේ අවධානය යොමු විය යුත්තේ <strong>`src`</strong> නම් ෆෝල්ඩරය වෙතයි. අපගේ app එකට අදාළ සියලුම React කේත ලියන්නේ මෙම `src` ෆෝල්ඩරය තුලය.</p>
+        
+        <pre class="bg-light p-3 rounded"><code>react-counter-app/
+├── public/
+├── src/
+│   ├── App.jsx   <-- අපගේ ප්‍රධාන component එක
+│   └── main.jsx  <-- React app එක ආරම්භ වන ස්ථානය
+├── index.html
+└── package.json
+</code></pre>
+        <p>මෙහිදී, `src/main.jsx` ගොනුව මගින් React app එක ආරම්භ කර `index.html` ගොනුවට සම්බන්ධ කරන අතර, `src/App.jsx` යනු අපගේ app එකේ default component එකයි.</p>
+        <hr>
+
+        <h2>Component සහ JSX යනු කුමක්ද?</h2>
+        <p><strong>Component</strong> එකක් යනු වෙබ් පිටුවක ස්වාධීන, නැවත භාවිතා කළ හැකි කොටසකි. React වලදී, Component එකක් යනු UI කොටසක් return කරන JavaScript function එකකි. අපගේ project එකේ ප්‍රධාන component එක `src/App.jsx` ගොනුවේ ඇත.</p>
+        <p><strong>JSX (JavaScript XML)</strong> යනු JavaScript තුල HTML වැනි කේත ලිවීමට ඉඩ සලසන syntax එකකි. මෙය UI එක කෙබඳු විය යුතුද යන්න පහසුවෙන් විස්තර කිරීමට උපකාරී වේ.</p>
+        
+        <h2>Bootstrap සම්බන්ධ කිරීම</h2>
+        <p>අපගේ app එකට අලංකාර පෙනුමක් ලබා දීමට Bootstrap භාවිතා කරමු. ඒ සඳහා, `src/main.jsx` ගොනුව open කර, එහි ඉහළින්ම පහත `import` statement එක ඇතුළත් කරන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/main.jsx
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+// Bootstrap CSS මෙතනින් import කරන්න
+import 'bootstrap/dist/css/bootstrap.min.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+)
+</code></pre>
+
+        <h2>Counter App එකේ මූලික ව්‍යුහය සෑදීම</h2>
+        <p>දැන්, අපගේ Counter App එකේ මූලika පෙනුම සකස් කරමු. `src/App.jsx` ගොනුවේ ඇති default කේතය සම්පූර්ණයෙන්ම ඉවත් කර, ඒ වෙනුවට Counter App එකේ JSX ව්‍යුහය ඇතුළත් කරන්න.</p>
+
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx
+
+function App() {
+  // return() තුල අපගේ JSX කේතය ලියමු
+  return (
+    &lt;div className="container mt-5"&gt;
+      &lt;div className="row justify-content-center"&gt;
+        &lt;div className="col-md-6"&gt;
+          &lt;div className="card text-center"&gt;
+            &lt;div className="card-header"&gt;
+              React Counter App
+            &lt;/div&gt;
+            &lt;div className="card-body"&gt;
+              &lt;h1 className="display-1"&gt;0&lt;/h1&gt;
+            &lt;/div&gt;
+            &lt;div className="card-footer"&gt;
+              &lt;button className="btn btn-success me-2"&gt;Plus (+)&lt;/button&gt;
+              &lt;button className="btn btn-warning me-2"&gt;Reset&lt;/button&gt;
+              &lt;button className="btn btn-danger"&gt;Minus (-)&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre>
+        <p><strong>සැලකිය යුතුයි:</strong> JSX වලදී, HTML එකේ `class` attribute එක වෙනුවට `className` ලෙස භාවිතා කරයි. මෙය `class` යනු JavaScript වල reserved keyword එකක් වන බැවිනි.</p>
+
+        <h2>ප්‍රතිඵලය (Result)</h2>
+        <p>ඉහත වෙනස්කම් save කළ විට, ඔබගේ browser එකේ `http://localhost:5173/` පිටුවෙහි දැන් මෙවැනි පෙනුමක් දැකගත හැකි වනු ඇත. අපි දැන් අපගේ app එකේ ක්‍රියාකාරීත්වය රහිත මූලික පෙනුම සකසාගෙන අවසන්!</p>
+
+        <div class="card text-center mb-5 border-primary shadow-sm" style="max-width: 500px; margin: 0 auto;">
+            <div class="card-header bg-primary text-white">React Counter App (Preview)</div>
+            <div class="card-body">
+                <h1 class="display-1" style="font-size: 4rem;">0</h1>
+            </div>
+            <div class="card-footer d-flex justify-content-center">
+                <button class="btn btn-success me-2">Plus (+)</button>
+                <button class="btn btn-warning text-dark me-2">Reset</button>
+                <button class="btn btn-danger">Minus (-)</button>
+            </div>
+        </div>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

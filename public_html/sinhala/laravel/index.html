@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel Pizza Ordering System - සිංහල පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="description" content="EgoTECH වෙතින් කෘත්‍රිම බුද්ධිය (AI), ජාලකරණය (Networking), Python, Django සහ විවිධ තාක්ෂණික ලිපි සිංහලෙන් ඉගෙන ගන්න." />
+    <meta name="keywords" content="සිංහල පාඨමාලා, සිංහල ලිපි, AI සිංහල, Networking සිංහල, Python සිංහල, EgoTECH, IT courses Sri Lanka, learn technology in sinhala, sinhala articles" />
+    <meta name="author" content="EgoTECH" />
+    <meta property="og:title" content="EgoTECH - සිංහලෙන් පාඨමාලා සහ ලිපි" />
+    <meta property="og:description" content="AI, Networking, Python සහ Django යන විෂයයන් සරලව සිංහලෙන් ඉගෙන ගෙන, තාක්ෂණික ලිපි කියවන්න." />
+    <meta property="og:image" content="https://www.egotechworld.com/images/card1.jpg" />
+    <meta property="og:url" content="https://www.egotechworld.com/sinhala/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDE0fHxwaXp6YXxlbnwwfHx8fDE2NTY1ODQyODc&ixlib=rb-1.2.1&q=80&w=1080') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-card {
+            margin-bottom: 20px;
+        }
+        .module-header {
+            background-color: #ffc107;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-4">🍕 Laravel Pizza Ordering System</h1>
+            <p class="lead">ආරම්භකයින් සඳහා සම්පූර්ණ Laravel 11 පාඨමාලාව (සිංහලෙන්)</p>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <p class="lead text-center mb-4">මෙම පාඨමාලාව හරහා, අපි මුල සිට සරලව Laravel භාවිතයෙන් Pizza ඇණවුම් කිරීමේ වෙබ් පද්ධතියක් ගොඩනගමු. ඔබට කිසිදු පූර්ව දැනුමක් අවශ්‍ය නැත.</p>
+            </div>
+        </div>
+
+        <div class="accordion" id="courseModules">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        <strong>Module 1 – හැඳින්වීම</strong>
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Laravel කියන්නේ මොකක්ද? (සරල පැහැදිලි කිරීමක්)</li>
+                            <li>අපි නිර්මාණය කරන්නේ කුමක්ද: Pizza Ordering System</li>
+                            <li>අවශ්‍ය වන Tools සහ Requirements (PHP, Composer, MySQL, VS Code)</li>
+                        </ul>
+                        <a href="module1.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        <strong>Module 2 – Project එක Setup කිරීම</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Laravel Install කිරීම</li>
+                            <li>Database එක configure කිරීම (.env file සැකසීම)</li>
+                            <li>පළමු Laravel project එක run කිරීම</li>
+                        </ul>
+                        <a href="module2.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        <strong>Module 3 – User Authentication (ලියාපදිංචිය සහ ඇතුල්වීම)</strong>
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Laravel UI (Auth Scaffolding) Install කිරීම</li>
+                            <li>User Registration සහ Login පිටු සකස් වීම</li>
+                            <li>Authentication test කිරීම (Login/Logout)</li>
+                        </ul>
+                        <a href="module3.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        <strong>Module 4 – Database සහ Models</strong>
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>`users` table (Laravel මගින් දැනටමත් ඇතුළත් කර ඇත)</li>
+                            <li>`pizzas` table එක නිර්මාණය (මිල සමග pizza වර්ග 2ක්)</li>
+                            <li>`orders` table එක නිර්මාණය (user_id, pizza_id, quantity, status)</li>
+                            <li>Migrations ලියා ඒවා run කිරීම</li>
+                        </ul>
+                        <a href="module4.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                        <strong>Module 5 – User Side (Pizza ඇණවුම් කිරීම)</strong>
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>ලබාගත හැකි pizza වර්ග (Pizza Margherita, Pizza Pepperoni) පෙන්වීම</li>
+                            <li>Order එකක් දැමීමට සරල form එකක්</li>
+                            <li>Order එක database එකේ `status = "Pending"` ලෙස save කිරීම</li>
+                            <li>User ට තම ඇණවුම් බැලීමට dashboard එකක්</li>
+                        </ul>
+                        <a href="module5.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingSix">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                        <strong>Module 6 – Admin Side (පරිපාලක)</strong>
+                    </button>
+                </h2>
+                <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Admin account එකක් සෑදීම (seeder මගින් හෝ manual)</li>
+                            <li>Admin Login</li>
+                            <li>Admin Dashboard – සියලුම orders බැලීම</li>
+                            <li>Orders Approve හෝ Reject කිරීම (Status එක වෙනස් කිරීම)</li>
+                        </ul>
+                        <a href="module6.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingSeven">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                        <strong>Module 7 – Order Management (ඇණවුම් කළමනාකරණය)</strong>
+                    </button>
+                </h2>
+                <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>User ට තම order එකේ status එක dashboard එකේ බැලීමට සැලැස්වීම</li>
+                            <li>Admin ට අවශ්‍ය නම් orders delete කිරීමට ඉඩ දීම</li>
+                            <li>Bootstrap භාවිතයෙන් සරලව style කිරීම</li>
+                        </ul>
+                        <a href="module7.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingEight">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                        <strong>Module 8 – අමතර කොටස් (Optional)</strong>
+                    </button>
+                </h2>
+                <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>User profile පිටුවක් එකතු කිරීම</li>
+                            <li>Pizza සඳහා පින්තූර එකතු කිරීම</li>
+                            <li>Order history පිටුවක්</li>
+                            <li>Order status වෙනස් වන විට notification එකක්</li>
+                        </ul>
+                        <a href="module8.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingNine">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+                        <strong>Module 9 – Deployment (වෙබ් අඩවිය Live කිරීම)</strong>
+                    </button>
+                </h2>
+                <div id="collapseNine" class="accordion-collapse collapse" aria-labelledby="headingNine" data-bs-parent="#courseModules">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Laravel project එකක් shared hosting හෝ VPS එකක host කිරීම</li>
+                            <li>Production server එකේ database migration කිරීම</li>
+                            <li>Live application එක test කිරීම</li>
+                        </ul>
+                        <a href="module9.html" class="btn btn-warning btn-sm mt-2">පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card text-center mt-5 bg-light">
+            <div class="card-body">
+                <h5 class="card-title">👉 පාඨමාලාව අවසානයේ ඔබට ලැබෙන දේ:</h5>
+                <p class="card-text">
+                    ක්‍රියාත්මක වන Laravel pizza ordering app එකක්. <br>
+                    CRUD, Authentication, Admin Roles, Database Relations පිළිබඳ දැනුම. <br>
+                    Laravel ඉගෙනීම ඉදිරියට කරගෙන යාමට හොඳ පියවරෙන් පියවර මගපෙන්වීමක්.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center py-4 mt-5 bg-dark text-white">
+        <p>&copy; 2025 Laravel සිංහලෙන්. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!-- Responsive Popup Window -->
+<div id="popupBox" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90%;
+    max-width:450px;
+    height:70%;
+    background:#ffffff;
+    border:2px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    z-index:9999;
+    overflow:hidden;
+">
+  <!-- Close button -->
+  <span onclick="document.getElementById('popupBox').style.display='none'" 
+        style="cursor:pointer;position:absolute;top:5px;right:10px;font-weight:bold;
+               background:#fff;padding:2px 6px;border-radius:50%;font-size:18px;">&times;</span>
+  
+  <!-- Embedded site -->
+  <iframe src="https://egotechworld.com" 
+          width="100%" height="100%" 
+          style="border:0;"></iframe>
+</div>
+
+<script>
+// Show popup after 3 seconds
+window.onload = function() {
+    setTimeout(function(){
+        document.getElementById('popupBox').style.display = 'block';
+    }, 3000);
+};
+</script>

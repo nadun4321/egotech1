@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django පාඨමාලාව: 2 වන කොටස</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .jumbotron {
+            padding: 2rem 1rem;
+            background-color: #e9ecef;
+            border-radius: 0.3rem;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #0c63e4;
+            background-color: #e7f1ff;
+        }
+        code {
+            background-color: #eee;
+            border-radius: 3px;
+            font-family: courier, monospace;
+            padding: 0 3px;
+        }
+        pre code {
+            display: block;
+            padding: 1rem;
+            background-color: #212529;
+            color: #fff;
+            border-radius: 0.3rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .explanation-list li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <div class="jumbotron mb-4">
+            <h1 class="display-5">2 වන කොටස: Models සහ දත්ත සමුදාය</h1>
+            <p class="lead">Python කේත පමණක් භාවිතා කර දත්ත සමුදා වගු නිර්මාණය කරන ආකාරය.</p>
+            <hr class="my-4">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">අරමුණ</h4>
+                <p>අපගේ යෙදුමට අවශ්‍ය දත්ත (පීසා වර්ග, ඇණවුම්) ගබඩා කරගැනීම සඳහා දත්ත සමුදා වගු (database tables) වල ව්‍යුහය නිර්වචනය කිරීම. මෙහිදී, SQL කේත නොලියා, Python කේත (Classes) පමණක් භාවිතා කර දත්ත සමුදාය සමඟ වැඩ කරන ආකාරය ඔබ ඉගෙන ගනු ඇත.</p>
+            </div>
+        </div>
+
+        <div class="accordion" id="djangoTutorialAccordionPart2">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOneP2">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOneP2" aria-expanded="true" aria-controls="collapseOneP2">
+                        <strong>1. Django Models හැඳින්වීම 📖</strong>
+                    </button>
+                </h2>
+                <div id="collapseOneP2" class="accordion-collapse collapse show" aria-labelledby="headingOneP2" data-bs-parent="#djangoTutorialAccordionPart2">
+                    <div class="accordion-body">
+                        <p>Django හි, <strong>Model</strong> එකක් යනු ඔබගේ දත්ත සමුදායේ (database) ඇති වගුවක (table) නිල නිරූපණයයි. සරලවම, එය Python Class එකක් ලෙස ලියන අතර, එම class එකේ ඇති සෑම ගුණාංගයක්ම (attribute) දත්ත සමුදා වගුවේ තීරුවකට (column) අනුරූප වේ.</p>
+                        <p>මෙම ක්‍රමවේදය <strong>ORM (Object-Relational Mapper)</strong> ලෙස හඳුන්වයි. దీని තේරුම, දත්ත සමුදාය සමග සම්බන්ධ වීමට SQL විමසුම් (queries) වෙනුවට Python objects (අපගේ Models) භාවිතා කිරීමයි. මෙය කේතය වඩාත් පැහැදිලි සහ නඩත්තු කිරීමට පහසු කරයි.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwoP2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwoP2" aria-expanded="false" aria-controls="collapseTwoP2">
+                        <strong>2. <code>Pizza</code> Model එක නිර්මාණය කිරීම 🍕</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwoP2" class="accordion-collapse collapse" aria-labelledby="headingTwoP2" data-bs-parent="#djangoTutorialAccordionPart2">
+                    <div class="accordion-body">
+                        <p>අපගේ පීසා වර්ග සහ ඒවායේ මිල ගබඩා කිරීමට <code>Pizza</code> නමින් model එකක් සාදමු. මේ සඳහා <code>orders/models.py</code> ගොනුව විවෘත කර පහත කේතය ඇතුලත් කරන්න.</p>
+                        <pre><code>from django.db import models
+
+class Pizza(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=5, decimal_places=2)
+
+    def __str__(self):
+        return self.name</code></pre>
+                        <hr>
+                        <h6>කේතය පැහැදිලි කිරීම:</h6>
+                        <ul class="list-unstyled explanation-list">
+                            <li><code>class Pizza(models.Model):</code> - <code>Pizza</code> නමින් නව model එකක් නිර්මාණය කරයි. එය Django හි මූලික <code>Model</code> class එකෙන් උරුම වේ.</li>
+                            <li><code>name = models.CharField(...)</code> - පීසා එකේ නම ගබඩා කිරීමට අක්ෂර 100ක උපරිමයකට යටත් <strong>පෙළ ක්ෂේත්‍රයක්</strong> (text field) නිර්මාණය කරයි.</li>
+                            <li><code>price = models.DecimalField(...)</code> - මිල ගබඩා කිරීමට <strong>දශම ක්ෂේත්‍රයක්</strong> (decimal field) නිර්මාණය කරයි. <code>max_digits=5</code> මගින් ඉලක්කම් 5ක උපරිමයක්ද, <code>decimal_places=2</code> මගින් දශමස්ථාන 2ක්ද නියම කරයි (උදා: <code>999.99</code>).</li>
+                            <li><code>def __str__(self):</code> - මෙම object එක Django admin වැනි තැන්වලදී නිරූපණය කළ යුතු ආකාරය නිර්වචනය කරයි. මෙහිදී අපි පීසා එකේ නම පෙන්වීමට සලස්වා ඇත.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThreeP2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThreeP2" aria-expanded="false" aria-controls="collapseThreeP2">
+                        <strong>3. <code>Order</code> Model එක නිර්මාණය කිරීම 📋</strong>
+                    </button>
+                </h2>
+                <div id="collapseThreeP2" class="accordion-collapse collapse" aria-labelledby="headingThreeP2" data-bs-parent="#djangoTutorialAccordionPart2">
+                    <div class="accordion-body">
+                        <p>දැන්, පාරිභෝගික ඇණවුම් පිළිබඳ විස්තර ගබඩා කිරීමට <code>Order</code> model එක නිර්මාණය කරමු. <code>orders/models.py</code> ගොනුවටම පහත කේතය එක් කරන්න.</p>
+                        <pre><code>from django.contrib.auth.models import User
+
+# (Pizza model එකට පහලින් මෙය එක් කරන්න)
+class Order(models.Model):
+    STATUS_CHOICES = (
+        ('Pending', 'Pending'),
+        ('Approved', 'Approved'),
+        ('Delivered', 'Delivered'),
+    )
+
+    pizza = models.ForeignKey(Pizza, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    quantity = models.IntegerField(default=1)
+    total_price = models.DecimalField(max_digits=7, decimal_places=2)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='Pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'Order {self.id} by {self.user.username}'</code></pre>
+                        <hr>
+                        <h6>කේතය පැහැදිලි කිරීම:</h6>
+                        <ul class="list-unstyled explanation-list">
+                            <li><code>pizza = models.ForeignKey(...)</code> - මෙම ඇණවුම කුමන <code>Pizza</code> එකකටද යන්න සම්බන්ධ කරයි. <code>ForeignKey</code> මගින් models දෙකක් අතර <strong>සම්බන්ධතාවයක්</strong> ගොඩනගයි.</li>
+                            <li><code>user = models.ForeignKey(User, ...)</code> - ඇණවුම ලබාදුන් පරිශීලකයා (User) කවුදැයි Django හි සූදානම් User model එකට සම්බන්ධ කරයි.</li>
+                            <li><code>on_delete=models.CASCADE</code> - සම්බන්ධ කර ඇති <code>Pizza</code> එකක් හෝ <code>User</code> කෙනෙක් delete කළහොත්, ඊට අදාළ සියලුම <code>Order</code> ද delete විය යුතු බව නියම කරයි.</li>
+                            <li><code>status = models.CharField(...)</code> - ඇණවුමේ තත්ත්වය ගබඩා කරයි. <code>choices</code> මගින් Admin panel එකේදී dropdown මෙනුවක් ලෙස මෙය පෙන්වයි.</li>
+                            <li><code>created_at = models.DateTimeField(...)</code> - <code>auto_now_add=True</code> නිසා ඇණවුම සෑදූ වේලාව ස්වයංක්‍රීයව සටහන් කරයි.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFourP2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourP2" aria-expanded="false" aria-controls="collapseFourP2">
+                        <strong>4. දත්ත සමුදාය සැකසීම (Migrations) ⚙️</strong>
+                    </button>
+                </h2>
+                <div id="collapseFourP2" class="accordion-collapse collapse" aria-labelledby="headingFourP2" data-bs-parent="#djangoTutorialAccordionPart2">
+                    <div class="accordion-body">
+                        <p>අපි Python classes ලෙස නිර්මාණය කළ මෙම models, දැන් දත්ත සමුදායේ සැබෑ වගු (tables) බවට පත් කළ යුතුය. මේ සඳහා Django හි <strong>migrations</strong> පද්ධතිය භාවිතා වේ.</p>
+                        <div class="alert alert-secondary">
+                            <ol>
+                                <li class="mb-3">
+                                    <strong>පියවර 1: Migration Files සෑදීම</strong><br>
+                                    Terminal එකේ පහත command එක run කරන්න. මෙමගින් Django ඔබගේ <code>models.py</code> ගොනුවේ සිදුකළ වෙනස්කම් හඳුනාගෙන, දත්ත සමුදාය වෙනස් කිරීමට අවශ්‍ය උපදෙස් සහිත migration ගොනුවක් (<code>0001_initial.py</code> වැනි) නිර්මාණය කරයි.
+                                    <pre class="mt-2"><code>python manage.py makemigrations</code></pre>
+                                </li>
+                                <li>
+                                    <strong>පියවර 2: දත්ත සමුදාය යාවත්කාලීන කිරීම (Migrate)</strong><br>
+                                    දැන්, ඉහත සෑදූ migration ගොනුව ක්‍රියාත්මක කර, දත්ත සමුදාය තුල <code>orders_pizza</code> සහ <code>orders_order</code> යනුවෙන් සැබෑ වගු නිර්මාණය කිරීමට පහත command එක run කරන්න.
+                                    <pre class="mt-2"><code>python manage.py migrate</code></pre>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong><a href="third.html">Next Lesson</a>සන්!</strong></p>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

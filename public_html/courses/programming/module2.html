@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 2 of the EgoTECH World Python course. Dive deep into variables, data types (integers, floats, strings, booleans), type casting, and how to inspect data types in Python.">
+    <meta name="keywords" content="Python variables, Python data types, int, float, str, bool, type casting, Python tutorial, learn Python basics, Module 2">
+    <meta name="author" content="EgoTECH World">
+    <link rel="canonical" href="https://egotechworld.com/courses/programming/module2.html">
+
+    <title>Module 2: Variables and Data Types | EgoTECH World</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .content-section {
+            padding: 2.5rem 0;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures code wraps */
+        }
+        .key-concept {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.3rem;
+        }
+        .next-module-link {
+            transition: transform 0.2s ease-in-out;
+            display: inline-block;
+        }
+        .next-module-link:hover {
+            transform: translateX(5px);
+        }
+        .table th {
+            width: 25%;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTECH World Python Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#capstone">Capstone Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header mb-5">
+            <h1 class="display-5 fw-bold">Module 2: Variables and Data Types</h1>
+            <p class="lead col-lg-8 mx-auto">Now that you can write a basic program, it's time to learn how to work with data. This module introduces variables—the fundamental way programs remember information.</p>
+        </header>
+
+        <section class="content-section">
+            <h2>1. What is a Variable? The "Box" Analogy</h2>
+            <p>Imagine you have a collection of boxes. Each box can hold something inside, and to keep things organized, you put a label on each box. A **variable** in programming is exactly like one of these labeled boxes. It's a named storage location in the computer's memory that holds a value. You give it a name (the label), and you can put data inside it.</p>
+            <p>You can change the contents of the box, and you can look inside to see what it holds. This ability to store and manage data is what makes programming powerful.</p>
+            
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The Labeled Box</h4>
+                <p class="mb-0"><strong>Variable Name:</strong> The label you write on the box (e.g., `user_age`).<br>
+                <strong>Value:</strong> The item you put inside the box (e.g., the number `25`).<br>
+                <strong>Assignment (`=`):</strong> The act of putting an item into the box.</p>
+            </div>
+
+            <p>In Python, creating a variable is simple. You use the assignment operator (`=`) to give a value to a variable name. This is called **declaration and initialization**.</p>
+            <div class="code-block">
+                # variable_name = value
+                
+                player_score = 100
+                player_name = "Alex"
+                is_game_over = False
+            </div>
+            <p class="mt-3">Here, we've created three variables: `player_score` which holds the number 100, `player_name` which holds the text "Alex", and `is_game_over` which holds a false value. We can now use these names in our code to refer to their values. For instance, we can print them:</p>
+            <div class="code-block">
+                print(player_name)
+                print(player_score)
+            </div>
+            <p class="mt-3">This would display "Alex" and "100" on the screen.</p>
+
+            <h4>Rules for Naming Variables</h4>
+            <p>Python has a few simple rules for naming your variables:</p>
+            <ul>
+                <li>A variable name must start with a letter or an underscore (`_`). It cannot start with a number.</li>
+                <li>The rest of the name can contain letters, numbers, and underscores.</li>
+                <li>Variable names are case-sensitive. `score`, `Score`, and `SCORE` are three different variables.</li>
+                <li>It's a best practice (called a convention) to use `snake_case` for variable names in Python, where words are lowercase and separated by underscores. This makes names like `player_high_score` easy to read.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>2. The Building Blocks: Primitive Data Types</h2>
+            <p>The "item" you put inside your variable box has a **type**. Is it a number? Is it text? Is it a simple yes/no? Python needs to know the type of data to understand how to work with it. We'll start with the four most common and basic types, often called **primitive data types**.</p>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Data Type</th>
+                        <th>Python Name</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Integer</strong></td>
+                        <td>`int`</td>
+                        <td>Whole numbers, positive or negative, without decimals.</td>
+                        <td>`10`, `-5`, `0`, `12345`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Float</strong></td>
+                        <td>`float`</td>
+                        <td>Numbers with a decimal point. Used for representing fractional values.</td>
+                        <td>`3.14`, `-0.001`, `2.0`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>String</strong></td>
+                        <td>`str`</td>
+                        <td>A sequence of characters, used for text. Must be enclosed in single (`'`) or double (`"`) quotes.</td>
+                        <td>`"Hello"`, `'Python'`, `"123"`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Boolean</strong></td>
+                        <td>`bool`</td>
+                        <td>Represents one of two values: `True` or `False`. Used for logical operations.</td>
+                        <td>`True`, `False`</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p>One of Python's most beginner-friendly features is **dynamic typing**. This means you don't have to explicitly tell Python the data type of a variable. Python automatically figures it out based on the value you assign.</p>
+            <div class="code-block">
+                # Python knows this is an integer
+                user_age = 30
+
+                # Python knows this is a float
+                item_price = 19.99
+
+                # Python knows this is a string
+                user_email = "test@example.com"
+
+                # Python knows this is a boolean
+                is_logged_in = True
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <h2>3. Inspecting a Variable's Type</h2>
+            <p>What if you're not sure what type of data a variable holds? Python gives you a handy built-in function called `type()` to find out. This is very useful for debugging and understanding your code.</p>
+            <p>Let's use the `type()` function on the variables we created earlier:</p>
+            <div class="code-block">
+                user_age = 30
+                item_price = 19.99
+                user_email = "test@example.com"
+                is_logged_in = True
+                
+                print(type(user_age))
+                print(type(item_price))
+                print(type(user_email))
+                print(type(is_logged_in))
+            </div>
+            <p class="mt-3">Running this code will produce the following output, showing you how Python classifies each value:</p>
+            <div class="code-block" style="background-color: #f8f9fa; color: #212529; border: 1px solid #dee2e6;">
+                &lt;class 'int'&gt;<br>
+                &lt;class 'float'&gt;<br>
+                &lt;class 'str'&gt;<br>
+                &lt;class 'bool'&gt;
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>4. Changing Types: Casting</h2>
+            <p>Sometimes you need to convert a value from one data type to another. This process is called **type casting** or **type conversion**. For example, you might get a number as user input, but it will arrive as a string. To perform mathematical calculations, you'll need to convert it to an `int` or `float`.</p>
+            <p>Python provides simple functions to do this: `int()`, `float()`, and `str()`.</p>
+
+            <h4>Example 1: Converting to an Integer</h4>
+            <p>Let's say a user enters their age. The `input()` function (which we'll cover later) always gives us a string. We need to cast it to an integer.</p>
+            <div class="code-block">
+                # The age is initially a string
+                age_as_string = "25"
+                print(type(age_as_string)) # This will show <class 'str'>
+
+                # We cast it to an integer
+                age_as_int = int(age_as_string)
+                print(type(age_as_int)) # This will show <class 'int'>
+
+                # Now we can do math with it
+                age_in_a_decade = age_as_int + 10
+                print(age_in_a_decade)
+            </div>
+
+            <h4>Example 2: Converting to a String</h4>
+            <p>You can't easily join numbers and strings together. To display a number alongside text, you often need to convert the number to a string first.</p>
+            <div class="code-block">
+                player_score = 500
+                
+                # This will cause an error:
+                # message = "Your score is: " + player_score 
+                
+                # This is the correct way, by casting the integer to a string:
+                message = "Your score is: " + str(player_score)
+                print(message)
+            </div>
+            
+            <div class="key-concept">
+                <h4>⚠️ Be Careful with Casting!</h4>
+                <p class="mb-0">You can only cast values that make sense. For example, `int("123")` works perfectly, but `int("hello")` will cause a `ValueError` because the string "hello" cannot be interpreted as a whole number.</p>
+            </div>
+        </section>
+
+        <section class="text-center py-5">
+            <h2>You've Completed Module 2!</h2>
+            <p class="lead">Excellent work! You now understand the most critical concept in programming: how to store, label, and manage different types of data using variables. This skill is the bedrock of everything you will build from now on.</p>
+            <p>Next up, we'll learn how to make your programs intelligent by enabling them to make decisions based on this data.</p>
+            <a href="module3.html" class="btn btn-success btn-lg mt-3 next-module-link">
+                On to Module 3: Control Structures & Decision Making &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTECH World. All Rights Reserved. Building your programming future, one module at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

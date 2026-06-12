@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>What Is My User Agent? - Free Online UA Detector</title>
+    <meta name="description" content="Instantly find your browser's User Agent (UA) string and see a detailed breakdown of your browser, OS, and device type with our free online tool.">
+    <meta name="keywords" content="what is my user agent, user agent, my ua, user agent string, browser user agent, check user agent">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        #user-agent-string {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e9ecef;
+            word-break: break-all;
+        }
+        .details-card .list-group-item {
+            display: flex;
+            align-items: center;
+        }
+        .details-card .icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+            color: #0d6efd;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+        .info-section code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #d63384;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="https://egotechworld.com/aitools/list.php">EgoTechWorld AI Tools</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">What Is My User Agent?</h1>
+            <p class="lead">Your browser sends the following User Agent string with every request.</p>
+        </header>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <div class="input-group">
+                    <p id="user-agent-string" class="form-control form-control-lg mb-0 p-3" style="height: auto;"></p>
+                    <button id="copy-btn" class="btn btn-outline-secondary" title="Copy User Agent">
+                        <i class="bi bi-clipboard"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm details-card">
+            <div class="card-header">
+                <h5 class="mb-0">Parsed Details</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="bi bi-browser-chrome icon"></i>
+                    <div>
+                        <small class="text-muted">Browser</small>
+                        <div id="browser-info" class="fw-bold">--</div>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-pc-display-horizontal icon"></i>
+                    <div>
+                        <small class="text-muted">Operating System (OS)</small>
+                        <div id="os-info" class="fw-bold">--</div>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-phone icon"></i>
+                    <div>
+                        <small class="text-muted">Device</small>
+                        <div id="device-info" class="fw-bold">--</div>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-cpu icon"></i>
+                    <div>
+                        <small class="text-muted">CPU Architecture</small>
+                        <div id="cpu-info" class="fw-bold">--</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is a User Agent?</h2>
+            <p>A <strong>User Agent (UA)</strong> is a string of text that your web browser sends to every website you visit. It acts like a digital name tag, identifying your browser, its version number, and your operating system to the web server. This allows the server to understand what kind of device is accessing it.</p>
+
+            <h3>What is it Used For?</h3>
+            <ul>
+                <li><strong>Content Adaptation:</strong> Web servers can use the User Agent to serve different versions of a website optimized for specific browsers or devices. For example, it might send a simpler, mobile-friendly version of a site to a phone, and a full-featured version to a desktop computer.</li>
+                <li><strong>Web Analytics:</strong> Services like Google Analytics use the User Agent to gather statistics on which browsers and operating systems visitors are using. This helps website owners understand their audience's technology.</li>
+                <li><strong>Troubleshooting & Development:</strong> Developers use the User Agent to identify and debug issues that may only occur on a specific browser, version, or operating system.</li>
+                <li><strong>Bot Detection:</strong> Servers can identify web crawlers like Googlebot by their unique User Agent strings.</li>
+            </ul>
+            
+            <h3>Examples of User Agent Strings</h3>
+            <p>User Agent strings can vary greatly. Here are a few examples:</p>
+            <p><strong>Chrome on Windows 10:</strong></p>
+            <pre class="bg-light p-2 rounded"><code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36</code></pre>
+            <p><strong>Safari on an iPhone:</strong></p>
+            <pre class="bg-light p-2 rounded"><code>Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1</code></pre>
+            <p><strong>Googlebot (Google's Web Crawler):</strong></p>
+            <pre class="bg-light p-2 rounded"><code>Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)</code></pre>
+        </section>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.37/src/ua-parser.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const uaStringEl = document.getElementById('user-agent-string');
+            const copyBtn = document.getElementById('copy-btn');
+            const browserInfoEl = document.getElementById('browser-info');
+            const osInfoEl = document.getElementById('os-info');
+            const deviceInfoEl = document.getElementById('device-info');
+            const cpuInfoEl = document.getElementById('cpu-info');
+
+            // --- Main Detection and Display Function ---
+            const displayUserAgentInfo = () => {
+                const uaString = navigator.userAgent;
+                uaStringEl.textContent = uaString;
+                
+                // Parse the UA string
+                const parser = new UAParser();
+                const result = parser.getResult();
+                
+                // Display parsed info
+                const browserName = result.browser.name || 'Unknown';
+                const browserVersion = result.browser.version || '';
+                browserInfoEl.textContent = `${browserName} ${browserVersion}`;
+
+                const osName = result.os.name || 'Unknown';
+                const osVersion = result.os.version || '';
+                osInfoEl.textContent = `${osName} ${osVersion}`;
+
+                let deviceType = result.device.type || 'desktop';
+                const deviceVendor = result.device.vendor || '';
+                const deviceModel = result.device.model || '';
+                deviceInfoEl.textContent = `${deviceVendor} ${deviceModel} (${deviceType.charAt(0).toUpperCase() + deviceType.slice(1)})`;
+
+                cpuInfoEl.textContent = result.cpu.architecture || 'Unknown';
+            };
+            
+            // --- Copy Button Logic ---
+            const handleCopy = () => {
+                navigator.clipboard.writeText(navigator.userAgent).then(() => {
+                    const icon = copyBtn.querySelector('i');
+                    const originalIconClass = icon.className;
+                    icon.className = 'bi bi-check-lg';
+                    copyBtn.classList.add('btn-success');
+                    
+                    setTimeout(() => {
+                        icon.className = originalIconClass;
+                        copyBtn.classList.remove('btn-success');
+                    }, 2000);
+                });
+            };
+
+            // --- Event Listeners and Initialization ---
+            copyBtn.addEventListener('click', handleCopy);
+            displayUserAgentInfo();
+        });
+    </script>
+</body>
+</html>

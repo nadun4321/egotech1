@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js සම්පූර්ණ මාර්ගෝපදේශය (The Definitive Guide)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+        --bg-color: #f8f9fa;
+        --card-bg-color: #ffffff;
+        --primary-color: #22c55e; /* A professional green for Node.js */
+        --secondary-color: #16a34a;
+        --text-color: #1f2937;
+        --secondary-text-color: #4b5563;
+        --border-color: #e5e7eb;
+        --code-bg-color: #1e293b; /* Dark blue for code blocks */
+        --main-font: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--main-font);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.8;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .hero-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        text-align: center;
+        padding: 4rem 1.5rem;
+    }
+    .hero-header h1 { font-weight: 700; font-size: 3.5em; letter-spacing: -1.5px; margin-bottom: 0.5rem; }
+    .hero-header p { font-size: 1.2em; max-width: 700px; margin: 0 auto; opacity: 0.9; }
+    
+    .toc { background: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem auto; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+    .toc h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .toc ul { list-style-type: none; padding-left: 0; }
+    .toc ul > li { margin-bottom: 0.75rem; font-weight: 600; }
+    .toc ul > li > a { text-decoration: none; color: var(--primary-color); }
+    .toc ul ul { margin-top: 0.5rem; padding-left: 1.5rem; }
+    .toc ul ul li { font-weight: 400; margin-bottom: 0.5rem; }
+    .toc ul ul li a { color: var(--secondary-text-color); }
+
+    .card { background-color: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+    .card h2, .card h3, .card h4 { color: var(--text-color); font-weight: 600; }
+    .card h2 { font-size: 2em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; color: var(--primary-color);}
+    .card h3 { font-size: 1.5em; margin-top: 2rem; margin-bottom: 1rem; }
+    .card h4 { font-size: 1.2em; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--secondary-color); }
+    .card p, .card ul { margin-bottom: 1rem; color: var(--secondary-text-color); }
+    .card li { margin-bottom: 0.5rem; margin-left: 1.2rem; }
+    
+    pre { background-color: var(--code-bg-color); color: #f8f9fa; padding: 1.5rem; border-radius: 8px; font-family: 'SF Mono', 'Courier New', monospace; font-size: 14px; position: relative; white-space: pre-wrap; word-wrap: break-word;}
+    code { font-family: 'SF Mono', 'Courier New', monospace; background-color: #e8f5e9; color: #1e8e3e; padding: 3px 6px; border-radius: 4px; }
+    pre code { color: #f8f9fa; background-color: transparent; padding: 0; }
+    pre .com{ color: #9ca3af; }
+    pre .kw{ color: #82aaff; font-weight: 600; }
+    
+    .note { background: #e6f7ff; border-left: 5px solid #007bff; padding: 1.5rem; border-radius: 6px; margin: 1.5rem 0;}
+    .note h4 { color: #0056b3; margin-top: 0; }
+    
+    .footer { text-align: center; padding: 2rem; margin-top: 2rem; font-size: 0.9em; color: var(--secondary-text-color); }
+  </style>
+</head>
+<body>
+
+<header class="hero-header">
+  <h1><i class="fa-brands fa-node-js"></i> Node.js: සම්පූර්ණ මාර්ගෝපදේශය</h1>
+  <p>Front-end සිට Back-end දක්වා ඔබගේ ගමන ආරම්භ කරමු. JavaScript භාවිතයෙන් බලවත් සර්වර් නිර්මාණය කරන ආකාරය මුල සිට ඉගෙන ගන්න.</p>
+</header>
+
+<main class="container">
+
+  <section class="toc">
+      <h2><i class="fa-solid fa-book-open"></i> මාර්ගෝපදේශයේ අන්තර්ගතය</h2>
+      <ul>
+        <li><a href="#part1">1. හැඳින්වීම: Server-Side JavaScript විප්ලවය</a>
+            <ul>
+                <li><a href="#what-is-node">Node.js යනු කුමක්ද?</a></li>
+                <li><a href="#why-node">Node.js භාවිතා කරන්නේ ඇයි? (Asynchronous I/O සහ Event Loop)</a></li>
+            </ul>
+        </li>
+        <li><a href="#part2">2. ආරම්භක පියවර (Getting Started)</a>
+            <ul>
+                <li><a href="#installation">Node.js ස්ථාපනය කිරීම</a></li>
+                <li><a href="#first-script">ඔබගේ පළමු Node.js Script එක</a></li>
+            </ul>
+        </li>
+        <li><a href="#part3">3. Node.js හි හරය: Core Modules</a>
+            <ul>
+                <li><a href="#modules">CommonJS සහ ES Modules</a></li>
+                <li><a href="#fs-module">File System (fs) Module</a></li>
+                <li><a href="#path-module">Path Module</a></li>
+                <li><a href="#http-module">HTTP Module: ඔබේම Web Server එකක්</a></li>
+            </ul>
+        </li>
+        <li><a href="#part4">4. NPM: The Power of the Ecosystem</a>
+            <ul>
+                <li><a href="#package-json">package.json යනු කුමක්ද?</a></li>
+                <li><a href="#installing-packages">Packages ස්ථාපනය කිරීම (Express & Nodemon)</a></li>
+            </ul>
+        </li>
+        <li><a href="#part5">5. Express.js සමග සරල Web Server එකක්</a>
+            <ul>
+                <li><a href="#express-intro">Express යනු කුමක්ද?</a></li>
+                <li><a href="#basic-server">Basic Server සහ Routing</a></li>
+                <li><a href="#static-files">Static Files පෙන්වීම</a></li>
+            </ul>
+        </li>
+        <li><a href="#part6">6. මීළඟට කුමක්ද?</a></li>
+      </ul>
+  </section>
+
+  <article class="card" id="part1">
+    <h2><i class="fa-solid fa-rocket"></i> 1. හැඳින්වීම: Server-Side JavaScript විප්ලවය</h2>
+    <p>
+      ඔබ මේ වන විට JavaScript භාවිතා කර, පරිශීලකයාගේ වෙබ් බ්‍රව්සරය තුල (client-side) ක්‍රියාත්මක වන, අන්තර්ක්‍රියාකාරී වෙබ් පිටු නිර්මාණය කරන ආකාරය (React වැනි library එකක් සමග) ඉගෙනගෙන ඇත. නමුත්, වෙබ් අඩවියක සම්පූර්ණ ක්‍රියාකාරීත්වයට තවත් කොටසක් අවශ්‍ය වේ: එනම් **Back-end** හෙවත් **Server-side** එකයි. දත්ත ගබඩා කිරීම, පරිශීලකයන්ව තහවුරු කිරීම (authentication), සහ සංකීර්ණ ව්‍යාපාරික තර්කනය (business logic) ක්‍රියාත්මක වන්නේ මෙහිය.
+    </p>
+    <p>
+      ঐතිහාසිකව, back-end නිර්මාණය සඳහා PHP, Python, Java, Ruby වැනි භාෂා භාවිතා විය. මෙහිදී front-end සඳහා JavaScript ද, back-end සඳහා වෙනත් භාෂාවක් ද ඉගෙන ගැනීමට සිදුවිය. <strong>Node.js මෙම තත්වය සම්පූර්ණයෙන්ම වෙනස් කළේය.</strong> එය JavaScript, බ්‍රව්සරයෙන් පිටතට ගෙන, server-side එකේ ද ක්‍රියාත්මක වීමට ඉඩ සලසන ලදී. දැන් ඔබට front-end සහ back-end යන දෙකම එකම භාෂාවකින්, එනම් JavaScript වලින්, නිර්මාණය කිරීමේ හැකියාව ඇත.
+    </p>
+
+    <h3 id="what-is-node">Node.js යනු කුමක්ද?</h3>
+    <p>
+      Node.js යනු <strong>JavaScript Runtime Environment</strong> එකකි.
+    </p>
+    <ul>
+      <li><strong>Runtime Environment:</strong> මෙය සරලවම, JavaScript කේතයක් ක්‍රියාත්මක කිරීමට අවශ්‍ය සියලුම මෙවලම් අඩංගු මෘදුකාංගයකි. වෙබ් බ්‍රව්සරය යනු client-side JavaScript සඳහා වන runtime environment එකකි. Node.js යනු server-side JavaScript සඳහා වන runtime environment එකයි.</li>
+      <li><strong>Chrome's V8 Engine:</strong> Node.js, Google Chrome බ්‍රව්සරය බලගන්වන, ඉතා වේගවත් සහ බලවත් V8 JavaScript එන්ජිම මත ගොඩනගා ඇත.</li>
+    </ul>
+    <div class="note">
+      <h4><i class="fa-solid fa-circle-exclamation"></i> Node.js යනු කුමක්ද සහ කුමක් නොවන්නේද?</h4>
+      <ul>
+        <li><strong>Node.js යනු Programming භාෂාවක් නොවේ.</strong> භාෂාව JavaScript ම වේ. Node.js යනු එම භාෂාව server එකේ ක්‍රියාත්මක කරන පරිසරයයි.</li>
+        <li><strong>Node.js යනු Framework එකක් නොවේ.</strong> Express.js, NestJS වැනි දේ Node.js මත ගොඩනැගූ frameworks වේ. Node.js යනු එම frameworks ක්‍රියාත්මක වන පදනමයි.</li>
+      </ul>
+    </div>
+    
+    <h3 id="why-node">Node.js භාවිතා කරන්නේ ඇයි? එහි ඇති සුවිශේෂීත්වය</h3>
+    <p>Node.js හි ඇති ජනප්‍රියත්වයට ප්‍රධානම හේතුව එහි ඇති <strong>Asynchronous, Non-Blocking I/O</strong> ආකෘතියයි. මෙය තේරුම් ගැනීම ඉතා වැදගත් වේ.</p>
+    
+    <h4>Blocking (Synchronous) vs. Non-Blocking (Asynchronous)</h4>
+    <p>මෙය තේරුම් ගැනීමට සරල උදාහරණයක් ගනිමු. කාර්යබහුල අවන්හලක් සිතන්න.</p>
+    <ul>
+        <li><strong>Blocking ආකෘතිය (එක් සූපවේදියෙක්):</strong> සූපවේදියා එක් ඇණවුමක් (order) භාරගෙන, එය සම්පූර්ණයෙන්ම පිස අවසන් කරන තුරු, ඊළඟ ඇණවුම භාර ගන්නේ නැත. බත් එකක් ලිපේ තැබුවොත්, එය ඉදී අවසන් වන තුරු, ඔහු වෙන කිසිවක් නොකර බලා සිටී. මෙය කාලය අපතේ යැවීමකි. බොහෝ සාම්ප්‍රදායික server-side භාෂා මෙම ක්‍රමයට ක්‍රියා කරයි.</li>
+        <li><strong>Non-Blocking ආකෘතිය (දක්ෂ සූපවේදියෙක්):</strong> සූපවේදියා බත් එක ලිපේ තබා, එය ඉදීගෙන එන අතරතුර, ඊළඟ ඇණවුමේ එළවළු කැපීම ආරම්භ කරයි. බත් එක ඉදුනු වහාම (event එකක්), ඔහු ගොස් එය බා ගනී. ඔහු එකවර වැඩ කිහිපයක් කළමනාකරණය කරයි. <strong>Node.js ක්‍රියා කරන්නේ මෙම දක්ෂ සූපවේදියා මෙනි.</strong></li>
+    </ul>
+
+    <h4>The Event Loop: Node.js හි හදවත</h4>
+    <p>
+      Node.js මෙම Non-blocking ක්‍රියාවලිය කළමනාකරණය කරන්නේ **Event Loop** එක මගිනි.
+    </p>
+    <p>
+      ඔබ файල් එකක් කියවීම (file read) හෝ database එකකින් දත්ත ලබාගැනීම (database query) වැනි කාලය ගතවන I/O (Input/Output) කාර්යයක් Node.js වෙත ලබා දුන් විට, Node.js එම කාර්යය system kernel එකට භාර දී, එය අවසන් වන තුරු බලා නොසිට, වහාම ඊළඟ කේත පේළිය ක්‍රියාත්මක කරයි.
+    </p>
+    <p>
+      I/O කාර්යය අවසන් වූ විට, system kernel එක විසින් Node.js වෙත දන්වයි. එවිට Event Loop එක විසින් එම කාර්යයට අදාළව ඔබ ලබා දුන් callback function එක ක්‍රියාත්මක කරයි. මෙමගින්, Node.js හට එක thread එකක් පමණක් භාවිතා කර, එකවර දහස් ගණනක් සම්බන්ධතා (connections) ඉතා කාර්යක්ෂමව හැසිරවීමේ හැකියාව ලැබේ. Chat applications, real-time services, සහ API endpoints වැනි I/O-intensive යෙදුම් සඳහා Node.js ඉතාමත්ම සුදුසු වන්නේ එබැවිනි.
+    </p>
+  </article>
+
+  <article class="card" id="part2">
+      <h2><i class="fa-solid fa-play"></i> 2. ආරම්භක පියවර (Getting Started)</h2>
+      <p>Node.js සමග වැඩ කිරීම ආරම්භ කිරීම ඉතා පහසුය. අපි මූලික පියවරයන් දෙස බලමු.</p>
+
+      <h3 id="installation">Node.js ස්ථාපනය කිරීම</h3>
+      <p>
+        පළමුව, ඔබගේ පරිගණකයේ Node.js ස්ථාපනය කරගත යුතුය. <a href="https://nodejs.org/" target="_blank">nodejs.org</a> නිල වෙබ් අඩවියට පිවිසෙන්න. එහිදී ඔබට ප්‍රධාන සංස්කරණ දෙකක් දැකගත හැක:
+      </p>
+      <ul>
+        <li><strong>LTS (Long Term Support):</strong> මෙය වඩාත්ම ස්ථාවර (stable) සහ බොහෝ පරිශීලකයන් සඳහා නිර්දේශිත සංස්කරණයයි.</li>
+        <li><strong>Current:</strong> නවතම features අඩංගු වන නමුත්, යම් යම් දෝෂ පැවතිය හැකි සංස්කරණයයි.</li>
+      </ul>
+      <p>
+        ඔබ ආරම්භකයෙක් නම්, <strong>LTS</strong> සංස්කරණය download කර, සාමාන්‍ය මෘදුකාංගයක් මෙන් install කරගන්න. ස්ථාපනය සාර්ථකදැයි බැලීමට, ඔබගේ terminal එක open කර පහත විධාන ක්‍රියාත්මක කර බලන්න:
+      </p>
+<pre><code>node -v
+npm -v
+</code></pre>
+      <p>මෙම විධාන මගින් ඔබ ස්ථාපනය කළ Node.js සහ NPM (Node Package Manager) වල versions පෙන්වයි නම්, ඔබගේ ස්ථාපනය සාර්ථකයි.</p>
+
+      <h3 id="first-script">ඔබගේ පළමු Node.js Script එක</h3>
+      <p>දැන් අපි සරල Node.js script එකක් ලියා ක්‍රියාත්මක කරමු.</p>
+      <p>1. ඔබගේ පරිගණකයේ ෆෝල්ඩරයක් සාදා, එය VS Code වැනි code editor එකකින් open කරගන්න.</p>
+      <p>2. එම ෆෝල්ඩරය තුල <code>app.js</code> නමින් අලුත් ගොනුවක් සාදන්න.</p>
+      <p>3. එම ගොනුව තුල පහත කේතය ඇතුළත් කරන්න:</p>
+<pre><code>// app.js
+const message = "Hello from Node.js!";
+console.log(message);
+
+function add(a, b) {
+    return a + b;
+}
+
+console.log(`The sum of 5 and 10 is: ${add(5, 10)}`);
+</code></pre>
+      <p>4. දැන්, terminal එක open කර, පහත විධානය මගින් මෙම script එක ක්‍රියාත්මක කරන්න:</p>
+<pre><code>node app.js</code></pre>
+      <p>ඔබට ප්‍රතිඵලය ලෙස පහත දේ terminal එකේ දිස්වනු ඇත:</p>
+<pre><code>Hello from Node.js!
+The sum of 5 and 10 is: 15
+</code></pre>
+      <p>සුභ පැතුම්! ඔබ දැන් ඔබගේ පළමු Node.js script එක සාර්ථකව ක්‍රියාත්මක කර ඇත.</p>
+  </article>
+  
+  <article class="card" id="part3">
+    <h2><i class="fa-solid fa-puzzle-piece"></i> 3. Node.js හි හරය: Core Modules</h2>
+    <p>Node.js හි ඇති බලය වැඩි කරන්නේ එහි ඇති Core Modules මගිනි. මේවා Node.js සමගම එන, ගොනු පද්ධතිය (File System) හැසිරවීම, ජාලකරණය (Networking), සහ මෙහෙයුම් පද්ධතිය (Operating System) සමග ක්‍රියා කිරීම වැනි විවිධ කාර්යයන් සඳහා නිර්මාණය කරන ලද libraries වේ.</p>
+
+    <h3 id="modules">CommonJS සහ ES Modules</h3>
+    <p>
+      විශාල යෙදුම් නිර්මාණය කිරීමේදී, අපගේ සියලුම කේත එකම ගොනුවක තැබීම ප්‍රායෝගික නොවේ. Modules මගින් අපට කේතය, නැවත භාවිත කළ හැකි, කුඩා කොටස් වලට (වෙන වෙනම ගොනු) වෙන් කිරීමට ඉඩ සලසයි. Node.js හි ප්‍රධාන module systems දෙකක් ඇත.
+    </p>
+    <ul>
+      <li><strong>CommonJS (CJS):</strong> Node.js හි සම්ප්‍රදායික module system එකයි. මෙහිදී <code>require()</code> මගින් module එකක් import කරන අතර, <code>module.exports</code> මගින් export කරයි.</li>
+      <li><strong>ES Modules (ESM):</strong> නවීන JavaScript standard එකයි. මෙහිදී <code>import</code> සහ <code>export</code> keywords භාවිතා කරයි. නවීන Node.js ව්‍යාපෘති සඳහා නිර්දේශිත ක්‍රමය මෙයයි.</li>
+    </ul>
+
+    <h3 id="fs-module">File System (fs) Module</h3>
+    <p>
+      <code>fs</code> module එක මගින් අපට පරිගණකයේ ඇති ගොනු (files) කියවීමට, ලිවීමට, සහ හැසිරවීමට හැකියාව ලැබේ. මෙය server-side development හිදී ඉතාමත්ම වැදගත් වේ.
+    </p>
+    <h4>Asynchronous File Reading (Non-Blocking)</h4>
+    <p>මෙය වඩාත්ම නිර්දේශිත ක්‍රමයයි. මෙහිදී, файල් එක කියවා අවසන් වූ පසු ක්‍රියාත්මක වන callback function එකක් ලබා දේ.</p>
+<pre><code>import fs from 'fs'; // fs module එක import කිරීම
+
+// 'note.txt' නමැති ගොනුව කියවීම
+fs.readFile('./note.txt', 'utf8', (err, data) => {
+    if (err) {
+        console.error("Error reading the file:", err);
+        return;
+    }
+    console.log("File content:", data);
+});
+
+console.log("Reading file..."); // මෙම පේළිය, ගොනුව කියවා අවසන් වීමට පෙර ක්‍රියාත්මක වේ.
+</code></pre>
+    
+    <h4>Synchronous File Reading (Blocking)</h4>
+    <p>මෙහිදී, ගොනුව කියවා අවසන් වන තුරු, program එකේ ඊළඟ පේළිය ක්‍රියාත්මක වීම නැවතී පවතී.</p>
+<pre><code>import fs from 'fs';
+
+try {
+    const data = fs.readFileSync('./note.txt', 'utf8');
+    console.log("File content:", data);
+} catch (err) {
+    console.error("Error reading the file:", err);
+}
+
+console.log("This will only run after the file is read.");
+</code></pre>
+
+    <h3 id="path-module">Path Module</h3>
+    <p>
+      විවිධ මෙහෙයුම් පද්ධති (Windows, macOS, Linux) වලදී file paths ලියන ආකාරය වෙනස් වේ (උදා: <code>\</code> vs <code>/</code>). <code>path</code> module එක මගින්, ඕනෑම මෙහෙයුම් පද්ධතියකට ගැලපෙන පරිදි, නිවැරදි file paths නිර්මාණය කිරීමට අපට උපකාරී වේ.
+    </p>
+<pre><code>import path from 'path';
+
+// __dirname මගින් වත්මන් script එක ඇති ෆෝල්ඩරයේ path එක ලබා දෙයි
+const filePath = path.join(__dirname, 'files', 'data.json');
+
+console.log(filePath); // ප්‍රතිඵලය ඔබගේ OS එකට ගැලපෙන පරිදි සකස් වේ
+</code></pre>
+
+    <h3 id="http-module">HTTP Module: ඔබේම Web Server එකක්</h3>
+    <p>
+      Node.js හි ඇති බලවත්ම core modules වලින් එකකි. <code>http</code> module එක භාවිතා කර, Express වැනි framework එකක් නොමැතිව, ඔබට මුල සිටම සරල web server එකක් නිර්මාණය කළ හැක.
+    </p>
+<pre><code>import http from 'http';
+
+const server = http.createServer((req, res) => {
+    // req (request) object එක මගින් client ගෙන් එන ඉල්ලීම පිළිබඳ තොරතුරු ලැබේ.
+    // res (response) object එක මගින් client වෙත පිළිතුරක් යැවිය හැක.
+
+    // URL එක අනුව විවිධ පිළිතුරු යැවීම
+    if (req.url === '/') {
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end('&lt;h1&gt;Welcome to the Home Page!&lt;/h1&gt;');
+    } else if (req.url === '/about') {
+        res.writeHead(200, { 'Content-Type': 'text/plain' });
+        res.end('This is the About Page.');
+    } else {
+        res.writeHead(404, { 'Content-Type': 'text/html' });
+        res.end('&lt;h1&gt;404 - Page Not Found&lt;/h1&gt;');
+    }
+});
+
+const PORT = 3000;
+
+// Server එක 3000 port එකෙන් listen කිරීම
+server.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+</code></pre>
+      <p>මෙම කේතය ක්‍රියාත්මක කර, ඔබගේ බ්‍රව්සරයෙන් <code>http://localhost:3000</code> වෙත පිවිසි විට, ඔබට "Welcome to the Home Page!" යන පණිවිඩය දැකගත හැක.</p>
+  </article>
+
+  <article class="card" id="part4">
+    <h2><i class="fa-brands fa-npm"></i> 4. NPM: The Power of the Ecosystem</h2>
+    <p>NPM (Node Package Manager) යනු Node.js ලෝකයේ හදවතයි. එය ලෝකයේ විශාලතම මෘදුකාංග ගබඩාව (software registry) වන අතර, මිලියන ගණනක් නැවත භාවිත කළ හැකි කේත කොටස් (packages) එහි අඩංගු වේ. Express, Nodemon, Lodash වැනි දහස් ගණනක් packages, NPM හරහා අපගේ ව්‍යාපෘති වලට පහසුවෙන් එක් කරගත හැක.</p>
+      
+    <h3 id="package-json"><code>package.json</code> යනු කුමක්ද?</h3>
+    <p>
+      <code>package.json</code> යනු Node.js ව්‍යාපෘතියක "හැඳුනුම්පත" වැනිය. මෙම JSON ගොනුව තුල,
+    </p>
+    <ul>
+      <li>ව්‍යාපෘතියේ නම, සංස්කරණය, විස්තරය වැනි මූලික තොරතුරු.</li>
+      <li>ව්‍යාපෘතිය ක්‍රියාත්මක වීමට අවශ්‍ය packages ලැයිස්තුව (dependencies).</li>
+      <li>ව්‍යාපෘතිය සඳහා වන විධාන (scripts).</li>
+    </ul>
+    <p>යන දේ අඩංගු වේ. අලුත් ව්‍යාපෘතියක් ආරම්භයේදී, <code>npm init -y</code> විධානය මගින් මූලික <code>package.json</code> ගොනුවක් සාදාගත හැක.</p>
+
+    <h3 id="installing-packages">Packages ස්ථාපනය කිරීම</h3>
+    <p>NPM මගින් package එකක් ස්ථාපනය කිරීම ඉතා සරලය.</p>
+    <pre><code>npm install &lt;package_name&gt;</code></pre>
+    <p>
+      මෙම විධානය ක්‍රියාත්මක කළ විට:
+    </p>
+    <ol>
+      <li>NPM විසින් එම package එක සහ එයට අවශ්‍ය අනෙකුත් packages, <code>node_modules</code> නම් ෆෝල්ඩරයකට download කරයි.</li>
+      <li><code>package.json</code> ගොනුවේ <code>dependencies</code> කොටසට එම package එකේ නම සහ version එක එක් කරයි.</li>
+      <li><code>package-lock.json</code> ගොනුවක් සාදා, ස්ථාපනය වූ සියලුම packages වල නිශ්චිත versions එහි සටහන් කරයි. මෙය කණ්ඩායමක් ලෙස වැඩ කිරීමේදී, සැමගේ පරිගණක වල එකම versions තිබීම සහතික කරයි.</li>
+    </ol>
+
+    <h4>උදාහරණ: Nodemon ස්ථාපනය කිරීම</h4>
+    <p>
+      <strong>Nodemon</strong> යනු development සඳහා ඉතා ප්‍රයෝජනවත් tool එකකි. අපගේ කේතයේ යම් වෙනසක් සිදු කළ විට, එය ස්වයංක්‍රීයවම server එක restart කරයි. මෙය development dependency එකක් ලෙස ස්ථාපනය කරමු.
+    </p>
+<pre><code>npm install nodemon --save-dev</code></pre>
+    <p>දැන්, <code>package.json</code> ගොනුවේ <code>scripts</code> කොටසට පහත පරිදි "dev" script එකක් එක් කරන්න.</p>
+<pre><code>"scripts": {
+  "start": "node app.js",
+  "dev": "nodemon app.js"
+}
+</code></pre>
+    <p>දැන්, <code>npm run dev</code> විධානය ක්‍රියාත්මක කළ විට, Nodemon මගින් ඔබගේ server එක ආරම්භ වේ.</p>
+  </article>
+
+  <article class="card" id="part5">
+    <h2><i class="fa-solid fa-server"></i> 5. Express.js සමග සරල Web Server එකක්</h2>
+    <p>Node.js හි ඇති <code>http</code> module එක බලවත් වුවත්, සංකීර්ණ යෙදුම් නිර්මාණය කිරීමේදී එය වෙහෙසකර විය හැක. <strong>Express.js</strong> යනු Node.js සඳහා වන, ඉතා ජනප්‍රිය, minimal, සහ flexible web application framework එකකි. එය routing, middleware, සහ template engines වැනි දේ ඉතා පහසුවෙන් හැසිරවීමට අපට ඉඩ සලසයි.</p>
+    
+    <h3 id="express-intro">Express ස්ථාපනය කරමු</h3>
+<pre><code>npm install express</code></pre>
+
+    <h3 id="basic-server">Basic Server සහ Routing</h3>
+    <p>Express සමග web server එකක් නිර්මාණය කිරීම කොතරම් පහසුදැයි බලන්න.</p>
+<pre><code>import express from 'express';
+
+const app = express(); // Express app එකක් නිර්මාණය කිරීම
+const port = 3000;
+
+// Home Route (GET request to '/')
+app.get('/', (req, res) => {
+    res.send('&lt;h1&gt;Hello from Express!&lt;/h1&gt;');
+});
+
+// About Route
+app.get('/about', (req, res) => {
+    res.send('This is the About page created with Express.');
+});
+
+// API Route - JSON දත්ත යැවීම
+app.get('/api/users', (req, res) => {
+    const users = [
+        { id: 1, name: 'Nimal' },
+        { id: 2, name: 'Sunil' }
+    ];
+    res.json(users); // res.json() මගින් JavaScript object එකක් JSON බවට පත් කර යවයි
+});
+
+// Route with Parameters
+app.get('/users/:id', (req, res) => {
+    const userId = req.params.id;
+    res.send(`You requested information for User ID: ${userId}`);
+});
+
+app.listen(port, () => {
+    console.log(`Express server running at http://localhost:${port}`);
+});
+</code></pre>
+    
+    <h3 id="static-files">Static Files පෙන්වීම (Serving Static Files)</h3>
+    <p>
+      ඔබගේ HTML, CSS, client-side JavaScript, සහ images වැනි ගොනු පරිශීලකයාට පෙන්වීමට, Express හි <code>express.static</code> middleware එක භාවිතා කළ හැක.
+    </p>
+    <p>
+      1. ඔබගේ project එකේ <code>public</code> නමින් ෆෝල්ඩරයක් සාදන්න.
+    </p>
+    <p>
+      2. ඒ තුල, <code>index.html</code>, <code>styles.css</code> වැනි ගොනු තබන්න.
+    </p>
+    <p>
+      3. ඔබගේ server file එකට පහත කේතය එක් කරන්න.
+    </p>
+<pre><code>// 'public' ෆෝල්ඩරය static file server එකක් ලෙස සැකසීම
+app.use(express.static('public'));
+</code></pre>
+      <p>දැන්, <code>http://localhost:3000</code> වෙත පිවිසි විට, <code>public/index.html</code> ගොනුව ස්වයංක්‍රීයවම දිස්වේ.</p>
+  </article>
+
+  <article class="card" id="part6">
+    <h2><i class="fa-solid fa-graduation-cap"></i> 6. මීළඟට කුමක්ද?</h2>
+    <p>සුභ පැතුම්! ඔබ දැන් Node.js හි මූලික සංකල්ප වල සිට, Express භාවිතා කර සරල වෙබ් සර්වර් එකක් නිර්මාණය කරන ආකාරය දක්වා විශාල දැනුම් සම්භාරයක් ලබා ඇත. මෙය ඔබගේ back-end development ගමනේ දැවැන්ත පියවරකි.</p>
+    <p>ඔබගේ දැනුම තවදුරටත් වර්ධනය කරගැනීමට, ඔබට පහත මාතෘකා ගවේෂණය කළ හැක:</p>
+    <ul>
+      <li><strong>Databases:</strong> MongoDB (NoSQL) හෝ PostgreSQL (SQL) වැනි database එකකට Node.js සම්බන්ධ කරන ආකාරය.</li>
+      <li><strong>REST APIs:</strong> React වැනි front-end යෙදුම් සමග සන්නිවේදනය කළ හැකි, සම්පූර්ණ REST API එකක් නිර්මාණය කිරීම.</li>
+      <li><strong>Authentication & Authorization:</strong> පරිශීලකයන්ව ලියාපදිංචි කර, login කර, ඔවුන්ගේ ප්‍රවේශය පාලනය කරන ආකාරය (JWT - JSON Web Tokens).</li>
+      <li><strong>Deployment:</strong> ඔබ නිර්මාණය කළ Node.js යෙදුම, Heroku, Vercel, හෝ DigitalOcean වැනි වේදිකාවක deploy කර, ලෝකයටම පෙනෙන සේ සකස් කරන ආකාරය.</li>
+    </ul>
+    <p>
+      නිරන්තරයෙන් අලුත් දේ ඉගෙන ගැනීම සහ කුඩා ව්‍යාපෘති නිර්මාණය කිරීම, දක්ෂ full-stack developer කෙනෙකු වීමට ඇති හොඳම මාර්ගයයි.
+    </p>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 - Node.js සම්පූර්ණ මාර්ගෝපදේශය. සියලුම හිමිකම් ඇවිරිණි.</p>
+</footer>
+
+</body>
+</html>

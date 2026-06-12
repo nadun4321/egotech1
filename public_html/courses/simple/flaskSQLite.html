@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask & SQLite CRUD Tutorial: Simple Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background-color: #343a40; /* Flask's dark gray */
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,.03);
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .shell-code {
+            background-color: #333;
+            color: #fff;
+        }
+        code {
+            color: #e6db74;
+        }
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .function {
+            color: #61afef;
+        }
+        .string {
+            color: #98c379;
+        }
+        .decorator {
+            color: #e5c07b;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">Build a CRUD App with Flask & SQLite 🐍</h1>
+            <p class="lead">A Beginner's Guide to Creating a Simple Blog Manager from a Single File.</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">Lightweight, Powerful, and Pythonic! ✨</h4>
+            <p>Flask is a "micro" web framework for Python, meaning it provides the essentials for web development without imposing a rigid structure. It's perfect for learning and for building everything from small projects to large, complex applications.</p>
+            <hr>
+            <p class="mb-0">In this tutorial, we will build a complete **Blog Post Manager** that demonstrates the four fundamental **CRUD** operations: **C**reate, **R**ead, **U**pdate, and **D**elete posts using Flask and Python's built-in SQLite database engine.</p>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 0: Prerequisites & Goal 🎯
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Project Goal</h5>
+                <p>To create a web application where a user can view a list of blog posts, add new posts, edit existing ones, and delete them.</p>
+                <h5 class="card-title mt-4">What You'll Need</h5>
+                <ul>
+                    <li><strong>Python</strong> and <strong>Pip</strong> installed on your system.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 1: Setting Up Your Flask Project 🏗️
+            </div>
+            <div class="card-body">
+                <p>Let's get our project folder and dependencies ready.</p>
+                <h6 class="mt-4">1. Create Project Structure</h6>
+                <p>Create a new folder for your project. Inside it, create a file named `app.py` and a folder named `templates`.</p>
+                <pre class="shell-code"><code>mkdir flask_blog
+cd flask_blog
+touch app.py
+mkdir templates
+</code></pre>
+
+                <h6 class="mt-4">2. Install Flask</h6>
+                <p>It's highly recommended to use a virtual environment. Open your terminal in the `flask_blog` folder and run:</p>
+                <pre class="shell-code"><code><span class="comment"># Create and activate a virtual environment (optional but recommended)</span>
+python -m venv venv
+source venv/bin/activate  <span class="comment"># On Windows, use `venv\Scripts\activate`</span>
+
+<span class="comment"># Install Flask</span>
+pip install Flask
+</code></pre>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 2: The Database (Schema & Initialization) 💾
+            </div>
+            <div class="card-body">
+                <p>We'll use a separate script to create our database and the `posts` table. This is a clean way to handle one-time setup tasks.</p>
+                <p>Create a new file named `init_db.py` in your project folder.</p>
+                
+                <pre><code><span class="comment"># init_db.py</span>
+<span class="keyword">import</span> sqlite3
+
+connection = sqlite3.<span class="function">connect</span>(<span class="string">'database.db'</span>)
+
+<span class="keyword">with open</span>(<span class="string">'schema.sql'</span>) <span class="keyword">as</span> f:
+    connection.<span class="function">executescript</span>(f.<span class="function">read</span>())
+
+connection.<span class="function">commit</span>()
+connection.<span class="function">close</span>()
+</code></pre>
+                <p>This script requires a file named `schema.sql`. Create `schema.sql` and add the SQL to define our table:</p>
+                <pre><code>-- schema.sql
+DROP TABLE IF EXISTS posts;
+
+CREATE TABLE posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL
+);
+</code></pre>
+                <p>Now, run the script from your terminal to create the `database.db` file:</p>
+                <pre class="shell-code"><code>python init_db.py</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 3: The Main Flask Application (`app.py`) 🚀
+            </div>
+            <div class="card-body">
+                <p>This is where all our application logic will live. We will build this file up, section by section. Here is the initial setup and the "Read" functionality.</p>
+                <p>Open `app.py` and add the following code:</p>
+                <pre><code><span class="keyword">import</span> sqlite3
+<span class="keyword">from</span> flask <span class="keyword">import</span> Flask, render_template, request, url_for, flash, redirect
+<span class="keyword">from</span> werkzeug.exceptions <span class="keyword">import</span> abort
+
+app = Flask(__name__)
+app.config[<span class="string">'SECRET_KEY'</span>] = <span class="string">'your secret key'</span> <span class="comment"># Change this for production</span>
+
+<span class="comment"># Function to get a database connection.</span>
+<span class="comment"># This function will be used by all our routes.</span>
+<span class="keyword">def</span> <span class="function">get_db_connection</span>():
+    conn = sqlite3.<span class="function">connect</span>(<span class="string">'database.db'</span>)
+    conn.row_factory = sqlite3.Row <span class="comment"># This allows us to access columns by name</span>
+    <span class="keyword">return</span> conn
+
+<span class="comment"># Function to get a single post by its ID</span>
+<span class="keyword">def</span> <span class="function">get_post</span>(post_id):
+    conn = <span class="function">get_db_connection</span>()
+    post = conn.<span class="function">execute</span>(<span class="string">'SELECT * FROM posts WHERE id = ?'</span>, (post_id,)).<span class="function">fetchone</span>()
+    conn.<span class="function">close</span>()
+    <span class="keyword">if</span> post <span class="keyword">is None</span>:
+        <span class="function">abort</span>(<span class="number">404</span>) <span class="comment"># Abort with a 404 Not Found error if post doesn't exist</span>
+    <span class="keyword">return</span> post
+
+<span class="comment"># --- Routes ---</span>
+
+<span class="decorator">@app.route('/')</span>
+<span class="keyword">def</span> <span class="function">index</span>():
+    conn = <span class="function">get_db_connection</span>()
+    posts = conn.<span class="function">execute</span>(<span class="string">'SELECT * FROM posts ORDER BY created DESC'</span>).<span class="function">fetchall</span>()
+    conn.<span class="function">close</span>()
+    <span class="keyword">return</span> <span class="function">render_template</span>(<span class="string">'index.html'</span>, posts=posts)
+
+<span class="comment"># ... We will add more routes for Create, Update, and Delete below ...</span>
+</code></pre>
+                <div class="alert alert-light mt-3">
+                    <strong>Key Concept: `sqlite3.Row`</strong>. By setting the connection's `row_factory`, the database cursor will return rows that behave like dictionaries. This means we can access data like `post['title']` instead of `post[2]`, making our code much more readable.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 4: The Views (HTML Templates) 🖥️
+            </div>
+            <div class="card-body">
+                <p>Now let's create the HTML files in the `templates` folder that our Flask app will render.</p>
+                
+                <h6 class="mt-4">1. `base.html` (The Main Layout)</h6>
+                <p>This file contains the common HTML structure that all other pages will extend.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;{% block title %} {% endblock %} - FlaskBlog&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+        &lt;div class="container"&gt;
+            &lt;a class="navbar-brand" href="{{ url_for('index') }}"&gt;FlaskBlog&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+    &lt;div class="container mt-4"&gt;
+        {% for message in get_flashed_messages() %}
+            &lt;div class="alert alert-success"&gt;{{ message }}&lt;/div&gt;
+        {% endfor %}
+        {% block content %} {% endblock %}
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                
+                <h6 class="mt-4">2. `index.html` (The Blog List)</h6>
+                <p>This template displays all the posts.</p>
+                <pre><code>{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;Blog Posts&lt;/h1&gt;
+    &lt;a href="{{ url_for('create') }}" class="btn btn-primary mb-3"&gt;Create New Post&lt;/a&gt;
+    
+    {% for post in posts %}
+        &lt;div class="card mb-3"&gt;
+            &lt;div class="card-body"&gt;
+                &lt;h2&gt;
+                    &lt;a href="{{ url_for('edit', id=post['id']) }}"&gt;
+                        {{ post['title'] }}
+                    &lt;/a&gt;
+                &lt;/h2&gt;
+                &lt;span class="text-muted"&gt;{{ post['created'] }}&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    {% endfor %}
+{% endblock %}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 5: Implementing Create, Update, and Delete ➕🔄🗑️
+            </div>
+            <div class="card-body">
+                <p>Now let's add the routes and templates for the remaining CRUD operations.</p>
+                
+                <h6 class="mt-4">1. Add the Routes to `app.py`</h6>
+                <p>Append the following routes to your `app.py` file.</p>
+                <pre><code><span class="decorator">@app.route('/create', methods=('GET', 'POST'))</span>
+<span class="keyword">def</span> <span class="function">create</span>():
+    <span class="keyword">if</span> request.method == <span class="string">'POST'</span>:
+        title = request.form[<span class="string">'title'</span>]
+        content = request.form[<span class="string">'content'</span>]
+
+        <span class="keyword">if not</span> title:
+            <span class="function">flash</span>(<span class="string">'Title is required!'</span>)
+        <span class="keyword">else</span>:
+            conn = <span class="function">get_db_connection</span>()
+            conn.<span class="function">execute</span>(<span class="string">'INSERT INTO posts (title, content) VALUES (?, ?)'</span>, (title, content))
+            conn.<span class="function">commit</span>()
+            conn.<span class="function">close</span>()
+            <span class="function">flash</span>(<span class="string">'"{}" was successfully created!'</span>.<span class="function">format</span>(title))
+            <span class="keyword">return</span> <span class="function">redirect</span>(<span class="function">url_for</span>(<span class="string">'index'</span>))
+            
+    <span class="keyword">return</span> <span class="function">render_template</span>(<span class="string">'create.html'</span>)
+
+<span class="decorator">@app.route('/&lt;int:id&gt;/edit', methods=('GET', 'POST'))</span>
+<span class="keyword">def</span> <span class="function">edit</span>(id):
+    post = <span class="function">get_post</span>(id)
+
+    <span class="keyword">if</span> request.method == <span class="string">'POST'</span>:
+        title = request.form[<span class="string">'title'</span>]
+        content = request.form[<span class="string">'content'</span>]
+
+        <span class="keyword">if not</span> title:
+            <span class="function">flash</span>(<span class="string">'Title is required!'</span>)
+        <span class="keyword">else</span>:
+            conn = <span class="function">get_db_connection</span>()
+            conn.<span class="function">execute</span>(<span class="string">'UPDATE posts SET title = ?, content = ? WHERE id = ?'</span>, (title, content, id))
+            conn.<span class="function">commit</span>()
+            conn.<span class="function">close</span>()
+            <span class="function">flash</span>(<span class="string">'"{}" was successfully updated!'</span>.<span class="function">format</span>(title))
+            <span class="keyword">return</span> <span class="function">redirect</span>(<span class="function">url_for</span>(<span class="string">'index'</span>))
+
+    <span class="keyword">return</span> <span class="function">render_template</span>(<span class="string">'edit.html'</span>, post=post)
+
+<span class="decorator">@app.route('/&lt;int:id&gt;/delete', methods=('POST',))</span>
+<span class="keyword">def</span> <span class="function">delete</span>(id):
+    post = <span class="function">get_post</span>(id)
+    conn = <span class="function">get_db_connection</span>()
+    conn.<span class="function">execute</span>(<span class="string">'DELETE FROM posts WHERE id = ?'</span>, (id,))
+    conn.<span class="function">commit</span>()
+    conn.<span class="function">close</span>()
+    <span class="function">flash</span>(<span class="string">'"{}" was successfully deleted!'</span>.<span class="function">format</span>(post[<span class="string">'title'</span>]))
+    <span class="keyword">return</span> <span class="function">redirect</span>(<span class="function">url_for</span>(<span class="string">'index'</span>))
+</code></pre>
+                
+                <h6 class="mt-4">2. Create the `create.html` Template</h6>
+                <pre><code>{% extends 'base.html' %}
+{% block title %}Create a New Post{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;Create a New Post&lt;/h1&gt;
+    &lt;form method="post"&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;label for="title" class="form-label"&gt;Title&lt;/label&gt;
+            &lt;input type="text" name="title" class="form-control"&gt;
+        &lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;label for="content" class="form-label"&gt;Content&lt;/label&gt;
+            &lt;textarea name="content" class="form-control" rows="5"&gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+    &lt;/form&gt;
+{% endblock %}
+</code></pre>
+
+                <h6 class="mt-4">3. Create the `edit.html` Template</h6>
+                <pre><code>{% extends 'base.html' %}
+{% block title %}Edit "{{ post['title'] }}"{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;Edit "{{ post['title'] }}"&lt;/h1&gt;
+    &lt;form method="post"&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;label for="title" class="form-label"&gt;Title&lt;/label&gt;
+            &lt;input type="text" name="title" class="form-control" value="{{ request.form['title'] or post['title'] }}"&gt;
+        &lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;label for="content" class="form-label"&gt;Content&lt;/label&gt;
+            &lt;textarea name="content" class="form-control" rows="5"&gt;{{ request.form['content'] or post['content'] }}&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+        &lt;hr&gt;
+        &lt;form action="{{ url_for('delete', id=post['id']) }}" method="post"&gt;
+            &lt;input type="submit" value="Delete Post" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this post?')"&gt;
+        &lt;/form&gt;
+    &lt;/form&gt;
+{% endblock %}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 6: Run The Application! 🏁
+            </div>
+            <div class="card-body">
+                <p>Your application is now complete! To run it, go to your terminal (make sure your virtual environment is activated) and use the `flask` command.</p>
+                <pre class="shell-code"><code><span class="comment"># The --debug flag enables auto-reloading when you save changes</span>
+flask --app app run --debug</code></pre>
+                <p>Now, open your web browser and navigate to the address provided (usually http://127.0.0.1:5000).</p>
+                <h4 class="text-center"><a href="http://127.0.0.1:5000" target="_blank">http://127.0.0.1:5000</a></h4>
+                <p>You should see your blog application. You can now create new posts, see them on the main page, click on them to edit, and delete them from the edit page.</p>
+            </div>
+        </div>
+        
+        <div class="alert alert-success my-5">
+            <h4 class="alert-heading">Congratulations! You've Built a Flask CRUD Application! 🎉</h4>
+            <p>You have successfully created a complete, database-driven web application using only Flask and Python's standard libraries. This is a powerful demonstration of how quickly you can build functional web apps with Flask.</p>
+            <p>You learned how to:</p>
+            <ul>
+                <li>Set up a basic Flask project and database schema.</li>
+                <li>Connect to and query an SQLite database from your routes.</li>
+                <li>Handle GET and POST requests for **CRUD** operations.</li>
+                <li>Use **Jinja2** templates to display dynamic data and create forms.</li>
+                <li>Use `url_for()` for robust routing and `flash()` for user feedback.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">This project is a solid foundation. You can now explore adding features like user authentication, comments, or using a more advanced database tool like SQLAlchemy.</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

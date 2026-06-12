@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 04: තොරතුරු රැස් කිරීම (Reconnaissance) | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ හතරවන පාඩම. Reconnaissance හෙවත් තොරතුරු රැස් කිරීම යනු කුමක්ද? Passive සහ Active Reconnaissance අතර වෙනස, Whois, Nslookup, Google Dorking වැනි ශිල්පීය ක්‍රම සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="information gathering sinhala, reconnaissance sinhala, passive reconnaissance, active reconnaissance, what is footprinting sinhala, whois lookup, nslookup, google dorking sinhala">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module4.html">
+
+    <meta property="og:title" content="පාඩම 04: තොරතුරු රැස් කිරීම (Reconnaissance)">
+    <meta property="og:description" content="හැකින් ක්‍රියාවලියේ පළමු අදියර. ඉලක්කය පිළිබඳව කිසිදු සැකයක් ඇති නොකර තොරතුරු රැස්කරන ආකාරය ඉගෙන ගන්න.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module4.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module4.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .recon-card {
+            border: 1px solid #dee2e6;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .recon-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 04: තොරතුරු රැස් කිරීම (Reconnaissance)</h1>
+            <p class="lead">සටනකින් ජය ගැනීමට නම්, පළමුව ඔබ ඔබේ සතුරා හඳුනාගත යුතුය. හැකින් ක්‍රියාවලියේ පළමු සහ වැදගත්ම අදියර.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">4.1 Reconnaissance (හෙවත් Footprinting) යනු කුමක්ද?</h3>
+                    <p><strong>Reconnaissance</strong> යනු සදාචාරාත්මක හැකින් ක්‍රියාවලියේ පළමු අදියරයි. මෙහිදී සිදු කරන්නේ ඉලක්කගත ආයතනය, පද්ධතිය හෝ ජාලය පිළිබඳව හැකි තරම් තොරතුරු රැස් කිරීමයි. මෙය හරියට රහස් පරීක්ෂකයෙකු අපරාධයක් විසඳීමට පෙර සාක්ෂි සහ හෝඩුවාවන් එකතු කරනවා වැනිය. මෙම අදියරේදී ඔබ කෙතරම් හොඳින් තොරතුරු රැස් කරනවාද යන්න මත ඔබගේ ඉදිරි පියවරවල සාර්ථකත්වය රඳා පවතී.</p>
+                    <p>මෙම අදියරේදී සොයා බැලෙන තොරතුරු අතර:</p>
+                    <ul>
+                        <li>ආයතනයේ IP ලිපින පරාසයන් (IP Address Ranges)</li>
+                        <li>වෙබ් අඩවි නාමයන් (Domain Names) සහ උප-නාමයන් (Sub-domains)</li>
+                        <li>ජාලයේ ව්‍යුහය (Network Topology)</li>
+                        <li>භාවිතා කරන මෙහෙයුම් පද්ධති සහ මෘදුකාංග</li>
+                        <li>ආයතනයේ සේවකයන්ගේ ඊමේල් ලිපින සහ දුරකථන අංක</li>
+                        <li>සමාජ මාධ්‍ය පැතිකඩවල්</li>
+                    </ul>
+                    <p>Reconnaissance ප්‍රධාන වශයෙන් වර්ග දෙකකට බෙදිය හැකිය: <strong>Passive Reconnaissance</strong> සහ <strong>Active Reconnaissance</strong>.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">4.2 Passive vs. Active Reconnaissance</h3>
+                    <p>මෙම ක්‍රමවේද දෙක අතර ඇති ප්‍රධාන වෙනස වන්නේ ඔබ ඉලක්කය සමඟ සෘජුවම අන්තර්ක්‍රියා කරනවාද නැද්ද යන්නයි.</p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 recon-card">
+                                <div class="card-header bg-info text-white fw-bold">Passive Reconnaissance (නිෂ්ක්‍රීය තොරතුරු රැස් කිරීම)</div>
+                                <div class="card-body">
+                                    <p>මෙහිදී ඔබ ඉලක්කගත පද්ධතියට හෝ ජාලයට <strong>සෘජුවම සම්බන්ධ නොවී</strong>, පොදුවේ ලබාගත හැකි මූලාශ්‍ර (Publicly Available Information) ব্যবহার කරමින් තොරතුරු රැස් කරයි.</p>
+                                    <p><strong>උපමාව:</strong> ඔබ යම් නිවසක් ගැන තොරතුරු සොයන විට, එම නිවසට නොගොස්, අසල්වැසියන්ගෙන් විමසීම, ගූගල් සිතියම් බැලීම, හෝ ඉඩම් ලියාපදිංචි කිරීමේ කාර්යාලයෙන් තොරතුරු ලබා ගැනීම වැනිය.</p>
+                                    <p class="fw-bold">වාසිය:</strong> ඔබව හඳුනාගැනීමට (detect) ඉලක්කයට කිසිසේත්ම නොහැකිය. මෙය ඉතාම සුරක්ෂිත ක්‍රමයයි.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 recon-card">
+                                <div class="card-header bg-danger text-white fw-bold">Active Reconnaissance (සක්‍රීය තොරතුරු රැස් කිරීම)</div>
+                                <div class="card-body">
+                                    <p>මෙහිදී ඔබ ඉලක්කගත පද්ධතියට හෝ ජාලයට <strong>සෘජුවම සම්බන්ධ වී</strong>, එයට කුඩා ඉල්ලීම් (requests) යවමින් ප්‍රතිචාර විශ්ලේෂණය කර තොරතුරු ලබා ගනී.</p>
+                                    <p><strong>උපමාව:</strong> ඔබ එම නිවස වෙත ගොස්, එහි දොරට තට්ටු කිරීම, ජනෙල් වලින් එබී බැලීම, හෝ එහි ඇති අගුල් වර්ගය පරීක්ෂා කිරීම වැනිය.</p>
+                                    <p class="fw-bold">අවාසිය:</strong> ඔබගේ ක්‍රියාකාරකම් ඉලක්කයේ ආරක්ෂක පද්ධති (Firewalls, Intrusion Detection Systems) මගින් හඳුනාගෙන, ඔබව අවහිර කිරීමට (block) ඉඩ ඇත.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">4.3 Passive Reconnaissance සඳහා භාවිතා වන ශිල්පීය ක්‍රම</h3>
+                    <p>හැකින් ක්‍රියාවලිය ආරම්භයේදීම සැඟවී සිටීම වැදගත් නිසා, මුලින්ම භාවිතා කරන්නේ Passive ක්‍රමවේදයන්ය.</p>
+
+                    <h5>1. Whois Lookup</h5>
+                    <p>වෙබ් අඩවි නාමයක් (domain name) ලියාපදිංචි කර ඇත්තේ කවුරුන්ද, කුමන ආයතනයක්ද, ඔවුන්ගේ සම්බන්ධතා තොරතුරු (ඊමේල්, ලිපිනය) සහ Domain Name Servers (DNS) පිළිබඳ තොරතුරු ලබා ගැනීමට මෙය භාවිතා කරයි. `who.is` වැනි වෙබ් අඩවි හරහා මෙය පහසුවෙන් කළ හැකිය.</p>
+
+                    <h5>2. Google Dorking (Google Hacking)</h5>
+                    <p>සාමාන්‍ය සෙවුම් වෙනුවට, ගූගල් සෙවුම් යන්ත්‍රයේ ඇති විශේෂ ක්‍රියාකරුවන් (special operators) භාවිතා කරමින්, වෙබ් අඩවිවල සැඟවුණු සංවේදී තොරතුරු සොයා ගැනීමයි. </p>
+                    <div class="code-block">
+                        <p class="mb-1"><span class="text-warning">site:example.com</span> - 'example.com' වෙබ් අඩවියට අදාළ ප්‍රතිඵල පමණක් පෙන්වයි.</p>
+                        <p class="mb-1"><span class="text-warning">filetype:pdf</span> - PDF ගොනු පමණක් සොයයි.</p>
+                        <p class="mb-1"><span class="text-warning">inurl:login</span> - URL එකේ 'login' යන වචනය ඇති පිටු සොයයි.</p>
+                        <p class="mb-0"><span class="text-warning">site:example.com filetype:pdf password</span> - 'example.com' අඩවියේ ඇති, 'password' යන වචනය අඩංගු PDF ගොනු සොයයි.</p>
+                    </div>
+
+                    <h5>3. Nslookup / Dig</h5>
+                    <p>වෙබ් අඩවි නාමයකට අදාළ IP ලිපිනය (A record) සහ එහි ඊමේල් සර්වරය (MX record) වැනි DNS තොරතුරු ලබා ගැනීමට මෙම command-line මෙවලම් භාවිතා කරයි.</p>
+                    <div class="alert alert-secondary">
+                        <strong>උදාහරණය (Command Prompt/Terminal):</strong> <code>nslookup google.com</code> ලෙස ටයිප් කළ විට, google.com හි IP ලිපින ඔබට දැකගත හැකිය.
+                    </div>
+
+                    <h3 class="mt-5 mb-4">ඊළඟ පියවර: Active Reconnaissance</h3>
+                    <p>Passive ක්‍රමවේද වලින් මූලික තොරතුරු රැසක් එකතු කරගත් පසු, ඊළඟ අදියර වන්නේ Active Reconnaissance වේ. එහිදී, Nmap වැනි මෙවලම් භාවිතා කරමින් ඉලක්කයේ විවෘත Ports (Open Ports) සහ ක්‍රියාත්මක වන සේවාවන් (Services) මොනවාදැයි සෘජුවම පරිලෝකනය (scan) කරයි. ඒ පිළිබඳව අපි මීළඟ පාඩමෙන් ගැඹුරින් කතා කරමු.</p>
+                    
+
+                    <div class="nav-buttons">
+                        <a href="module3.html" class="btn btn-secondary">&laquo; පාඩම 03 වෙත යන්න</a>
+                        <a href="module5.html" class="btn btn-primary">පාඩම 05 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

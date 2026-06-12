@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 6: Design Systems සහ Style Guides - UI/UX පාඨමාලාව</title>
+    <meta name="description" content="ව්‍යාපෘතිය පුරාම එකම පෙනුමක් පවත්වා ගැනීමට Design System සහ Style Guide එකක් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="design system sinhala, style guide sinhala, ui consistency, reusable ui components, css best practices">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/uiux/module6.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .new-code {
+            background-color: #2c5c2d;
+            border-radius: 4px;
+        }
+        .color-swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: .25rem;
+            display: inline-block;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld | UI/UX පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <div class="pb-3 mb-4 border-bottom">
+            <a href="index.html" class="text-decoration-none">&larr; සියලුම ඒකක වෙත යන්න</a>
+            <h1 class="display-5 mt-3"><span class="badge bg-primary me-2">06</span> Design Systems සහ Style Guides</h1>
+            <p class="lead">විශාල ව්‍යාපෘති වලදී සියලුම පිටු සහ මූලිකාංග (elements) අතර ඒකාකාරී පෙනුමක් පවත්වා ගන්නේ කෙසේද? පිළිතුර Design Systems ය.</p>
+        </div>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Design System යනු කුමක්ද?</h2>
+            <p>Design System එකක් යනු නැවත නැවතත් භාවිතා කළ හැකි මූලිකාංග (reusable components) එකතුවක් සහ ඒවා භාවිතා කළ යුතු ආකාරය පිළිබඳ පැහැදිලි නීති මාලාවකි. මෙය නිර්මාණකරුවන්ට සහ සංවර්ධකයින්ට (developers) එකම භාෂාවක් කතා කිරීමට සහ ව්‍යාපෘතිය පුරාම ස්ථාවර (consistent) පෙනුමක් සහ හැඟීමක් පවත්වා ගැනීමට උපකාරී වේ.</p>
+            <div class="alert alert-info">
+                <strong><i class="bi bi-box-seam-fill"></i> උදාහරණයක්:</strong> LEGO සෙල්ලම් බඩු කට්ටලයක් ගැන සිතන්න. එහි විවිධ වර්ගයේ ගඩොල් (components) ඇති අතර, ඒ සියල්ල එකිනෙකට හොඳින් ගැලපේ (rules). ඔබට එම ගඩොල් භාවිතයෙන් විවිධ දේ (නිවසක්, මෝටර් රථයක්) සෑදිය හැකි නමුත්, ඒ සියල්ල "LEGO" පෙනුමක් රඳවා ගනී. Design System එකක් ද එසේමය.
+            </div>
+        </section>
+        
+        <section class="mb-5">
+            <h2 class="mb-3">Style Guide: අපේ ව්‍යාපෘතියේ නීති මාලාව</h2>
+            <p>Style Guide යනු Design System එකේ ලේඛනගත කිරීමයි. අපගේ "Student Notes Website" සඳහා සරල Style Guide එකක් නිර්මාණය කරමු.</p>
+            
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4>Student Notes - Style Guide</h4>
+                </div>
+                <div class="card-body">
+                    <h5>🎨 වර්ණ (Colors)</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="color-swatch me-2" style="background-color: #007bff;"></div>
+                        <div><strong>Primary (ප්‍රාථමික):</strong> #007bff (බොත්තම් සහ ප්‍රධාන links සඳහා)</div>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="color-swatch me-2" style="background-color: #f4f4f9;"></div>
+                        <div><strong>Background (පසුබිම):</strong> #f4f4f9 (පිටුවේ පසුබිම් වර්ණය)</div>
+                    </div>
+                     <div class="d-flex align-items-center mb-2">
+                        <div class="color-swatch me-2" style="background-color: #333;"></div>
+                        <div><strong>Text (පෙළ):</strong> #333 (කියවීමට පහසු තද අළු පැහැය)</div>
+                    </div>
+                    <hr>
+                    <h5>✒️ අකුරු (Typography)</h5>
+                    <p class="mb-1"><strong>ප්‍රධාන අකුරු වර්ගය:</strong> Arial, sans-serif</p>
+                    <h1>h1: ශීර්ෂ පාඨය</h1>
+                    <p>p: සාමාන්‍ය ඡේදයක පෙළ.</p>
+                    <hr>
+                    <h5><i class="bi bi-hand-index-thumb"></i> බොත්තම් (Buttons)</h5>
+                    <p>ප්‍රාථමික ක්‍රියා සඳහා භාවිතා කරන බොත්තම.</p>
+                    <button style="background-color: #007bff; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px;">Primary Button</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3"><i class="bi bi-code-slash"></i> ප්‍රායෝගික ක්‍රියාකාරකම: CSS Classes සමඟින් සංවිධානය වීම</h2>
+            <p>දැන් අපි පෙර පාඩමේදී එකතු කළ style නීති, නැවත භාවිතා කළ හැකි CSS Classes බවට පත් කරමු. මෙය අපගේ කේතය වඩාත් පිළිවෙල සහ නඩත්තු කිරීමට පහසු කරයි.</p>
+            
+            <div class="card bg-light">
+                <div class="card-body">
+                    <p><strong>උපදෙස්:</strong></p>
+                    <ol>
+                        <li>ඔබේ <code>student-notes-v4.html</code> ගොනුව විවෘත කරන්න.</li>
+                        <li><code>&lt;style&gt;</code> ටැගය තුළ ඇති style නීති, පහත දැක්වෙන පරිදි class-based selectors (උදා: <code>.btn-primary</code>) භාවිතා වන ලෙස වෙනස් කරන්න.</li>
+                        <li>HTML body එකේ ඇති අදාළ මූලිකාංගවලට එම classes (උදා: <code>&lt;button class="btn-primary"&gt;</code>) යොදන්න.</li>
+                        <li>ගොනුව <code>student-notes-v5.html</code> ලෙස අලුතින් save කරන්න.</li>
+                    </ol>
+
+                    <p><strong>HTML කේතය:</strong></p>
+                    <div class="code-block">
+                        <code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Student Notes&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+<span class="new-code">
+        /* Button Style - Reusable Class */
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px; /* Added for a softer look */
+        }
+</span>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="container"&gt;
+    &lt;nav&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt; |
+        &lt;a href="#"&gt;Notes&lt;/a&gt; |
+        &lt;a href="#"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;hr&gt;
+
+    &lt;h1&gt;Welcome to Student Notes Website&lt;/h1&gt;
+    &lt;p&gt;A simple place to store your notes online.&lt;/p&gt;
+<span class="new-code">
+    &lt;!-- Using the new reusable class --&gt;
+    &lt;button class="btn-primary"&gt;Login&lt;/button&gt;
+</span>
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module5.html" class="btn btn-secondary"><i class="bi bi-arrow-left-short"></i> පෙර ඒකකය</a>
+            <a href="module7.html" class="btn btn-primary">ඊළඟ ඒකකය: Interaction Design <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

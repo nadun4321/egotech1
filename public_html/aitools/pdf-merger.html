@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="Merge multiple PDF files into one single document for free with this secure, browser-based online tool. No uploads required; your files stay private.">
+    <meta name="keywords" content="pdf merger, combine pdf, merge pdf online, free pdf tool, secure pdf merger, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/pdf-merger.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/pdf-merger.html">
+    <meta property="og:title" content="PDF Merger | EgoTECH">
+    <meta property="og:description" content="Merge multiple PDF files into one single document for free with this secure, browser-based online tool.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/pdf-merger.html">
+    <meta property="twitter:title" content="PDF Merger | EgoTECH">
+    <meta property="twitter:description" content="Merge multiple PDF files into one single document for free with this secure, browser-based online tool.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>➕</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        #upload-area {
+            border: 2px dashed #adb5bd;
+            border-radius: 0.5rem;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            background-color: #fff;
+            transition: background-color 0.2s;
+        }
+        #upload-area.dragover {
+            background-color: #e9ecef;
+        }
+        .pdf-file-item {
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-xxl-9">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-dark mb-2">PDF Merger</h1>
+                    <p class="text-muted fs-5">Combine multiple PDFs into a single file, right in your browser.</p>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5">
+                    <input type="file" id="pdf-input" class="d-none" accept="application/pdf" multiple>
+                    
+                    <div id="upload-area" class="mb-4">
+                        <i class="bi bi-files fs-1 text-primary"></i>
+                        <p class="mb-0 mt-2 fw-semibold">Click to select or drag & drop PDF files here</p>
+                        <p class="text-muted small mb-0">Your files are processed locally and never uploaded.</p>
+                    </div>
+
+                    <div id="file-list-area" class="d-none">
+                        <h5 class="fw-semibold mb-3">Files to Merge (drag to reorder)</h5>
+                        <div id="file-list" class="list-group mb-3">
+                            </div>
+                        <div class="d-flex flex-wrap gap-2">
+                           <button id="merge-btn" class="btn btn-primary btn-lg flex-grow-1">
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                <i class="bi bi-file-earmark-zip-fill"></i> Merge PDFs
+                            </button>
+                            <button id="add-more-btn" class="btn btn-outline-secondary"><i class="bi bi-plus-circle"></i> Add More Files</button>
+                            <button id="reset-btn" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5 mt-5">
+                    <div class="card-body text-muted">
+                        <h2 class="text-dark fw-bold mb-3">Secure & Private</h2>
+                        <p>Your privacy is our top priority. This PDF merger tool works entirely within your web browser. This means your files are <strong>never uploaded to a server</strong>. The entire merging process happens on your own computer, ensuring your documents remain secure and private.</p>
+                        <h4 class="text-dark fw-semibold mt-4">How It Works</h4>
+                        <ol>
+                            <li><strong>Select Files:</strong> Click the upload area to select multiple PDF files from your computer, or simply drag and drop them.</li>
+                            <li><strong>Reorder (Optional):</strong> Once your files are listed, you can click and drag them into your desired order for the final merged document.</li>
+                            <li><strong>Merge PDFs:</strong> Click the "Merge PDFs" button. The tool will process your files locally.</li>
+                             <li><strong>Download:</strong> A download will automatically begin with your new, single PDF file.</li>
+                        </ol>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // DOM Elements
+            const pdfInput = document.getElementById('pdf-input');
+            const uploadArea = document.getElementById('upload-area');
+            const fileListArea = document.getElementById('file-list-area');
+            const fileList = document.getElementById('file-list');
+            const mergeBtn = document.getElementById('merge-btn');
+            const addMoreBtn = document.getElementById('add-more-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            
+            let pdfFiles = []; // Array to store File objects
+
+            // Event Listeners
+            uploadArea.addEventListener('click', () => pdfInput.click());
+            addMoreBtn.addEventListener('click', () => pdfInput.click());
+            
+            pdfInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+            // Drag and Drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files);
+            });
+            
+            resetBtn.addEventListener('click', resetTool);
+            mergeBtn.addEventListener('click', mergePdfs);
+
+            function handleFiles(files) {
+                for(const file of files) {
+                    if (file.type === 'application/pdf') {
+                        pdfFiles.push(file);
+                    }
+                }
+                updateFileList();
+            }
+
+            function updateFileList() {
+                fileList.innerHTML = '';
+                if (pdfFiles.length > 0) {
+                    uploadArea.classList.add('d-none');
+                    fileListArea.classList.remove('d-none');
+                } else {
+                    uploadArea.classList.remove('d-none');
+                    fileListArea.classList.add('d-none');
+                    return;
+                }
+                
+                pdfFiles.forEach((file, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'list-group-item d-flex justify-content-between align-items-center pdf-file-item';
+                    item.draggable = true;
+                    item.dataset.index = index;
+                    item.innerHTML = `
+                        <span><i class="bi bi-grip-vertical me-2"></i> ${file.name}</span>
+                        <button class="btn btn-sm btn-outline-danger remove-btn">&times;</button>
+                    `;
+                    fileList.appendChild(item);
+                });
+
+                // Add remove button listeners
+                document.querySelectorAll('.remove-btn').forEach((btn, index) => {
+                    btn.addEventListener('click', () => {
+                        pdfFiles.splice(index, 1);
+                        updateFileList();
+                    });
+                });
+            }
+
+            // Drag to Reorder Logic
+            let draggedItem = null;
+            fileList.addEventListener('dragstart', (e) => {
+                draggedItem = e.target;
+                setTimeout(() => e.target.style.opacity = '0.5', 0);
+            });
+            fileList.addEventListener('dragend', (e) => {
+                e.target.style.opacity = '1';
+                const newOrder = Array.from(fileList.children).map(item => pdfFiles[item.dataset.index]);
+                pdfFiles = newOrder;
+                updateFileList();
+            });
+            fileList.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(fileList, e.clientY);
+                if (afterElement == null) {
+                    fileList.appendChild(draggedItem);
+                } else {
+                    fileList.insertBefore(draggedItem, afterElement);
+                }
+            });
+
+            function getDragAfterElement(container, y) {
+                const draggableElements = [...container.querySelectorAll('.pdf-file-item:not(.dragging)')];
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    if (offset < 0 && offset > closest.offset) {
+                        return { offset: offset, element: child };
+                    } else {
+                        return closest;
+                    }
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            }
+
+            async function mergePdfs() {
+                if (pdfFiles.length < 2) {
+                    alert('Please select at least two PDF files to merge.');
+                    return;
+                }
+                
+                toggleMergeButton(true);
+
+                try {
+                    const { PDFDocument } = PDFLib;
+                    const mergedPdf = await PDFDocument.create();
+
+                    for (const file of pdfFiles) {
+                        const arrayBuffer = await file.arrayBuffer();
+                        const pdf = await PDFDocument.load(arrayBuffer);
+                        const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                        copiedPages.forEach(page => mergedPdf.addPage(page));
+                    }
+                    
+                    const mergedPdfBytes = await mergedPdf.save();
+                    download(mergedPdfBytes, "merged.pdf", "application/pdf");
+
+                } catch (error) {
+                    console.error('Error merging PDFs:', error);
+                    alert('An error occurred while merging the PDFs. Please ensure they are valid files.');
+                } finally {
+                    toggleMergeButton(false);
+                }
+            }
+
+            function toggleMergeButton(isMerging) {
+                const spinner = mergeBtn.querySelector('.spinner-border');
+                if (isMerging) {
+                    mergeBtn.disabled = true;
+                    spinner.classList.remove('d-none');
+                } else {
+                    mergeBtn.disabled = false;
+                    spinner.classList.add('d-none');
+                }
+            }
+            
+            function download(bytes, filename, mimeType) {
+                const blob = new Blob([bytes], { type: mimeType });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            }
+
+            function resetTool() {
+                pdfFiles = [];
+                pdfInput.value = '';
+                updateFileList();
+            }
+        });
+    </script>
+</body>
+</html>

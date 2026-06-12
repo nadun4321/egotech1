@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 වන ඒකකය: අනාවැකි සඳහා ස්නායුක ජාල</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #ffc107; /* Yellow */
+            color: #343a40; /* Dark text for readability on yellow */
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">7 වන ඒකකය: අනාවැකි සඳහා ස්නායුක ජාල (Neural Networks)</h1>
+            <p class="lead">දැන් තමයි නියම වැඩේ! අපි අපේ AI පද්ධතියේ "මොළය" ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">7 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">AI "මොළය" ගොඩනැගීම 🧠</h2>
+                <p class="text-justify">
+                    සුභ පැතුම්! ඔබ අපේ ව්‍යාපෘතියේ වඩාත්ම සිත්ගන්නා සුළු කොටසට පැමිණ සිටිනවා. 6 වන ඒකකයේදී, අපි අපේ දත්ත (`X` සහ `y` ලෙස) ස්නායුක ජාලයකට ලබා දීමට හැකි වන පරිදි සකස් කළා. දැන්, එම දත්ත වලින් ඉගෙන ගත හැකි "මොළය" හෙවත් **ස්නායුක ජාල ආකෘතිය (Neural Network Model)** ගොඩනැගීමට කාලයයි.
+                </p>
+                <p class="text-justify">
+                    අපි භාවිතා කරන්නේ **LSTM (Long Short-Term Memory)** නම් විශේෂ ස්නායුක ජාල වර්ගයක්. దీనికి "මතකයක්" තිබෙන නිසා, අනුක්‍රමික දත්ත (sequential data) විශ්ලේෂණයට මෙය ඉතාම දක්ෂයි. එයට අතීත දිනුම් ඇදීම් වල රටා මතක තබාගෙන, අනාගතය ගැන අනුමාන කිරීමට එම මතකය භාවිතා කළ හැකියි. මේ සියල්ල අපි කරන්නේ **Keras** නම් ඉතා පහසු library එකක් භාවිතයෙන්. Keras වලින් ආකෘතියක් හදන එක හරියට ලේගෝ (Lego) වලින් මොඩලයක් හදනවා වගේ සරලයි!
+                </p>
+                [attachment_0](attachment)
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: Keras ආකෘතිය නිර්මාණය කිරීම (Building the Model)</h2>
+                <p class="text-justify">
+                    අපේ ආකෘතිය ස්ථර (layers) කිහිපයක් එකිනෙක මත ගොඩනැගීමෙන් නිර්මාණය වේ. සෑම ස්ථරයක්ම දත්ත වල විවිධ දේවල් ඉගෙන ගනී.
+                </p>
+                <ol>
+                    <li><strong>LSTM Layers:</strong> මේවා තමයි අපේ ආකෘතියේ හදවත. අනුක්‍රමික දත්ත වල ඇති රටා ඉගෙන ගන්නේ මෙම ස්ථර මගිනි.</li>
+                    <li><strong>Dense Layers:</strong> LSTM ස්ථර වලින් ඉගෙන ගත් දේවල් එකතු කර, අවසාන නිගමනයකට ඒමට මෙම ස්ථර උදව් වේ.</li>
+                    <li><strong>Output Layer:</strong> අවසාන ප්‍රතිදානය, එනම් අපේ අනාවැකිය ලබා දෙන ස්ථරය මෙයයි.</li>
+                </ol>
+                <p>
+                    Jupyter Notebook එකේ, අපේ `X` සහ `y` දත්ත සකස් කළාට පසුව, පහත කේතය ක්‍රියාත්මක කර ආකෘතිය ගොඩනගමු.
+                </p>
+                <div class="code-block">
+                    <code>
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Dense, Dropout
+
+# ආකෘතිය නිර්මාණය කිරීම ආරම්භ කරමු
+model = Sequential()
+
+# පළමු LSTM ස්ථරය. input_shape එක ලබා දිය යුත්තේ පළමු ස්ථරයට පමණි.
+# return_sequences=True යනු ඊළඟ LSTM ස්ථරයටද අනුක්‍රමික දත්ත යැවීමටයි.
+model.add(LSTM(units=50, return_sequences=True, input_shape=(X.shape[1], X.shape[2])))
+
+# දෙවන LSTM ස්ථරය.
+model.add(LSTM(units=50))
+
+# Overfitting අඩු කිරීමට Dropout ස්ථරයක් (විකල්ප)
+model.add(Dropout(0.2))
+
+# Dense ස්ථරයක්
+model.add(Dense(units=25))
+
+# ප්‍රතිදාන ස්ථරය (අපට අංක 5ක් අනාවැකි කීමට අවශ්‍ය නිසා, units=5)
+model.add(Dense(units=X.shape[2]))
+
+# ආකෘතියේ ව්‍යුහය සාරාංශයක් ලෙස බලාගැනීම
+model.summary()
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <hr class="my-5">
+                
+                <h2 class="section-title">පියවර 2: ආකෘතිය Compile කිරීම (Compiling the Model)</h2>
+                <p class="text-justify">
+                    ආකෘතිය ගොඩනැගුවාට පසුව, එය පුහුණු කිරීමට පෙර, අපි එයට "ඉගෙන ගන්නා ආකාරය" කියා දිය යුතුයි. මෙය හරියට ශිෂ්‍යයෙකුට පාඩම් කරන්න කලින්, විභාගය සමත් වෙන්න පාවිච්චි කරන ක්‍රමය, වැරදුනොත් ලකුණු අඩු වෙන විදිය, සහ ඉගෙනීමේ උපක්‍රම මොනවද කියලා දෙනවා වගේ.
+                </p>
+                <ul>
+                    <li><strong>Optimizer ('adam'):</strong> මෙය ආකෘතියේ ඉගෙනීමේ එන්ජිමයි. අනාවැකි වැරදෙන විට, එය තමන්ව නිවැරදි කරගන්නා වේගය සහ ක්‍රමය මෙය තීරණය කරයි. 'adam' යනු ඉතා ජනප්‍රිය සහ කාර්යක්ෂම optimizer එකකි.</li>
+                    <li><strong>Loss Function ('mean_squared_error'):</strong> මෙය ආකෘතියේ "ලකුණු දීමේ ක්‍රමයයි". ආකෘතියේ අනාවැකිය සහ සැබෑ පිළිතුර අතර වෙනස (error එක) මනින්නේ මෙයින්. අපේ ඉලක්කය මෙම 'loss' අගය හැකි තරම් අඩු කර ගැනීමයි.</li>
+                </ul>
+                <div class="code-block">
+                    <code>
+# ආකෘතිය compile කරමු
+model.compile(optimizer='adam', loss='mean_squared_error')
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 3: ආකෘතිය පුහුණු කිරීම (Training the Model) 💪</h2>
+                <p class="text-justify">
+                    දැන් තමයි නියම ඉගෙනීමේ ක්‍රියාවලිය පටන් ගන්නේ. අපි `model.fit()` ශ්‍රිතය (function) භාවිතා කර, 6 වන ඒකකයේදී සකස් කළ `X` (ප්‍රශ්න) සහ `y` (පිළිතුරු) දත්ත, අපේ ආකෘතියට ලබා දෙනවා.
+                </p>
+                <p class="text-justify">
+                    මෙය හරියට ශිෂ්‍යයා පාඩම් කරනවා වගේ. ආකෘතිය දත්ත හරහා නැවත නැවතත් ගමන් කරමින් (epochs), තමන්ගේ වැරදි වලින් පාඩම් ඉගෙනගෙන, ටිකෙන් ටික දක්ෂ වෙනවා.
+                </p>
+                <div class="code-block">
+                    <code>
+# ආකෘතිය පුහුණු කරමු!
+# epochs=25 යනු සම්පූර්ණ දත්ත කට්ටලය හරහා 25 වතාවක් ගමන් කරන බවයි.
+# batch_size=32 යනු එක වරකදී උදාහරණ 32ක් සලකා බලා ඉගෙන ගන්නා බවයි.
+history = model.fit(X, y, epochs=25, batch_size=32, verbose=1)
+
+print("ආකෘතිය පුහුණු කිරීම අවසන්!")
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="mt-3">
+                    මෙම කේතය ක්‍රියාත්මක කරන විට, ඔබට එක් එක් epoch එක අවසානයේ `loss` අගය පෙන්වනු ඇත. මෙම `loss` අගය ක්‍රමයෙන් අඩුවන බව ඔබට පෙනේවි. එයින් අදහස් වන්නේ, අපේ ආකෘතිය ටිකෙන් ටික දත්තවල ඇති රටා ඉගෙන ගනිමින්, වඩාත් නිවැරදි වන බවයි!
+                </p>
+                
+                <p class="fw-bold mt-4">
+                    සුභ පැතුම්! ඔබ දැන් සම්පූර්ණ ස්නායුක ජාල ආකෘතියක් සාර්ථකව ගොඩනගා, එය දත්ත මගින් පුහුණු කර අවසන්. ඊළඟ ඒකකයේදී, අපි මේ පුහුණු කළ ආකෘතිය භාවිතා කර, සැබෑ අනාවැකි ලබා ගන්නා ආකාරය සහ එහි ප්‍රතිඵල ඇගයීමට ලක් කරන ආකාරය ඉගෙන ගනිමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module6.html" class="btn btn-secondary">&laquo; 6 වන ඒකකයට යන්න</a>
+            <a href="module8.html" class="btn btn-primary">8 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

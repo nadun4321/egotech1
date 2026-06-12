@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: ක්‍රියාපද සංයෝජන මූලික කරුණු</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+            background-color: #ffffff;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        .container {
+             max-width: 960px;
+        }
+        .module-header {
+            color: #d9534f;
+            border-bottom: 3px solid #d9534f;
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+        h2 {
+            color: #0056b3;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #5bc0de;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .japanese { 
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            font-size: 1.3em; 
+            color: #c9302c; 
+            font-weight: bold;
+        }
+        .romaji { 
+            color: #0275d8; 
+            font-style: italic;
+        }
+        .sinhala { 
+            color: #5cb85c; 
+            font-weight: bold;
+        }
+        .table th { 
+            background-color: #f8f9fa; 
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        .highlight-box {
+            background-color: #eef7ff;
+            border: 1px solid #cce5ff;
+            border-left: 5px solid #007bff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .dict-form {
+            background-color: #fffbe6;
+            border-color: #ffe58f;
+        }
+        .masu-form {
+            background-color: #e6f7ff;
+            border-color: #91d5ff;
+        }
+    </style>
+</head>
+<body><nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <h1 class="mb-4 module-header text-center">Module 4: ක්‍රියාපද සංයෝජන මූලික කරුණු (Verb Conjugation Basics)</h1>
+        <p class="lead text-center">මේ දක්වා ඔබ ක්‍රියාපද (<span class="japanese">食べます, 行きます</span> වැනි) භාවිතා කළා. නමුත් ඒවායේ අතීත කාලය හෝ නිශේධ (negative) ස්වරූපය සාදාගන්නේ කෙසේද? ජපන් භාෂාවේ ක්‍රියාවන් ප්‍රකාශ කිරීමේ හදවත වන "ක්‍රියාපද සංයෝජනය" (verb conjugation) ගැන මෙම පාඩමෙන් අපි ඉගෙන ගනිමු. මෙය ඉතා වැදගත් පාඩමකි, එබැවින් හොඳ අවධානයෙන් අධ්‍යයනය කරන්න!</p>
+
+        <h2>1. ක්‍රියාපදයක ප්‍රධාන ආකාර දෙක (The Two Main Verb Forms)</h2>
+        <p>ජපන් ක්‍රියාපදයක් ඉගෙන ගැනීමේදී, එහි මූලික ආකාර දෙකක් ගැන ඔබ දැනගත යුතුය.</p>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 dict-form">
+                    <div class="card-body">
+                        <h4 class="card-title">1. ශබ්දකෝෂ ආකාරය (Dictionary Form / 辞書形 - Jisho-kei)</h4>
+                        <p>මෙය ක්‍රියාපදයක මූලික, "අමු" ස්වරූපයයි. ශබ්දකෝෂ වල (dictionaries) ක්‍රියාපදයක් සොයන විට හමුවන්නේ මෙම ආකාරයයි. සියලුම Dictionary Form ක්‍රියාපද 'u' ශබ්දයකින් (උදා: u, ku, su, mu, ru) අවසන් වේ.</p>
+                        <p><strong>උදා:</strong> <span class="japanese">食べる (taberu)</span> - to eat, <span class="japanese">飲む (nomu)</span> - to drink, <span class="japanese">行く (iku)</span> - to go.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 masu-form">
+                    <div class="card-body">
+                        <h4 class="card-title">2. මසු ආකාරය (Masu Form / ます形 - Masu-kei)</h4>
+                        <p>මෙය ක්‍රියාපදයක ආචාරශීලී (polite) ස්වරූපයයි. ඔබ මේ දක්වා භාවිතා කළේ මෙම ආකාරයයි. දෛනික සංවාද වලදී, විශේෂයෙන් ඔබ එතරම් නොදන්නා අය සමඟ කතා කරන විට, මෙම ආකාරය භාවිතා වේ.</p>
+                         <p><strong>උදා:</strong> <span class="japanese">食べます (tabemasu)</span> - eat/will eat, <span class="japanese">飲みます (nomimasu)</span> - drink/will drink, <span class="japanese">行きます (ikimasu)</span> - go/will go.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2>2. ක්‍රියාපද කාණ්ඩ තුන (The Three Verb Groups)</h2>
+        <p>ජපන් ක්‍රියාපදයක් සංයෝජනය කරන ආකාරය තීරණය වන්නේ එය අයත් වන කාණ්ඩය (group) අනුවයි. සියලුම ජපන් ක්‍රියාපද මෙම ප්‍රධාන කාණ්ඩ 3න් එකකට අයත් වේ. Dictionary Form එක අනුව අපට කාණ්ඩය හඳුනාගත හැක.</p>
+
+        <h3>Group 1: U-Verbs (Godan Verbs)</h3>
+        <p>මෙය විශාලතම ක්‍රියාපද කාණ්ඩයයි. මෙම ක්‍රියාපදවල Dictionary Form එක 'u' ශබ්දයකින් අවසන් වේ. නමුත් <span class="japanese">る (ru)</span> වලින් අවසන් වන ක්‍රියාපද වලදී, <span class="japanese">る</span> අක්ෂරයට පෙර 'i' හෝ 'e' ශබ්දයක් <strong>නොමැති</strong> නම් පමණක් ඒවා Group 1 ට අයත් වේ.</p>
+        <p><strong>Masu Form සෑදීම:</strong> අවසාන 'u' ශබ්දය, 'i' ශබ්දයක් බවට හරවා <span class="japanese">ます (masu)</span> එකතු කරන්න.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr><th>Dictionary Form</th><th>වෙනස් වන ආකාරය</th><th>Masu Form</th><th>සිංහල තේරුම</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="japanese">行く (iku)</span></td><td>ku → ki</td><td><span class="japanese">行きます (ikimasu)</span></td><td>යනවා</td></tr>
+                    <tr><td><span class="japanese">飲む (nomu)</span></td><td>mu → mi</td><td><span class="japanese">飲みます (nomimasu)</span></td><td>බොනවා</td></tr>
+                    <tr><td><span class="japanese">話す (hanasu)</span></td><td>su → shi</td><td><span class="japanese">話します (hanashimasu)</span></td><td>කතා කරනවා</td></tr>
+                     <tr><td><span class="japanese">会う (au)</span></td><td>u → i</td><td><span class="japanese">会います (aimasu)</span></td><td>හමුවෙනවා</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Group 2: Ru-Verbs (Ichidan Verbs)</h3>
+        <p>මෙම ක්‍රියාපද හඳුනාගැනීම සහ සංයෝජනය කිරීම ඉතා පහසුය. මේවායේ Dictionary Form එක හැමවිටම <span class="japanese">る (ru)</span> වලින් අවසන් වන අතර, <span class="japanese">る</span> අක්ෂරයට පෙර 'i' හෝ 'e' ශබ්දයක් ඇත (iru / eru).</p>
+        <p><strong>Masu Form සෑදීම:</strong> අවසාන <span class="japanese">る (ru)</span> අක්ෂරය අයින් කර, ඒ වෙනුවට <span class="japanese">ます (masu)</span> එකතු කරන්න.</p>
+         <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr><th>Dictionary Form</th><th>වෙනස් වන ආකාරය</th><th>Masu Form</th><th>සිංහල තේරුම</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="japanese">食べる (tab<strong>e</strong>ru)</span></td><td>ru → masu</td><td><span class="japanese">食べます (tabemasu)</span></td><td>කනවා</td></tr>
+                    <tr><td><span class="japanese">見る (m<strong>i</strong>ru)</span></td><td>ru → masu</td><td><span class="japanese">見ます (mimasu)</span></td><td>බලනවා</td></tr>
+                    <tr><td><span class="japanese">寝る (n<strong>e</strong>ru)</span></td><td>ru → masu</td><td><span class="japanese">寝ます (nemasu)</span></td><td>නිදාගන්නවා</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Group 3: Irregular Verbs (ව්‍යතිරේක ක්‍රියාපද)</h3>
+        <p>මෙම කාණ්ඩයට අයත් වන්නේ ප්‍රධාන ක්‍රියාපද දෙකක් පමණි. මේවාට නිශ්චිත නීතියක් නොමැති නිසා, ඒ ආකාරයෙන්ම මතක තබාගත යුතුය.</p>
+         <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr><th>Dictionary Form</th><th>Masu Form</th><th>සිංහල තේරුම</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="japanese">する (suru)</span></td><td><span class="japanese">します (shimasu)</span></td><td>කරනවා</td></tr>
+                    <tr><td><span class="japanese">来る (kuru)</span></td><td><span class="japanese">来ます (kimasu)</span></td><td>එනවා</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="alert alert-info mt-3"><strong>සටහන:</strong> <span class="japanese">勉強する (benkyou suru - පාඩම් කරනවා)</span>, <span class="japanese">運転する (unten suru - රිය පදවනවා)</span> වැනි නාමපද සමඟ <span class="japanese">する</span> යෙදී සෑදෙන සියලුම ක්‍රියාපද Group 3 ට අයත් වේ.</div>
+
+        <h2>3. Masu Form එකේ මූලික සංයෝජන 4</h2>
+        <p>දැන් ඔබ ක්‍රියාපදයක මූලික <span class="japanese">ます</span> ආකාරය සාදාගන්නා හැටි දන්නවා. දැන් අපි එය වර්තමාන, අතීත, ස්ථිර (affirmative) සහ නිශේධ (negative) ආකාර 4ට හරවන ආකාරය බලමු. මෙය ඉතා සරලයි!</p>
+        <p>අපි උදාහරණයට <span class="japanese">飲みます (nomimasu - බොනවා)</span> යන ක්‍රියාපදය ගනිමු.</p>
+        <div class="highlight-box">
+             <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                        <tr><th></th><th>Affirmative (ස්ථිර)</th><th>Negative (නිශේධ)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Present / Future<br>(වර්තමාන / අනාගත)</th>
+                            <td><span class="japanese">飲み<strong>ます</strong> (nomi<strong>masu</strong>)</span><br><span class="sinhala">බොනවා / බොයි</span></td>
+                            <td><span class="japanese">飲み<strong>ません</strong> (nomi<strong>masen</strong>)</span><br><span class="sinhala">බොන්නේ නැහැ / බොන එකක් නැහැ</span></td>
+                        </tr>
+                        <tr>
+                            <th>Past<br>(අතීත)</th>
+                            <td><span class="japanese">飲み<strong>ました</strong> (nomi<strong>mashita</strong>)</span><br><span class="sinhala">බිව්වා</span></td>
+                            <td><span class="japanese">飲み<strong>ませんでした</strong> (nomi<strong>masen deshita</strong>)</span><br><span class="sinhala">බිව්වේ නැහැ</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2>4. අපි පුහුණු වෙමු! (Let's Practice!)</h2>
+        <p>දැන් ඔබ ඉගෙනගත් දේ භාවිතා කර වාක්‍ය සාදා බලමු.</p>
+
+        <p><strong>A:</strong> <span class="japanese">昨日、何をしましたか。</span><br>
+        (<span class="romaji">Kinou, nani o shimashita ka?</span>)<br>
+        <span class="sinhala">ඊයේ මොනවද කළේ?</span></p>
+
+        <p><strong>B:</strong> <span class="japanese">私は映画を見ました。</span><br>
+        (<span class="romaji">Watashi wa eiga o mimashita.</span>)<br>
+        <span class="sinhala">මම චිත්‍රපටියක් බැලුවා.</span></p>
+        <hr>
+        <p><strong>A:</strong> <span class="japanese">今朝、コーヒーを飲みましたか。</span><br>
+        (<span class="romaji">Kesa, koohii o nomimashita ka?</span>)<br>
+        <span class="sinhala">අද උදේ කෝපි බිව්වද?</span></p>
+
+        <p><strong>B (ස්ථිර පිළිතුර):</strong> <span class="japanese">はい、飲みました。</span><br>
+        (<span class="romaji">Hai, nomimashita.</span>)<br>
+        <span class="sinhala">ඔව්, බිව්වා.</span></p>
+
+        <p><strong>B (නිශේධ පිළිතුර):</strong> <span class="japanese">いいえ、飲みませんでした。</span><br>
+        (<span class="romaji">Iie, nomimasen deshita.</span>)<br>
+        <span class="sinhala">නැහැ, බිව්වේ නැහැ.</span></p>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module3.html" class="btn btn-secondary btn-lg">⬅️ Previous Module</a>
+            <a href="module5.html" class="btn btn-primary btn-lg">Next Module: නාමවිශේෂණ ➡️</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

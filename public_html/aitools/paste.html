@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Online Clipboard Image Paste & Crop Tool | Egotech</title>
+  <meta name="description" content="A free and simple online tool to paste an image directly from your clipboard, crop it by dragging, and save the result as a PNG file. No uploads required.">
+  <meta name="keywords" content="crop image, paste image, clipboard tool, online image editor, screenshot crop, image cropper, egotechworld">
+  <link rel="canonical" href="https://egotechworld.com/aitools/paste.html" />
+  <meta property="og:title" content="Online Clipboard Image Paste & Crop Tool" />
+  <meta property="og:description" content="Instantly paste, crop, and save images from your clipboard with this easy-to-use web tool." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://egotechworld.com/aitools/paste.html" />
+  <meta property="og:image" content="https://egotechworld.com/path/to/your/social-image.jpg" /> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+  <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <style>
+    /* Minimal custom styles that Bootstrap doesn't cover */
+    #canvasWrapper {
+      cursor: crosshair;
+      /* The dashed border is a key UI element for the dropzone */
+      border: 2px dashed var(--bs-secondary-border-subtle);
+      transition: border-color 0.2s;
+    }
+    #canvasWrapper:hover {
+      border-color: var(--bs-primary);
+    }
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+    </div>
+  </nav>
+
+  <main class="container text-center my-4 my-md-5">
+    <h1 class="display-5 fw-bold">📋 Paste, Crop & Save Image</h1>
+    <p class="lead text-muted mb-4">Paste an image from your clipboard (Ctrl+V), drag to select the crop area, then save.</p>
+
+    <div id="canvasWrapper" class="d-inline-block position-relative bg-white p-2 rounded-3 shadow-sm">
+      <canvas id="mainCanvas"></canvas>
+    </div>
+
+    <div id="controls" class="mt-4">
+      <button id="saveBtn" class="btn btn-success btn-lg mx-2">Save</button>
+      <button id="clearBtn" class="btn btn-danger btn-lg mx-2">Clear</button>
+    </div>
+    <hr>
+    <div class="card-body text-center d-flex flex-column justify-content-center">
+                <p class="text-muted small mb-2">Save Full Screenshot - Right click and Save As </p><br>
+                <p class="text-muted small mb-2"><a href="paste_edit.html">Advanced Tool</a> </p><br>
+                <ins
+                  class="adsbygoogle"
+                  style="display: block"
+                  data-ad-client="ca-pub-3416474107962121"
+                  data-ad-slot="9600406816"
+                  data-ad-format="auto"
+                  data-full-width-responsive="true"
+                ></ins>
+                <script>
+                  (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+              </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("mainCanvas");
+    const ctx = canvas.getContext("2d");
+    const wrapper = document.getElementById("canvasWrapper");
+
+    let img = null;
+    let startX, startY, endX, endY, isDragging = false;
+
+    document.addEventListener("paste", (e) => {
+      const items = e.clipboardData.items;
+      for (let item of items) {
+        if (item.type.indexOf("image") !== -1) {
+          const blob = item.getAsFile();
+          const url = URL.createObjectURL(blob);
+          img = new Image();
+          img.onload = () => {
+            canvas.width = img.width;
+            canvas.height = img.height;
+            ctx.drawImage(img, 0, 0);
+          };
+          img.src = url;
+        }
+      }
+    });
+
+    wrapper.addEventListener("mousedown", (e) => {
+      if (!img) return;
+      const rect = canvas.getBoundingClientRect();
+      startX = e.clientX - rect.left;
+      startY = e.clientY - rect.top;
+      isDragging = true;
+    });
+
+    wrapper.addEventListener("mousemove", (e) => {
+      if (!isDragging || !img) return;
+      const rect = canvas.getBoundingClientRect();
+      endX = e.clientX - rect.left;
+      endY = e.clientY - rect.top;
+      ctx.drawImage(img, 0, 0);
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6]);
+      ctx.strokeRect(startX, startY, endX - startX, endY - startY);
+    });
+
+    wrapper.addEventListener("mouseup", () => {
+      isDragging = false;
+      ctx.setLineDash([]);
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      if (!img || startX === undefined || endX === undefined) return;
+      const cropW = endX - startX;
+      const cropH = endY - startY;
+      if (cropW === 0 || cropH === 0) return;
+
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = Math.abs(cropW);
+      tempCanvas.height = Math.abs(cropH);
+      const tctx = tempCanvas.getContext("2d");
+      
+      const finalStartX = cropW > 0 ? startX : endX;
+      const finalStartY = cropH > 0 ? startY : endY;
+
+      tctx.drawImage(img, finalStartX, finalStartY, Math.abs(cropW), Math.abs(cropH), 0, 0, Math.abs(cropW), Math.abs(cropH));
+
+      const link = document.createElement("a");
+      link.download = "cropped_image.png";
+      link.href = tempCanvas.toDataURL();
+      link.click();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = 1; // Reset to a minimal size to collapse the wrapper
+      canvas.height = 1;
+      img = null;
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<div class="container mt-8">
+    <h3 class="text-center">Watch the Tutorial</h3><br>
+  <div class="ratio ratio-16x9">
+    <iframe 
+      src="https://www.youtube.com/embed/eyIyzmLoJ8s?si=uAO_cZUL-qQT0jam" 
+      title="YouTube video player" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      referrerpolicy="strict-origin-when-cross-origin" ></iframe>
+  </div>
+</div>
+<br>
+</body>
+</html>

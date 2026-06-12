@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 01: සදාචාරාත්මක හැකින් හැඳින්වීම | EgoTechWorld</title>
+    <meta name="description" content="සදාචාරාත්මක හැකින් පාඨමාලාවේ පළමු පාඩම. හැකින් යනු කුමක්ද, හැකර්වරුන්ගේ වර්ග (White Hat, Black Hat), සහ සයිබර් ආරක්ෂණයේදී සදාචාරාත්මක හැකින් වල ඇති වැදගත්කම සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="ethical hacking introduction sinhala, what is hacking sinhala, types of hackers sinhala, white hat hacker, black hat hacker, cybersecurity basics sinhala">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module1.html">
+
+    <meta property="og:title" content="පාඩම 01: සදාචාරාත්මක හැකින් හැඳින්වීම">
+    <meta property="og:description" content="සදාචාරාත්මක හැකින් පාඨමාලාවේ පළමු පාඩම. හැකින් යනු කුමක්ද සහ එහි වර්ග පිළිබඳ මූලික හැඳින්වීමක්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module1.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module1.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .card-header-custom {
+            font-weight: bold;
+        }
+        .alert-custom {
+            border-left-width: 5px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 01: සදාචාරාත්මක හැකින් හැඳින්වීම</h1>
+            <p class="lead">සයිබර් ආරක්ෂණ ලෝකයට ඔබව සාදරයෙන් පිළිගනිමු! මෙම පළමු පාඩමෙන් අපි මූලික සංකල්ප ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">1.1 හැකින් (Hacking) යනු කුමක්ද?</h3>
+                    <p>බොහෝ දෙනෙක් "හැකින්" යන වචනය ඇසූ විට සිතන්නේ පරිගණක පද්ධතිවලට හොර රහසේ ඇතුළු වී දත්ත සොරකම් කරන අපරාධකරුවන් ගැනය. නමුත් එහි සැබෑ අර්ථය ඊට වඩා පුළුල් ය. සරලවම කිවහොත්, <strong>හැකින් යනු යම් පරිගණක පද්ධතියක හෝ ජාලයක ඇති දුර්වලතා (Vulnerabilities) සොයාගෙන, එම දුර්වලතා හරහා එම පද්ධතියට අනවසරයෙන් ප්‍රවේශ වීමට හෝ එය අපේක්ෂිත ආකාරයට වඩා වෙනස් ලෙස ක්‍රියා කරවීමට උත්සාහ කිරීමයි.</strong></p>
+                    <p>මෙම ක්‍රියාව සිදු කරන පුද්ගලයාගේ අරමුණ අනුව එය නීත්‍යානුකූල හෝ නීති විරෝධී ක්‍රියාවක් විය හැකිය. උදාහරණයක් ලෙස, බැංකු පද්ධතියක ආරක්ෂාව පරීක්ෂා කිරීමට එම බැංකුවේ අවසරය ඇතිව එහි දුර්වලතා සෙවීම නීත්‍යානුකූල ක්‍රියාවකි. නමුත්, අවසරයකින් තොරව එම බැංකු පද්ධතියට ඇතුළු වී මුදල් සොරකම් කිරීම නීති විරෝධී අපරාධයකි. ක්‍රියාව එකක් වුවද, අරමුණ සහ අවසරය මත එහි ස්වභාවය සම්පූර්ණයෙන්ම වෙනස් වේ.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">1.2 හැකර්වරුන්ගේ ප්‍රධාන වර්ග</h3>
+                    <p>හැකර්වරුන් ඔවුන්ගේ අරමුණු සහ ක්‍රියාකාරකම් මත පදනම්ව ප්‍රධාන කාණ්ඩ තුනකට වර්ග කෙරේ. මෙය "Hat" (තොප්පි) සංකල්පය භාවිතයෙන් පැහැදිලි කරයි.</p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header card-header-custom bg-dark text-white">Black Hat Hacker (නීති විරෝධී හැකර්)</div>
+                                <div class="card-body">
+                                    <p>මොවුන් නරක චේතනාවෙන් යුතුව, අවසරයකින් තොරව පරිගණක පද්ධති වලට ඇතුළු වන පුද්ගලයන්ය. ඔවුන්ගේ අරමුණු අතර දත්ත සොරකම් කිරීම, මූල්‍ය වංචා, පද්ධති විනාශ කිරීම හෝ කප්පම් ගැනීම වැනි දේ ඇතුළත් වේ. ඔවුන්ගේ ක්‍රියා සම්පූර්ණයෙන්ම නීති විරෝධී වේ.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-header card-header-custom bg-primary text-white">White Hat Hacker (සදාචාරාත්මක හැකර්)</div>
+                                <div class="card-body">
+                                    <p>මොවුන්ව "සදාචාරාත්මක හැකර්වරුන්" (Ethical Hackers) ලෙසද හඳුන්වයි. ඔවුන් ආයතනයක හෝ පද්ධතියක හිමිකරුගේ පූර්ණ අවසරය ඇතිව, එම පද්ධතියේ ආරක්ෂක දුර්වලතා සොයා දෙයි. ඔවුන්ගේ එකම අරමුණ වන්නේ Black Hat හැකර්වරුන් ප්‍රහාර එල්ල කිරීමට පෙර එම දුර්වලතා හඳුනාගෙන ඒවා නිවැරදි කිරීමට උදව් කිරීමයි. ඔවුන් නීතියට අනුකූලව ක්‍රියා කරයි.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header card-header-custom bg-secondary text-white">Grey Hat Hacker (අළු පැහැ හැකර්)</div>
+                                <div class="card-body">
+                                    <p>මොවුන් Black Hat සහ White Hat අතර සිටින පිරිසකි. ඔවුන් අවසරයකින් තොරව පද්ධතිවල දුර්වලතා සොයා ගනී, නමුත් ඔවුන්ගේ අරමුණ සොරකම් කිරීම හෝ විනාශ කිරීම නොවේ. බොහෝ විට ඔවුන් එම දුර්වලතාවය අදාළ ආයතනයට දැනුම් දී, එය නිවැරදි කිරීම සඳහා ගාස්තුවක් ඉල්ලා සිටිය හැක. ඔවුන්ගේ ක්‍රියාව නීත්‍යානුකූල නොවූවත්, අරමුණ සම්පූර්ණයෙන්ම නරක නොවිය හැක.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mb-4">1.3 සදාචාරාත්මක හැකින් (Ethical Hacking) යනු කුමක්ද?</h3>
+                    <p><strong>සදාචාරාත්මක හැකින් යනු, යම් ආයතනයක පරිගණක පද්ධති සහ ජාල වල ආරක්ෂාව තහවුරු කිරීමේ අරමුණින්, එම ආයතනයේ ලිඛිත අවසරය මත, එහි ඇති ආරක්ෂක දුර්වලතා ක්‍රමානුකූලව සොයා බැලීමේ ක්‍රියාවලියයි.</strong></p>
+                    <p>මෙහිදී White Hat හැකර්වරයා, Black Hat හැකර්වරයෙකු භාවිතා කරන දැනුම, මෙවලම් සහ ශිල්පීය ක්‍රමම භාවිතා කරයි. නමුත් ඒ සියල්ල සිදු කරන්නේ ආරක්ෂාව වැඩි දියුණු කිරීමේ එකම අරමුණින් සහ නීතිමය රාමුවක් තුළ සිටිමිනි. මෙම ක්‍රියාවලිය "Penetration Testing" හෙවත් "විනිවිද යාමේ පරීක්ෂාව" ලෙසද හඳුන්වනු ලැබේ.</p>
+                    
+                    <div class="alert alert-primary alert-custom mt-4" role="alert">
+                      <h4 class="alert-heading">මතක තබා ගන්න!</h4>
+                      <p>සදාචාරාත්මක හැකර්වරයෙකු සහ නීති විරෝධී හැකර්වරයෙකු අතර ඇති ප්‍රධානතම වෙනස වන්නේ <strong>අවසරය (Permission)</strong> යි. අවසරයකින් තොරව කිසිදු පද්ධතියක් පරීක්ෂා කිරීම නීති විරෝධී වන අතර එය සදාචාරාත්මක හැකින් ගණයට අයත් නොවේ.</p>
+                    </div>
+
+                    <h3 class="mt-5 mb-4">1.4 සදාචාරාත්මක හැකර්වරයෙකුගේ කාර්යභාරය සහ වගකීම්</h3>
+                    <p>සදාචාරාත්මක හැකර්වරයෙකුගේ ප්‍රධාන වගකීම වන්නේ ආයතනයක ඩිජිටල් වත්කම් (Digital Assets) ආරක්ෂා කිරීමයි. ඔවුන්ගේ කාර්යයන් අතරට:</p>
+                    <ul>
+                        <li><strong>දුර්වලතා හඳුනා ගැනීම:</strong> පද්ධති, ජාල සහ වෙබ් යෙදුම් පරිලෝකනය (scan) කරමින් දුර්වලතා සොයා ගැනීම.</li>
+                        <li><strong>පරීක්ෂණ සිදු කිරීම:</strong> හඳුනාගත් දුර්වලතා හරහා පද්ධතියට ප්‍රවේශ විය හැකිදැයි පරීක්ෂා කිරීම (Penetration Testing).</li>
+                        <li><strong>වාර්තා සැකසීම:</strong> සොයාගත් සියලුම දුර්වලතා සහ ඒවායේ අවදානම් මට්ටම පිළිබඳව සවිස්තරාත්මක වාර්තාවක් කළමනාකාරිත්වයට ඉදිරිපත් කිරීම.</li>
+                        <li><strong>නිර්දේශ ලබා දීම:</strong> හඳුනාගත් දුර්වලතා නිවැරදි කරගැනීම සඳහා තාක්ෂණික නිර්දේශ ලබා දීම.</li>
+                        <li><strong>රහස්‍යභාවය රැකීම:</strong> පරීක්ෂණ අතරතුරදී හෙළිවන සියලුම සංවේදී තොරතුරුවල රහස්‍යභාවය තදින්ම ආරක්ෂා කිරීම.</li>
+                    </ul>
+
+                    <div class="nav-buttons">
+                        <a href="index.html" class="btn btn-secondary">&laquo; නැවත මුල් පිටුවට</a>
+                        <a href="module2.html" class="btn btn-primary">පාඩම 02 වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

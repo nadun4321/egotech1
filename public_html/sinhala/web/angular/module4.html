@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 4: Directives, Pipes & Styling</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 4: Directives, Pipes සහ Styling</h1>
+            <p class="lead">HTML වලට අමතර ක්‍රියාකාරීත්වයක් එක් කරන Custom Directives, දත්ත සංදර්ශනය කරන ආකාරය වෙනස් කරන Pipes සහ Components සඳහා Styles යොදන ආකාරය පිළිබඳව මෙහිදී ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Custom Directives (අභිරුචි නියමයන්)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular හි ඇති `*ngIf`, `*ngFor` වැනි built-in directives වලට අමතරව, අපටම directives නිර්මාණය කළ හැකිය. ප්‍රධාන වර්ග දෙකකි:</p>
+                
+                <h5>1. Attribute Directives</h5>
+                <p>Element එකක පෙනුම හෝ හැසිරීම වෙනස් කරයි. උදාහරණයක් ලෙස, element එකක් මතට mouse එක ගෙන ආ විට එහි පසුබිම් වර්ණය වෙනස් කරන directive එකක් සෑදිය හැක.</p>
+                <p>Directive එකක් generate කිරීමට Angular CLI command එක: <code>ng generate directive highlight</code></p>
+                <pre><code class="language-typescript">// highlight.directive.ts
+import { Directive, ElementRef, HostListener } from '@angular/core';
+
+@Directive({
+  selector: '[appHighlight]'
+})
+export class HighlightDirective {
+  constructor(private el: ElementRef) { }
+
+  @HostListener('mouseenter') onMouseEnter() {
+    this.highlight('yellow');
+  }
+
+  @HostListener('mouseleave') onMouseLeave() {
+    this.highlight(null);
+  }
+
+  private highlight(color: string | null) {
+    this.el.nativeElement.style.backgroundColor = color;
+  }
+}</code></pre>
+                <p>භාවිතා කරන ආකාරය:</p>
+                <pre><code class="language-html">&lt;p appHighlight&gt;Hover over me to highlight!&lt;/p&gt;</code></pre>
+                
+                <h5 class="mt-3">2. Structural Directives</h5>
+                <p>DOM එකට elements එකතු කිරීමෙන් හෝ ඉවත් කිරීමෙන් HTML layout එක වෙනස් කරයි. මේවා නිර්මාණය කිරීම තරමක් සංකීර්ණ වන අතර සාමාන්‍යයෙන් Attribute Directives වලට වඩා අඩුවෙන් භාවිතා වේ.</p>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Pipes (නල)</h3>
+            </div>
+            <div class="card-body">
+                <p>Pipes යනු template HTML එක තුළ දත්ත සංදර්ශනයට පෙර ඒවායේ ආකෘතිය (format) වෙනස් කිරීමට භාවිතා කරන සරල functions වේ. Pipe එකක් භාවිතා කිරීමට <code>|</code> සලකුණ යොදයි.</p>
+                
+                <h5>Built-in Pipes</h5>
+                <p>Angular මගින් සපයන ලද pipes කිහිපයක්:</p>
+                <ul>
+                    <li><b>uppercase:</b> සියලුම අකුරු ලොකු අකුරු බවට පත් කරයි. <code>{{ 'hello' | uppercase }}</code> &rarr; HELLO</li>
+                    <li><b>lowercase:</b> සියලුම අකුරු කුඩා අකුරු බවට පත් කරයි. <code>{{ 'WORLD' | lowercase }}</code> &rarr; world</li>
+                    <li><b>date:</b> දිනයන් විවිධ ආකෘති වලට සකසයි. <code>{{ today | date:'shortDate' }}</code></li>
+                    <li><b>currency:</b> සංඛ්‍යා මුදල් ඒකකයක් ලෙස පෙන්වයි. <code>{{ 1234.56 | currency:'LKR' }}</code> &rarr; LKR1,234.56</li>
+                    <li><b>percent:</b> සංඛ්‍යා ප්‍රතිශතයක් ලෙස පෙන්වයි. <code>{{ 0.75 | percent }}</code> &rarr; 75%</li>
+                </ul>
+
+                <h5 class="mt-3">Custom Pipes</h5>
+                <p>අපට අවශ්‍ය පරිදි අපගේම pipes නිර්මාණය කළ හැකිය. උදාහරණයක් ලෙස, දී ඇති අකුරු ගණනකට වඩා වැඩි text එකක් කෙටි කර "... " ලෙස පෙන්වන pipe එකක්.</p>
+                <p>Pipe එකක් generate කිරීමට CLI command එක: <code>ng generate pipe summary</code></p>
+                <pre><code class="language-typescript">// summary.pipe.ts
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'summary'
+})
+export class SummaryPipe implements PipeTransform {
+  transform(value: string, limit?: number): string {
+    if (!value) return null;
+    let actualLimit = (limit) ? limit : 50;
+    return value.substring(0, actualLimit) + '...';
+  }
+}</code></pre>
+                <p>භාවිතා කරන ආකාරය:</p>
+                <pre><code class="language-html">{{ longText | summary:20 }}</code></pre>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Styling in Components (මෝස්තරකරණය)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular components වලට styles යෙදීමට ක්‍රම කිහිපයක් ඇත.</p>
+
+                <h5>Component Styles</h5>
+                <p>සෑම component එකකටම තමන්ගේම CSS file එකක් ඇත (`.css`). මෙම file එකේ ඇති styles එම component එකට පමණක් සීමා වේ (<b>encapsulated</b>). වෙනත් components වලට බලපෑමක් ඇති නොකරයි. මෙය Angular හි ප්‍රබල ලක්ෂණයකි.</p>
+                <pre><code class="language-typescript">// user-profile.component.ts
+@Component({
+  ...
+  styleUrls: ['./user-profile.component.css']
+})</code></pre>
+                <pre><code class="language-css">/* user-profile.component.css */
+h1 {
+  color: blue; /* This will only apply to h1 tags in UserProfileComponent's template */
+}</code></pre>
+
+                <h5>Global Styles</h5>
+                <p>`src/styles.css` ගොනුවේ යොදන styles, සම්පූර්ණ යෙදුමටම (application) පොදු වේ.</p>
+
+                <h5>Class & Style Bindings</h5>
+                <p>කොන්දේසි මත පදනම්ව class හෝ style එකක් යෙදීමට Property Binding භාවිතා කළ හැක.</p>
+                <pre><code class="language-html">&lt;!-- Applies the 'active' class only if isActive is true --&gt;
+&lt;div [class.active]="isActive"&gt;...&lt;/div&gt;
+
+&lt;!-- Sets the font color to red only if hasError is true --&gt;
+&lt;div [style.color]="hasError ? 'red' : 'black'"&gt;...&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module3.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 3)</a>
+            <a href="module5.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 5) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

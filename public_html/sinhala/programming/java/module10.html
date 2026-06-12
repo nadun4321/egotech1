@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Java පාඨමාලාවේ 10 වන සහ අවසාන කොටස. මෙතෙක් ඉගෙන ගත් සියලු දේ භාවිතයෙන් සම්පූර්ණ Command-Line Student Management System එකක් මුල සිට නිර්මාණය කරමු.">
+    <meta name="keywords" content="Java Final Project Sinhala, Java Student Management System, Java project, learn Java, ego-techworld">
+    <title>Module 10: Final Project (Student Management System) - Java Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header {
+            background: linear-gradient(to right, #5382a1, #e86f00);
+            color: white;
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-java"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .code-output {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 10 – Final Project</h1>
+            <p class="mb-0">අවසාන ව්‍යාපෘතිය: ශිෂ්‍ය කළමනාකරණ පද්ධතිය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction -->
+            <section>
+                <h2 class="mb-3">සුබ පැතුම්! ඔබ අවසානයට පැමිණ ඇත!</h2>
+                <p>මෙම පාඨමාලාව පුරාවට ඔබ ලබාගත් දැනුම ප්‍රායෝගිකව යොදා ගැනීමට කාලයයි. අපි දැන් සරල නමුත් ඉතා ප්‍රයෝජනවත් Command-Line (Terminal) එකේ ක්‍රියාත්මක වන <strong>Student Management System</strong> එකක් නිර්මාණය කරමු.</p>
+                <div class="alert alert-success">
+                    <strong>මෙම ව්‍යාපෘතියෙන් ඔබ භාවිතා කරන සංකල්ප:</strong>
+                    <ul>
+                        <li>OOP (Classes and Objects): `Student` object නිර්මාණය කිරීමට.</li>
+                        <li>ArrayList: `Student` objects ගබඩා කිරීමට.</li>
+                        <li>Methods: කේතය සංවිධානය කිරීමට.</li>
+                        <li>Loops: ශිෂ්‍ය ලැයිස්තුව පෙන්වීමට සහ මෙනුව ක්‍රියාත්මක කිරීමට.</li>
+                        <li>Control Flow (If/Else, Switch): පරිශීලකයාගේ තේරීම් කළමනාකරණය කිරීමට.</li>
+                        <li>User Input (`Scanner` class): පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට.</li>
+                    </ul>
+                </div>
+            </section>
+            <hr class="my-5">
+
+            <!-- Project Setup Guide -->
+            <section>
+                 <h2 class="text-center mb-4">ව්‍යාපෘතිය සකසා ගන්නා ආකාරය (Project Setup)</h2>
+                 <p>මෙම වැඩසටහන නිවැරදිව ක්‍රියාත්මක කිරීමට, ඔබගේ ගොනු නිවැරදිව සකසා තිබීම වැදගත් වේ.</p>
+                 <ol>
+                    <li><strong>නව ෆෝල්ඩරයක් සාදන්න:</strong> ඔබගේ පරිගණකයේ කැමති තැනක `StudentSystem` වැනි නමකින් නව ෆෝල්ඩරයක් සාදන්න.</li>
+                    <li><strong>VS Code විවෘත කරන්න:</strong> Visual Studio Code විවෘත කර, "File" > "Open Folder..." වෙත ගොස් ඔබ දැන් සෑදූ `StudentSystem` ෆෝල්ඩරය තෝරන්න.</li>
+                    <li><strong>නව ගොනු දෙකක් සාදන්න:</strong> VS Code හි Explorer pane එකේ, `StudentSystem` ෆෝල්ඩරය තුළ නව ගොනු දෙකක් සාදන්න:
+                        <ul>
+                            <li><code>Student.java</code></li>
+                            <li><code>Main.java</code></li>
+                        </ul>
+                    </li>
+                 </ol>
+                 <div class="alert alert-warning"><strong>වැදගත්:</strong> මෙම `Student.java` සහ `Main.java` යන ගොනු දෙකම එකම ෆෝල්ඩරය තුළ තිබිය යුතුය.</div>
+                 
+            </section>
+            
+            <hr class="my-5">
+            
+             <!-- Final App Demo -->
+            <section>
+                 <h2 class="text-center mb-4">අපේ යෙදුම ක්‍රියාත්මක වන ආකාරය</h2>
+                 <p>මෙම වැඩසටහන ක්‍රියාත්මක කළ විට, Terminal එකේ මෙවැනි මෙනුවක් දිස්වනු ඇත:</p>
+                 <div class="code-output">
+                    Student Management System<br>
+                    1. Add Student<br>
+                    2. View All Students<br>
+                    3. Exit<br>
+                    Enter your choice: 
+                 </div>
+            </section>
+            
+            <hr class="my-5">
+
+
+            <!-- Code Explanation -->
+            <section>
+                <h2 class="text-center mb-4">ව්‍යාපෘතියේ සම්පූර්ණ කේතය සහ පැහැදිලි කිරීම</h2>
+                
+                <!-- Student.java -->
+                <h3 class="mb-3">1. `Student.java` ගොනුව</h3>
+                <p>මෙම class එක තනි ශිෂ්‍යයෙකුගේ දත්ත (ID, නම, ශ්‍රේණිය) ගබඩා කිරීමේ සැලසුම (blueprint) ලෙස ක්‍රියා කරයි. මෙහි ඇති දත්ත `private` ලෙස යෙදීමෙන්, ඒවාට පිටතින් ඍජුවම පිවිසීම වළක්වා, `public` methods හරහා පමණක් පිවිසීමට සැලැස්වීම (Encapsulation) සිදු කරයි.</p>
+                <pre><code class="language-java">// File: Student.java
+public class Student {
+    // Attributes for a student, marked as 'private' for good practice (Encapsulation)
+    private int id;
+    private String name;
+    private int grade;
+
+    // Constructor: This method is called automatically when a new Student object is created.
+    // It sets the initial values for the attributes.
+    public Student(int id, String name, int grade) {
+        this.id = id;
+        this.name = name;
+        this.grade = grade;
+    }
+
+    // "Getter" methods to access the private attributes from outside the class.
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getGrade() {
+        return grade;
+    }
+
+    // This method provides a user-friendly string representation of the object.
+    // @Override indicates that we are changing the default behavior of the toString() method.
+    @Override
+    public String toString() {
+        return "ID: " + id + ", Name: " + name + ", Grade: " + grade;
+    }
+}</code></pre>
+
+                <!-- Main.java -->
+                <h3 class="mt-5 mb-3">2. `Main.java` ගොනුව</h3>
+                <p>මෙය අපගේ යෙදුමේ ප්‍රධාන කොටසයි. මෙනුව පෙන්වීම, පරිශීලක දත්ත ලබා ගැනීම, සහ අනෙකුත් සියලුම ක්‍රියාකාරකම් මෙහි අඩංගු වේ.</p>
+                <pre><code class="language-java">// File: Main.java
+
+// We need to import classes we want to use from Java's standard library.
+import java.util.ArrayList; // For using a resizable array
+import java.util.Scanner;   // For getting user input from the console
+
+public class Main {
+    public static void main(String[] args) {
+        // Create a Scanner object to read input from the keyboard.
+        Scanner scanner = new Scanner(System.in);
+        // Create an ArrayList to store all our Student objects.
+        ArrayList&lt;Student&gt; students = new ArrayList&lt;&gt;();
+        int nextId = 1; // This variable will help us auto-assign student IDs.
+
+        // An infinite 'while' loop to keep the menu running until the user chooses to exit.
+        while (true) {
+            System.out.println("\nStudent Management System");
+            System.out.println("1. Add Student");
+            System.out.println("2. View All Students");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // This is important! It consumes the leftover newline character 
+                                // after reading the integer, preventing issues with the next string input.
+
+            // A 'switch' statement to perform actions based on the user's choice.
+            switch (choice) {
+                case 1:
+                    // --- Add a new student ---
+                    System.out.print("Enter student name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Enter student grade: ");
+                    int grade = scanner.nextInt();
+                    
+                    // Create a new Student object using the constructor
+                    Student newStudent = new Student(nextId, name, grade);
+                    // Add the newly created object to our ArrayList
+                    students.add(newStudent);
+                    
+                    nextId++; // Increment the ID for the next student
+                    System.out.println("Student added successfully!");
+                    break; // Exit the switch statement
+                case 2:
+                    // --- View all students ---
+                    System.out.println("\n--- All Students ---");
+                    if (students.isEmpty()) {
+                        System.out.println("No students found.");
+                    } else {
+                        // Use a for-each loop to go through each Student object in the ArrayList
+                        for (Student s : students) {
+                            // This will automatically call the .toString() method of the Student object
+                            System.out.println(s);
+                        }
+                    }
+                    break; // Exit the switch statement
+                case 3:
+                    // --- Exit the program ---
+                    System.out.println("Exiting the application. Goodbye!");
+                    scanner.close(); // Good practice to close the scanner when done.
+                    return; // This exits the main method, ending the program.
+                default:
+                    System.out.println("Invalid choice. Please enter 1, 2, or 3.");
+            }
+        }
+    }
+}</code></pre>
+
+                 <h3 class="mt-5 mb-3">කේතය ක්‍රියාත්මක කරන ආකාරය</h3>
+                <ol>
+                    <li>ඉහත කේත දෙක, ඔබ සෑදූ `Student.java` සහ `Main.java` ගොනු වලට copy කර paste කරන්න.</li>
+                    <li>ඔබගේ Terminal (VS Code තුළ ඇති Terminal එක භාවිතා කළ හැක: "Terminal" > "New Terminal") විවෘත කරන්න.</li>
+                    <li>පළමුව, ගොනු දෙකම compile කරන්න. Terminal එකේ <code>javac Student.java Main.java</code> ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>Compile වීම සාර්ථක නම් (කිසිදු error පණිවිඩයක් නොපෙන්වයි නම්), වැඩසටහන ක්‍රියාත්මක කිරීමට Terminal එකේ <code>java Main</code> ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>දැන් ඔබට මෙනුව දිස්වනු ඇත. 1, 2, හෝ 3 ටයිප් කර Enter එබීමෙන් වැඩසටහන භාවිතා කළ හැක.</li>
+                </ol>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module11.html" class="btn btn-secondary">Java GUI</a>
+                <a href="module9.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="index.html" class="btn btn-success">පාඨමාලා මුල් පිටුවට →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

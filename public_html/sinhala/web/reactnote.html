@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React ගැඹුරු විග්‍රහය: The Complete Guide (Sinhala)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+        --bg-color: #f8f9fa;
+        --card-bg-color: #ffffff;
+        --primary-color: #6d28d9; /* A professional purple for React */
+        --secondary-color: #4f46e5;
+        --text-color: #1f2937;
+        --secondary-text-color: #4b5563;
+        --border-color: #e5e7eb;
+        --code-bg-color: #1e293b; /* Dark blue for code blocks */
+        --main-font: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--main-font);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.8;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .hero-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        text-align: center;
+        padding: 4rem 1.5rem;
+    }
+    .hero-header h1 { font-weight: 700; font-size: 3.5em; letter-spacing: -1.5px; margin-bottom: 0.5rem; }
+    .hero-header p { font-size: 1.2em; max-width: 700px; margin: 0 auto; opacity: 0.9; }
+    
+    .toc {
+        background: var(--card-bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 2rem;
+        margin: 2rem 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .toc h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .toc ul { list-style-type: none; padding-left: 0; }
+    .toc ul li { margin-bottom: 0.75rem; }
+    .toc ul li a { text-decoration: none; color: var(--primary-color); font-weight: 500; }
+    .toc ul li a:hover { text-decoration: underline; }
+
+    .card { background-color: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+    .card h2, .card h3 { color: var(--text-color); font-weight: 600; }
+    .card h2 { font-size: 2em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; color: var(--primary-color);}
+    .card h3 { font-size: 1.5em; margin-top: 2rem; margin-bottom: 1rem; }
+    .card p, .card ul { margin-bottom: 1rem; color: var(--secondary-text-color); }
+    .card li { margin-bottom: 0.5rem; margin-left: 1.2rem; }
+    
+    pre { background-color: var(--code-bg-color); color: #f8f9fa; padding: 1.5rem; border-radius: 8px; font-family: 'SF Mono', 'Courier New', monospace; font-size: 14px; position: relative; white-space: pre-wrap; word-wrap: break-word;}
+    code { font-family: 'SF Mono', 'Courier New', monospace; background-color: #eef2ff; color: #4338ca; padding: 3px 6px; border-radius: 4px; }
+    pre code { color: #f8f9fa; background-color: transparent; padding: 0; }
+    pre .com{ color: #9ca3af; }
+    pre .tag{ color: #f07178; }
+    pre .attr{ color: #ffcb6b; }
+    pre .val{ color: #c3e88d; }
+    pre .kw{ color: #82aaff; font-weight: 600; }
+
+    .note { background: #fefce8; border-left: 5px solid #eab308; padding: 1.5rem; border-radius: 6px; margin: 1.5rem 0;}
+    .note h4 { color: #ca8a04; margin-top: 0; }
+    
+    .footer { text-align: center; padding: 2rem; margin-top: 2rem; font-size: 0.9em; color: var(--secondary-text-color); }
+  </style>
+</head>
+<body>
+
+<header class="hero-header">
+  <h1><i class="fa-brands fa-react"></i> React: ගැඹුරු විග්‍රහය</h1>
+  <p>නවීන වෙබ් යෙදුම් නිර්මාණයේ මීළඟ පියවර. Vanilla JS සිට React දක්වා යන ගමනට ඔබව සාදරයෙන් පිළිගනිමු.</p>
+</header>
+
+<main class="container">
+
+  <section class="toc">
+      <h2><i class="fa-solid fa-book-open"></i> මේ පාඩමෙන් ඔබ ඉගෙනගන්නා දේ</h2>
+      <ul>
+        <li><a href="#why-react">1. React යනු කුමක්ද? එය අවශ්‍ය වන්නේ ඇයි?</a></li>
+        <li><a href="#setup">2. ඔබේ පළමු React යෙදුම සකස් කිරීම (Setup)</a></li>
+        <li><a href="#core-concepts">3. React හි මූලික සංකල්ප (Core Concepts)</a>
+            <ul>
+                <li><a href="#components-jsx">3.1 Components සහ JSX</a></li>
+                <li><a href="#props">3.2 Props: දත්ත ලබා දීම</a></li>
+                <li><a href="#state">3.3 State: අන්තර්ක්‍රියාකාරීත්වය</a></li>
+                <li><a href="#events">3.4 Events: පරිශීලක ක්‍රියා හැසිරවීම</a></li>
+                <li><a href="#lists">3.5 Lists: ලැයිස්තු පෙන්වීම</a></li>
+            </ul>
+        </li>
+        <li><a href="#project">4. කුඩා ව්‍යාපෘතියක්: To-Do List යෙදුමක්</a></li>
+        <li><a href="#next-steps">5. මීළඟ පියවර</a></li>
+      </ul>
+  </section>
+
+  <article class="card" id="why-react">
+    <h2><i class="fa-solid fa-circle-question"></i> 1. React අවශ්‍ය වන්නේ ඇයි?</h2>
+    <p>
+      ඔබ HTML, CSS, සහ JavaScript (Vanilla JS) ඉගෙනගෙන ඇත. එමගින් ඔබට වෙබ් පිටු නිර්මාණය කළ හැක. නමුත්, Facebook, Instagram, හෝ Gmail වැනි විශාල, සංකීර්ණ සහ නිරන්තරයෙන් දත්ත වෙනස් වන යෙදුමක් (application) නිර්මාණය කිරීමේදී Vanilla JS භාවිතය ඉතා වෙහෙසකර විය හැක.
+    </p>
+    <h3>Vanilla JS හි අභියෝග (The Problem)</h3>
+    <p>සරල counter එකක් Vanilla JS වලින් සෑදුවහොත්, අපට මෙසේ ලිවීමට සිදුවේ:</p>
+<pre><code class="language-html">&lt;h1 id="count"&gt;0&lt;/h1&gt;
+&lt;button id="incrementBtn"&gt;Increase&lt;/button&gt;
+
+&lt;script&gt;
+    let count = 0;
+    const countDisplay = document.getElementById('count');
+    const incrementBtn = document.getElementById('incrementBtn');
+
+    incrementBtn.addEventListener('click', () => {
+        count++;
+        // අප විසින්ම DOM එක update කළ යුතුය
+        countDisplay.textContent = count;
+    });
+&lt;/script&gt;
+</code></pre>
+    <p>
+      මෙහිදී ඇති ප්‍රධාන ගැටලු නම්:
+    </p>
+    <ul>
+      <li><strong>Imperative Code:</strong> අප විසින් "කෙසේද" යන්න (How) පියවරෙන් පියවර කිව යුතුය. "බොත්තම තෝරන්න", "ක්ලික් එකට සවන් දෙන්න", "ගණන වැඩි කරන්න", "h1 එක තෝරන්න", "එහි අගය වෙනස් කරන්න" ආදී වශයෙනි.</li>
+      <li><strong>Manual DOM Manipulation:</strong> දත්ත (state) වෙනස් වූ විට, වෙබ් පිටුවේ පෙනුම (UI) අප විසින්ම අතින් වෙනස් කළ යුතුය. යෙදුම සංකීර්ණ වන විට මෙය ඉතා පැටලිලි සහිත වේ.</li>
+      <li><strong>State Management:</strong> දත්ත සහ UI එක අතර සම්බන්ධය (sync) පවත්වා ගැනීම අපගේ වගකීමකි.</li>
+    </ul>
+    
+    <h3>React හි විසඳුම (The Solution)</h3>
+    <p>
+      React මෙම ගැටලුවලට <strong>Declarative</strong> ක්‍රමවේදයකින් පිළිතුරු සපයයි.
+    </p>
+    <p>
+      Declarative යනු, අප විසින් "කෙසේද" යන්න පියවරෙන් පියවර කියනවා වෙනුවට, යම්කිසි දත්ත තත්වයක් (state) සඳහා UI එක "කුමක්" ලෙස පෙනිය යුතුද (What) යන්න පමණක් ප්‍රකාශ කිරීමයි. ඉතිරි සියල්ල (DOM එක update කිරීම) React විසින් බලාගනු ලබයි.
+    </p>
+    <div class="note">
+      <h4><i class="fa-solid fa-lightbulb"></i> Virtual DOM යනු කුමක්ද?</h4>
+      <p>React විසින් සැබෑ DOM එකේ මතකයේ තබාගත් පිටපතක් (copy) වන Virtual DOM එකක් භාවිතා කරයි. යම් state එකක් වෙනස් වූ විට, React විසින් අලුත් Virtual DOM එකක් නිර්මාණය කර, එය පැරණි Virtual DOM එක සමඟ සසඳා, වෙනස් වූ කුඩාම කොටස පමණක් සොයාගෙන, එම වෙනස පමණක් සැබෑ DOM එකේ යාවත්කාලීන (update) කරයි. මෙය ඉතා කාර්යක්ෂම ක්‍රියාවලියකි.</p>
+    </div>
+  </article>
+
+  <article class="card" id="setup">
+    <h2><i class="fa-solid fa-screwdriver-wrench"></i> 2. ඔබේ පළමු React යෙදුම සකස් කිරීම</h2>
+    <p>React යෙදුමක් මුල සිටම ගොඩනැගීම සංකීර්ණ විය හැක. එබැවින්, අපි <strong>Vite</strong> නම් නවීන සහ ඉතා වේගවත් build tool එකක් භාවිතා කරමු. (පෙරදී Create React App (CRA) බහුලව භාවිතා වුවද, දැන් Vite වඩාත් නිර්දේශිත වේ).</p>
+    
+    <h3>පූර්ව අවශ්‍යතා (Prerequisites)</h3>
+    <p>ඔබගේ පරිගණකයේ <strong>Node.js</strong> සහ <strong>npm</strong> ස්ථාපනය කර තිබිය යුතුය. Node.js මගින් JavaScript, browser එකෙන් පිටතදී ක්‍රියාත්මක කිරීමට ඉඩ ලබා දෙන අතර, npm යනු React වැනි libraries සහ tools ස්ථාපනය කිරීමට යොදාගන්නා package manager එකකි. ඔබට <a href="https://nodejs.org/" target="_blank">nodejs.org</a> වෙතින් එය ලබාගත හැක.</p>
+
+    <h3>පියවරෙන් පියවර</h3>
+    <p>ඔබගේ terminal (Command Prompt, PowerShell, or Terminal) එක open කර, පහත විධාන (commands) එකින් එක ක්‍රියාත්මක කරන්න.</p>
+
+    <p><strong>1. React App එක නිර්මාණය කිරීම:</strong></p>
+    <pre><code>npm create vite@latest my-react-app -- --template react</code></pre>
+    <p>මෙම විධානය මගින් <code>my-react-app</code> නමින් ෆෝල්ඩරයක් සාදා, React සඳහා අවශ්‍ය මූලික ගොනු එහි ස්ථාපනය කරයි.</p>
+
+    <p><strong>2. Project ෆෝල්ඩරය වෙත පිවිසීම:</strong></p>
+    <pre><code>cd my-react-app</code></pre>
+
+    <p><strong>3. අවශ්‍ය packages ස්ථාපනය කිරීම:</strong></p>
+    <pre><code>npm install</code></pre>
+    
+    <p><strong>4. Development Server එක ආරම්භ කිරීම:</strong></p>
+    <pre><code>npm run dev</code></pre>
+    <p>දැන්, terminal එකේ පෙන්වන URL එක (සාමාන්‍යයෙන් <code>http://localhost:5173</code>) ඔබගේ වෙබ් බ්‍රව්සරයේ open කළ විට, ඔබගේ පළමු React යෙදුම දිස්වනු ඇත!</p>
+  </article>
+
+  <article class="card" id="core-concepts">
+    <h2><i class="fa-solid fa-brain"></i> 3. React හි මූලික සංකල්ප</h2>
+    <p>React හි බලය රැඳී ඇත්තේ එහි ඇති සරල එහෙත් බලවත් සංකල්ප කිහිපයක් මතය. අපි ඒවා එකින් එක විමසා බලමු.</p>
+
+    <h3 id="components-jsx">3.1 Components සහ JSX</h3>
+    <p>React හි ඇති සෑම දෙයක්ම පාහේ <strong>Component</strong> එකකි. Component යනු වෙබ් පිටුවේ යම් කොටසක් පෙන්වන, නැවත භාවිත කළ හැකි (reusable), ස්වාධීන කේත කොටසකි. උදාහරණ ලෙස Header, Footer, Button, Card යනාදිය වෙන වෙනම components ලෙස සෑදිය හැක. මෙය LEGO කട്ട වැනි ය; කුඩා කട്ട එකතු කර විශාල නිර්මාණයක් කරනවා සේ, කුඩා components එකතු කර සම්පූර්ණ යෙදුමක් නිර්මාණය කරයි.</p>
+    <p>React components යනු සරලවම, HTML වැනි පෙනුමක් ඇති කේතයක් return කරන JavaScript functions වේ. මෙම HTML වැනි පෙනුමක් ඇති syntax එක <strong>JSX (JavaScript XML)</strong> ලෙස හැඳින්වේ.</p>
+    
+<pre><code class="language-jsx"><span class="com">// Header.jsx නමින් component එකක්</span>
+<span class="kw">function</span> <span class="func">Header</span>() {
+  <span class="com">// මෙම කොටස JSX වේ. එය HTML නොවේ.</span>
+  <span class="kw">return</span> (
+    &lt;<span class="tag">header</span> <span class="attr">className</span>=<span class="val">"app-header"</span>&gt;
+      &lt;<span class="tag">h1</span>&gt;My Awesome App&lt;/<span class="tag">h1</span>&gt;
+    &lt;/<span class="tag">header</span>&gt;
+  );
+}
+</code></pre>
+    <div class="note">
+        <h4><i class="fa-solid fa-ruler-combined"></i> JSX හි නීති කිහිපයක්</h4>
+        <ul>
+            <li>Component එකකින් return කළ හැක්කේ එකම එක parent element එකක් පමණි. අවශ්‍ය නම්, <code>&lt;&gt;...&lt;/&gt;</code> (Fragment) එකක් තුල සියල්ල යෙදිය හැක.</li>
+            <li>HTML හි <code>class</code> attribute එක වෙනුවට JSX හි <code>className</code> භාවිතා කරයි.</li>
+            <li>JavaScript expressions, දත්ත, හෝ විචල්‍යයන් JSX තුලට යෙදීමට ගුලි වරහන් <code>{ }</code> භාවිතා කරයි. (උදා: <code>&lt;h1&gt;{userName}&lt;/h1&gt;</code>).</li>
+        </ul>
+    </div>
+
+    <h3 id="props">3.2 Props (Properties): දත්ත ලබා දීම</h3>
+    <p>
+      Props යනු parent component එකක සිට child component එකකට දත්ත ලබා දීමේ ක්‍රමයයි. මේවා function එකකට ලබා දෙන arguments වැනිය. Props මගින් components නැවත භාවිත කළ හැකි සහ dynamic බවට පත් කරයි.
+    </p>
+<pre><code class="language-jsx"><span class="com">// Greeting.jsx component එක</span>
+<span class="kw">function</span> <span class="func">Greeting</span>(<span class="attr">props</span>) {
+  <span class="kw">return</span> &lt;<span class="tag">h1</span>&gt;Ayubowan, {props.name}!&lt;/<span class="tag">h1</span>&gt;;
+}
+
+<span class="com">// App.jsx හි Greeting component එක භාවිත කරන ආකාරය</span>
+<span class="kw">function</span> <span class="func">App</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span>&gt;
+      &lt;<span class="tag">Greeting</span> <span class="attr">name</span>=<span class="val">"Nimal"</span> /&gt;
+      &lt;<span class="tag">Greeting</span> <span class="attr">name</span>=<span class="val">"Sunil"</span> /&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  );
+}
+</code></pre>
+    <p>මෙහිදී, `App` component එක මගින් `Greeting` component එකට `name` නමින් prop එකක් ලබා දෙයි. Props යනු <strong>read-only</strong> වේ; child component එකකට තමාට ලැබුණු props වෙනස් කළ නොහැක.</p>
+
+    <h3 id="state">3.3 State: අන්තර්ක්‍රියාකාරීත්වය</h3>
+    <p>
+      <strong>State යනු React හි වැදගත්ම සංකල්පයයි.</strong> State යනු component එකක් තුල පවතින, කාලයත් සමග වෙනස් විය හැකි දත්ත වේ. Props පිටතින් ලැබෙන අතර, state යනු component එකේ "මතකය" වැනිය. <strong>යම් component එකක state එක වෙනස් වූ විට, React ස්වයංක්‍රීයවම එම component එක නැවත render කරයි (re-render).</strong>
+    </p>
+    <p>
+      State කළමනාකරණය කිරීමට අපි <strong>`useState` Hook</strong> එක භාවිතා කරමු.
+    </p>
+<pre><code class="language-jsx"><span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="val">'react'</span>;
+
+<span class="kw">function</span> <span class="func">Counter</span>() {
+  <span class="com">// useState hook එක මගින් state variable එකක් සහ එය update කරන function එකක් ලබා දෙයි.</span>
+  <span class="com">// මෙහි, `count` යනු state variable එක වන අතර, එහි ආරම්භක අගය 0 වේ.</span>
+  <span class="com">// `setCount` යනු `count` අගය වෙනස් කිරීමට යොදාගන්නා function එකයි.</span>
+  <span class="kw">const</span> [count, setCount] = <span class="func">useState</span>(<span class="num">0</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span>&gt;
+      &lt;<span class="tag">p</span>&gt;You clicked {count} times&lt;/<span class="tag">p</span>&gt;
+      &lt;<span class="tag">button</span> <span class="attr">onClick</span>={() => <span class="func">setCount</span>(count + <span class="num">1</span>)}&gt;
+        Click me
+      &lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  );
+}
+</code></pre>
+    <p>මෙය අප මුලින්ම Vanilla JS වලින් සෑදූ counter එකට වඩා කොතරම් declarative සහ සරලදැයි බලන්න. අපට DOM එක ගැන සිතීමට අවශ්‍ය නැත. `setCount` ඇමතූ විට, React විසින් ඉතිරිය බලාගනී.</p>
+    
+    <h3 id="events">3.4 Events: පරිශීලක ක්‍රියා හැසිරවීම</h3>
+    <p>
+      React හි events හැසිරවීම HTML වලට බොහෝ සෙයින් සමාන වේ, නමුත් සුළු වෙනස්කම් ඇත. Event names, camelCase වලින් ලියනු ලැබේ (උදා: `onclick` වෙනුවට `onClick`). Event handler එකක් ලෙස, string එකක් වෙනුවට function එකක් ලබා දේ.
+    </p>
+<pre><code class="language-jsx"><span class="kw">function</span> <span class="func">AlertButton</span>() {
+  <span class="kw">function</span> <span class="func">handleClick</span>() {
+    <span class="func">alert</span>(<span class="val">'Button was clicked!'</span>);
+  }
+
+  <span class="kw">return</span> (
+    <span class="com">&lt;!-- handleClick ශ්‍රිතය onClick event එකට ලබා දීම --&gt;</span>
+    &lt;<span class="tag">button</span> <span class="attr">onClick</span>={handleClick}&gt;
+      Show Alert
+    &lt;/<span class="tag">button</span>&gt;
+  );
+}
+</code></pre>
+
+    <h3 id="lists">3.5 Lists: ලැයිස්තු පෙන්වීම</h3>
+    <p>
+      JavaScript array එකක ඇති දත්ත ලැයිස්තුවක් ලෙස පෙන්වීමට, අපි බහුලවම <code>.map()</code> ශ්‍රිතය භාවිතා කරමු. <code>.map()</code> මගින් array එකේ ඇති සෑම අයිතමයක්ම JSX element එකක් බවට පරිවර්තනය කරයි.
+    </p>
+    <p>
+      ලැයිස්තුවක් render කිරීමේදී, React හට එක් එක් අයිතමය අනන්‍යව හඳුනාගැනීම සඳහා, සෑම අයිතමයකටම <strong><code>key</code> prop</strong> එකක් ලබා දීම අනිවාර්ය වේ. මෙය React හට ලැයිස්තුව update කිරීමේදී කාර්යක්ෂමව ක්‍රියා කිරීමට උපකාරී වේ.
+    </p>
+<pre><code class="language-jsx"><span class="kw">function</span> <span class="func">TodoList</span>() {
+  <span class="kw">const</span> todos = [
+    { <span class="attr">id</span>: <span class="num">1</span>, <span class="attr">text</span>: <span class="val">'Learn React'</span> },
+    { <span class="attr">id</span>: <span class="num">2</span>, <span class="attr">text</span>: <span class="val">'Build a project'</span> },
+    { <span class="attr">id</span>: <span class="num">3</span>, <span class="attr">text</span>: <span class="val">'Deploy the project'</span> }
+  ];
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">ul</span>&gt;
+      {todos.<span class="func">map</span>((todo) => (
+        <span class="com">&lt;!-- `todo.id` යන්න unique key එක ලෙස භාවිතා කරයි --&gt;</span>
+        &lt;<span class="tag">li</span> <span class="attr">key</span>={todo.id}&gt;{todo.text}&lt;/<span class="tag">li</span>&gt;
+      ))}
+    &lt;/<span class="tag">ul</span>&gt;
+  );
+}
+</code></pre>
+  </article>
+
+  <article class="card" id="project">
+    <h2><i class="fa-solid fa-list-check"></i> 4. කුඩා ව්‍යාපෘතියක්: To-Do List යෙදුමක්</h2>
+    <p>දැන් අපි ඉගෙනගත් සියල්ල භාවිතා කර, සරල To-Do List යෙදුමක් නිර්මාණය කරමු. මෙමගින් state, props, events, සහ lists යන සියලු සංකල්ප ප්‍රායෝගිකව භාවිත වන ආකාරය ඔබට දැකගත හැක.</p>
+
+    <p>අපගේ ප්‍රධාන <code>App.jsx</code> ගොනුව මෙසේ සකස් කරමු.</p>
+<pre><code class="language-jsx"><span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="val">'react'</span>;
+
+<span class="kw">function</span> <span class="func">App</span>() {
+  <span class="com">// සියලුම todos ගබඩා කරගැනීමට state එකක්</span>
+  <span class="kw">const</span> [todos, setTodos] = <span class="func">useState</span>([
+    { <span class="attr">id</span>: <span class="num">1</span>, <span class="attr">text</span>: <span class="val">'Learn about components'</span> },
+    { <span class="attr">id</span>: <span class="num">2</span>, <span class="attr">text</span>: <span class="val">'Learn about state and props'</span> }
+  ]);
+  
+  <span class="com">// අලුත් todo එකක් ඇතුළත් කිරීමට input එකේ අගය සඳහා state එකක්</span>
+  <span class="kw">const</span> [input, setInput] = <span class="func">useState</span>(<span class="val">''</span>);
+
+  <span class="kw">const</span> <span class="func">addTodo</span> = () => {
+    <span class="kw">if</span> (input.<span class="func">trim</span>() === <span class="val">''</span>) <span class="kw">return</span>; <span class="com">// හිස් todo එකතු කිරීම වැළැක්වීම</span>
+    
+    <span class="kw">const</span> newTodo = {
+      <span class="attr">id</span>: Date.<span class="func">now</span>(), <span class="com">// unique id එකක් ලෙස වත්මන් වේලාව</span>
+      <span class="attr">text</span>: input
+    };
+    
+    <span class="func">setTodos</span>([...todos, newTodo]); <span class="com">// පවතින todos ලැයිස්තුවට අලුත් එක එකතු කිරීම</span>
+    <span class="func">setInput</span>(<span class="val">''</span>); <span class="com">// input එක හිස් කිරීම</span>
+  };
+  
+  <span class="kw">const</span> <span class="func">deleteTodo</span> = (<span class="attr">idToDelete</span>) => {
+    <span class="func">setTodos</span>(todos.<span class="func">filter</span>(todo => todo.id !== idToDelete));
+  };
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="val">"todo-app"</span>&gt;
+      &lt;<span class="tag">h1</span>&gt;My To-Do List&lt;/<span class="tag">h1</span>&gt;
+      &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="val">"input-area"</span>&gt;
+        &lt;<span class="tag">input</span>
+          <span class="attr">type</span>=<span class="val">"text"</span>
+          <span class="attr">value</span>={input}
+          <span class="attr">onChange</span>={(e) => <span class="func">setInput</span>(e.target.value)}
+          <span class="attr">placeholder</span>=<span class="val">"Add a new task..."</span>
+        /&gt;
+        &lt;<span class="tag">button</span> <span class="attr">onClick</span>={addTodo}&gt;Add&lt;/<span class="tag">button</span>&gt;
+      &lt;/<span class="tag">div</span>&gt;
+      &lt;<span class="tag">ul</span>&gt;
+        {todos.<span class="func">map</span>(todo => (
+          &lt;<span class="tag">li</span> <span class="attr">key</span>={todo.id}&gt;
+            {todo.text}
+            &lt;<span class="tag">button</span> <span class="attr">onClick</span>={() => <span class="func">deleteTodo</span>(todo.id)}&gt;Delete&lt;/<span class="tag">button</span>&gt;
+          &lt;/<span class="tag">li</span>&gt;
+        ))}
+      &lt;/<span class="tag">ul</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  );
+}
+
+<span class="kw">export</span> <span class="kw">default</span> App;
+</code></pre>
+    <p>මෙම උදාහරණය මගින්, state එකක් නිර්මාණය කරන ආකාරය (`useState`), input එකක අගය පාලනය කරන ආකාරය (`value` සහ `onChange`), ලැයිස්තුවක් render කරන ආකාරය (`.map`), සහ state එකට අලුත් දත්ත එකතු කරන (`setTodos([...todos, newTodo])`) සහ ඉවත් කරන (`.filter`) ආකාරය මනාව පැහැදිලි කරයි.</p>
+  </article>
+
+  <article class="card" id="next-steps">
+    <h2><i class="fa-solid fa-stairs"></i> 5. මීළඟ පියවර</h2>
+    <p>සුභ පැතුම්! ඔබ දැන් React හි මූලිකම සහ වැදගත්ම සංකල්ප පිළිබඳව හොඳ අවබෝධයක් ලබා ඇත. මෙය ඔබගේ React ගමනේ ආරම්භයයි. මෙම දැනුම මත පදනම්ව, ඔබට තවත් බොහෝ දේ ඉගෙනගත හැක.</p>
+    <ul>
+        <li><strong>Advanced Hooks:</strong> <code>useEffect</code> (side effects සඳහා), <code>useContext</code> (global state management සඳහා), සහ <code>useReducer</code> වැනි තවත් Hooks ගැන ඉගෙන ගන්න.</li>
+        <li><strong>React Router:</strong> පිටු කිහිපයක් සහිත (multi-page) යෙදුම් නිර්මාණය කිරීමට.</li>
+        <li><strong>Connecting to an API:</strong> පිටතින් දත්ත (උදා: කාලගුණ තොරතුරු) ලබාගෙන ඔබේ යෙදුමේ පෙන්වීමට.</li>
+        <li><strong>Component Libraries:</strong> Material-UI (MUI) හෝ Ant Design වැනි පෙර නිර්මාණය කරන ලද components භාවිතා කර, ඉක්මනින් අලංකාර යෙදුම් නිර්මාණය කිරීමට.</li>
+    </ul>
+    <p>නිරන්තරයෙන් කුඩා ව්‍යාපෘති නිර්මාණය කිරීම, React පිළිබඳ ඔබේ දැනුම වර්ධනය කරගැනීමට ඇති හොඳම මාර්ගයයි. ජයවේවා!</p>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 - React ගැඹුරු විග්‍රහය. සියලුම හිමිකම් ඇවිරිණි.</p>
+</footer>
+
+</body>
+</html>

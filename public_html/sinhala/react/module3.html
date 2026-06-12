@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 3: State සහ Events - React සිංහලෙන්</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .lesson-header {
+            background-color: #198754;
+            color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .code-block code {
+            color: #212529;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container mt-4">
+
+        <header class="lesson-header">
+            <h1>පාඩම 3: State සහ Events</h1>
+            <p class="lead">React component එකකට දත්ත "මතක තබා ගැනීමට" සලස්වන State සහ පරිශීලක ක්‍රියාකාරකම් වලට (user actions) ප්‍රතිචාර දක්වන Events ගැන ඉගෙන ගනිමු.</p>
+        </header>
+
+        <main>
+            <section id="state" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Component එකක මතකය: State 🧠</h2>
+                    <p class="card-text">
+                        සරලවම කිවහොත්, **State** යනු component එකක් විසින් කළමනාකරණය කරන සහ "මතක තබා ගන්නා" දත්ත වේ. උදාහරණයක් ලෙස අපේ කවුන්ටරයේදී, මේ මොහොතේ ඇති ගණනය (count) එහි State එකයි.
+                    </p>
+                    <p>
+                        React වල ඇති විශේෂත්වය නම්, component එකක **State එක වෙනස් වූ විට, React ස්වයංක්‍රීයව එම component එක නැවත render (re-render) කර, UI එකේ (පෙනුමේ) අවශ්‍ය වෙනස්කම් පමණක් සිදු කිරීමයි.** මේ නිසා අපට අතින් DOM එක manipulate කිරීමට අවශ්‍ය වන්නේ නැත.
+                    </p>
+                </div>
+            </section>
+
+            <section id="usestate" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">`useState` Hook එක හඳුනාගැනීම</h2>
+                    <p>Function Components වලට state එකතු කිරීම සඳහා React මගින් අපට ලබා දෙන විශේෂ function එකක් තමයි <span class="highlight">`useState`</span> Hook එක. </p>
+                    <p>එය භාවිත කරන ආකාරය මෙසේය:</p>
+                    <div class="code-block">
+                        <code>import { useState } from 'react';<br><br>const [count, setCount] = useState(0);</code>
+                    </div>
+                    <p class="mt-3">මෙම කේත පේළියෙන් සිදුවන්නේ කුමක්දැයි විමසා බලමු:</p>
+                    <ul>
+                        <li><span class="highlight">`useState(0)`</span>: අපි මෙයින් React වලට කියන්නේ "මට state කෑල්ලක් අවශ්‍යයි, එහි ආරම්භක අගය 0 විය යුතුයි" කියාය.</li>
+                        <li><span class="highlight">`count`</span>: මෙය අපේ state variable එකයි. `count` හි වත්මන් අගය මෙහි ගබඩා වී ඇත. අපට මෙය JSX තුල `<p>{count}</p>` ලෙස භාවිත කළ හැකිය.</li>
+                        <li><span class="highlight">`setCount`</span>: මෙය අපේ state එක update කිරීමට භාවිත කරන විශේෂ function එකයි. <strong>වැදගත්:</strong> අපි කිසිවිටෙක `count = count + 1` ලෙස state එක කෙලින්ම වෙනස් නොකළ යුතුය. සෑම විටම state එක වෙනස් කිරීමට මෙම function එක (`setCount`) භාවිත කළ යුතුය.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="events" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Events හසුරුවමු (Handling Events) 🖱️</h2>
+                    <p>React වලදී, බොත්තමක් click කිරීම, form එකක් submit කිරීම වැනි පරිශීලක ක්‍රියාකාරකම් (user actions) හැසිරවීමට event handlers භාවිත කරයි. HTML වල `onclick` වැනි දේට සමානව, React වල <span class="highlight">`onClick`</span> (camelCase) භාවිත කරයි.</p>
+                    <p>අපි function එකක් `onClick` එකට ලබා දීමෙන්, බොත්තම click කළ විට එම function එක ක්‍රියාත්මක කරවා ගත හැක.</p>
+                    <div class="code-block">
+                        <code>
+function handleClick() {<br>
+&nbsp;&nbsp;console.log('Button Clicked!');<br>
+}<br><br>
+&lt;button onClick={handleClick}&gt;Click Me&lt;/button&gt;
+                        </code>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-update" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">අපේ කවුන්ටරයට පණ දෙමු! ✨</h2>
+                    <p>දැන් අපි `useState` සහ `onClick` භාවිත කර, අපේ `Counter.jsx` ගොනුව ක්‍රියාකාරී කරවමු. ඔබේ code editor එකෙන් <span class="highlight">`src/Counter.jsx`</span> ගොනුව open කර, එහි ඇති සම්පූර්ණ කේතය වෙනුවට පහත කේතය copy-paste කරන්න.</p>
+                    
+                    <div class="code-block">
+                        <code style="display:block; white-space: pre;">
+// src/Counter.jsx
+
+import React, { useState } from 'react'; // 1. useState import කරගැනීම
+
+export default function Counter() {
+  // 2. count නමින් state variable එකක් 0 අගයෙන් ආරම්භ කිරීම
+  const [count, setCount] = useState(0);
+
+  // 3. අගය වැඩි කරන function එක
+  const increment = () => {
+    setCount(currentCount => currentCount + 1);
+  };
+
+  // 4. අගය අඩු කරන function එක
+  const decrement = () => {
+    setCount(currentCount => currentCount - 1);
+  };
+  
+  // 5. අගය නැවත 0 කරන function එක
+  const reset = () => {
+    setCount(0);
+  };
+
+  return (
+    &lt;div className="counter"&gt;
+      &lt;div className="display"&gt;
+        Count: &lt;strong&gt;{count}&lt;/strong&gt; {/* 6. State එක මෙතන පෙන්වීම */}
+      &lt;/div&gt;
+      &lt;div className="controls"&gt;
+        {/* 7. onClick events අදාළ functions වලට සම්බන්ධ කිරීම */}
+        &lt;button onClick={decrement}&gt;-&lt;/button&gt;
+        &lt;button onClick={increment}&gt;+&lt;/button&gt;
+        &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+                        </code>
+                    </div>
+
+                    <div class="alert alert-success mt-4" role="alert">
+                        <h4 class="alert-heading">නියමයි! 🎉</h4>
+                        <p>දැන් ඔබේ browser එකේ ඇති app එක බලන්න. `+`, `-`, සහ `Reset` බොත්තම් click කළ විට කවුන්ටරයේ අගය නිවැරදිව වෙනස් වන ආකාරය ඔබට දැකගත හැකි වනු ඇත. ඔබ React හි මූලිකම සහ වැදගත්ම කොටසක් සාර්ථකව ක්‍රියාවට නංවා ඇත!</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="module2.html" class="btn btn-secondary">&laquo; පෙර පාඩම: JSX සහ Components</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ පාඩම: Effects සහ Lifecycle &raquo;</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5 mb-3">
+            <p>&copy; 2025 සිංහලෙන් React පාඨමාලාව.</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 3: Arduino Programming මුල් පියවර</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        code { background-color: #eee; padding: 2px 4px; border-radius: 4px; color: #d63384;}
+        pre code { display: block; padding: 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 3: Arduino Programming මුල් පියවර</h1>
+            <p class="lead">දැන් තමයි అసలు වැඩේ පටන් ගන්නේ! මෙම පාඩමෙන්, Arduino සඳහා කේතයක් (program) ලියන ආකාරය, එහි මූලික ව්‍යුහය, සහ ඔබේ පළමු කේතය ලියා Arduino බෝඩ් එකට යවන (upload) ආකාරය ඉගෙන ගනිමු. අපි Hello, World! කියනවා වෙනුවට LED එකක් දල්වා නිවා දමමු!</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module3Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Arduino Sketch එකක ව්‍යුහය (setup() සහ loop())</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                            සෑම Arduino කේතයකම (ಇದನ್ನು "sketch" ලෙස හඳුන්වයි) අනිවාර්යයෙන්ම තිබිය යුතු ශ්‍රිත (functions) දෙකක් ඇත.
+                            <ul>
+                                <li><code><strong>void setup() { ... }</strong></code>
+                                <br>
+                                මෙම කොටස ක්‍රියාත්මක වන්නේ Arduino බෝඩ් එකට බලය සැපයූ විට හෝ reset button එක එබූ විට <strong>එක් වරක් පමණි</strong>. Pin modes සැකසීම (INPUT/OUTPUT), සන්නිවේදනය ආරම්භ කිරීම (<code>Serial.begin()</code>) වැනි මූලික සැකසුම් සඳහා මෙය භාවිතා කරයි.</li>
+                                <br>
+                                <li><code><strong>void loop() { ... }</strong></code>
+                                <br>
+                                <code>setup()</code> කොටස ක්‍රියාත්මක වී අවසන් වූ පසු, මෙම කොටස <strong>නැවත නැවතත් අඛණ්ඩව</strong> ක්‍රියාත්මක වේ. Arduino බෝඩ් එක ක්‍රියාත්මකව තිබෙන තුරු මෙහි ඇති කේතය දිගටම දිව යයි. ඔබගේ ව්‍යාපෘතියේ ප්‍රධාන ක්‍රියාවලිය (e.g., සෙන්සර් කියවීම, LED පාලනය) ලියන්නේ මෙම කොටසේය.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. ඔබේ පළමු වැඩසටහන: LED එකක් Blink කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                           Arduino Uno බෝඩ් එකේ 13 වන pin එකට සම්බන්ධ කරන ලද කුඩා LED එකක් (L ලෙස සලකුණු කර ඇත) ඇත. අපි බාහිර උපාංග සම්බන්ධ නොකර, මෙම LED එක තත්පරයකට වරක් දල්වා නිවා දමන (Blink) කේතයක් ලියමු. Arduino IDE එකේ <strong>File > Examples > 01.Basics > Blink</strong> වෙත ගොස් ඔබට මෙම කේතය ලබාගත හැක.
+<pre><code>void setup() {
+  // pin 13 එක OUTPUT එකක් ලෙස සකසයි.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);   // LED එක ON කරයි (5V)
+  delay(1000);                       // තත්පර 1ක් (මිලිතත්පර 1000) නවතී
+  digitalWrite(LED_BUILTIN, LOW);    // LED එක OFF කරයි (0V)
+  delay(1000);                       // තත්පර 1ක් නවතී
+}
+</code></pre>
+                            <code>LED_BUILTIN</code> යනු pin 13 සඳහා ඇති නියතයකි.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. කේතය Arduino බෝඩ් එකට Upload කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                           ඔබ ලියූ කේතය Arduino බෝඩ් එකට යැවීමට මෙම පියවර අනුගමනය කරන්න:
+                           <ol>
+                               <li>ඔබේ Arduino බෝඩ් එක USB කේබලයෙන් පරිගණකයට සම්බන්ධ කරන්න.</li>
+                               <li>IDE එකේ <strong>Tools > Board</strong> සහ <strong>Tools > Port</strong> නිවැරදිව තෝරා ඇතිදැයි නැවත තහවුරු කරන්න (පාඩම 1 බලන්න).</li>
+                               <li>පළමුව, <strong>Verify</strong> බොත්තම (✔️) click කර කේතයේ වැරදි (errors) තිබේදැයි පරීක්ෂා කරන්න. "Done compiling." ලෙස පණිවිඩයක් ආවොත් සියල්ල නිවැරදිය.</li>
+                               <li>දැන්, <strong>Upload</strong> බොත්තම (➡️) click කරන්න.</li>
+                           </ol>
+                           IDE එකේ පහළින් "Done uploading." ලෙස පණිවිඩයක් ආ පසු, ඔබේ Arduino බෝඩ් එකේ ඇති 'L' LED එක තත්පරයකට වරක් දැල්වී නිවෙනු ඔබට පෙනෙනු ඇත!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>4. Serial Monitor හි මූලික කරුණු</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                            Serial Monitor යනු Arduino බෝඩ් එක සහ ඔබේ පරිගණකය අතර සරල text-based සන්නිවේදනයක් ඇතිකර ගැනීමට ඇති මෙවලමකි. කේතයේ වැරදි නිවැරදි කිරීමට (debugging) සහ සෙන්සර් අගයන් බැලීමට මෙය ඉතා ප්‍රයෝජනවත් වේ.
+                            <ul>
+                                <li><strong>භාවිතය:</strong>
+                                    <ul>
+                                        <li><code>setup()</code> තුළ <code>Serial.begin(9600);</code> ලෙස සන්නිවේදනය ආරම්භ කරන්න. 9600 යනු දත්ත සම්ප්‍රේෂණ වේගයයි (baud rate).</li>
+                                        <li><code>loop()</code> තුළ <code>Serial.println("Hello!");</code> වැනි විධානයකින් පණිවිඩ යැවිය හැක. <code>println</code> මගින් පණිවිඩය යැවූ පසු නව පේළියකට යයි.</li>
+                                    </ul>
+                                </li>
+                                <li><strong>විවෘත කිරීම:</strong> Arduino IDE හි ඉහළ දකුණු කෙළවරේ ඇති විශාලන කණ්ණාඩි සලකුණ (🔍) click කිරීමෙන් Serial Monitor එක විවෘත කළ හැක.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="module2.html" class="btn btn-secondary">&larr; පෙර පාඩම: ඉලෙක්ට්‍රොනික මූලිකාංග</a>
+             <a href="module4.html" class="btn btn-primary">ඊළඟ පාඩම: Digital Inputs & Outputs &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

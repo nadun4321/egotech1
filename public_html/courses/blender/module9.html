@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Animating a UI Transition - Blender Course</title>
+
+    <meta name="description" content="Apply your animation skills to a practical project. Learn how to animate a card swipe transition to demonstrate user flow and interactions in your software prototypes.">
+    <meta name="keywords" content="Blender, 3D Animation, UI Transition, UX Animation, Card Swipe, Dope Sheet, Software Prototyping">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module9.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .step {
+            padding: 1.5rem;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .step h4 {
+            color: #6f42c1; /* Bootstrap purple */
+        }
+        .hotkey {
+            display: inline-block;
+            padding: 0.2em 0.6em;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #495057;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 9: Animating a UI Transition</h1>
+            <p class="lead">Let's animate with a purpose. In this module, you'll create a multi-part animation that simulates a real user interaction, like swiping through cards in an app.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Inspiration: Professional UI/UX Animations</h2>
+            <p>This video showcases the kind of fluid, engaging UI animations that can be created in Blender. We'll build a simpler version of these concepts in our project.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/f32I0_mk28w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="tutorial">
+            <h2 class="mb-4 text-center">Project: Animate a Card Swipe 💳</h2>
+            <p class="text-center lead mb-5">Follow these steps to create a satisfying swipe animation.</p>
+
+            <div class="step">
+                <h4>Step 1: Create a Stack of Cards</h4>
+                <ol>
+                    <li>Create a thin, flat, rounded rectangle to be your top card (a beveled, scaled cube works perfectly).</li>
+                    <li>Duplicate it (<span class="hotkey">Shift + D</span>) twice. For each duplicate, move it slightly down and back, and scale it down a little, to create a stack of three cards.</li>
+                    <li>Go to the <strong>Material Properties</strong> and assign a different, vibrant color to each of the three cards so you can tell them apart.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Animate the Top Card Swiping Away</h4>
+                <ol>
+                    <li>Select the <strong>top card</strong>. On the timeline, go to <strong>Frame 10</strong>.</li>
+                    <li>Press <span class="hotkey">I</span> and insert a keyframe for <strong>Location & Rotation</strong>.</li>
+                    <li>Go to <strong>Frame 30</strong>. Move the card (<span class="hotkey">G</span>) far off to the left of the screen. Rotate it slightly (<span class="hotkey">R</span>) to give it a "flick" effect.</li>
+                    <li>Press <span class="hotkey">I</span> and insert another <strong>Location & Rotation</strong> keyframe.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 3: Animate the Next Card Moving Into Place</h4>
+                <ol>
+                    <li>Select the <strong>middle card</strong>. On <strong>Frame 10</strong>, press <span class="hotkey">I</span> and insert a keyframe for <strong>Location & Scale</strong> (at its starting position).</li>
+                    <li>Go to <strong>Frame 30</strong>. Now, move this card up and forward to the exact spot where the top card used to be. Scale it up to match the original size of the top card.</li>
+                    <li>Press <span class="hotkey">I</span> and insert another <strong>Location & Scale</strong> keyframe.</li>
+                    <li>Repeat this process for the bottom card, having it move into the middle card's position.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 4: Fine-Tuning with the Dope Sheet</h4>
+                <p>The timing might feel too robotic. We can easily fix this by offsetting the keyframes.</p>
+                <ol>
+                    <li>Change your Timeline editor into the <strong>Dope Sheet</strong>. You can do this from the editor type dropdown in the top-left corner of the timeline panel (it looks like a clock).</li>
+                    <li>In the Dope Sheet, you can see the keyframes for all objects. Select the keyframes for the <strong>second and third cards</strong> (drag a box around them).</li>
+                    <li>Press <span class="hotkey">G</span> to grab and slide them a few frames to the right. By starting their animation a little later, the whole transition will feel more natural and less simultaneous.</li>
+                    <li>Play the animation (<span class="hotkey">Spacebar</span>) to see the difference!</li>
+                </ol>
+            </div>
+
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary btn-lg">&laquo; Previous: Basic Animation Principles</a>
+                <a href="module10.html" class="btn btn-success btn-lg">Next: Exporting & Final Project &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

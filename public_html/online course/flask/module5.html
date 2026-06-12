@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: User Side (Ordering Pizzas) - Flask Pizza Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body { background-color: #f8f9fa; font-size: 1.1rem; }
+        .navbar-brand { font-weight: bold; }
+        .module-header { background-color: #0dcaf0; color: #000; padding: 3rem 1.5rem; border-radius: 0.5rem; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-block { background-color: #212529; color: #f8f9fa; padding: 1rem; border-radius: 0.25rem; font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; }
+        .accordion-button:not(.collapsed) { background-color: #cff4fc; color: #055160; }
+        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .alert-primary { background-color: #cfe2ff; border-color: #b6d4fe; color: #084298; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Flask Pizza Ordering System Course</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <div class="module-header text-center mb-5">
+            <h1 class="display-4">Module 5: The Fun Part!</h1>
+            <p class="lead">Building the User Experience: Menu, Ordering, and Dashboard</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Let's Order Some Pizza!</h2>
+            <p>Welcome to Module 5! With our robust authentication system in place, we can now focus on the core purpose of our application: letting users order pizza. This is where all our previous work—database models, forms, and user sessions—comes together to create a seamless user experience.</p>
+            <p>In this module, we will build the complete user-facing side of the application. We'll create a dynamic menu page that pulls data from our database, an order form that allows users to make their selection, and a personal dashboard where they can track the status of their orders. Let's dive in and bring the pizza shop to life.</p>
+        </div>
+
+        <div class="content-section">
+            <div class="accordion" id="moduleAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Displaying the Pizza Menu</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>Our first task is to show the pizzas we seeded into our database in Module 3. This involves querying the database in our route and then using a loop in our template to display the results.</p>
+                            
+                            <h4>The Menu Route</h4>
+                            <p>Add a new route to <strong><code>app/routes.py</code></strong>. This route will fetch all pizza records and pass them to a new template.</p>
+                            <div class="code-block">
+from app.models import User, Pizza # Make sure Pizza is imported
+
+# ... other routes
+
+@app.route('/')
+@app.route('/menu')
+def menu():
+    pizzas = Pizza.query.all()
+    return render_template('menu.html', pizzas=pizzas)
+                            </div>
+                            <small class="d-block mt-2 text-muted">Here, <code>Pizza.query.all()</code> is a simple but powerful SQLAlchemy command that translates to `SELECT * FROM pizza;`. It returns a list of all `Pizza` objects from our database. We then pass this list to our `menu.html` template under the variable name `pizzas`.</small>
+
+                            <h4 class="mt-4">The Menu Template</h4>
+                            <p>Now, create the template at <strong><code>app/templates/menu.html</code></strong> to display the pizzas using Bootstrap cards.</p>
+                            <div class="code-block">
+{% extends "base.html" %}
+
+{% block content %}
+    &lt;div class="text-center"&gt;
+        &lt;h1&gt;Our Menu&lt;/h1&gt;
+        &lt;p class="lead"&gt;Delicious pizzas made with the finest ingredients!&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+        {% for pizza in pizzas %}
+        &lt;div class="col-md-6 col-lg-4 mb-4"&gt;
+            &lt;div class="card"&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5 class="card-title"&gt;{{ pizza.name }}&lt;/h5&gt;
+                    &lt;p class="card-text"&gt;Price: ${{ "%.2f"|format(pizza.price) }}&lt;/p&gt;
+                    &lt;a href="{{ url_for('order') }}" class="btn btn-primary"&gt;Order Now&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        {% endfor %}
+    &lt;/div&gt;
+{% endblock %}
+                            </div>
+                            <small class="d-block mt-2 text-muted">The <code>{% for pizza in pizzas %}</code> loop is the core of this template. For each `pizza` object in our list, it creates a card and displays its attributes like <code>{{ pizza.name }}</code> and <code>{{ pizza.price }}</code>.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Creating the Order Form and Logic</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>Now that users can see the menu, let's allow them to place an order. This requires a new form and a route to process the submission.</p>
+
+                            <h4>The Order Form Class</h4>
+                            <p>Add an `OrderForm` to <strong><code>app/forms.py</code></strong>. We'll use a `SelectField` for the pizza choice, which we'll populate dynamically in our route.</p>
+                            <div class="code-block">
+from wtforms import IntegerField, SelectField
+# ... other imports
+
+# ... other forms
+
+class OrderForm(FlaskForm):
+    pizza = SelectField('Pizza', coerce=int, validators=[DataRequired()])
+    quantity = IntegerField('Quantity', validators=[DataRequired()], default=1)
+    submit = SubmitField('Place Order')
+                            </div>
+
+                            <h4 class="mt-4">The Order Route</h4>
+                            <p>This route is where a lot of magic happens. It needs to be protected with `@login_required`, populate the form choices, and handle the form submission by creating an `Order` record linked to the current user.</p>
+                            <p>Add the following to <strong><code>app/routes.py</code></strong>:</p>
+                            <div class="code-block">
+from app.models import Order # Add Order model import
+from app.forms import OrderForm # Add OrderForm import
+
+# ... other routes
+
+@app.route('/order', methods=['GET', 'POST'])
+@login_required
+def order():
+    form = OrderForm()
+    # Dynamically populate the choices for the pizza select field
+    form.pizza.choices = [(p.id, p.name) for p in Pizza.query.order_by('name')]
+
+    if form.validate_on_submit():
+        # Create a new order object and save it to the database
+        new_order = Order(
+            pizza_id=form.pizza.data,
+            quantity=form.quantity.data,
+            user_id=current_user.id  # Link the order to the logged-in user
+        )
+        db.session.add(new_order)
+        db.session.commit()
+        flash('Your order has been placed successfully!', 'success')
+        return redirect(url_for('dashboard'))
+    
+    return render_template('order.html', title='Place Order', form=form)
+                            </div>
+                            <div class="alert alert-primary mt-3" role="alert">
+                                <strong>Key Logic Explained:</strong>
+                                <ul>
+                                    <li><code>@login_required</code>: Ensures only logged-in users can access this page.</li>
+                                    <li><code>form.pizza.choices = ...</code>: This line queries all pizzas and formats them into a list of (id, name) tuples, which is what `SelectField` needs for its options.</li>
+                                    <li><code>user_id=current_user.id</code>: This is the most important line! It connects the new order to the user who is currently logged in, using the `current_user` proxy provided by Flask-Login.</li>
+                                </ul>
+                            </div>
+                            <p>Finally, create the template <strong><code>app/templates/order.html</code></strong> to render the form (this will look very similar to your `login.html` and `register.html` templates).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. The User Dashboard: Viewing Order History</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>After placing an order, users need a place to see their order history and track its status. This is the purpose of the dashboard.</p>
+                            
+                            <h4>Updating the Navbar</h4>
+                            <p>First, let's update <strong><code>app/templates/base.html</code></strong> to include links to the Menu and Dashboard for logged-in users.</p>
+                             <div class="code-block">
+&lt;!-- Inside the navbar --&gt;
+&lt;ul class="navbar-nav ms-auto"&gt;
+    {% if current_user.is_authenticated %}
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="{{ url_for('menu') }}"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="{{ url_for('dashboard') }}"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="{{ url_for('logout') }}"&gt;Logout&lt;/a&gt;&lt;/li&gt;
+    {% else %}
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="{{ url_for('login') }}"&gt;Login&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="{{ url_for('register') }}"&gt;Register&lt;/a&gt;&lt;/li&gt;
+    {% endif %}
+&lt;/ul&gt;
+                            </div>
+
+                            <h4 class="mt-4">The Dashboard Route and Template</h4>
+                            <p>Update the dashboard route in <strong><code>app/routes.py</code></strong> to fetch only the orders belonging to the current user.</p>
+                            <div class="code-block">
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    orders = Order.query.filter_by(user_id=current_user.id).order_by(Order.id.desc()).all()
+    return render_template('dashboard.html', title='Dashboard', orders=orders)
+                            </div>
+                            <small class="d-block mt-2 text-muted"><code>filter_by(user_id=current_user.id)</code> is the key here. It adds a `WHERE` clause to the SQL query, ensuring we only retrieve orders for the logged-in user. We also order them by ID descending to show the most recent orders first.</small>
+                            <p class="mt-3">Now, create <strong><code>app/templates/dashboard.html</code></strong> to display the orders in a table.</p>
+                            <div class="code-block">
+{% extends "base.html" %}
+
+{% block content %}
+    &lt;h2&gt;Your Orders&lt;/h2&gt;
+    &lt;table class="table table-striped"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Order ID&lt;/th&gt;
+                &lt;th&gt;Pizza&lt;/th&gt;
+                &lt;th&gt;Quantity&lt;/th&gt;
+                &lt;th&gt;Status&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            {% for order in orders %}
+            &lt;tr&gt;
+                &lt;td&gt;{{ order.id }}&lt;/td&gt;
+                &lt;td&gt;{{ order.pizza.name }}&lt;/td&gt;
+                &lt;td&gt;{{ order.quantity }}&lt;/td&gt;
+                &lt;td&gt;{{ order.status }}&lt;/td&gt;
+            &lt;/tr&gt;
+            {% else %}
+            &lt;tr&gt;
+                &lt;td colspan="4" class="text-center"&gt;You haven't placed any orders yet.&lt;/td&gt;
+            &lt;/tr&gt;
+            {% endfor %}
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+{% endblock %}
+                            </div>
+                             <small class="d-block mt-2 text-muted">Notice how easy it is to display the pizza name: <code>{{ order.pizza.name }}</code>. This works because of the <code>db.relationship</code> we defined in our `Order` model back in Module 3. SQLAlchemy automatically fetches the related `Pizza` object for us!</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>The User Experience is Complete!</h2>
+            <p>Congratulations! You have successfully built the entire user-facing portion of the application. Users can register, log in, browse the menu, place an order, and view their order history. This is a complete, functioning web application loop.</p>
+            <p class="lead">Now that we have orders coming in, someone needs to manage them. In the next module, we'll switch hats and become the pizza shop owner, building the admin side of the application to view and approve these new orders.</p>
+        </div>
+
+        <nav aria-label="Module navigation" class="mt-5">
+            <ul class="pagination justify-content-between">
+                <li class="page-item"><a class="page-link" href="module4.html"><strong>&larr; Previous: Module 4 - User Authentication</strong></a></li>
+                <li class="page-item"><a class="page-link" href="module6.html"><strong>Next: Module 6 - The Admin Side &rarr;</strong></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

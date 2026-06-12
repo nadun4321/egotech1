@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 5 වන කොටස. Interfaces සහ Type Aliases භාවිතයෙන් object වල ව්‍යුහය (shape) නිර්වචනය කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript Interfaces Sinhala, Type Aliases, object types, custom types, learn TypeScript, ego-techworld">
+    <title>Module 5: Interfaces & Type Aliases - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 5 – Interfaces & Type Aliases</h1>
+            <p class="mb-0">වස්තු සඳහා ව්‍යුහයන් නිර්වචනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Interfaces</h2>
+                <p>Interface යනු object එකක ව්‍යුහය (structure) හෝ "හැඩය" (shape) නිර්වචනය කිරීම සඳහා වන "ගිවිසුමකි" (contract). එනම්, object එකක තිබිය යුතු properties මොනවාද, ඒවායේ දත්ත වර්ග මොනවාද යන්න interface එකක් මගින් නියම කරයි. යම් object එකක්, interface එකකට අනුකූලව නිර්මාණය කර ඇත්දැයි TypeScript මගින් පරීක්ෂා කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Type Aliases</h2>
+                <p>Type Alias යනු පවතින type එකකට (primitive, object, union, etc.) නව නමක් ලබා දීමේ ක්‍රමයකි. මෙය <code>type</code> යන keyword එක භාවිතයෙන් සිදු කරයි. මෙමගින් සංකීර්ණ type ව්‍යුහයන් නැවත නැවත භාවිතා කිරීම පහසු කරයි.</p>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Interfaces vs. Type Aliases</h2>
+                <p>සරල object ව්‍යුහයන් සඳහා මේ දෙකම බොහෝ දුරට සමාන ලෙස භාවිතා කළ හැකි වුවත්, ප්‍රධාන වෙනස්කම් කිහිපයක් ඇත. Interfaces, classes මගින් `implements` කළ හැකි අතර, `extends` මගින් පුළුල් කළ හැක. Type Aliases, union types වැනි දේ සඳහා වඩාත් නම්‍යශීලී වේ.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල Interface එකක් නිර්වචනය කිරීම</h5><pre><code class="language-typescript">interface Person {
+    name: string;
+    age: number;
+}
+
+const user: Person = {
+    name: "Nimal",
+    age: 30
+};
+
+console.log(user.name);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Nimal</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Function Parameter එකක් ලෙස Interface භාවිතය</h5><p>Function එකකට object එකක් ලබා දෙන විට, එහි ව්‍යුහය නිවැරදි දැයි තහවුරු කිරීමට interface එකක් භාවිතා කළ හැක.</p><pre><code class="language-typescript">interface Person {
+    name: string;
+    age: number;
+}
+
+function greet(person: Person) {
+    console.log(`Hello, ${person.name}! You are ${person.age} years old.`);
+}
+
+greet({ name: "Kamala", age: 25 });</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Hello, Kamala! You are 25 years old.</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Optional Property සහිත Interface එකක්</h5><p>Property නමට පසුව <code>?</code> ලකුණ යෙදීමෙන්, එය object එකේ තිබීම අනිවාර්ය නොවන බව හැඟවේ.</p><pre><code class="language-typescript">interface Student {
+    firstName: string;
+    lastName?: string; // Optional
+}
+
+const student1: Student = { firstName: "Saman" };
+const student2: Student = { firstName: "Sunil", lastName: "Perera" };</code></pre></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Readonly Property</h5><p><code>readonly</code> ලෙස යෙදූ property එකක අගය, object එක නිර්මාණය කළ පසු වෙනස් කළ නොහැක.</p><pre><code class="language-typescript">interface User {
+    readonly id: number;
+    username: string;
+}
+
+const newUser: User = { id: 101, username: "admin" };
+// newUser.id = 102; // This will cause a compilation error!</code></pre></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Interface එකක් Extend කිරීම (Inheritance)</h5><p>එක් interface එකක ගුණාංග තවත් interface එකකට ලබා ගැනීමට <code>extends</code> භාවිතා කරයි.</p><pre><code class="language-typescript">interface Animal {
+    name: string;
+}
+
+interface Dog extends Animal {
+    breed: string;
+}
+
+const myDog: Dog = {
+    name: "Buddy",
+    breed: "Golden Retriever"
+};</code></pre></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. සරල Type Alias එකක්</h5><pre><code class="language-typescript">type MyString = string;
+let message: MyString = "This is a string.";</code></pre></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Object එකක් සඳහා Type Alias එකක්</h5><p>Type alias, interface එකක් මෙන් object ව්‍යුහයක් නිර්වචනය කිරීමට ද භාවිතා කළ හැක.</p><pre><code class="language-typescript">type Point = {
+    x: number;
+    y: number;
+};
+
+const coordinates: Point = { x: 10, y: 20 };</code></pre></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Union Type Alias එකක්</h5><p>Variable එකකට පැවතිය හැකි විවිධ types හෝ අගයන් සමූහයක් නිර්වචනය කිරීමට type alias ඉතා ප්‍රයෝජනවත් වේ.</p><pre><code class="language-typescript">type Status = "pending" | "approved" | "rejected";
+
+let orderStatus: Status = "pending";
+orderStatus = "approved";
+// orderStatus = "delivered"; // This will cause an error</code></pre></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Type Alias එකක් Function එකක භාවිතය</h5><pre><code class="language-typescript">type UserID = string | number;
+
+function processUserId(id: UserID) {
+    console.log(`Processing ID: ${id}`);
+}
+
+processUserId(123);
+processUserId("user-456");</code></pre></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Method Signature සහිත Interface එකක්</h5><p>Interface එකක් මගින් object එකක තිබිය යුතු methods මොනවාද යන්න ද නියම කළ හැක.</p><pre><code class="language-typescript">interface Calculable {
+    add(a: number, b: number): number;
+}
+
+const calculator: Calculable = {
+    add(a, b) {
+        return a + b;
+    }
+};
+
+console.log(calculator.add(5, 7));</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>12</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module6.html" class="btn btn-primary">ඊළඟ කොටස: Classes & OOP →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

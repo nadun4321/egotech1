@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: API Routes in Next.js - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ හයවන ඒකකය. Next.js යෙදුම තුළම backend API එකක් නිර්මාණය කරන ආකාරය (API Routes), GET, POST, PUT, DELETE requests හැසිරවීම සහ database සම්බන්ධ කිරීම ගැන ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js API routes sinhala, next.js backend, pages/api, restful api next.js, create api next.js sinhala, next.js module 6, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module6.html">
+    <meta property="og:title" content="Module 6: API Routes in Next.js | EgoTechWorld">
+    <meta property="og:description" content="Full-stack යෙදුමක් නිර්මාණය කිරීමේ මීළඟ පියවර. Next.js හි API Routes භාවිතයෙන් ඔබේම backend API එකක් ගොඩනගන ආකාරය ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module6.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module6.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .highlight {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 6: API Routes in Next.js</h1>
+            <p class="lead my-3">ඔබේ Next.js යෙදුම Full-Stack app එකක් බවට පත් කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>1. API Routes යනු කුමක්ද?</h2>
+                <p>
+                    මේ දක්වා අප ඉගෙන ගත්තේ Next.js භාවිතයෙන් frontend (පරිශීලකයාට පෙනෙන කොටස) නිර්මාණය කරන ආකාරයයි. නමුත් බොහෝ නවීන යෙදුම් වලට backend එකක්ද (server-side logic, database interactions) අවශ්‍ය වෙනවා. සාමාන්‍යයෙන් මේ සඳහා Express.js (Node.js) වැනි වෙනම framework එකකින් backend server එකක් හදන්න වෙනවා.
+                </p>
+                <p>
+                    නමුත් Next.js හි ඇති විශිෂ්ටතම ලක්ෂණයක් තමයි <strong>API Routes</strong>. මෙයින් ඔබට ඉඩ සලසනවා, ඔබේ Next.js project එක ඇතුළතම, වෙනම backend server එකක් නොමැතිව, සම්පූර්ණ backend API එකක් නිර්මාණය කිරීමට.
+                </p>
+                <p>
+                    <span class="highlight">pages/api</span> directory එක තුළ ඔබ සාදන ඕනෑම file එකක්, API endpoint එකක් ලෙස සැලකෙනවා. උදාහරණයක් ලෙස, <span class="highlight">pages/api/hello.js</span> file එකක් සෑදුවොත්, එය <span class="highlight">/api/hello</span> යන URL එකෙන් access කළ හැකි API endpoint එකක් බවට පත් වෙනවා.
+                </p>
+                
+                <h2>2. API Route එකක් නිර්මාණය කිරීම</h2>
+                <p>
+                    API Route එකක් කියන්නේ Node.js serverless function එකක් export කරන JavaScript module එකක්. මෙම function එකට parameters දෙකක් ලැබෙනවා: `req` (request) සහ `res` (response). මේවා Node.js හි standard HTTP server objects වලට සමානයි.
+                </p>
+                <p>
+                    අපි සරලම API route එකක් හදමු. `pages/api/greeting.js` නමින් file එකක් සාදා පහත code එක ඇතුළත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>// File: pages/api/greeting.js
+
+// req = HTTP incoming message, res = HTTP server response
+export default function handler(req, res) {
+  // We set the status code to 200 (OK)
+  // and send a JSON response
+  res.status(200).json({ message: 'Hello from the API!' });
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    දැන් ඔබේ browser එකෙන් <a href="http://localhost:3000/api/greeting" target="_blank">http://localhost:3000/api/greeting</a> වෙත පිවිසෙන්න. ඔබට `{ "message": "Hello from the API!" }` යන JSON response එක දැකගත හැකි වනු ඇත. සුභ පැතුම්, ඔබ ඔබේ පළමු API endpoint එක නිර්මාණය කර අවසන්!
+                </p>
+
+                <h2>3. GET, POST, PUT, DELETE Requests හැසිරවීම</h2>
+                <p>
+                    RESTful API එකක, එකම endpoint එකට එන විවිධ HTTP methods (GET, POST, etc.) වලට විවිධ දේ කරන්න වෙනවා. උදාහරණයක් ලෙස, `/api/notes` endpoint එකට:
+                </p>
+                <ul>
+                    <li><strong>GET</strong> request එකක් ආවොත්, සියලුම notes return කරන්න ඕන.</li>
+                    <li><strong>POST</strong> request එකක් ආවොත්, අලුත් note එකක් save කරන්න ඕන.</li>
+                </ul>
+                <p>
+                    අපිට `req.method` property එක check කරලා, අදාළ method එකට අනුව logic එක ලියන්න පුළුවන්.
+                </p>
+                <div class="code-block">
+<pre><code>// File: pages/api/notes.js
+
+export default function handler(req, res) {
+  if (req.method === 'GET') {
+    // Handle GET request - e.g., fetch all notes
+    res.status(200).json({ notes: ['Note 1', 'Note 2'] });
+  } else if (req.method === 'POST') {
+    // Handle POST request - e.g., save a new note
+    const newNote = req.body.note; // Accessing the request body
+    console.log('New note received:', newNote);
+    res.status(201).json({ success: true, note: `Saved: ${newNote}` });
+  } else {
+    // Handle any other HTTP method
+    res.setHeader('Allow', ['GET', 'POST']);
+    res.status(405).end(`Method ${req.method} Not Allowed`);
+  }
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    POST request එකකදී යවන data (`{ "note": "My new note" }` වැනි) `req.body` object එකෙන් ලබාගන්න පුළුවන්. Next.js ස්වයංක්‍රීයව request body එක parse කර දෙනවා.
+                </p>
+
+                <h2>4. Database එකකට සම්බන්ධ වීම</h2>
+                <p>
+                    සැබෑ ලෝකයේ යෙදුමකදී, දත්ත තැන්පත් කරන්නේ database එකක. API route එකක් යනු server-side code එකක් නිසා, ඔබට මෙහි සිට කෙලින්ම database එකකට සම්බන්ධ විය හැකිය.
+                </p>
+                <p>
+                    ඔබට Prisma, Mongoose (MongoDB සඳහා), හෝ node-postgres (PostgreSQL සඳහා) වැනි library එකක් install කර, database connection logic එක ඔබේ API route එක තුළ ලිවිය හැකිය.
+                </p>
+                <div class="code-block">
+<pre><code>// Example structure (pseudo-code) for connecting to a DB
+import { connectToDatabase } from '../../lib/db'; // A helper function
+
+export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    try {
+      const db = await connectToDatabase();
+      const notes = await db.collection('notes').find({}).toArray();
+      res.status(200).json({ notes });
+    } catch (error) {
+      res.status(500).json({ error: 'Failed to fetch notes' });
+    }
+  }
+  // ... handle other methods
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    <strong>වැදගත්:</strong> Database credentials වැනි සංවේදී තොරතුරු කිසිවිටකත් code එකේ hard-code කරන්න එපා. ඒවා Environment Variables (`.env.local` file) වල තැන්පත් කරන්න.
+                </p>
+
+                <h2>5. Hands-on: සරල Notes API එකක් නිර්මාණය</h2>
+                <p>
+                    දැන් අපි database එකක් වෙනුවට සරල in-memory array එකක් භාවිතා කරලා, notes save කරන සහ get කරන API එකක් හදමු.
+                </p>
+                <ol>
+                    <li>
+                        <strong>API Route File එක සෑදීම:</strong>
+                        <p>`pages/api/notes.js` file එක (ඉහත උදාහරණයේ තිබූ) සාදා, එයට පහත code එක ඇතුළත් කරන්න. අපි මෙහි data තාවකාලිකව server එකේ memory එකේ තියාගන්නවා.</p>
+                        <div class="code-block">
+<pre><code>// File: pages/api/notes.js
+
+// Let's use a simple in-memory array to store notes for this example
+let notes = [
+  { id: 1, text: 'First note from the server' },
+  { id: 2, text: 'Second note about Next.js' },
+];
+
+export default function handler(req, res) {
+  if (req.method === 'GET') {
+    // Return all notes
+    res.status(200).json(notes);
+  } else if (req.method === 'POST') {
+    const newNoteText = req.body.text;
+    if (!newNoteText) {
+      return res.status(400).json({ error: 'Note text cannot be empty' });
+    }
+    const newNote = {
+      id: Date.now(), // Use timestamp for a unique ID
+      text: newNoteText,
+    };
+    notes.push(newNote);
+    res.status(201).json(newNote);
+  } else {
+    res.setHeader('Allow', ['GET', 'POST']);
+    res.status(405).end(`Method ${req.method} Not Allowed`);
+  }
+}
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-3">
+                        <strong>API එක පරීක්ෂා කිරීම (Testing):</strong>
+                        <p>
+                            API endpoints test කරන්න Postman, Insomnia වැනි මෙවලමක් භාවිතා කිරීම ඉතා පහසුයි.
+                        </p>
+                        <ul>
+                            <li><strong>GET Request:</strong> Postman එකෙන් `GET` request එකක් <a href="http://localhost:3000/api/notes" target="_blank">http://localhost:3000/api/notes</a> වෙත යවන්න. ඔබට αρχικά notes දෙක JSON array එකක් ලෙස ලැබෙනු ඇත.</li>
+                            <li><strong>POST Request:</strong> Postman එකේ method එක `POST` ලෙස වෙනස් කර, Body tab එකට ගොස්, `raw` සහ `JSON` තෝරන්න. ඉන්පසු පහත JSON එක ඇතුළත් කර request එක යවන්න:
+                                <div class="code-block" style="font-size: 0.85rem;"><pre><code>{
+    "text": "This is my new note from Postman!"
+}</code></pre></div>
+                                ඔබට status 201 (Created) සමග ඔබ දැන් සෑදූ note එකේ details (`id` සහ `text`) response එක ලෙස ලැබෙනු ඇත.
+                            </li>
+                            <li>දැන් නැවත GET request එක යැව්වොත්, ඔබට අලුතින් එකතු කළ note එක ද ඇතුළුව notes 3ක් පෙනෙනු ඇත. (Development server එක restart කළහොත්, memory එක reset වී data නැති වී යයි).</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p class="mt-3">
+                    මෙමගින්, frontend එකෙන් (උදා: React component එකක `fetch` function එකක් හරහා) මෙම API endpoints call කර, දත්ත ලබාගැනීමට සහ යැවීමට පුළුවන්. ඔබ දැන් Frontend සහ Backend දෙකම එකම project එකක කළමනාකරණය කරන Full-Stack developer කෙනෙකු වීමේ මාවතේ වැදගත් පියවරක් තබා ඇත!
+                </p>
+
+                <div class="nav-buttons">
+                    <a href="module5.html" class="btn btn-outline-secondary">&laquo; Module 5: Dynamic Data & Paths</a>
+                    <a href="module7.html" class="btn btn-primary">Module 7: Authentication &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

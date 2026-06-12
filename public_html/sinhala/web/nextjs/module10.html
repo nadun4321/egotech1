@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Deployment | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js and SQLite app එකක් Vercel මත deploy කරන හැටි සිංහලෙන් ඉගෙන ගන්න. Production build එක සකස් කිරීම, database file එක handle කිරීම, සහ migrations run කරන ආකාරය.">
+    <meta name="keywords" content="Next.js deployment Sinhala, deploy SQLite on Vercel, Next.js production build, database migration production, egotechworld.com">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module10.html">
+
+    <meta property="og:title" content="Module 10: Deployment">
+    <meta property="og:description" content="අප නිර්මාණය කළ Notes Application එක ලෝකයට පෙන්වීමට, Vercel වැනි platform එකක deploy කරන ආකාරය ඉගෙන ගනිමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module10.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module10.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 10: App එක Deploy කිරීම</h1>
+            <p class="lead">අපේ project එකේ අවසාන පියවර! දැන් අපි අපේ Notes App එක live server එකකට deploy කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Deployment එක සඳහා සූදානම් වීම</h2>
+            <p>App එක deploy කිරීමට පෙර, කරුණු කිහිපයක් තහවුරු කර ගත යුතුය.</p>
+            
+            <h5>➡️ Git සහ GitHub/GitLab</h5>
+            <p>Vercel වැනි නූතන hosting platforms, Git repositories සමඟ ඉතා හොඳින් ක්‍රියා කරයි. ඔබේ project එක GitHub, GitLab, හෝ Bitbucket වැනි සේවාවක repository එකකට push කර තිබිය යුතුය.</p>
+            <ol>
+                <li>ඔබේ project folder එකේ terminal එක open කර <code>git init</code> command එක run කරන්න.</li>
+                <li><code>.gitignore</code> file එකක් සාදා, <code>node_modules</code>, <code>.env.local</code>, සහ <code>notes.db</code> යන files/folders ඊට ඇතුළත් කරන්න. (Database file එක commit නොකළ යුතුය).</li>
+                <li>GitHub හි අලුත් repository එකක් සාදා, ඔබේ project එක ඊට push කරන්න.</li>
+            </ol>
+            
+            <h5 class="mt-4">➡️ Environment Variables</h5>
+            <p>අපි <code>.env.local</code> file එකේ ගබඩා කළ <code>JWT_SECRET</code> එක Vercel හිදී වෙනම සකස් කළ යුතුය. Vercel dashboard එකේ "Environment Variables" section එකේදී මෙය ඇතුළත් කළ හැක.</p>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Vercel මත Deploy කිරීම</h2>
+            <p>Vercel යනු Next.js නිර්මාතෘවරුන්ගේ platform එක වන අතර, Next.js apps deploy කිරීමට ඇති පහසුම සහ හොඳම ක්‍රමයකි.</p>
+            
+            <ol>
+                <li><a href="https://vercel.com/signup" target="_blank">Vercel.com</a> වෙත ගොස්, ඔබේ GitHub/GitLab ගිණුම සමඟ ලියාපදිංචි වන්න.</li>
+                <li>Vercel dashboard එකේ, "Add New... -> Project" තෝරන්න.</li>
+                <li>ඔබේ Git provider (GitHub) එකෙන් අදාළ project repository එක Import කරන්න.</li>
+                <li>Vercel ස්වයංක්‍රීයවම එය Next.js project එකක් බව හඳුනාගනු ඇත.</li>
+                <li>"Environment Variables" section එක expand කර, <code>JWT_SECRET</code> එක සහ එහි අගය ඇතුළත් කරන්න.</li>
+                <li>"Deploy" button එක click කරන්න.</li>
+            </ol>
+            <p>මිනිත්තු කිහිපයක් ඇතුළත, Vercel ඔබේ project එක build කර, deploy කර, ඔබට public URL එකක් ලබා දෙනු ඇත!</p>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. Production එකේදී SQLite Database එක Handle කිරීම</h2>
+            <div class="alert alert-warning">
+                <strong>⚠️ වැදගත්:</strong> Vercel වැනි serverless platforms වලදී, file system එක ephemeral (තාවකාලික) වේ. එනම්, deployment එකක් re-start වූ විට, file system එකේ කළ වෙනස්කම් (අපේ <code>notes.db</code> file එක) නැති වී යයි. කුඩා, personal projects සඳහා මෙය ගැටළුවක් නොවිය හැකි නමුත්, සැබෑ production app එකක් සඳහා මෙය සුදුසු නැත.
+            </div>
+
+            <p>මෙම ගැටළුවට විසඳුම් කිහිපයක් ඇත:</p>
+            <ul>
+                <li><strong>Committed Database (Not Recommended):</strong> <code>notes.db</code> file එක Git repository එකට commit කිරීම. මෙය ඉතා කුඩා, වෙනස් නොවන දත්ත සඳහා පමණක් සුදුසුයි. <strong>Highly not recommended for dynamic data.</strong></li>
+                <li><strong>Persistent Storage:</strong> Vercel වැනි platform එකකට සම්බන්ධ කළ හැකි persistent storage සේවාවක් (උදා: AWS S3, Vercel Blob Storage) භාවිතා කර database file එක එහි ගබඩා කිරීම.</li>
+                <li><strong>Hosted Database (Best Solution):</strong> Turso, Supabase, Neon, හෝ PlanetScale වැනි SQLite-compatible hosted database සේවාවක් භාවිතා කිරීම. මෙය production-grade applications සඳහා ඇති හොඳම විසඳුමයි.</li>
+            </ul>
+
+            <h5 class="mt-4">➡️ Production එකේදී Migrations Run කිරීම</h5>
+            <p>අලුතින් deploy කළ විට, database එක හිස්ව පවතී. අපේ tables (<code>users</code>, <code>notes</code>) නිර්මාණය කිරීමට migration script එක run කළ යුතුය. Vercel build process එකේදී command එකක් run කිරීමට, <code>package.json</code> file එකේ <code>scripts</code> section එක වෙනස් කළ යුතුය.</p>
+            <div class="code-block">
+<pre>
+// In package.json
+
+"scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "next lint",
+  "postinstall": "node ./init-db.js" // Add this line
+}
+</pre>
+            </div>
+            <p><code>postinstall</code> script එක, Vercel විසින් project dependencies install කළ වහාම run වේ. එමගින් <code>init-db.js</code> script එක run වී, <code>notes.db</code> file එක සහ අවශ්‍ය tables නිර්මාණය වනු ඇත.</p>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>✅ පාඨමාලාව අවසානයි!</h2>
+            <p>සුභ පැතුම්! ඔබ දැන් Next.js සහ SQLite භාවිතා කරමින්, user authentication සහ CRUD functionality සහිත සම්පූර්ණ full-stack web application එකක් මුල සිට ගොඩනගා, එය deploy කරන ආකාරයද ඉගෙන ගෙන ඇත.</p>
+            <p>මෙම පාඨමාලාවෙන් ඔබ ලබාගත් දැනුම, තවත් සංකීර්ණ සහ විශාල projects නිර්මාණය කිරීමට ශක්තිමත් අඩිතාලමක් වනු ඇත. ඉදිරියටත් නව දේවල් ඉගෙන ගනිමින්, ඔබේ skills වර්ධනය කරගන්න!</p>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module9.html" class="btn btn-secondary">⬅️ Module 9 වෙත ආපසු</a>
+            <a href="index.html" class="btn btn-success">🏠 පාඨමාලාවේ මුල් පිටුවට</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

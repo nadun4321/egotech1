@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spoken English Practice Tool | Free English Lanka</title>
+    <meta name="description" content="An interactive, JavaScript-based tool for Sinhala students to practice spoken English with a phrase generator, pronunciation helper, Q&A bot, and sentence game.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif; background-color: #f4f7f6; }
+        .practice-section { background-color: #ffffff; border-radius: 10px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,.05); }
+        .section-title { font-weight: 700; color: #004d40; border-bottom: 2px solid #00796b; padding-bottom: 5px; }
+        .sinhala-explanation { font-family: 'Noto Sans Sinhala', sans-serif; color: #555; font-size: 0.95rem; }
+        .btn-custom { background-color: #00796b; color: white; }
+        .btn-custom:hover { background-color: #004d40; }
+        #phraseDisplay, #botQuestion { font-size: 1.5rem; font-weight: 600; color: #333; min-height: 70px; display: flex; align-items: center; justify-content: center; background-color: #e8f5e9; border-radius: 5px; padding: 1rem; }
+        #scrambledWords button { margin: 5px; }
+        #userSentence { min-height: 50px; background-color: #e3f2fd; border: 1px dashed #2196f3; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-book-half"></i> Free English Lanka</a>
+            <div class="navbar-nav">
+                 <a class="nav-link" href="english-grammar-guide.html">Grammar Guide</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h1 class="section-title">Interactive Spoken English Practice</h1>
+            <p class="sinhala-explanation">ඔබේ ඉංග්‍රීසි කතා කිරීමේ හැකියාව දියුණු කරගැනීමට මෙම අභ්‍යාස භාවිතා කරන්න.</p>
+        </div>
+
+        <section class="practice-section text-center">
+            <h2 class="sub-title">🗣️ Daily Phrase Practice</h2>
+            <p class="sinhala-explanation">Mind phrase එක ශබ්ද නගා කියා පුහුණු වන්න. ඉන්පසු එහි සිංහල තේරුම බලන්න.</p>
+            <div id="phraseDisplay" class="mb-3 text-center">Click the button to start!</div>
+            <p id="sinhalaMeaning" class="sinhala-explanation" style="display:none;"></p>
+            <button id="newPhraseBtn" class="btn btn-custom">Get New Phrase</button>
+            <button id="showMeaningBtn" class="btn btn-secondary">Show Sinhala Meaning</button>
+        </section>
+
+        <section class="practice-section">
+            <h2 class="sub-title">🔊 Pronunciation Helper</h2>
+            <p class="sinhala-explanation">වචනයක නිවැරදි උච්චාරණයට සවන් දෙන්න. කොටුවේ වචනයක් type කර 'Listen' බොත්තම ඔබන්න.</p>
+            <div class="input-group mb-3">
+                <input type="text" id="textToSpeak" class="form-control" placeholder="Type a word or phrase..." value="vegetable">
+                <button id="speakBtn" class="btn btn-custom">Listen <i class="bi bi-volume-up-fill"></i></button>
+            </div>
+            <p class="small text-muted">Try these tricky words: <strong>comfortable, schedule, answer, island, recipe, colonel</strong></p>
+        </section>
+
+        <section class="practice-section">
+             <h2 class="sub-title">🤖 Simple Conversation Bot</h2>
+             <p class="sinhala-explanation">සරල සංවාදයක යෙදෙන්න. Bot අසන ප්‍රශ්නයට පහතින් පිළිතුරක් තෝරන්න.</p>
+             <div id="botQuestion" class="mb-3">...</div>
+             <div id="botResponse" class="text-center mb-3 text-muted"></div>
+             <div id="answerOptions" class="text-center"></div>
+        </section>
+
+        <section class="practice-section">
+            <h2 class="sub-title">🧩 Sentence Scramble Game</h2>
+            <p class="sinhala-explanation">නිවැරදි ඉංග්‍රීසි වාක්‍ය රටාව (SVO) පුහුණු වීමට, පහත වචන නිවැරදි පිළිවෙලට click කරන්න.</p>
+            <div id="userSentence" class="p-3 mb-3 rounded text-center fw-bold fs-5"></div>
+            <div id="scrambledWords" class="text-center mb-3"></div>
+            <div id="feedback" class="text-center fw-bold mb-3"></div>
+            <div class="text-center">
+                <button id="nextSentenceBtn" class="btn btn-custom">Next Sentence</button>
+            </div>
+        </section>
+
+    </div>
+    
+    <footer class="py-4 bg-dark text-white text-center">
+        <div class="container">
+            <p class="mb-0">A free educational resource for Sri Lankan students. Happy learning!</p>
+        </div>
+    </footer>
+
+<script>
+// --- SCRIPT FOR SECTION 1: RANDOM PHRASE GENERATOR ---
+const phrases = [
+    { english: "How are you doing?", sinhala: "ඔයාට කොහොමද?" },
+    { english: "What do you do for a living?", sinhala: "ඔබේ රැකියාව කුමක්ද?" },
+    { english: "Could you help me, please?", sinhala: "කරුණාකර මට උදව් කරන්න පුලුවන්ද?" },
+    { english: "I'm sorry, I don't understand.", sinhala: "මට කණගාටුයි, මට තේරෙන්නේ නැහැ." },
+    { english: "Have a great day!", sinhala: "සුභ දවසක් වේවා!" },
+    { english: "Where is the nearest bus stop?", sinhala: "ලඟම බස් නැවතුම කොහෙද?" },
+    { english: "How much does this cost?", sinhala: "මේකේ මිල කීයද?" },
+    { english: "I'm looking forward to it.", sinhala: "මම ඒ ගැන בලාපොරොත්තුවෙන් ඉන්නේ." }
+];
+let currentPhrase = {};
+const phraseDisplay = document.getElementById('phraseDisplay');
+const sinhalaMeaning = document.getElementById('sinhalaMeaning');
+const newPhraseBtn = document.getElementById('newPhraseBtn');
+const showMeaningBtn = document.getElementById('showMeaningBtn');
+
+function generateNewPhrase() {
+    const randomIndex = Math.floor(Math.random() * phrases.length);
+    currentPhrase = phrases[randomIndex];
+    phraseDisplay.textContent = currentPhrase.english;
+    sinhalaMeaning.textContent = currentPhrase.sinhala;
+    sinhalaMeaning.style.display = 'none';
+    showMeaningBtn.textContent = 'Show Sinhala Meaning';
+}
+newPhraseBtn.addEventListener('click', generateNewPhrase);
+showMeaningBtn.addEventListener('click', () => {
+    if (sinhalaMeaning.style.display === 'none') {
+        sinhalaMeaning.style.display = 'block';
+        showMeaningBtn.textContent = 'Hide Meaning';
+    } else {
+        sinhalaMeaning.style.display = 'none';
+        showMeaningBtn.textContent = 'Show Sinhala Meaning';
+    }
+});
+generateNewPhrase(); // Initial phrase
+
+// --- SCRIPT FOR SECTION 2: PRONUNCIATION HELPER ---
+const textToSpeak = document.getElementById('textToSpeak');
+const speakBtn = document.getElementById('speakBtn');
+speakBtn.addEventListener('click', () => {
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(textToSpeak.value);
+        utterance.lang = 'en-US';
+        window.speechSynthesis.speak(utterance);
+    } else {
+        alert("Sorry, your browser doesn't support text-to-speech.");
+    }
+});
+
+// --- SCRIPT FOR SECTION 3: SIMPLE Q&A BOT ---
+const conversation = {
+    start: {
+        question: "Hi there! How are you today?",
+        answers: [
+            { text: "I'm fine, thank you.", next: "goodDay" },
+            { text: "I'm a little tired.", next: "tired" }
+        ]
+    },
+    goodDay: {
+        question: "That's great to hear! Do you have any plans for the weekend?",
+        response: "Glad to hear that!",
+        answers: [
+            { text: "Yes, I'm going to visit my family.", next: "familyVisit" },
+            { text: "Not really, I will just relax.", next: "relax" }
+        ]
+    },
+    tired: {
+        question: "Oh, I'm sorry to hear that. Do you want to talk about something interesting?",
+        response: "I hope you get some rest soon.",
+        answers: [
+             { text: "Yes, let's talk about hobbies.", next: "hobbies" },
+             { text: "No, that's okay.", next: "end" }
+        ]
+    },
+    familyVisit: {
+        question: "That sounds lovely. Family is very important. What is your favorite hobby?",
+        response: "That's a wonderful plan.",
+        answers: [ { text: "I like reading books.", next: "end" }, { text: "I enjoy watching movies.", next: "end" } ]
+    },
+    relax: {
+        question: "Relaxing is a good plan too! What do you like to do to relax?",
+        response: "Sounds like a perfect weekend.",
+        answers: [ { text: "I listen to music.", next: "end" }, { text: "I like gardening.", next: "end" } ]
+    },
+    hobbies: {
+         question: "Great! What is your favorite hobby?",
+         response: "Okay, let's do that.",
+         answers: [ { text: "I like reading books.", next: "end" }, { text: "I enjoy watching movies.", next: "end" } ]
+    },
+    end: {
+        question: "That's nice. Thanks for chatting with me! Let's talk again soon.",
+        response: "That's a great hobby.",
+        answers: [ { text: "Start Over", next: "start" } ]
+    }
+};
+let currentConversationState = 'start';
+const botQuestionEl = document.getElementById('botQuestion');
+const botResponseEl = document.getElementById('botResponse');
+const answerOptionsEl = document.getElementById('answerOptions');
+
+function renderConversation() {
+    const currentState = conversation[currentConversationState];
+    botQuestionEl.textContent = currentState.question;
+    botResponseEl.textContent = currentState.response || "";
+    answerOptionsEl.innerHTML = '';
+    currentState.answers.forEach(answer => {
+        const button = document.createElement('button');
+        button.textContent = answer.text;
+        button.className = 'btn btn-outline-primary m-1';
+        button.onclick = () => {
+            currentConversationState = answer.next;
+            renderConversation();
+        };
+        answerOptionsEl.appendChild(button);
+    });
+}
+renderConversation();
+
+// --- SCRIPT FOR SECTION 4: SENTENCE SCRAMBLE ---
+const sentences = [
+    "I live in Colombo.",
+    "She likes to read books.",
+    "They are playing cricket now.",
+    "He works in a big company.",
+    "We are learning English online."
+];
+let currentSentence = "";
+let userAttempt = [];
+const scrambledWordsEl = document.getElementById('scrambledWords');
+const userSentenceEl = document.getElementById('userSentence');
+const feedbackEl = document.getElementById('feedback');
+const nextSentenceBtn = document.getElementById('nextSentenceBtn');
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function setupSentenceScramble() {
+    userAttempt = [];
+    updateUserSentence();
+    feedbackEl.textContent = '';
+    const randomIndex = Math.floor(Math.random() * sentences.length);
+    currentSentence = sentences[randomIndex];
+    const words = currentSentence.split(' ');
+    const shuffledWords = shuffleArray([...words]);
+
+    scrambledWordsEl.innerHTML = '';
+    shuffledWords.forEach(word => {
+        const button = document.createElement('button');
+        button.textContent = word;
+        button.className = 'btn btn-info';
+        button.onclick = () => {
+            userAttempt.push(word);
+            button.disabled = true;
+            updateUserSentence();
+            checkSentence();
+        };
+        scrambledWordsEl.appendChild(button);
+    });
+}
+
+function updateUserSentence() {
+    userSentenceEl.textContent = userAttempt.join(' ');
+}
+
+function checkSentence() {
+    if (userAttempt.length === currentSentence.split(' ').length) {
+        if (userAttempt.join(' ') === currentSentence) {
+            feedbackEl.textContent = 'Correct! Well done!';
+            feedbackEl.className = 'text-center fw-bold mb-3 text-success';
+        } else {
+            feedbackEl.textContent = 'Not quite, try again. Resetting...';
+            feedbackEl.className = 'text-center fw-bold mb-3 text-danger';
+            setTimeout(setupSentenceScramble, 2000);
+        }
+    }
+}
+nextSentenceBtn.addEventListener('click', setupSentenceScramble);
+setupSentenceScramble();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5 සම්පූර්ණ පාඨමාලාව සිංහලෙන් | EgoTechWorld</title>
+
+    <meta name="description" content="Bootstrap 5 මුල සිට සරලව සිංහලෙන් ඉගෙන ගන්න. പ്രതിචාරාත්මක වෙබ් අඩවි (Responsive Websites) පහසුවෙන් සහ වේගවත්ව නිර්මාණය කිරීමට EgoTechWorld වෙතින් පිරිනමන මෙම සම්පූර්ණ පාඨමාලාවට දැන්ම සම්බන්ධ වන්න.">
+    <meta name="keywords" content="Bootstrap 5 Sinhala, learn bootstrap in sinhala, web design sinhala, responsive web design, bootstrap course sinhala, css framework sinhala, egotechworld, බූට්ස්ට්‍රැප් සිංහල, වෙබ් නිර්මාණය, bootstrap tutorial sinhala">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/bootstrap/">
+
+    <meta property="og:title" content="Bootstrap 5 සම්පූර්ණ පාඨමාලාව සිංහලෙන්">
+    <meta property="og:description" content="නවීන, ප්‍රතිචාරාත්මක (responsive) වෙබ් අඩවි Bootstrap 5 යොදාගෙන නිර්මාණය කරන ආකාරය මුල සිට සිංහලෙන් ඉගෙන ගන්න.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/web/bootstrap/">
+    <meta property="og:image" content="https://egotechworld.com/images/bootstrap-sinhala-course.jpg">
+    <meta property="og:site_name" content="EgoTechWorld">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bootstrap 5 සම්පූර්ණ පාඨමාලාව සිංහලෙන් | EgoTechWorld">
+    <meta name="twitter:description" content="Bootstrap 5 framework එක භාවිතයෙන් වෙබ් අඩවි නිර්මාණය කරන ආකාරය පියවරෙන් පියවර, සරල සිංහලෙන් ඉගෙන ගැනීමට හොඳම අවස්ථාව.">
+    <meta name="twitter:image" content="https://egotechworld.com/images/bootstrap-sinhala-course.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        /* Your custom styles can go here to override Bootstrap defaults */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .custom-container {
+            max-width: 960px;
+            margin: auto;
+            overflow: auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        header, footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        h1, h2, h3 {
+            color: #0056b3;
+        }
+        .module {
+            background: #eef;
+            border-left: 5px solid #0056b3;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .module a {
+            display: inline-block;
+            background: #0056b3;
+            color: #fff;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .module a:hover {
+            background: #003d82;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav me-3">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+                </ul>
+                <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+            </div>
+        </div>
+    </nav>
+    <header>
+        <h1>EgoTechWorld - Bootstrap 5 සිංහල පාඨමාලාව</h1>
+    </header>
+
+    <div class="custom-container">
+        <main>
+            <section id="introduction">
+                <h2>Bootstrap 5 සමඟින් නවීන වෙබ් අඩවි නිර්මාණය</h2>
+                <p><strong>Bootstrap</strong> යනු ලොව ජනප්‍රියම CSS framework එකයි. මෙය භාවිතා කර ඉතාමත් අඩු කාලයකින්, අඩු කේත ප්‍රමාණයකින්, ඕනෑම තිරයකට ගැලපෙන (fully responsive) වෙබ් අඩවි නිර්මාණය කළ හැකියි. ඔබ වෙබ් නිර්මාණ ක්ෂේත්‍රයට අලුත් කෙනෙක් වුවත්, දැනටමත් CSS ගැන දන්නා කෙනෙක් වුවත්, Bootstrap ඔබගේ කාර්යයන් ඉතාමත් පහසු කරනු ඇත.</p>
+                <p>EgoTechWorld වෙතින් පිරිනමන මෙම සම්පූර්ණ පාඨමාලාව හරහා, Bootstrap 5 හි මූලික සිද්ධාන්තවල සිට, සංකීර්ණ components සහ advanced features දක්වා සියල්ල සරල සිංහලෙන්, ප්‍රායෝගික උදාහරණ සමඟින් ඉගෙන ගැනීමට ඔබට අවස්ථාව ලැබේ.</p>
+            </section>
+
+            <hr>
+
+            <section id="course-modules">
+                <h2>පාඨමාලා අන්තර්ගතය (Modules)</h2>
+                <p>මෙම පාඨමාලාව ප්‍රධාන මොඩියුල 10 කින් සමන්විත වේ. එක් එක් මොඩියුලය අවසානයේ ප්‍රායෝගික අභ්‍යාසයක් (Hands-on project) ඇතුළත් කර ඇත.</p>
+
+                <div class="module" id="module1">
+                    <h3>මොඩියුල 1: Bootstrap හැඳින්වීම</h3>
+                    <p>මෙම මූලික මොඩියුලයෙන් Bootstrap යනු කුමක්ද, එහි ඉතිහාසය සහ Bootstrap 5 හි ඇති වැදගත්කම ගැන ඉගෙන ගනිමු. සාමාන්‍ය CSS වලට වඩා Bootstrap භාවිතා කිරීමේ වාසි සහ එය අපගේ project එකකට සම්බන්ධ කරගන්නා (CDN හා Local Setup) ආකාරය ප්‍රායෝගිකව ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Bootstrap යනු කුමක්ද?</li>
+                        <li>Bootstrap 5 වෙත අවධානය යොමු කරමින් එහි ඉතිහාසය සහ අනුවාදයන්</li>
+                        <li>Bootstrap භාවිතා කිරීමේ වාසි</li>
+                        <li>Bootstrap ස්ථාපනය (CDN සහ Local Setup)</li>
+                        <li>HTML project එකක් සඳහා Bootstrap සකසා ගැනීම</li>
+                    </ul>
+                    <a href="module1.html">Module 1 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module2">
+                    <h3>මොඩියුල 2: Bootstrap Grid පද්ධතිය</h3>
+                    <p>වෙබ් අඩවියකโครงสร้าง (layout) එක සැකසීමේදී නැතුවම බැරි කොටස තමයි Grid පද්ධතිය. ඕනෑම තිරයකට ගැලපෙන ලෙස columns සහ rows සකසන ආකාරය, breakpoints (xs, sm, md, lg, xl, xxl) භාවිතා කරන ආකාරය සහ columns alignment කරන ආකාරය මෙහිදී ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Container, Row, සහ Column සංකල්ප</li>
+                        <li>Responsive Breakpoints ගැන අවබෝධය</li>
+                        <li>Grid එකක් තුල තවත් Grid එකක් (Nesting)</li>
+                        <li>Columns Alignment සහ Ordering</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: සරල responsive layout එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module2.html">Module 2 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module3">
+                    <h3>මොඩියුල 3: අක්ෂර වින්‍යාසය සහ වර්ණ (Typography and Colors)</h3>
+                    <p>වෙබ් අඩවියක අලංකාරය සඳහා අක්ෂර සහ වර්ණ නිවැරදිව භාවිතා කිරීම ඉතා වැදගත්. Bootstrap මගින් සපයන heading, paragraph classes, text alignment, වර්ණ පද්ධතිය (text & background colors) සහ display utilities භාවිතා කරන ආකාරය මෙහිදී ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Headings, Paragraphs, Blockquotes</li>
+                        <li>Text Alignment, Transformation, Decoration</li>
+                        <li>Bootstrap වර්ණ පද්ධතිය භාවිතා කිරීම</li>
+                        <li>Display Utilities</li>
+                        <li>ප්‍රායෝගාත්මක අභ්‍යාසය: අලංකාරව සැකසූ text page එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module3.html">Module 3 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module4">
+                    <h3>මොඩියුල 4: Bootstrap Components (1 කොටස)</h3>
+                    <p>Bootstrap හි සැබෑ බලය රැඳී ඇත්තේ එහි ඇති Components වලයි. Buttons, Alerts, Badges, Progress Bars සහ Cards වැනි නිතර භාවිතා වන Components නිර්මාණය කරන ආකාරය ප්‍රායෝගිකව ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Buttons සහ Button Groups</li>
+                        <li>Alerts සහ Badges</li>
+                        <li>Progress Bars</li>
+                        <li>Cards (Content Containers)</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: සරල Profile Card එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module4.html">Module 4 වෙත පිවිසෙන්න</a>
+                </div>
+                
+                <div class="module" id="module5">
+                    <h3>මොඩියුල 5: Bootstrap Components (2 කොටස)</h3>
+                    <p>පළමු කොටසට tiếp nối කරමින්, වෙබ් අඩවියක සංචාලනය (navigation) සඳහා අත්‍යවශ්‍ය වන Navbar, Dropdowns, Pagination වැනි සංකීර්ණ components නිර්මාණය කරන ආකාරය මෙහිදී ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Navbar සහ Navigation</li>
+                        <li>Dropdowns</li>
+                        <li>Pagination සහ Breadcrumbs</li>
+                        <li>List Groups</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: Dropdown මෙනු සහිත Navigation Bar එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module5.html">Module 5 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module6">
+                    <h3>මොඩියුල 6: Bootstrap Forms</h3>
+                    <p>ඕනෑම වෙබ් අඩවියකට පරිශීලක දත්ත ලබාගැනීම සඳහා Forms අත්‍යවශ්‍ය වේ. Bootstrap භාවිතයෙන් ඉතා අලංකාර සහ ක්‍රියාකාරී Login, Registration forms නිර්මාණය කරන ආකාරය, form validation කරන ආකාරය මෙහිදී ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Form Controls (input, textarea, select)</li>
+                        <li>Checkboxes, Radio buttons, Switches</li>
+                        <li>Input Groups සහ Floating Labels</li>
+                        <li>Bootstrap Styles සමග Form Validation</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: Login සහ Registration Form එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module6.html">Module 6 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module7">
+                    <h3>මොඩියුල 7: Bootstrap Utilities</h3>
+                    <p>CSS විශාල ප්‍රමාණයක් නොලියා, HTML එක තුලම class යොදාගෙන style කිරීමට Utilities උපකාරී වේ. Spacing (margin, padding), Flexbox, Borders, Shadows වැනි ඉතා ප්‍රයෝජනවත් utilities ගැන මෙහිදී ගැඹුරින් සාකච්ඡා කෙරේ.</p>
+                    <ul>
+                        <li>Spacing (Margin, Padding)</li>
+                        <li>Flex Utilities</li>
+                        <li>Borders, Shadows, සහ Sizing</li>
+                        <li>Position Utilities (fixed, sticky, relative)</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: Utilities භාවිතා කර Custom Card Layout එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module7.html">Module 7 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module8">
+                    <h3>මොඩියුල 8: Layouts සහ Media</h3>
+                    <p>වෙබ් අඩවියක ඇති ಚಿತ್ರ (images), videos, tables වැනි මාධ්‍ය අංග responsive ලෙස සකසන ආකාරය සහ Modals, Tooltips වැනි අන්තර්ක්‍රියාකාරී (interactive) අංග එකතු කරන ආකාරය මෙහිදී ඉගෙන ගනිමු.</p>
+                    <ul>
+                        <li>Responsive Images සහ Figures</li>
+                        <li>Style කරන ලද Tables</li>
+                        <li>Responsive Embeds (Videos, Iframes)</li>
+                        <li>Modals, Tooltips, සහ Popovers</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: Modal preview සහිත Gallery එකක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module8.html">Module 8 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module9">
+                    <h3>මොඩියුල 9: උසස් Bootstrap (Advanced)</h3>
+                    <p>Bootstrap හි මූලික භාවිතයෙන් ඔබ්බට ගොස්, එය අපට අවශ්‍ය පරිදි වෙනස් කරගන්නා (customizing) ආකාරය ඉගෙන ගනිමු. SASS භාවිතයෙන් Bootstrap හි default styles වෙනස් කිරීම සහ Carousel, Accordion වැනි JavaScript components භාවිතා කරන ආකාරය මෙහිදී ආවරණය කෙරේ.</p>
+                    <ul>
+                        <li>SASS සමඟ Bootstrap Customize කිරීම</li>
+                        <li>Default Styles Overriding කිරීම</li>
+                        <li>JavaScript Components (Carousel, Collapse, Accordion)</li>
+                        <li>ප්‍රායෝගික අභ්‍යාසය: Accordion භාවිතා කර Interactive FAQ පිටුවක් නිර්මාණය කිරීම</li>
+                    </ul>
+                    <a href="module9.html">Module 9 වෙත පිවිසෙන්න</a>
+                </div>
+
+                <div class="module" id="module10">
+                    <h3>මොඩියුල 10: අවසන් ව්‍යාපෘතිය (Final Project)</h3>
+                    <p>මෙම පාඨමාලාව පුරාවට ඉගෙනගත් සියලු දේ භාවිතා කර, සම්පූර්ණ, අංගසම්පූර්ණ responsive වෙබ් අඩවියක් මුල සිට නිර්මාණය කරමු. මෙය ඔබගේ portfolio එකට එකතු කරගත හැකි වටිනා ව්‍යාපෘතියක් වනු ඇත.</p>
+                    <ul>
+                        <li>Header සහ Navbar</li>
+                        <li>Hero Section (Image/Video සමග)</li>
+                        <li>සේවා/නිෂ්පාදන සඳහා Cards</li>
+                        <li>Validation සහිත Contact Form</li>
+                        <li>සමාජ මාධ්‍ය අයිකන සහිත Footer එක</li>
+                        <li>Project එක GitHub Pages හෝ Netlify වෙත Deploy කිරීම</li>
+                    </ul>
+                    <a href="module10.html">Module 10 වෙත පිවිසෙන්න</a>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

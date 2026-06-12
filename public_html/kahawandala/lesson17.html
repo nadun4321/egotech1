@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ආහාර පරිරක්ෂණය (Food Preservation)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', sans-serif;
+            background-color: #fefefe;
+        }
+        .hero-section {
+            background-color: #2a9d8f;
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        .section-title {
+            color: #264653;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #e9c46a;
+            margin: 10px auto 0;
+        }
+        .card-header-custom {
+            background-color: #f4a261;
+            color: #264653;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .flowchart-step {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        .flowchart-step::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: #2a9d8f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">ආහාර පරිරක්ෂණය</h1>
+            <p class="lead">ආහාර නරක් වීමට බලපාන සාධක කෘත්‍රිමව පාලනය කර, ආහාරවල ගුණාත්මක ලක්ෂණ නොවෙනස්ව පවත්වා ගනිමින්, ඒවා කල් තබා ගැනීමේ ක්‍රියාවලිය ආහාර පරිරක්ෂණයයි.</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section id="importance">
+            <h2 class="section-title">ආහාර පරිරක්ෂණයේ වැදගත්කම</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <ul class="list-group">
+                        <li class="list-group-item">ආහාර නාස්තිය වළක්වා අතිරික්තය ප්‍රයෝජනයට ගැනීමට මග පාදයි.</li>
+                        <li class="list-group-item">කාලීනව ලැබෙන අස්වනු (දෙල්, කොස්) වසර පුරා භාවිතයට ගත හැකි වේ.</li>
+                        <li class="list-group-item">ආහාර විවිධාංගීකරණය කළ හැකිය (උදා: කිරි වලින් යෝගට්, චීස් සෑදීම).</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 mb-3">
+                     <ul class="list-group">
+                        <li class="list-group-item">ක්ෂණිකව භාවිත කළ හැකි ආහාර නිපදවිය හැක (උදා: ක්ෂණික කොළ කැඳ).</li>
+                        <li class="list-group-item">ආහාර ආශ්‍රිත කර්මාන්ත බිහිවීමෙන් රැකියා අවස්ථා ඇති වේ.</li>
+                        <li class="list-group-item">නරක් වූ ආහාර පරිභෝජනයෙන් සිදුවන රෝග වළක්වා ගත හැකිය.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">7.1 ආහාර පරිරක්ෂණ මූලධර්ම</h2>
+            <p>ආහාර නරක් වීම වැළැක්වීමට නම්, ඊට හේතුවන සාධක පාලනය කළ යුතුය. මෙම සාධක පදනම් කරගෙන පරිරක්ෂණ මූලධර්ම ගොඩනැගී ඇත.</p>
+             <div class="card">
+                <div class="card-header card-header-custom">ආහාර නරක් වීමට හේතු සහ පාලන මූලධර්ම</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>ක්ෂුද්‍ර ජීවීන්ගේ ක්‍රියාකාරිත්වය (දිලීර, බැක්ටීරියා):</strong> దీనిని පාලනය කිරීමට ඔවුන්ගේ ක්‍රියාකාරිත්වය නැවැත්වීම හෝ අවම කිරීම සහ ආහාරයට ක්ෂුද්‍ර ජීවීන් එකතු වීම වැළැක්වීම සිදු කරයි.</li>
+                        <li><strong>එන්සයිම ක්‍රියාත්මක වීම (කහට පිපීම):</strong> దీనిని පාලනය කිරීමට එන්සයිම අක්‍රිය කිරීම හෝ ඒවායේ ප්‍රතික්‍රියා වේගය අඩු කිරීම සිදු කරයි.</li>
+                        <li><strong>මහා ජීවීන්ගෙන් වන හානි (මීයන්, ගුල්ලන්):</strong> దీనిని පාලනය කිරීමට ආහාරවල මහා ජීවීන් ජීවත්වීම හා ඇතුල්වීම වැළැක්වීම සිදු කරයි.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="methods">
+            <h2 class="section-title">7.2 ආහාර පරිරක්ෂණ ක්‍රම</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">වියළීම</div>
+                        <div class="card-body">
+                            <p>ආහාරයේ අඩංගු නිදහස් ජලය ඉවත් කිරීම මගින් ක්ෂුද්‍ර ජීවී වර්ධනයට අහිතකර පරිසරයක් නිර්මාණය කරයි.</p>
+                            <strong>ක්‍රම:</strong> සූර්ය තාපයෙන් වියළීම, උදුනේ වියළීම, සහ දියර ආහාර සඳහා විසිරි වියළීම (උදා: පිටිකිරි).
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">උෂ්ණත්ව පාලනය</div>
+                        <div class="card-body">
+                             <p>උෂ්ණත්වය අඩු කිරීම හෝ වැඩි කිරීම මගින් ක්ෂුද්‍ර ජීවී හා එන්සයිම ක්‍රියාකාරිත්වය පාලනය කරයි.</p>
+                             <ul>
+                                 <li><strong>උෂ්ණත්වය වැඩි කිරීම:</strong> පැස්චරීකරණය (රෝගකාරක විනාශ කිරීම) සහ ජීවාණුහරණය (සියලු ක්ෂුද්‍ර ජීවීන් හා බීජාණු විනාශ කිරීම).</li>
+                                 <li><strong>උෂ්ණත්වය අඩු කිරීම:</strong> ශීතනය (4°C දී ක්‍රියාකාරිත්වය අඩු කිරීම) සහ අධිශීතනය (-18°C දී ක්‍රියාකාරිත්වය නැවැත්වීම).</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">සාන්ද්‍රීකරණය</div>
+                        <div class="card-body">
+                            <p>ආහාර, සීනි හෝ ලුණු වැනි සාන්ද්‍ර ද්‍රාවණවල බහා තැබීමයි. ආස්‍රැතිය මගින් ආහාරයේ හා ක්ෂුද්‍ර ජීවී සෛලවල ජලය ඉවත් වීමෙන් ක්ෂුද්‍ර ජීවීන් විනාශ වේ.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">පැසවීම</div>
+                        <div class="card-body">
+                            <p>ක්ෂුද්‍ර ජීවීන් විසින් මධ්‍යසාර, ලැක්ටික් අම්ලය, හෝ ඇසිටික් අම්ලය නිපදවීම මගින් අහිතකර ක්ෂුද්‍ර ජීවීන්ගේ වර්ධනයට බාධා ඇති කරයි. උදා: යෝගට්, විනාකිරි, පාන්.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">දුම් ගැසීම</div>
+                        <div class="card-body">
+                            <p>දැව පිළිස්සීමෙන් ලබාගන්නා දුමට ආහාර නිරාවරණය කිරීමයි. දුම්වල ඇති රසායන ද්‍රව්‍ය හා තාපය නිසා ජලය ඉවත්වී ක්ෂුද්‍ර ජීවීන් විනාශ වේ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header card-header-custom">පරිරක්ෂක ද්‍රව්‍ය යෙදීම</div>
+                        <div class="card-body">
+                            <p>ක්ෂුද්‍ර ජීවීන්ට විෂ සහිත, එහෙත් මිනිසාට නිර්දේශිත මාත්‍රාවලදී විෂ නොවන රසායනික ද්‍රව්‍ය භාවිත කිරීමයි. උදා: බෙන්සොයික් අම්ලය, සෝඩියම් නයිට්‍රයිට්.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="value-addition">
+            <h2 class="section-title">7.3 ආහාර වල අගය වැඩි කිරීම</h2>
+            <p>ආහාරවල ගුණාත්මක බව වැඩිකිරීම සඳහා, පෝෂකයක් හෝ කිහිපයක් සම්මත ප්‍රමාණ වලින් ආහාරයට එක් කිරීම අගය වැඩි කිරීමයි. దీనిని මගින් පෝෂක ඌනතා වැළැක්වීම, වෙළෙඳපොළ ඉල්ලුම වැඩි කිරීම වැනි වාසි අත්වේ.</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                         <div class="card-header card-header-custom">සරු කිරීම (Enrichment)</div>
+                        <div class="card-body">
+                            <p>ආහාර නිෂ්පාදන ක්‍රියාවලියේදී ඉවත්වන ක්ෂුද්‍ර පෝෂක, නැවත එකතු කර පෙර තිබූ තත්ත්වයට පත් කිරීමයි. උදා: මේද රහිත කිරිපිටිවලට ඉවත් වූ විටමින් වර්ග නැවත එක් කිරීම.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <div class="card h-100">
+                         <div class="card-header card-header-custom">ප්‍රබල කිරීම (Fortification)</div>
+                        <div class="card-body">
+                            <p>ආහාරයක ස්වභාවිකව අඩංගු නොවන හෝ අඩුවෙන් පවතින පෝෂකයක් අලුතින් එකතු කිරීමයි. උදා: ලුණුවලට අයඩීන් එකතු කිරීම.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <div class="card h-100">
+                         <div class="card-header card-header-custom">අවම සැකසීම (Minimal Processing)</div>
+                        <div class="card-body">
+                            <p>මූලික තත්ත්වයේ පවතින ආහාර ද්‍රව්‍ය, ඒවායේ ස්වාභාවික ගුණාංගවලට අවම වෙනසක් කරමින් පරිභෝජනයට සුදුසු ලෙස සකස් කිරීමයි. මෙසේ සැකසූ ආහාර සතියක් පමණ ශීතකරණයේ තබාගත හැක.</p>
+                            <p><strong>මුකුණුවැන්න අවම සැකසීමේ පියවර:</strong></p>
+                            <div class="flowchart-step">නිවැරදි අවස්ථාවේ නෙළා ගැනීම.</div>
+                            <div class="flowchart-step">ගලා යන ජලයෙන් සේදීම.</div>
+                            <div class="flowchart-step">100 ppm ක්ලෝරීන් ද්‍රාවණයක ගිල්වීම.</div>
+                            <div class="flowchart-step">ජලය පෙරා කැපීම.</div>
+                            <div class="flowchart-step">පංකාවක් මගින් වියළා ඇසිරීම.</div>
+                            <div class="flowchart-step">3°- 6°C උෂ්ණත්වයේ ගබඩා කිරීම.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">ආහාර පරිරක්ෂක ආරක්ෂාකාරී ලෙස භාවිතය</h2>
+             <div class="alert alert-danger" role="alert">
+                <h4 class="alert-heading">අවවාදයයි!</h4>
+                <p>රසායනික පරිරක්ෂක නිර්දේශිත මාත්‍රාවට වඩා වැඩියෙන් භාවිත කිරීම සෞඛ්‍ය ගැටලු ඇති කළ හැකිය. සල්ෆයිට මගින් ශ්වසන පද්ධතියේ ආසාදනද, නයිට්‍රේට හා නයිට්‍රයිට් මගින් පිළිකාකාරක නිපදවීමද සිදුවිය හැක. ආහාර රස ප්‍රවර්ධකයක් වන MSG අධිකව භාවිතයෙන් හිසරදය, අධික රුධිර පීඩනය වැනි අතුරු ආබාධ ඇතිවිය හැක.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-white text-center mt-5" style="background-color: #264653;">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Food Preservation Guide. Information sourced from the provided educational material.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: පළමු React Project එක | React.js සිංහල පාඨමාලාව</title>
+    <meta name="description" content="Vite භාවිතයෙන් ඔබගේ පළමු React project එක සාදාගන්නා ආකාරය, folder structure එක තේරුම් ගැනීම සහ development server එක run කරන ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.">
+    <meta name="keywords" content="React Sinhala, Vite Sinhala, create React project, React folder structure, npm run dev, EgoTechWorld">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #f4f7f9; 
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .navbar-brand { font-weight: bold; }
+        .module-header {
+            background-color: #ffffff;
+            border-left: 5px solid #007bff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card {
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-weight: 600;
+            border-bottom: none;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 1em;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.95em;
+            line-height: 1.4;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: 100%;
+        }
+        .alert-info {
+            background-color: #eaf6ff;
+            border-left: 5px solid #007bff;
+        }
+        .alert-success {
+            background-color: #e6f6e9;
+            border-left: 5px solid #198754;
+            color: #0f5132;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .progress-bar {
+            background-color: #28a745;
+        }
+        .list-group-item strong {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-code-slash"></i>React.js පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Module 2 – පළමු React Project එක සකස් කිරීම</li>
+            </ol>
+        </nav>
+
+        <div class="module-header">
+            <h1 class="display-5">Module 2 – ඔබගේ පළමු React Project එක</h1>
+            <p class="lead text-muted">React ඉගෙනීමේ මූලිකම පියවර වන්නේ project එකක් නිවැරදිව සකසා ගැනීමයි. අපි මේ සඳහා නවීන හා වේගවත් build tool එකක් වන **Vite** භාවිතා කරමු.</p>
+        </div>
+
+        <div class="progress mb-4" style="height: 25px;">
+            <div class="progress-bar" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">20% සම්පූර්ණයි</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="h4 mb-0"><i class="bi bi-lightning-charge-fill me-2"></i> Vite සමඟ Project එකක් නිර්මාණය කිරීම</h2>
+            </div>
+            <div class="card-body p-4">
+                <p>Vite යනු React යෙදුම් නිර්මාණය කිරීමට සහ run කිරීමට භාවිතා කරන ඉතා වේගවත් build tool එකකි. එය පැරණි `create-react-app` වලට වඩා developer experience එක බෙහෙවින් වැඩි දියුණු කරයි.</p>
+                <p>ඔබගේ project එක නිර්මාණය කිරීමට, ඔබගේ **Terminal** (Command Prompt/PowerShell) එක විවෘත කර පහත command එක ඇතුළත් කර `Enter` යතුර ඔබන්න.</p>
+                <pre><code>npm create vite@latest</code></pre>
+                <p>මෙම command එක run කළ පසු, Vite ඔබෙන් ප්‍රශ්න කිහිපයක් අසනු ඇත:</p>
+                <ol>
+                    <li><strong>Project name:</strong> ඔබගේ project එකට නමක් දෙන්න (උදා: `my-first-react-app`).</li>
+                    <li><strong>Select a framework:</strong> ලැයිස්තුවෙන් `React` තෝරාගන්න (arrow keys භාවිතා කර `Enter` ඔබන්න).</li>
+                    <li><strong>Select a variant:</strong> `JavaScript` තෝරාගන්න.</li>
+                </ol>
+                <p>මෙම පියවරයන් අවසානයේ, ඔබ ලබාදුන් නමින් නව folder එකක් නිර්මාණය වනු ඇත. දැන්, එම folder එකට ඇතුළු වී අවශ්‍ය packages (dependencies) install කරගැනීමට පහත command දෙක පිළිවෙලින් run කරන්න.</p>
+                <pre><code>cd my-first-react-app
+npm install</code></pre>
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle-fill"></i> `npm install` command එක මගින් project එකට අවශ්‍ය සියලුම code libraries (React ඇතුළුව) `node_modules` නම් folder එකට download කරනු ලැබේ.
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2 class="h4 mb-0"><i class="bi bi-folder2-open me-2"></i> Folder ව්‍යුහය (Folder Structure) තේරුම් ගැනීම</h2>
+            </div>
+            <div class="card-body p-4">
+                <p>ඔබගේ project folder එක VS Code වලින් විවෘත කළ විට, ඔබට ප්‍රධාන files සහ folders කිහිපයක් දැකගත හැක. දැනට අපට වැදගත්ම වන්නේ මේවායි:</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong><code>/node_modules</code>:</strong> `npm install` මගින් download කළ සියලුම third-party packages මෙහි අඩංගු වේ. මෙම folder එක කිසිවිටකත් ඔබ විසින් edit නොකළ යුතුය.</li>
+                    <li class="list-group-item"><strong><code>/public</code>:</strong> වෙබ් අඩවියේ ප්‍රධාන HTML file එක (`index.html`) සහ images, fonts වැනි static assets මෙහි තබනු ලැබේ.</li>
+                    <li class="list-group-item"><strong><code>/src</code> (Source):</strong> අපගේ React application එකේ සියලුම කේත (components, CSS, etc.) අඩංගු වන්නේ මෙම folder එක තුළයි. අප වැඩිපුරම වැඩ කරන්නේ මෙම folder එක තුළයි.</li>
+                    <li class="list-group-item"><strong><code>/src/App.jsx</code>:</strong> අපගේ යෙදුමේ ප්‍රධාන component එක. මුලින්ම browser එකේ දිස්වන්නේ මෙම file එකේ ඇති අන්තර්ගතයයි.</li>
+                    <li class="list-group-item"><strong><code>/src/main.jsx</code>:</strong> අපගේ React application එක public folder එකේ ඇති `index.html` file එකට සම්බන්ධ කරන (mount කරන) ප්‍රධාන file එකයි.</li>
+                    <li class="list-group-item"><strong><code>package.json</code>:</strong> Project එක පිළිබඳ විස්තර (නම, version), dependencies (අවශ්‍ය packages), සහ scripts (`npm run dev` වැනි) අඩංගු වන වැදගත් configuration file එකකි.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="h4 mb-0"><i class="bi bi-play-circle-fill me-2"></i> Development Server එක Run කිරීම</h2>
+            </div>
+            <div class="card-body p-4">
+                <p>ඔබගේ React application එක browser එකේ බැලීම සඳහා development server එක run කළ යුතුය. ඔබගේ terminal එකේ (project folder එක තුළ සිටින බවට වග බලා ගන්න), පහත command එක ඇතුළත් කරන්න:</p>
+                <pre><code>npm run dev</code></pre>
+                <p>මෙමගින් development server එක ආරම්භ වන අතර, terminal එකේ `http://localhost:5173/` වැනි URL එකක් පෙන්වනු ඇත. එම URL එක ඔබගේ web browser එකේ open කළ විට, ඔබට React හි default welcome page එක දැකගත හැක.</p>
+                <div class="alert alert-success mt-3">
+                    <i class="bi bi-check-circle-fill"></i> **Hot Reloading:** Vite හි ඇති විශේෂ වාසියක් නම්, ඔබ `src` folder එකේ ඇති file එකක් edit කර save කළ විගස, browser එකේ ඇති පිටුව refresh නොකරම එම වෙනස්කම් ස්වයංක්‍රීයව දිස්වීමයි.
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-success border-2">
+            <div class="card-header bg-success text-white">
+                <h3 class="h5 mb-0"><i class="bi bi-check2-square me-2"></i> Module 2: කුඩා කාර්යය (Mini Task)</h3>
+            </div>
+            <div class="card-body p-4">
+                <p>ඔබගේ project එකේ ඇති <strong><code>src/App.jsx</code></strong> file එක VS Code වලින් විවෘත කරන්න.</p>
+                <p>එහි ඇති HTML වලට සමාන කේතය සොයාගෙන, `<h1>` ටැගය තුළ ඇති පාඨය (text) "මගේ පළමු React App එක" ලෙස වෙනස් කර file එක save කරන්න.</p>
+                <p>දැන් browser එක දෙස බලන්න. ඔබ සිදුකළ වෙනස ක්ෂණිකව එහි දිස්වෙනවාදැයි පරීක්ෂා කරන්න!</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module1.html" class="btn btn-secondary btn-lg"><i class="bi bi-arrow-left-circle-fill me-2"></i> පෙර කොටස</a>
+            <a href="module3.html" class="btn btn-primary btn-lg">ඊළඟ කොටස: Components <i class="bi bi-arrow-right-circle-fill ms-2"></i></a>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com - සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

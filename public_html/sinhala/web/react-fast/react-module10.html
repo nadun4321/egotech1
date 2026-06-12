@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 10: සුබ පැතුම් සහ ඉදිරි පියවර</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 10: සුබ පැතුම් සහ ඉදිරි පියවර 🎓</h1>
+        <p class="lead">React Counter App පාඩම් මාලාව සාර්ථකව නිම කිරීම පිළිබඳව ඔබට අපගේ උණුසුම් සුබ පැතුම්!</p>
+        <hr>
+
+        <h2 class="mb-3">සම්පූර්ණ කරන ලද ව්‍යාපෘතිය (Final Project)</h2>
+        <p>අප පාඩම් මාලාව පුරාවටම ගොඩනැගූ, components වලට වෙන් කරන ලද, styles සහිත, සම්පූර්ණයෙන්ම ක්‍රියාත්මක වන Counter App එකේ සජීවී ආදර්ශනය පහත දැක්වේ.</p>
+        
+        <!-- React App එක render වන ස්ථානය -->
+        <div id="live-app-root" class="mb-5"></div>
+        <hr>
+        
+        <h2>ඔබගේ React ගමනේ මීළඟ පියවර (Next Steps)</h2>
+        <p>ඔබ දැන් React හි මූලික සහ ඉතා වැදගත් සංකල්ප වන Components, JSX, State, Props, සහ Event Handling පිළිබඳව ශක්තිමත් පදනමක් දමාගෙන ඇත. ඔබගේ දැනුම තවදුරටත් වර්ධනය කරගැනීමට ඔබට පිවිසිය හැකි මාර්ග කිහිපයක් පහත දැක්වේ.</p>
+
+        <div class="accordion" id="nextStepsAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <strong>1. තවත් React Hooks ඉගෙන ගැනීම</strong>
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#nextStepsAccordion">
+              <div class="accordion-body">
+                <code>useState</code> වලට අමතරව, React හි තවත් ඉතා ප්‍රයෝජනවත් Hooks ඇත. <code>useEffect</code> (API calls, timers වැනි side effects සඳහා), <code>useContext</code> (props drilling නොකර දත්ත ගෙන යාමට), සහ <code>useReducer</code> (වඩාත් සංකීර්ණ state logic සඳහා) වැනි Hooks ගැන ඉගෙන ගැනීම ඉතා වැදගත් වේ.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                <strong>2. Routing (පිටු අතර සංචරණය)</strong>
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#nextStepsAccordion">
+              <div class="accordion-body">
+                බොහෝ web applications වල පිටු කිහිපයක් ඇත (උදා: Home, About, Contact). React යනු Single Page Application (SPA) framework එකක් නිසා, පිටු අතර සංචරණය සඳහා <strong>React Router</strong> වැනි library එකක් භාවිතා කරන ආකාරය ඉගෙන ගැනීම අත්‍යවශ්‍ය වේ.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                <strong>3. API එකකට දත්ත ලබා ගැනීම (Data Fetching)</strong>
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#nextStepsAccordion">
+              <div class="accordion-body">
+                සැබෑ ලෝකයේදී, web applications වලට බාහිර server එකකින් දත්ත ලබා ගැනීමට (fetch) සිදුවේ. JavaScript හි ඇති <code>fetch</code> API එක හෝ <code>axios</code> වැනි library එකක් භාවිතා කර, React component එකක් තුලට දත්ත ගෙනැවිත් පෙන්වන ආකාරය පුහුණු වන්න.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="mt-4">ප්‍රයෝජනවත් සම්පත් (Useful Resources)</h2>
+        <ul>
+            <li><a href="https://react.dev/" target="_blank">React Official Website</a> - React ඉගෙන ගැනීමට ඇති හොඳම සහ නිවැරදිම ස්ථානය.</li>
+            <li><a href="https://vitejs.dev/guide/" target="_blank">Vite Documentation</a> - අප භාවිතා කළ build tool එක පිළිබඳව වැඩිදුර විස්තර.</li>
+            <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank">Bootstrap Documentation</a> - Bootstrap components සහ classes පිළිබඳව.</li>
+        </ul>
+
+        <p class="alert alert-success mt-4">මෙම පාඩම් මාලාව සමග එක්වූ ඔබට බොහොම ස්තූතියි. தொடர்ச்சியாக පුහුණු වීමෙන් සහ අලුත් දේ ඉගෙන ගැනීමෙන් ඔබට දක්ෂ React developer කෙනෙකු විය හැක. ඔබට ජය!</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- React සහ Babel CDN Scripts -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- සජීවී ආදර්ශනය සඳහා React කේතය -->
+    <script type="text/babel">
+      const { useState } = React;
+
+      // CSS Modules වෙනුවට inline styles සඳහා JS object එකක්
+      const styles = {
+        counterValue: {
+          fontWeight: 700,
+          color: '#212529',
+          transition: 'color 0.3s ease-in-out',
+        },
+        positiveValue: {
+          color: '#198754',
+        },
+        zeroValue: {
+          color: '#6c757d',
+        },
+      };
+
+      // Child Components
+      function CounterHeader() {
+        return <div className="card-header">React Counter App (Live Demo)</div>;
+      }
+
+      function CounterDisplay({ count }) {
+        const valueStyle = count > 0 ? styles.positiveValue : styles.zeroValue;
+        return (
+          <div className="card-body">
+            <h1 className="display-1" style={{ ...styles.counterValue, ...valueStyle }}>
+              {count}
+            </h1>
+          </div>
+        );
+      }
+
+      function CounterActions({ onIncrement, onDecrement, onReset }) {
+        return (
+          <div className="card-footer">
+            <button className="btn btn-success me-2" onClick={onIncrement}>Plus (+)</button>
+            <button className="btn btn-warning text-dark me-2" onClick={onReset}>Reset</button>
+            <button className="btn btn-danger" onClick={onDecrement}>Minus (-)</button>
+          </div>
+        );
+      }
+
+      // Parent Component
+      function Counter() {
+        const [count, setCount] = useState(0);
+        const handleIncrement = () => setCount(count + 1);
+        const handleDecrement = () => { if (count > 0) setCount(count - 1); };
+        const handleReset = () => setCount(0);
+
+        return (
+          <div className="card text-center border-primary shadow-sm">
+            <CounterHeader />
+            <CounterDisplay count={count} />
+            <CounterActions 
+              onIncrement={handleIncrement} 
+              onDecrement={handleDecrement} 
+              onReset={handleReset} 
+            />
+          </div>
+        );
+      }
+      
+      // Main App Component
+      function App() {
+        return (
+            <div className="row justify-content-center">
+              <div className="col-md-8">
+                <Counter />
+              </div>
+            </div>
+        );
+      }
+
+      const container = document.getElementById('live-app-root');
+      const root = ReactDOM.createRoot(container);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 1 වන කොටස. TypeScript හැඳින්වීම සහ ඔබේ පරිගණකයේ Node.js සහ TypeScript ස්ථාපනය කරගන්නා ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript Introduction Sinhala, Install TypeScript, TypeScript Setup, learn TypeScript, ego-techworld">
+    <title>Module 1: Introduction & Setup - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .step-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 1 – Introduction to TypeScript & Setup</h1>
+            <p class="mb-0"> හැඳින්වීම සහ ස්ථාපනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction to TypeScript -->
+            <section>
+                <h2 class="mb-3">1. TypeScript යනු කුමක්ද?</h2>
+                <p>TypeScript යනු Microsoft විසින් නිර්මාණය කරනු ලැබූ, JavaScript මත පදනම් වූ programming භාෂාවකි. එය JavaScript හි "superset" එකක් ලෙස හැඳින්වේ. ಇದರರ್ಥ, ඕනෑම වලංගු JavaScript කේතයක්, වලංගු TypeScript කේතයක් ද වේ.</p>
+                <p>TypeScript හි ප්‍රධානතම වාසිය වන්නේ එය JavaScript සඳහා <strong>static types</strong> හඳුන්වා දීමයි. සරලව කිවහොත්, අපට variable එකක්, function parameter එකක්, හෝ function එකක return value එකක් කුමන වර්ගයේ (<code>string</code>, <code>number</code>, <code>boolean</code>, etc.) දත්තයක් දැයි නිශ්චිතවම ප්‍රකාශ කළ හැකිය. මෙමගින්, කේතය ක්‍රියාත්මක කිරීමටත් පෙර, ඇතිවිය හැකි දෝෂ (errors) רבותක් හඳුනා ගැනීමට උපකාරී වේ.</p>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Setup Guide -->
+            <section>
+                <h2 class="mb-3">2. TypeScript පරිසරය සකසා ගැනීම</h2>
+                <p>TypeScript කේතය කෙලින්ම බ්‍රව්සරයට ක්‍රියාත්මක කළ නොහැක. එය පළමුව JavaScript බවට පරිවර්තනය (compile) කළ යුතුය. මේ සඳහා අපට Node.js සහ TypeScript compiler එක අවශ්‍ය වේ.</p>
+
+                <!-- Step 1 -->
+                <div class="card step-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 1: Node.js සහ npm ස්ථාපනය කිරීම</h5>
+                        <p>TypeScript compiler එක ක්‍රියාත්මක වන්නේ Node.js පරිසරය තුළයි. npm යනු Node.js සමඟ එන package manager එකකි.</p>
+                        <ol>
+                            <li><a href="https://nodejs.org/" target="_blank">nodejs.org</a> වෙත පිවිසෙන්න.</li>
+                            <li>ඔබගේ මෙහෙයුම් පද්ධතියට ගැලපෙන <strong>LTS (Long-Term Support)</strong> අනුවාදය බාගත කර ස්ථාපනය කරගන්න.</li>
+                            <li>ස්ථාපනය සාර්ථක දැයි පරීක්ෂා කිරීමට, ඔබගේ Terminal (Command Prompt) එක විවෘත කර <code>node -v</code> සහ <code>npm -v</code> යන විධාන ක්‍රියාත්මක කර බලන්න. ඔබට අදාළ අනුවාද අංක දිස්විය යුතුය.</li>
+                        </ol>
+                        
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card step-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 2: TypeScript ස්ථාපනය කිරීම</h5>
+                        <p>දැන් අපි npm භාවිතයෙන් TypeScript compiler (tsc) එක ස්ථාපනය කරමු. <code>-g</code> flag එක මගින් එය ඔබගේ පරිගණකයේ ඕනෑම තැනක සිට භාවිතා කළ හැකි ලෙස (globally) ස්ථාපනය කරයි.</p>
+                        <p>ඔබගේ Terminal එකේ පහත විධානය ක්‍රියාත්මක කරන්න:</p>
+                        <pre><code class="language-bash">npm install -g typescript</code></pre>
+                        <p class="mt-3">ස්ථාපනය සාර්ථක දැයි පරීක්ෂා කිරීමට, <code>tsc -v</code> විධානය ක්‍රියාත්මක කරන්න. ඔබට TypeScript හි අනුවාද අංකය දිස්වනු ඇත.</p>
+                    </div>
+                </div>
+                
+                 <!-- Step 3 -->
+                <div class="card step-card">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 3: Code Editor එකක් සකසා ගැනීම</h5>
+                        <p>TypeScript සඳහා හොඳම සහය දක්වන code editor එක වන්නේ <strong>Visual Studio Code (VS Code)</strong> යි. එයට TypeScript සඳහා built-in support ඇත. <a href="https://code.visualstudio.com/" target="_blank">මෙතනින්</a> එය බාගත කරගන්න.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- First Program -->
+            <section>
+                 <h2 class="mb-3">3. ඔබගේ පළමු TypeScript වැඩසටහන</h2>
+                 <p>දැන් අපි සරල TypeScript වැඩසටහනක් ලියා, එය JavaScript බවට compile කර, ක්‍රියාත්මක කර බලමු.</p>
+                 <ol>
+                     <li>VS Code හි නව ගොනුවක් සාදා, එය <code>hello.ts</code> ලෙස සුරකින්න (<code>.ts</code> extension එක වැදගත් වේ).</li>
+                     <li>පහත කේතය එහි ටයිප් කරන්න:</li>
+                 </ol>
+                 <pre><code class="language-typescript">let message: string = "Hello, TypeScript!";
+console.log(message);</code></pre>
+                 <ol start="3">
+                     <li>VS Code හි Terminal එක විවෘත කර (Terminal > New Terminal), පහත විධානය ක්‍රියාත්මක කර <code>hello.ts</code> ගොනුව compile කරන්න:</li>
+                 </ol>
+                 <pre><code class="language-bash">tsc hello.ts</code></pre>
+                 <p class="mt-3">මෙම විධානය ක්‍රියාත්මක වූ පසු, ඔබගේ ෆෝල්ඩරයේ <code>hello.js</code> නමින් නව ගොනුවක් නිර්මාණය වී ඇති බව ඔබට පෙනෙනු ඇත. එහි අන්තර්ගතය මෙසේය:</p>
+                 <pre><code class="language-javascript">var message = "Hello, TypeScript!";
+console.log(message);</code></pre>
+                 <ol start="4">
+                    <li>අවසාන වශයෙන්, compile කරන ලද JavaScript ගොනුව Node.js මගින් ක්‍රියාත්මක කරමු:</li>
+                 </ol>
+                  <pre><code class="language-bash">node hello.js</code></pre>
+                  <div class="alert alert-light mt-3"><strong>ප්‍රතිඵලය:</strong><br><code>Hello, TypeScript!</code></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-end">
+                <a href="module2.html" class="btn btn-primary">ඊළඟ කොටස: Basic Types →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

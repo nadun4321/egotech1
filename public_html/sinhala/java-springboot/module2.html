@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Java හි මූලික සංකල්ප ඉගෙන ගන්න. මෙම මාතෘකාව variables, data types, control structures, OOP (classes, objects), collections, exception handling ආවරණය කරන අතර, කුඩා console bank app එකකින් අවසන් වේ.">
+    <meta name="keywords" content="java මූලිකාංග, java oop සිංහල, java classes objects, java collections, java exception handling, console application java sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/courses/java-springboot-sinhala/module2.html">
+    
+    <title>මාතෘකාව 2: Java මූලිකාංග නැවත මතක් කරගැනීම | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.8;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .module-header {
+            background-color: #122b40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #122b40;
+        }
+        pre[class*="language-"] {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="module1.html">මාතෘකාව 1</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">මාතෘකාව 2</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">මාතෘකාව 2: Java මූලිකාංග - අත්තිවාරම ශක්තිමත් කිරීම</h1>
+            <p class="lead">සෑම විශිෂ්ට යෙදුමක්ම ගොඩනගා ඇත්තේ ශක්තිමත් අත්තිවාරමක් මතයි. මෙහිදී, අපි ඕනෑම මෘදුකාංග සංවර්ධකයෙකුට අත්‍යවශ්‍ය වන Java මූලික සංකල්ප ප්‍රගුණ කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <section class="content-section">
+                    <h2>2.1 Variables, Data Types, සහ Operators</h2>
+                    <p>ඕනෑම පරිගණක වැඩසටහනක මූලිකම කාර්යය වන්නේ දත්ත හැසිරවීමයි. **Variables** යනු එම දත්ත ගබඩා කර තබාගන්නා නමක් සහිත බහාලුම් (containers) වේ. සෑම variable එකකටම **data type** එකක් තිබිය යුතුය. එමගින් Java වෙත එම variable එකෙහි ගබඩා කළ හැකි දත්ත වර්ගය සහ ඒ සඳහා වෙන් කළ යුතු මතක ප්‍රමාණය (memory) පිළිබඳව දැනුම් දෙයි.</p>
+                    <h4 class="mt-4">Primitive Data Types (මූලික දත්ත වර්ග)</h4>
+                    <p>මේවා Java හි ඇති සරලම දත්ත වර්ග වේ:</p>
+                    <ul>
+                        <li><code>int</code>: පූර්ණ සංඛ්‍යා සඳහා (උදා: 10, -50, 42).</li>
+                        <li><code>double</code>: දශම සංඛ්‍යා සඳහා (උදා: 3.14, -0.001).</li>
+                        <li><code>char</code>: තනි අක්ෂරයක් සඳහා (උදා: 'A', '$').</li>
+                        <li><code>boolean</code>: true (සත්‍ය) හෝ false (අසත්‍ය) යන අගයන් සඳහා.</li>
+                    </ul>
+                    <h4 class="mt-4">Operators</h4>
+                    <p><strong>Operators</strong> යනු variables සහ අගයන් මත විවිධ මෙහෙයුම් සිදු කරන විශේෂ සංකේත වේ.</p>
+<pre><code class="language-java">
+// Variable එකක් ප්‍රකාශ කර අගයක් ලබා දීම
+int age = 30;
+double accountBalance = 1250.75;
+char accountType = 'S'; // 'S' යනු Savings සඳහා
+boolean isActive = true;
+
+// Operators භාවිතා කිරීම
+double depositAmount = 500.25;
+double newBalance = accountBalance + depositAmount; // newBalance හි අගය 1751.0 වේ
+
+System.out.println("නව ශේෂය 1500ට වඩා වැඩිද? " + (newBalance > 1500)); // ප්‍රතිදානය: true
+</code></pre>
+                </section>
+
+                <section class="content-section">
+                    <h2>2.2 Control Structures (පාලන ව්‍යුහයන්)</h2>
+                    <p><strong>Control structures</strong> මගින් ඔබගේ වැඩසටහන ක්‍රියාත්මක වන ආකාරය පාලනය කරයි. තීරණ ගැනීමට සහ ක්‍රියාවන් නැවත නැවත සිදු කිරීමට මේවා ඉඩ සලසයි.</p>
+                    
+                    <h4 class="mt-4"><code>if-else</code> ප්‍රකාශය</h4>
+                    <p>යම් කොන්දේසියක් සත්‍ය නම් පමණක් කේත කොටසක් ක්‍රියාත්මක කිරීමට භාවිතා කරයි.</p>
+<pre><code class="language-java">
+double withdrawalAmount = 200.0;
+if (accountBalance >= withdrawalAmount) {
+    accountBalance = accountBalance - withdrawalAmount;
+    System.out.println("මුදල් ලබා ගැනීම සාර්ථකයි.");
+} else {
+    System.out.println("ගිණුමේ ප්‍රමාණවත් මුදලක් නොමැත.");
+}
+</code></pre>
+
+                    <h4 class="mt-4"><code>for</code> Loop</h4>
+                    <p>নির্দিষ্ট වාර ගණනක් කේත කොටසක් නැවත නැවත ක්‍රියාත්මක කිරීමට භාවිතා කරයි.</p>
+<pre><code class="language-java">
+// 1 සිට 5 දක්වා සංඛ්‍යා මුද්‍රණය කිරීම
+for (int i = 1; i <= 5; i++) {
+    System.out.println("ගණනය: " + i);
+}
+</code></pre>
+                </section>
+
+                <section class="content-section">
+                    <h2>2.3 Classes, Objects, සහ Methods</h2>
+                    <p>මෙය <strong>Object-Oriented Programming (OOP)</strong> හි හදවතයි. මෙය සැබෑ ලෝකය ආදර්ශයට ගනිමින් ක්‍රමලේඛනය ගැන සිතීමේ ක්‍රමයකි.</p>
+                    <ul>
+                        <li><strong>Class</strong> යනු සැලැස්මක් (blueprint) හෝ අච්චුවකි. අපගේ ව්‍යාපෘතිය සඳහා, අපට <code>Account</code> class එකක් සෑදිය හැකිය. එය සියලුම ගිණුම් වලට පොදු ගුණාංග (දත්ත) සහ හැසිරීම් (ක්‍රියා) නිර්වචනය කරයි.</li>
+                        <li><strong>Object</strong> යනු class එකකින් සාදන ලද නිදසුනකි (instance). අපට ඇත්තේ එක <code>Account</code> class එකක් (සැලැස්ම) වුවද, අපට එයින් බොහෝ <code>Account</code> objects (නිදසුන්) සෑදිය හැකිය (කමල්ගේ ගිණුම, නිමලිගේ ගිණුම). ඒ සෑම එකකටම තමන්ගේම දත්ත ඇත.</li>
+                        <li><strong>Methods</strong> යනු object එකක හැසිරීම් විස්තර කරන, class එකක් තුළ නිර්වචනය කරන ලද functions වේ.</li>
+                    </ul>
+<pre><code class="language-java">
+// මෙය සියලුම බැංකු ගිණුම් සඳහා වන සැලැස්මයි (blueprint)
+public class Account {
+    
+    // ගුණාංග (Properties / Data)
+    String accountNumber;
+    String accountHolderName;
+    double balance;
+
+    // හැසිරීම් (Behaviors / Methods)
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+            System.out.println("තැන්පත් කළා: " + amount);
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && balance >= amount) {
+            balance = balance - amount;
+            System.out.println("ආපසු ගත්තා: " + amount);
+        } else {
+            System.out.println("මුදල් ලබා ගැනීම අසාර්ථකයි.");
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+</code></pre>
+                </section>
+                
+                <section class="content-section">
+                    <h2>2.4 Constructors සහ Encapsulation</h2>
+                    <p><strong>Constructor</strong> යනු object එකක් නිර්මාණය කරන විට ක්‍රියාත්මක වන විශේෂ method එකකි. එහි අරමුණ වන්නේ object එකේ ගුණාංග (properties) ආරම්භ කිරීමයි.</p>
+                    <p><strong>Encapsulation</strong> යනු දත්ත (ගුණාංග) සහ එම දත්ත මත ක්‍රියාත්මක වන methods එකම ඒකකයක් (class එක) තුළට ඇසුරුම් කිරීමේ මූලික OOP මූලධර්මයයි. අපි දත්ත පිටතින් වෙනස් කිරීම වැලැක්වීමට <code>private</code> වැනි access modifiers භාවිතා කරන අතර, එම දත්ත වෙත පාලිත ප්‍රවේශයක් ලබා දීමට public methods (getters සහ setters) සපයන්නෙමු.</p>
+<pre><code class="language-java">
+public class Account {
+    // ගුණාංග දැන් ආරක්ෂා කිරීම සඳහා 'private' කර ඇත
+    private String accountNumber;
+    private String accountHolderName;
+    private double balance;
+
+    // මෙය නව Account object එකක් ආරම්භ කිරීමට භාවිතා කරන constructor එකකි
+    public Account(String accNumber, String holderName, double initialDeposit) {
+        this.accountNumber = accNumber;
+        this.accountHolderName = holderName;
+        this.balance = initialDeposit;
+    }
+
+    // ශේෂය ආරක්ෂිතව ලබා ගැනීමට public "getter" method එකක්
+    public double getBalance() {
+        return this.balance;
+    }
+    
+    // deposit සහ withdraw methods මෙහි තිබිය යුතුය...
+}
+</code></pre>
+                    <h2>2.5 Collections (List, Map, Set)</h2>
+                    <p>Java Collections Framework මගින් object කාණ්ඩ ගබඩා කිරීම සඳහා බලවත් සහ කාර්යක්ෂම දත්ත ව්‍යුහයන් සපයයි.</p>
+                    <ul>
+                        <li><strong>List:</strong> පිළිවෙලක් සහිත එකතුවකි. සිදු වූ අනුපිළිවෙලට ගනුදෙනු ලැයිස්තුවක් ගැන සිතන්න. අපි <code>ArrayList</code> භාවිතා කරන්නෙමු.</li>
+                        <li><strong>Map:</strong> යතුරක් සහ අගයකින් (key-value pairs) යුත් එකතුවකි. ගිණුම් අංකය (<code>String</code>) key එක ලෙසත්, <code>Account</code> object එක value එක ලෙසත් ගබඩා කිරීමට මෙය ඉතා සුදුසුයි. අපි <code>HashMap</code> භාවිතා කරන්නෙමු.</li>
+                        <li><strong>Set:</strong> අනුපිටපත් නොමැති (unique) දේවල් පමණක් දරණ එකතුවකි.</li>
+                    </ul>
+                </section>
+                
+                <section class="content-section">
+                    <h2>2.7 කුඩා ව්‍යාපෘතිය: Console Bank App</h2>
+                    <p>අපි මේ සියල්ල එකට එකතු කරමු! මෙම කුඩා ව්‍යාපෘතිය මගින්, අපි මෙම මාතෘකාවේදී ඉගෙන ගත් සියල්ල භාවිතා කර console එකේ ක්‍රියාත්මක වන සරල, අන්තර්ක්‍රියාකාරී බැංකු යෙදුමක් නිර්මාණය කරමු. එය පරිශීලකයෙකුට මුදල් තැන්පත් කිරීමට, ආපසු ගැනීමට සහ ශේෂය පරීක්ෂා කිරීමට ඉඩ සලසයි.</p>
+                    <div class="alert alert-success">
+                        <i class="fas fa-lightbulb"></i> <strong>අරමුණ:</strong> මෙම ව්‍යාපෘතිය, අපි web framework එකක සංකීර්ණත්වයට යාමට පෙර, ඔබගේ මූලික Java අවබෝධය ශක්තිමත් කරයි. එය objects, methods, සහ පරිශීලක ආදාන (user input) වැනි සංකල්ප තහවුරු කරයි.
+                    </div>
+<pre><code class="language-java">
+import java.util.Scanner;
+
+public class ConsoleBankApp {
+
+    public static void main(String[] args) {
+        // constructor එක භාවිතා කර ගිණුම් object එකක් සාදමු
+        Account myAccount = new Account("12345", "Kamal Perera", 1000.0);
+        Scanner scanner = new Scanner(System.in);
+        
+        int choice = 0;
+        
+        while (choice != 4) {
+            System.out.println("\n--- Bank Menu ---");
+            System.out.println("1. ශේෂය පරීක්ෂා කරන්න");
+            System.out.println("2. මුදල් තැන්පත් කරන්න");
+            System.out.println("3. මුදල් ආපසු ගන්න");
+            System.out.println("4. පිටවන්න");
+            System.out.print("ඔබගේ තේරීම ඇතුළත් කරන්න: ");
+            
+            choice = scanner.nextInt();
+            
+            switch (choice) {
+                case 1:
+                    System.out.println("ඔබගේ ගිණුමේ ශේෂය: රු. " + myAccount.getBalance());
+                    break;
+                case 2:
+                    System.out.print("තැන්පත් කළ යුතු මුදල ඇතුළත් කරන්න: ");
+                    double depositAmount = scanner.nextDouble();
+                    myAccount.deposit(depositAmount);
+                    break;
+                case 3:
+                    System.out.print("ආපසු ගත යුතු මුදල ඇතුළත් කරන්න: ");
+                    double withdrawAmount = scanner.nextDouble();
+                    myAccount.withdraw(withdrawAmount);
+                    break;
+                case 4:
+                    System.out.println("අප සමග ගනුදෙනු කළාට ස්තූතියි!");
+                    break;
+                default:
+                    System.out.println("වැරදි තේරීමක්. කරුණාකර නැවත උත්සාහ කරන්න.");
+            }
+        }
+        scanner.close();
+    }
+}
+// සටහන: මෙය ක්‍රියාත්මක වීමට, කලින් නිර්වචනය කළ 'Account' class එකද අවශ්‍ය වේ.
+</code></pre>
+                </section>
+
+                <nav class="module-nav">
+                    <a href="module1.html" class="btn btn-outline-secondary">&larr; පෙර මාතෘකාවට</a>
+                    <a href="module3.html" class="btn btn-primary">මීළඟ මාතෘකාවට (3) යන්න &rarr;</a>
+                </nav>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+            <p>
+                <a href="#" class="px-2">අප ගැන</a> | 
+                <a href="#" class="px-2">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</a> | 
+                <a href="#" class="px-2">අප අමතන්න</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

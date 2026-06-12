@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <!-- 
+    ===================================================================
+    Python, Django, සහ SQLite භාවිතයෙන් E-Learning වෙබ් අඩවියක් නිර්මාණය කිරීම
+    Tutorial for Creating an E-Learning Website using Python, Django & SQLite
+    ===================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO (Search Engine Optimization) Tags -->
+    <title>Python, Django සහ SQLite E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)</title>
+    <meta name="description" content="Python, Django, සහ SQLite භාවිතයෙන් ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="python tutorial sinhala, django tutorial sinhala, sqlite sinhala, web development sinhala, e-learning website django, student dashboard django, ගුරු උපකරණ පුවරුව, ශිෂ්‍ය උපකරණ පුවරුව, වෙබ් නිර්මාණය සිංහල">
+    <meta name="author" content="Gemini AI">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Python, Django සහ SQLite E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta property="og:description" content="Python, Django, සහ SQLite භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://placehold.co/1200x630/092e20/ffffff?text=Django+Tutorial">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python, Django සහ SQLite E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta name="twitter:description" content="Python, Django, සහ SQLite භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/092e20/ffffff?text=Django+Tutorial">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Prism.js CSS for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            position: relative;
+        }
+        .navbar-brand, h1, h2, h3 {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+            font-weight: 700;
+        }
+        .jumbotron {
+            background-color: #092e20; /* Django Green */
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            border-bottom: 2px solid #092e20;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .sidebar-nav .nav-link {
+            color: #555;
+            padding: 0.5rem 1rem;
+        }
+        .sidebar-nav .nav-link.active {
+            color: #092e20;
+            font-weight: bold;
+            border-left: 3px solid #092e20;
+        }
+        .sidebar-nav {
+            position: sticky;
+            top: 20px;
+        }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-color: #b6e2ff;
+            color: #004085;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sidebar" data-bs-offset="100">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        
+        <div class="jumbotron text-center">
+            <h1 class="display-4">Python, Django සහ SQLite E-Learning වෙබ් අඩවිය</h1>
+            <p class="lead">ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත සම්පූර්ණ e-learning වෙබ් අඩවියක් Django framework එක සමඟ නිර්මාණය කරමු.</p>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3">
+                <nav id="sidebar" class="sidebar-nav d-none d-md-block">
+                    <div class="nav flex-column nav-pills">
+                        <a class="nav-link active" href="#section1">හැඳින්වීම</a>
+                        <a class="nav-link" href="#section2">ව්‍යාපෘති සැකසුම</a>
+                        <a class="nav-link" href="#section3">Models සහ Database</a>
+                        <a class="nav-link" href="#section4">URLs සහ Views</a>
+                        <a class="nav-link" href="#section5">Templates සහ Forms</a>
+                        <a class="nav-link" href="#section6">Authentication</a>
+                        <a class="nav-link" href="#section7">Django Admin</a>
+                        <a class="nav-link" href="#section8">අවසාන සටහන්</a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Tutorial Content -->
+            <div class="col-md-9">
+                
+                <section id="section1">
+                    <h2 class="section-title">1. හැඳින්වීම (Introduction)</h2>
+                    <p>මෙම නිබන්ධනය මගින්, e-learning platform එකක් නිර්මාණය කරන්නේ කෙසේදැයි පියවරෙන් පියවර කියාදෙනු ලැබේ. Django යනු වේගවත්, ආරක්ෂිත, සහ පරිමාණ කළ හැකි වෙබ් යෙදුම් නිර්මාණය සඳහා ඇති "batteries-included" Python framework එකකි. අපි Django හි built-in SQLite database සහාය භාවිතා කරමු.</p>
+                    <div class="alert alert-info">
+                        <strong>Django හි ප්‍රධාන වාසි:</strong>
+                        <ul>
+                            <li><strong>ORM (Object-Relational Mapper):</strong> SQL කේත ලිවීමකින් තොරව Python objects හරහා දත්ත සමුදාය කළමනාකරණය.</li>
+                            <li><strong>Built-in Admin Panel:</strong> දත්ත කළමනාකරණය සඳහා ස්වයංක්‍රීයව ජනනය වන පරිපාලක අතුරුමුහුණතක්.</li>
+                            <li><strong>Security:</strong> SQL injection, XSS වැනි ප්‍රහාර වලින් ආරක්ෂා වීමට built-in features.</li>
+                            <li><strong>Authentication System:</strong> පරිශීලක කළමනාකරණය සඳහා සම්පූර්ණ පද්ධතියක්.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="section2">
+                    <h2 class="section-title">2. ව්‍යාපෘති සැකසුම (Project Setup)</h2>
+                    <p>පළමුව, Django ව්‍යාපෘතියක් ආරම්භ කර අවශ්‍ය සැකසුම් කරගනිමු.</p>
+                    <p>1. Python සහ pip ස්ථාපනය කර ඇති බවට වග බලා ගන්න. ඉන්පසු Django ස්ථාපනය කරන්න:</p>
+<pre><code class="language-bash">pip install django</code></pre>
+                    <p>2. නව Django ව්‍යාපෘතියක් සාදන්න:</p>
+<pre><code class="language-bash">django-admin startproject elearning_project</code></pre>
+                    <p>3. ව්‍යාපෘති ෆෝල්ඩරයට පිවිස නව app එකක් සාදන්න:</p>
+<pre><code class="language-bash">cd elearning_project
+python manage.py startapp core</code></pre>
+                    <p>4. <code>elearning_project/settings.py</code> ගොනුවට ගොස් <code>INSTALLED_APPS</code> ලැයිස්තුවට අපගේ නව app එක එක් කරන්න: <code>'core',</code></p>
+                </section>
+
+                <section id="section3">
+                    <h2 class="section-title">3. Models සහ Database</h2>
+                    <p>Django හිදී, අපි SQL වෙනුවට Python classes (Models) ලෙස දත්ත සමුදා වගු අර්ථ දක්වමු.</p>
+                    <h5><code>core/models.py</code></h5>
+<pre><code class="language-python">
+from django.db import models
+from django.contrib.auth.models import AbstractUser
+
+class User(AbstractUser):
+    USER_TYPE_CHOICES = (
+        ("student", "Student"),
+        ("teacher", "Teacher"),
+    )
+    user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICES, default="student")
+
+class Lesson(models.Model):
+    teacher = models.ForeignKey(User, on_delete=models.CASCADE, limit_choices_to={'user_type': 'teacher'})
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+
+    def __str__(self):
+        return self.title
+</code></pre>
+                    <p><code>settings.py</code> ගොනුවේ <code>AUTH_USER_MODEL = 'core.User'</code> ලෙස එක් කරන්න.</p>
+                    <p>දැන්, මෙම models දත්ත සමුදායට එක් කිරීමට මෙම commands ක්‍රියාත්මක කරන්න:</p>
+<pre><code class="language-bash">
+python manage.py makemigrations
+python manage.py migrate
+</code></pre>
+                </section>
+
+                <section id="section4">
+                    <h2 class="section-title">4. URLs සහ Views</h2>
+                    <p>Views යනු පරිශීලක ඉල්ලීම් වලට ප්‍රතිචාර දක්වන functions හෝ classes වේ. URLs මගින් එම ඉල්ලීම් අදාළ view එකට යොමු කරයි.</p>
+                    <h5><code>core/views.py</code></h5>
+<pre><code class="language-python">
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+
+def home_view(request):
+    if request.user.is_authenticated:
+        if request.user.user_type == 'student':
+            return redirect('student_dashboard')
+        else:
+            return redirect('teacher_dashboard')
+    return render(request, 'home.html')
+
+@login_required
+def student_dashboard_view(request):
+    # Add logic to fetch lessons for the student
+    return render(request, 'student_dashboard.html')
+
+@login_required
+def teacher_dashboard_view(request):
+    # Add logic to fetch lessons created by the teacher
+    return render(request, 'teacher_dashboard.html')
+</code></pre>
+                    <h5><code>elearning_project/urls.py</code></h5>
+<pre><code class="language-python">
+from django.contrib import admin
+from django.urls import path
+from core import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.home_view, name='home'),
+    path('student/dashboard/', views.student_dashboard_view, name='student_dashboard'),
+    path('teacher/dashboard/', views.teacher_dashboard_view, name='teacher_dashboard'),
+    # Add login, logout, register URLs here
+]
+</code></pre>
+                </section>
+
+                <section id="section5">
+                    <h2 class="section-title">5. Templates සහ Forms</h2>
+                    <p>Templates යනු පරිශීලකයාට පෙනෙන HTML ගොනු වේ. Django template language භාවිතයෙන් dynamic දත්ත පෙන්විය හැක.</p>
+                    <p><code>templates</code> නමින් ෆෝල්ඩරයක් සාදා, එහි <code>student_dashboard.html</code> වැනි ගොනු සාදන්න.</p>
+                    <h5><code>templates/student_dashboard.html</code></h5>
+<pre><code class="language-html">
+{% extends "base.html" %}
+
+{% block content %}
+&lt;div class="container"&gt;
+    &lt;h1&gt;ආයුබෝවන්, {{ user.username }}!&lt;/h1&gt;
+    &lt;p&gt;මෙය ශිෂ්‍ය උපකරණ පුවරුවයි.&lt;/p&gt;
+    
+    &lt;h3&gt;ඔබගේ පාඩම්&lt;/h3&gt;
+    &lt;ul&gt;
+        {% for lesson in lessons %}
+            &lt;li&gt;{{ lesson.title }}&lt;/li&gt;
+        {% empty %}
+            &lt;li&gt;තවමත් පාඩම් නැත.&lt;/li&gt;
+        {% endfor %}
+    &lt;/ul&gt;
+&lt;/div&gt;
+{% endblock %}
+</code></pre>
+                </section>
+                
+                <section id="section6">
+                    <h2 class="section-title">6. Authentication</h2>
+                    <p>Django හි built-in authentication system එක භාවිතා කිරීම ඉතා පහසුය.</p>
+                    <h5><code>elearning_project/urls.py</code> (යාවත්කාලීන කිරීම)</h5>
+<pre><code class="language-python">
+from django.urls import path, include
+
+urlpatterns = [
+    # ... other urls
+    path('accounts/', include('django.contrib.auth.urls')), # Adds login, logout, etc.
+]
+</code></pre>
+                    <p>දැන් <code>/accounts/login/</code>, <code>/accounts/logout/</code> වැනි URLs ස්වයංක්‍රීයව ක්‍රියාත්මක වේ. ඒවාට අදාළ templates (<code>registration/login.html</code>) සෑදීම පමණක් අවශ්‍ය වේ.</p>
+                </section>
+
+                <section id="section7">
+                    <h2 class="section-title">7. Django Admin Panel</h2>
+                    <p>Django හි ඇති ප්‍රබලම අංගයක් නම් ස්වයංක්‍රීය Admin Panel එකයි.</p>
+                    <p>1. Superuser කෙනෙක් සාදන්න:</p>
+<pre><code class="language-bash">python manage.py createsuperuser</code></pre>
+                    <p>2. <code>core/admin.py</code> ගොනුවට අපගේ models register කරන්න:</p>
+<pre><code class="language-python">
+from django.contrib import admin
+from .models import User, Lesson
+
+admin.site.register(User)
+admin.site.register(Lesson)
+</code></pre>
+                    <p>දැන් server එක run කර (<code>python manage.py runserver</code>) <code>/admin/</code> වෙත පිවිසීමෙන් ඔබට දත්ත කළමනාකරණය කළ හැක.</p>
+                </section>
+
+                <section id="section8">
+                    <h2 class="section-title">8. අවසාන සටහන් (Final Notes)</h2>
+                    <p>මෙම නිබන්ධනය මගින් Django e-learning වෙබ් අඩවියක මූලික රාමුවක් ලබා දේ. Django හි ඇති බලවත් features භාවිතා කර මෙය තවදුරටත් දියුණු කළ හැක.</p>
+                    <div class="alert alert-success">
+                        <strong>වැඩිදුර දියුණු කිරීම්:</strong>
+                        <ul>
+                            <li><strong>Django REST Framework:</strong> Mobile app එකක් සඳහා API එකක් නිර්මාණය කිරීම.</li>
+                            <li><strong>Custom Forms:</strong> ලියාපදිංචිය සඳහා <code>ModelForm</code> භාවිතා කිරීම.</li>
+                            <li><strong>Static & Media Files:</strong> CSS, JS, සහ පරිශීලකයන් upload කරන ගොනු (profile pictures) කළමනාකරණය.</li>
+                            <li>වඩාත් සංකීර්ණ database queries සඳහා Django ORM හි ඇති features භාවිතා කිරීම.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Django E-Learning Platform නිබන්ධනය. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Prism.js for Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+</body>
+</html>
+<!-- Responsive Popup Window -->
+<div id="popupBox" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90%;
+    max-width:450px;
+    height:70%;
+    background:#ffffff;
+    border:2px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    z-index:9999;
+    overflow:hidden;
+">
+  <!-- Close button -->
+  <span onclick="document.getElementById('popupBox').style.display='none'" 
+        style="cursor:pointer;position:absolute;top:5px;right:10px;font-weight:bold;
+               background:#fff;padding:2px 6px;border-radius:50%;font-size:18px;">&times;</span>
+  
+  <!-- Embedded site -->
+  <iframe src="https://egotechworld.com" 
+          width="100%" height="100%" 
+          style="border:0;"></iframe>
+</div>
+
+<script>
+// Show popup after 3 seconds
+window.onload = function() {
+    setTimeout(function(){
+        document.getElementById('popupBox').style.display = 'block';
+    }, 3000);
+};
+</script>

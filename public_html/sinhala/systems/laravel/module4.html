@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 4 – නිෂ්පාදන කළමනාකරණය (Eloquent CRUD)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 4</h1>
+            <p class="lead">නිෂ්පාදන කළමනාකරණය (Eloquent CRUD)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>Laravel හි MVC ගෘහ නිර්මාණ ශිල්පය සහ Eloquent ORM හි බලය උපයෝගී කරගනිමින්, නිෂ්පාදන එකතු කිරීමට, බැලීමට, සංස්කරණය කිරීමට සහ ඉවත් කිරීමට අවශ්‍ය සම්පූර්ණ ක්‍රියාවලිය (CRUD) මුල සිට ගොඩනැගීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> Resource Controllers සහ Routes</h5>
+            </div>
+            <div class="card-body">
+                <p>CRUD ක්‍රියාවලියක් සඳහා අවශ්‍ය වන routes (URL) සාමාන්‍යයෙන් 7ක් ඇත (index, create, store, show, edit, update, destroy). මේ සියල්ලම `routes/web.php` ගොනුවේ වෙන වෙනම ලිවීම වෙනුවට, Laravel මගින් **Resource Route** නමින් ඉතා පහසු ක්‍රමයක් ලබා දේ.</p>
+                <p>එකම එක කේත පේළියකින්, CRUD සඳහා අවශ්‍ය සියලුම routes ස්වයංක්‍රීයව නිර්වචනය කළ හැක. ඊට අදාළව, එම routes හසුරුවන සියලුම methods (functions) ඇතුළත් **Resource Controller** එකක් ද artisan විධානයකින් සාදාගත හැක.</p>
+                <h6>Controller එක සෑදීම:</h6>
+                <div class="code-block">
+php artisan make:controller ProductController --resource
+                </div>
+                 <h6>Route එක නිර්වචනය කිරීම (`routes/web.php`):</h6>
+                <div class="code-block">
+use App\Http\Controllers\ProductController;
+
+Route::resource('products', ProductController::class)->middleware('auth');
+                </div>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Controller තුළ Eloquent භාවිතය</h5>
+            </div>
+            <div class="card-body">
+                <p>අප දැන් සෑදූ `ProductController` එක (`app/Http/Controllers/ProductController.php`) තුළ, CRUD ක්‍රියාවලියට අදාළ හිස් methods 7ක් ඇත. Eloquent ORM භාවිතයෙන් දත්ත සමුදාය සමඟ කටයුතු කිරීම ඉතා සරල වේ.</p>
+                <ul>
+                    <li><strong>දත්ත ලබාගැනීම (Read):</strong> `index()` method එක තුළ, `Product::all();` මගින් සියලුම නිෂ්පාදන ලබාගත හැක.</li>
+                    <li><strong>දත්ත ඇතුළත් කිරීම (Create):</strong> `store()` method එක තුළ, `Product::create($request->all());` මගින් ෆෝරමයෙන් එන දත්ත වගුවට ඇතුළත් කළ හැක.</li>
+                    <li><strong>දත්ත යාවත්කාලීන කිරීම (Update):</strong> `update()` method එක තුළ, පළමුව අදාළ නිෂ්පාදනය `Product::find($id);` මගින් සොයාගෙන, ඉන්පසු `$product->update($request->all());` මගින් යාවත්කාලීන කළ හැක.</li>
+                    <li><strong>දත්ත ඉවත් කිරීම (Delete):</strong> `destroy()` method එක තුළ, `$product->delete();` මගින් දත්ත ඉවත් කළ හැක.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: නිෂ්පාදන සඳහා CRUD පද්ධතිය ගොඩනැගීම</h4>
+            
+            <p><strong>පියවර 1: `ProductController` සහ Route සෑදීම</strong></p>
+            <p>ඉහත පෙන්වා ඇති artisan විධානය සහ route කේතය ඔබගේ ව්‍යාපෘතියට ඇතුළත් කරන්න.</p>
+
+            <p class="mt-3"><strong>පියවර 2: නිෂ්පාදන ලැයිස්තුව (`index` view) සෑදීම</strong></p>
+            <p>`ProductController` හි `index()` method එක තුළ, සියලුම නිෂ්පාදන ලබාගෙන, ඒවා `products.index` නම් view එකකට යවන්න.</p>
+            <div class="code-block">
+// In ProductController.php -> index()
+$products = Product::latest()->get();
+return view('products.index', compact('products'));
+            </div>
+            <p>ඉන්පසු, `resources/views/products/index.blade.php` නමින් ගොනුවක් සාදා, Bootstrap table එකක් භාවිතයෙන් නිෂ්පාදන ලැයිස්තුව, "Add New", "Edit", "Delete" බොත්තම් සමඟ පෙන්වන්න.</p>
+
+            <p class="mt-3"><strong>පියවර 3: නිෂ්පාදන එකතු කිරීම (`create` & `store`)</strong></p>
+            <p>`create()` method එක මගින් `products.create` view එක පෙන්වන්න. `resources/views/products/create.blade.php` ගොනුව තුළ, නව නිෂ්පාදනයක් ඇතුළත් කිරීමට HTML ෆෝරමයක් සාදන්න. (form action එක `route('products.store')` විය යුතුය).</p>
+            <p>`store()` method එක තුළ, ෆෝරමයෙන් එන දත්ත validate කර, Eloquent භාවිතයෙන් දත්ත සමුදායේ ගබඩා කර, නැවත `products.index` පිටුවට redirect කරන්න.</p>
+            <div class="code-block">
+// In ProductController.php -> store()
+$request->validate([ 'name' => 'required', 'price' => 'required|numeric' ]);
+Product::create($request->all());
+return redirect()->route('products.index')->with('success','Product created.');
+            </div>
+
+            <p class="mt-3"><strong>පියවර 4: නිෂ්පාදන සංස්කරණය සහ ඉවත් කිරීම (`edit`, `update`, `destroy`)</strong></p>
+            <p>ඉහත ක්‍රියාවලියට සමානව, `edit` සහ `update` methods මගින් නිෂ්පාදන යාවත්කාලීන කිරීමටත්, `destroy` method එක මගින් නිෂ්පාදන ඉවත් කිරීමටත් අවශ්‍ය කේතය සම්පූර්ණ කරන්න.</p>
+             <p class="mt-2">මෙම සියලුම පියවර අවසානයේ, ඔබට Laravel හි MVC රටාවට අනුව ගොඩනැගූ, සම්පූර්ණ ක්‍රියාකාරී නිෂ්පාදන කළමනාකරණ පද්ධතියක් ලැබෙනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module3.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 3)</a>
+            <a href="module5.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 5) ››</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

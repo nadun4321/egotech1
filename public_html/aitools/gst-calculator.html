@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GST Calculator - Free Online Tool for India</title>
+    <meta name="description" content="Calculate Goods and Services Tax (GST) online with our free tool. Easily add or remove GST from any amount with selectable rates (5%, 12%, 18%, 28%) for accurate financial calculations.">
+    <meta name="keywords" content="gst calculator, online gst calculator, gst calculation, add gst, remove gst, cgst sgst calculator, igst calculator, goods and services tax">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha344-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .calculator-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .result-area {
+            background-color: #e9ecef;
+            border-radius: 0.375rem;
+        }
+        .result-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .result-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+        .gst-slabs .btn {
+            flex: 1 1 auto;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+        .info-section .formula {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Online GST Calculator</h1>
+            <p class="lead">Quickly add or remove Goods and Services Tax from any amount.</p>
+        </header>
+
+        <div class="card calculator-card">
+            <div class="card-body p-4">
+                <div class="row g-4 g-lg-5">
+                    <div class="col-md-6 border-end-md">
+                        <h4 class="text-center mb-3">Add GST</h4>
+                        <div class="mb-3">
+                            <label for="initialAmount" class="form-label">Initial Amount (Net Price)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="initialAmount" placeholder="e.g., 1000">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addGstRate" class="form-label">GST Rate (%)</label>
+                            <input type="number" class="form-control" id="addGstRate" value="18">
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 gst-slabs mb-3">
+                            <button class="btn btn-outline-secondary btn-sm" data-rate="3">3%</button>
+                            <button class="btn btn-outline-secondary btn-sm" data-rate="5">5%</button>
+                            <button class="btn btn-outline-secondary btn-sm" data-rate="12">12%</button>
+                            <button class="btn btn-outline-primary btn-sm active" data-rate="18">18%</button>
+                            <button class="btn btn-outline-secondary btn-sm" data-rate="28">28%</button>
+                        </div>
+                        <div class="result-area p-3 text-center">
+                            <div class="mb-2">
+                                <div class="result-label">GST Amount</div>
+                                <div id="addGstResult" class="result-value">₹0.00</div>
+                            </div>
+                            <div>
+                                <div class="result-label">Total Amount (Gross Price)</div>
+                                <div id="addTotalResult" class="result-value">₹0.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4 class="text-center mb-3">Remove GST</h4>
+                        <div class="mb-3">
+                            <label for="finalAmount" class="form-label">Total Amount (Gross Price)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="finalAmount" placeholder="e.g., 1180">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="removeGstRate" class="form-label">GST Rate (%)</label>
+                            <input type="number" class="form-control" id="removeGstRate" value="18">
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 gst-slabs mb-3">
+                           </div>
+                        <div class="result-area p-3 text-center">
+                            <div class="mb-2">
+                                <div class="result-label">GST Amount</div>
+                                <div id="removeGstResult" class="result-value">₹0.00</div>
+                            </div>
+                            <div>
+                                <div class="result-label">Initial Amount (Net Price)</div>
+                                <div id="removeBaseResult" class="result-value">₹0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">Understanding GST Calculations</h2>
+            <p>Goods and Services Tax (GST) is an indirect tax used in many countries, including India. It's crucial to know how to calculate it, whether you're a business owner or a consumer. Here are the simple formulas behind the two most common calculations.</p>
+
+            <h3 class="mt-4">How to Add GST (from a GST-exclusive price)</h3>
+            <p>This is used when you have a base price (net amount) and you need to find the final price after adding GST.</p>
+            <p class="formula">GST Amount = (Original Cost &times; GST Rate) / 100</p>
+            <p class="formula">Final Price = Original Cost + GST Amount</p>
+            <p><strong>Example:</strong> For an item costing ₹1,000 with 18% GST, the GST amount is <code>(1000 * 18) / 100 = ₹180</code>. The final price is <code>1000 + 180 = ₹1,180</code>.</p>
+
+            <h3 class="mt-4">How to Remove GST (from a GST-inclusive price)</h3>
+            <p>This is used when you have a final price that already includes GST, and you need to find the original base price and the GST component.</p>
+            <p class="formula">Base Price = Final Price / (1 + (GST Rate / 100))</p>
+            <p class="formula">GST Amount = Final Price - Base Price</p>
+            <p><strong>Example:</strong> For an item costing ₹1,180 (inclusive of 18% GST), the base price is <code>1180 / (1 + (18 / 100)) = 1180 / 1.18 = ₹1,000</code>. The GST amount is <code>1180 - 1000 = ₹180</code>.</p>
+            
+            <h3 class="mt-4">What are CGST, SGST, and IGST?</h3>
+            <p>In India, GST is split into components:
+            <strong>CGST</strong> (Central GST) and <strong>SGST</strong> (State GST) are levied on intra-state (within the same state) transactions. The GST rate is split equally between them (e.g., 18% GST = 9% CGST + 9% SGST).
+            <strong>IGST</strong> (Integrated GST) is levied on inter-state (between different states) transactions. The rate is the full GST rate (e.g., 18% IGST).</p>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const initialAmountEl = document.getElementById('initialAmount');
+            const addGstRateEl = document.getElementById('addGstRate');
+            const addGstResultEl = document.getElementById('addGstResult');
+            const addTotalResultEl = document.getElementById('addTotalResult');
+
+            const finalAmountEl = document.getElementById('finalAmount');
+            const removeGstRateEl = document.getElementById('removeGstRate');
+            const removeGstResultEl = document.getElementById('removeGstResult');
+            const removeBaseResultEl = document.getElementById('removeBaseResult');
+
+            const rateButtonsContainer = document.querySelector('.gst-slabs');
+            const rateButtons = rateButtonsContainer.querySelectorAll('.btn');
+            
+            // --- Currency Formatter (for Indian Rupee) ---
+            const currencyFormatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2
+            });
+
+            // --- Calculation Functions ---
+            const calculateAddGst = () => {
+                const amount = parseFloat(initialAmountEl.value);
+                const rate = parseFloat(addGstRateEl.value);
+
+                if (isNaN(amount) || isNaN(rate) || rate < 0) {
+                    addGstResultEl.textContent = currencyFormatter.format(0);
+                    addTotalResultEl.textContent = currencyFormatter.format(0);
+                    return;
+                }
+                
+                const gstAmount = amount * (rate / 100);
+                const totalAmount = amount + gstAmount;
+
+                addGstResultEl.textContent = currencyFormatter.format(gstAmount);
+                addTotalResultEl.textContent = currencyFormatter.format(totalAmount);
+            };
+
+            const calculateRemoveGst = () => {
+                const amount = parseFloat(finalAmountEl.value);
+                const rate = parseFloat(removeGstRateEl.value);
+
+                if (isNaN(amount) || isNaN(rate) || rate < 0) {
+                    removeGstResultEl.textContent = currencyFormatter.format(0);
+                    removeBaseResultEl.textContent = currencyFormatter.format(0);
+                    return;
+                }
+                
+                const baseAmount = amount / (1 + (rate / 100));
+                const gstAmount = amount - baseAmount;
+                
+                removeGstResultEl.textContent = currencyFormatter.format(gstAmount);
+                removeBaseResultEl.textContent = currencyFormatter.format(baseAmount);
+            };
+
+            // --- UI Sync and Event Handlers ---
+            const updateRate = (newRate) => {
+                addGstRateEl.value = newRate;
+                removeGstRateEl.value = newRate;
+                
+                rateButtons.forEach(btn => {
+                    btn.classList.remove('active', 'btn-primary');
+                    btn.classList.add('btn-outline-secondary');
+                    if (btn.dataset.rate === newRate) {
+                        btn.classList.add('active', 'btn-primary');
+                        btn.classList.remove('btn-outline-secondary');
+                    }
+                });
+                
+                calculateAddGst();
+                calculateRemoveGst();
+            };
+            
+            // Mirror buttons on the right side
+            const removeSlabs = document.querySelectorAll('.col-md-6')[1].querySelector('.gst-slabs');
+            removeSlabs.innerHTML = rateButtonsContainer.innerHTML;
+
+            const allRateButtons = document.querySelectorAll('.gst-slabs .btn');
+
+            allRateButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    updateRate(button.dataset.rate);
+                });
+            });
+
+            addGstRateEl.addEventListener('input', () => updateRate(addGstRateEl.value));
+            removeGstRateEl.addEventListener('input', () => updateRate(removeGstRateEl.value));
+            
+            initialAmountEl.addEventListener('input', calculateAddGst);
+            finalAmountEl.addEventListener('input', calculateRemoveGst);
+            
+            // --- Initial Calculations ---
+            calculateAddGst();
+            calculateRemoveGst();
+        });
+    </script>
+</body>
+</html>

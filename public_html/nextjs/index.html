@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js සම්පූර්ණ පාඨමාලාව - සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Next.js 13+ සම්පූර්ණ පාඨමාලාව සිංහලෙන් ඉගෙන ගන්න. Module 10කින් සමන්විත මෙම පාඨමාලාව මගින් Server-Side Rendering (SSR), Static Site Generation (SSG), API Routes සහ තවත් බොහෝ දේ මුල සිට සරලව ඉගෙන ගන්න. EgoTechWorld වෙතින්.">
+    <meta name="keywords" content="Next.js, Next.js sinhala, Next.js tutorial sinhala, react sinhala, web development sinhala, javascript sinhala, full-stack development, ssr, ssg, api routes, ego tech world, Next.js සිංහල, වෙබ් නිර්මාණය">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/">
+    <meta property="og:title" content="Next.js සම්පූර්ණ පාඨමාලාව - සිංහලෙන් | EgoTechWorld">
+    <meta property="og:description" content="Next.js 13+ මුල සිට සරලව සිංහලෙන් ඉගෙන ගන්න. SSR, SSG, API Routes ඇතුළු සියලුම දේ ආවරණය වන සම්පූර්ණ පාඨමාලාව.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Next.js සම්පූර්ණ පාඨමාලාව - සිංහලෙන් | EgoTechWorld">
+    <meta name="twitter:description" content="Next.js 13+ මුල සිට සරලව සිංහලෙන් ඉගෙන ගන්න. SSR, SSG, API Routes ඇතුළු සියලුම දේ ආවරණය වන සම්පූර්ණ පාඨමාලාව.">
+    <meta name="twitter:image" content="https://egotechworld.com/sinhala/nextjs/twitter-image.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDN8fHJlYWN0fGVufDB8fHx8MTY4MTEwNjQyMw&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .module-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .module-card h3 {
+            color: #0d6efd;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+        .content-section p {
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .badge-custom {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#course-modules">පාඨමාලා ඒකක</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">පාඨමාලාව ගැන</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Next.js සම්පූර්ණ පාඨමාලාව සිංහලෙන්</h1>
+            <p class="lead my-4">නවීන වෙබ් තාක්ෂණයේ ප්‍රබල රාමුවක් වන Next.js, මුල සිට උසස් මට්ටම දක්වා සරල සිංහලෙන් ඉගෙන ගන්න. මෙම පාඨමාලාව ඔබව Full-Stack Developer කෙනෙකු කිරීමට අවශ්‍ය සියලු දැනුම ලබා දේ.</p>
+            <a href="#course-modules" class="btn btn-primary btn-lg">පාඨමාලාව අරඹන්න</a>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <section id="about" class="py-5 content-section">
+            <h2 class="section-title">Next.js යනු කුමක්ද? එය React වලට වඩා වෙනස් වන්නේ ඇයි?</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p>
+                        වර්තමාන වෙබ් ලෝකයේ, වේගවත්, කාර්යක්ෂම සහ පරිශීලක-හිතකාමී (user-friendly) වෙබ් යෙදුම් (web applications) නිර්මාණය කිරීම අත්‍යවශ්‍ය වී තිබෙනවා. මේ සඳහා අපිට විවිධ මෙවලම් සහ තාක්ෂණයන් භාවිතා කරන්න පුළුවන්. JavaScript ලෝකයේ වඩාත්ම ජනප්‍රිය library එකක් තමයි <strong>React</strong>. React මගින් අපිට ඉතාමත් අන්තර්ක්‍රියාකාරී (interactive) user interfaces (UI) නිර්මාණය කරන්න පුළුවන්. නමුත්, React යනු UI library එකක් පමණයි. සම්පූර්ණ, නිෂ්පාදන මට්ටමේ (production-ready) යෙදුමක් හදන්න React විතරක් මදි. Routing, data fetching, server-side rendering වගේ දේවල් වලට අපිට වෙනත් libraries එකතු කරගන්න වෙනවා.
+                    </p>
+                    <p>
+                        මෙන්න මේ ගැටලුවට විසඳුමක් විදියට තමයි <strong>Next.js</strong> බිහිවෙන්නේ. සරලවම කිව්වොත්, <strong>Next.js යනු React මත ගොඩනැගූ framework (රාමුවක්) එකක්</strong>. React වලින් අපිට ලැබෙන සියලුම সুবিধা සමග, production-ready යෙදුමක් හදන්න අවශ්‍ය අමතර විශේෂාංග රැසක් Next.js අපිට ලබා දෙනවා. Vercel සමාගම විසින් නිර්මාණය කරනු ලබන මෙය, React application එකක් හදන එක ගොඩක් පහසු කරනවා.
+                    </p>
+                    <p>
+                        React සහ Next.js අතර ප්‍රධාන වෙනස තමයි <strong>Rendering ක්‍රමවේදය</strong>. සාමාන්‍ය React app එකක් (Create React App වැනි මෙවලමකින් සෑදූ) client-side render (CSR) වෙනවා. ඒ කියන්නේ, browser එකට එන්නේ හිස් HTML පිටුවක් සහ JavaScript ගොඩක්. Browser එක තමයි ඒ JavaScript run කරලා සම්පූර්ණ පිටුව හදාගන්නේ. මේකේ අවාසි දෙකක් තියෙනවා:
+                    </p>
+                    <ol>
+                        <li><strong>මන්දගාමී ආරම්භක පැටවීම (Slow Initial Load):</strong> JavaScriptไฟล์ ටික download වෙලා run වෙනකම් userට පේන්නේ හිස් පිටුවක්. මේක user experience එකට හොඳ නෑ.</li>
+                        <li><strong>SEO (Search Engine Optimization) ගැටලු:</strong> Google වගේ search engine වලට JavaScript run කරන්න පුළුවන් උනත්, CSR app එකක content එක index කරන එක server-side render කරපු app එකකට වඩා අමාරුයි.</li>
+                    </ol>
+                    <p>
+                        Next.js මේ ගැටලු දෙකටම විසඳුම් ලබා දෙනවා. ඒ තමයි <strong>Server-Side Rendering (SSR)</strong> සහ <strong>Static Site Generation (SSG)</strong>.
+                    </p>
+                    <h4 class="mt-4">Next.js හි ප්‍රධාන විශේෂාංග (Key Features)</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Server-Side Rendering (SSR):</strong> User කෙනෙක් page එකක් request කරාම, ඒ page එක server එකේදී render (HTML එකක් විදියට හදලා) කරලා browser එකට එවනු ලබනවා. මේ නිසා userට ක්ෂණිකව content එක බලාගන්න පුළුවන්. ඒ වගේම SEO වලටත් මේක ඉතාමත් වාසිදායකයි.
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Static Site Generation (SSG):</strong> App එක build කරන වෙලාවෙම (build time) pages ටික HTML files විදියට generate කරලා තියාගන්නවා. Request එකක් ආවම, කලින් හදපු HTML file එක කෙලින්ම userට දෙනවා. මේක ඉතාමත් වේගවත්. Blog posts, documentation sites වගේ නිතර වෙනස් නොවන content තියෙන තැන් වලට මේක සුදුසුයි.
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Incremental Static Regeneration (ISR):</strong> SSG වල බලය SSR වල නම්‍යශීලීත්වය (flexibility) එක්ක එකතු කරන ක්‍රමයක්. Build time එකේදී page එක generate කරලා, නිශ්චිත කාලයකට පස්සේ (උදා: තත්පර 60කට සැරයක්) background එකෙන් ඒ page එක re-generate කරනවා. මේ නිසා content එක යාවත්කාලීන උනත් userට පරණ content එක පේන්නේ නැතුව, යාවත්කාලීන content එක ලැබෙනවා.
+                        </li>
+                        <li class="list-group-item">
+                            <strong>File-based Routing:</strong> Routing හසුරුවන්න වෙනම library එකක් අවශ්‍ය නෑ. `pages` කියන directory එකේ file එකක් හදන විදියටම route එක හැදෙනවා. උදාහරණයක් විදියට, `pages/about.js` හැදුවොත්, `yourdomain.com/about` කියන route එක auto හැදෙනවා. මේක හරිම පහසුයි.
+                        </li>
+                        <li class="list-group-item">
+                            <strong>API Routes:</strong> Next.js app එක ඇතුලෙම backend API එකක් හදන්න පුළුවන්. `pages/api` directory එකේ හදන files, API endpoints විදියට වැඩ කරනවා. මේ නිසා database එකකට connect වෙන්න, form data handle කරන්න වගේ දේවල් වලට වෙනම backend server එකක් ඕන වෙන්නේ නෑ. සම්පූර්ණ full-stack application එකක් Next.js වලින්ම හදන්න පුළුවන්.
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Image Optimization:</strong> `next/image` component එක මගින් පින්තූර ස්වයංක්‍රීයව optimize කරනවා. WebP වගේ නවීන format වලට convert කිරීම, විවිධ screen sizes වලට 맞게 රූප ප්‍රමාණය වෙනස් කිරීම වගේ දේවල් auto වෙන නිසා, වෙබ් අඩවියේ වේගය වැඩි වෙනවා.
+                        </li>
+                    </ul>
+                    <p class="mt-4">
+                        මේ සියලුම හේතු නිසා, Next.js කියන්නේ React developers ලා අතර ඉතාමත් ජනප්‍රිය තේරීමක් වෙලා තියෙනවා. සාමාන්‍ය React app එකකට වඩා performance, SEO, සහ developer experience අතින් Next.js ගොඩක් ඉහලින් ඉන්නවා. මෙම පාඨමාලාව අවසානයේදී, ඔබටත් මෙම ප්‍රබල framework එක භාවිතා කරමින් ඕනෑම ආකාරයක නවීන වෙබ් යෙදුමක් නිර්මාණය කිරීමේ හැකියාව සහ විශ්වාසය ලැබෙනු ඇත.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="course-modules" class="py-5">
+            <h2 class="section-title">පාඨමාලා ඒකක (Course Modules)</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-pill mb-2">Module 01</span>
+                            <h3 class="card-title">Next.js හැඳින්වීම</h3>
+                            <p class="card-text">Next.js යනු කුමක්ද සහ එය React වලට වඩා වාසිදායක ඇයි? SSR, SSG, ISR වැනි මූලික සංකල්ප සහ project එකක් ආරම්භ කරන ආකාරය.</p>
+                            <a href="module1.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-pill mb-2">Module 02</span>
+                            <h3 class="card-title">Pages සහ Routing</h3>
+                            <p class="card-text">File-based routing, nested routes, dynamic routes (`[id].js`) සහ Link component එක භාවිතයෙන් client-side navigation කරන හැටි.</p>
+                            <a href="module2.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-primary rounded-pill mb-2">Module 03</span>
+                            <h3 class="card-title">Components සහ Styling</h3>
+                            <p class="card-text">නැවත භාවිතා කළ හැකි components නිර්මාණය. CSS Modules, Global CSS සහ Tailwind CSS සමග Next.js භාවිතය.</p>
+                            <a href="module3.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-success rounded-pill mb-2">Module 04</span>
+                            <h3 class="card-title">Data Fetching මූලික කරුණු</h3>
+                            <p class="card-text">`getStaticProps` (SSG) සහ `getServerSideProps` (SSR) භාවිතයෙන් බාහිර API වලින් දත්ත ලබාගන්නා ආකාරය.</p>
+                            <a href="module4.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-success rounded-pill mb-2">Module 05</span>
+                            <h3 class="card-title">Dynamic Data සහ Paths</h3>
+                            <p class="card-text">Dynamic routes සඳහා `getStaticPaths` භාවිතය. Dynamic pages pre-render කිරීම සහ ISR (Incremental Static Regeneration) සංකල්පය.</p>
+                            <a href="module5.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark rounded-pill mb-2">Module 06</span>
+                            <h3 class="card-title">API Routes</h3>
+                            <p class="card-text">Next.js තුළම backend API නිර්මාණය. GET, POST, PUT, DELETE requests හැසිරවීම සහ database සම්බන්ධ කිරීම.</p>
+                            <a href="module6.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark rounded-pill mb-2">Module 07</span>
+                            <h3 class="card-title">Authentication</h3>
+                            <p class="card-text">NextAuth.js වැනි library භාවිතා කර පරිශීලක සත්‍යාපනය (Authentication). Pages සහ API routes ආරක්ෂා කිරීම.</p>
+                            <a href="module7.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-info text-dark rounded-pill mb-2">Module 08</span>
+                            <h3 class="card-title">State Management</h3>
+                            <p class="card-text">React Context API භාවිතයෙන් global state කළමනාකරණය. Props drilling ගැටලුවට විසඳුම් සහ Redux Toolkit (විකල්ප).</p>
+                            <a href="module8.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 module-card">
+                        <div class="card-body">
+                            <span class="badge bg-secondary rounded-pill mb-2">Module 09</span>
+                            <h3 class="card-title">Deployment සහ Optimization</h3>
+                            <p class="card-text">`next/image` සහ `next/head` මගින් app එක optimize කිරීම. Vercel සහ Netlify වෙත deploy කරන ආකාරය.</p>
+                            <a href="module9.html" class="btn btn-outline-primary">කියවන්න</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mx-auto">
+                    <div class="card h-100 module-card bg-dark text-white">
+                        <div class="card-body">
+                            <span class="badge bg-danger rounded-pill mb-2">Module 10</span>
+                            <h3 class="card-title text-white">අවසාන ව්‍යාපෘතිය</h3>
+                            <p class="card-text">සම්පූර්ණ Full-Stack Blog යෙදුමක් නිර්මාණය. Authentication, CRUD API, Database, Tailwind CSS ඇතුළත්ව.</p>
+                            <a href="module10.html" class="btn btn-light">අවසාන අභියෝගය</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+            <p><a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

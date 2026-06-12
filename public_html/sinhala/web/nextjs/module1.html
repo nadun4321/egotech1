@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Next.js සහ SQLite හැඳින්වීම | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js සහ SQLite පාඨමාලාවේ පළමු කොටස. Next.js යනු කුමක්ද, Server සහ Client Components, SQLite භාවිතයේ වාසි සහ development environment එක සකසා ගන්නා ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js Sinhala, SQLite Sinhala, Next.js introduction, Server Components, Client Components, Node.js setup, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module1.html">
+
+    <meta property="og:title" content="Module 1: Next.js සහ SQLite හැඳින්වීම">
+    <meta property="og:description" content="Next.js පාඨමාලාවේ පළමු පාඩම. මූලික සංකල්ප සහ project එක ආරම්භ කරන ආකාරය ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module1.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module1.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #333;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 1: Next.js සහ SQLite හැඳින්වීම</h1>
+            <p class="lead">අපි අපේ Notes App එක හදන්න කලින් මූලික සිද්ධාන්ත ටික ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Next.js යනු කුමක්ද සහ එය භාවිතා කරන්නේ ඇයි?</h2>
+            <p>Next.js යනු React මත ගොඩනැගූ, full-stack web applications නිර්මාණය කිරීමට භාවිතා කරන framework එකකි. සාමාන්‍ය React app එකකදී අපට අතින් සකස් කිරීමට සිදුවන routing, data fetching, සහ server-side rendering වැනි බොහෝ දේ Next.js මගින් ඉතා පහසුවෙන් කරගත හැක.</p>
+            <p><strong>Next.js භාවිතා කිරීමේ ප්‍රධාන වාසි:</strong></p>
+            <ul>
+                <li><strong>Server-Side Rendering (SSR):</strong> වෙබ් පිටු server එකේදී render වී client-side (browser) එකට එවන නිසා, app එක වේගවත් වන අතර SEO (Search Engine Optimization) සඳහා ඉතාමත් හිතකර වේ.</li>
+                <li><strong>File-based Routing:</strong> <code>/app</code> directory එක තුළ ඔබ සාදන folders සහ files අනුව URL routes ස්වයංක්‍රීයවම නිර්මාණය වේ.</li>
+                <li><strong>API Routes:</strong> කිසිදු වෙනම backend framework එකක් නොමැතිව Next.js තුළම backend API නිර්මාණය කිරීමේ හැකියාව.</li>
+                <li><strong>Hybrid Rendering:</strong> එකම application එක තුළ Server-Side Rendering (SSR), Static Site Generation (SSG), සහ Client-Side Rendering (CSR) යන ක්‍රම තුනම අවශ්‍යතාවය අනුව භාවිතා කිරීමේ හැකියාව.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Server Components සහ Client Components</h2>
+            <p>Next.js 13 (App Router) සමඟ හඳුන්වා දුන් ප්‍රධානම සංකල්පයක් තමයි මේ. සරලවම කිවුවොත්:</p>
+            <ul>
+                <li><strong>Server Components (Default):</strong> මේවා server එකේදී පමණක් render වේ. Database එකට connect වීම, API keys වැනි sensitive දත්ත භාවිතා කිරීම වැනි දේවල් සඳහා මේවා ඉතාම සුදුසුයි. මේවා browser එකට JavaScript කේත එවන්නේ නැති නිසා පිටුව load වීම වේගවත් වේ.</li>
+                <li><strong>Client Components:</strong> පරිශීලකයා සමග interact කරන (උදා: button click, form input) සහ <code>useState</code>, <code>useEffect</code> වැනි React hooks භාවිතා කරන components සඳහා <code>"use client"</code> යනුවෙන් component එකේ ඉහළින්ම සඳහන් කළ යුතුය.</li>
+            </ul>
+            <p>අපගේ Notes App එකේදී, database එකෙන් notes fetch කරන component එක Server Component එකක් ලෙසත්, note එකක් add කරන form එක Client Component එකක් ලෙසත් අප භාවිතා කරනවා.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>3. කුඩා යෙදුම් සඳහා SQLite හොඳ ඇයි?</h2>
+            <p>SQLite යනු server-less, file-based database එකකි. MySQL හෝ PostgreSQL මෙන් වෙනම database server එකක් install කර setup කිරීමට අවශ්‍ය නැත. අපේ project එක තුළම <code>database.db</code> වැනි තනි file එකක සම්පූර්ණ database එකම ගබඩා වේ.</p>
+            <p><strong>වාසි:</strong></p>
+            <ul>
+                <li><strong>Zero Configuration:</strong> කිසිදු සංකීර්ණ සැකසුමක් අවශ්‍ය නැත.</li>
+                <li><strong>Portability:</strong> සම්පූර්ණ database එකම තනි file එකක් නිසා project එක share කිරීම සහ deploy කිරීම පහසුය.</li>
+                <li><strong>Lightweight:</strong> කුඩා සහ මධ්‍යම ප්‍රමාණයේ යෙදුම් සඳහා ඉතාමත් සුදුසුයි.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>4. Environment එක සකසා ගැනීම</h2>
+            <p>Project එක ආරම්භ කිරීමට පෙර, ඔබේ පරිගණකයේ පහත දේවල් ස්ථාපනය කර තිබිය යුතුය.</p>
+            <ol>
+                <li><strong>Node.js:</strong> <a href="https://nodejs.org/" target="_blank">Node.js නිල වෙබ් අඩවියෙන්</a> LTS version එක download කර install කරගන්න.</li>
+                <li><strong>npm/yarn:</strong> Node.js install කරන විට npm (Node Package Manager) ඉබේම install වේ.</li>
+                <li><strong>VS Code:</strong> <a href="https://code.visualstudio.com/" target="_blank">VS Code</a> යනු ජනප්‍රිය code editor එකකි. එය download කර install කරගන්න.</li>
+            </ol>
+            <p>මේවා install වී ඇත්දැයි බැලීමට ඔබේ terminal (Command Prompt හෝ PowerShell) එක open කර පහත command දෙක run කර බලන්න.</p>
+            <div class="code-block">node -v</div>
+            <div class="code-block">npm -v</div>
+            <p>Version numbers දෙකක් පෙන්වන්නේ නම්, ඔබගේ පරිසරය සූදානම්.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>5. Next.js Project එකක් ආරම්භ කිරීම</h2>
+            <p>දැන් අපි අපේ Notes App එක නිර්මාණය කරමු. ඔබට කැමති තැනක terminal එක open කර පහත command එක run කරන්න.</p>
+            <div class="code-block">npx create-next-app@latest notes-app</div>
+            <p>මෙම command එක run කළ විට, ඔබෙන් ප්‍රශ්න කිහිපයක් අසනු ඇත. පහත පරිදි පිළිතුරු ලබා දෙන්න:</p>
+            <ul>
+                <li>Would you like to use TypeScript? <strong>Yes</strong></li>
+                <li>Would you like to use ESLint? <strong>Yes</strong></li>
+                <li>Would you like to use Tailwind CSS? <strong>No</strong> (අපි пізніше Bootstrap එකතු කරමු)</li>
+                <li>Would you like to use `src/` directory? <strong>No</strong></li>
+                <li>Would you like to use App Router? <strong>Yes</strong></li>
+                <li>Would you like to customize the default import alias? <strong>No</strong></li>
+            </ul>
+            <p>සෑම දෙයක්ම සම්පූර්ණ වූ පසු, <code>notes-app</code> නමින් folder එකක් සෑදී, Next.js project එක නිර්මාණය වනු ඇත.</p>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="index.html" class="btn btn-secondary">🏠 මුල් පිටුවට</a>
+            <a href="module2.html" class="btn btn-primary">Module 2 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

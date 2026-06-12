@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාලිත තත්ත්ව යටතේ බෝග වගාව (Controlled Environment Agriculture)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', sans-serif;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.imgur.com/z4zX2Y5.jpeg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+        .section-title {
+            color: #1e8449;
+            border-bottom: 3px solid #1e8449;
+            padding-bottom: 10px;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-header-custom {
+            background-color: #27ae60;
+            color: white;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #ffffff;
+            background-color: #2e8b57;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="intro">
+        <div class="container">
+            <h1 class="display-4">පාලිත තත්ත්ව යටතේ බෝග වගාව</h1>
+            <p class="lead">බෝගවල ප්‍රශස්ත වර්ධනයට, අස්වැන්න හා ගුණාත්මක බව දියුණු කිරීමට උචිත වන අයුරින් ස්වාභාවික පරිසරය නවීකරණය කිරීම පාලිත තත්ත්ව යටතේ බෝග වගාව හෙවත් ආරක්ෂිත බෝග වගාව ලෙස හැඳින්වේ.</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section>
+            <h2 class="section-title">පාලිත වගාවේ වැදගත්කම</h2>
+            <ul>
+                <li>බෝගයට අවශ්‍ය පරිසර සාධක ප්‍රශස්තව ලබාදෙන බැවින් වැඩි අස්වැන්නක් ලබා ගත හැකි වේ.</li>
+                <li>පළිබෝධ හානි අවම වන බැවින් අස්වනුවල ගුණාත්මක බව වැඩි වේ.</li>
+                <li>කාලගුණික සාධක බෝගයට නොගැලපෙන අවස්ථාවල දී වුව ද බෝග වගා කළ හැකි වේ.</li>
+                <li>අවාරයේ අස්වනු ලබාගත හැකි වේ.</li>
+                <li>පටක රෝපණයෙන් ලබා ගන්නා පැළ බාහිර පරිසරයට අනුවර්තනය කර ගැනීමට උපකාරී වේ.</li>
+                <li>විවෘත පරිසරයේ වගා කිරීමට අපහසු, ඉහළ වටිනාකමකින් යුත් බෝග වගා කළ හැකි වේ.</li>
+            </ul>
+        </section>
+
+        <section id="structures">
+            <h2 class="section-title">ආරක්ෂිත වගා ව්‍යූහ (Protective Structures)</h2>
+            <p>පරිසර තත්ත්ව පාලනය සඳහා යොදා ගන්නා ව්‍යුහ ආරක්ෂිත වගා ව්‍යූහ ලෙස හැඳින්වේ. මේවා තාවකාලික හා ස්ථිර ලෙස ප්‍රධාන ආකාර දෙකකි.</p>
+            
+            <div class="accordion" id="structuresAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTemporary">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTemporary" aria-expanded="false" aria-controls="collapseTemporary">
+                            <strong>2.1.1 තාවකාලික ආරක්ෂිත වගා ව්‍යුහ (Temporary Structures)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTemporary" class="accordion-collapse collapse" aria-labelledby="headingTemporary" data-bs-parent="#structuresAccordion">
+                        <div class="accordion-body">
+                            <p>කෙටි කාල සීමාවක් තුළ අහිතකර පරිසර තත්ත්ව වලින් බෝග ආරක්ෂා කිරීමට යොදා ගැනේ. උදාහරණ ලෙස තනි පැළ ආවරණ, පේළි ආවරණ, පාත්ති ආවරණ සහ සූර්ය ප්‍රචාරක දැක්විය හැකිය. සූර්ය ප්‍රචාරක මගින් ඉහළ උෂ්ණත්වයක් හා ආර්ද්‍රතාවක් පවත්වා ගනිමින් බීජ ප්‍රරෝහණය සහ දඬු කැබලි මුල් ඇදීම වේගවත් කරයි.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingPermanent">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePermanent" aria-expanded="false" aria-controls="collapsePermanent">
+                            <strong>2.1.2 ස්ථිර වගා ව්‍යූහ (Permanent Structures)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapsePermanent" class="accordion-collapse collapse" aria-labelledby="headingPermanent" data-bs-parent="#structuresAccordion">
+                        <div class="accordion-body">
+                            <p>බෝගයක මුළු ජීවිත කාලය පුරාම හෝ නිශ්චිත කාලයක් සඳහා ප්‍රශස්ත පරිසරයක් ලබා දීමට මේවා භාවිත කෙරේ.</p>
+                            <ul>
+                                <li><strong>පොලිතීන් ගෘහ / උමං (Polytunnels):</strong> ශ්‍රී ලංකාවේ වඩාත් ප්‍රචලිත ක්‍රමයයි. UV ප්‍රතිරෝධී පොලිතීන් යොදා ගනී. උෂ්ණත්වය පාලනයට පිටවුම් පංකා සවි කිරීම, මීදුම ලෙස ජලය ඉසීම වැනි උපක්‍රම යොදා ගැනේ.
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <strong>වාසි:</strong>
+                                            <ul>
+                                                <li>ගුණාත්මක හා ඉහළ අස්වැන්නක් ලැබේ.</li>
+                                                <li>රෝග හා කෘමි හානි අවම වේ.</li>
+                                                <li>අවාරයේ අස්වනු ගත හැකිය.</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>අවාසි:</strong>
+                                            <ul>
+                                                <li>ඉහළ මූලික වියදම.</li>
+                                                <li>තාක්ෂණික දැනුම අවශ්‍ය වීම.</li>
+                                                <li>ගෘහය තුළ උෂ්ණත්වය ඉහළ යාම.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li><strong>දැල් ගෘහ (Net Houses):</strong> බෝගවලට සෙවණ සැපයීමට සහ කෘමි හානි වැළැක්වීමට යොදා ගනී.</li>
+                                <li><strong>ලී පටි ගෘහ (Lath Houses):</strong> සෙවණ ප්‍රිය කරන ඇන්තූරියම්, ඕකිඩ් වැනි විසිතුරු ශාක සඳහා සුදුසුය.</li>
+                                <li><strong>වීදුරු ගෘහ (Glass Houses):</strong> සෞම්‍ය කලාපීය රටවලට සුදුසු අතර, පරිසරයට වඩා වැඩි උෂ්ණත්වයක් ලබා දීමට භාවිත කෙරේ.</li>
+                                <li><strong>හරිතාගාර (Greenhouses):</strong> උෂ්ණත්වය, ආර්ද්‍රතාව, ආලෝකය වැනි සියලු පාරිසරික තත්ත්ව ස්වයංක්‍රීයව පාලනය කරන අධිතාක්ෂණික ව්‍යුහ වේ.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="soilless-culture">
+            <h2 class="section-title">2.2 නිර්පාංශු වගාව (Soilless Culture)</h2>
+            <p>පස් වෙනුවට වෙනත් රෝපණ මාධ්‍යයක් යොදා ගනිමින් බෝග වගා කිරීම නිර්පාංශු වගාවයි.</p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header card-header-custom"><strong>රෝපණ මාධ්‍ය (Planting Media)</strong></div>
+                        <div class="card-body">
+                            <p>පැළ රඳවා තබා ගැනීමට පස් වෙනුවට යොදාගන්නා ජීවානුහරණය කළ මාධ්‍යයකි.</p>
+                            <strong>තිබිය යුතු ලක්ෂණ:</strong>
+                            <ul>
+                                <li>මනා වාතනය </li>
+                                <li>මනා ජල වහනය </li>
+                                <li>ජලය රඳවා ගැනීමේ හැකියාව </li>
+                                <li>පළිබෝධ වලින් තොර වීම </li>
+                            </ul>
+                            <strong>නිදසුන්:</strong> කොහුබත්, දහයියා අඟුරු, වැලි, පර්ලයිට්, රොක් වූල්.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header card-header-custom"><strong>පෝෂණ මාධ්‍ය (Nutrient Media)</strong></div>
+                        <div class="card-body">
+                            <p>ශාකයට අවශ්‍ය සියලුම මහා හා ක්ෂුද්‍ර පෝෂක අඩංගු ජලීය ද්‍රාවණයකි. ශ්‍රී ලංකාවේ බහුලව භාවිත වන්නේ <strong>ඇල්බට් මිශ්‍රණයයි</strong>.</p>
+                             <strong>සකසා ගැනීම:</strong> ඇල්බට් මිශ්‍රණය කිලෝග්‍රෑම් 2ක් ජලය ලීටර් 25ක දියකර මූලික ද්‍රාවණය සාදාගනී. බෝගයට සපයන සෑම ජලය ලීටර 1කටම, මෙම මූලික ද්‍රාවණයෙන් මිලිලීටර් 40ක් එක් කරයි.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h4 class="mt-5">නිර්පාංශු වගා ක්‍රම (Soilless Culture Methods)</h4>
+            <p>ප්‍රධාන ක්‍රම කිහිපයකි:</p>
+            <ul>
+                <li><strong>ද්‍රව මාධ්‍ය තුළ වගාව (Liquid Media Culture):</strong> පැළවල මුල් පෝෂණ ද්‍රාවණයක ගිල්වා පවත්වා ගැනීමයි. <strong>මුල් ගිල්වූ වගාව (Root Dipping Culture)</strong> దీనిக்கு ප්‍රචලිත ක්‍රමයකි. මේ සඳහා ස්ටයිරෆෝම් බඳුන් බහුලව යොදා ගැනේ.</li>
+                <li><strong>ඝන මාධ්‍ය තුළ වගාව (Solid Media Culture):</strong> පැළ ඝන රෝපණ මාධ්‍යයක සිටුවා, පෝෂක ද්‍රාවණය බාහිරින් සපයනු ලැබේ. <strong>සිරස් මලු වගාව (Vertical Bag Cultivation)</strong> దీనిக்கு උදාහරණයකි. මෙහිදී කොහු කෙඳි වැනි මාධ්‍ය පිරවූ පොලිතීන් මලුවල පැළ සිටුවා පෝෂක ද්‍රාවණය ඉහළින් සපයනු ලැබේ.</li>
+            </ul>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5>වාසි (Advantages)</h5>
+                    <ul>
+                        <li>කුඩා ඉඩක් ප්‍රමාණවත් වීම.</li>
+                        <li>බිම් සැකසීම, වල් පැළ පාලනය අවශ්‍ය නොවීම.</li>
+                        <li>පාංශු ජීවීන් නිසා රෝග බෝ නොවීම.</li>
+                        <li>ගුණාත්මක අස්වනු ලැබීම.</li>
+                        <li>අවාරයේ අස්වනු ලබාගත හැකි වීම.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>අවාසි (Disadvantages)</h5>
+                    <ul>
+                        <li>මූලික වියදම අධික වීම.</li>
+                        <li>ඉහළ තාක්ෂණික දැනුමක් අවශ්‍ය වීම.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center mt-auto">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Controlled Agriculture Guide. Information based on the provided educational material.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

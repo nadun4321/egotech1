@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programming Language Hub</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Devicon for language icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <style>
+    /* Custom styles for a clean Bootstrap layout */
+    body {
+      background-color: #f8f9fa;
+    }
+    .custom-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #dee2e6;
+    }
+    .custom-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+          <li class="nav-item"><a href="https://www.egotechworld.com/login.php" class="btn btn-primary ms-lg-2">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <header class="text-center py-5">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Programming Language Hub</h1>
+      <h2 class="h3 mt-3 text-muted">සියලුම ක්‍රමලේඛන භාෂා</h2>
+      <p class="lead text-muted mt-3 mx-auto" style="max-width: 800px;">ඔබේ ඉගෙනීමේ ගමනට සහය වීමට නිර්මාණය කර ඇති අපගේ පුළුල් සම්පත් එකතුව ගවේෂණය කරන්න. (Explore our comprehensive collection of resources designed to support your learning journey.)</p>
+      <div class="mt-4 mx-auto" style="max-width: 700px;">
+        <input type="text" id="searchInput" onkeyup="filterLanguages()" placeholder="භාෂාවක් සොයන්න... (Search for a language...)" class="form-control form-control-lg">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Language Grid -->
+  <main class="container my-5">
+    <div id="languageGrid" class="row g-4">
+      <!-- Programming languages will be dynamically inserted here by the script -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white text-center py-4 mt-auto border-top">
+    <p class="mb-0 text-muted">© 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි (All Rights Reserved)</p>
+  </footer>
+
+  <script>
+    const languages = [
+      { name: 'JavaScript', icon: 'javascript-plain', sinhalaName: 'ජාවාස්ක්‍රිප්ට්' },
+      { name: 'Python', icon: 'python-plain', sinhalaName: 'පයිතන්' },
+      { name: 'Java', icon: 'java-plain', sinhalaName: 'ජාවා' },
+      { name: 'TypeScript', icon: 'typescript-plain', sinhalaName: 'ටයිප්ස්ක්‍රිප්ට්' },
+      { name: 'C#', icon: 'csharp-plain', sinhalaName: 'සී ශාප්' },
+      { name: 'C++', icon: 'cplusplus-plain', sinhalaName: 'සී ප්ලස් ප්ලස්' },
+      { name: 'PHP', icon: 'php-plain', sinhalaName: 'පීඑච්පී' },
+      { name: 'C', icon: 'c-plain', sinhalaName: 'සී' },
+      { name: 'Ruby', icon: 'ruby-plain', sinhalaName: 'රූබි' },
+      { name: 'Go', icon: 'go-original-wordmark', sinhalaName: 'ගෝ' },
+      { name: 'Swift', icon: 'swift-plain', sinhalaName: 'ස්විෆ්ට්' },
+      { name: 'Kotlin', icon: 'kotlin-plain', sinhalaName: 'කොට්ලින්' },
+      { name: 'Rust', icon: 'rust-plain', sinhalaName: 'රස්ට්' },
+      { name: 'SQL', icon: 'mysql-plain-wordmark', sinhalaName: 'එස්කියුඑල්' },
+      { name: 'HTML5', icon: 'html5-plain', sinhalaName: 'එච්ටීඑම්එල්' },
+      { name: 'CSS3', icon: 'css3-plain', sinhalaName: 'සීඑස්එස්' },
+      { name: 'Sass', icon: 'sass-original', sinhalaName: 'සෑස්' },
+      { name: 'Dart', icon: 'dart-plain', sinhalaName: 'ඩාර්ට්' },
+      { name: 'R', icon: 'r-original', sinhalaName: 'ආර්' },
+      { name: 'Scala', icon: 'scala-plain', sinhalaName: 'ස්කාලා' },
+      { name: 'Perl', icon: 'perl-plain', sinhalaName: 'පර්ල්' },
+      { name: 'Haskell', icon: 'haskell-plain', sinhalaName: 'හැස්කල්' },
+      { name: 'Lua', icon: 'lua-plain', sinhalaName: 'ලුවා' },
+      { name: 'Elixir', icon: 'elixir-plain', sinhalaName: 'එලික්සර්' },
+      { name: 'Clojure', icon: 'clojure-line', sinhalaName: 'ක්ලෝජර්' },
+      { name: 'Groovy', icon: 'groovy-plain', sinhalaName: 'ග්රූවි' },
+      { name: 'Objective-C', icon: 'objectivec-plain', sinhalaName: 'ඔබ්ජෙක්ටිව්-සී' },
+      { name: 'Shell', icon: 'bash-plain', sinhalaName: 'ෂෙල්' },
+      { name: 'PowerShell', icon: 'powershell-plain', sinhalaName: 'පවර්ෂෙල්' },
+      { name: 'F#', icon: 'fsharp-plain', sinhalaName: 'එෆ් ශාප්' },
+      { name: 'Assembly', icon: 'wasm-plain', sinhalaName: 'ඇසෙම්බ්ලි' },
+      { name: 'MATLAB', icon: 'matlab-plain', sinhalaName: 'මැට්ලැබ්' },
+      { name: 'Arduino', icon: 'arduino-plain', sinhalaName: 'ආර්ඩුයිනෝ' },
+      { name: 'Docker', icon: 'docker-plain', sinhalaName: 'ඩොකර්' },
+      { name: 'Kubernetes', icon: 'kubernetes-plain', sinhalaName: 'කියුබර්නෙටීස්' },
+      { name: 'React', icon: 'react-original', sinhalaName: 'රියැක්ට්' },
+      { name: 'Angular', icon: 'angularjs-plain', sinhalaName: 'ඇන්ගියුලර්' },
+      { name: 'Vue.js', icon: 'vuejs-plain', sinhalaName: 'වු ජේඑස්' },
+      { name: 'Node.js', icon: 'nodejs-plain', sinhalaName: 'නෝඩ් ජේඑස්' },
+      { name: 'Django', icon: 'django-plain', sinhalaName: 'ජැන්ගෝ' },
+      { name: 'Flask', icon: 'flask-original', sinhalaName: 'ෆ්ලාස්ක්' },
+      { name: 'Spring', icon: 'spring-plain', sinhalaName: 'ස්ප්‍රින්ග්' },
+      { name: '.NET', icon: 'dot-net-plain', sinhalaName: 'ඩොට් නෙට්' },
+      { name: 'TensorFlow', icon: 'tensorflow-original', sinhalaName: 'ටෙන්සර්ෆ්ලෝ' },
+      { name: 'PyTorch', icon: 'pytorch-plain', sinhalaName: 'පයිටෝර්ච්' },
+    ];
+
+    const languageGrid = document.getElementById('languageGrid');
+
+    function generateGrid() {
+      languageGrid.innerHTML = languages.map(lang => {
+        // Create a URL-friendly folder name from the language name
+        let folderName = lang.name
+          .toLowerCase()
+          .replace(/\+/g, 'plus') // Handles C++
+          .replace(/#/g, 'sharp') // Handles C# and F#
+          .replace(/\./g, '');   // Handles .NET, Node.js, etc.
+        
+        // Specific case for .NET to make the folder name more intuitive
+        if (lang.name === '.NET') {
+            folderName = 'dotnet';
+        }
+
+        return `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 language-card" data-lang-name="${lang.name.toLowerCase()}" data-lang-name-si="${lang.sinhalaName}">
+            <a href="${folderName}/" class="card-link">
+                <div class="card h-100 shadow-sm custom-card">
+                    <div class="card-body text-center d-flex flex-column justify-content-center p-3">
+                        <i class="devicon-${lang.icon} colored display-4 mb-2"></i>
+                        <h5 class="card-title mb-1 fs-6">${lang.name}</h5>
+                        <p class="card-text small text-muted">${lang.sinhalaName}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+      `}).join('');
+    }
+
+    function filterLanguages() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const cards = document.getElementsByClassName('language-card');
+
+      for (let i = 0; i < cards.length; i++) {
+        const langName = cards[i].getAttribute('data-lang-name');
+        const langNameSi = cards[i].getAttribute('data-lang-name-si');
+        if (langName.includes(filter) || (langNameSi && langNameSi.includes(input.value))) {
+          cards[i].style.display = "";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', generateGrid);
+  </script>
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

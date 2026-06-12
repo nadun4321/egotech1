@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 - Product Management (CRUD)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+
+        /* CHANGE: Removed all custom code and command-block styles. Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #e2e3e5;
+            border-left: 5px solid #343a40;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 5: Product Management (CRUD)</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>1. Create Product Model & Controller</h4></div>
+        <div class="card-body">
+            <p>CRUD operations සඳහා අවශ්‍ය Model, Controller, සහ Routes සකස් කරගනිමු.</p>
+            <p>පළමුව, Product <strong>Model</strong> එක සාදමු.</p>
+            <pre><code class="language-bash">php artisan make:model Product</code></pre>
+            
+            <p>දෙවනුව, Product සඳහා වන <strong>Resource Controller</strong> එකක් සාදමු.</p>
+            <pre><code class="language-bash">php artisan make:controller ProductController --resource</code></pre>
+            
+            <p>අවසාන වශයෙන්, <code>routes/web.php</code> file එකේ routes define කිරීමට <code>Route::resource</code> භාවිතා කරමු.</p>
+            <p><strong>File:</strong> <code>routes/web.php</code></p>
+            <pre><code class="language-php">
+use App\Http\Controllers\ProductController;
+// ... other use statements
+
+// Add this line for product routes
+Route::resource('products', ProductController::class)->middleware(['auth', 'verified']);
+            </code></pre>
+            <p><code>middleware(['auth'])</code> යෙදීමෙන්, login වූ user කෙනෙකුට පමණක් මෙම product pages වලට access කිරීමට හැකි බව අපි තහවුරු කරමු.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>2. List All Products (Read) & Add Product Form (Create)</h4></div>
+        <div class="card-body">
+            <p>දැන් අපි සියලුම products පෙන්වන page එක සහ නව product එකක් එකතු කරන form එක සාදමු.</p>
+            <p><strong>Controller Logic:</strong> <code>app/Http/Controllers/ProductController.php</code></p>
+            <pre><code class="language-php">
+// Inside ProductController.php
+use App\Models\Product; // Import the Product model
+
+public function index()
+{
+    $products = Product::all(); // Get all products from the database
+    return view('products.index', compact('products'));
+}
+
+public function create()
+{
+    return view('products.create');
+}
+            </code></pre>
+            <hr>
+            <p><strong>List Products View:</strong> <code>resources/views/products/index.blade.php</code></p>
+            <pre><code class="language-php">
+@extends('layouts.app')
+
+@section('content')
+&lt;div class=&quot;container&quot;&gt;
+    &lt;h1&gt;Products&lt;/h1&gt;
+    &lt;a href=&quot;{{ route('products.create') }}&quot; class=&quot;btn btn-primary mb-3&quot;&gt;Add New Product&lt;/a&gt;
+
+    &lt;table class=&quot;table table-bordered&quot;&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;ID&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Price&lt;/th&gt;
+                &lt;th&gt;Quantity&lt;/th&gt;
+                &lt;th&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach ($products as $product)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $product-&gt;id }}&lt;/td&gt;
+                &lt;td&gt;{{ $product-&gt;name }}&lt;/td&gt;
+                &lt;td&gt;{{ $product-&gt;price }}&lt;/td&gt;
+                &lt;td&gt;{{ $product-&gt;quantity }}&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;!-- Action buttons will go here --&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+@endsection
+            </code></pre>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>3. Edit and Delete Product Options (Update & Delete)</h4></div>
+        <div class="card-body">
+            <p>දැන් අපි product එකක් save කිරීමට, update කිරීමට, සහ delete කිරීමට අවශ්‍ය logic සහ views සකස් කරමු.</p>
+            <p><strong>Controller Logic:</strong> <code>ProductController.php</code></p>
+            <pre><code class="language-php">
+// Inside ProductController.php
+use Illuminate\Http\Request; // Import Request class
+
+// ... index() and create() methods ...
+
+public function store(Request $request)
+{
+    $request->validate([
+        'name' => 'required',
+        'price' => 'required|numeric',
+        'quantity' => 'required|integer',
+    ]);
+
+    Product::create($request->all());
+    return redirect()->route('products.index');
+}
+
+// ... other methods ...
+
+public function update(Request $request, Product $product)
+{
+    $request->validate([
+        'name' => 'required',
+        'price' => 'required|numeric',
+        'quantity' => 'required|integer',
+    ]);
+
+    $product->update($request->all());
+    return redirect()->route('products.index');
+}
+
+public function destroy(Product $product)
+{
+    $product->delete();
+    return redirect()->route('products.index');
+}
+            </code></pre>
+            <p>
+                <strong>Mass Assignment:</strong> <code>Product::create()</code> වැඩ කිරීමට, <code>app/Models/Product.php</code> model එකේ <code>$fillable</code> property එක define කළ යුතුය.
+            </p>
+            <pre><code class="language-php">
+// Inside Product.php model
+protected $fillable = ['name', 'price', 'quantity'];
+            </code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>4. Sinhala Explanation of CRUD</h4></div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>CRUD යනු කුමක්ද?</h5>
+                <p>CRUD යනු දත්ත සමග වැඩ කරන ඕනෑම application එකක ඇති මූලිකම ක්‍රියාවලි හතර සඳහා යෙදෙන කෙටි නමකි.</p>
+                <ul>
+                    <li><strong>C - Create (නිර්මාණය කිරීම):</strong> පද්ධතියට අලුතින් දත්ත ඇතුලත් කිරීම.
+                        <br><em>උදා: දුරකථනයට අලුත් contact number එකක් save කිරීම.</em>
+                    </li>
+                    <li><strong>R - Read (කියවීම / බැලීම):</strong> පද්ධතියේ ඇති දත්ත බැලීම.
+                        <br><em>උදා: දුරකථනයේ ඇති සියලුම contact numbers list එක බැලීම.</em>
+                    </li>
+                    <li><strong>U - Update (යාවත්කාලීන කිරීම):</strong> පද්ධතියේ දැනටමත් ඇති දත්තයක් වෙනස් කිරීම.
+                        <br><em>උදා: පරණ contact number එකක් edit කර අලුත් number එකක් දැමීම.</em>
+                    </li>
+                    <li><strong>D - Delete (මැකීම):</strong> පද්ධතියේ ඇති දත්තයක් ඉවත් කිරීම.
+                        <br><em>උදා: දුරකථනයෙන් contact number එකක් delete කිරීම.</em>
+                    </li>
+                </ul>
+                <p>ඕනෑම data-driven application එකක හදවත වන්නේ මෙම CRUD ක්‍රියාවලියයි.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module4.html" class="btn btn-secondary">&larr; Previous: Module 4</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 6 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

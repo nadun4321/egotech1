@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free XML Sitemap Generator | EgoTECH</title>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Generate a free XML sitemap for your website with our easy-to-use online tool. Simply enter your URL, and we'll crawl your site to create a sitemap that helps improve your SEO. No registration required.">
+    <meta name="keywords" content="sitemap generator, xml sitemap, free sitemap generator, create sitemap, online sitemap tool, seo sitemap, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/sitemap.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/sitemap.html">
+    <meta property="og:title" content="Free XML Sitemap Generator | EgoTECH">
+    <meta property="og:description" content="Generate a free XML sitemap for your website with our easy-to-use online tool. Simply enter your URL, and we'll crawl your site to create a sitemap that helps improve your SEO.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/sitemap.html">
+    <meta property="twitter:title" content="Free XML Sitemap Generator | EgoTECH">
+    <meta property="twitter:description" content="Generate a free XML sitemap for your website with our easy-to-use online tool. Simply enter your URL, and we'll crawl your site to create a sitemap that helps improve your SEO.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-xxl-8">
+                <!-- Generator Card -->
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5 mb-5">
+                    <div class="card-body">
+                        <div class="text-center mb-5">
+                            <h1 class="display-5 fw-bold text-dark mb-2">Sitemap Generator</h1>
+                            <p class="text-muted">Enter your website's URL to crawl and generate a sitemap.xml file.</p>
+                        </div>
+
+                        <!-- URL Input Form -->
+                        <div id="form-container" class="mb-5">
+                            <div class="input-group input-group-lg">
+                                <input type="url" id="url-input" placeholder="https://example.com" class="form-control">
+                                <button id="generate-btn" class="btn btn-primary px-4" type="button">
+                                    Generate Sitemap
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Status and Loader -->
+                        <div id="status-container" class="text-center my-5 d-none">
+                            <div class="d-flex align-items-center justify-content-center gap-3">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <div>
+                                    <p id="status-text" class="mb-0 fs-5 fw-semibold text-muted">Crawling website...</p>
+                                    <p id="url-count" class="mb-0 text-muted">Found 0 URLs</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Error Message -->
+                        <div id="error-container" class="alert alert-danger d-none" role="alert">
+                            <p id="error-text" class="mb-0"></p>
+                        </div>
+
+                        <!-- Results Container -->
+                        <div id="result-container" class="d-none">
+                            <h2 class="fs-2 fw-semibold text-dark mb-3">Generated Sitemap.xml</h2>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <button id="copy-btn" class="btn btn-outline-secondary">
+                                    <i class="bi bi-clipboard"></i> Copy XML
+                                </button>
+                                <button id="download-btn" class="btn btn-success">
+                                    <i class="bi bi-download"></i> Download sitemap.xml
+                                </button>
+                            </div>
+                            <div class="bg-light-subtle rounded p-3 border" style="height: 24rem; overflow-y: auto;">
+                                <pre><code id="sitemap-output" class="text-dark small"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informational Content Card -->
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5">
+                    <div class="card-body text-muted">
+                        <h2 class="text-dark fw-bold mb-3">What is an XML Sitemap?</h2>
+                        <p>An XML sitemap is a file that lists all the important pages of your website. It acts like a roadmap, telling search engines like Google and Bing about the structure of your content and how to find it. Submitting a sitemap helps search engine crawlers to more intelligently discover and index all of your pages, especially those that might be missed during a standard crawl.</p>
+                        <p class="mb-5">A well-structured sitemap is a fundamental part of technical SEO, improving your site's visibility and indexing speed.</p>
+
+                        <h2 class="text-dark fw-bold mb-3">How to Use This Sitemap Generator</h2>
+                        <ol class="list-group list-group-numbered mb-5">
+                            <li class="list-group-item"><strong>Enter URL:</strong> Type or paste the full homepage URL of your website (e.g., https://example.com) into the input field above.</li>
+                            <li class="list-group-item"><strong>Start Crawling:</strong> Click the "Generate Sitemap" button. Our tool will begin to navigate through all the internal links on your site.</li>
+                            <li class="list-group-item"><strong>Review & Download:</strong> Once the crawl is complete, the generated XML sitemap will be displayed. You can copy it to your clipboard or download the `sitemap.xml` file directly.</li>
+                             <li class="list-group-item"><strong>Submit to Search Engines:</strong> Upload the `sitemap.xml` file to your website's root directory and submit its location to Google Search Console and Bing Webmaster Tools.</li>
+                        </ol>
+
+                        <h2 class="text-dark fw-bold mb-4">Frequently Asked Questions (FAQ)</h2>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        Is this sitemap generator free to use?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes, this tool is completely free. There are no hidden charges or limits on how many times you can use it.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        How many URLs can I include in the sitemap?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        While there is no hard-coded limit in the tool, crawling extremely large websites (tens of thousands of pages) might be slow or hit browser memory limits. For most small to medium-sized websites, it will work perfectly.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Do I need to install any software?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        No, this is a fully web-based tool. All the crawling and generation happens directly in your browser. There is nothing to download or install.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <footer class="text-center mt-4 text-muted small">
+                    <p>Powered by EgoTECH. For informational and educational purposes.</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // DOM Elements
+        const urlInput = document.getElementById('url-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const statusContainer = document.getElementById('status-container');
+        const statusText = document.getElementById('status-text');
+        const urlCount = document.getElementById('url-count');
+        const errorContainer = document.getElementById('error-container');
+        const errorText = document.getElementById('error-text');
+        const resultContainer = document.getElementById('result-container');
+        const sitemapOutput = document.getElementById('sitemap-output');
+        const copyBtn = document.getElementById('copy-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        
+        let sitemapContent = '';
+        const originalCopyBtnHTML = copyBtn.innerHTML;
+
+
+        // Event Listeners
+        generateBtn.addEventListener('click', handleGenerateSitemap);
+        copyBtn.addEventListener('click', copyToClipboard);
+        downloadBtn.addEventListener('click', downloadSitemap);
+
+        // Main function to handle sitemap generation
+        async function handleGenerateSitemap() {
+            const initialUrl = urlInput.value.trim();
+
+            // --- UI Reset and Validation ---
+            resultContainer.classList.add('d-none');
+            errorContainer.classList.add('d-none');
+            sitemapContent = '';
+
+            if (!isValidUrl(initialUrl)) {
+                showError('Please enter a valid URL (e.g., https://example.com)');
+                return;
+            }
+            
+            generateBtn.disabled = true;
+            generateBtn.classList.add('disabled');
+            statusText.textContent = 'Initializing crawler...';
+            urlCount.textContent = 'Found 0 URLs';
+            statusContainer.classList.remove('d-none');
+
+            const crawledUrls = new Set();
+            const urlsToCrawl = [initialUrl];
+            crawledUrls.add(initialUrl);
+            
+            const baseUrl = new URL(initialUrl);
+
+            // --- Crawling Logic ---
+            try {
+                // Using a while loop to process URLs from the queue
+                let currentIndex = 0;
+                while (currentIndex < urlsToCrawl.length) {
+                    const currentUrl = urlsToCrawl[currentIndex];
+                    currentIndex++;
+
+                    statusText.textContent = `Crawling: ${currentUrl}`;
+                    urlCount.textContent = `Found ${crawledUrls.size} URLs`;
+
+                    try {
+                        // Using a CORS proxy to fetch content from other domains
+                        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(currentUrl)}`;
+                        const response = await fetch(proxyUrl);
+                        if (!response.ok) {
+                            console.warn(`Failed to fetch ${currentUrl}: ${response.statusText}`);
+                            continue; // Skip to next URL in queue
+                        }
+                        const html = await response.text();
+                        
+                        // Parse HTML and find links
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const links = doc.querySelectorAll('a');
+
+                        links.forEach(link => {
+                            const href = link.getAttribute('href');
+                            if (!href) return;
+
+                            let absoluteUrl = getAbsoluteUrl(href, baseUrl.origin);
+                            
+                            // Remove URL fragments
+                            if (absoluteUrl) {
+                                absoluteUrl = absoluteUrl.split('#')[0];
+                            }
+
+                            // Check if the URL is internal and not already crawled
+                            if (absoluteUrl && absoluteUrl.startsWith(baseUrl.origin) && !crawledUrls.has(absoluteUrl)) {
+                                crawledUrls.add(absoluteUrl);
+                                urlsToCrawl.push(absoluteUrl);
+                            }
+                        });
+                    } catch (fetchError) {
+                        console.warn(`Error crawling ${currentUrl}:`, fetchError);
+                        // Continue crawling other pages even if one fails
+                    }
+                     // Small delay to be polite to servers and update UI
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+
+                generateXml(crawledUrls);
+
+            } catch (crawlError) {
+                console.error('An unexpected error occurred during crawling:', crawlError);
+                showError('An unexpected error occurred. Please check the console for details.');
+            } finally {
+                statusContainer.classList.add('d-none');
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('disabled');
+            }
+        }
+        
+        // --- XML Generation and Display ---
+        function generateXml(urls) {
+             const today = new Date().toISOString().split('T')[0];
+             let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+             xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+
+             urls.forEach(url => {
+                 xml += `  <url>\n`;
+                 xml += `    <loc>${escapeXml(url)}</loc>\n`;
+                 xml += `    <lastmod>${today}</lastmod>\n`;
+                 xml += `    <changefreq>daily</changefreq>\n`;
+                 xml += `    <priority>0.8</priority>\n`;
+                 xml += `  </url>\n`;
+             });
+
+             xml += `</urlset>`;
+             
+             sitemapContent = xml;
+             sitemapOutput.textContent = xml;
+             resultContainer.classList.remove('d-none');
+        }
+
+        // --- Utility Functions ---
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === "http:" || url.protocol === "https:";
+            } catch (_) {
+                return false;
+            }
+        }
+        
+        function getAbsoluteUrl(href, base) {
+            try {
+                // Use URL constructor for robust URL resolution
+                return new URL(href, base).href;
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        function escapeXml(unsafe) {
+            return unsafe.replace(/[<>&'"]/g, function (c) {
+                switch (c) {
+                    case '<': return '&lt;';
+                    case '>': return '&gt;';
+                    case '&': return '&amp;';
+                    case '\'': return '&apos;';
+                    case '"': return '&quot;';
+                }
+            });
+        }
+        
+        function showError(message) {
+            errorText.textContent = message;
+            errorContainer.classList.remove('d-none');
+        }
+
+        // --- Result Actions ---
+        function copyToClipboard() {
+            if (!sitemapContent) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = sitemapContent;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalCopyBtnHTML;
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                alert('Failed to copy. Please copy manually.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function downloadSitemap() {
+            if (!sitemapContent) return;
+            const blob = new Blob([sitemapContent], { type: 'application/xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sitemap.xml';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
+

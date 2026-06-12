@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Authentication & Security</title>
+    <meta name="description" content="Learn to implement user authentication and security in Node.js. This Sinhala guide covers password hashing with bcrypt, JWT, and protected routes.">
+    <meta name="keywords" content="node.js, authentication, security, bcrypt, jwt, json web token, protected routes, sinhala">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            color: #c7254e;
+        }
+        .alert-warning {
+            border-left: 5px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 7: Authentication & Security 🔐</h2>
+        <hr>
+
+        <h3>1. Authentication යනු කුමක්ද? එය වැදගත් ඇයි?</h3>
+        <p><strong>Authentication</strong> (සත්‍යාපනය) යනු පරිශීලකයෙකු තමන් කියන පුද්ගලයාම බවට තහවුරු කර ගැනීමේ ක්‍රියාවලියයි. සරලවම කිවහොත්, "ඔබ කවුද?" යන ප්‍රශ්නයට පිළිතුරු සෙවීමයි. Web applications වලදී මෙය සාමාන්‍යයෙන් සිදු වන්නේ username (or email) සහ password එකක් ලබා දීමෙනි.</p>
+        <p>මෙය ඉතා වැදගත් වන්නේ, application එකේ ඇති සංවේදී දත්ත සහ ක්‍රියාකාරීත්වයන්, නිසි අවසරය ඇති පුද්ගලයින්ට පමණක් ප්‍රවේශ වීමට ඉඩ දීම සඳහාය. උදාහරණයක් ලෙස, ඔබේ Facebook ගිණුමේ ඡායාරූප වෙනස් කිරීමට ඔබට පමණක් හැකි විය යුතුය. ඒ සඳහා ඔබව හඳුනාගැනීමට authentication අවශ්‍ය වේ.</p>
+
+        <hr>
+        
+        <h3>2. User Registration සහ Passwords Hashing කිරීම</h3>
+        <p>පරිශීලකයෙකු ලියාපදිංචි කිරීමේදී, ඔවුන්ගේ password එක ඒ ආකාරයෙන්ම (plain text) database එකේ ගබඩා කිරීම ඉතාම භයානක සහ නොකළ යුතු දෙයකි. Database එකකට යම් හෙයකින් අනවසරයෙන් කවුරුන් හෝ ඇතුළු වුවහොත්, සියලුම පරිශීලකයින්ගේ passwords ඔවුන් අතට පත් වේ.</p>
+        
+        <div class="alert alert-warning">
+            <h4>🚨 Security Best Practice: Never store plain text passwords!</h4>
+            <p>ඒ වෙනුවට, අපි password එක **hash** කර, එම hash අගය database එකේ ගබඩා කළ යුතුය. Hashing යනු දත්ත (password) එකක්, ආපසු හැරවිය නොහැකි (irreversible) අකුරු සහ ඉලක්කම් සමූහයක් බවට පත් කරන ගණිතමය ක්‍රියාවලියකි.</p>
+        </div>
+        
+        <p>මේ සඳහා අපි <strong>bcrypt</strong> නමැති ඉතා ජනප්‍රිය සහ සුරක්ෂිත library එක භාවිතා කරමු.</p>
+
+        <h4>Project Setup</h4>
+        <ol>
+            <li>පළමුව `bcryptjs` package එක install කරගන්න:</li>
+            <pre><code>npm install bcryptjs</code></pre>
+            <li>අපි මේ සඳහා MongoDB සහ Mongoose භාවිතා කරන නිසා, user කෙනෙක් සඳහා model එකක් නිර්මාණය කරගනිමු.</li>
+        </ol>
+        
+        <p><strong>`models/User.js` file එක:</strong></p>
+        <pre><code>
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    email: {
+        type: String,
+        required: true,
+        unique: true, // එකම email එකෙන් accounts දෙකක් සෑදීම වැළැක්වීම
+        lowercase: true
+    },
+    password: {
+        type: String,
+        required: true
+    }
+});
+
+module.exports = mongoose.model('User', userSchema);
+        </code></pre>
+
+        <p><strong>Registration Route එක (`routes/auth.js`):</strong></p>
+        <pre><code>
+const express = require('express');
+const router = express.Router();
+const bcrypt = require('bcryptjs');
+const User = require('../models/User'); // User model එක import කිරීම
+
+// POST /api/auth/register
+router.post('/register', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // 1. පරිශීලකයා දැනටමත් ලියාපදිංචි වී ඇත්දැයි පරීක්ෂා කිරීම
+        let user = await User.findOne({ email });
+        if (user) {
+            return res.status(400).json({ msg: 'User already exists' });
+        }
+
+        // 2. නව පරිශීලකයෙක් නිර්මාණය කිරීම
+        user = new User({
+            email,
+            password
+        });
+
+        // 3. Password එක hash කිරීම
+        const salt = await bcrypt.genSalt(10); // Salt යනු hash එක වඩාත් සුරක්ෂිත කරන random text එකකි.
+        user.password = await bcrypt.hash(password, salt);
+
+        // 4. පරිශීලකයා database එකේ save කිරීම
+        await user.save();
+        
+        res.status(201).send('User registered successfully');
+
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+module.exports = router;
+        </code></pre>
+
+        <hr>
+
+        <h3>3. User Login සහ Password Verification</h3>
+        <p>පරිශීලකයෙකු ලොග් වීමේදී, ඔවුන් ලබා දෙන plain text password එක, database එකේ ඇති hash කළ password එක සමඟ සැසඳිය යුතුය. `bcrypt.compare()` function එක මගින් මෙම කාර්යය අපට පහසුවෙන් කරගත හැක.</p>
+
+        <p><strong>Login Route එක (`routes/auth.js`):</strong></p>
+        <pre><code>
+// POST /api/auth/login
+router.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // 1. Email එකට අදාළ පරිශීලකයා සිටීදැයි පරීක්ෂා කිරීම
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(400).json({ msg: 'Invalid Credentials' });
+        }
+
+        // 2. ලබාදුන් password එක, database එකේ ඇති hash එක සමඟ සැසඳීම
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(400).json({ msg: 'Invalid Credentials' });
+        }
+
+        // --- Password is correct, now create a JWT ---
+        res.json({ msg: 'Logged in successfully' });
+
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+        </code></pre>
+
+        <hr>
+
+        <h3>4. JWT (JSON Web Token) Authentication</h3>
+        <p>පරිශීලකයෙකු සාර්ථකව ලොග් වූ පසු, ඔවුන්ව "logged in" ලෙස හඳුනාගන්නේ කෙසේද? පැරණි ක්‍රමය වූයේ server-side sessions භාවිතා කිරීමයි. නමුත් නවීන APIs සඳහා වඩාත් සුදුසු, stateless ක්‍රමය වන්නේ **JWT** භාවිතා කිරීමයි.</p>
+        
+        <p><strong>JWT</strong> යනු පාර්ශව දෙකක් (server සහ client) අතර JSON object එකක් ලෙස තොරතුරු ආරක්ෂිතව හුවමාරු කර ගැනීමට ඇති සම්මතයකි. පරිශීලකයෙකු ලොග් වූ විට, server එක JWT එකක් නිර්මාණය කර client එකට යවයි. Client එක, ඉන්පසු server එකට යවන සෑම request එකකම header එකේ මෙම token එක අමුණා යවයි. Server එක එම token එක verify කර, පරිශීලකයා හඳුනා ගනී.</p>
+        
+        
+        <h4>JWT Install කර Login Route එක Update කිරීම</h4>
+        <ol>
+            <li>`jsonwebtoken` package එක install කරගන්න:</li>
+            <pre><code>npm install jsonwebtoken</code></pre>
+            <li>JWT එක sign කිරීමට රහස් යතුරක් (secret key) අවශ්‍ය වේ. මෙය `config` file එකක තබා ගැනීම වඩාත් සුදුසුය.</li>
+            <pre><code>npm install config</code></pre>
+            <li>Login route එකේදී සාර්ථකව ලොග් වූ පසු JWT එකක් generate කර client එකට යවන්න.</li>
+        </ol>
+
+        <p><strong>Login Route එක (JWT සමඟ):</strong></p>
+        <pre><code>
+const jwt = require('jsonwebtoken');
+
+// ... (previous login route code)
+router.post('/login', async (req, res) => {
+    // ... (email and password checks)
+    
+    // Password is correct, now create JWT
+    
+    // 1. Payload: Token එකේ ගබඩා කළ යුතු දත්ත
+    const payload = {
+        user: {
+            id: user.id // user's database ID
+        }
+    };
+
+    // 2. Token එක sign කිරීම
+    jwt.sign(
+        payload,
+        'mysecretkey', // This should be in a config file!
+        { expiresIn: 3600 }, // Token එක පැයකින් expire වේ
+        (err, token) => {
+            if (err) throw err;
+            res.json({ token }); // Client එකට token එක යැවීම
+        }
+    );
+});
+        </code></pre>
+
+        <hr>
+
+        <h3>5. Middleware for Protected Routes</h3>
+        <p>දැන් අපිට JWT එකක් තිබෙනවා. නමුත්, නිශ්චිත routes (උදා: get user profile, add a new note) වලට පිවිසීමට ලොග් වී සිටීම අනිවාර්ය කරන්නේ කෙසේද? ඒ සඳහා අපි <strong>Middleware</strong> එකක් භාවිතා කරමු.</p>
+        <p>මෙම middleware එක, protected route එකකට request එකක් පැමිණි විට, request header එකේ ඇති JWT එක verify කරයි. Token එක වලංගු නම්, request එක ඉදිරියට route handler එකට යවයි. වලංගු නැතිනම්, "Unauthorized" error එකක් යවයි.</p>
+
+        <p><strong>`middleware/auth.js` file එක:</strong></p>
+        <pre><code>
+const jwt = require('jsonwebtoken');
+
+module.exports = function(req, res, next) {
+    // 1. Request header එකෙන් token එක ලබා ගැනීම
+    const token = req.header('x-auth-token');
+
+    // 2. Token එකක් නොමැති නම්
+    if (!token) {
+        return res.status(401).json({ msg: 'No token, authorization denied' });
+    }
+
+    // 3. Token එක verify කිරීම
+    try {
+        const decoded = jwt.verify(token, 'mysecretkey');
+        req.user = decoded.user; // decode කළ user තොරතුරු request object එකට එකතු කිරීම
+        next(); // ඊළඟ middleware එකට හෝ route handler එකට pass කිරීම
+    } catch (err) {
+        res.status(401).json({ msg: 'Token is not valid' });
+    }
+};
+        </code></pre>
+
+        <h4>Protected Route එකක Middleware එක භාවිතා කිරීම:</h4>
+        <p>දැන් අපි `notes` route එකකට පිවිසීමට ලොග් වීම අනිවාර්ය කරමු.</p>
+        
+        <p><strong>`routes/notes.js` file එක:</strong></p>
+        <pre><code>
+const express = require('express');
+const router = express.Router();
+const authMiddleware = require('../middleware/auth'); // අපේ auth middleware එක
+
+// GET /api/notes
+// This is now a protected route
+router.get('/', authMiddleware, async (req, res) => {
+    try {
+        // middleware එක මගින් req.user එකට user's ID එක එකතු කර ඇති නිසා,
+        // අපිට එම user ට අදාළ notes පමණක් fetch කළ හැක.
+        // const notes = await Note.find({ user: req.user.id });
+        res.json({ msg: `Welcome user with ID: ${req.user.id}. Here are your notes.` });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+module.exports = router;
+        </code></pre>
+        <p>මෙහිදී, `GET` request එකේ path එකට පසුව, route handler එකට පෙර, අපි `authMiddleware` එක ඇතුළත් කර ඇත. මේ නිසා, `/api/notes` වෙත පිවිසීමට පෙර, client විසින් header එකේ වලංගු JWT එකක් ලබා දීම අනිවාර්ය වේ.</p>
+        
+
+        <hr>
+
+        <a href="module6.html" class="btn btn-primary mt-4">Go Back to Module 6</a>
+        <a href="module8.html" class="btn btn-success mt-4">Go to Module 8</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Data Handling with Pandas | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Python Pandas library එක මුල සිට සිංහලෙන් ඉගෙන ගන්න. DataFrame සහ Series යනු මොනවාද? CSV, Excel, JSON файлів වලින් දත්ත import/export කරන හැටි සහ sort, filter, slice වැනි මූලික data operations practically ඉගෙන ගන්න.">
+    <meta name="keywords" content="pandas tutorial sinhala, python pandas sinhala, pandas dataframe explained, pandas series, read csv pandas sinhala, data handling python, data manipulation, දත්ත හැසිරවීම, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module4.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .code-block .comment {
+            color: #6c757d;
+        }
+        .code-block .keyword {
+            color: #cf8e6d;
+        }
+        .code-block .function {
+            color: #56b6c2;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 04 – Data Handling with Pandas</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 04: Data Handling with Pandas</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">Python හි මූලික කරුණු ඉගෙන ගත් ඔබට, දැන් දත්ත විශ්ලේෂණයේදී අපගේ ප්‍රබලම සහයකයා වන **Pandas** library එක හඳුන්වා දීමට කාලයයි. Pandas යනු Python සඳහා නිර්මාණය කරන ලද, අධි-ක්‍රියාකාරී, පහසුවෙන් භාවිතා කළ හැකි දත්ත ව්‍යුහයන් (data structures) සහ දත්ත විශ්ලේෂණ මෙවලම් සපයන විවෘත මූලාශ්‍ර පුස්තකාලයකි (open-source library). </p>
+                    <p><strong>සරල උපමාවක්:</strong> Pandas යනු Excel හෝ Google Sheets වැනි spreadsheet මෘදුකාංගයක ඇති හැකියාවන්, Python programming වල නම්‍යශීලීත්වය සහ බලය සමඟ ඒකාබද්ධ කරන මෙවලමක් ලෙස සිතන්න. විශාල දත්ත කට්ටල (large datasets) පහසුවෙන් හැසිරවීමට, පිරිසිදු කිරීමට, පරිවර්තනය කිරීමට සහ විශ්ලේෂණය කිරීමට Pandas අපට ඉඩ සලසයි.</p>
+                    
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Pandas හි මූලික Data Structures</h2>
+                    <p>Pandas හි ප්‍රධාන වශයෙන් භාවිතා වන data structures දෙකක් තිබේ. ඒවා නම් **Series** සහ **DataFrame** යි.</p>
+
+                    <h5>1. Pandas Series</h5>
+                    <p>Series එකක් යනු **එක්-මාන (one-dimensional)**, ලේබල් කරන ලද array එකකි. සරලවම කිවහොත්, මෙය Excel sheet එකක ඇති **තනි තීරුවක් (single column)** වැනිය. සෑම අංගයකටම index එකක් ඇත, එය හරියට පේළි අංකයක් වැනිය.</p>
+                    <div class="code-block">
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                        
+                        <span class="comment"># සාමාන්‍ය Python list එකකින් Pandas Series එකක් සෑදීම</span>
+                        student_names = ['Kasun', 'Nimali', 'Ruwan', 'Fathima']
+                        s = pd.Series(student_names)
+                        
+                        <span class="function">print</span>(s)
+                    </div>
+                    <p>මෙම කේතය ක්‍රියාත්මක කළ විට, ඔබට එක් එක් නමට අදාළව 0, 1, 2, 3 ලෙස index අංකද පෙනෙනු ඇත.</p>
+
+                    <h5 class="mt-4">2. Pandas DataFrame</h5>
+                    <p><strong>DataFrame යනු Pandas හි ඇති වැදගත්ම සහ බහුලවම භාවිතා වන data structure එකයි.</strong> මෙය **දෙමාන (two-dimensional)**, ලේබල් කරන ලද ව්‍යුහයක් වන අතර, විවිධ වර්ගයේ තීරු (columns) වලින් සමන්විත විය හැක. සරලවම, මෙය Excel sheet එකක ඇති **සම්පූර්ණ වගුවක් (entire table)** වැනිය. ഇതിന് පේළි (rows) සහ තීරු (columns) දෙකම ඇත.</p>
+                    <p>DataFrame එකක් Python dictionary එකකින් පහසුවෙන් සෑදිය හැක:</p>
+                     <div class="code-block">
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+                        <span class="comment"># Dictionary එකක් නිර්මාණය කිරීම</span>
+                        student_data = {
+                            'Name': ['Kasun', 'Nimali', 'Ruwan', 'Fathima'],
+                            'Age': [21, 23, 22, 24],
+                            'City': ['Colombo', 'Kandy', 'Galle', 'Jaffna']
+                        }
+
+                        <span class="comment"># Dictionary එකෙන් DataFrame එකක් සෑදීම</span>
+                        df = pd.DataFrame(student_data)
+
+                        <span class="function">print</span>(df)
+                    </div>
+                    <p>ඉහත කේතය ක්‍රියාත්මක කළ විට, ඔබට පිළිවෙලට සකස් කළ වගුවක් පෙනෙනු ඇත.</p>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">Data Import සහ Export කිරීම</h2>
+                    <p>සැබෑ ලෝකයේදී, අපට දත්ත බොහෝ විට CSV, Excel, හෝ JSON වැනි files ලෙස ලැබේ. Pandas භාවිතයෙන් මෙම files ඉතා පහසුවෙන් DataFrame එකකට import කරගත හැකිය.</p>
+                    
+                    <h5>CSV File එකකින් දත්ත ලබාගැනීම</h5>
+                    <p>CSV (Comma-Separated Values) යනු දත්ත විශ්ලේෂණයේදී බහුලවම හමුවන file format එකකි. `pd.read_csv()` function එක භාවිතයෙන් CSV file එකක දත්ත DataFrame එකකට ලබාගත හැක.</p>
+                    <div class="code-block">
+                        <span class="comment"># 'sales_data.csv' නමැති file එක DataFrame එකකට load කිරීම</span>
+                        <span class="comment"># මෙම file එක, ඔබගේ Jupyter Notebook file එක ඇති folder එකේම තිබිය යුතුය.</span>
+                        sales_df = pd.read_csv('sales_data.csv')
+
+                        <span class="comment"># DataFrame එකේ මුල් පේළි 5 බැලීම</span>
+                        <span class="function">print</span>(sales_df.head())
+                    </div>
+
+                    <h5>Excel File එකකින් දත්ත ලබාගැනීම</h5>
+                    <p>Excel files (.xlsx) වලින් දත්ත ලබාගැනීමට `pd.read_excel()` function එක භාවිතා කරයි.</p>
+                    <div class="code-block">
+                        <span class="comment"># 'student_marks.xlsx' නමැති file එක DataFrame එකකට load කිරීම</span>
+                        marks_df = pd.read_excel('student_marks.xlsx')
+
+                        <span class="comment"># DataFrame එකේ මුල් පේළි 5 බැලීම</span>
+                        <span class="function">print</span>(marks_df.head())
+                    </div>
+                    <p>ඒ ආකාරයටම, අප විසින් සකස් කළ DataFrame එකක් `df.to_csv('new_file.csv')` වැනි commands මගින් නැවත CSV හෝ Excel file එකක් ලෙස save (export) කළ හැක.</p>
+                    
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">මූලික මෙහෙයුම් (Basic Operations)</h2>
+                    <p>දත්ත DataFrame එකකට ලබාගත් පසු, එය ගවේෂණය කිරීමට සහ හැසිරවීමට විවිධ functions භාවිතා කළ හැකිය.</p>
+
+                    <h5>දත්ත දෙස බැලීම (Viewing Data)</h5>
+                    <ul>
+                        <li>`df.head()`: DataFrame එකේ මුල් පේළි 5 පෙන්වයි.</li>
+                        <li>`df.tail()`: DataFrame එකේ අවසාන පේළි 5 පෙන්වයි.</li>
+                        <li>`df.info()`: DataFrame එකේ තීරු, දත්ත වර්ග, සහ null නොවන අගයන් ගණන පිළිබඳ සාරාංශයක් ලබා දෙයි.</li>
+                        <li>`df.describe()`: සංඛ්‍යාත්මක තීරු සඳහා මූලික සංඛ්‍යානමය තොරතුරු (mean, std, min, max) පෙන්වයි.</li>
+                    </ul>
+
+                    <h5>තීරු සහ පේළි තෝරාගැනීම (Selection)</h5>
+                    <div class="code-block">
+                        <span class="comment"># 'Name' නමැති තීරුව පමණක් තෝරාගැනීම</span>
+                        names = df['Name']
+                        
+                        <span class="comment"># තීරු කිහිපයක් තෝරාගැනීම</span>
+                        name_and_age = df[['Name', 'Age']]
+
+                        <span class="comment"># index අංක 1 ඇති පේළිය තෝරාගැනීම (loc)</span>
+                        row_one = df.loc[1]
+                    </div>
+                    
+                    <h5>දත්ත පෙරීම (Filtering)</h5>
+                    <p>යම්කිසි කොන්දේසියකට ගැලපෙන දත්ත පමණක් වෙන්කර ගැනීමට filtering භාවිතා කරයි.</p>
+                    <div class="code-block">
+                        <span class="comment"># වයස 22 ට වැඩි ශිෂ්‍යයන් පමණක් තෝරාගැනීම</span>
+                        seniors = df[df['Age'] > 22]
+                        <span class="function">print</span>(seniors)
+                    </div>
+
+                    <h5>දත්ත අනුපිළිවෙලට සැකසීම (Sorting)</h5>
+                    <p>`sort_values()` function එක මගින් DataFrame එක, යම් තීරුවක අගයන්ට අනුව පිළිවෙලකට සකස් කළ හැක.</p>
+                    <div class="code-block">
+                        <span class="comment"># වයස අනුව, වැඩිම වයසේ සිට අඩුම වයස දක්වා (descending) sort කිරීම</span>
+                        sorted_df = df.sort_values(by='Age', ascending=False)
+                        <span class="function">print</span>(sorted_df)
+                    </div>
+                    <p>මෙම මූලික මෙහෙයුම්, දත්ත විශ්ලේෂණ ක්‍රියාවලියේ අත්තිවාරම වන අතර, ඉදිරි මොඩියුල වලදී මේවා තවදුරටත් ප්‍රයෝජනයට ගන්නා ආකාරය අපි ඉගෙන ගනිමු.</p>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module3.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 03 වෙත</a>
+                    <a href="module5.html" class="btn btn-primary">Module 05 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle"></i> Pandas Series සහ DataFrame හඳුනාගැනීම.</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle"></i> CSV සහ Excel файлів වලින් දත්ත Import කිරීම.</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle"></i> `head()`, `info()`, `describe()` භාවිතය.</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle"></i> දත්ත Filter, Sort, සහ Select කිරීම.</li>
+                                <li class="list-group-item"><i class="bi bi-5-circle"></i> මූලික දත්ත හැසිරවීමේ ක්‍රමවේද.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

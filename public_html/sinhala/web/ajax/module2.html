@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Basic Setup - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Module 2: මූලික සැකසුම: PHP Server සහ Database</h1>
+                <p class="col-md-8 fs-4">අපගේ Live CRUD යෙදුම සෑදීමට අවශ්‍ය පරිසරය (environment) සකසා ගනිමු.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h2>1. XAMPP යනු කුමක්ද?</h2>
+                <p>
+                    PHP කේත ක්‍රියාත්මක කිරීමට සහ MySQL දත්ත සමුදායක් (database) භාවිතා කිරීමට අපට web server එකක් අවශ්‍ය වේ. XAMPP යනු මේ සියල්ල පහසුවෙන් install කරගත හැකි නිදහස් මෘදුකාංග පැකේජයකි.
+                </p>
+                <p>එහි නම සෑදී ඇත්තේ:</p>
+                <ul>
+                    <li><strong>X</strong> - Cross-Platform (Windows, Mac, Linux ඕනෑම එකක ක්‍රියා කරයි)</li>
+                    <li><strong>A</strong> - Apache (අප භාවිතා කරන Web Server එක)</li>
+                    <li><strong>M</strong> - MariaDB (MySQL සඳහා විකල්පයක්, නමුත් ක්‍රියාකාරීත්වය සමාන වේ)</li>
+                    <li><strong>P</strong> - PHP (අපගේ programming language එක)</li>
+                    <li><strong>P</strong> - Perl (තවත් programming language එකක්)</li>
+                </ul>
+
+                <hr class="my-4">
+
+                <h2>2. XAMPP Install කිරීම</h2>
+                <ol>
+                    <li><a href="https://www.apachefriends.org/index.html" target="_blank">apachefriends.org</a> නිල වෙබ් අඩවියට පිවිසෙන්න.</li>
+                    <li>ඔබගේ මෙහෙයුම් පද්ධතියට (Windows, macOS, or Linux) ගැලපෙන XAMPP අනුවාදය බාගන්න (Download).</li>
+                    <li>බාගත් ගොනුව run කර installer එකේ උපදෙස් පිළිපදින්න. සාමාන්‍යයෙන් default settings වෙනස් කිරීමට අවශ්‍ය නැත.</li>
+                    <li>Install වූ පසු, XAMPP Control Panel එක විවෘත කරන්න.</li>
+                </ol>
+                <p>XAMPP Control Panel එක පහත රූපයේ ආකාරයට දිස්වනු ඇත.</p>
+                <div class="text-center">
+                     <img src="https://i.imgur.com/32hxyh2.png" class="img-fluid" alt="XAMPP Control Panel">
+                </div>
+                <p class="mt-3">
+                    Control Panel එකේ, <strong>Apache</strong> සහ <strong>MySQL</strong> ඉදිරියෙන් ඇති "Start" බොත්තම් click කරන්න. ඒවායේ නම් කොළ පැහැයට හැරී Ports (උදා: 80, 443, 3306) පෙන්වයි නම්, server එක සහ database එක සාර්ථකව ක්‍රියාත්මක වේ.
+                </p>
+                
+                <hr class="my-4">
+                
+                <h2>3. Project Folder එක සෑදීම</h2>
+                <p>
+                    අපගේ සියලුම project files තැබිය යුත්තේ XAMPP install කල ස්ථානයේ ඇති <code>htdocs</code> ෆෝල්ඩරය තුලය.
+                    (උදා: Windows වල <code>C:\xampp\htdocs\</code>).
+                </p>
+                <p>
+                    දැන්, <code>htdocs</code> ෆෝල්ඩරය තුල <code>live-crud-ajax</code> නමින් අලුත් ෆෝල්ඩරයක් සාදන්න. අපගේ පාඨමාලාවේ සියලුම files (index.html, module1.html, etc.) අපි මෙම ෆෝල්ඩරය තුල තබමු.
+                </p>
+
+                <hr class="my-4">
+
+                <h2>4. Database සහ Table එක නිර්මාණය කිරීම</h2>
+                <p>දැන් අපගේ යෙදුමට අවශ්‍ය database එක සහ දත්ත ගබඩා කිරීමට table එකක් සාදා ගනිමු.</p>
+                <ol>
+                    <li>ඔබගේ web browser එක විවෘත කර <code>http://localhost/phpmyadmin</code> වෙත පිවිසෙන්න.</li>
+                    <li>වම් පස ඇති "New" click කරන්න, නැතහොත් ඉහළින් ඇති "Databases" tab එක click කරන්න.</li>
+                    <li>"Database name" යටතේ <code>ajax_course_db</code> ලෙස ටයිප් කරන්න.</li>
+                    <li>Collation එක සඳහා <code>utf8mb4_general_ci</code> තෝරා "Create" බොත්තම click කරන්න.</li>
+                </ol>
+                
+                <p class="mt-3">Database එක සෑදූ පසු, table එකක් සෑදීමට ඔබව යොමු කරනු ඇත.</p>
+                <ul>
+                    <li>Table Name: <code>users</code></li>
+                    <li>Number of columns: <code>4</code></li>
+                </ul>
+                <p>"Go" බොත්තම click කරන්න. දැන් පහත පරිදි columns 4 සාදන්න.</p>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Length/Values</th>
+                                <th>Index</th>
+                                <th>A_I (AUTO_INCREMENT)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>id</code></td>
+                                <td>INT</td>
+                                <td>11</td>
+                                <td>PRIMARY</td>
+                                <td>&#10003; (Check this box)</td>
+                            </tr>
+                            <tr>
+                                <td><code>name</code></td>
+                                <td>VARCHAR</td>
+                                <td>255</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                             <tr>
+                                <td><code>email</code></td>
+                                <td>VARCHAR</td>
+                                <td>255</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                             <tr>
+                                <td><code>created_at</code></td>
+                                <td>TIMESTAMP</td>
+                                <td></td>
+                                <td colspan="2">Default: <code>CURRENT_TIMESTAMP</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>"Save" බොත්තම click කරන්න.</p>
+                <p><strong>සුභ පැතුම්!</strong> ඔබ දැන් PHP සහ MySQL සමඟ වැඩ කිරීමට අවශ්‍ය සම්පූර්ණ development environment එක සකසා අවසන්. මීළඟ පාඩමේදී, අපගේ පළමු Ajax request එක යවන ආකාරය ඉගෙන ගනිමු.</p>
+                
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="module1.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                    <a href="module3.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container mt-4 text-center">
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

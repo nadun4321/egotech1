@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Favicon Generator - Free Tool to Create a favicon.ico</title>
+    <meta name="description" content="Create a favicon for your website from any image. Our free online favicon generator lets you instantly convert a PNG or JPG to a downloadable favicon.">
+    <meta name="keywords" content="favicon generator, create favicon, favicon.ico, free favicon, image to favicon, website icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .generator-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #upload-label {
+            cursor: pointer;
+        }
+        #original-image-preview, #favicon-preview-container {
+            border: 2px dashed #dee2e6;
+            border-radius: 0.375rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+        }
+        #original-image-preview {
+            min-height: 200px;
+        }
+        #original-image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+        #favicon-preview-container {
+            width: 128px;
+            height: 128px;
+        }
+        #favicon-preview-container canvas {
+            image-rendering: pixelated; /* For a crisp pixel look */
+            width: 64px;
+            height: 64px;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+        .info-section code {
+            background-color: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #212529;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="https://egotechworld.com/aitools/list.php">EgoTechWorld AI Tools</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Free Favicon Generator</h1>
+            <p class="lead">Upload an image to create your website's favicon in seconds.</p>
+        </header>
+
+        <div class="card generator-card">
+            <div class="card-body p-4 text-center">
+                <input type="file" id="image-upload" class="d-none" accept="image/png, image/jpeg, image/svg+xml">
+                <label for="image-upload" id="upload-label" class="btn btn-primary btn-lg mb-4">
+                    <i class="bi bi-upload"></i> Upload Image
+                </label>
+                <div class="form-text mb-3">Upload a square image (PNG, JPG, SVG) for best results.</div>
+
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <h6 class="text-muted">Original</h6>
+                        <div id="original-image-preview" class="p-3">
+                            <span class="text-muted">Your image will appear here</span>
+                        </div>
+                    </div>
+                    <div class="col-md-1 d-none d-md-block">
+                        <i class="bi bi-arrow-right-short display-4 text-muted"></i>
+                    </div>
+                    <div class="col-md-4 mt-3 mt-md-0">
+                        <h6 class="text-muted">Favicon Preview (32x32)</h6>
+                        <div id="favicon-preview-container" class="mx-auto">
+                            <span class="text-muted small">Preview</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="download-btn" class="btn btn-success btn-lg mt-4" disabled>
+                    <i class="bi bi-download"></i> Download Favicon (PNG)
+                </button>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is a Favicon?</h2>
+            <p>A <strong>favicon</strong> (short for "favorite icon") is a small icon that represents your website. It is most commonly found in browser tabs, but also appears in bookmark lists, browsing history, and other places in the web browser's user interface. It acts as a visual identifier for your brand on the web.</p>
+            
+            <h3>Why is a Favicon Important?</h3>
+            <ul>
+                <li><strong>Branding:</strong> It provides a consistent visual identity for your brand, helping users instantly recognize your website in a sea of open tabs.</li>
+                <li><strong>User Experience:</strong> Favicons make it easier for users to navigate and locate your page when they have multiple tabs open, improving usability.</li>
+                <li><strong>Professionalism:</strong> A missing favicon can make a website look incomplete or unprofessional. Having one shows attention to detail.</li>
+            </ul>
+
+            <h3>How to Add a Favicon to Your Website</h3>
+            <p>Once you've downloaded your favicon (e.g., as <code>favicon.png</code>), upload it to the root directory of your website. Then, add one of the following lines of code to the <code>&lt;head&gt;</code> section of your HTML pages:</p>
+            
+            <p><strong>For a PNG file:</strong></p>
+            <pre class="bg-light p-3 rounded"><code>&lt;link rel="icon" type="image/png" href="/favicon.png"&gt;</code></pre>
+            
+            <p><strong>For an ICO file (the traditional format):</strong></p>
+            <pre class="bg-light p-3 rounded"><code>&lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;</code></pre>
+
+            <p>Modern browsers support multiple sizes. It's common practice to also include larger sizes for Apple and Android devices, such as a 180x180 <code>apple-touch-icon.png</code>.</p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const imageUpload = document.getElementById('image-upload');
+            const originalImagePreview = document.getElementById('original-image-preview');
+            const faviconPreviewContainer = document.getElementById('favicon-preview-container');
+            const downloadBtn = document.getElementById('download-btn');
+            
+            let faviconCanvas = null;
+
+            // --- Main Logic ---
+            const handleImageUpload = (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    // Show original image preview
+                    originalImagePreview.innerHTML = `<img src="${e.target.result}" alt="Original Image">`;
+                    
+                    const img = new Image();
+                    img.onload = function() {
+                        generateFavicon(img);
+                    };
+                    img.src = e.target.result;
+                };
+
+                reader.readAsDataURL(file);
+            };
+
+            const generateFavicon = (img) => {
+                const faviconSize = 32; // Standard favicon size
+                faviconCanvas = document.createElement('canvas');
+                faviconCanvas.width = faviconSize;
+                faviconCanvas.height = faviconSize;
+                
+                const ctx = faviconCanvas.getContext('2d');
+                // Draw image resized to fit the canvas
+                ctx.drawImage(img, 0, 0, faviconSize, faviconSize);
+                
+                // Show favicon preview
+                faviconPreviewContainer.innerHTML = ''; // Clear previous content
+                faviconPreviewContainer.appendChild(faviconCanvas);
+                
+                // Enable download button
+                downloadBtn.disabled = false;
+            };
+
+            const downloadFavicon = () => {
+                if (!faviconCanvas) {
+                    alert('Please generate a favicon first.');
+                    return;
+                }
+                
+                // Create a temporary link to trigger the download
+                const link = document.createElement('a');
+                link.download = 'favicon.png';
+                link.href = faviconCanvas.toDataURL('image/png');
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+
+            // --- Event Listeners ---
+            imageUpload.addEventListener('change', handleImageUpload);
+            downloadBtn.addEventListener('click', downloadFavicon);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7 – Order Management සහ Styling</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .step-heading {
+            border-left: 4px solid #ffc107;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Laravel Pizza Ordering System</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="mb-4">Module 7 – Order Management සහ Styling</h1>
+        <p class="lead">අපේ application එකේ මූලික λειτουργίες සියල්ල දැන් ක්‍රියාත්මකයි. මේ කොටසේදී අපි එය තවත් ඔපමට්ටම් කරමු. User interface එක ලස්සන කිරීම සහ Admin ට orders delete කිරීමට ඉඩ දීම මෙහිදී සිදු කෙරේ.</p>
+
+        <hr>
+
+        <h3 class="step-heading" id="step1">පියවර 1: User Dashboard එකේ Status වර්ණ ගැන්වීම 🎨</h3>
+        <p>User ගේ order dashboard එකේ, order status එක ('Pending', 'Approved', 'Rejected') පාටකින් පෙන්වීමෙන් එය තවත් පැහැදිලි කරගන්න පුළුවන්. මේ සඳහා අපි Bootstrap Badges පාවිච්චි කරමු.</p>
+        <p>`resources/views/order/index.blade.php` file එකේ, status එක පෙන්වන table cell එක මෙසේ වෙනස් කරන්න.</p>
+        <div class="code-block"><pre><code>&lt;td&gt;
+    @if($order->status == 'Pending')
+        &lt;span class="badge bg-warning text-dark"&gt;Pending&lt;/span&gt;
+    @elseif($order->status == 'Approved')
+        &lt;span class="badge bg-success"&gt;Approved&lt;/span&gt;
+    @else
+        &lt;span class="badge bg-danger"&gt;Rejected&lt;/span&gt;
+    @endif
+&lt;/td&gt;
+</code></pre></div>
+        <p>දැන් order status එක ඒ ඒ තත්ත්වයට අදාලව ලස්සන පාටකින් පෙනේවි.</p>
+        
+        <hr>
+
+        <h3 class="step-heading" id="step2">පියවර 2: Admin ට Orders Delete කිරීමට ඉඩ දීම 🗑️</h3>
+        <p>සමහර විට ප්‍රතික්ෂේප කළ (Rejected) හෝ පරණ orders පද්ධතියෙන් ඉවත් කිරීමට Admin ට අවශ්‍ය විය හැකිය. අපි ඒ සඳහා delete functionality එක හදමු.</p>
+        <p>පළමුව, `routes/web.php` file එකේ admin routes group එකට delete route එක ඇතුළත් කරන්න.</p>
+        <div class="code-block"><code>Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');</code></div>
+        
+        <p>දැන්, `resources/views/admin/orders/index.blade.php` file එකේ 'Actions' column එකට delete button එක ඇතුළත් කරන්න. Approve/Reject form වලට පසුව මෙය යොදන්න.</p>
+        <div class="code-block"><pre><code>&lt;form action="{{ route('admin.orders.destroy', $order) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this order?');"&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type="submit" class="btn btn-dark btn-sm"&gt;Delete&lt;/button&gt;
+&lt;/form&gt;
+</code></pre></div>
+        
+        <p>අවසාන වශයෙන්, `app/Http/Controllers/Admin/OrderController.php` එකට ගොස් `destroy` function එක ලියන්න.</p>
+        <div class="code-block"><pre><code>public function destroy(Order $order)
+{
+    $order->delete();
+    return back()->with('success', 'Order deleted successfully.');
+}</code></pre></div>
+        <p>දැන් admin dashboard එකේ ඇති delete button එක මගින් orders ඉවත් කිරීමට ඔබට පුළුවන්.</p>
+
+        <hr>
+        
+        <h3 class="step-heading" id="step3">පියවර 3: Master Layout එකක් සෑදීම 뼈</h3>
+        <p>අපේ හැම පිටුවකම Navbar එක සහ Footer එක නැවත නැවතත් යොදනවා. කේතය නැවත නැවත ලිවීමෙන් වැළකීමට අපි Master Layout එකක් හදාගමු. මේ සඳහා Blade හි `@extends` සහ `@yield` භාවිතා කරනවා.</p>
+        <p>`resources/views/` තුළ `layouts` නමින් folder එකක් සාදා, ඒ තුළ `app.blade.php` නමින් file එකක් සාදන්න. එයට පහත මූලික කේතය යොදන්න.</p>
+        <div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Pizza App&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+        &lt;!-- Your Navbar Code Goes Here --&gt;
+    &lt;/nav&gt;
+
+    &lt;main class="container mt-4"&gt;
+        @yield('content')
+    &lt;/main&gt;
+
+    &lt;footer class="text-center py-4 mt-5 bg-dark text-white"&gt;
+        &lt;p&gt;&copy; 2025 Laravel සිංහලෙන්.&lt;/p&gt;
+    &lt;/footer&gt;
+    
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+        <p>දැන්, උදාහරණයක් ලෙස `order/index.blade.php` file එකේ මුදුනටම `@extends('layouts.app')` ලෙස යොදා, අන්තර්ගතය `@section('content')` සහ `@endsection` අතර යොදන්න. අනවශ්‍ය HTML tags සියල්ල ඉවත් කරන්න.</p>
+        
+        <hr>
+
+        <h3 class="step-heading" id="step4">පියවර 4: Bootstrap Cards භාවිතයෙන් Styling කිරීම ✨</h3>
+        <p>අපේ පිටු වල අන්තර්ගතය Bootstrap Cards තුළට දැමීමෙන් එයට පිළිවෙලක් සහ ලස්සනක් එකතු කරගන්න පුළුවන්.</p>
+        <p>උදාහරණයක් ලෙස, `order/index.blade.php` file එකේ table එක මෙසේ card එකක් තුළට දමන්න.</p>
+        <div class="code-block"><pre><code>@extends('layouts.app')
+
+@section('content')
+&lt;div class="card"&gt;
+    &lt;div class="card-header"&gt;
+        &lt;h2&gt;My Orders&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;!-- Your table code goes here --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection
+</code></pre></div>
+        <p>මේ ආකාරයට අනෙක් පිටුත් (Order form, Admin dashboard) සකසා ගන්න.</p>
+
+        <hr>
+
+        <p class="text-success fw-bold fs-5">නියමයි! දැන් අපේ application එකේ පෙනුම සහ ක්‍රියාකාරීත්වය තවත් වැඩි දියුණු වෙලා. ඊළඟට අපි තවත් අමතර features කිහිපයක් එකතු කරමු.</p>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module-6.html" class="btn btn-secondary">&laquo; පෙර පාඩම: Admin Side</a>
+            <a href="module-8.html" class="btn btn-primary">ඊළඟ පාඩම: Extra Features &raquo;</a>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 bg-dark text-white">
+        <p>&copy; 2025 Laravel සිංහලෙන්. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

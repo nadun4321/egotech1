@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් JavaScript පාඨමාලාවේ 5 වන කොටස. Arrays (දත්ත ගොනු) යනු කුමක්ද, ඒවා සාදාගන්නේ කෙසේද, සහ දත්ත කළමනාකරණය කරන ආකාරය ප්‍රායෝගික උදාහරණ සමඟ ඉගෙන ගන්න.">
+    <meta name="keywords" content="JavaScript Arrays Sinhala, js arrays, data structures, learn JavaScript, ego-techworld">
+    <title>Module 5: Arrays (දත්ත ගොනු) - JS පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #198754; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #198754;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 5 – Arrays</h1>
+            <p class="mb-0">දත්ත ගොනු (Data Collections)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Array යනු කුමක්ද?</h2>
+                <p>Array යනු එකම විචල්‍යයක් (variable) යටතේ අගයන් (values) කිහිපයක් එක පෙළට ගබඩා කර තැබිය හැකි විශේෂ ව්‍යුහයකි. උදාහරණයක් ලෙස, සිසුන්ගේ නම් ලැයිස්තුවක් හෝ භාණ්ඩවල මිල ගණන් වැනි දේ arrays වල ගබඩා කළ හැකිය.</p>
+                <p><strong>Array එකක් සෑදීම (Creating an Array):</strong></p>
+                <pre><code class="language-js">// පළතුරු වර්ග කිහිපයක් අඩංගු array එකක්
+let fruits = ["Apple", "Banana", "Orange", "Mango"];
+
+// අංක අඩංගු array එකක්
+let numbers = [10, 25, 50, 100];</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Array Elements වෙත පිවිසීම (Accessing Elements)</h2>
+                <p>Array එකක ඇති එක් එක් අගය "element" එකක් ලෙස හැඳින්වේ. මෙම elements වලට ඒවායේ අනු අංකය (index) භාවිතයෙන් පිවිසිය හැකිය. <strong>Array වල index අංක 0 සිට ආරම්භ වේ.</strong></p>
+                <pre><code class="language-js">let fruits = ["Apple", "Banana", "Orange"];
+
+console.log(fruits[0]); // ප්‍රතිඵලය: "Apple"
+console.log(fruits[1]); // ප්‍රතිඵලය: "Banana"
+
+// Array එකක ඇති element එකක අගය වෙනස් කිරීම
+fruits[1] = "Grapes";
+console.log(fruits); // ප්‍රතිඵලය: ["Apple", "Grapes", "Orange"]</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">3. පොදු Array ගුණාංග සහ ශ්‍රිත (Common Properties and Methods)</h2>
+                <p>Arrays සමඟ වැඩ කිරීම පහසු කිරීමට JavaScript හි විවිධ ගුණාංග (properties) සහ ශ්‍රිත (methods) ඇත.</p>
+                <ul>
+                    <li><strong><code>.length</code></strong> - Array එකේ ඇති elements ගණන ලබා දෙයි.</li>
+                    <li><strong><code>.push()</code></strong> - Array එකේ අවසානයට නව element එකක් එකතු කරයි.</li>
+                    <li><strong><code>.pop()</code></strong> - Array එකේ අවසාන element එක ඉවත් කරයි.</li>
+                    <li><strong><code>.join()</code></strong> - Array එකේ ඇති සියලුම elements එකට එකතු කර තනි string එකක් ලෙස ලබා දෙයි.</li>
+                </ul>
+                 <pre><code class="language-js">let colors = ["Red", "Green", "Blue"];
+
+console.log(colors.length); // ප්‍රතිඵලය: 3
+
+colors.push("Yellow");
+console.log(colors); // ප්‍රතිඵලය: ["Red", "Green", "Blue", "Yellow"]
+
+console.log(colors.join(", ")); // ප්‍රතිඵලය: "Red, Green, Blue, Yellow"</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික HTML උදාහරණ</h2>
+                     <p class="lead mb-4">Arrays සහ HTML</p>
+                    <p class="mx-auto" style="max-width: 600px;">දැන් අපි බලමු JavaScript arrays භාවිතයෙන් HTML පිටුවක අන්තර්ගතය ගතිකව (dynamically) වෙනස් කරන්නේ කෙසේද කියා.</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">1. ලැයිස්තුවක් පෙන්වීම (Displaying a List)</h5>
+                        <p class="card-text">Array එකක ඇති දත්ත භාවිතයෙන් HTML ලැයිස්තුවක් සාදා ගනිමු.</p>
+                        <button onclick="displayList()" class="btn btn-primary">ලැයිස්තුව පෙන්වන්න</button>
+                        <ul id="fruitList" class="list-group mt-3"></ul>
+                        <div class="alert alert-light mt-3"><strong>සටහන:</strong> මෙහිදී `for` loop (අපි ඊළඟ පාඩම් වලදී ඉගෙන ගනිමු) එකක් මගින් array එකේ ඇති එක් එක් පළතුරක් සඳහා HTML `<li>` tag එකක් සාදා, එය `<ul>` ලැයිස්තුවට එකතු කරයි.</div>
+                    </div>
+                </div>
+                <pre><code class="language-html">&lt;!-- HTML Structure --&gt;
+&lt;button onclick="displayList()" class="btn btn-primary"&gt;ලැයිස්තුව පෙන්වන්න&lt;/button&gt;
+&lt;ul id="fruitList" class="list-group mt-3"&gt;&lt;/ul&gt;
+
+&lt;!-- JavaScript Logic --&gt;
+&lt;script&gt;
+const fruits = ["Apple", "Banana", "Orange", "Mango"];
+function displayList() {
+    const list = document.getElementById('fruitList');
+    list.innerHTML = ""; // Clear previous list
+    for (let i = 0; i < fruits.length; i++) {
+        list.innerHTML += `&lt;li class="list-group-item"&gt;${fruits[i]}&lt;/li&gt;`;
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 2 -->
+                <div class="card example-card my-4">
+                    <div class="card-body">
+                        <h5 class="card-title">2. ලැයිස්තුවට අලුත් අයිතමයක් එකතු කිරීම (Adding a New Item)</h5>
+                        <p class="card-text">පරිශීලකයාට ලැයිස්තුවට නව අයිතමයක් එකතු කිරීමට ඉඩ දෙමු.</p>
+                        <input type="text" id="newItemInput" class="form-control mb-2" placeholder="නව පළතුරක් ඇතුළත් කරන්න">
+                        <button onclick="addItem()" class="btn btn-primary">එකතු කරන්න</button>
+                        <ul id="dynamicList" class="list-group mt-3">
+                            <li class="list-group-item">Milk</li>
+                            <li class="list-group-item">Bread</li>
+                        </ul>
+                         <div class="alert alert-light mt-3"><strong>සටහන:</strong> `addItem` ශ්‍රිතය මගින් input ක්ෂේත්‍රයේ ඇති අගය ලබාගෙන, එය අපගේ array එකට `push()` කර, ඉන්පසු ලැයිස්තුව නැවත යාවත්කාලීන කරයි.</div>
+                    </div>
+                </div>
+                <pre><code class="language-html">&lt;!-- HTML Structure --&gt;
+&lt;input type="text" id="newItemInput" class="form-control mb-2" placeholder="නව පළතුරක් ඇතුළත් කරන්න"&gt;
+&lt;button onclick="addItem()" class="btn btn-primary"&gt;එකතු කරන්න&lt;/button&gt;
+&lt;ul id="dynamicList" class="list-group mt-3"&gt;&lt;/ul&gt;
+
+&lt;!-- JavaScript Logic --&gt;
+&lt;script&gt;
+let shoppingList = ["Milk", "Bread"];
+
+function updateDynamicList() {
+    const list = document.getElementById('dynamicList');
+    list.innerHTML = "";
+    for (let i = 0; i < shoppingList.length; i++) {
+        list.innerHTML += `&lt;li class="list-group-item"&gt;${shoppingList[i]}&lt;/li&gt;`;
+    }
+}
+
+function addItem() {
+    const input = document.getElementById('newItemInput');
+    const newItem = input.value;
+    if (newItem) { // Check if input is not empty
+        shoppingList.push(newItem);
+        updateDynamicList();
+        input.value = ""; // Clear input field
+    }
+}
+
+// Initial display
+updateDynamicList();
+&lt;/script&gt;</code></pre>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module6.html" class="btn btn-primary">ඊළඟ කොටස: Loops →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

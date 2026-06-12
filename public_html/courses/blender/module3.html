@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Modifiers & Materials - Blender Course</title>
+
+    <meta name="description" content="Discover how to use non-destructive modifiers like Bevel and Solidify in Blender. Learn to apply basic materials, change colors, and adjust metallic and roughness properties for your 3D models.">
+    <meta name="keywords" content="Blender, 3D Modeling, Modifiers, Bevel, Solidify, Materials, Shading, Non-destructive, Software Prototyping">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module3.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .card-title-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        .prop-name {
+            font-family: monospace, monospace;
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 3: Modifiers and Materials</h1>
+            <p class="lead">In this module, we'll level up your models. You'll learn how to use modifiers to add detail without destroying your original mesh, and how to apply basic materials to give your objects color and surface properties.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Video Tutorial: Intro to Materials & Shading</h2>
+            <p>This video provides a great introduction to the shader editor, explaining how materials work and how you can change basic properties like color and roughness to achieve different looks.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/ulZeGgG-n9k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="key-concepts mb-5">
+            <h2 class="mb-4">Key Concepts 🎨</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="card-title-icon">🪄</span>Working Smarter with Modifiers</h5>
+                            <p class="card-text">Modifiers are automatic, non-destructive operations that affect an object's geometry. This means you can change them or remove them at any time without losing your original work. Find them in the <strong>Modifier Properties</strong> tab (the blue wrench icon).</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><b>Bevel Modifier:</b> Automatically smooths out sharp edges, giving your models a more realistic, finished look. Perfect for UI elements.</li>
+                                <li class="list-group-item"><b>Solidify Modifier:</b> Adds depth and thickness to flat planes. Essential for turning 2D shapes into 3D objects.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="card-title-icon">🖌️</span>Adding Color with Materials</h5>
+                            <p class="card-text">Materials define what the surface of your model looks like. You can manage them in the <strong>Material Properties</strong> tab (the checkered sphere icon).</p>
+                             <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><b>Base Color:</b> The main color of your object.</li>
+                                <li class="list-group-item"><b>Metallic:</b> A value from 0 (non-metal) to 1 (fully metallic).</li>
+                                <li class="list-group-item"><b>Roughness:</b> Controls how glossy the surface is. A value of 0 is a perfect mirror, while 1 is completely matte or diffuse.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practical-exercise">
+            <h2 class="mb-4">Practice: Refine Your Phone Stand</h2>
+            <div class="alert alert-info">
+                <h4 class="alert-heading">Your Task!</h4>
+                <p>Let's apply these new concepts to the phone stand you modeled in Module 2.</p>
+                <hr>
+                <ol>
+                    <li>Select your phone stand object. Go to the <strong>Modifier Properties</strong> tab (blue wrench icon).</li>
+                    <li>Click <span class="prop-name">Add Modifier</span> and choose <strong>Bevel</strong>. Notice how the sharp edges are now angled.</li>
+                    <li>In the Bevel modifier settings, increase the <span class="prop-name">Segments</span> to 3 and slightly decrease the <span class="prop-name">Amount</span> to get a nice, rounded edge.</li>
+                    <li>Next, go to the <strong>Material Properties</strong> tab (checkered sphere icon) and click <span class="prop-name">+ New</span> to add a material.</li>
+                    <li>Under the <span class="prop-name">Surface</span> settings, click on the white bar next to <span class="prop-name">Base Color</span> and pick a color you like.</li>
+                    <li>Experiment by dragging the <span class="prop-name">Roughness</span> slider. See how it goes from shiny plastic (low roughness) to a matte finish (high roughness). Set it to a value you find appealing (~0.4 is a good start).</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary btn-lg">&laquo; Previous: Basic Modeling</a>
+                <a href="module4.html" class="btn btn-success btn-lg">Next: Modeling a UI Component &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Programming වලදී එකම කාර්යය නැවත නැවතත් කිරීමට යොදාගන්නා ලූප් (Loops) යනු මොනවාද? For Loops, While Loops, Break, Continue සහ Nested Loops ගැන සවිස්තරාත්මක Sinhala ICT guide එක. O/L සහ A/L සිසුන් සඳහාමයි.">
+    <meta name="keywords" content="loop යනු, programming sinhala, ICT lessons, for loop sinhala, while loop sinhala, O/L ICT, A/L ICT notes">
+    <title>ලූප් යනු? | The Complete Guide to Loops in Programming (Sinhala)</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; }
+        h1, h2, h3 { color: #0056b3; }
+        code { color: #000; padding: 2px 5px; border-radius: 4px; color: #c7254e; }
+        pre { background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert-info { background-color: #e7f3fe; border-left: 5px solid #2196F3; }
+        .alert-warning { background-color: #fff8e1; border-left: 5px solid #ffc107; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center">
+        <h1 class="display-4">ලූප් (Loop) යනු කුමක්ද?</h1>
+        <p class="lead">Programming වලදී කම්මැලි, පුනරාවර්තන කාර්යයන් ස්වයංක්‍රීයව (automatically) කරගන්නා ආකාරය පිළිබඳ සම්පූර්ණ සිංහල මාර්ගෝපදේශය.</p>
+    </div>
+
+    <p>පසුගිය ලිපියෙන් අපි **විචල්යයන් (Variables)** ගැන ඉගෙන ගත්තා. විචල්යයන් යනු දත්ත ගබඩා කරන බඳුන් වගෙයි. අද අපි කතා කරන්නේ programming වල තවත් අතිශය වැදගත් සංකල්පයක් වන **ලූප් (Loops)** ගැන. ලූප් එකක් කියන්නේ පරිගණකයට යම් කාර්යයක් කිහිප වතාවක් නැවත නැවතත් කරන්නට දෙන උපදෙසක්.</p>
+    <p>හිතන්න, ඔබට "Hello, World!" කියලා 100 පාරක් screen එකේ print කරන්න ඕන වුණා කියලා. ඔබ මොකක්ද කරන්නේ? `print("Hello, World!")` කියන line එක 100 පාරක් copy-paste කරනවද? ඒක කරන්න පුළුවන්, ඒත් ඒක හරිම වෙහෙසකර සහ අකාර්යක්ෂම වැඩක්. 1000 පාරක් print කරන්න වුනොත්? අන්න ඒ වගේ වෙලාවට තමයි ලූප්ස් අපේ උදව්වට එන්නේ. පේළි කිහිපයකින් අපිට ඒ කාර්යය ඉතා පහසුවෙන් කරගන්න පුළුවන්.</p>
+    <p>මේ ලිපියෙන් අපි ගැඹුරින් අධ්‍යනය කරන්නේ:</p>
+    <ul>
+        <li>ලූප් එකක් කියන්නේ සරලවම මොකක්ද සහ එහි ප්‍රධාන කොටස්.</li>
+        <li>Programming වලදී ලූප්ස් නැතුවම බැරි ඇයි?</li>
+        <li>ප්‍රධාන ලූප් වර්ග දෙක වන <strong>For Loop</strong> සහ <strong>While Loop</strong> අතර වෙනස.</li>
+        <li>ලූප් පාලනය කරන <strong>Break</strong> සහ <strong>Continue</strong> ප්‍රකාශන.</li>
+        <li>එකක් තුළ තවත් ලූපයක් ලියන <strong>Nested Loops</strong> සංකල්පය.</li>
+        <li>ප්‍රායෝගික උදාහරණ සහ බහුලව සිදුවන වැරදි.</li>
+    </ul>
+
+    <hr>
+
+    <h2>ලූප් (Loop) එකක් යනු සරලවම කුමක්ද? 🤔</h2>
+    <p>සරලවම කිව්වොත්, **ලූපයක් යනු යම්කිසි කොන්දේසියක් (condition) සත්‍යව පවතින තාක්, කේත කොටසක් (block of code) නැවත නැවතත් ක්‍රියාත්මක (execute) කිරීමේ ක්‍රියාවලියයි.** මේකට **පුනරාවර්තනය (Iteration)** කියලත් කියනවා. ලූපයේ එක වටයක් යනු එක් iteration එකකි.</p>
+    
+    <h3>මූලික සංකල්පය: පුනරාවර්තනය (The Core Concept: Repetition)</h3>
+    <p>එදිනෙදා ජීවිතයේදීත් අපි නොදැනුවත්වම ලූප්ස් භාවිතා කරනවා.</p>
+    <ul>
+        <li><strong>ධාවන පථයක දුවනවා:</strong> ඔබ වට 10ක් දුවන්න ඉලක්කයක් තියාගන්නවා. ඔබ පළමු වටය දුවනවා, දෙවැන්න දුවනවා... දහවෙනි වටය ඉවර වෙනකම්ම ඔබ දුවන එක **නැවත නැවතත්** කරනවා. මෙතන කොන්දේසිය "වට 10 සම්පූර්ණ වී නැති වීමයි".</li>
+        <li><strong>බේකරියක පාන් පෙති කැපීම:</strong> බේකරියක යන්ත්‍රයක් සම්පූර්ණ පාන් ගෙඩියක් එකම ඝනකමට පෙති ඉවර වෙනකම්ම කපනවා. මෙතන කොන්දේසිය "තවදුරටත් කපන්න පාන් ඉතිරිව තිබීමයි".</li>
+    </ul>
+    <p>Programming වලදීත් වෙන්නේ මේකමයි. අපි පරිගණකයට ආරම්භක ලක්ෂ්‍යයක්, නතර විය යුතු කොන්දේසියක් සහ නැවත නැවතත් කළ යුතු කාර්යයක් ලබා දෙනවා.</p>
+
+    <h3>ලූපයක ප්‍රධාන කොටස් (Key Parts of a Loop)</h3>
+    <p>සාමාන්‍යයෙන් ලූපයක් ප්‍රධාන කොටස් හතරකින් සමන්විත වෙනවා.</p>
+    <div class="alert alert-info">
+        <ol>
+            <li><strong>ආරම්භ කිරීම (Initialization):</strong> ලූපය ආරම්භ වීමට පෙර, අපි ගණන් කිරීම සඳහා විචල්යයක් (counter variable) හදාගෙන එයට ආරම්භක අගයක් දෙනවා. උදා: `i = 0`.</li>
+            <li><strong>කොන්දේසිය (Condition):</strong> ලූපය තවදුරටත් ක්‍රියාත්මක විය යුතුද නැද්ද යන්න තීරණය කරන තර්කය. මෙය `True` වන තාක් ලූපය දිගටම දිවෙනවා. උදා: `i < 10`.</li>
+            <li><strong>පුනරාවර්තන කාර්යය (Body):</strong> නැවත නැවතත් ක්‍රියාත්මක විය යුතු කේත කොටස. උදා: `print("Hello")`.</li>
+            <li><strong>යාවත්කාලීන කිරීම (Update / Increment):</strong> එක වටයක් අවසානයේදී, counter variable එකේ අගය වෙනස් කිරීම. මේක නොකළොත් ලූපය කිසිදා නොනැවතී ක්‍රියාත්මක වෙනවා (Infinite Loop). උදා: `i = i + 1`.</li>
+        </ol>
+    </div>
+    
+
+    <hr>
+    
+    <h2>අපිට ලූප්ස් අවශ්‍ය වන්නේ ඇයි? (Why Do We Need Loops?) 🧐</h2>
+    <p>ලූප්ස් යනු programming වලදී කාලය සහ ශ්‍රමය ඉතුරු කරන, කේතය වඩාත් බලවත් කරන මෙවලමකි.</p>
+    
+    <h3>1. කාර්යක්ෂමතාව සහ කේතය අඩු කිරීම (Efficiency and Reducing Code)</h3>
+    <p>අපි මුලින්ම කතා කරපු උදාහරණයම ගමු. "Hello" 10 පාරක් print කිරීමට ලූපයක් නැතුව සහ ඇතුව ලියන කේත බලන්න.</p>
+    <p><strong>ලූපයක් නොමැතිව (Without a Loop):</strong></p>
+    <pre><code>
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+    </code></pre>
+
+    <p><strong>ලූපයක් සමඟ (With a Loop - Python):</strong></p>
+    <pre><code>
+for i in range(10):
+    print("Hello")
+    </code></pre>
+    <p>පේළි 10ක් වෙනුවට පේළි 2කින් වැඩේ ඉවරයි. Software development වලදී "Don't Repeat Yourself" (DRY) කියලා මූලධර්මයක් තියෙනවා. ලූප්ස් කියන්නේ DRY මූලධර්මය ක්‍රියාවට නංවන්න තියෙන හොඳම ක්‍රමයක්.</p>
+
+    <h3>2. දත්ත එකතුවක් හරහා ගමන් කිරීම (Iterating Through Collections)</h3>
+    <p>ඔබට ශිෂ්‍යයන් 50 දෙනෙකුගේ නම් ඇතුළත් list එකක් තියෙනවා කියලා හිතන්න. ඔබට මේ හැමෝගෙම නම් screen එකේ print කරන්න ඕන. හැම ශිෂ්‍යයෙක් වෙනුවෙන්ම වෙනම `print` statement එකක් ලියනවද? නැහැ. ලූපයක් භාවිතා කරලා ඒ list එකේ තියෙන හැම නමක් හරහාම ගිහින් ඒවා එකින් එක print කරන්න පුළුවන්.</p>
+    <pre><code>
+student_names = ["Nimal", "Kamala", "Sunil", "Amara", "Ruwan"]
+
+for name in student_names:
+    print("Welcome,", name)
+    </code></pre>
+
+    <h3>3. පරිශීලක ආදානය (User Input) බලාපොරොත්තුවෙන් සිටීම</h3>
+    <p>ATM යන්ත්‍රයක මෙනු එකක් ගැන හිතන්න. ඔබ "Withdraw", "Check Balance" වගේ option එකක් තෝරනවා. ඊට පස්සේ ආයෙත් ප්‍රධාන මෙනු එකට එනවා. ඔබ "Exit" තෝරනකම්ම ඒ මෙනු එක නැවත නැවතත් පෙන්වනවා. මේ වගේ දේවල් හදන්න ලූප්ස් අත්‍යවශ්‍යයි.</p>
+
+    <hr>
+    
+    <h2>For Loop | නිශ්චිත වාර ගණනක් සඳහා 🔢</h2>
+    <p><strong>For Loop</strong> එකක් ප්‍රධාන වශයෙන්ම භාවිතා වෙන්නේ **නිශ්චිත වාර ගණනක්** යම් කාර්යයක් කිරීමට හෝ list එකක් වැනි දත්ත එකතුවක (sequence) ඇති සෑම உறுப்படிகள் (item) එකක් හරහාම ගමන් කිරීමටයි. ඔබ ලූපය කොපමණ වාරයක් ක්‍රියාත්මක විය යුතුද කියා **කලින්ම දන්නවා නම්**, For Loop එක තමයි වඩාත්ම සුදුසු.</p>
+
+    <h3>Python හි For Loop Syntax එක</h3>
+    <p>Python වල For Loop එක ඉතාම සරල සහ කියවීමට පහසුයි.</p>
+    <pre><code>
+for variable_name in sequence:
+    # Code to be repeated
+    # This is the loop body
+    </code></pre>
+    <ul>
+        <li>`for`: මෙය for loop එකක් බව කියන keyword එක.</li>
+        <li>`variable_name`: ඔබ කැමති නමක්. sequence එකේ තියෙන එක item එකක්, ලූපයේ එක වටයකදී මේ variable එකට ලැබෙනවා.</li>
+        <li>`in`: sequence එකේ item එකක් variable එකට ලබාදෙන බව කියන keyword එක.</li>
+        <li>`sequence`: list එකක්, string එකක්, හෝ `range()` වැනි පුනරාවර්තනය විය හැකි ඕනෑම දෙයක්.</li>
+    </ul>
+
+    <h3>`range()` ශ්‍රිතය (The `range()` function)</h3>
+    <p>නිශ්චිත වාර ගණනක් ලූපය ක්‍රියාත්මක කිරීමට `range()` function එක ඉතාම ප්‍රයෝජනවත්. `range()` මගින් සංඛ්‍යා අනුක්‍රමයක් (sequence of numbers) ජනනය කරනවා.</p>
+    <ul>
+        <li>`range(5)` -> 0, 1, 2, 3, 4 (සංඛ්‍යා 5ක්, 0 සිට 4 දක්වා)</li>
+        <li>`range(1, 6)` -> 1, 2, 3, 4, 5 (1 සිට 5 දක්වා)</li>
+        <li>`range(0, 10, 2)` -> 0, 2, 4, 6, 8 (0 සිට 9 දක්වා, 2 ගානේ වැඩිවෙමින්)</li>
+    </ul>
+
+    <h3>ප්‍රායෝගික For Loop උදාහරණ</h3>
+    <h4>1. 1 සිට 5 දක්වා මුද්‍රණය කිරීම:</h4>
+    <pre><code>
+print("Numbers from 1 to 5:")
+for number in range(1, 6):
+    print(number)
+    </code></pre>
+    
+    <h4>2. List එකක ඇති නම් මුද්‍රණය කිරීම:</h4>
+    <pre><code>
+fruits = ["Apple", "Banana", "Cherry", "Orange"]
+print("Available fruits:")
+for fruit in fruits:
+    print("- " + fruit)
+    </code></pre>
+
+    <h4>3. ගුණන චක්‍රයක් (Multiplication Table) සෑදීම:</h4>
+    <pre><code>
+# 5 times table
+number_to_multiply = 5
+print(f"Multiplication table for {number_to_multiply}:")
+
+for i in range(1, 11):  # Loop from 1 to 10
+    result = number_to_multiply * i
+    print(f"{number_to_multiply} x {i} = {result}")
+    </code></pre>
+
+    <hr>
+    
+    <h2>While Loop | කොන්දේසියක් සපුරන තුරු 🔁</h2>
+    <p><strong>While Loop</strong> එකක් භාවිතා වෙන්නේ යම්කිසි කාර්යයක් **කොන්දේසියක් සත්‍ය (True) වන තාක් කල්** නැවත නැවතත් කිරීමටයි. මෙහිදී ලූපය කොපමණ වාරයක් ක්‍රියාත්මක වේදැයි අපි කලින්ම දන්නේ නැහැ. කොන්දේසිය අසත්‍ය (False) වූ සැනින් ලූපය නතර වෙනවා.</p>
+    
+    <h3>Python හි While Loop Syntax එක</h3>
+    <pre><code>
+while condition:
+    # Code to be repeated as long as the condition is True
+    # This is the loop body
+    # IMPORTANT: Update the variable used in the condition
+    </code></pre>
+    <ul>
+        <li>`while`: while loop එකක් බව කියන keyword එක.</li>
+        <li>`condition`: `True` හෝ `False` ලෙස ප්‍රතිඵලයක් දෙන ඕනෑම තර්කයක්.</li>
+    </ul>
+    <div class="alert alert-warning">
+        <strong>අවවාදයයි:</strong> While loop එකකදී, ලූපය ඇතුළේ කොන්දේසියට අදාළ විචල්යය යාවත්කාලීන (update) කිරීමට අමතක කළහොත්, කොන්දේසිය කිසිදා අසත්‍ය නොවන නිසා ලූපය අනන්තව (infinitely) ක්‍රියාත්මක වේ.
+    </div>
+
+    <h3>ප්‍රායෝගික While Loop උදාහරණ</h3>
+    <h4>1. 1 සිට 5 දක්වා මුද්‍රණය කිරීම (For Loop එක කළ දෙයම):</h4>
+    <pre><code>
+print("Numbers from 1 to 5:")
+counter = 1  # 1. Initialization
+while counter <= 5:  # 2. Condition
+    print(counter)   # 3. Body
+    counter = counter + 1  # 4. Update
+    </code></pre>
+
+    <h4>2. පරිශීලකයා 'quit' ලෙස type කරන තුරු input ගැනීම:</h4>
+    <pre><code>
+user_input = ""
+while user_input.lower() != "quit":
+    user_input = input("Enter a message (type 'quit' to exit): ")
+    print(f"You typed: {user_input}")
+
+print("Goodbye!")
+    </code></pre>
+
+    <h4>3. සරල Guessing Game එකක්:</h4>
+    <pre><code>
+import random
+
+secret_number = random.randint(1, 10)
+guess = 0
+
+print("I'm thinking of a number between 1 and 10.")
+while guess != secret_number:
+    guess = int(input("What is your guess? "))
+    if guess < secret_number:
+        print("Too low! Try again.")
+    elif guess > secret_number:
+        print("Too high! Try again.")
+
+print("Congratulations! You guessed it right!")
+    </code></pre>
+
+    <hr>
+    
+    <h2>ලූප් පාලනය කිරීම (Advanced Loop Control) ⚙️</h2>
+    <p>සමහර වෙලාවට අපිට ලූපයක සාමාන්‍ය ගමනට බාධා කරන්න සිද්ධ වෙනවා. එක්කෝ ලූපය සම්පූර්ණයෙන්ම නතර කරන්න, නැත්නම් වත්මන් වටය විතරක් මඟහැරලා ඊළඟ වටයට යන්න. මේ සඳහා `break` සහ `continue` කියන ප්‍රකාශන (statements) යොදාගන්නවා.</p>
+
+    <h3>1. `break` ප්‍රකාශය: ලූපයෙන් වහාම ඉවත් වීම</h3>
+    <p>`break` statement එක හමුවූ සැනින්, පරිගණකය එම ලූපය සම්පූර්ණයෙන්ම නතර කර, ලූපයෙන් පසුව ඇති කේතය ක්‍රියාත්මක කිරීම ආරම්භ කරනවා. </p>
+    <h4>උදාහරණය: List එකක 'Sunil' යන නම සෙවීම</h4>
+    <p>'Sunil' හමුවූ සැනින් සෙවීම නතර කළ හැකියි, ඉතිරි අයව check කිරීම අනවශ්‍යයි.</p>
+    <pre><code>
+student_names = ["Nimal", "Kamala", "Sunil", "Amara", "Ruwan"]
+
+for name in student_names:
+    print("Checking:", name)
+    if name == "Sunil":
+        print("Found Sunil! Stopping the search.")
+        break  # Exit the loop immediately
+    
+print("Loop finished.")
+    </code></pre>
+
+    <h3>2. `continue` ප්‍රකාශය: වත්මන් වටය මඟ හැරීම</h3>
+    <p>`continue` statement එක හමුවූ විට, ලූපයේ වත්මන් වටයේ (current iteration) ඉතිරි කේත කොටස ක්‍රියාත්මක නොකර, ඊළඟ වටය ආරම්භ කරනවා. ලූපය සම්පූර්ණයෙන් නතර වෙන්නේ නැහැ.</p>
+    <h4>උදාහරණය: 1 සිට 10 දක්වා ඇති ඔත්තේ සංඛ්‍යා මඟහැර ඉරට්ටේ සංඛ්‍යා පමණක් මුද්‍රණය කිරීම</h4>
+    <pre><code>
+for number in range(1, 11):
+    if number % 2 != 0:  # Check if the number is odd
+        continue  # If it's odd, skip to the next number
+    print(number) # This line only runs for even numbers
+    </code></pre>
+
+    <h3>3. Nested Loops (එකක් තුළ තවත් ලූපයක්)</h3>
+    <p>එක් ලූපයක් ඇතුළේ තවත් ලූපයක් ලිවීම Nested Loops ලෙස හඳුන්වනවා. පිටතින් ඇති ලූපයේ (outer loop) එක වටයක් සඳහා, ඇතුළත ලූපය (inner loop) සම්පූර්ණයෙන්ම ක්‍රියාත්මක වී අවසන් වෙනවා.</p>
+    <p>මෙය ඔරලෝසුවක පැය කටුව සහ මිනිත්තු කටුව වගෙයි. පැය කටුව එක පියවරක් යන්න, මිනිත්තු කටුව සම්පූර්ණ වට 60ක්ම යන්න ඕන.</p>
+    <h4>උදාහරණය: තරු (*) වලින් හැදූ රටාවක් (Pattern) මුද්‍රණය කිරීම</h4>
+    <pre><code>
+# This will print a 3x5 rectangle of stars
+for row in range(3):      # Outer loop for rows
+    for column in range(5): # Inner loop for columns
+        print("*", end=" ") # Print a star and stay on the same line
+    print() # After the inner loop finishes, move to the next line
+    </code></pre>
+    <p><strong>ප්‍රතිදානය (Output):</strong></p>
+    <pre><code>
+* * * * * * * * * * * * * * * </code></pre>
+
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>ලූප්ස් යනු programming වලදී පුනරාවර්තන කාර්යයන් පහසුවෙන් සහ කාර්යක්ෂමව කරගැනීමට ඇති අද්විතීය මෙවලමකි. ඔබ මේ සංකල්පය ප්‍රගුණ කළා යනු, ඔබට වඩාත් සංකීර්ණ සහ ප්‍රයෝජනවත් පරිගණක වැඩසටහන් ලිවීමේ හැකියාව ලැබුණා යන්නයි.</p>
+    <p>අපි ඉගෙන ගත් ප්‍රධාන කරුණු:</p>
+    <ul>
+        <li><strong>ලූපයක්</strong> යනු කොන්දේසියක් සපුරන තාක් කේත කොටසක් නැවත නැවත ක්‍රියාත්මක කිරීමයි.</li>
+        <li><strong>For Loop:</strong> ක්‍රියාත්මක විය යුතු වාර ගණන ඔබ කලින්ම දන්නා විට භාවිතා කරයි (Definite Iteration).</li>
+        <li><strong>While Loop:</strong> යම් කොන්දේසියක් සත්‍ය වන තාක් ක්‍රියාත්මක කිරීමට භාවිතා කරයි. වාර ගණන කලින් නොදනී (Indefinite Iteration).</li>
+        <li><strong>`break`</strong> මගින් ලූපය වහාම නතර කරන අතර, <strong>`continue`</strong> මගින් වත්මන් වටය පමණක් මඟ හරියි.</li>
+        <li><strong>Nested Loops</strong> යනු ලූපයක් තුළ තවත් ලූපයක් භාවිතා කිරීමයි.</li>
+    </ul>
+    <p>දැන් ඔබ විචල්යයන් සහ ලූප්ස් යන මූලික කුළුණු දෙකම ගැන දන්නවා. දැන් කළ යුත්තේ මේවා භාවිතා කර විවිධ ගැටළු විසඳීමට උත්සාහ කිරීමයි. මෙම ලිපියේ ඇති උදාහරණ ඔබම type කර, ඒවායේ අගයන් වෙනස් කර ලැබෙන ප්‍රතිඵල බලන්න. එයින් ඔබේ අවබෝධය තවත් වැඩි දියුණු වනු ඇත.</p>
+    <p><strong>ඊළඟට මොකක්ද?</strong> ඔබ දැන් කේත නැවත නැවතත් ක්‍රියාත්මක කරවන්න දන්නවා. ඊළඟට, අපි මේ කේත කොටස් පිළිවෙලට සංවිධානය කර, අවශ්‍ය විටෙක නැවත නැවත භාවිතා කරන්නේ කෙසේදැයි ඉගෙන ගනිමු. අපේ ඊළඟ ලිපිය වන **"ෆංක්ෂන් (Function) යනු කුමක්ද?"** කියවන්නට අපි ඔබට ආරාධනා කරනවා!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

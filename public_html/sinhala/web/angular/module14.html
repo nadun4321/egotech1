@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 14: Best Practices & Project Work</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+        .hero {
+            background-color: #198754;
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 14: හොඳම පිළිවෙත් සහ ව්‍යාපෘතිය (Best Practices & Project Work)</h1>
+            <p class="lead">සුභ පැතුම්! ඔබ Angular හි මූලික සහ උසස් සංකල්ප רבותක් ඉගෙනගෙන ඇත. දැන්, එම දැනුම વ્યવહારිකව යොදා ගනිමින්, පිරිසිදු, නඩත්තු කළ හැකි, සහ පරිමාණය කළ හැකි යෙදුම් ගොඩනගන ආකාරය ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular Style Guide (විලාසිතා මාර්ගෝපදේශය)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular කණ්ඩායම විසින්ම යෝජනා කරන ලද style guide එකක් ඇත. එය අනුගමනය කිරීමෙන් ඔබගේ කේතය වඩාත් කියවීමට පහසු, ස්ථාවර (consistent) සහ වෙනත් developers ලාට තේරුම් ගැනීමට පහසු වේ.</p>
+                <p>ප්‍රධාන කරුණු කිහිපයක්:</p>
+                <ul>
+                    <li><b>File Naming:</b> ගොනු නම් කිරීමේදී `feature.type.ts` රටාව අනුගමනය කරන්න (උදා: `hero-list.component.ts`, `auth.service.ts`).</li>
+                    <li><b>Single Responsibility Principle:</b> සෑම ගොනුවකටම (component, service) එක් නිශ්චිත කාර්යයක් පමණක් තිබිය යුතුය.</li>
+                    <li><b>Selector Prefixes:</b> Component selectors සඳහා පොදු prefix එකක් භාවිතා කරන්න (උදා: `app-` හෝ ඔබේ ආයතනයට/ව්‍යාපෘතියට අදාළ prefix එකක්).</li>
+                    <li><b>Lifecycle Hooks:</b> Lifecycle hook methods, class එකේ properties සහ constructor එකෙන් පසුව පිළිවෙලට යොදන්න.</li>
+                </ul>
+                <a href="https://angular.io/guide/styleguide" target="_blank" class="btn btn-info">Official Angular Style Guide වෙත පිවිසෙන්න</a>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>විශාල යෙදුම් ව්‍යුහගත කිරීම</h3>
+            </div>
+            <div class="card-body">
+                <p>යෙදුම විශාල වන විට, සියලුම components, services ආදිය `AppModule` එකට එකතු කිරීම කළමනාකරණය කිරීමට අපහසු වේ. එමනිසා, යෙදුම කුඩා, තාර්කික modules වලට කඩා වෙන් කිරීම (modularization) ඉතා වැදගත් වේ.</p>
+                
+                <h5>Core Module</h5>
+                <p>යෙදුම ආරම්භයේදී එක් වරක් පමණක් load විය යුතු singleton services (උදා: `AuthService`, `LoggerService`) සහ යෙදුමටම පොදු වන components (උදා: `NavbarComponent`, `FooterComponent`) මෙහි අඩංගු වේ. `CoreModule` එක `AppModule` එකට පමණක් import කරයි.</p>
+
+                <h5>Shared Module</h5>
+                <p>යෙදුමේ විවිධ feature modules අතර බෙදාහදා ගන්නා components, directives, සහ pipes මෙහි අඩංගු වේ (උදා: `SpinnerComponent`, `CustomCardComponent`). `SharedModule` එක අවශ්‍ය ඕනෑම feature module එකකට import කළ හැක.</p>
+
+                <h5>Feature Modules</h5>
+                <p>යෙදුමේ නිශ්චිත ව්‍යාපාරික අංශයකට (business domain) අදාළ ක්‍රියාකාරීත්වය මෙහි අඩංගු වේ (උදා: `OrdersModule`, `ProductsModule`, `AdminModule`). මේවා බොහෝ විට Lazy Loading සමඟ භාවිතා කරයි.</p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>පිරිසිදු කේතය සහ දෝෂ හැසිරවීම (Clean Code & Error Handling)</h3>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><b>Clean Code:</b> කියවීමට පහසු, තේරුම් ගැනීමට පහසු, සහ නඩත්තු කිරීමට පහසු වන පරිදි කේතය ලියන්න. අර්ථවත් variable නම් භාවිතා කරන්න. Functions කුඩාවට සහ එක් කාර්යයක් පමණක් කරන ලෙස ලියන්න.</li>
+                    <li><b>Error Handling:</b> `HttpClient` Interceptors භාවිතයෙන් HTTP errors මධ්‍යගතව හැසිරවිය හැක. පරිශීලකයාට තේරුම් ගත හැකි දෝෂ පණිවිඩ (user-friendly error messages) පෙන්වන්න.</li>
+                    <li><b>Logging:</b> යෙදුමේ සිදුවන දෝෂ සහ වැදගත් සිදුවීම් log කිරීමට logging service එකක් භාවිතා කරන්න.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="hero text-center">
+            <h2 class="display-6">Capstone ව්‍යාපෘතිය: ඔබගේ දැනුම ප්‍රායෝගිකව යොදාගන්න!</h2>
+            <p class="lead">දැන් ඔබගේ වාරයයි! මෙම පාඨමාලාවේදී ඉගෙන ගත් සියලුම සංකල්ප භාවිතා කර සම්පූර්ණ Angular යෙදුමක් මුල සිට අග දක්වා ගොඩනගන්න.</p>
+            <p><strong>ව්‍යාපෘති අදහස්:</strong></p>
+            <ul>
+                <li>To-Do List App (CRUD functionality, state management)</li>
+                <li>Blog (Routing, fetching data from an API, forms for comments)</li>
+                <li>E-commerce Product Listing Page (Component communication, state management)</li>
+            </ul>
+            <p>මෙම ව්‍යාපෘතිය ඔබගේ portfolio එකට වටිනා එකතු කිරීමක් වනු ඇත. ඔබට සුභ ගමන්!</p>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module13.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 13)</a>
+            <a href="index.html" class="btn btn-success">පාඨමාලාව අවසන්! මුල් පිටුවට යන්න &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

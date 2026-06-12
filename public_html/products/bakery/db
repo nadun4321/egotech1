@@ -1,0 +1,14 @@
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `image_url` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- You can optionally insert some sample data:
+INSERT INTO `products` (`name`, `price`, `image_url`) VALUES
+('Classic Croissant', 2.50, 'https://images.unsplash.com/photo-1549932271-6147171a396d?w=400'),
+('Chocolate Eclair', 3.75, 'https://images.unsplash.com/photo-1627834571083-b0c6ea62a48d?w=400'),
+('Sourdough Bread', 5.00, 'https://images.unsplash.com/photo-1594492420928-1120b06b359c?w=400');

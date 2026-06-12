@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 11: Advanced Topics (උසස් මාතෘකා)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 11: Advanced Topics (උසස් මාතෘකා)</h1>
+            <p class="lead">ඔබගේ Angular යෙදුම් වලට නව මානයක් එක් කරන ගතික components, animations, server-side rendering, සහ ආරක්ෂාව වැනි උසස් සංකල්ප පිළිබඳව ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Dynamic Components (ගතික සංරචක)</h3>
+            </div>
+            <div class="card-body">
+                <p>සාමාන්‍යයෙන්, component එකක් template එක තුළ selector (`<app-my-component>`) එකක් ලෙස ස්ථිරවම යොදනු ලැබේ. නමුත් සමහර අවස්ථාවලදී, ධාවන වේලාවේදී (at runtime) යම් කොන්දේසියකට අනුව component එකක් load කිරීමට අවශ්‍ය වේ.</p>
+                <p>උදාහරණයක් ලෙස, පරිශීලකයාගේ ක්‍රියාවක් මත පදනම්ව විවිධ වර්ගයේ pop-up modals හෝ dashboards වලට widgets එකතු කිරීම වැනි අවස්ථාවලදී Dynamic Components භාවිතා වේ. මෙය `ViewContainerRef` භාවිතයෙන් සිදු කළ හැක.</p>
+                 <pre><code class="language-typescript">// Conceptual Example
+import { Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { AdBannerComponent } from './ad-banner.component';
+
+@Component({ ... })
+export class AdHostComponent {
+  @ViewChild('adHost', { read: ViewContainerRef, static: true }) adHost: ViewContainerRef;
+
+  loadAd() {
+    this.adHost.clear();
+    const componentRef = this.adHost.createComponent(AdBannerComponent);
+    // You can now interact with the componentRef.instance
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular Animations</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular හි animation framework එක මගින් පරිශීලක අත්දැකීම (user experience) වැඩි දියුණු කරන සංකීර්ණ සහ අලංකාර animations නිර්මාණය කිරීමට ඉඩ සලසයි. මෙය CSS animations වලට වඩා ප්‍රබල වන අතර component එකේ state (තත්ත්වය) මත පදනම්ව animations පාලනය කළ හැක.</p>
+                <p>මෙය භාවිතා කිරීමට `BrowserAnimationsModule` import කළ යුතුය. Animations `trigger`, `state`, `style`, `transition`, සහ `animate` වැනි functions භාවිතයෙන් `@Component` decorator එකේ `animations` metadata එක තුළ නිර්වචනය කරයි.</p>
+                <pre><code class="language-typescript">@Component({
+  ...
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        height: '200px',
+        opacity: 1,
+        backgroundColor: 'yellow'
+      })),
+      state('closed', style({
+        height: '100px',
+        opacity: 0.5,
+        backgroundColor: 'green'
+      })),
+      transition('open => closed', [
+        animate('1s')
+      ]),
+      transition('closed => open', [
+        animate('0.5s')
+      ]),
+    ]),
+  ],
+})
+export class OpenCloseComponent {
+  isOpen = true;
+
+  toggle() {
+    this.isOpen = !this.isOpen;
+  }
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Server-Side Rendering (SSR) සහ Static Site Generation (SSG)</h3>
+            </div>
+            <div class="card-body">
+                <p>පෙරනිමියෙන්, Angular යෙදුමක් Client-Side Rendered (CSR) වේ. එනම්, browser එක මගින් JavaScript load කර HTML එක ගොඩනගනු ලැබේ. මෙය SEO (Search Engine Optimization) සහ ආරම්භක කාර්ය සාධනයට (initial performance) අහිතකර ලෙස බලපෑ හැක.</p>
+                <ul>
+                    <li><b>Server-Side Rendering (SSR):</b> Angular Universal භාවිතයෙන්, පරිශීලකයාට පිටුව ලැබීමට පෙර server එකේදී සම්පූර්ණ HTML පිටුව render කරනු ලැබේ. මෙය SEO සහ First Contentful Paint (FCP) වැඩි දියුණු කරයි.</li>
+                    <li><b>Static Site Generation (SSG):</b> build time එකේදී සියලුම පිටු pre-render කර static HTML ගොනු ලෙස සකසයි. මෙය blogs හෝ documentation අඩවි වැනි අන්තර්ගතය නිතර වෙනස් නොවන යෙදුම් සඳහා ඉතා වේගවත් විසඳුමකි.</li>
+                </ul>
+                <p>Angular CLI command: <code>ng add @angular/ssr</code></p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Internationalization (i18n) & Localization</h3>
+            </div>
+            <div class="card-body">
+                <p><b>Internationalization (i18n)</b> යනු යෙදුම විවිධ භාෂා සහ සංස්කෘතීන් සඳහා පහසුවෙන් අනුවර්තනය කළ හැකි වන පරිදි නිර්මාණය කිරීමේ ක්‍රියාවලියයි.</p>
+                <p>Angular හි ඇති built-in i18n framework එක මගින්:</p>
+                <ul>
+                    <li>Component templates වල ඇති text පරිවර්තනය කිරීමට.</li>
+                    <li>දිනයන් (dates), සංඛ්‍යා (numbers), සහ මුදල් (currencies) විවිධ කලාප වලට ගැලපෙන පරිදි format කිරීමට.</li>
+                    <li>බහුවචන (plurals) හැසිරවීමට.</li>
+                </ul>
+                <p>මෙය `i18n` attribute එක template එකට එකතු කිරීමෙන් සිදු කරයි. ඉන්පසු CLI tool එකක් භාවිතයෙන් පරිවර්තන ගොනු (translation files) නිර්මාණය කළ හැක.</p>
+                <pre><code class="language-html">&lt;h1 i18n&gt;Hello World!&lt;/h1&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Security (ආරක්ෂාව)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular මගින් පොදු web-application අවදානම් කිහිපයකින් ආරක්ෂා වීමට built-in ආරක්ෂණ යාන්ත්‍රණ සපයයි.</p>
+                <ul>
+                    <li><b>Cross-Site Scripting (XSS):</b> Angular විසින් සියලුම දත්ත default ලෙසම untrusted ලෙස සලකයි. DOM එකට යම් අගයක් bind කරන විට, Angular එය sanitize (පිරිසිදු) කර භයානක විය හැකි script tags වැනි දේ ඉවත් කරයි.</li>
+                    <li><b>Cross-Site Request Forgery (CSRF/XSRF):</b> `HttpClient` මගින් CSRF حملات වැළැක්වීමට සහාය දක්වන යාන්ත්‍රණයක් සපයයි.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module10.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 10)</a>
+            <a href="module12.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 12) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

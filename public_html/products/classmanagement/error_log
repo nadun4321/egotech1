@@ -1,0 +1,305 @@
+[03-Sep-2025 03:48:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[03-Sep-2025 03:53:22 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[03-Sep-2025 03:54:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[07-Sep-2025 22:11:20 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[07-Sep-2025 22:12:15 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[08-Sep-2025 04:08:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[08-Sep-2025 04:09:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[09-Sep-2025 16:21:21 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[09-Sep-2025 17:22:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[10-Sep-2025 15:27:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[12-Sep-2025 05:06:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[15-Sep-2025 15:08:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[15-Sep-2025 16:49:40 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[19-Sep-2025 17:42:47 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[20-Sep-2025 06:11:28 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[09-Oct-2025 06:42:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[11-Oct-2025 12:07:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[13-Oct-2025 00:21:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[14-Oct-2025 10:07:29 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[14-Oct-2025 12:45:04 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[16-Oct-2025 13:15:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[16-Oct-2025 13:15:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Oct-2025 16:42:06 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Oct-2025 21:23:34 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[18-Oct-2025 13:13:52 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[19-Oct-2025 13:13:11 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[19-Oct-2025 22:05:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[20-Oct-2025 17:34:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[21-Oct-2025 01:32:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[21-Oct-2025 10:47:50 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[29-Oct-2025 23:31:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[07-Nov-2025 08:10:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[07-Nov-2025 08:14:31 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[09-Nov-2025 08:19:24 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[09-Nov-2025 08:28:17 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[13-Nov-2025 13:49:33 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[13-Nov-2025 13:50:30 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[14-Nov-2025 18:14:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[14-Nov-2025 19:29:05 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Nov-2025 00:19:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Nov-2025 01:31:56 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Nov-2025 09:06:47 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Nov-2025 16:01:21 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[17-Nov-2025 19:04:36 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[18-Nov-2025 10:18:34 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[18-Nov-2025 23:18:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[19-Nov-2025 10:21:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[19-Nov-2025 17:37:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[20-Nov-2025 09:58:07 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[20-Nov-2025 15:33:25 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[20-Nov-2025 15:57:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[21-Nov-2025 15:36:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[21-Nov-2025 18:55:11 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[24-Nov-2025 23:47:20 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 /home/egotechw/public_html/products/classmanagement/login.php(3): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8
+[25-Nov-2025 00:04:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/classmanagement/db.php:8
+Stack trace:
+#0 /home/egotechw/public_html/products/classmanagement/db.php(8): mysqli->__construct()
+#1 {main}
+  thrown in /home/egotechw/public_html/products/classmanagement/db.php on line 8

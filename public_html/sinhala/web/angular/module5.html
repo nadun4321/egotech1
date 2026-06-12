@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 5: Dependency Injection & Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 5: Dependency Injection & Services</h1>
+            <p class="lead">Component එකක තර්කනය (logic) සහ දත්ත ලබාගැනීම වැනි කාර්යයන් වෙන් කර, කේතය වඩාත් සංවිධානාත්මක සහ නැවත භාවිත කළ හැකි (reusable) කරන්නේ කෙසේදැයි Services සහ Dependency Injection හරහා ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Services යනු කුමක්ද? ඒවා භාවිතා කළ යුත්තේ කවදාද?</h3>
+            </div>
+            <div class="card-body">
+                <p><b>Service</b> එකක් යනු නිශ්චිත කාර්යයක් සඳහා වෙන්වූ, හොඳින් අර්ථ දක්වන ලද TypeScript class එකකි. Component එකක් සෘජුවම කළ යුතු නොවන කාර්යයන් Services වලට පැවරිය හැක.</p>
+                <p>උදාහරණ:</p>
+                <ul>
+                    <li>වෙබ් සේවාදායකයකින් (web server) දත්ත ලබා ගැනීම (Fetching data from an API).</li>
+                    <li>Browser එකේ local storage එකට දත්ත ලිවීම/කියවීම.</li>
+                    <li>ලොග් කිරීම (Logging).</li>
+                    <li>යෙදුම පුරා බෙදාහදා ගත යුතු දත්ත හෝ තර්කනය (Share data or logic across components).</li>
+                </ul>
+                <p>Services භාවිතා කිරීමෙන්, අපගේ Components සැහැල්ලු වන අතර දර්ශනය (view) පාලනය කිරීමට පමණක් අවධානය යොමු කරයි. තර්කනය Service එකක ඇති නිසා, එය අවශ්‍ය ඕනෑම Component එකක නැවත භාවිත කළ හැක.</p>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular හි Dependency Injection (DI) පද්ධතිය</h3>
+            </div>
+            <div class="card-body">
+                <p><b>Dependency Injection (DI)</b> යනු design pattern එකකි. එහිදී, class එකක් (උදා: Component එකක්) තමන්ට අවශ්‍ය dependencies (උදා: Service එකක්) තමන් විසින්ම නිර්මාණය කරගැනීම වෙනුවට, පිටතින් (framework එක මගින්) ලබා ගනී.</p>
+                <p>සරලව කිවහොත්, Component එක "මට X service එක අවශ්‍යයි" කියා ඉල්ලීමක් කරයි, Angular විසින් එම service එකේ instance (පිටපතක්) නිර්මාණය කර Component එකට ලබා දෙයි. Component එකට service එක නිර්මාණය වන ආකාරය ගැන කරදර වීමට අවශ්‍ය නැත.</p>
+                
+                <h5>DI ක්‍රියා කරන ආකාරය:</h5>
+                <ol>
+                    <li><b>Service එක නිර්මාණය කිරීම:</b> පළමුව, අපි Service class එකක් සාදා, එයට `@Injectable()` decorator එක යොදමු.</li>
+                    <li><b>Service එක ලියාපදිංචි කිරීම (Registering):</b> Service එක Angular injector එකට ලියාපදිංචි කළ යුතුය. මෙය සාමාන්‍යයෙන් `@Injectable({ providedIn: 'root' })` ලෙස සිදු කරයි.</li>
+                    <li><b>Service එක Inject කිරීම:</b> Component එකේ constructor එක තුළ, අපට අවශ්‍ය service එක type එකක් ලෙස සඳහන් කිරීමෙන් Angular විසින් එය inject කරනු ඇත.</li>
+                </ol>
+
+                <p><b>Service එකක් generate කිරීමට CLI command එක:</b> <code>ng generate service user-data</code></p>
+                <pre><code class="language-typescript">// user-data.service.ts
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root' // Registers this service at the root level
+})
+export class UserDataService {
+  getUsers() {
+    return [
+      { id: 1, name: 'කසුන්' },
+      { id: 2, name: 'නදීශා' }
+    ];
+  }
+}</code></pre>
+                <pre><code class="language-typescript">// user-list.component.ts
+import { Component, OnInit } from '@angular/core';
+import { UserDataService } from '../user-data.service'; // Import the service
+
+@Component({
+  selector: 'app-user-list',
+  template: `
+    &lt;ul&gt;
+      &lt;li *ngFor="let user of users"&gt;{{ user.name }}&lt;/li&gt;
+    &lt;/ul&gt;
+  `
+})
+export class UserListComponent implements OnInit {
+  users: any[];
+
+  // 1. Ask for the service in the constructor
+  constructor(private userDataService: UserDataService) { }
+
+  ngOnInit(): void {
+    // 2. Use the service
+    this.users = this.userDataService.getUsers();
+  }
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Providers සහ Singleton Services</h3>
+            </div>
+            <div class="card-body">
+                <p><b>Provider</b> එකක් යනු dependency එකක් නිර්මාණය කරන්නේ කෙසේදැයි Angular injector එකට පවසන උපදෙසකි.</p>
+                
+                <h5>Singleton Services</h5>
+                <p><code>@Injectable({ providedIn: 'root' })</code> ලෙස service එකක් ලියාපදිංචි කළ විට, Angular විසින් එම service එකේ එකම එක instance (පිටපතක්) පමණක් සම්පූර්ණ යෙදුම සඳහාම නිර්මාණය කරයි. මෙය <b>Singleton</b> ලෙස හැඳින්වේ.</p>
+                <p>මෙයින් අදහස් වන්නේ, යෙදුමේ ඕනෑම තැනක සිට මෙම service එකට දත්තයක් එකතු කළහොත්, එම දත්ත යෙදුමේ වෙනත් ඕනෑම තැනක සිට ලබාගත හැකි බවයි. මෙය components අතර දත්ත බෙදාහදා ගැනීම සඳහා ඉතා ප්‍රයෝජනවත් වේ.</p>
+                
+                <h5>වෙනත් Provider Scopes</h5>
+                <p><code>'root'</code> වලට අමතරව, module level එකේ හෝ component level එකේ ද services register කළ හැකිය. Component level එකේ register කළහොත්, එම component එකේ සෑම instance එකක් සඳහාම service එකේ නව instance එකක් නිර්මාණය වේ.</p>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module4.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 4)</a>
+            <a href="module6.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 6) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

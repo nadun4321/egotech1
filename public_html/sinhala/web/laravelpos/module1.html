@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1 - Laravel 11 Setup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* CHANGE: Removed unnecessary padding-top from the body */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+        code {
+            background-color: #e9ecef;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.2rem;
+            font-size: 0.9em;
+            color: #c7254e;
+        }
+        pre code {
+            font-size: 1em; /* Ensure code in <pre> blocks is not too small */
+        }
+        .sinhala-note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 1: Laravel 11 Setup & Project Introduction</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>1. Laravel 11 Installation with Composer</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Laravel install කිරීමට Composer භාවිතා කරයි. Composer යනු PHP සඳහා වන dependency manager එකකි. ඔබගේ පරිගණකයේ Composer ස්ථාපනය කර නොමැති නම්, <a href="https://getcomposer.org/" target="_blank">getcomposer.org</a> වෙතින් එය install කරගන්න.
+            </p>
+            <p>
+                Terminal (Command Prompt හෝ Git Bash) එක open කර පහත command එක run කරන්න. මෙමගින් <code>pos_system</code> නමින් නව Laravel project එකක් නිර්මාණය වේ.
+            </p>
+            <pre><code class="d-block p-3">composer create-project laravel/laravel pos_system</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>2. VS Code Environment Setup</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Visual Studio Code (VS Code) යනු අපගේ project එක develop කිරීමට භාවිතා කරන code editor එකයි. ඔබට එය <a href="https://code.visualstudio.com/" target="_blank">මෙතනින්</a> download කරගත හැක.
+            </p>
+            <p>VS Code install කළ පසු, පහත extensions ස්ථාපනය කර ගැනීමෙන් ඔබේ කාර්යය පහසු වේ:</p>
+            <ul>
+                <li><strong>Laravel Blade Snippets</strong> - Blade syntax සඳහා උපකාරී වේ.</li>
+                <li><strong>Laravel Goto View</strong> - Controller සිට View file එකට පහසුවෙන් යෑමට.</li>
+                <li><strong>PHP Intelephense</strong> - PHP code සඳහා auto-completion සහ error checking.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>3. Folder Structure Overview</h4>
+        </div>
+        <div class="card-body">
+            <p>Laravel project එකේ folder structure එක ගැන මූලික අවබෝධයක් ලබාගනිමු.</p>
+            <ul>
+                <li><code>app/</code> - අපගේ application එකේ core logic (Models, Controllers) මෙහි අඩංගු වේ.</li>
+                <li><code>routes/</code> - Web pages සඳහා URL (<code>web.php</code>) සහ API endpoints (<code>api.php</code>) define කරන්නේ මෙහිය.</li>
+                <li><code>resources/views/</code> - HTML/Blade files (අපගේ User Interface) මෙහි තැන්පත් කර ඇත.</li>
+                <li><code>public/</code> - CSS, JavaScript, සහ images වැනි public files මෙහි ඇත.</li>
+                <li><code>.env</code> - Database connection, App URL වැනි Environment configurations මෙහි අඩංගු වේ.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>4. Start Development Server</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Project එක run කිරීමට, terminal එකේ project directory එකට යන්න (<code>cd pos_system</code>) සහ පහත command එක run කරන්න.
+            </p>
+            <pre><code class="d-block p-3">php artisan serve</code></pre>
+            <p>
+                දැන් ඔබේ web browser එකේ <code>http://127.0.0.1:8000</code> address එකට ගිය විට Laravel welcome page එක දර්ශනය වනු ඇත.
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>5. Sinhala Explanation of MVC Concept</h4>
+        </div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>MVC (Model-View-Controller) යනු කුමක්ද?</h5>
+                <p>
+                    MVC කියන්නේ application එකක් නිර්මාණය කිරීමේදී එහි කොටස් තුනකට වෙන් කර, සංවිධානාත්මකව තබා ගැනීමට යොදාගන්නා ක්‍රමවේදයක් (architectural pattern).
+                </p>
+                <ul>
+                    <li>
+                        <strong>Model (මොඩලය):</strong> 
+                        මෙය අපේ data සමග වැඩ කරන කොටසයි. Database එකෙන් දත්ත ගැනීම, අලුත් දත්ත ඇතුලත් කිරීම වැනි දේ කරන්නේ Model එකෙන්. සරලවම, මෙය අපේ app එකේ මොලය වගේ. (උදා: Product, User).
+                    </li>
+                    <li>
+                        <strong>View (දර්ශනය):</strong>
+                        User ට පේන කොටස (User Interface). HTML, CSS වලින් හැදෙන web pages මෙයට අයත් වේ. Model එකෙන් ලැබෙන data user ට ලස්සනට පෙන්වන්නේ View එකෙන්.
+                    </li>
+                    <li>
+                        <strong>Controller (පාලකය):</strong>
+                        Model එකත් View එකත් අතර සම්බන්ධීකාරකයා ලෙස ක්‍රියා කරයි. User කෙනෙක් web page එකකින් යම් request එකක් (උදා: button click) කළ විට, එය භාරගෙන, Model එකෙන් අවශ්‍ය දත්ත ලබාගෙන, එම දත්ත View එකට යවා user ට ප්‍රතිචාරයක් (response) දක්වන්නේ Controller එකෙන්.
+                    </li>
+                </ul>
+                <p><strong>උදාහරණයක්:</strong> ඔබ Restaurant එකකට ගියාම,
+                    <ul>
+                        <li><strong>ඔබ (User)</strong> Menu එක බලලා කෑම order කරනවා.</li>
+                        <li><strong>වේටර් (Controller)</strong> ඔබේ order එක අරගෙන කුස්සියට දෙනවා.</li>
+                        <li><strong>කුස්සිය (Model)</strong> කෑම එක හදලා දෙනවා.</li>
+                        <li><strong>වේටර් (Controller)</strong> ඒ කෑම එක අරන් ඇවිත් <strong>ඔබට (View)</strong> පිළිගන්වනවා.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mb-4">
+    <a href="module2.html" class="btn btn-primary">Next: Module 2 &rarr;</a>
+</footer>
+
+</body>
+</html>

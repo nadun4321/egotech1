@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Bootstrap Grid පද්ධතිය | Bootstrap 5 සිංහල පාඨමාලාව</title>
+
+    <meta name="description" content="Bootstrap 5 හි Grid පද්ධතිය සිංහලෙන් ඉගෙන ගන්න. Containers, Rows, Columns සහ Responsive Breakpoints භාවිතා කර ඕනෑම තිරයකට ගැලපෙන වෙබ් layouts නිර්මාණය කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="bootstrap grid sinhala, responsive layout sinhala, bootstrap columns rows, bootstrap breakpoints, col-md-6, container-fluid, web design sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/bootstrap/module2.html">
+
+    <meta property="og:title" content="Module 2: Bootstrap Grid පද්ධතිය">
+    <meta property="og:description" content="Bootstrap හි බලවත් Grid පද්ධතිය භාවිතයෙන් mobile-first, responsive වෙබ් අඩවි නිර්මාණය කරන ආකාරය ප්‍රායෝගික උදාහරණ සමඟින්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/web/bootstrap/module2.html">
+    <meta property="og:image" content="https://egotechworld.com/images/bootstrap-module2.jpg"> <meta property="og:site_name" content="EgoTechWorld">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 960px;
+            margin: auto;
+            overflow: auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        header, footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        h1, h2, h3 {
+            color: #0d6efd;
+        }
+        .content-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            font-family: "Fira Code", "Courier New", monospace;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-links a {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background: #0b5ed7;
+        }
+        /* Styles for Grid Examples */
+        .example-grid .row {
+            background-color: rgba(13,110,253,0.1);
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        .example-grid .row > [class^="col"] {
+            padding-top: .75rem;
+            padding-bottom: .75rem;
+            background-color: rgba(13,110,253,0.2);
+            border: 1px solid rgba(13,110,253,0.3);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Module 2: Bootstrap Grid පද්ධතිය</h1>
+    </header>
+
+    <div class="container">
+        <main>
+            <section class="content-section" id="intro-to-grid">
+                <h2>1. Grid පද්ධතිය යනු කුමක්ද?</h2>
+                <p>Bootstrap හි Grid පද්ධතිය යනු එහි ඇති වැදගත්ම සහ බලවත්ම අංගයයි. මෙය flexbox තාක්ෂණය මත ගොඩනගා ඇති අතර, ඕනෑම තිර ප්‍රමාණයකට ගැලපෙන පරිදි වෙබ් පිටුවේ අන්තර්ගතය සකස් කිරීමට (responsive layouts) අපට ඉඩ සලසයි. සරලවම, මෙය අපගේ වෙබ් පිටුව තීරු (columns) සහ පේළි (rows) වලට බෙදා කළමනාකරණය කරන පද්ධතියකි.</p>
+                <p>Grid පද්ධතියේ ප්‍රධාන සංරචක තුනකි:</p>
+                <ul>
+                    <li><strong>Container:</strong> සම්පූර්ණ grid එක දරා සිටින ප්‍රධාන රාමුව.</li>
+                    <li><strong>Row:</strong> තීරු (columns) රඳවා තබාගන්නා තිරස් කණ්ඩායම්.</li>
+                    <li><strong>Column:</strong> අපගේ අන්තර්ගතය (content) සැබවින්ම තබන ස්ථානය.</li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="containers">
+                <h2>2. Containers: .container සහ .container-fluid</h2>
+                <p>ඕනෑම grid layout එකක් ආරම්භ විය යුත්තේ container එකකිනි. Bootstrap හි container වර්ග දෙකක් ඇත.</p>
+                <ul>
+                    <li><code>.container</code>: මෙය තිරයේ ප්‍රමාණය අනුව වෙනස් වන, නියමිත පළලක් (fixed-width) සහිත container එකකි. එය දෙපසින් ඉඩ තබා අන්තර්ගතය මැදට ගෙන එයි.</li>
+                    <li><code>.container-fluid</code>: මෙය සෑම විටම තිරයේ සම්පූර්ණ පළල (100% width) පුරා විහිදේ.</li>
+                </ul>
+            </section>
+            
+            <section class="content-section" id="rows-and-columns">
+                <h2>3. Rows සහ Columns ක්‍රියා කරන ආකාරය</h2>
+                <p>Bootstrap හි grid පද්ධතිය පේළියක් (row) තුල තීරු (columns) 12 කට බෙදා ඇත. ඔබට මෙම තීරු 12, ඔබට අවශ්‍ය ආකාරයට කණ්ඩායම් කර විවිධ layouts නිර්මාණය කළ හැක. <strong>සෑම විටම columns, row එකක් තුලත්, rows, container එකක් තුලත් තිබිය යුතුය.</strong></p>
+                <p>උදාහරණයක් ලෙස, ඔබට සමාන පළලකින් යුතු තීරු 3ක් අවශ්‍ය නම්, ඔබට 12/3 = 4 බැගින් තීරු 3ක් සෑදිය හැක. (<code>col-4</code> + <code>col-4</code> + <code>col-4</code> = 12)</p>
+
+                <div class="example-grid">
+                    <div class="row">
+                        <div class="col-4">.col-4</div>
+                        <div class="col-4">.col-4</div>
+                        <div class="col-4">.col-4</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-8">.col-8</div>
+                        <div class="col-4">.col-4</div>
+                    </div>
+                     <div class="row">
+                        <div class="col-6">.col-6</div>
+                        <div class="col-6">.col-6</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="breakpoints">
+                <h2>4. Responsive Breakpoints</h2>
+                <p>Bootstrap හි සැබෑම බලය ඇත්තේ මෙතනය. විවිධ තිර ප්‍රමාණ සඳහා (mobile, tablet, desktop) layout එක වෙනස් කරන්නේ කෙසේදැයි තීරණය කරන්නේ breakpoints මගිනි.</p>
+                <p>Bootstrap හි ප්‍රධාන breakpoints 6ක් ඇත:</p>
+                <ul>
+                    <li><code>xs</code> (Extra small) - <576px (Default)</li>
+                    <li><code>sm</code> (Small) - ≥576px</li>
+                    <li><code>md</code> (Medium) - ≥768px</li>
+                    <li><code>lg</code> (Large) - ≥992px</li>
+                    <li><code>xl</code> (Extra large) - ≥1200px</li>
+                    <li><code>xxl</code> (Extra extra large) - ≥1400px</li>
+                </ul>
+                <p>Class එකේ ව්‍යුහය <code>.col-{breakpoint}-{size}</code> ලෙස වේ. උදාහරණයක් ලෙස, <code>.col-md-6</code> යනු medium (≥768px) තිරයේ සහ ඊට ඉහල තිර වලදී තීරු 6ක පළල ගන්නා ලෙසත්, ඊට අඩු තිර වලදී (sm, xs) සම්පූර්ණ පළල (තීරු 12) ගන්නා ලෙසත් නියම කිරීමකි.</p>
+                
+                <h4>ප්‍රායෝගික උදාහරණය:</h4>
+                <p>පහත කේතය මගින් විශාල තිර (lg) වලදී තීරු 3ක්, මධ්‍යම තිර (md) වලදී තීරු 2ක් සහ කුඩා තිර (sm) වලදී තීරු 1ක් පෙන්වයි.</p>
+                <div class="example-grid">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 col-sm-12">Column 1</div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">Column 2</div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">Column 3</div>
+                    </div>
+                </div>
+                <pre><code>&lt;div class="row"&gt;
+  &lt;div class="col-lg-4 col-md-6 col-sm-12"&gt;Column 1&lt;/div&gt;
+  &lt;div class="col-lg-4 col-md-6 col-sm-12"&gt;Column 2&lt;/div&gt;
+  &lt;div class="col-lg-4 col-md-6 col-sm-12"&gt;Column 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </section>
+            
+            <section class="content-section" id="nesting">
+                <h2>5. Nesting Grids (ග්‍රිඩ් එකක් තුල තවත් ග්‍රිඩ්)</h2>
+                <p>සමහර විට අපට වඩාත් සංකීර්ණ layouts අවශ්‍ය වේ. එවැනි අවස්ථාවක, column එකක් තුල තවත් row එකක් සහ columns නිර්මාණය කිරීමට හැකියාව ඇත. මෙය Nesting ලෙස හැඳින්වේ.</p>
+                 <div class="example-grid">
+                    <div class="row">
+                        <div class="col-sm-9">
+                            Level 1: .col-sm-9
+                            <div class="row">
+                                <div class="col-8 col-sm-6">Level 2: .col-8 .col-sm-6</div>
+                                <div class="col-4 col-sm-6">Level 2: .col-4 .col-sm-6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <pre><code>&lt;div class="row"&gt;
+  &lt;div class="col-sm-9"&gt;
+    Level 1: .col-sm-9
+    &lt;div class="row"&gt;
+      &lt;div class="col-8 col-sm-6"&gt;Level 2: .col-8 .col-sm-6&lt;/div&gt;
+      &lt;div class="col-4 col-sm-6"&gt;Level 2: .col-4 .col-sm-6&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </section>
+
+            <section class="content-section" id="alignment-ordering">
+                <h2>6. Alignment සහ Ordering</h2>
+                <p>Flexbox utilities භාවිතා කර columns සිරස් (vertical) සහ තිරස් (horizontal) ලෙස align කිරීමටත්, ඒවායේ දෘශ්‍ය අනුපිළිවෙල (visual order) වෙනස් කිරීමටත් හැකිය.</p>
+                <ul>
+                    <li><strong>Vertical Alignment:</strong> <code>.align-items-start</code>, <code>.align-items-center</code>, <code>.align-items-end</code></li>
+                    <li><strong>Horizontal Alignment:</strong> <code>.justify-content-start</code>, <code>.justify-content-center</code>, <code>.justify-content-end</code></li>
+                    <li><strong>Ordering:</strong> <code>.order-1</code>, <code>.order-2</code>, ... (breakpoint-specific classes like <code>.order-md-1</code> ද ඇත)</li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="hands-on">
+                <h3>අභ්‍යාසය:</h3>
+                <p>මෙම මොඩියුලයේ ඉගෙනගත් දේ භාවිතා කර, header, content area සහ footer එකක් සහිත සරල responsive layout එකක් නිර්මාණය කිරීමට උත්සහ කරන්න. Content area එක විශාල තිර වලදී තීරු දෙකකටත් (උදා: 70% content, 30% sidebar), කුඩා තිර වලදී තනි තීරුවකටත් පෙන්වන ලෙස සකසන්න.</p>
+            </section>
+
+            <div class="nav-links">
+                <a href="module1.html">⬅️ පෙර: Module 1</a>
+                <a href="module3.html">ඊළඟට: Module 3 ➡️</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP MySQL පාඨමාලාව - සුපිරි වෙළඳසැල් කළමනාකරණ පද්ධතිය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .header-title {
+            color: #0056b3;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        .ui-preview {
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .module-card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .module-card .card-header {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 600;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .task-box {
+            background-color: #e9f5ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <h1 class="header-title">🏪 PHP MySQL පාඨමාලාව: සුපිරි වෙළඳසැල් කළමනාකරණ පද්ධතිය</h1>
+
+        <div class="ui-preview mb-5">
+            <h4 class="mb-3">යෙදුම් මුහුණත (Application UI)</h4>
+            <p class="text-muted">මෙම පාඨමාලාව අවසානයේ ඔබ නිර්මාණය කරන මෘදුකාංගයේ පෙනුම මෙයට සමාන වනු ඇත.</p>
+            
+        </div>
+
+        <h2 class="mb-4 text-center">පාඨමාලා දළ සටහන</h2>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 1 – හැඳින්වීම සහ පිහිටුවීම</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> මෘදුකාංග පරිසරය සූදානම් කර පද්ධතිය පිළිබඳව මූලික අවබෝධයක් ලබා ගැනීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>පාඨමාලාව සහ ව්‍යාපෘතියේ අරමුණු හැඳින්වීම.</li>
+                    <li>සුපිරි වෙළඳසැල් පද්ධති ක්‍රියා කරන ආකාරය.</li>
+                    <li>XAMPP ස්ථාපනය කර PHP සහ MySQL සකස් කිරීම.</li>
+                    <li>PHP මූලික කරුණු සහ දත්ත සමුදා සම්බන්ධතාවය.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> "Hello Supermarket" PHP පිටුවක් සාදා දත්ත සමුදායට සම්බන්ධ කරන්න.
+                </div>
+                <a href="module1.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 2 – දත්ත සමුදාය සැලසුම් කිරීම සහ පිහිටුවීම</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> දත්ත සමුදාය සැලසුම් කිරීම සහ එහි ව්‍යුහය සකස් කිරීමට ඉගෙන ගැනීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>එන්ටිටි (entities) තේරුම් ගැනීම.</li>
+                    <li>දත්ත සමුදා සැලැස්ම (ER diagram) නිර්මාණය කිරීම.</li>
+                    <li>phpMyAdmin භාවිතයෙන් වගු (tables) නිර්මාණය කිරීම.</li>
+                    <li>දත්ත සමුදා සම්බන්ධතා සහ foreign keys.</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> සියලුම වගු නිර්මාණය කර නියැදි දත්ත ඇතුළත් කර පරීක්ෂා කරන්න.
+                </div>
+                 <a href="module2.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 3 – පරිපාලක පිවිසුම සහ උපකරණ පුවරුව</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> පද්ධතිය සුරක්ෂිත කර පරිපාලක ප්‍රවේශය නිර්මාණය කිරීම.
+                <hr>
+                <h6>මාතෘකා:</h6>
+                <ul>
+                    <li>සෙෂන්ස් (sessions) භාවිතයෙන් ලොගින් සහ ලොග්අවුට් පද්ධතිය.</li>
+                    <li>`password_hash()` භාවිතයෙන් මුරපද හැෂ් කිරීම.</li>
+                    <li>පරිපාලක උපකරණ පුවරුව (Bootstrap dashboard) සැකසීම.</li>
+                    <li>භූමිකාව මත පදනම් වූ ප්‍රවේශය (admin vs cashier).</li>
+                </ul>
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> පිවිසුම් පිටුවක් සහ උපකරණ පුවරුවක් සාදන්න.
+                </div>
+                 <a href="module3.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 4 – නිෂ්පාදන කළමනාකරණය</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> නිෂ්පාදන එකතු කිරීම, සංස්කරණය කිරීම සහ ඉවත් කිරීම (CRUD).
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> "නිෂ්පාදන කළමනාකරණය" පිටුව ගොඩනගන්න.
+                </div>
+                <a href="module4.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 5 – ප්‍රවර්ග සහ සැපයුම්කරුවන් කළමනාකරණය</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> නිෂ්පාදන කාර්යක්ෂමව සංවිධානය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> ප්‍රවර්ග සහ සැපයුම්කරුවන් කළමනාකරණය පිටු නිර්මාණය කරන්න.
+                </div>
+                <a href="module5.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 6 – විකුණුම් ස්ථානය (බිල්පත් පද්ධතිය)</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> අයකැමි සඳහා විකුණුම් අතුරුමුහුණත ගොඩනැගීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> ක්‍රියාකාරී POS බිල්පත් පිටුව සම්පූර්ණ කරන්න.
+                </div>
+                <a href="module6.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 7 – විකුණුම් වාර්තා</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> විකුණුම් දත්ත විශ්ලේෂණය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> මුද්‍රණය කළ හැකි "විකුණුම් වාර්තා" පිටුවක් සාදන්න.
+                </div>
+                <a href="module7.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 8 – ඉන්වෙන්ටරි සහ තොග කළමනාකරණය</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> තොග මට්ටම් සහ නැවත තොග අවශ්‍යතා නිරීක්ෂණය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> "ඉන්වෙන්ටරි තත්ත්ව" පිටුවක් සාදන්න.
+                </div>
+                <a href="module8.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+        
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 9 – පරිශීලක සහ කාර්යභාර කළමනාකරණය</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> පද්ධතියේ පරිශීලකයින් ආරක්ෂිතව කළමනාකරණය කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> "පරිශීලක කළමනාකරණය" පිටුවක් සාදා කාර්යභාර සීමා කිරීම් පරීක්ෂා කරන්න.
+                </div>
+                <a href="module9.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+        <div class="card module-card">
+            <div class="card-header">මොඩියුලය 10 – අවසාන ඒකාබද්ධ කිරීම සහ යෙදවීම</div>
+            <div class="card-body">
+                <strong>ඉලක්කය:</strong> සැබෑ භාවිතය සඳහා පද්ධතිය සූදානම් කිරීම.
+                <div class="task-box">
+                    <strong>ප්‍රායෝගික පැවරුම:</strong> සම්පූර්ණ පද්ධතිය පරීක්ෂා කර, දෝෂ නිවැරදි කර, ව්‍යාපෘතිය අවසන් කරන්න.
+                </div>
+                <a href="module10.html" class="btn btn-outline-primary mt-3">මොඩියුලය බලන්න →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

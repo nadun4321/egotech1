@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 6 of the EgoTECH World Python course. Explore Python's powerful built-in data structures: lists, tuples, sets, and dictionaries. Learn how to store and manage collections of data effectively.">
+    <meta name="keywords" content="Python data structures, Python list, Python tuple, Python set, Python dictionary, collection types, indexing, slicing, key-value pairs, Module 6">
+    <meta name="author" content="EgoTECH World">
+    <link rel="canonical" href="https://egotechworld.com/courses/programming/module6.html">
+
+    <title>Module 6: Data Structures | EgoTECH World</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .content-section {
+            padding: 2.5rem 0;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures code wraps */
+        }
+        .key-concept {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.3rem;
+        }
+        .next-module-link {
+            transition: transform 0.2s ease-in-out;
+            display: inline-block;
+        }
+        .next-module-link:hover {
+            transform: translateX(5px);
+        }
+        .table-responsive {
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Python Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#capstone">Capstone Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header mb-5">
+            <h1 class="display-5 fw-bold">Module 6: Data Structures: Lists, Tuples, Sets, Dictionaries</h1>
+            <p class="lead col-lg-8 mx-auto">Variables are great for storing single pieces of data. But what happens when you have a list of users, a collection of settings, or a set of unique tags? This module introduces data structures—the containers for your data.</p>
+        </header>
+
+        <section class="content-section">
+            <h2>1. Why We Need Data Structures</h2>
+            <p>Imagine you're building a to-do list application. You could create a variable for each task:</p>
+            <div class="code-block">
+                task1 = "Buy groceries"
+                task2 = "Finish homework"
+                task3 = "Call mom"
+            </div>
+            <p class="mt-3">This is clumsy. What if the user adds a fourth task? You can't just create `task4` in your code. You need a way to store a collection of items in a single variable. That's what **data structures** are for. They are specialized formats for organizing, processing, retrieving, and storing data.</p>
+            
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The Filing Cabinet</h4>
+                <p class="mb-0">Think of a data structure as a filing cabinet. Instead of leaving individual papers (data points) all over your desk, you organize them into folders, drawers, and labeled sections. Each type of data structure in Python is like a different kind of filing system, each with its own strengths for certain tasks.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Lists: The All-Purpose Workhorse</h2>
+            <p>A **list** is an ordered, changeable collection of items. It's probably the most common data structure you'll use in Python. Lists are great when you need to store items in a specific sequence and expect to add, remove, or change items later.</p>
+            <ul>
+                <li><strong>Ordered:</strong> Items have a defined position, which doesn't change.</li>
+                <li><strong>Mutable:</strong> You can change the list after it's created (add, remove, or modify items).</li>
+                <li><strong>Allows Duplicates:</strong> A list can contain multiple instances of the same item.</li>
+            </ul>
+            <h4>Creating and Accessing Lists</h4>
+            <p>You create a list by placing items inside square brackets `[]`, separated by commas. To access an item, you use its **index**—its position in the list. Indexing in Python starts at **0**.</p>
+            <div class="code-block">
+                # A list of strings
+                fruits = ["apple", "banana", "cherry"]
+
+                # Accessing items by index
+                print(f"The first fruit is: {fruits[0]}")  # Output: apple
+                print(f"The third fruit is: {fruits[2]}") # Output: cherry
+
+                # You can also use negative indexing to start from the end
+                print(f"The last fruit is: {fruits[-1]}") # Output: cherry
+            </div>
+            <h4>Modifying Lists</h4>
+            <p>Because lists are mutable, you can easily change them.</p>
+            <div class="code-block">
+                shopping_list = ["milk", "eggs", "bread"]
+                
+                # Change an item
+                shopping_list[1] = "butter"
+                print(f"Updated list: {shopping_list}")
+
+                # Add an item to the end
+                shopping_list.append("juice")
+                print(f"Added juice: {shopping_list}")
+
+                # Remove an item
+                shopping_list.remove("milk")
+                print(f"Removed milk: {shopping_list}")
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>3. Tuples: The Immutable Protectors</h2>
+            <p>A **tuple** is an ordered, unchangeable collection of items. It's very similar to a list, but with one critical difference: once you create a tuple, you cannot change it. This property is called **immutability**.</p>
+             <ul>
+                <li><strong>Ordered:</strong> Items have a defined position.</li>
+                <li><strong>Immutable:</strong> You CANNOT change the tuple after it's created.</li>
+                <li><strong>Allows Duplicates:</strong> A tuple can contain duplicates.</li>
+            </ul>
+            <h4>Creating and Using Tuples</h4>
+            <p>You create a tuple using parentheses `()`. You access items just like with a list, but you can't assign a new value to an index.</p>
+            <div class="code-block">
+                # A tuple of coordinates
+                point = (10, 20)
+
+                print(f"The x-coordinate is: {point[0]}")
+
+                # This line would cause an error!
+                # point[0] = 15  # TypeError: 'tuple' object does not support item assignment
+            </div>
+            <p class="mt-3"><strong>Why use a tuple?</strong> Tuples are useful for data that should not be modified, like coordinates, configuration settings, or database records. They are also slightly more memory-efficient than lists.</p>
+        </section>
+        
+        <section class="content-section">
+            <h2>4. Sets: The Unique and Unordered</h2>
+            <p>A **set** is an unordered, mutable collection of **unique** items. Its primary characteristics are that it does not allow duplicate elements and it doesn't maintain any specific order.</p>
+            <ul>
+                <li><strong>Unordered:</strong> Items have no defined position or index.</li>
+                <li><strong>Mutable:</strong> You can add or remove items from a set.</li>
+                <li><strong>No Duplicates:</strong> Every item in a set must be unique.</li>
+            </ul>
+            <h4>Creating and Using Sets</h4>
+            <p>You create a set using curly braces `{}` or the `set()` function. Their main superpower is enforcing uniqueness.</p>
+            <div class="code-block">
+                # A list with duplicates
+                numbers = [1, 2, 2, 3, 4, 4, 4, 5]
+
+                # Convert the list to a set to get unique items
+                unique_numbers = set(numbers)
+                print(f"Unique numbers: {unique_numbers}") # Output might be {1, 2, 3, 4, 5} (order not guaranteed)
+
+                # You can add and remove items
+                unique_numbers.add(6)
+                unique_numbers.remove(2)
+                print(f"Modified set: {unique_numbers}")
+            </div>
+            <p class="mt-3">Sets are excellent for membership testing (checking if an item is present) and for mathematical set operations like union and intersection.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>5. Dictionaries: The Key-Value Store</h2>
+            <p>A **dictionary** is an unordered (in Python versions before 3.7), mutable collection of **key-value pairs**. Instead of accessing items by a numerical index, you access them by a unique **key**. This is like a real-world dictionary where you look up a word (the key) to find its definition (the value).</p>
+             <ul>
+                <li><strong>Key-Value Pairs:</strong> Each item consists of a key and an associated value.</li>
+                <li><strong>Mutable:</strong> You can add, remove, and change key-value pairs.</li>
+                <li><strong>Keys are Unique:</strong> Keys must be unique within a dictionary.</li>
+            </ul>
+            <h4>Creating and Using Dictionaries</h4>
+            <p>You create a dictionary using curly braces `{}`, with each key-value pair written as `key: value`.</p>
+            <div class="code-block">
+                # A dictionary representing a user
+                user = {
+                    "name": "Alice",
+                    "age": 30,
+                    "is_admin": False
+                }
+
+                # Access a value by its key
+                print(f"User's name: {user['name']}")
+
+                # Change a value
+                user["age"] = 31
+
+                # Add a new key-value pair
+                user["city"] = "New York"
+
+                print(f"Updated user data: {user}")
+            </div>
+            <p class="mt-3">Dictionaries are incredibly useful for storing structured information where you need to look up values quickly without knowing their position.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>6. Quick Summary Table</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Characteristic</th>
+                            <th>List</th>
+                            <th>Tuple</th>
+                            <th>Set</th>
+                            <th>Dictionary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Syntax</strong></td>
+                            <td>`[1, 2, 3]`</td>
+                            <td>`(1, 2, 3)`</td>
+                            <td>`{1, 2, 3}`</td>
+                            <td>`{'a': 1, 'b': 2}`</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ordered</strong></td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                            <td>❌ No</td>
+                            <td>✅ Yes (since Py 3.7)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mutable</strong></td>
+                            <td>✅ Yes</td>
+                            <td>❌ No</td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Allows Duplicates</strong></td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                            <td>❌ No</td>
+                            <td>✅ Yes (values), ❌ No (keys)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="text-center py-5">
+            <h2>You've Completed Module 6!</h2>
+            <p class="lead">Amazing! You've just learned about the four fundamental data structures in Python. Understanding when to use a list, tuple, set, or dictionary is a key skill that separates beginner and intermediate programmers.</p>
+            <p>Now that you can store data in collections, our next module will focus on mastering a specific data type that's everywhere: strings. We'll also learn how to make our programs save and load data from files.</p>
+            <a href="module7.html" class="btn btn-success btn-lg mt-3 next-module-link">
+                On to Module 7: Strings & File I/O &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTECH World. All Rights Reserved. Building your programming future, one module at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

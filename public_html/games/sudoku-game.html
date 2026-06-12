@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intelligence Test: Sudoku</title>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-content {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .quiz-container {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .ad-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+        #timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        /* New Styles for Sudoku */
+        #game-wrapper {
+            position: relative;
+            margin: 1.5rem auto;
+        }
+        #sudoku-board {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            border: 3px solid #343a40;
+            border-radius: 5px;
+        }
+        .sudoku-cell {
+            width: 100%;
+            padding-top: 100%; /* Creates a square aspect ratio */
+            position: relative;
+            border: 1px solid #ced4da;
+            background-color: #fff;
+        }
+        /* Thick borders for 3x3 subgrids */
+        .sudoku-cell:nth-child(3n) { border-right: 3px solid #343a40; }
+        .sudoku-cell:nth-child(9n) { border-right: none; }
+        .sudoku-row:nth-child(3n) .sudoku-cell { border-bottom: 3px solid #343a40; }
+        .sudoku-row:nth-child(9) .sudoku-cell { border-bottom: none; }
+
+        .sudoku-cell input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0d6efd;
+            background-color: transparent;
+        }
+        .sudoku-cell input:disabled {
+            color: #212529;
+            background-color: #e9ecef;
+        }
+        .sudoku-cell input.incorrect {
+            background-color: #f8d7da; /* Light red for errors */
+        }
+        #feedback {
+            min-height: 24px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .feedback-correct { color: #198754; }
+        .feedback-incorrect { color: #dc3545; }
+
+        #success-message {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(25, 135, 84, 0.95);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12">
+                <div class="quiz-container">
+                    <h1>Intelligence Test</h1>
+                    <p class="lead text-muted">Sudoku Logic Puzzle. Fill the grid with numbers from 1 to 9.</p>
+                    
+                     <div class="my-4">
+                        <small>Time Elapsed</small>
+                        <div id="timer">00:00</div>
+                    </div>
+
+                    <div id="game-wrapper">
+                        <div id="sudoku-board"></div>
+                        <div id="success-message">
+                            <p>Puzzle Solved!</p>
+                            <small>Redirecting...</small>
+                        </div>
+                    </div>
+                     <div id="feedback"></div>
+                    
+                    <div class="mt-4">
+                        <button id="startButton" class="btn btn-primary btn-lg">Start Puzzle</button>
+                        <button id="checkButton" class="btn btn-success btn-lg" disabled>Check Puzzle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 d-lg-none">
+            <div class="col-md-6 mb-3">
+                 <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Configuration & Elements ---
+    const REDIRECT_URL = 'https://egotechworld.com/jobs.php';
+    const boardEl = document.getElementById('sudoku-board');
+    const timerEl = document.getElementById('timer');
+    const feedbackEl = document.getElementById('feedback');
+    const startButton = document.getElementById('startButton');
+    const checkButton = document.getElementById('checkButton');
+    const successMessage = document.getElementById('success-message');
+
+    // --- State Variables ---
+    let timerInterval = null;
+    let timeElapsed = 0;
+    let puzzle = [];
+    let solution = [];
+    // A simplified puzzle generator. In a real app, this would be more robust.
+    const basePuzzle = [
+        [5,3,0,0,7,0,0,0,0],
+        [6,0,0,1,9,5,0,0,0],
+        [0,9,8,0,0,0,0,6,0],
+        [8,0,0,0,6,0,0,0,3],
+        [4,0,0,8,0,3,0,0,1],
+        [7,0,0,0,2,0,0,0,6],
+        [0,6,0,0,0,0,2,8,0],
+        [0,0,0,4,1,9,0,0,5],
+        [0,0,0,0,8,0,0,7,9]
+    ];
+    const baseSolution = [
+        [5,3,4,6,7,8,9,1,2],
+        [6,7,2,1,9,5,3,4,8],
+        [1,9,8,3,4,2,5,6,7],
+        [8,5,9,7,6,1,4,2,3],
+        [4,2,6,8,5,3,7,9,1],
+        [7,1,3,9,2,4,8,5,6],
+        [9,6,1,5,3,7,2,8,4],
+        [2,8,7,4,1,9,6,3,5],
+        [3,4,5,2,8,6,1,7,9]
+    ];
+
+
+    // ===================================
+    // TIMER & WIN LOGIC
+    // ===================================
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timeElapsed = 0;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeElapsed++;
+            updateTimerDisplay();
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeElapsed / 60);
+        const seconds = timeElapsed % 60;
+        timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function handleWin() {
+        clearInterval(timerInterval);
+        checkButton.disabled = true;
+        successMessage.style.display = 'flex';
+        setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+        }, 2500);
+    }
+
+    // ===================================
+    // SUDOKU LOGIC
+    // ===================================
+    function createBoard() {
+        boardEl.innerHTML = '';
+        for (let r = 0; r < 9; r++) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'sudoku-row';
+            for (let c = 0; c < 9; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'sudoku-cell';
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.maxLength = 1;
+                input.dataset.row = r;
+                input.dataset.col = c;
+                
+                if (puzzle[r][c] !== 0) {
+                    input.value = puzzle[r][c];
+                    input.disabled = true;
+                }
+                
+                input.addEventListener('input', (e) => {
+                    // Only allow numbers 1-9
+                    e.target.value = e.target.value.replace(/[^1-9]/g, '');
+                });
+
+                cell.appendChild(input);
+                boardEl.appendChild(cell);
+            }
+        }
+    }
+
+    function checkSolution() {
+        let isCorrect = true;
+        let isComplete = true;
+        const inputs = boardEl.querySelectorAll('input');
+        
+        inputs.forEach(input => {
+            input.classList.remove('incorrect');
+            const r = input.dataset.row;
+            const c = input.dataset.col;
+            const val = parseInt(input.value);
+
+            if (!val) {
+                isComplete = false;
+                return; // Skip empty cells for now
+            }
+            
+            if (val !== solution[r][c]) {
+                isCorrect = false;
+                if(!input.disabled) {
+                   input.classList.add('incorrect');
+                }
+            }
+        });
+        
+        if (!isComplete) {
+            feedbackEl.textContent = 'Board is not yet complete.';
+            feedbackEl.className = 'text-warning';
+            return;
+        }
+
+        if (isCorrect && isComplete) {
+            feedbackEl.textContent = 'Congratulations! The puzzle is solved!';
+            feedbackEl.className = 'feedback-correct';
+            handleWin();
+        } else {
+            feedbackEl.textContent = 'There are some errors. Check the red cells.';
+            feedbackEl.className = 'feedback-incorrect';
+        }
+    }
+
+
+    // ===================================
+    // INITIALIZATION
+    // ===================================
+    function initializeGame() {
+        startButton.disabled = true;
+        startButton.textContent = 'Good Luck!';
+        checkButton.disabled = false;
+        successMessage.style.display = 'none';
+        feedbackEl.textContent = '';
+        
+        // This is a simple setup. A real version would have multiple puzzles.
+        puzzle = JSON.parse(JSON.stringify(basePuzzle));
+        solution = JSON.parse(JSON.stringify(baseSolution));
+        
+        createBoard();
+        startTimer();
+    }
+    
+    // Initial placeholder board
+    puzzle = Array(9).fill(Array(9).fill(0));
+    createBoard();
+    
+    startButton.addEventListener('click', initializeGame);
+    checkButton.addEventListener('click', checkSolution);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>දත්ත සමුදා (DBMS) සහ SQL | මොඩියුලය 09</title>
+    <meta name="description" content="දත්ත ස්ථිරව ගබඩා කිරීමේ රහස ඉගෙන ගන්න. දත්ත සමුදා කළමනාකරණ පද්ධතියක් (DBMS) යනු කුමක්ද? සම්බන්ධතාත්මක දත්ත සමුදා (Relational Databases) ක්‍රියා කරන්නේ කෙසේද? SQL භාවිතයෙන් දත්ත ලබාගැනීමට (SELECT), ඇතුලත් කිරීමට (INSERT), යාවත්කාලීන කිරීමට (UPDATE) සහ මැකීමට (DELETE) ඉගෙන ගන්න.">
+    <meta name="keywords" content="database sinhala, dbms sinhala, sql tutorial sinhala, relational database, mysql sri lanka, what is sql, sql commands sinhala, දත්ත සමුදා, SQL ඉගෙනුම, select insert update delete">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border: 1px solid #ddd;
+            border-left: 5px solid #0d6efd;
+            background-color: #fdfdff;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .concept-card h4 {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        .concept-card code {
+            display: block;
+            background-color: #e8eaf6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            border: 1px solid #c5cae9;
+            margin-top: 15px;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 09: දත්ත සමුදා කළමනාකරණ පද්ධති (DBMS) සහ SQL</h1>
+            <p class="lead mb-0">යෙදුම්වල ජීවනාලිය වන දත්ත, ස්ථිරව සහ සුරක්ෂිතව ගබඩා කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>දත්ත සමුදා (Databases) අවශ්‍ය වන්නේ ඇයි?</h3>
+            <p>
+                පෙර මොඩියුලයේදී, අපි වැඩසටහනක් ක්‍රියාත්මක වන විට පරිගණක මතකයේ (RAM) දත්ත කළමනාකරණය කරන ආකාරය ඉගෙන ගත්තෙමු. නමුත් RAM යනු වි अस्थिर (volatile) මතකයකි; එනම්, පරිගණකය ක්‍රියා විරහිත කළ විට එහි ඇති සියලු දත්ත මැකී යයි. පරිශීලක තොරතුරු, නිෂ්පාදන විස්තර වැනි දත්ත ස්ථිරවම ගබඩා කර තබා ගැනීමට අපට ක්‍රමයක් අවශ්‍ය වේ.
+            </p>
+            <p>
+                මේ සඳහා සරල text files භාවිතා කළ හැකි වුවත්, දත්ත ප්‍රමාණය වැඩි වන විට සහ එකම වේලාවේ පරිශීලකයන් කිහිප දෙනෙකු දත්ත භාවිතා කරන විට (concurrency) එය ඉතා අකාර්යක්ෂම සහ අනාරක්ෂිත වේ. මෙම ගැටළුවට විසඳුම තමයි <strong>දත්ත සමුදා කළමනාකරණ පද්ධතිය (Database Management System - DBMS)</strong>. මෙය දත්ත විශාල ප්‍රමාණයක් කාර්යක්ෂමව, සුරක්ෂිතව සහ විශ්වාසනීයව ගබඩා කිරීම, කළමනාකරණය කිරීම සහ ලබා ගැනීම සඳහාම නිර්මාණය කරන ලද විශේෂිත මෘදුකාංගයකි.
+            </p>
+            <p>
+                මෙය හරියට ඔබගේ ව්‍යාපාරයේ සියලුම ලිපිගොනු, නෝට්බුක් ගොඩක තබා ගන්නවා වෙනුවට, විශාල, සුරක්ෂිත ෆයිල් කැබිනට් පද්ධතියක, දක්ෂ පුස්තකාලාධිපතිවරයෙකු යටතේ තබා ගන්නවා වැනිය. එම "පුස්තකාලාධිපති" තමයි DBMS එක.
+            </p>
+
+            <h3>SQL සහ සම්බන්ධතාත්මක දත්ත සමුදා (Relational Databases)</h3>
+            <p>
+                වඩාත්ම ප්‍රචලිත දත්ත සමුදා වර්ගය වන්නේ <strong>සම්බන්ධතාත්මක දත්ත සමුදා (Relational Database)</strong> වේ. මෙහිදී දත්ත, Excel spreadsheet එකක් මෙන්, <strong>වගු (Tables)</strong> වල ගබඩා කරනු ලැබේ.
+            </p>
+            <ul>
+                <li><strong>වගුව (Table):</strong> නිශ්චිත දෙයක් පිළිබඳ දත්ත එකතුවකි (උදා: `Users` table, `Products` table).</li>
+                <li><strong>තීරුව (Column):</strong> වගුවක ඇති දත්තයක ගුණාංගයකි (උදා: `UserID`, `FirstName`, `Email`).</li>
+                <li><strong>පේළිය (Row):</strong> එක් වාර්තාවකට අදාළ දත්ත සමූහයයි (උදා: එක් පරිශීලකයෙකුගේ ID, নাম, සහ email).</li>
+            </ul>
+            <p>
+                මෙම වගු එකිනෙක අතර සම්බන්ධතා (relationships) ගොඩනැගිය හැකි නිසා මේවා සම්බන්ධතාත්මක දත්ත සමුදා ලෙස හැඳින්වේ. ඉතින්, මෙම දත්ත සමුදා සමග "කතා කිරීමට", එනම් දත්ත ඉල්ලීමට, ඇතුලත් කිරීමට, හෝ වෙනස් කිරීමට අප භාවිතා කරන සම්මත භාෂාව තමයි <strong>Structured Query Language (SQL)</strong>.
+            </p>
+
+            <h3>මූලික SQL විධාන (CRUD Operations)</h3>
+            <p>ඕනෑම දත්ත සමුදායක මූලික ක්‍රියාවලි හතර (Create, Read, Update, Delete) SQL මගින් සිදුකරන ආකාරය බලමු.</p>
+
+            <div class="concept-card">
+                <h4>1. දත්ත ලබා ගැනීම (Read - SELECT)</h4>
+                <p>වගුවකින් දත්ත ලබා ගැනීමට `SELECT` විධානය භාවිතා කරයි.</p>
+                <code>-- 'Users' වගුවේ ඇති සියලුම දත්ත ලබා ගැනීම
+SELECT * FROM Users;
+
+-- 'Users' වගුවෙන් 'FirstName' සහ 'Email' තීරු පමණක් ලබා ගැනීම
+SELECT FirstName, Email FROM Users;
+
+-- ශ්‍රී ලංකාවේ සිටින පරිශීලකයන් පමණක් තෝරා ගැනීම
+SELECT * FROM Users WHERE Country = 'Sri Lanka';</code>
+            </div>
+
+            <div class="concept-card">
+                <h4>2. දත්ත ඇතුලත් කිරීම (Create - INSERT)</h4>
+                <p>වගුවකට නව පේළියක් (record) එකතු කිරීමට `INSERT INTO` විධානය භාවිතා කරයි.</p>
+                <code>-- 'Users' වගුවට නව පරිශීලකයෙකු ඇතුලත් කිරීම
+INSERT INTO Users (UserID, FirstName, LastName, Email, Country)
+VALUES (101, 'Nimal', 'Silva', 'nimal.s@email.com', 'Sri Lanka');</code>
+            </div>
+
+            <div class="concept-card">
+                <h4>3. දත්ත යාවත්කාලීන කිරීම (Update - UPDATE)</h4>
+                <p>වගුවක පවතින දත්ත වෙනස් කිරීමට `UPDATE` විධානය භාවිතා කරයි.</p>
+                <code>-- UserID එක 101 වන පරිශීලකයාගේ Email ලිපිනය වෙනස් කිරීම
+UPDATE Users
+SET Email = 'nimal.silva.new@email.com'
+WHERE UserID = 101;</code>
+            </div>
+
+            <div class="concept-card">
+                <h4>4. දත්ත මැකීම (Delete - DELETE)</h4>
+                <p>වගුවකින් පේළියක් ඉවත් කිරීමට `DELETE` විධානය භාවිතා කරයි.</p>
+                <code>-- UserID එක 101 වන පරිශීලකයා වගුවෙන් ඉවත් කිරීම
+DELETE FROM Users WHERE UserID = 101;</code>
+            </div>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                DBMS සහ SQL යනු ඕනෑම මෘදුකාංග යෙදුමක පදනමයි. Facebook හි ඔබගේ මිතුරන්ගේ තොරතුරු වල සිට, Amazon හි ඇති භාණ්ඩ දක්වා සෑම දෙයක්ම ගබඩා වී ඇත්තේ දත්ත සමුදා වලය. මෙම දැනුම ඕනෑම මෘදුකාංග සංවර්ධකයෙකුට අත්‍යවශ්‍ය වේ.
+            </p>
+            <p>
+                සම්බන්ධතාත්මක දත්ත සමුදා ඉතා ප්‍රබල වුවත්, සමහර නවීන යෙදුම් වලට (උදා: Big Data, social media feeds) ඒවා එතරම් නොගැලපේ. එම ගැටළු සඳහා බිහිවූ වෙනස්ම දත්ත සමුදා වර්ගයක් ඇත. අපගේ ඊළඟ මොඩියුලයෙන්, අපි එම <strong>"උසස් දත්ත සමුදා සංකල්ප (NoSQL)"</strong> පිළිබඳව ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

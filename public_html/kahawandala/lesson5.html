@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05: බිම් සැකසීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .section-title {
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 10px;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #b38600;
+            font-weight: bold;
+        }
+        .card-header {
+            background-color: #e9ecef;
+            font-weight: 500;
+        }
+        img.img-fluid {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .flowchart-box {
+            border: 1px solid #dee2e6;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            background-color: #fff;
+            border-radius: .25rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">05: බිම් සැකසීම (Land Preparation)</h1>
+            <p class="lead">බෝග වගාවක් ආරම්භ කිරීමට පෙර භූමිය සකස් කිරීමේ ක්‍රමවේද සහ උපකරණ පිළිබඳ හැඳින්වීමක්.</p>
+        </div>
+
+        <p class="lead">බෝග වගාවේ දී, සිටුවන ලද බීජයක් හෝ පැළයක් මනාව පසේ සංස්ථාපනය වීමටත්, හොඳින් වර්ධනය වීමටත් සුදුසු පාංශු පරිසරයක් ගොඩනැගීම සඳහා පස භෞතිකව සකස් කිරීමේ ක්‍රියාවලිය **බිම් සැකසීම** ලෙස හැඳින්වේ.</p>
+
+        <h2 class="section-title">5.1 බිම් සැකසීමේ අරමුණු</h2>
+        <p>බෝග වගාව සඳහා බිම් සැකසීම මගින් පහත අරමුණු ඉටු කර ගැනීමෙන් ඉහළ අස්වැන්නක් ලබා ගත හැක.</p>
+        <ul>
+            <li><strong>පසෙහි භෞතික තත්ත්වය දියුණු කිරීම:</strong> පාංශු ව්‍යුහය, වාතනය සහ ජලවහනය දියුණු කිරීම.</li>
+            <li><strong>පස බුරුල් කිරීම:</strong> බෝගයේ මූල පද්ධතිය පහසුවෙන් පැතිරීමට ඉඩ සැලසීම.</li>
+            <li><strong>ඒ ඒ බෝගයට උචිත පරිදි භූමිය සකස් කිරීම:</strong>
+                <ul>
+                    <li>එළවළු වගාව සඳහා පාත්ති දැමීම.</li>
+                    <li>අන්නාසි වගාව සඳහා වැටි දැමීම.</li>
+                    <li>පොල් සහ පලතුරු වගා සඳහා වළවල් කැපීම.</li>
+                </ul>
+            </li>
+            <li><strong>පසේ ඇති ගල් මුල් ආදිය ඉවත් කිරීම.</strong></li>
+            <li><strong>පසට පොහොර මිශ්‍ර කිරීම.</strong></li>
+            <li><strong>පළිබෝධ පාලනය කිරීම:</strong>
+                <ul>
+                    <li>වල් පැළෑටි පසට යට කර විනාශ කිරීම.</li>
+                    <li>පසේ සිටින කෘමි පළිබෝධ සහ රෝග කාරක හිරු එළියට නිරාවරණය වීමෙන් හා පක්ෂීන්ට ගොදුරු වීමෙන් විනාශ කිරීම.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2 class="section-title">5.2 බිම් සැකසීමේ පියවර</h2>
+        <div class="text-center">
+            <div class="flowchart-box"><strong>බිම් සැකසීම</strong></div>
+            <div class="d-flex justify-content-center">
+                <div class="flowchart-box mx-2" style="width: 45%;"><strong>මූලික බිම් සැකසීම</strong></div>
+                <div class="flowchart-box mx-2" style="width: 45%;"><strong>අතුරුයත් ගෑම</strong></div>
+            </div>
+             <div class="d-flex justify-content-center">
+                <div class="flowchart-box mx-2" style="width: 22%;">ප්‍රාථමික බිම් සැකසීම</div>
+                <div class="flowchart-box mx-2" style="width: 22%;">ද්විතීයික බිම් සැකසීම</div>
+            </div>
+        </div>
+        
+        <h3 class="mt-4">5.2.1 මූලික බිම් සැකසීම</h3>
+        <p>බෝගයක් භූමියේ සංස්ථාපනය කිරීමට පෙර පස හා සම්බන්ධව සිදු කරන සියලුම ක්‍රියාකාරකම් මූලික බිම් සැකසීම ලෙස හැඳින්වේ.</p>
+        <ol>
+            <li><strong>ප්‍රාථමික බිම් සැකසීම:</strong> මෙහිදී පස් පිඩැල්ල කැපීම සහ පෙරළීම සිදු කෙරේ. මතුපිට ඇති වල් පැළෑටි පසට යට වේ. මේ සඳහා නගුල් වර්ග භාවිත කරයි.</li>
+            <li><strong>ද්විතීයික බිම් සැකසීම:</strong> පෙරළන ලද පස් කැට පොඩි කර, සියුම් ලෙස සකසා, මට්ටම් කර, අවශ්‍ය පරිදි පාත්ති සැකසීම මෙහිදී සිදු වේ.</li>
+        </ol>
+
+        <h4>ද්විතීයික බිම් සැකසීමේදී සකසන පාත්ති වර්ග</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <ul>
+                    <li><strong>උස් වූ පාත්ති (Raised Beds):</strong> එළවළු වැනි බෝග සඳහා යොදා ගනී.</li>
+                    <li><strong>ගිල් වූ පාත්ති (Sunken Beds):</strong> වියළි කලාපයේ ජලය රැක ගැනීමට යොදා ගනී.</li>
+                    <li><strong>වැටි හා කානු (Ridges and Furrows):</strong> අල බෝග (බතල, රටකජු) සහ අන්නාසි වැනි බෝග සඳහා යොදා ගනී. කානුව ජල සම්පාදනයට ද භාවිත කෙරේ.</li>
+                    <li><strong>තනි වගා වළවල් (Individual Planting Holes):</strong> පොල්, කෙසෙල් වැනි බහු වාර්ෂික බෝග සඳහා යොදා ගනී. වළ කැපීමේදී මතුපිට සාරවත් පස සහ යටි පස වෙන් කර තැබිය යුතුය.</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                                <p class="text-center small">රිජරයක් භාවිතයෙන් සැකසූ වැටි හා කානු</p>
+            </div>
+        </div>
+
+        <h3 class="mt-4">5.2.2 අතුරුයත් ගෑම (Inter-cultivation)</h3>
+        <p>බෝගයක් ක්ෂේත්‍රයේ සංස්ථාපනය කිරීමෙන් පසු පස සම්බන්ධව සිදු කරන ක්‍රියාකාරකම් (වල් මර්ධනය, පස බුරුල් කිරීම, පොහොර මිශ්‍ර කිරීම, පැළ මුලට පස් එකතු කිරීම) අතුරුයත් ගෑම ලෙස හැඳින්වේ.</p>
+
+        <h2 class="section-title">5.3 බිම් සැකසීමේ උපකරණ</h2>
+        <p>බිම් සැකසීමේ උපකරණ භාවිත කරන අවස්ථාව අනුව සහ ක්‍රියාකරවන බලය අනුව වර්ග කළ හැකිය.</p>
+        
+        <h4>භාවිත කරන අවස්ථාව අනුව වර්ගීකරණය</h4>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">ප්‍රාථමික බිම් සැකසීමේ උපකරණ</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>තැටි නගුල</li>
+                            <li>හැඩ ලෑලි නගුල (මෝල්බෝඩ් නගුල)</li>
+                            <li>ජපන් පරිවර්ත්‍ය නගුල</li>
+                            <li>ගැමි ලී නගුල</li>
+                            <li>උදළු මුල්ලුව</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">ද්විතීයික බිම් සැකසීමේ උපකරණ</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>භ්‍රමණ පෝරුව (රොටවේටරය)</li>
+                            <li>දැති පෝරුව (කොකු නගුල)</li>
+                            <li>ඇණ දත් පෝරුව</li>
+                            <li>ඇලි වැටි දමනය (රිජරය)</li>
+                            <li>උදැල්ල, රේක්කය</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                 <div class="card h-100">
+                    <div class="card-header">අතුරුයත් ගෑමේ උපකරණ</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>උදැල්ල</li>
+                            <li>හෝව වර්ග</li>
+                            <li>ජපන් රොටරි වීඩරය</li>
+                            <li>තුන් පුරුක් කල්ටිවේටරය</li>
+                            <li>අත් මුල්ලුව</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row text-center mt-4">
+            <div class="col-md-4"> <p>තැටි නගුල</p></div>
+            <div class="col-md-4"> <p>භ්‍රමණ පෝරුව (රොටවේටරය)</p></div>
+            <div class="col-md-4"> <p>අතුරුයත් ගෑමේ උපකරණ</p></div>
+        </div>
+
+        <h2 class="section-title">5.4 බෝග සංස්ථාපනය (Crop Establishment)</h2>
+        <p>රෝපණ ද්‍රව්‍ය (බීජ, පැළ, වර්ධක කොටස්) වගා බිමෙහි ස්ථාපිත කිරීම බෝග සංස්ථාපනය ලෙස හැඳින්වේ.</p>
+        
+        <h4>බෝග සංස්ථාපන ක්‍රම</h4>
+        <div class="card">
+            <div class="card-body">
+                <p>පහත දැක්වෙන සටහන මගින් ප්‍රධාන බෝග සංස්ථාපන ක්‍රම සහ ඒවායේ අනු කොටස් දැක්වේ.</p>
+                <div class="flowchart-box"><strong>බෝග සංස්ථාපන ක්‍රම</strong></div>
+                 <div class="d-flex justify-content-center">
+                    <div class="flowchart-box mx-2" style="width: 48%;"><strong>කෙළින්ම ක්ෂේත්‍රයේ සිටුවීම</strong></div>
+                    <div class="flowchart-box mx-2" style="width: 48%;"><strong>තවාන් කර ලබාගත් පැළ සිටුවීම</strong></div>
+                </div>
+                 <div class="row">
+                    <div class="col-6">
+                         <div class="d-flex justify-content-center">
+                            <div class="flowchart-box mx-1" style="width: 48%;">බීජ සිටුවීම (වැපිරීම)</div>
+                            <div class="flowchart-box mx-1" style="width: 48%;">වෙනත් වර්ධක කොටස් සිටුවීම</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                         <div class="d-flex justify-content-center">
+                            <div class="flowchart-box mx-1" style="width: 24%;">පේළි ක්‍රමය</div>
+                            <div class="flowchart-box mx-1" style="width: 24%;">ත්‍රිකෝණ ක්‍රමය</div>
+                            <div class="flowchart-box mx-1" style="width: 24%;">සමචතුරස්‍ර ක්‍රමය</div>
+                             <div class="flowchart-box mx-1" style="width: 24%;">පහේ බෙදීම් ක්‍රමය</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4>බෝග සංස්ථාපන උපකරණ</h4>
+        <p>ක්‍රමවත්ව හා පහසුවෙන් බෝග සංස්ථාපනය සඳහා බීජ වප්කර (Seeders) සහ පැළ සිටුවීමේ යන්ත්‍ර (Transplanters) භාවිත කෙරේ. මෙමගින් ශ්‍රමය සහ කාලය ඉතිරි වේ.</p>
+        <div class="row text-center">
+            <div class="col-md-6"> <p>මඩ වී බීජ වප්කරය</p></div>
+            <div class="col-md-6"> <p>ගොයම් පැළ සිටුවීමේ යන්ත්‍රය</p></div>
+        </div>
+
+        <hr>
+
+        <div class="card my-5">
+            <div class="card-header bg-warning">අභ්‍යාස</div>
+            <div class="card-body">
+                <p><strong>01.</strong> නිවැරදි ලෙස බිම් සකස් කිරීම මගින් පසෙහි දියුණු වන භෞතික ගුණාංග 2ක් නම් කරන්න.</p>
+                <hr>
+                <p><strong>02.</strong> ඉහත සඳහන් කළ භෞතික ගුණාංග දියුණු වීම ශාකවල මනා වර්ධනයට බලපාන්නේ කෙසේ ද?</p>
+                <hr>
+                <p><strong>03.</strong> පහත උපකරණ, බිම් සැකසීමේ පියවර අනුව සහ ක්‍රියාත්මක කිරීමට යොදාගන්නා බලය අනුව වර්ග කරන්න: උදැල්ල, රේක්කය, උදළු මුල්ලුව, අත් මුල්ලුව, දැති පෝරුව, ඇලි වැටි දමනය, තැටි නගුල, තුන් පුරුක් කල්ටිවේටරය, භ්‍රමණ පෝරුව, දේශීය ගැමි නගුල, ජපන් පරිවර්ත්‍ය නගුල.</p>
+                <hr>
+                <p><strong>04.</strong> වියළි සහ අතරමැදි කලාපය සඳහා මිශ්‍ර බෝග වගාවක් ලෙස අන්නාසි සහ කෙසෙල් වගා කිරීමට දළ සැලසුමක් නිර්මාණය කරන්න.</p>
+            </div>
+        </div>
+        
+        <hr>
+
+        <h2 class="section-title">අමතර දැනුම: එළවළු කිහිපයක සිටුවන පරතර</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>බෝගය</th>
+                        <th>පේළි අතර පරතරය (cm)</th>
+                        <th>පේළිය තුළ පරතරය (cm)</th>
+                        <th>එක ස්ථානයක පැළ ගණන</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>වට්ටක්කා</td><td>300</td><td>300</td><td>1-2</td></tr>
+                    <tr><td>පතෝල</td><td>150</td><td>100</td><td>1-2</td></tr>
+                    <tr><td>වම්බටු</td><td>90</td><td>90</td><td>1</td></tr>
+                    <tr><td>බණ්ඩක්කා</td><td>90</td><td>60</td><td>1</td></tr>
+                    <tr><td>තක්කාලි</td><td>80</td><td>50</td><td>1-2</td></tr>
+                    <tr><td>මිරිස්</td><td>60</td><td>45</td><td>1-2</td></tr>
+                    <tr><td>ගෝවා</td><td>50</td><td>40</td><td>1</td></tr>
+                    <tr><td>බීට්</td><td>30</td><td>10</td><td>1</td></tr>
+                    <tr><td>කැරට්</td><td>30</td><td>05</td><td>1</td></tr>
+                    <tr><td>කංකුන්</td><td>45</td><td>30</td><td>1-2</td></tr>
+                    <tr><td>ගොටුකොළ</td><td>20</td><td>20</td><td>2-3</td></tr>
+                </tbody>
+            </table>
+            <p class="small text-muted">ප්‍රභවය: ගෙවතු වගාව, කෘෂිකර්ම දෙපාර්තමේන්තුව</p>
+        </div>
+
+        <h2 class="section-title">පාරිභාෂික ශබ්දමාලාව</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><td>බෝග සංස්ථාපනය</td><td>Crop establishment</td></tr>
+                    <tr><td>ප්‍රාථමික බිම් සැකසීම</td><td>Primary tillage</td></tr>
+                    <tr><td>ද්විතීයික බිම් සැකසීම</td><td>Secondary tillage</td></tr>
+                    <tr><td>රෝපණ ද්‍රව්‍ය</td><td>Planting materials</td></tr>
+                    <tr><td>බීජ වප්කරය</td><td>Seeder</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 - කෘෂිකර්ම අධ්‍යයන සටහන</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

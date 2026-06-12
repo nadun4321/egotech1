@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Guide: Laravel 11 Driver Booking System (Sinhala Explanations)</title>
+    <meta name="description" content="A complete, single-page tutorial with Sinhala explanations for building a driver booking system with an admin panel using Laravel 11.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-5 mb-5 bg-white rounded-3 text-center shadow-sm">
+            <h1 class="display-5 fw-bold">Laravel 11 Driver & Booking System</h1>
+            <p class="fs-4 text-muted mt-3">එකම පිටුවකින් සම්පූර්ණ යෙදුමක් ගොඩනගමු (සිංහල පැහැදිලි කිරීම් සහිතව) 🇱🇰</p>
+        </header>
+
+        <main>
+
+            <h2 class="border-bottom pb-2 mb-3">ස්ථාපනයට පෙර (Prerequisites)</h2>
+            <p>ව්‍යාපෘතිය ආරම්භ කිරීමට පෙර, ඔබගේ පරිගණකයේ මෙම මෘදුකාංග ස්ථාපනය කර තිබිය යුතුය.</p>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>1. XAMPP:</strong> අපට අවශ්‍ය Apache (Web Server), PHP, සහ MySQL (Database) ලබා දේ. <a href="https://www.apachefriends.org/index.html" target="_blank">Download XAMPP</a></li>
+                        <li class="list-group-item"><strong>2. Composer:</strong> PHP projects සඳහා අවශ්‍ය packages (libraries) කළමනාකරණය කරයි. <a href="https://getcomposer.org/" target="_blank">Download Composer</a></li>
+                        <li class="list-group-item"><strong>3. Node.js & NPM:</strong> Frontend (CSS/JS) සඳහා අවශ්‍ය වේ. <a href="https://nodejs.org/" target="_blank">Download Node.js</a></li>
+                        <li class="list-group-item"><strong>4. Code Editor:</strong> VS Code නිර්දේශ කෙරේ. <a href="https://code.visualstudio.com/" target="_blank">Download VS Code</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="border-bottom pb-2 mb-3">පියවර 1: ව්‍යාපෘතිය සකස් කිරීම (Project Setup)</h2>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">1.1 - Create Laravel Project</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> මෙම විධානය මගින් 'car-booking-system' නමින් නව Laravel project එකක් නිර්මාණය කරයි.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>composer create-project laravel/laravel car-booking-system</code></pre>
+                    
+                    <h5 class="card-title mt-3">1.2 - Configure Database (.env)</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> phpMyAdmin හි `car_booking_db` නමින් database එකක් සාදා, project එකේ `.env` ගොනුවට එම නම සහ ඔබගේ MySQL username/password එක ලබා දෙන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>DB_DATABASE=car_booking_db
+DB_USERNAME=root
+DB_PASSWORD=
+</code></pre>
+
+                    <h5 class="card-title mt-3">1.3 - Start the Server</h5>
+                     <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> Project ෆෝල්ඩරය තුලට ගොස්, Laravel development server එක ආරම්භ කරන්න. ඉන්පසු browser එකෙන් `http://127.0.0.1:8000` වෙත පිවිසෙන්න.</div>
+                     <pre class="bg-dark text-white p-3 rounded"><code>cd car-booking-system
+php artisan serve</code></pre>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="border-bottom pb-2 mb-3">පියවර 2: දත්ත සමුදාය නිර්මාණය (Database Migrations)</h2>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">2.1 - Create Migration Files</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> Database tables වල ව්‍යුහය අර්ථ දැක්වීමට අවශ්‍ය PHP files (migrations) සෑදීමට මෙම විධාන භාවිතා කරන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:migration create_drivers_table
+php artisan make:migration create_customers_table
+php artisan make:migration create_bookings_table</code></pre>
+
+                    <h5 class="card-title mt-3">2.2 - Define Table Schema</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> `database/migrations/` හි ඇති ගොනු වල `up()` function එක තුල, table එකට අවශ්‍ය තීරු (columns) සහ ඒවායේ වර්ග (string, integer, etc.) අර්ථ දක්වන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// create_drivers_table.php
+public function up(): void
+{
+    Schema::create('drivers', function (Blueprint $table) {
+        $table->id(); // Auto-incrementing ID
+        $table->string('name'); // Driver's name
+        $table->string('phone')->unique(); // Unique phone number
+        $table->string('national_id')->unique(); // Unique NIC
+        $table->string('vehicle_type'); // e.g., Car, Van
+        $table->string('vehicle_id')->unique(); // License Plate
+        $table->timestamps(); // created_at and updated_at
+    });
+}</code></pre>
+
+                    <h5 class="card-title mt-3">2.3 - Run Migrations</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> මෙම විධානය මගින් ඔබ අර්ථ දැක්වූ සියලුම tables, database එක තුල නිර්මාණය කරයි.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>php artisan migrate</code></pre>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="border-bottom pb-2 mb-3">අවසාන ෆෝල්ඩර් ව්‍යුහය (Final Folder Structure)</h2>
+            <p>පාඨමාලාව අවසානයේ, අපගේ යෙදුමේ ප්‍රධාන ගොනු සහ ෆෝල්ඩර මෙසේ දිස්වනු ඇත.</p>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                     <pre class="bg-light p-3 rounded"><code>car-booking-system/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/  <span class="text-muted">// Logic මෙතන</span>
+│   │   │   ├── DriverController.php
+│   │   │   └── AdminController.php
+│   │   └── Middleware/
+│   │       └── IsAdminMiddleware.php
+│   └── Models/             <span class="text-muted">// Database සබඳතා</span>
+│       ├── Driver.php
+│       └── User.php
+├── database/
+│   └── migrations/       <span class="text-muted">// Table ව්‍යුහය</span>
+├── resources/
+│   └── views/            <span class="text-muted">// HTML (Blade files) මෙතන</span>
+│       ├── drivers/
+│       │   └── create.blade.php
+│       └── layouts/
+│           └── app.blade.php
+└── routes/
+    └── web.php             <span class="text-muted">// URL මෙතන</span>
+</code></pre>
+                </div>
+            </div>
+
+
+            <hr class="my-5">
+
+            <h2 class="border-bottom pb-2 mb-3">පියවර 4: රියදුරු ලියාපදිංචිය (Driver Registration)</h2>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">4.1 - Define Routes (<code>routes/web.php</code>)</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> Form එක පෙන්වීමට (GET) සහ දත්ත භාරගැනීමට (POST) අවශ්‍ය URL මාර්ග දෙක නිර්වචනය කරන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>use App\Http\Controllers\DriverController;
+
+Route::get('/drivers/create', [DriverController::class, 'create']);
+Route::post('/drivers', [DriverController::class, 'store']);</code></pre>
+
+                    <h5 class="card-title mt-3">4.2 - Create Controller & Logic</h5>
+                     <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> `DriverController` එක සාදා, එහි `store` function එක තුල දත්ත validate කර, `Driver` model එක හරහා database එකට save කරන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// DriverController.php
+use Illuminate\Http\Request;
+use App\Models\Driver;
+
+public function store(Request $request)
+{
+    // 1. Validate: දත්ත නිවැරදිදැයි පරීක්ෂා කරන්න
+    $validatedData = $request->validate([
+        'name' => 'required|string|max:255',
+        'phone' => 'required|string|unique:drivers',
+        'national_id' => 'required|string|unique:drivers',
+    ]);
+
+    // 2. Save: දත්ත database එකට save කරන්න
+    Driver::create($validatedData);
+
+    // 3. Redirect: සාර්ථක පණිවිඩයක් සමඟින් redirect කරන්න
+    return redirect('/')->with('success', 'Driver registered!');
+}</code></pre>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <h2 class="border-bottom pb-2 mb-3">පියවර 5: පරිපාලන පැනලය (Admin Panel)</h2>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">5.1 - Create Admin Middleware</h5>
+                     <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> Middleware යනු request එකක් Controller එකට යාමට පෙර ක්‍රියාත්මක වන filter එකකි. Admin routes වලට පිවිසෙන්නේ admin වරුන්දැයි පරීක්ෂා කිරීමට මෙය සාදමු.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:middleware IsAdminMiddleware</code></pre>
+
+                    <h5 class="card-title mt-3">5.2 - Add Logic to Middleware</h5>
+                    <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> `IsAdminMiddleware.php` ගොනුවේ, login වූ user ගේ `is_admin` අගය `true` දැයි පරීක්ෂා කරන්න. (මීට පෙර `users` table එකට `is_admin` column එකක් එක් කරන්න).</div>
+                     <pre class="bg-dark text-white p-3 rounded"><code>public function handle(Request $request, Closure $next)
+{
+    if (auth()->check() && auth()->user()->is_admin) {
+        return $next($request); // User is admin, continue
+    }
+    return redirect('/'); // Not an admin, redirect
+}</code></pre>
+                    <h5 class="card-title mt-3">5.3 - Protect Routes</h5>
+                     <div class="alert alert-light mt-2"><strong>සිංහලෙන්:</strong> `routes/web.php` හි, admin routes සියල්ල `group` එකක් තුලට දමා, අප සෑදූ middleware එක යොදන්න.</div>
+                    <pre class="bg-dark text-white p-3 rounded"><code>Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'dashboard']);
+});</code></pre>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Keyword Density Checker - Free SEO Analyzer Tool | EgoTECH</title>
+    <meta name="description" content="Analyze your text to find the density of your main keywords and phrases. Our free tool helps you optimize content for SEO without keyword stuffing.">
+    <meta name="keywords" content="keyword density checker, seo tool, keyword analyzer, content optimization, on-page seo, keyword frequency, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        #text-input {
+            min-height: 250px;
+            font-size: 1.1rem;
+        }
+        .results-table th {
+            background-color: #e9ecef;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+            background-color: #fff;
+            border-bottom-color: #fff;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Free Keyword Density Checker</h1>
+        <p class="lead text-muted">Paste your text to analyze keyword frequency and optimize your content for search engines.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <form id="densityForm">
+                        <div class="mb-3">
+                            <label for="text-input" class="form-label visually-hidden">Your Text</label>
+                            <textarea class="form-control" id="text-input" placeholder="Paste your text here..."></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="text-muted">
+                                <span id="word-count">Words: 0</span> | 
+                                <span id="char-count">Characters: 0</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-search me-2"></i>Check Density
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="results-section" class="d-none">
+                <h2 class="text-center mb-4">Analysis Results</h2>
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="one-word-tab" data-bs-toggle="tab" data-bs-target="#one-word" type="button" role="tab" aria-controls="one-word" aria-selected="true">One Word</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="two-word-tab" data-bs-toggle="tab" data-bs-target="#two-word" type="button" role="tab" aria-controls="two-word" aria-selected="false">Two Words</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="three-word-tab" data-bs-toggle="tab" data-bs-target="#three-word" type="button" role="tab" aria-controls="three-word" aria-selected="false">Three Words</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content card" id="myTabContent">
+                    <div class="tab-pane fade show active p-0" id="one-word" role="tabpanel" aria-labelledby="one-word-tab">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered results-table mb-0">
+                                <thead><tr><th>Keyword</th><th>Count</th><th>Density (%)</th></tr></thead>
+                                <tbody id="one-word-results"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade p-0" id="two-word" role="tabpanel" aria-labelledby="two-word-tab">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered results-table mb-0">
+                                <thead><tr><th>Phrase</th><th>Count</th><th>Density (%)</th></tr></thead>
+                                <tbody id="two-word-results"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade p-0" id="three-word" role="tabpanel" aria-labelledby="three-word-tab">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered results-table mb-0">
+                                <thead><tr><th>Phrase</th><th>Count</th><th>Density (%)</th></tr></thead>
+                                <tbody id="three-word-results"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="card my-5 shadow-sm">
+        <div class="card-body text-center">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-3416474107962121"
+                data-ad-slot="9600406816"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">Understanding Keyword Density for SEO</h2>
+                <p>Keyword density is a fundamental concept in on-page SEO. This guide will help you understand what it is, why it matters, and how to use this tool effectively.</p>
+                
+                <h3 class="h4 mt-4">What is Keyword Density?</h3>
+                <p><strong>Keyword Density</strong> is the percentage of times a specific keyword or phrase appears in a piece of text compared to the total number of words. The formula is: <code>(Number of times a keyword appears / Total words in text) * 100</code>. For example, if a keyword appears 5 times in a 500-word article, its density is 1%.</p>
+
+                <h3 class="h4 mt-4">How to Use This Tool</h3>
+                <ol>
+                    <li><strong>Analyze Your Draft:</strong> Paste your article into the text area to get a baseline.</li>
+                    <li><strong>Check Key Phrases:</strong> Look at the density for your main target keywords in the "One Word," "Two Words," and "Three Words" tabs.</li>
+                    <li><strong>Identify Over-Optimization:</strong> If a non-essential keyword has a very high density, consider replacing it with a synonym to avoid sounding repetitive and unnatural.</li>
+                    <li><strong>Refine and Re-check:</strong> Make edits to your text to improve readability and re-check the density. The goal is a balanced and natural-sounding article.</li>
+                </ol>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. What is a "good" keyword density?</p>
+                <p>There is **no magic number**. Most SEO experts suggest a density of around **0.5% to 2%** for your primary keyword. More importantly, your content should include synonyms, related terms (LSI keywords), and variations of your main keyword. Focus on creating high-quality, comprehensive content that answers the user's query.</p>
+
+                <p class="faq-question mt-3">2. What is keyword stuffing?</p>
+                <p>Keyword stuffing is the practice of loading a webpage with keywords or numbers in an attempt to manipulate a site's ranking in Google search results. This can lead to a negative user experience and harm your site's ranking. Modern search engines are smart enough to recognize this and will penalize your content.</p>
+
+                <p class="faq-question mt-3">3. Should I focus only on one keyword?</p>
+                <p>No. Modern SEO is about **semantic search**. This means search engines try to understand the user's intent and the context of the query. Instead of repeating one keyword, use a variety of related terms, synonyms, and long-tail keywords that are relevant to your topic. This tool is great for checking your main terms, but a holistic content strategy is key.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const textInput = document.getElementById('text-input');
+        const densityForm = document.getElementById('densityForm');
+        const wordCountEl = document.getElementById('word-count');
+        const charCountEl = document.getElementById('char-count');
+        const resultsSection = document.getElementById('results-section');
+        const resultTables = {
+            1: document.getElementById('one-word-results'),
+            2: document.getElementById('two-word-results'),
+            3: document.getElementById('three-word-results')
+        };
+        
+        const stopWords = ['a','able','about','across','after','all','almost','also','am','among','an','and','any','are','as','at','be','because','been','but','by','can','cannot','could','dear','did','do','does','either','else','ever','every','for','from','get','got','had','has','have','he','her','hers','him','his','how','however','i','if','in','into','is','it','its','just','least','let','like','likely','may','me','might','most','must','my','neither','no','nor','not','of','off','often','on','only','or','other','our','own','rather','said','say','says','she','should','since','so','some','than','that','the','their','them','then','there','these','they','this','tis','to','too','twas','us','wants','was','we','were','what','when','where','which','while','who','whom','why','will','with','would','yet','you','your'];
+
+        textInput.addEventListener('input', () => {
+            const text = textInput.value;
+            const characters = text.length;
+            const words = text.trim() ? text.trim().split(/\s+/) : [];
+            charCountEl.textContent = `Characters: ${characters}`;
+            wordCountEl.textContent = `Words: ${words.length}`;
+        });
+
+        densityForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = textInput.value;
+            if (text.trim().length === 0) {
+                alert('Please enter some text to analyze.');
+                return;
+            }
+
+            const cleanedText = text.toLowerCase().replace(/[^\w\s']/g, ' ').replace(/\s+/g, ' ').trim();
+            const words = cleanedText.split(' ');
+            const totalWords = words.length;
+
+            const oneWordFreq = getNgramFrequency(words, 1, true);
+            const twoWordFreq = getNgramFrequency(words, 2, false);
+            const threeWordFreq = getNgramFrequency(words, 3, false);
+
+            renderTable(oneWordFreq, 1, totalWords);
+            renderTable(twoWordFreq, 2, totalWords);
+            renderTable(threeWordFreq, 3, totalWords);
+
+            resultsSection.classList.remove('d-none');
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function getNgramFrequency(words, n, filterStopWords) {
+            const frequencies = {};
+            let targetWords = words;
+
+            if (filterStopWords) {
+                targetWords = words.filter(word => !stopWords.includes(word) && isNaN(word));
+            }
+
+            if (targetWords.length < n) return frequencies;
+
+            for (let i = 0; i <= targetWords.length - n; i++) {
+                const phrase = targetWords.slice(i, i + n).join(' ');
+                frequencies[phrase] = (frequencies[phrase] || 0) + 1;
+            }
+            return frequencies;
+        }
+
+        function renderTable(frequencies, n, totalWords) {
+            const tbody = resultTables[n];
+            tbody.innerHTML = '';
+
+            const sortedFrequencies = Object.entries(frequencies)
+                .sort(([, a], [, b]) => b - a)
+                .slice(0, 50);
+
+            if (sortedFrequencies.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="text-center">No results to display.</td></tr>`;
+                return;
+            }
+
+            sortedFrequencies.forEach(([phrase, count]) => {
+                const density = ((count / totalWords) * 100).toFixed(2);
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${phrase}</td><td>${count}</td><td>${density}%</td>`;
+                tbody.appendChild(row);
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

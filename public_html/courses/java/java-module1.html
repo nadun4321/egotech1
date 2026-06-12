@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 1: Java Fundamentals | Free Java Course</title>
+    <meta name="description" content="Start your Java journey by setting up your development environment (JDK & IDE), writing your first 'Hello, World!' program, and learning about variables and data types.">
+    <meta name="keywords" content="java setup, install jdk, install intellij, java hello world, java variables, java data types, primitive types java, java operators, free java course module 1">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 1: Java Fundamentals | Free Java Course">
+    <meta property="og:description" content="Your first step into Java programming. A complete guide to setting up your environment, understanding core syntax, and writing your first lines of code.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/java-module1.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 1: The First Steps</h1>
+                <p class="lead">Setting up your environment and writing your first lines of Java code.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-play-circle text-success me-2"></i>Welcome to Your Java Journey!</h2>
+                                <p>This is where it all begins. Before you can build amazing applications, you need to set up your tools and learn the absolute fundamentals of the Java language. In this module, we will guide you through installing everything you need, writing and running your very first program, and understanding the core concepts of variables and data types. Let's get started!</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Setting Up Your Development Environment</h2>
+                                <p>To write and run Java code, you need two key pieces of software: the **Java Development Kit (JDK)** and an **Integrated Development Environment (IDE)**.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-cogs me-2"></i>What is the JDK?</h4>
+                                <p>The JDK is the engine. It includes the **Java Compiler**, which turns your human-readable code into Java bytecode, and the **Java Virtual Machine (JVM)**, which executes that bytecode. It's the essential foundation for any Java development.</p>
+                                <ol>
+                                    <li><strong>Download:</strong> Go to the official <a href="https://www.oracle.com/java/technologies/downloads/" target="_blank">Oracle JDK download page</a>. We recommend the latest LTS (Long-Term Support) version.</li>
+                                    <li><strong>Install:</strong> Run the installer for your operating system (Windows, macOS, or Linux) and follow the on-screen instructions.</li>
+                                    <li><strong>Verify:</strong> Open a new terminal or command prompt and type `java -version`. If the installation was successful, you'll see the version number of your newly installed JDK.</li>
+                                </ol>
+
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-desktop me-2"></i>What is an IDE?</h4>
+                                <p>The IDE is your workshop. It's a smart code editor that makes writing code much easier with features like syntax highlighting, code completion, and debugging tools. For Java, the two most popular choices are **IntelliJ IDEA** and **Eclipse**.</p>
+                                <ol>
+                                    <li><strong>Download:</strong> We recommend starting with the <a href="https://www.jetbrains.com/idea/download/" target="_blank">IntelliJ IDEA Community Edition</a>. It's free and incredibly powerful.</li>
+                                    <li><strong>Install:</strong> Run the installer and accept the default settings.</li>
+                                </ol>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Your First Program: "Hello, World!"</h2>
+                                <p>It's a tradition for programmers to start with a program that prints "Hello, World!" to the screen. Let's create one in IntelliJ IDEA.</p>
+                                <ol>
+                                    <li><strong>Create a New Project:</strong> Open IntelliJ and click "New Project". Give it a name (e.g., "MyFirstApp"), ensure your newly installed JDK is selected, and click "Create".</li>
+                                    <li><strong>Create a New Class:</strong> In the project panel on the left, right-click the `src` folder and select `New` -> `Java Class`. Name the class `Main`.</li>
+                                    <li><strong>Write the Code:</strong> Inside the `Main.java` file, type the following code:</li>
+                                </ol>
+                                <pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}</code></pre>
+                                <p class="mt-3">Don't worry about what every word means just yet. The key line is `System.out.println()`, which is Java's command for printing text to the console.</p>
+                                <ol start="4">
+                                    <li><strong>Run the Program:</strong> Click the green "play" button next to the `main` method. You should see "Hello, World!" appear in the console window at the bottom of the screen.</li>
+                                </ol>
+                                <div class="alert alert-success" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i><strong>Congratulations!</strong> You have just written and executed your first Java program.
+                                </div>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Variables and Primitive Data Types</h2>
+                                <p>A **variable** is a container for storing a piece of data. In Java, every variable must have a specific **data type**, which tells the computer what kind of data it can hold. Java has eight "primitive" (basic) data types. Here are the most common ones:</p>
+                                <ul>
+                                    <li>`int`: For whole numbers (e.g., 10, -5, 0).</li>
+                                    <li>`double`: For floating-point numbers (e.g., 3.14, -0.5).</li>
+                                    <li>`boolean`: For true or false values.</li>
+                                    <li>`char`: For a single character (e.g., 'A', '$').</li>
+                                </ul>
+                                <p>To create a variable, you declare its type, give it a name, and assign it a value:</p>
+                                <pre><code><span class="comment">// Declaring and initializing variables</span>
+int userAge = 30;
+double itemPrice = 19.99;
+boolean isLoggedIn = true;
+char grade = 'A';
+
+<span class="comment">// You can then use these variables</span>
+System.out.println("The user's age is: " + userAge);</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">4</span>Basic Operators</h2>
+                                <p>Operators are special symbols that perform operations on variables and values.</p>
+                                <h4 class="h5 fw-bold mt-4">Arithmetic Operators</h4>
+                                <p>Used for performing mathematical calculations:</p>
+                                <ul>
+                                    <li>`+` (Addition)</li>
+                                    <li>`-` (Subtraction)</li>
+                                    <li>`*` (Multiplication)</li>
+                                    <li>`/` (Division)</li>
+                                    <li>`%` (Modulus - gives the remainder of a division)</li>
+                                </ul>
+                                <pre><code>int result = 10 + 5; <span class="comment">// result is 15</span>
+int remainder = 10 % 3; <span class="comment">// remainder is 1</span></code></pre>
+
+                                <h4 class="h5 fw-bold mt-4">Assignment Operator</h4>
+                                <p>The `=` sign is used to assign a value to a variable.</p>
+                                <pre><code>int score = 100; <span class="comment">// Assigns 100 to score</span></code></pre>
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous
+                                    </a>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="java-module1.html">1</a>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="java-module2.html">2</a></li>
+                                <li class="page-item"><a class="page-link" href="java-module3.html">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module2.html">
+                                        Next: Control Flow<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

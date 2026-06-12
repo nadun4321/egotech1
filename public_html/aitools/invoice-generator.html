@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="Create professional invoices for free with this easy-to-use online invoice generator. Add your logo, items, tax, and download a printable PDF. No registration required.">
+    <meta name="keywords" content="invoice generator, free invoice maker, online invoice tool, create invoice, invoice template, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/invoice-generator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/invoice-generator.html">
+    <meta property="og:title" content="Invoice Generator | EgoTECH">
+    <meta property="og:description" content="Create professional invoices for free with this easy-to-use online invoice generator.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/invoice-generator.html">
+    <meta property="twitter:title" content="Invoice Generator | EgoTECH">
+    <meta property="twitter:description" content="Create professional invoices for free with this easy-to-use online invoice generator.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        #invoice-paper {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            padding: 2.5rem;
+        }
+        .invoice-header {
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 1rem;
+        }
+        .form-control-plaintext {
+            font-weight: bold;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+            }
+            .no-print {
+                display: none;
+            }
+            #invoice-paper {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            .form-control {
+                border: none;
+                background-color: transparent;
+            }
+            textarea.form-control {
+                resize: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm no-print">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+         <div class="text-center mb-5 no-print">
+            <h1 class="display-5 fw-bold text-dark mb-2">Invoice Generator</h1>
+            <p class="text-muted fs-5">Create and print a professional invoice in seconds.</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 no-print">
+                <div class="d-grid gap-2">
+                    <button id="print-btn" class="btn btn-primary btn-lg"><i class="bi bi-printer-fill"></i> Print / Save as PDF</button>
+                    <button id="reset-btn" class="btn btn-outline-danger"><i class="bi bi-arrow-clockwise"></i> Reset Form</button>
+                </div>
+                 <hr>
+                <div class="mb-3">
+                    <label for="tax-rate" class="form-label">Tax Rate (%)</label>
+                    <input type="number" class="form-control" id="tax-rate" value="0" min="0">
+                </div>
+                 <div class="mb-3">
+                    <label for="currency-symbol" class="form-label">Currency Symbol</label>
+                    <input type="text" class="form-control" id="currency-symbol" value="$">
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div id="invoice-paper" class="shadow-sm">
+                    <div class="invoice-header row align-items-center mb-4">
+                        <div class="col-md-6">
+                             <input type="text" class="form-control form-control-lg border-0" value="Your Company Name" placeholder="Your Company Name">
+                             <textarea class="form-control border-0" rows="3" placeholder="Your Address...">123 Your Street&#10;City, State, 12345</textarea>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h1 class="display-4 fw-bold text-uppercase text-primary">Invoice</h1>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header fw-bold">Bill To:</div>
+                                <div class="card-body">
+                                    <input type="text" class="form-control border-0 fw-bold" placeholder="Client Company Name">
+                                    <textarea class="form-control border-0" rows="3" placeholder="Client Address...">456 Client Avenue&#10;City, State, 54321</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row mb-2">
+                                <label class="col-sm-5 col-form-label">Invoice #</label>
+                                <div class="col-sm-7"><input type="text" class="form-control" value="INV-001"></div>
+                            </div>
+                            <div class="row mb-2">
+                                <label class="col-sm-5 col-form-label">Date</label>
+                                <div class="col-sm-7"><input type="date" id="invoice-date" class="form-control"></div>
+                            </div>
+                             <div class="row">
+                                <label class="col-sm-5 col-form-label">Due Date</label>
+                                <div class="col-sm-7"><input type="date" id="due-date" class="form-control"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead class="table-primary">
+                            <tr>
+                                <th scope="col">Description</th>
+                                <th scope="col" style="width: 120px;">Quantity</th>
+                                <th scope="col" style="width: 150px;">Unit Price</th>
+                                <th scope="col" style="width: 150px;">Total</th>
+                                <th scope="col" class="no-print" style="width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoice-items">
+                            </tbody>
+                    </table>
+                    
+                    <button id="add-item-btn" class="btn btn-primary no-print"><i class="bi bi-plus-circle"></i> Add Item</button>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="fw-bold mb-2">Notes:</div>
+                            <textarea class="form-control" rows="3" placeholder="Thank you for your business!"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="row text-end">
+                                <dt class="col-6">Subtotal:</dt>
+                                <dd class="col-6" id="subtotal">0.00</dd>
+                                <dt class="col-6">Tax (<span id="tax-rate-display">0</span>%):</dt>
+                                <dd class="col-6" id="tax-amount">0.00</dd>
+                                <dt class="col-6 fs-5">Total:</dt>
+                                <dd class="col-6 fs-5 fw-bold" id="total">0.00</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const invoiceItems = document.getElementById('invoice-items');
+            const addItemBtn = document.getElementById('add-item-btn');
+            const taxRateInput = document.getElementById('tax-rate');
+            const currencySymbolInput = document.getElementById('currency-symbol');
+            const subtotalEl = document.getElementById('subtotal');
+            const taxAmountEl = document.getElementById('tax-amount');
+            const totalEl = document.getElementById('total');
+            const taxRateDisplay = document.getElementById('tax-rate-display');
+
+            function createItemRow() {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="text" class="form-control" placeholder="Item description"></td>
+                    <td><input type="number" class="form-control item-qty" placeholder="1" value="1" min="0"></td>
+                    <td><input type="number" class="form-control item-price" placeholder="0.00" value="0" min="0" step="0.01"></td>
+                    <td><input type="text" class="form-control item-total" readonly></td>
+                    <td class="no-print"><button class="btn btn-danger btn-sm remove-item-btn"><i class="bi bi-trash"></i></button></td>
+                `;
+                invoiceItems.appendChild(row);
+            }
+
+            function calculateTotals() {
+                let subtotal = 0;
+                const currencySymbol = currencySymbolInput.value;
+
+                document.querySelectorAll('#invoice-items tr').forEach(row => {
+                    const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                    const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                    const total = qty * price;
+                    row.querySelector('.item-total').value = `${currencySymbol} ${total.toFixed(2)}`;
+                    subtotal += total;
+                });
+                
+                const taxRate = parseFloat(taxRateInput.value) || 0;
+                const taxAmount = subtotal * (taxRate / 100);
+                const total = subtotal + taxAmount;
+                
+                subtotalEl.textContent = `${currencySymbol} ${subtotal.toFixed(2)}`;
+                taxAmountEl.textContent = `${currencySymbol} ${taxAmount.toFixed(2)}`;
+                totalEl.textContent = `${currencySymbol} ${total.toFixed(2)}`;
+                taxRateDisplay.textContent = taxRate;
+            }
+
+            // Event Listeners
+            addItemBtn.addEventListener('click', () => {
+                createItemRow();
+                calculateTotals();
+            });
+
+            invoiceItems.addEventListener('click', function(e) {
+                if (e.target.closest('.remove-item-btn')) {
+                    e.target.closest('tr').remove();
+                    calculateTotals();
+                }
+            });
+
+            document.body.addEventListener('input', function(e) {
+                if (e.target.classList.contains('item-qty') || e.target.classList.contains('item-price') || e.target.id === 'tax-rate' || e.target.id === 'currency-symbol') {
+                    calculateTotals();
+                }
+            });
+
+            document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                if(confirm('Are you sure you want to reset the invoice? All data will be lost.')) {
+                    window.location.reload();
+                }
+            });
+
+            // Set default date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('invoice-date').value = today;
+
+            // Initial setup
+            createItemRow();
+            calculateTotals();
+        });
+    </script>
+</body>
+</html>

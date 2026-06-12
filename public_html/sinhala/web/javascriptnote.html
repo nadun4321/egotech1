@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>JavaScript සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web පිටු පණගන්වමු</title>
+    <meta name="description" content="JavaScript සිංහලෙන් මුල සිට සරලව ඉගෙනගන්න. Variables, Functions, DOM Manipulation, Events, Loops, Conditions සහ තවත් බොහෝ දේ පිළිබඳ සම්පූර්ණ JS පාඩම් මාලාව.">
+    <meta name="keywords" content="javascript සිංහලෙන්, javascript in sinhala, js tutorial sinhala, web development sinhala, dom manipulation sinhala, js events, js functions, js ඉගෙනගන්න">
+    <meta name="author" content="EgoTechWorld Improvement Project">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="JavaScript සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web පිටු පණගන්වමු">
+    <meta property="og:description" content="වෙබ් අඩවි වලට ක්‍රියාකාරීත්වය සහ බුද්ධිය ලබාදෙන JavaScript, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/web/og-image-js.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/javascriptnote.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JavaScript සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web පිටු පණගන්වමු">
+    <meta name="twitter:description" content="වෙබ් අඩවි වලට ක්‍රියාකාරීත්වය සහ බුද්ධිය ලබාදෙන JavaScript, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta name="twitter:image" content="https://egotechworld.com/sinhala/web/twitter-image-js.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        /* Custom Yellow Theme for JS Tutorial */
+        .navbar-dark.bg-warning, .btn-warning {
+            background-color: #ffc107 !important;
+        }
+        .navbar-dark .navbar-brand, .navbar-dark .nav-link, .btn-warning {
+            color: #000 !important;
+            font-weight: 500;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: #b38600; /* Darker Yellow */
+        }
+        .section-title {
+            border-bottom: 3px solid #ffc107;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            border: 1px solid #ddd;
+            border-left: 5px solid #ffc107;
+            padding: 1.2rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 5px;
+            color: #856404;
+        }
+        pre code {
+           background-color: transparent;
+           color: inherit;
+           padding: 0;
+           border-radius: 0;
+        }
+        .card {
+            border-left: 5px solid #198754; /* Success Green */
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1200x400.png?text=JavaScript+Code') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://egotechworld.com/sinhala/web/javascriptnote.html"
+      },
+      "headline": "JavaScript සම්පූර්ණ පාඩම සිංහලෙන් (2025)",
+      "description": "වෙබ් පිටු වලට ක්‍රියාකාරීත්වය ලබාදෙන JavaScript, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.",
+      "image": "https://egotechworld.com/sinhala/web/og-image-js.jpg",  
+      "author": {
+        "@type": "Organization",
+        "name": "EgoTechWorld"
+      },  
+      "publisher": {
+        "@type": "Organization",
+        "name": "EgoTechWorld",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://egotechworld.com/logo.png"
+        }
+      },
+      "datePublished": "2025-09-22",
+      "proficiencyLevel": "Beginner"
+    }
+    </script>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-warning sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">JavaScript සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduction">හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#basics">මූලික කරුණු</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#logic">Logic & Control</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dom">DOM Manipulation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#example">ප්‍රායෝගික උදාහරණය</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-9">
+                
+                <header class="hero">
+                    <h1 class="display-4">JavaScript සම්පූර්ණ පාඩම සිංහලෙන්</h1>
+                    <p class="lead">HTML සැකිල්ලට සහ CSS අලංකරණයට, බුද්ධිය සහ ක්‍රියාකාරීත්වය එක්කර, ඔබේ වෙබ් නිර්මාණවලට පණ පොවන JavaScript ලෝකය ජයගනිමු.</p>
+                </header>
+
+                <article>
+                    <section id="introduction" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">1. JavaScript (JS) යනු කුමක්ද?</h2>
+                        <p>
+                           ඔබ HTML සහ CSS පාඩම් මාලා සාර්ථකව නිම කිරීම, වෙබ් නිර්මාණ ලෝකයේ ඔබ තැබූ දැවැන්ත පියවරකි. ඔබ දැන් දන්නවා නිවසක අත්තිවාරම සහ සැකිල්ල (HTML) දමා, එයට තීන්ත ගා අලංකාර (CSS) කරන ආකාරය. දැන්, එම නිවසට විදුලිය, ජලය සහ අනෙකුත් ක්‍රියාකාරී උපාංග (JavaScript) සවිකර එය සැබෑ ලෙසම ජීවත් විය හැකි තැනක් බවට පත් කරන වෙලාවයි.
+                        </p>
+                        <p>
+                           JavaScript යනු වෙබ් පිටු <strong>ගතික (Dynamic)</strong> සහ <strong>ක්‍රියාකාරී (Interactive)</strong> කිරීමට යොදාගන්නා, ලොව ජනප්‍රියම programming භාෂාවකි. වෙබ් බ්‍රව්සරය තුළ සෘජුවම ක්‍රියාත්මක වන එකම ප්‍රධාන භාෂාවද මෙයයි.
+                        </p>
+                         <div class="alert alert-info mt-4" role="alert">
+                            <h4 class="alert-heading">JS වලින් කළ හැක්කේ කුමක්ද?</h4>
+                            <ul>
+                                <li>පරිශීලකයා බොත්තමක් click කළ විට pop-up පණිවිඩයක් පෙන්වීම.</li>
+                                <li>වෙබ් පිටුව refresh නොකර අන්තර්ගතය වෙනස් කිරීම (කාලගුණ තොරතුරු, ක්‍රිකට් ලකුණු වැනි).</li>
+                                <li>අලංකාර sliders, image galleries, සහ animations නිර්මාණය කිරීම.</li>
+                                <li>පරිශීලකයා ඇතුලත් කරන දත්ත (form data) නිවැරදිදැයි පරීක්ෂා කිරීම (Form Validation).</li>
+                                <li>වෙනත් සර්වර් වලින් දත්ත ලබාගෙන (Fetching API data) වෙබ් පිටුවේ පෙන්වීම.</li>
+                                <li>සහ තවත් බොහෝ දේ! නූතන වෙබ් අඩවියක ඇති සියලුම ක්‍රියාකාරීත්වය පිටුපස ඇත්තේ JavaScript ය.</li>
+                            </ul>
+                        </div>
+                        <h3 class="mt-4">HTML වලට JS එකතු කරන්නේ කෙසේද?</h3>
+                        <p>ප්‍රධාන වශයෙන් External ක්‍රමය භාවිතා කරන අතර, <code>&lt;script&gt;</code> ටැගය <code>&lt;/body&gt;</code> ටැගයට මදක් ඉහළින් යෙදීම වඩාත් සුදුසුය. මන්ද, HTML පිටුවේ ඇති සියලුම කොටස් බ්‍රව්සරය විසින් load කර අවසන් වූ පසුව JavaScript ක්‍රියාත්මක වීම මගින් අනවශ්‍ය දෝෂ (errors) වළක්වා ගත හැක.</p>
+                        <pre><code class="language-html">&lt;!-- HTML body එකේ අවසානයේ --&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+                        <p class="mt-2"><strong>Pro Tip:</strong> <code>&lt;script defer src="script.js"&gt;&lt;/script&gt;</code> ලෙස `defer` attribute එක යෙදීමෙන්, JS ගොනුව download වන අතරතුර HTML පිටුව load වීම නතර නොවේ. මෙය වෙබ් පිටුවේ වේගය (performance) වැඩි කිරීමට උපකාරී වේ.</p>
+                    </section>
+                    
+                    <section id="basics" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">2. JavaScript හි මූලික අත්තිවාරම</h2>
+                        <p>ඕනෑම programming භාෂාවක් මෙන්, JS වලටද ආවේණික වූ මූලික සංකල්ප කිහිපයක් ඇත.</p>
+
+                        <h4 class="mt-4">Variables (විචල්‍යයන්)</h4>
+                        <p>දත්ත තාවකාලිකව ගබඩා කර තබාගැනීමට විචල්‍යයන් යොදාගනී. නූතන JS වලදී <code>let</code> (අගය වෙනස් කළ හැකි) සහ <code>const</code> (අගය වෙනස් කළ නොහැකි නියතයන්) භාවිතා කරයි.</p>
+                        <pre><code>let userName = "සුනිල්"; // String (අක්ෂර)
+let userAge = 30; // Number (සංඛ්‍යා)
+const hasSubscribed = true; // Boolean (සත්‍ය/අසත්‍ය)
+
+userName = "කමල්"; // 'let' මගින් සෑදූ විචල්‍යයක අගය වෙනස් කළ හැක
+// hasSubscribed = false; // Error! 'const' මගින් සෑදූ විචල්‍යයක අගය වෙනස් කළ නොහැක</code></pre>
+
+                        <h4 class="mt-4">Data Types (දත්ත වර්ග)</h4>
+                        <p>JS වල ප්‍රධාන දත්ත වර්ග කිහිපයක් ඇත:</p>
+                        <ul>
+                            <li><strong>String:</strong> උඩු කොමා (<code>" "</code> හෝ <code>' '</code>) තුළ ඇති ඕනෑම අක්ෂර.</li>
+                            <li><strong>Number:</strong> දශම සහ පූර්ණ සංඛ්‍යා.</li>
+                            <li><strong>Boolean:</strong> <code>true</code> හෝ <code>false</code> යන අගයන් දෙක පමණි.</li>
+                            <li><strong>Array:</strong> එකම විචල්‍යයක් තුළ දත්ත ලැයිස්තුවක් ගබඩා කිරීමට. (උදා: <code>let fruits = ["කෙසෙල්", "අඹ", "දොඩම්"];</code>)</li>
+                            <li><strong>Object:</strong> යම් දෙයක් පිළිබඳව ගුණාංග කිහිපයක් (key-value pairs) එකට ගබඩා කිරීමට. (උදා: <code>let person = { name: "නිමල්", age: 40 };</code>)</li>
+                        </ul>
+
+                        <h4 class="mt-4">Functions (ශ්‍රිත)</h4>
+                        <p>කිසියම් කාර්යයක් ඉටු කරන, නැවත නැවත භාවිත කළ හැකි කේත කොටසකි. ශ්‍රිතයකට දත්ත (parameters) ලබාදී, එම දත්ත අනුව යම් ප්‍රතිඵලයක් (return value) නැවත ලබාගත හැක.</p>
+                        <pre><code>// 'name' නමින් parameter එකක් ලබාගන්නා ශ්‍රිතයක්
+function greetUser(name) {
+  let greeting = "ආයුබෝවන්, " + name + "!";
+  return greeting;
+}
+
+// ශ්‍රිතය call කර ප්‍රතිඵලය විචල්‍යයකට ලබාගැනීම
+let message = greetUser("සමන්"); // message = "ආයුබෝවන්, සමන්!"
+console.log(message); // බ්‍රව්සරයේ console එකේ පෙන්වයි</code></pre>
+                        <p><strong>ES6 Arrow Functions:</strong> ශ්‍රිත ලිවීමට ඇති කෙටි සහ නූතන ක්‍රමයකි.</p>
+                        <pre><code>const add = (a, b) => {
+  return a + b;
+};
+
+// තවත් කෙටියෙන්:
+const subtract = (a, b) => a - b;
+
+console.log(add(5, 3)); // Output: 8
+console.log(subtract(10, 4)); // Output: 6</code></pre>
+                    </section>
+                    
+                    <section id="logic" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">3. Logic සහ Control Flow</h2>
+                        <p>වැඩසටහනක් තුළ තීරණ ගැනීම සහ කාර්යයන් නැවත නැවත සිදුකිරීම සඳහා මෙම සංකල්ප අත්‍යවශ්‍ය වේ.</p>
+
+                        <h4 class="mt-4">Operators (ක්‍රියාකරුවන්)</h4>
+                        <ul class="list-group">
+                          <li class="list-group-item"><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulus)</li>
+                          <li class="list-group-item"><strong>Comparison:</strong> <code>==</code> (අගය සමානද?), <code>===</code> (අගය සහ වර්ගය යන දෙකම සමානද?), <code>!=</code>, <code>!==</code>, <code>></code>, <code><</code></li>
+                          <li class="list-group-item"><strong>Logical:</strong> <code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</li>
+                        </ul>
+                         <div class="alert alert-warning mt-3"><strong>ඉතා වැදගත්:</strong> සැමවිටම <code>===</code> (Strict Equality) භාවිතා කරන්න. <code>==</code> (Loose Equality) මගින් <code>7 == "7"</code> යන්න `true` ලෙස සලකන අතර, එය අනපේක්ෂිත දෝෂ වලට මඟ පාදයි. <code>7 === "7"</code> යන්න `false` වේ.</div>
+
+                        <h4 class="mt-4">Conditional Statements (<code>if...else</code>)</h4>
+                        <p>කිසියම් කොන්දේසියක් සත්‍ය නම් එක් කේත කොටසක්ද, අසත්‍ය නම් තවත් කොටසක්ද ක්‍රියාත්මක කිරීමට යොදාගනී.</p>
+                        <pre><code>let hour = 14;
+
+if (hour < 12) {
+  console.log("සුභ උදෑසනක්!");
+} else if (hour < 18) {
+  console.log("සුභ සන්ධ්‍යාවක්!");
+} else {
+  console.log("සුභ රාත්‍රියක්!");
+}
+// Output: සුභ සන්ධ්‍යාවක්!
+</code></pre>
+
+                        <h4 class="mt-4">Loops (පුනරාවර්තන)</h4>
+                        <p>එකම කාර්යය කිහිප වරක් සිදු කිරීමට Loops යොදාගනී. <code>for</code> loop එක බහුලවම භාවිතා වේ.</p>
+                        <pre><code>// 0 සිට 4 දක්වා මුද්‍රණය කිරීම
+for (let i = 0; i < 5; i++) {
+  console.log("සංඛ්‍යාව: " + i);
+}
+
+let fruits = ["Apple", "Banana", "Cherry"];
+// Array එකක ඇති සියලුම අයිතම මුද්‍රණය කිරීම
+for (let fruit of fruits) {
+  console.log(fruit);
+}
+</code></pre>
+                    </section>
+                    
+                     <section id="dom" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">4. DOM Manipulation: වෙබ් පිටුව පාලනය කිරීම</h2>
+                        <p>JavaScript හි සැබෑම බලය ඇත්තේ වෙබ් පිටුවේ HTML සහ CSS, පරිශීලක ක්‍රියාකාරකම් වලට අනුව තත්‍ය වේලාවේදී (real-time) වෙනස් කිරීමේ හැකියාවයි. මෙය Document Object Model (DOM) හරහා සිදු කරයි.</p>
+                        
+                        <h4 class="mt-4">HTML Elements තෝරාගැනීම</h4>
+                        <p>නූතන JS වලදී CSS selectors භාවිතයෙන් elements තෝරාගැනීම ඉතා පහසුය.</p>
+                        <ul>
+                            <li><code>document.querySelector('.my-class')</code>: ලබාදෙන selector එකට ගැලපෙන පළමු element එක තෝරාගනී.</li>
+                            <li><code>document.querySelectorAll('.my-class')</code>: ගැලපෙන සියලුම elements ලැයිස්තුවක් (NodeList) ලෙස තෝරාගනී.</li>
+                        </ul>
+                        <pre><code>const mainTitle = document.querySelector('#main-title');
+const allButtons = document.querySelectorAll('.btn');
+</code></pre>
+
+                        <h4 class="mt-4">Elements වල අන්තර්ගතය සහ Styles වෙනස් කිරීම</h4>
+                        <ul>
+                            <li><code>element.textContent</code>: Element එකේ text එක පමණක් වෙනස් කරයි.</li>
+                            <li><code>element.innerHTML</code>: Element එක තුළට HTML කේත ඇතුළත් කිරීමට.</li>
+                            <li><code>element.style.property</code>: CSS style එකක් වෙනස් කිරීමට (උදා: <code>mainTitle.style.color = 'blue';</code>).</li>
+                            <li><code>element.classList.add('new-class')</code>: CSS class එකක් එක් කිරීමට.</li>
+                            <li><code>element.classList.remove('old-class')</code>: CSS class එකක් ඉවත් කිරීමට.</li>
+                            <li><code>element.classList.toggle('active-class')</code>: Class එක ඇත්නම් ඉවත් කිරීමටත්, නැත්නම් එක් කිරීමටත්.</li>
+                        </ul>
+
+                        <h4 class="mt-4">Events (සිදුවීම්) වලට සවන් දීම</h4>
+                        <p>Inline <code>onclick</code> attribute එකට වඩා, <code>addEventListener</code> භාවිතා කිරීම වෘත්තීය සහ නම්‍යශීලී ක්‍රමයයි. එමගින් එකම event එක සඳහා කාර්යයන් කිහිපයක් වුවද එක් කළ හැක.</p>
+                        <pre><code>const myButton = document.querySelector('#clickMeButton');
+
+function handleClick() {
+  alert('ඔබ නවීන ක්‍රමයට බොත්තම ක්ලික් කළා!');
+}
+
+myButton.addEventListener('click', handleClick);
+</code></pre>
+                    </section>
+
+                    <section id="example" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">5. සම්පූර්ණ ප්‍රායෝගික උදාහරණය: To-Do List</h2>
+                        <p>දැන් අපි ඉගෙනගත් සියල්ල භාවිතා කර, සරල "කළ යුතු දේ ලැයිස්තුවක්" (To-Do List) සාදමු. මෙය JS මූලික සංකල්ප ප්‍රායෝගිකව අත්හදා බැලීමට හොඳම ව්‍යායාමයකි.</p>
+                        
+                        <div class="card p-4 bg-light">
+                            <h3 class="text-center">My To-Do List</h3>
+                            <div class="input-group mb-3">
+                                <input type="text" id="todoInput" class="form-control" placeholder="නව කාර්යයක් ඇතුලත් කරන්න...">
+                                <button class="btn btn-warning" type="button" id="addTodoBtn">එක් කරන්න</button>
+                            </div>
+                            <ul id="todoList" class="list-group">
+                                </ul>
+                        </div>
+                        
+                        <h4 class="mt-4">HTML ව්‍යුහය (<code>index.html</code>)</h4>
+                        <p>ඉහත To-Do List එක සඳහා අවශ්‍ය මූලික HTML සැකිල්ල.</p>
+                        <pre><code class="language-html">&lt;div class="card p-4 bg-light"&gt;
+    &lt;h3&gt;My To-Do List&lt;/h3&gt;
+    &lt;div class="input-group mb-3"&gt;
+        &lt;input type="text" id="todoInput" class="form-control" placeholder="නව කාර්යයක්..."&gt;
+        &lt;button class="btn btn-warning" type="button" id="addTodoBtn"&gt;එක් කරන්න&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul id="todoList" class="list-group"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;!-- Don't forget to link Bootstrap and your script.js file --&gt;
+</code></pre>
+
+                        <h4 class="mt-4">JavaScript කේතය (<code>script.js</code>)</h4>
+                        <p>මෙම කේතය මගින් To-Do List එකේ සම්පූර්ණ ක්‍රියාකාරීත්වය පාලනය කරයි.</p>
+                        <pre><code>// 1. අවශ්‍ය HTML elements තෝරාගෙන විචල්‍යයන්ට දාගැනීම
+const todoInput = document.querySelector('#todoInput');
+const addTodoBtn = document.querySelector('#addTodoBtn');
+const todoList = document.querySelector('#todoList');
+
+// 2. බොත්තම click කළ විට ක්‍රියාත්මක වන function එක
+function addTask() {
+  // 3. Input field එකේ ඇති text එක ලබාගැනීම
+  const taskText = todoInput.value.trim();
+
+  // 4. Input field එක හිස් නැත්නම් පමණක් පහත දේ කිරීම
+  if (taskText !== "") {
+    // 5. අලුත් list item (li) එකක් නිර්මාණය කිරීම
+    const listItem = document.createElement('li');
+    listItem.className = 'list-group-item';
+    listItem.textContent = taskText;
+
+    // 6. එම අලුත් li එක ul ලැයිස්තුවට එක් කිරීම
+    todoList.appendChild(listItem);
+
+    // 7. Input field එක නැවත හිස් කිරීම
+    todoInput.value = "";
+    todoInput.focus();
+  }
+}
+
+// 8. බොත්තමට Event Listener එකක් එක් කිරීම
+addTodoBtn.addEventListener('click', addTask);
+
+// Bonus: Enter key එක press කළ විටද task එක add වීම
+todoInput.addEventListener('keypress', function(event) {
+    if (event.key === 'Enter') {
+        addTask();
+    }
+});
+</code></pre>
+                    </section>
+                </article>
+
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="p-4 mb-3 bg-white rounded shadow-sm">
+                        <h4>පාඩම් අන්තර්ගතය</h4>
+                        <div class="list-group">
+                            <a href="#introduction" class="list-group-item list-group-item-action">1. හැඳින්වීම</a>
+                            <a href="#basics" class="list-group-item list-group-item-action">2. මූලික කරුණු</a>
+                            <a href="#logic" class="list-group-item list-group-item-action">3. Logic & Control</a>
+                            <a href="#dom" class="list-group-item list-group-item-action">4. DOM Manipulation</a>
+                            <a href="#example" class="list-group-item list-group-item-action">5. ප්‍රායෝගික උදාහරණය</a>
+                        </div>
+                    </div>
+                     <div class="p-4 bg-white rounded shadow-sm">
+                        <h4>ඊළඟට කුමක්ද?</h4>
+                        <p>සුභ පැතුම්! ඔබ දැන් Front-End Web Development හි මූලික කුළුණු තුන වන HTML, CSS, සහ JavaScript පිළිබඳව ශක්තිමත් අත්තිවාරමක් දමා ඇත. ඔබේ ගමනේ මීළඟ පියවර විය හැක්කේ:</p>
+                        <ul>
+                            <li><strong>Git & GitHub</strong> ඉගෙනගැනීම.</li>
+                            <li><strong>React, Vue, or Angular</strong> වැනි JavaScript Framework එකක් ඉගෙනගැනීම.</li>
+                            <li><strong>Node.js</strong> ඉගෙනගෙන Back-End Development වලට පිවිසීම.</li>
+                        </ul>
+                        <a href="#" class="btn btn-success w-100 fw-bold">ඊළඟ පියවරට යමු!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 - JavaScript සිංහලෙන් පාඩම් මාලාව | EgoTechWorld වැඩිදියුණු කිරීමකි</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        const todoInput = document.querySelector('#todoInput');
+        const addTodoBtn = document.querySelector('#addTodoBtn');
+        const todoList = document.querySelector('#todoList');
+
+        function addTask() {
+            const taskText = todoInput.value.trim();
+            if (taskText !== "") {
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                listItem.textContent = taskText;
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-danger btn-sm';
+                deleteBtn.textContent = 'ඉවත් කරන්න';
+                deleteBtn.onclick = function() {
+                    todoList.removeChild(listItem);
+                };
+
+                listItem.appendChild(deleteBtn);
+                todoList.appendChild(listItem);
+
+                todoInput.value = "";
+                todoInput.focus();
+            }
+        }
+
+        addTodoBtn.addEventListener('click', addTask);
+        todoInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn professional development practices in Module 8. Cover unit testing with JUnit and Mockito, API testing with Postman, and deploying your Spring Boot application to the cloud.">
+    <meta name="keywords" content="spring boot testing, junit 5 tutorial, mockito tutorial, unit testing java, spring boot deployment, deploy to heroku, jar vs war, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/courses/java-springboot/module8.html">
+    
+    <title>Module 8: Testing & Deployment | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.8;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .module-header {
+            background-color: #122b40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #122b40;
+        }
+        pre[class*="language-"] {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Course Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="module7.html">Module 7</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Module 8</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 8: Testing & Deployment - Going Live</h1>
+            <p class="lead">Writing code is just the beginning. Let's learn how professionals ensure their code works and how they share it with the world.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <section class="content-section">
+                    <h2>8.1 Unit Testing with JUnit and Mockito</h2>
+                    <p>
+                        <strong>Unit Testing</strong> is the practice of testing the smallest possible piece of your code—a "unit," which is typically a single method—in complete isolation from the rest of the application.
+                    </p>
+                    <h4 class="mt-4">The "Why": The Problem with Isolation</h4>
+                    <p>Consider our <code>AccountService</code>. Its `deposit` method depends on the <code>AccountRepository</code> to fetch and save data. How can we test the deposit logic *without* involving a real database? We want to be sure the math in the service is correct, regardless of the database's state. This is where mocking comes in.</p>
+                    
+                    <h4 class="mt-4">The "How": JUnit 5 and Mockito</h4>
+                    <ul>
+                        <li><strong>JUnit 5:</strong> The standard testing framework for Java. It provides the <code>@Test</code> annotation and assertion methods (e.g., <code>assertEquals</code>) to verify outcomes.</li>
+                        <li><strong>Mockito:</strong> A "mocking" framework. It allows us to create fake, controllable versions of dependencies (like our <code>AccountRepository</code>). We can tell these "mocks" exactly how to behave during a test.</li>
+                    </ul>
+
+                    <h4 class="mt-4">Example: Testing the `deposit` Method</h4>
+                    <p>Let's write a unit test for our `AccountService`. This test will live in the <code>src/test/java</code> directory.</p>
+<pre><code class="language-java">
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import java.util.Optional;
+
+@ExtendWith(MockitoExtension.class) // Enables Mockito
+class AccountServiceTest {
+
+    @Mock // 1. Mockito will create a fake AccountRepository
+    private AccountRepository accountRepository;
+
+    @InjectMocks // 2. Creates an AccountService instance and injects the mock repository into it
+    private AccountService accountService;
+
+    @Test
+    void testDeposit_Success() {
+        // --- 1. Arrange (Setup) ---
+        long accountId = 1L;
+        double initialBalance = 1000.0;
+        double depositAmount = 500.0;
+        
+        Account mockAccount = new Account(); // A test account object
+        mockAccount.setId(accountId);
+        mockAccount.setBalance(initialBalance);
+        
+        // Tell the mock repository what to do:
+        // "When findById(1L) is called, then return our mockAccount"
+        when(accountRepository.findById(accountId)).thenReturn(Optional.of(mockAccount));
+        
+        // --- 2. Act (Execute) ---
+        Account updatedAccount = accountService.deposit(accountId, depositAmount);
+        
+        // --- 3. Assert (Verify) ---
+        // Check that the balance is correct
+        assertEquals(initialBalance + depositAmount, updatedAccount.getBalance());
+        
+        // Verify that the repository's save method was called exactly once
+        verify(accountRepository, times(1)).save(mockAccount);
+    }
+}
+</code></pre>
+                </section>
+
+                <section class="content-section">
+                    <h2>8.2 Postman Testing for APIs</h2>
+                    <p>While unit tests are for testing code in isolation, we still need to test the whole system working together. This is where we use <strong>Postman</strong> for end-to-end API testing. By creating a "Collection" of requests in Postman for all our banking endpoints, we can quickly verify that our entire application—from the controller receiving the request to the data being saved in the database—is functioning correctly after any code changes.</p>
+                    
+                    <h2 class="mt-5">8.3 Packaging Your Spring Boot App (JAR vs. WAR)</h2>
+                    <p>Before we can deploy our application, we need to package it into a distributable format.</p>
+                    <ul>
+                        <li><strong>JAR (Java Archive):</strong> This is the default and recommended format for Spring Boot. A JAR file is a self-contained, executable application. It includes all your code, dependencies, AND an embedded web server (Tomcat). It's incredibly simple to run.</li>
+                        <li><strong>WAR (Web Archive):</strong> This is a more traditional format that contains only your application code. It's designed to be deployed into a separate, standalone application server like an external Tomcat or JBoss.</li>
+                    </ul>
+                    <p>To build your application, you run a simple Maven command from your project's root directory:</p>
+<pre><code class="language-bash">
+mvn clean package
+</code></pre>
+                    <p>This command will compile your code, run your tests, and create a <code>.jar</code> file inside a new <code>/target</code> directory.</p>
+                </section>
+                
+                <section class="content-section">
+                    <h2>8.4 & 8.5 Running and Deploying to the Cloud</h2>
+                    <p>Once you have your JAR file, running your application locally is trivial:</p>
+<pre><code class="language-bash">
+java -jar target/your-app-name-0.0.1-SNAPSHOT.jar
+</code></pre>
+                    <p>But how do we get it on the internet? We deploy it to a <strong>cloud platform</strong>. For beginners, the easiest platform to start with is <strong>Heroku</strong>, a Platform as a Service (PaaS).</p>
+                    <div class="alert alert-success">
+                        <i class="fas fa-cloud-upload-alt"></i> <strong>Heroku</strong> abstracts away the complexity of managing servers. You simply provide your code, and Heroku handles the rest—compiling, deploying, and running it on a public URL.
+                    </div>
+                    
+                    <h4 class="mt-4">Basic Steps to Deploy on Heroku</h4>
+                    <ol>
+                        <li><strong>Sign up</strong> for a free account at <a href="https://heroku.com" target="_blank">heroku.com</a> and install the <a href="https://devcenter.heroku.com/articles/heroku-cli" target="_blank">Heroku CLI</a>.</li>
+                        <li><strong>Initialize Git:</strong> Make sure your project is a Git repository (`git init`, `git add .`, `git commit -m "Initial commit"`).</li>
+                        <li><strong>Create a `Procfile`:</strong> In your project's root directory, create a file named <code>Procfile</code> (no extension) with this single line. This tells Heroku how to run your app.
+<pre><code class="language-bash">
+web: java -jar target/your-app-name-0.0.1-SNAPSHOT.jar
+</code></pre>
+                        </li>
+                        <li><strong>Create a Heroku App:</strong> From your terminal, run <code>heroku login</code> and then:
+<pre><code class="language-bash">
+heroku create your-unique-app-name
+</code></pre>
+                        </li>
+                        <li><strong>Deploy:</strong> Push your code to Heroku's remote Git repository.
+<pre><code class="language-bash">
+git push heroku main
+</code></pre>
+                        </li>
+                    </ol>
+                    <p>Heroku will then build and deploy your application. In a few minutes, you can visit `your-unique-app-name.herokuapp.com` and interact with your live application!</p>
+                </section>
+                
+                <nav class="module-nav">
+                    <a href="module7.html" class="btn btn-outline-secondary">&larr; Back to Module 7</a>
+                    <a href="module9.html" class="btn btn-primary">Go to Module 9: Final Project &rarr;</a>
+                </nav>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+            <p>
+                <a href="#" class="px-2">About Us</a> | 
+                <a href="#" class="px-2">Privacy Policy</a> | 
+                <a href="#" class="px-2">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Order Management & UI Polish - Flask Pizza Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body { background-color: #f8f9fa; font-size: 1.1rem; }
+        .navbar-brand { font-weight: bold; }
+        .module-header { background-color: #ffc107; color: #000; padding: 3rem 1.5rem; border-radius: 0.5rem; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-block { background-color: #212529; color: #f8f9fa; padding: 1rem; border-radius: 0.25rem; font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; }
+        .accordion-button:not(.collapsed) { background-color: #fff3cd; color: #664d03; }
+        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .alert-warning { background-color: #fff3cd; border-color: #ffecb5; color: #664d03; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Flask Pizza Ordering System Course</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <div class="module-header text-center mb-5">
+            <h1 class="display-4">Module 7: Adding the Polish</h1>
+            <p class="lead">Improving the User Interface and Experience</p>
+        </div>
+
+        <div class="content-section">
+            <h2>From Functional to Fantastic</h2>
+            <p>Our application is now fully functional from end to end. A user can place an order, and an admin can manage it. This is a huge accomplishment! But a great application isn't just about functionality; it's also about the experience. In this module, we'll focus on polishing our app to make it more intuitive, visually appealing, and professional.</p>
+            <p>We will enhance the feedback loop for our users, add a crucial piece of functionality for our admins (the ability to delete orders), and conduct a general UI review to make our application shine using the power of Bootstrap.</p>
+        </div>
+
+        <div class="content-section">
+            <div class="accordion" id="moduleAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Enhancing the User Dashboard with Visual Statuses</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>When an admin approves or rejects an order, the user's dashboard already shows the updated status text. But we can make this much clearer with a splash of color. We'll use Bootstrap's "Badge" component to display the status in a visually distinct way.</p>
+                            <p>This change requires no modification to our Python code, only to our template. Update the table body in <strong><code>app/templates/dashboard.html</code></strong>.</p>
+                            
+                            <h4>Before:</h4>
+                            <div class="code-block">
+&lt;td&gt;{{ order.status }}&lt;/td&gt;
+                            </div>
+
+                            <h4 class="mt-4">After:</h4>
+                            <div class="code-block">
+&lt;td&gt;
+    {% if order.status == 'Approved' %}
+        &lt;span class="badge bg-success"&gt;Approved&lt;/span&gt;
+    {% elif order.status == 'Rejected' %}
+        &lt;span class="badge bg-danger"&gt;Rejected&lt;/span&gt;
+    {% else %}
+        &lt;span class="badge bg-warning text-dark"&gt;Pending&lt;/span&gt;
+    {% endif %}
+&lt;/td&gt;
+                            </div>
+                            <p class="mt-3">This is a perfect example of using Jinja2's templating logic. We check the value of `order.status` and apply a different Bootstrap class accordingly. This small change dramatically improves the user's ability to scan their order history at a glance.</p>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Admin Power: Adding a Safe Delete Function</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>Sometimes an order needs to be removed entirely—perhaps it was a mistake or a test order. We'll add a "Delete" button to the admin dashboard. It is critical that any destructive action like this is handled securely.</p>
+                            <div class="alert alert-warning" role="alert">
+                                <strong>Security Best Practice:</strong> Never delete data using a simple link (`GET` request). `GET` requests can be triggered by browser pre-fetching or search engine crawlers. Always use a `POST` request (inside a form) for any action that changes or deletes data.
+                            </div>
+
+                            <h4>The Delete Route</h4>
+                            <p>First, add the new route to <strong><code>app/routes.py</code></strong> to handle the deletion logic.</p>
+                            <div class="code-block">
+# ... other routes
+
+@app.route('/admin/order/delete/&lt;int:order_id&gt;', methods=['POST'])
+@login_required
+@admin_required
+def delete_order(order_id):
+    order = Order.query.get_or_404(order_id)
+    db.session.delete(order)
+    db.session.commit()
+    flash('Order has been successfully deleted.', 'success')
+    return redirect(url_for('admin_dashboard'))
+                            </div>
+                            <small class="d-block mt-2 text-muted">The logic is straightforward: find the order, tell the database session to delete it, and then commit the change. The `get_or_404` is a safe way to fetch the record.</small>
+
+                            <h4 class="mt-4">The Admin Template Update</h4>
+                            <p>Now, let's add the delete button to <strong><code>app/templates/admin_dashboard.html</code></strong>. We'll add it inside the "Actions" table cell and wrap it in its own form.</p>
+                            <div class="code-block">
+&lt;!-- Inside the 'Actions' td, after the other forms --&gt;
+&lt;form action="{{ url_for('delete_order', order_id=order.id) }}" method="POST" style="display:inline;"&gt;
+    &lt;button type="submit" class="btn btn-dark btn-sm"
+            onclick="return confirm('Are you sure you want to permanently delete this order?')"&gt;
+        Delete
+    &lt;/button&gt;
+&lt;/form&gt;
+                            </div>
+                            <p class="mt-3">The `onclick` attribute contains a small piece of JavaScript that will pop up a confirmation box in the browser. This is a simple but essential UX pattern to prevent accidental deletions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. General UI Cleanup with Bootstrap</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>Let's take a moment to improve the overall look and feel of our site with some Bootstrap best practices.</p>
+
+                            <h4>Improving Form Layouts</h4>
+                            <p>Our login and registration forms are functional but could be presented more neatly. We can wrap them in a Bootstrap card for a better visual container. Update your <strong><code>login.html</code></strong> and <strong><code>register.html</code></strong> templates:</p>
+                            <div class="code-block">
+{% extends "base.html" %}
+{% block content %}
+    &lt;div class="row"&gt;
+        &lt;div class="col-md-6 offset-md-3"&gt;
+            &lt;div class="card"&gt;
+                &lt;div class="card-header"&gt;
+                    &lt;h2 class="card-title"&gt;Login&lt;/h2&gt; &lt;!-- Or "Register" --&gt;
+                &lt;/div&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;form method="POST" action=""&gt;
+                        {{ form.hidden_tag() }}
+                        &lt;!-- Form fields go here as before --&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+{% endblock %}
+                            </div>
+
+                            <h4 class="mt-4">Adding an Admin Link to the Navbar</h4>
+                            <p>Our admin has to manually type `/admin/dashboard` in the URL. Let's add a convenient link to the navbar that *only* appears if the logged-in user is an admin. Update the navbar in <strong><code>app/templates/base.html</code></strong>:</p>
+                            <div class="code-block">
+&lt;!-- Inside the navbar's ul, inside the 'if current_user.is_authenticated' block --&gt;
+{% if current_user.role == 'admin' %}
+    &lt;li class="nav-item"&gt;
+        &lt;a class="nav-link" href="{{ url_for('admin_dashboard') }}"&gt;Admin Panel&lt;/a&gt;
+    &lt;/li&gt;
+{% endif %}
+                            </div>
+
+                             <h4 class="mt-4">Adding Custom Styles</h4>
+                             <p>For a unique touch, you can add your own CSS. First, create the file: <strong><code>app/static/css/style.css</code></strong>. Then, link it in your <strong><code>app/templates/base.html</code></strong> inside the `<head>` section, after the Bootstrap link.</p>
+                             <div class="code-block">
+&lt;!-- In base.html --&gt;
+&lt;link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"&gt;
+                             </div>
+                             <p>Now you can add your own styles to `style.css` to override Bootstrap or add new designs, giving your site a unique brand identity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>A Polished Product</h2>
+            <p>Excellent work! You've taken a functional application and refined it into a much more user-friendly and professional-looking product. The visual cues for order statuses, the safe delete functionality for admins, and the overall UI improvements make a significant difference in the quality of the application.</p>
+            <p class="lead">With the core application now complete and polished, the next module offers a chance to go even further by adding some optional "extra credit" features to make your project stand out even more.</p>
+        </div>
+
+        <nav aria-label="Module navigation" class="mt-5">
+            <ul class="pagination justify-content-between">
+                <li class="page-item"><a class="page-link" href="module6.html"><strong>&larr; Previous: Module 6 - The Admin Side</strong></a></li>
+                <li class="page-item"><a class="page-link" href="module8.html"><strong>Next: Module 8 - Extra Features (Optional) &rarr;</strong></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

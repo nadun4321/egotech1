@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 3 (Ultimate Guide): සංඛ්‍යානය සහ සම්භාවිතාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <script> MathJax = { tex: { inlineMath: [['$', '$']] } }; </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Noto Sans Sinhala', sans-serif; background-color: #f8f9fa; }
+        .card { border: none; border-radius: 0.75rem; margin-bottom: 2rem; }
+        .card-header h4, .card-header h5 { margin-bottom: 0; }
+        .hero-section { background: linear-gradient(45deg, #6a11cb, #2575fc); color: white; border-radius: 0.75rem; }
+        pre { background-color: #212529; color: #f8f9fa; padding: 1.5rem; border-radius: 0.5rem; white-space: pre-wrap; word-wrap: break-word; }
+        code { color: #f8f9fa; }
+        code .comment { color: #6c757d; }
+        code .function { color: #198754; }
+        code .string { color: #ffc107; }
+        code .keyword { color: #fd7e14; }
+        code .number { color: #0dcaf0; }
+        .toc { background-color: #e9ecef; padding: 1.5rem; border-radius: 0.75rem; }
+        .toc a { color: #0d6efd; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        
+        <div class="p-5 mb-5 text-center hero-section">
+            <h1 class="display-4 fw-bold">පාඩම 3: සංඛ්‍යානය සහ සම්භාවිතාව</h1>
+            <p class="fs-4">දත්ත නමැති බොරතෙල්, තීක්ෂ්ණ බුද්ධිය නමැති ඉන්ධන බවට පිරිපහදු කිරීම.</p>
+        </div>
+
+        <div class="card shadow-sm toc">
+            <div class="card-body">
+                <h4 class="card-title">පාඩමේ අන්තර්ගතය</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#section1">3.1 - AI වලට සංඛ්‍යානය අවශ්‍ය ඇයි? (කතාන්දරයක්)</a></li>
+                    <li>
+                        <a href="#section2">3.2 - දත්ත විස්තරාත්මක සංඛ්‍යානය (Descriptive Statistics)</a>
+                        <ul>
+                            <li><a href="#section2a">A. කේන්ද්‍රීය ප්‍රවණතා මිනුම් (Measures of Central Tendency)</a>: Mean, Median, Mode</li>
+                            <li><a href="#section2b">B. ව්‍යාප්ති මිනුම් (Measures of Dispersion)</a>: Range, IQR, Standard Deviation</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#section3">3.3 - දත්ත දෘශ්‍යකරණය (Data Visualization)</a>
+                        <ul>
+                            <li>Histogram, Box Plot, Pie Chart</li>
+                        </ul>
+                    </li>
+                    <li><a href="#section4">3.4 - සහසම්බන්ධතාව (Correlation)</a></li>
+                    <li><a href="#section5">3.5 - සම්භාවිතාව (Probability)</a></li>
+                    <li><a href="#section6">3.6 - පාඩමේ සාරාංශය සහ ඉදිරි පියවර</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="section1" class="card shadow-sm">
+            <div class="card-header bg-primary bg-gradient text-white"><h4><i class="bi bi-bullseye"></i> 3.1 AI වලට සංඛ්‍යානය අවශ්‍ය ඇයි? (කතාන්දරයක්)</h4></div>
+            <div class="card-body p-4">
+                <p>පියසේන මහතාට කුඩා කඩයක් තිබුණා. ඔහුගේ කඩයට දිනපතා බොහෝ පිරිසක් පැමිණියා. දවස අවසානයේදී ඔහු බිල්පත් දෙස බලා මෙසේ සිතුවා: "මගේ පාරිභෝගිකයන් ඇත්තටම කැමති මොනවාටද? මම වැඩියෙන්ම ගෙන ආ යුත්තේ මොනවාද? මගේ ලාභය වැඩි කරගන්නේ කොහොමද?"</p>
+                <p>ඔහු ඉදිරියේ තිබුණේ දත්ත (Data) කන්දරාවකි - බිල්පත් සිය ගණනක්. නමුත් එයින් කිසිදු තේරුමක් ගැනීමට ඔහුට අපහසු වුණා. එය හරියට තේරුමක් නැති අංක ගොඩක් දෙස බලා සිටීමක් වැනියි.</p>
+                <p>දිනක්, ඔහුගේ පාසල් යන දියණිය, AI ගැන ඉගෙනගනිමින් සිටියා. ඇය පියසේන මහතාට මෙසේ පැවසුවා: "තාත්තේ, අපි මේ දත්ත වලින් කතාවක් ගොඩනගමු. අපි සංඛ්‍යානය පාවිච්චි කරමු."</p>
+                <ul>
+                    <li>පළමුව, ඔවුන් සියලු බිල්පත් වල එකතුව අරන්, බිල්පත් ගණනින් බෙදුවා. "තාත්තේ, මේ බලන්න, ඔයාගේ එක පාරිභෝගිකයෙක් <strong>සාමාන්‍යයෙන් (Mean)</strong> රු. 850 ක් වියදම් කරනවා."</li>
+                    <li>නමුත් පියසේන මහතා දැක්කා, එක් දිනක මංගල උත්සවයකට රු. 50,000 ක බඩු ගෙන ගොස් ඇති බව. "ඒ බිල නිසා සාමාන්‍යය ගොඩක් වැඩි වෙලානේ." දියණිය පැවසුවා, "ඒකට තමයි <strong>මධ්‍යස්ථය (Median)</strong> තියෙන්නේ. අපි බිල්පත් ටික පිළිවෙලට තියලා, හරියටම මැද තියෙන බිල බැලුවම, ඇත්ත සාමාන්‍යය තේරුම් ගන්න පුළුවන්. ඒක රු. 600 ක් විතරයි."</li>
+                    <li>"වැඩියෙන්ම විකිණෙන්නේ මොකක්ද?" ඔහු ඇසූ විට, දියණිය බිල්පත් සියල්ල ගණන් කර, "බලන්න, හැම බිලකම වගේ 'කිරි පැකට්' තියෙනවා. වැඩියෙන්ම විකිණිලා තියෙන්නේ ඒකයි. ඒ තමයි <strong>මාතය (Mode)</strong>."</li>
+                    <li>"මගේ ආදායම හැමදාම එක වගේද, නැත්නම් ලොකු වෙනසක් තියෙනවද?" පියසේන මහතා ඇසූ විට, දියණිය <strong>සම්මත අපගමනය (Standard Deviation)</strong> ගණනය කර, "සති අන්තයේ ආදායම ගොඩක් වැඩියි, ඒත් දවස් පහේම ආදායම ගොඩක් දුරට සමානයි, පැතිරීම අඩුයි" කියා පැහැදිලි කළා.</li>
+                </ul>
+                <p>මේ කතාවෙන් අපට පෙනී යන්නේ, නිකම්ම නිකන් අංක ගොඩක් වන දත්ත, සංඛ්‍යානය නැමැති මෙවලම භාවිතා කළ විට, තීරණ ගැනීමට උපකාරී වන වටිනා තොරතුරු (Information) බවට පත්වන බවයි. <strong>AI එකක් කරන්නේද, හරියටම මේ කාර්යයයි. නමුත් එය මිනිසෙකුට වඩා මිලියන වාරයක් වේගයෙන්, විශාල දත්ත ප්‍රමාණයක් සඳහා සිදු කරයි.</strong></p>
+            </div>
+        </div>
+
+        <div id="section2" class="card shadow-sm">
+            <div class="card-header bg-success bg-gradient text-white"><h4><i class="bi bi-bar-chart-line"></i> 3.2 දත්ත විස්තරාත්මක සංඛ්‍යානය (Descriptive Statistics)</h4></div>
+            <div class="card-body p-4">
+                <div class="alert alert-light"><strong>Python Libraries:</strong> මෙම කොටසේදී අපි Python හි Data Science සඳහා අත්‍යවශ්‍ය libraries තුනක් භාවිතා කරමු: `NumPy` (සංඛ්‍යාත්මක ගණනය කිරීම්), `Pandas` (වගු ආකාර දත්ත හැසිරවීම), සහ `Matplotlib` (ප්‍රස්තාර නිර්මාණය). ඒවා ස්ථාපනය කිරීමට: `pip install numpy pandas matplotlib seaborn`</div>
+                
+                <h5 id="section2a" class="fw-bold mt-4">A. කේන්ද්‍රීය ප්‍රවණතා මිනුම් (Measures of Central Tendency)</h5>
+                <p>මෙම මිනුම් දත්තවල "මැද" හෝ "සාමාන්‍ය" අගය කොතැනදැයි අපට කියයි.</p>
+                
+                <h6><strong>1. Mean (මධ්‍යන්‍යය)</strong></h6>
+                <p><strong>අර්ථ දැක්වීම:</strong> දත්ත සමූහයක ඇති සියලුම අගයන්ගේ එකතුව, එම අගයන් ගණනින් බෙදූ විට ලැබෙන අගයයි. මෙය අප "සාමාන්‍යය" ලෙස හඳුන්වයි.<br><strong>ඇනලොජිය:</strong> ලී දණ්ඩක් මත බර තබා සමබර කරනවා යැයි සිතන්න. දණ්ඩ සමබර වන ලක්ෂ්‍යය (fulcrum) යනු එම බර වල මධ්‍යන්‍යයයි.<br><strong>ගණනය කිරීම:</strong> දත්ත = `[10, 20, 30, 40, 50]`. එකතුව = 150. අගයන් ගණන = 5. මධ්‍යන්‍යය = 150 / 5 = 30.<br><strong>අවාසිය:</strong> අන්ත අගයන්ට (Outliers) ඉතා සංවේදී වේ. උදාහරණයක් ලෙස, `[10, 20, 30, 40, 500]` යන දත්ත සමූහයේ මධ්‍යන්‍යය 120 ක් වේ. මෙය දත්තවල සැබෑ කේන්ද්‍රය නිරූපණය නොකරයි.</p>
+
+                <h6><strong>2. Median (මධ්‍යස්ථය)</strong></h6>
+                <p><strong>අර්ථ දැක්වීම:</strong> දත්ත ආරෝහණ (කුඩාම සිට විශාලම) පිළිවෙලට සැකසූ විට, හරියටම මැදට එන අගයයි.<br><strong>ඇනලොජිය:</strong> පන්තියක ළමයින් උස අනුව පේළියකට සැකසූ විට, හරියටම මැද සිටින ළමයාගේ උස මධ්‍යස්ථයයි.<br><strong>ගණනය කිරීම (ඔත්තේ සංඛ්‍යාවක්):</strong> දත්ත = `[72, 85, 85, 90, 93]`. මැද අගය 3 වන අගයයි, එනම් 85.<br><strong>ගණනය කිරීම (ඉරට්ටේ සංඛ්‍යාවක්):</strong> දත්ත = `[72, 80, 85, 90, 93, 98]`. මැද අගයන් දෙක 85 සහ 90 වේ. මධ්‍යස්ථය = (85 + 90) / 2 = 87.5.<br><strong>වාසිය:</strong> අන්ත අගයන්ට (Outliers) සංවේදී නොවේ. එම නිසා ආදායම, නිවාස මිල වැනි විෂම (skewed) දත්ත සඳහා වඩාත් සුදුසුය.</p>
+
+                <h6><strong>3. Mode (මාතය)</strong></h6>
+                <p><strong>අර්ථ දැක්වීම:</strong> දත්ත එකතුවක බහුලවම (වැඩිම වාර ගණනක්) හමුවන අගයයි.<br><strong>ඇනලොජිය:</strong> කඩයක වැඩියෙන්ම විකිණෙන බිස්කට් වර්ගය.<br><strong>භාවිතය:</strong> වර්ගීකරණ දත්ත (categorical data) සඳහා ඉතා වැදගත් වේ. (උදා: වඩාත්ම ජනප්‍රිය මෝටර් රථ වර්ණය). දත්ත සමූහයකට මාත එකකට වඩා (bimodal, multimodal) හෝ එකදු මාතයක්වත් නොතිබිය හැක.</p>
+
+                <hr class="my-5">
+
+                <h5 id="section2b" class="fw-bold mt-4">B. ව්‍යාප්ති මිනුම් (Measures of Dispersion)</h5>
+                <p>කේන්ද්‍රීය ප්‍රවණතා මිනුම් පමණක් ප්‍රමාණවත් නොවේ. පන්ති දෙකකම සාමාන්‍ය ලකුණු 50 විය හැකි නමුත්, එක් පන්තියක ලකුණු 45-55 අතරද, අනෙක් පන්තියේ ලකුණු 10-90 දක්වාද පැතිරී තිබිය හැක. ව්‍යාප්ති මිනුම් මගින් දත්ත කෙතරම් "පැතිරී" ඇත්දැයි කියයි.</p>
+                
+                <h6><strong>1. Range (පරාසය) සහ Interquartile Range (IQR)</strong></h6>
+                <p><strong>Range:</strong> විශාලතම අගය - කුඩාම අගය. පැතිරීම ගැන ඉතා සරල අදහසක් ලබාදේ, නමුත් outliers වලට සංවේදී වේ.<br><strong>Quartiles & IQR:</strong> දත්ත පිළිවෙලට සකසා, සමාන කොටස් 4කට බෙදනු ලැබේ.
+                    <li>Q1 (පළමු චතුර්ථකය): දත්ත වලින් 25% ක් මෙයට වඩා අඩුය.</li>
+                    <li>Q2 (දෙවන චතුර්ථකය): මෙය මධ්‍යස්ථයයි (Median). 50% ක් මෙයට වඩා අඩුය.</li>
+                    <li>Q3 (තෙවන චතුර්ථකය): දත්ත වලින් 75% ක් මෙයට වඩා අඩුය.</li>
+                <strong>IQR</strong> යනු $Q3 - Q1$ වේ. මෙය දත්තවල මැද 50% පැතිරී ඇති ආකාරය පෙන්වන අතර, outliers වලට සංවේදී නොවන ඉතා ශක්තිමත් මිනුමකි.</p>
+                
+                <h6><strong>2. Standard Deviation (සම්මත අපගමනය, $\sigma$)</strong></h6>
+                <p><strong>අර්ථ දැක්වීම:</strong> දත්ත ලක්ෂ්‍යයක්, මධ්‍යන්‍යයෙන් "සාමාන්‍යයෙන්" කොපමණ දුරින් පිහිටා ඇත්ද යන්න මනිනු ලබයි. මෙය ව්‍යාප්තිය මැනීමට ඇති වඩාත්ම වැදගත් සහ බහුලවම භාවිතා වන මිනුමයි.<br><strong>පියවරෙන් පියවර ගණනය කිරීම:</strong>
+                    <ol>
+                        <li>දත්ත සමූහයේ මධ්‍යන්‍යය (Mean) සොයාගන්න.</li>
+                        <li>සෑම දත්ත ලක්ෂ්‍යයකින්ම මධ්‍යන්‍යය අඩු කර, එම පිළිතුර වර්ග කරන්න (මෙයින් සෘණ අගයන් ඉවත් වී, විශාල වෙනස්කම් වලට වැඩි බරක් ලැබේ).</li>
+                        <li>මෙම වර්ග කළ වෙනස්කම් සියල්ලේ සාමාන්‍යය (Mean) සොයාගන්න. මෙය <strong>Variance ($\sigma^2$)</strong> ලෙස හැඳින්වේ.</li>
+                        <li>Variance හි වර්ගමූලය ගන්න. මෙය <strong>Standard Deviation ($\sigma$)</strong> වේ. (වර්ගමූලය ගැනීමෙන්, නැවත මුල් දත්තවල ඒකක වලටම පැමිණේ).</li>
+                    </ol>
+                <strong>අර්ථ නිරූපණය:</strong> කුඩා $\sigma$ අගයක් යනු දත්ත, මධ්‍යන්‍යය වටා ඉතා සමීපව පොකුරු ගැසී ඇති බවයි (ඉහළ ස්ථාවරත්වයක්). විශාල $\sigma$ අගයක් යනු දත්ත, බොහෝ සෙයින් පැතිරී ඇති බවයි (අඩු ස්ථාවරත්වයක්).</p>
+
+            </div>
+        </div>
+        
+        <div id="section3" class="card shadow-sm">
+            <div class="card-header bg-secondary bg-gradient text-white"><h4><i class="bi bi-image-fill"></i> 3.3 දත්ත දෘශ්‍යකරණය (Data Visualization)</h4></div>
+            <div class="card-body p-4">
+                 <p>සංඛ්‍යා දහසකට වඩා එක් රූපයක් වටී. දත්තවල සැඟවුණු කතාන්දරය පහසුවෙන් දැක ගැනීමට ප්‍රස්තාර අපට උපකාරී වේ.</p>
+                
+                 <h6><strong>Histogram (හිස්ටෝග්‍රෑම්)</strong></h6>
+                 <p><strong>භාවිතය:</strong> එක් සංඛ්‍යාත්මක විචල්‍යයක ව්‍යාප්තියේ හැඩය (distribution shape) බැලීමට. (උදා: ශිෂ්‍යයන්ගේ ලකුණු, මිනිසුන්ගේ උස).<br><strong>කියවීම:</strong> X-අක්ෂය දත්ත පරාස (bins) වලට බෙදා ඇති අතර, Y-අක්ෂය එක් එක් පරාසයේ ඇති දත්ත ලක්ෂ්‍ය ගණන (frequency) පෙන්වයි. කණු උසම තැන දත්ත වැඩිපුරම එකතු වී ඇත. ව්‍යාප්තිය සමමිතිකද (symmetric), දකුණට/වමට විෂමද (skewed) යන්න මින් දැකගත හැක.</p>
+
+                 <h6><strong>Box Plot (පෙට්ටි සටහන)</strong></h6>
+                 <p><strong>භාවිතය:</strong> සංඛ්‍යාත්මක විචල්‍යයක සාරාංශයක් (Minimum, Q1, Median, Q3, Maximum) එකවර දැකගැනීමට සහ outliers හඳුනාගැනීමට. දත්ත කට්ටල කිහිපයක් සංසන්දනය කිරීමට විශිෂ්ටයි.<br><strong>කියවීම:</strong> පෙට්ටිය මගින් IQR (මැද 50%) නිරූපණය කරයි. පෙට්ටිය මැද ඇති රේඛාව Median (Q2) වේ. පෙට්ටියෙන් දෙපසට විහිදෙන දඬු (whiskers) දත්තවල ප්‍රධාන පැතිරීම පෙන්වයි. එම දඬු වලින් පිටත ඇති තිත් outliers ලෙස සැලකේ.</p>
+
+                 <h6><strong>Scatter Plot (ව්‍යාප්ති සටහන)</strong></h6>
+                 <p><strong>භාවිතය:</strong> සංඛ්‍යාත්මක විචල්‍යයන් දෙකක් අතර ඇති සම්බන්ධතාවය (සහසම්බන්ධතාව) බැලීමට.<br><strong>කියවීම:</strong> තිත් පහළ වමේ සිට ඉහළ දකුණට යන ප්‍රවණතාවක් ඇත්නම්, එය ධන සහසම්බන්ධතාවකි. ඉහළ වමේ සිට පහළ දකුණට නම්, සෘණ සහසම්බන්ධතාවකි. තිත් පැහැදිලි රටාවකින් තොරව විසිරී ඇත්නම්, සහසම්බන්ධතාවක් නොමැත.</p>
+            </div>
+        </div>
+
+        <div id="section4" class="card shadow-sm">
+            <div class="card-header bg-info bg-gradient text-dark"><h4><i class="bi bi-link-45deg"></i> 3.4 සහසම්බන්ධතාව (Correlation)</h4></div>
+             <div class="card-body p-4">
+                <p>සහසම්බන්ධතාව යනු විචල්‍යයන් දෙකක් එකට ගමන් කරන ආකාරය මැනීමයි. නමුත් මතක තබාගන්න, එය එකක් අනෙකට හේතුවන බව අනිවාර්යයෙන්ම නොකියයි.</p>
+                <h5 class="fw-bold mt-3">Correlation Coefficient (r)</h5>
+                <p>මෙය -1 සහ +1 අතර අගයක් ගන්නා සංඛ්‍යාවකි. එය රේඛීය සම්බන්ධතාවයේ දිශාව සහ ශක්තිය මනියි.<br>
+                <li>$r = +1.0$: පරිපූර්ණ ධන රේඛීය සම්බන්ධතාවක්.</li>
+                <li>$r > 0$: ධන සම්බන්ධතාවක් (එකක් වැඩි ሲሆን අනෙකත් වැඩිවේ).</li>
+                <li>$r = 0$: රේඛීය සම්බන්ධතාවක් නොමැත.</li>
+                <li>$r < 0$: සෘණ සම්බන්ධතාවක් (එකක් වැඩි ሲሆን අනෙක අඩු වේ).</li>
+                <li>$r = -1.0$: පරිපූර්ණ සෘණ රේඛීය සම්බන්ධතාවක්.</li></p>
+                <div class="alert alert-danger mt-3"><strong><i class="bi bi-exclamation-triangle-fill"></i> Correlation vs. Causation: වැදගත්ම රීතිය!</strong><br>සහසම්බන්ධතාව, හේතුඵල සම්බන්ධයක් (Causation) අදහස් නොකරයි! උදාහරණයක් ලෙස, ග්‍රීෂ්ම කාලයේදී අයිස්ක්‍රීම් අලෙවිය සහ දියේ ගිලීම් යන දෙකම වැඩිවේ (ධන සහසම්බන්ධතාව). නමුත් අයිස්ක්‍රීම් කෑම දියේ ගිලීමට හේතුවක් නොවේ. ඒ දෙකටම හේතුව උණුසුම් කාලගුණයයි. AI වලදී, වැරදි නිගමන වලට ඒම වැලැක්වීමට මෙම රීතිය තේරුම් ගැනීම අත්‍යවශ්‍යයි.</div>
+             </div>
+        </div>
+        
+        <div id="section5" class="card shadow-sm">
+            <div class="card-header bg-warning bg-gradient text-dark"><h4><i class="bi bi-dice-5"></i> 3.5 සම්භාවිතාව (Probability)</h4></div>
+            <div class="card-body p-4">
+                <p>සම්භාවිතාව යනු, අවිනිශ්චිතතාවය ගණිතමය වශයෙන් මැනීමයි. එය 0 (නොවිය හැක) සහ 1 (නියත වශයෙන්ම සිදුවේ) අතර අගයකි.</p>
+                <h5 class="fw-bold mt-3">කොන්දේසිගත සම්භාවිතාව (Conditional Probability)</h5>
+                <p>මෙය AI සඳහා ඉතා වැදගත් සංකල්පයකි. මෙයින් කියවෙන්නේ, <strong>එක් සිදුවීමක් (A) දැනටමත් සිදුවී ඇති බව දන්නා විට, තවත් සිදුවීමක් (B) සිදුවීමේ සම්භාවිතාව කුමක්ද</strong> යන්නයි. මෙය $P(B|A)$ ලෙස ලියනු ලැබේ ("Probability of B given A").</p>
+                <p><strong>උදාහරණයක්:</strong> ශිෂ්‍යයන් 100 දෙනෙකුගේ දත්ත පහත වගුවේ ඇත:</p>
+                <table class="table table-bordered text-center">
+                    <thead><tr><th></th><th>විභාගය සමත් (Pass)</th><th>විභාගය අසමත් (Fail)</th><th>එකතුව</th></tr></thead>
+                    <tbody>
+                        <tr><td>පාඩම් කළා (Studied)</td><td>60</td><td>10</td><td>70</td></tr>
+                        <tr><td>පාඩම් නොකළා (Did Not Study)</td><td>5</td><td>25</td><td>30</td></tr>
+                        <tr><td>එකතුව</td><td>65</td><td>35</td><td>100</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>ප්‍රශ්නය:</strong> ශිෂ්‍යයෙකු "පාඩම් කළ" බව දන්නා විට, ඔහු විභාගය "සමත්" වීමේ සම්භාවිතාව ($P(\text{Pass} | \text{Studied})$) කුමක්ද?</p>
+                <p><strong>පිළිතුර:</strong> අපි දැන් සලකා බලන්නේ "පාඩම් කළ" ශිෂ්‍යයන් 70 දෙනා පමණි. ඔවුන්ගෙන් 60 දෙනෙකු සමත් වී ඇත. එබැවින්, $P(\text{Pass} | \text{Studied}) = 60 / 70 \approx 0.857$ (හෝ 85.7%).</p>
+            </div>
+        </div>
+
+        <div id="section6" class="card text-center shadow-sm">
+             <div class="card-header bg-dark bg-gradient text-white"><h4><i class="bi bi-flag-fill"></i> 3.6 පාඩමේ සාරාංශය සහ ඉදිරි පියවර</h4></div>
+            <div class="card-body p-4">
+                <h5 class="card-title">විශිෂ්ටයි! ඔබ දත්ත විද්‍යාවේ ගැඹුරු අත්තිවාරමක් දමා ඇත!</h5>
+                <p class="card-text">මෙම සවිස්තරාත්මක පාඩමේදී ඔබ, දත්තවල කේන්ද්‍රය (Mean, Median, Mode) සහ පැතිරීම (Std Dev, IQR) මැනීමට, ප්‍රස්තාර (Histogram, Box Plot, Scatter Plot) මගින් දෘශ්‍යකරණය කිරීමට, විචල්‍යයන් අතර සම්බන්ධතා (Correlation) හඳුනාගැනීමට, සහ අවිනිශ්චිතතාවය (Probability) ගණිතමය වශයෙන් මැනීමට ඉගෙන ගත්තා.</p>
+                <div class="alert alert-info mt-4">
+                    <h5 class="alert-heading">🚀 ඊළඟ පාඩම: Machine Learning හැඳින්වීම</h5>
+                    දැන් අපට දත්ත කියවීමට, තේරුම් ගැනීමට සහ දෘශ්‍යකරණය කිරීමට හැකි නිසා, අපි සම්පූර්ණයෙන්ම සූදානම් මේ දත්ත භාවිතා කර පරිගණකයකට යමක් "ඉගැන්වීමේ" ක්‍රියාවලිය වන Machine Learning හි විශ්මිත ලෝකයට පිවිසීමට <a href="mlone.html">Next</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

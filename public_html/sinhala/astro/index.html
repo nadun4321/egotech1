@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ජ්‍යෝතිෂය: ඔබේ රාශිය (Sun Sign) සිංහලෙන් බලන්න | EgoTechWorld Sinhala</title>
+    <meta name="description" content="ඔබේ උපන් දිනය ඇතුළත් කර ඔබේ රාශිය (Sun Sign) සහ එහි පලාපල විස්තරය ක්ෂණිකව සොයා ගන්න. නිවැරදි ජ්‍යෝතිෂ ගණනය කිරීම් මත පදනම් වූ විශ්ලේෂණයක්.">
+    <meta name="keywords" content="සිංහල කේන්දර, රාශිය, ලග්නය, ජ්‍යෝතිෂය, උපන් දිනය, පලාපල, Sinhala horoscope, astrology, zodiac sign, sun sign, free horoscope sinhala">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/astro/">
+    
+    <meta property="og:title" content="ඔබේ රාශිය (Sun Sign) සිංහලෙන් බලන්න">
+    <meta property="og:description" content="උපන් දිනය ඇතුළත් කර ඔබේ රාශිය සහ එහි ගතිගුණ පිළිබඳ විස්තරය ක්ෂණිකව සොයා ගන්න.">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/astro/">
+    <meta property="og:type" content="website">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .main-container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: #e9f5ff;
+            border: 1px solid #bde0fe;
+            text-align: center;
+        }
+        .result-box h3 {
+            color: #0369a1;
+            font-weight: bold;
+        }
+        .result-icon {
+            font-size: 3rem;
+        }
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">රාශි චක්‍රය පරීක්ෂාව</span>
+      </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7">
+                <div class="main-container text-center">
+                    <h1 class="display-5">ඔබේ රාශිය (Sun Sign) සොයාගන්න</h1>
+                    <p class="lead">ඔබේ උපන් දිනය සහ වේලාව ඇතුළත් කිරීමෙන් ඔබ අයත් වන රාශිය සහ එහි ගතිගුණ දැනගන්න.</p>
+                    <hr class="my-4">
+                    
+                    <form id="horoscopeForm">
+                        <div class="mb-3">
+                            <label for="birthDate" class="form-label fs-5">උපන් දිනය:</label>
+                            <input type="date" class="form-control form-control-lg" id="birthDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="birthTime" class="form-label fs-5">උපන් වේලාව (විකල්ප):</label>
+                            <input type="time" class="form-control form-control-lg" id="birthTime">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">ප්‍රතිඵලය බලන්න</button>
+                    </form>
+
+                    <div id="result" class="result-box d-none">
+                        <div id="resultIcon" class="result-icon"></div>
+                        <h3 id="signName" class="mt-2"></h3>
+                        <p id="signDescription" class="lead"></p>
+                        <p class="disclaimer"><strong>කරුණාවෙන් සලකන්න:</strong> මෙය ඔබගේ සූර්ය රාශිය (Sun Sign) මත පදනම් වූ සාමාන්‍ය විස්තරයකි. සම්පූර්ණ කේන්දර පරීක්ෂාවක් සඳහා ජ්‍යෝතිෂවේදියෙකු හමුවන්න.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const zodiacSigns = [
+            { name: "මේෂ (Aries)", icon: "♈", startMonth: 3, startDay: 21, endMonth: 4, endDay: 19, description: "ඔබ ධෛර්ය සම්පන්න, ජව සම්පන්න සහ නායකත්ව ගුණාංගවලින් පිරිපුන් අයෙකි. අභියෝග වලට මුහුණ දීමට සහ නව ආරම්භයන් සඳහා ඔබ තුළ ඇත්තේ සහජ හැකියාවකි." },
+            { name: "වෘෂභ (Taurus)", icon: "♉", startMonth: 4, startDay: 20, endMonth: 5, endDay: 20, description: "ඔබ ඉවසිලිවන්ත, විශ්වාසවන්ත සහ ස්ථාවර පුද්ගලයෙකි. ජීවිතයේ සුන්දරත්වය සහ සුවපහසුව අගය කරන අතර, ඔබගේ අධිෂ්ඨානය ඉතා ශක්තිමත්ය." },
+            { name: "මිථුන (Gemini)", icon: "♊", startMonth: 5, startDay: 21, endMonth: 6, endDay: 20, description: "ඔබ බුද්ධිමත්, කුතුහලයෙන් පිරි සහ සමාජශීලී අයෙකි. අන් අය සමඟ අදහස් හුවමාරු කර ගැනීමටත්, නව දේ ඉගෙන ගැනීමටත් ඔබ දැඩි කැමැත්තක් දක්වයි." },
+            { name: "කටක (Cancer)", icon: "♋", startMonth: 6, startDay: 21, endMonth: 7, endDay: 22, description: "ඔබ ඉතා සංවේදී, කරුණාවන්ත සහ පවුලට ලැදි පුද්ගලයෙකි. අන් අයව රැකබලා ගැනීමටත්, ඔවුන්ට ආරක්ෂාව සැපයීමටත් ඔබ තුළ ඇත්තේ දැඩි ආශාවකි." },
+            { name: "සිංහ (Leo)", icon: "♌", startMonth: 7, startDay: 23, endMonth: 8, endDay: 22, description: "ඔබ ආත්ම විශ්වාසයෙන් පිරි, ත්‍යාගශීලී සහ නිර්මාණශීලී නායකයෙකි. අන් අයගේ අවධානය දිනා ගැනීමටත්, ඔවුන්ව දිරිමත් කිරීමටත් ඔබට හැකියාව ඇත." },
+            { name: "කන්‍යා (Virgo)", icon: "♍", startMonth: 8, startDay: 23, endMonth: 9, endDay: 22, description: "ඔබ විචක්ෂණශීලී, කඩිසර සහ පිළිවෙළකට වැඩ කරන අයෙකි. තොරතුරු විශ්ලේෂණය කිරීමට සහ ගැටළු සඳහා ප්‍රායෝගික විසඳුම් සෙවීමට ඔබ දක්ෂය." },
+            { name: "තුලා (Libra)", icon: "♎", startMonth: 9, startDay: 23, endMonth: 10, endDay: 22, description: "ඔබ සාධාරණ, සමාජශීලී සහ කලාකාමී පුද්ගලයෙකි. සමබරතාවය සහ සහයෝගීතාවය බෙහෙවින් අගය කරන අතර, ඔබ හොඳ රාජ්‍ය තාන්ත්‍රිකයෙකි." },
+            { name: "වෘශ්චික (Scorpio)", icon: "♏", startMonth: 10, startDay: 23, endMonth: 11, endDay: 21, description: "ඔබ අධිෂ්ඨානශීලී, චිත්තවේගීය සහ අභිරහස් චරිතයකි. ඔබගේ කැපවීම ඉතා ඉහළ වන අතර, ඔබ සත්‍යය සෙවීමට දැඩි උත්සාහයක් ගනී." },
+            { name: "ධනු (Sagittarius)", icon: "♐", startMonth: 11, startDay: 22, endMonth: 12, endDay: 21, description: "ඔබ නිදහස්කාමී, සුභවාදී සහ වික්‍රමාන්විත පුද්ගලයෙකි. නව දැනුම, දර්ශනය සහ සංචාරය සඳහා ඔබ තුළ ඇත්තේ නොනිම් ආශාවකි." },
+            { name: "මකර (Capricorn)", icon: "♑", startMonth: 12, startDay: 22, endMonth: 1, endDay: 19, description: "ඔබ ඉලක්ක හඹායන, විනයගරුක සහ වගකීම් සහගත අයෙකි. වෙහෙස මහන්සි වී වැඩ කිරීමෙන් සාර්ථකත්වය ළඟා කර ගැනීමට ඔබට හැකියාව ඇත." },
+            { name: "කුම්භ (Aquarius)", icon: "♒", startMonth: 1, startDay: 20, endMonth: 2, endDay: 18, description: "ඔබ ස්වාධීන, මානුෂීය සහ නව දේ සොයන චින්තකයෙකි. සාම්ප්‍රදායික රාමුවෙන් මිදී අනාගතය දෙස බැලීමට ඔබ නිතරම උත්සාහ කරයි." },
+            { name: "මීන (Pisces)", icon: "♓", startMonth: 2, startDay: 19, endMonth: 3, endDay: 20, description: "ඔබ කරුණාවන්ත, කලාකාමී සහ පරිකල්පන ශක්තියෙන් පොහොසත් අයෙකි. අන් අයගේ හැඟීම් වලට සංවේදී වන අතර, ඔබ සිහින ලෝකයක ජීවත් වීමට කැමතිය." }
+        ];
+
+        document.getElementById('horoscopeForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const birthDateInput = document.getElementById('birthDate').value;
+            if (!birthDateInput) {
+                alert('කරුණාකර ඔබගේ උපන් දිනය ඇතුළත් කරන්න.');
+                return;
+            }
+
+            const birthDate = new Date(birthDateInput);
+            const month = birthDate.getMonth() + 1;
+            const day = birthDate.getDate();
+
+            let foundSign = null;
+
+            for (const sign of zodiacSigns) {
+                // Check if the date falls within the sign's range
+                if ((month === sign.startMonth && day >= sign.startDay) || (month === sign.endMonth && day <= sign.endDay)) {
+                    foundSign = sign;
+                    break;
+                }
+            }
+            
+            // Special check for Capricorn which spans across the year-end
+            if (!foundSign) {
+                if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) {
+                    foundSign = zodiacSigns.find(s => s.name.includes("මකර"));
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            if (foundSign) {
+                document.getElementById('resultIcon').innerText = foundSign.icon;
+                document.getElementById('signName').innerText = `ඔබේ රාශිය: ${foundSign.name}`;
+                document.getElementById('signDescription').innerText = foundSign.description;
+                resultDiv.classList.remove('d-none');
+            } else {
+                alert('වලංගු දිනයක් ඇතුළත් කරන්න.');
+                resultDiv.classList.add('d-none');
+            }
+        });
+    </script>
+</body>
+</html>
+<!-- Responsive Popup Window -->
+<div id="popupBox" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90%;
+    max-width:450px;
+    height:70%;
+    background:#ffffff;
+    border:2px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    z-index:9999;
+    overflow:hidden;
+">
+  <!-- Close button -->
+  <span onclick="document.getElementById('popupBox').style.display='none'" 
+        style="cursor:pointer;position:absolute;top:5px;right:10px;font-weight:bold;
+               background:#fff;padding:2px 6px;border-radius:50%;font-size:18px;">&times;</span>
+  
+  <!-- Embedded site -->
+  <iframe src="https://egotechworld.com" 
+          width="100%" height="100%" 
+          style="border:0;"></iframe>
+</div>
+
+<script>
+// Show popup after 3 seconds
+window.onload = function() {
+    setTimeout(function(){
+        document.getElementById('popupBox').style.display = 'block';
+    }, 3000);
+};
+</script>

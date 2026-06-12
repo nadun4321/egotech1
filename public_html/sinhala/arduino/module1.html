@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 1: Arduino හැඳින්වීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', sans-serif; background-color: #f8f9fa; }
+        .module-header { background-color: #e9ecef; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+        .content-section { background-color: #ffffff; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 Arduino පාඨමාලාව</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">සියලුම පාඩම්</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="module-header">
+            <h1>පාඩම් මාලාව 1: Arduino හැඳින්වීම</h1>
+            <p class="lead">මෙම පාඩම් මාලාවෙන් Arduino ලෝකයට ඔබව හඳුන්වා දෙනු ඇත. Arduino යනු කුමක්ද, එහි ඇති විවිධ බෝඩ් වර්ග සහ ඔබේ පරිගණකයේ වැඩසටහන් ලිවීමට අවශ්‍ය මෘදුකාංගය (IDE) ස්ථාපනය කරගන්නා ආකාරය මෙහිදී සාකච්ඡා කෙරේ.</p>
+        </div>
+
+        <div class="content-section shadow-sm">
+            <h3>පාඩමේ අන්තර්ගතය</h3>
+            <div class="accordion" id="module1Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Arduino යනු කුමක්ද? (ඉතිහාසය, අරමුණ සහ යෙදීම්)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            Arduino යනු ඉලෙක්ට්‍රොනික උපාංග සහ ව්‍යාපෘති නිර්මාණය කිරීම පහසු කරන විවෘත මූලාශ්‍ර (open-source) platform එකකි. මෙහි hardware (Arduino බෝඩ්) සහ software (Arduino IDE) යන කොටස් දෙකම අඩංගු වේ. සාමාන්‍ය මිනිසුන්ට, කලාකරුවන්ට සහ සිසුන්ට පහසුවෙන් interactive ව්‍යාපෘති නිර්මාණය කිරීමට මෙය ඉඩ සලසයි. රොබෝ තාක්ෂණය, ගෘහ ස්වයංක්‍රීයකරණය (home automation) සහ කලා නිර්මාණ සඳහා Arduino බහුලව භාවිතා වේ.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Arduino බෝඩ් වර්ග (Uno, Nano, Mega)</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            Arduino බෝඩ් වර්ග කිහිපයක් ඇත. ඒ අතරින් වඩාත් ජනප්‍රියම වර්ගය වන්නේ <strong>Arduino Uno</strong> ය. ආරම්භකයින් සඳහා මෙය ඉතා සුදුසු වේ.
+                            <ul>
+                                <li><strong>Uno:</strong> ආරම්භකයින් සඳහා සහ පොදු ව්‍යාපෘති සඳහා වඩාත් සුදුසුයි.</li>
+                                <li><strong>Nano:</strong> ප්‍රමාණයෙන් කුඩා නිසා කුඩා ඉඩකඩක් ඇති ව්‍යාපෘති සඳහා (e.g., wearables) සුදුසුයි.</li>
+                                <li><strong>Mega:</strong> වැඩි input/output pins ප්‍රමාණයක් අවශ්‍ය වන සංකීර්ණ ව්‍යාපෘති සඳහා භාවිතා කරයි.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. Arduino IDE මෘදුකාංගය ස්ථාපනය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            Arduino බෝඩ් එකට කේත (programs) ලිවීම සහ upload කිරීම සඳහා Arduino IDE (Integrated Development Environment) මෘදුකාංගය අවශ්‍ය වේ.
+                            <ol>
+                                <li><a href="https://www.arduino.cc/en/software" target="_blank">Arduino නිල වෙබ් අඩවියට</a> පිවිසෙන්න.</li>
+                                <li>ඔබගේ මෙහෙයුම් පද්ධතියට (Windows, Mac, or Linux) අදාල IDE version එක download කරගන්න.</li>
+                                <li>Download වූ file එක open කර, තිරයේ දිස්වන උපදෙස් අනුව install කරගන්න.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <strong>4. Arduino IDE Interface එක හඳුනාගැනීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                           Arduino IDE එකෙහි ප්‍රධාන කොටස් කිහිපයක් ඇත:
+                            <ul>
+                                <li><strong>Verify/Compile Button (✓):</strong> ඔබ ලියූ කේතයේ වැරදි ඇත්දැයි පරීක්ෂා කරයි.</li>
+                                <li><strong>Upload Button (→):</strong> පරීක්ෂා කළ කේතය Arduino බෝඩ් එකට යවයි.</li>
+                                <li><strong>Text Editor:</strong> කේතය ලියන ප්‍රධාන කොටස.</li>
+                                <li><strong>Output/Console Area:</strong> කේතය compile කිරීමේදී සහ upload කිරීමේදී ඇතිවන පණිවිඩ සහ දෝෂ පෙන්වයි.</li>
+                                <li><strong>Serial Monitor:</strong> Arduino බෝඩ් එකෙන් පරිගණකයට දත්ත එවීම සහ බැලීම සඳහා භාවිතා කරයි.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                            <strong>5. පළමු සම්බන්ධතාවය: Arduino Uno සැකසීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            ඔබේ Arduino බෝඩ් එක පරිගණකයට සම්බන්ධ කරමු.
+                            <ol>
+                                <li>USB කේබලය භාවිතයෙන් Arduino Uno බෝඩ් එක ඔබේ පරිගණකයේ USB port එකකට සම්බන්ධ කරන්න.</li>
+                                <li>Arduino IDE එක open කරන්න.</li>
+                                <li><strong>Tools > Board</strong> වෙත ගොස් "Arduino Uno" යන්න තෝරන්න.</li>
+                                <li><strong>Tools > Port</strong> වෙත ගොස් ඔබේ Arduino බෝඩ් එක සම්බන්ධ වී ඇති COM Port එක තෝරන්න (e.g., COM3, COM4).</li>
+                            </ol>
+                            දැන් ඔබ ඔබේ පළමු කේතය upload කිරීමට සූදානම්! 👍
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4">
+             <a href="index.html" class="btn btn-secondary">&larr; ප්‍රධාන පිටුවට</a>
+             <a href="module2.html" class="btn btn-primary">ඊළඟ පාඩම: ඉලෙක්ට්‍රොනික මූලිකාංග &rarr;</a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Arduino සිංහල පාඨමාලාව. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

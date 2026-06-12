@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMI Calculator - Free Body Mass Index Tool</title>
+    <meta name="description" content="Calculate your Body Mass Index (BMI) with our free online calculator. Use metric or imperial units to check your BMI and understand your weight status.">
+    <meta name="keywords" content="bmi calculator, body mass index, bmi chart, bmi formula, free bmi tool, health calculator">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .calculator-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .results-card {
+            background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+            color: white;
+        }
+        .bmi-value {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .bmi-status {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        .bmi-gauge {
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #6c757d, #198754, #ffc107, #dc3545);
+            position: relative;
+        }
+        #bmi-indicator {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 12px solid #212529;
+            position: absolute;
+            bottom: 12px;
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Body Mass Index (BMI) Calculator</h1>
+            <p class="lead">Check your BMI to get a general idea of your weight status.</p>
+        </header>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card calculator-card h-100">
+                    <div class="card-body p-4">
+                        <form id="bmi-form">
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="unit" id="metric" value="metric" checked>
+                                    <label class="form-check-label" for="metric">Metric</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="unit" id="imperial" value="imperial">
+                                    <label class="form-check-label" for="imperial">Imperial</label>
+                                </div>
+                            </div>
+                            
+                            <div id="metric-inputs">
+                                <div class="mb-3">
+                                    <label for="cm" class="form-label">Height (cm)</label>
+                                    <input type="number" class="form-control" id="cm" placeholder="e.g., 175" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="kg" class="form-label">Weight (kg)</label>
+                                    <input type="number" class="form-control" id="kg" placeholder="e.g., 70" required>
+                                </div>
+                            </div>
+
+                            <div id="imperial-inputs" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">Height</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="ft" placeholder="Feet" required>
+                                        <span class="input-group-text">ft</span>
+                                        <input type="number" class="form-control" id="in" placeholder="Inches" required>
+                                        <span class="input-group-text">in</span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="lbs" class="form-label">Weight (lbs)</label>
+                                    <input type="number" class="form-control" id="lbs" placeholder="e.g., 154" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Calculate BMI</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div id="results-card" class="card results-card text-center h-100 d-none">
+                    <div class="card-body p-4 d-flex flex-column justify-content-center">
+                        <h5 class="mb-3">Your BMI Score</h5>
+                        <div id="bmi-value" class="bmi-value">0.0</div>
+                        <div id="bmi-status" class="bmi-status mb-4">--</div>
+                        <div class="bmi-gauge">
+                            <div id="bmi-indicator"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1 small">
+                            <span>18.5</span>
+                            <span>25</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-4 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">Understanding Body Mass Index (BMI)</h2>
+            <p><strong>Body Mass Index (BMI)</strong> is a simple calculation using a person's height and weight. The formula was developed in the 1830s by Lambert Adolphe Jacques Quetelet. It is used as a screening tool to identify potential weight problems for adults by categorizing them as underweight, normal weight, overweight, or obese.</p>
+
+            <h3>BMI Formula</h3>
+            <ul>
+                <li><strong>Metric Units:</strong> BMI = weight (kg) / [height (m)]<sup>2</sup></li>
+                <li><strong>Imperial Units:</strong> BMI = 703 &times; weight (lbs) / [height (in)]<sup>2</sup></li>
+            </ul>
+
+            <h3>BMI Categories for Adults</h3>
+            <p>The following categories are recognized by the World Health Organization (WHO) for adults over 20 years old:</p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>BMI</th><th>Weight Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Below 18.5</td><td>Underweight</td></tr>
+                    <tr><td>18.5 – 24.9</td><td>Normal weight</td></tr>
+                    <tr><td>25.0 – 29.9</td><td>Overweight</td></tr>
+                    <tr><td>30.0 and Above</td><td>Obesity</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="alert alert-warning mt-4">
+                <strong>Disclaimer:</strong> The BMI is a useful general indicator, but it has limitations. It does not distinguish between body fat and muscle mass. Therefore, muscular individuals (like athletes) may have a high BMI but low body fat. It is also not appropriate for children, teenagers, pregnant women, or the elderly. Always consult a healthcare professional for a comprehensive health assessment.
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const form = document.getElementById('bmi-form');
+            const unitRadios = document.querySelectorAll('input[name="unit"]');
+            const metricInputs = document.getElementById('metric-inputs');
+            const imperialInputs = document.getElementById('imperial-inputs');
+            
+            const resultsCard = document.getElementById('results-card');
+            const bmiValueEl = document.getElementById('bmi-value');
+            const bmiStatusEl = document.getElementById('bmi-status');
+            const bmiIndicator = document.getElementById('bmi-indicator');
+
+            // --- Unit Switching Logic ---
+            unitRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    metricInputs.classList.toggle('d-none', radio.value !== 'metric');
+                    imperialInputs.classList.toggle('d-none', radio.value === 'metric');
+                });
+            });
+
+            // --- Main Calculation Logic ---
+            const calculateBMI = (e) => {
+                e.preventDefault();
+                
+                const unit = document.querySelector('input[name="unit"]:checked').value;
+                let height, weight;
+
+                if (unit === 'metric') {
+                    const cm = parseFloat(document.getElementById('cm').value);
+                    const kg = parseFloat(document.getElementById('kg').value);
+                    if (isNaN(cm) || isNaN(kg) || cm <= 0 || kg <= 0) return;
+                    height = cm / 100; // to meters
+                    weight = kg;
+                } else {
+                    const ft = parseFloat(document.getElementById('ft').value);
+                    const inches = parseFloat(document.getElementById('in').value);
+                    const lbs = parseFloat(document.getElementById('lbs').value);
+                    if (isNaN(ft) || isNaN(inches) || isNaN(lbs) || (ft*12+inches) <= 0 || lbs <= 0) return;
+                    height = (ft * 12) + inches; // to inches
+                    weight = lbs;
+                }
+
+                let bmi;
+                if (unit === 'metric') {
+                    bmi = weight / (height * height);
+                } else {
+                    bmi = 703 * (weight / (height * height));
+                }
+                
+                displayResults(bmi);
+            };
+            
+            const displayResults = (bmi) => {
+                let status, color;
+                if (bmi < 18.5) {
+                    status = "Underweight";
+                    color = '#6c757d'; // Gray
+                } else if (bmi >= 18.5 && bmi < 25) {
+                    status = "Normal weight";
+                    color = '#198754'; // Green
+                } else if (bmi >= 25 && bmi < 30) {
+                    status = "Overweight";
+                    color = '#ffc107'; // Yellow
+                } else {
+                    status = "Obesity";
+                    color = '#dc3545'; // Red
+                }
+
+                bmiValueEl.textContent = bmi.toFixed(1);
+                bmiStatusEl.textContent = status;
+                bmiStatusEl.style.color = color;
+                
+                // Update gauge
+                const minBmi = 15, maxBmi = 40;
+                const percent = ((Math.min(maxBmi, Math.max(minBmi, bmi)) - minBmi) / (maxBmi - minBmi)) * 100;
+                bmiIndicator.style.left = `${percent}%`;
+
+                resultsCard.classList.remove('d-none');
+            };
+
+            // --- Event Listeners ---
+            form.addEventListener('submit', calculateBMI);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 5.1: ගොනු කළමනාකරණය - Python පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .output-block {
+            background-color: #e9ecef;
+            color: #000000;
+            padding: 1rem;
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Python පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-primary">5. උසස් මාතෘකා (Advanced Topics)</h1>
+                <h2 class="card-subtitle mb-4 text-muted">පාඩම 5.1: ගොනු කළමනාකරණය (File Handling)</h2>
+
+                <p>බොහෝ විට, අපේ වැඩසටහන් වලට දත්ත ගොනුවකින් කියවීමට (උදා: settings, user data) හෝ දත්ත ගොනුවකට ලිවීමට (උදා: වාර්තා, logs) අවශ්‍ය වේ. Python මගින් මෙය ඉතා පහසුවෙන් කළ හැක.</p>
+                <p>ගොනු සමඟ වැඩ කිරීමේදී නිර්දේශිතම ක්‍රමය වන්නේ **<code>with open(...)</code>** යන්නයි. මන්ද, එය ඔබ වෙනුවෙන් ස්වයංක්‍රීයව ගොනුව වැසීම (close) සිදු කරන නිසා, දෝෂයක් ඇති වුවද, ගොනුව සුරක්ෂිතව පවතී.</p>
+                
+                <h3 class="mt-5 text-primary">ගොනුවකින් කියවීම (Reading from a File)</h3>
+                <p>ගොනුවක් කියවීම සඳහා, අපි එය **<code>'r'</code> (read)** ආකාරයෙන් විවෘත කළ යුතුය.</p>
+                <p>අපේ පරිගණකයේ `my_notes.txt` නමින් පහත අන්තර්ගතය සහිත ගොනුවක් ඇතැයි සිතමු:</p>
+                <div class="output-block">
+                    <pre><code>Learning Python in Sinhala.
+This is the second line of the file.
+File handling is an important topic.</code></pre>
+                </div>
+                
+                <h4>උදාහරණය 1: සම්පූර්ණ අන්තර්ගතය කියවීම (.read())</h4>
+                <div class="code-block">
+                    <pre><code>try:
+    with open('my_notes.txt', 'r') as file:
+        content = file.read()
+        print("--- File Content ---")
+        print(content)
+        print("--------------------")
+except FileNotFoundError:
+    print("Error: The file 'my_notes.txt' was not found!")</code></pre>
+                </div>
+                
+                <h4>උදාහරණය 2: පේළියෙන් පේළිය කියවීම (Looping)</h4>
+                <p>විශාල ගොනු සඳහා, සම්පූර්ණ ගොනුවම එකවර මතකයට (memory) ගැනීම වෙනුවට, පේළියෙන් පේළිය කියවීම වඩාත් කාර්යක්ෂම වේ.</p>
+                <div class="code-block">
+                    <pre><code>try:
+    with open('my_notes.txt', 'r') as file:
+        for line in file:
+            print(line.strip()) # .strip() මගින් අනවශ්‍ය හිස්තැන් සහ නව පේළි ඉවත් කරයි
+except FileNotFoundError:
+    print("Error: The file 'my_notes.txt' was not found!")</code></pre>
+                </div>
+
+                <hr class="my-5">
+                
+                <h3 class="mt-5 text-primary">ගොනුවකට ලිවීම (Writing to a File)</h3>
+                <p>ගොනුවකට ලිවීමට ප්‍රධාන ආකාර දෙකක් ඇත:</p>
+                <ul>
+                    <li>**<code>'w'</code> (Write - ලිවීම):** ගොනුවේ පැවති සියලුම දත්ත මකා අලුතින් ලියයි. ගොනුව නොමැති නම්, අලුත් ගොනුවක් නිර්මාණය වේ.</li>
+                    <li>**<code>'a'</code> (Append - අගට එකතු කිරීම):** පැවති දත්ත නොමැකී, අලුත් දත්ත ගොනුවේ අවසානයට එකතු වේ. ගොනුව නොමැති නම්, අලුත් ගොනුවක් නිර්මාණය වේ.</li>
+                </ul>
+
+                <h4>උදාහරණය 1: ගොනුවකට අලුතින් ලිවීම ('w' mode)</h4>
+                <div class="code-block">
+                    <pre><code>with open('shopping_list.txt', 'w') as file:
+    file.write("Milk\n")
+    file.write("Eggs\n")
+    file.write("Bread")</code></pre>
+                </div>
+
+                <h4>උදාහරණය 2: ගොනුවක අගට එකතු කිරීම ('a' mode)</h4>
+                <div class="code-block">
+                    <pre><code>with open('shopping_list.txt', 'a') as file:
+    file.write("\nButter")</code></pre>
+                </div>
+                
+                <p>ගොනු සමග වැඩ කරන ආකාරය දැන් ඔබට පැහැදිලියි. නමුත් අපේ වැඩසටහන් ක්‍රියාත්මක වන විට අනපේක්ෂිත දෝෂ (errors) ඇතිවිය හැක.</p>
+
+                <div class="navigation-buttons">
+                    <a href="lesson4-1-functions.html" class="btn btn-secondary">&larr; පෙර පාඩම</a>
+                    <a href="lesson5-3-exception-handling.html" class="btn btn-primary">ඊළඟ පාඩම: දෝෂ කළමනාකරණය &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+      <div class="text-center p-3">
+        © 2025 Python පාඨමාලාව
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

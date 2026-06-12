@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Notes CRUD – Create & Read | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js app එකක CRUD functionality එකෙන් Create සහ Read හදන හැටි සිංහලෙන් ඉගෙන ගන්න. API routes සෑදීම, server components වලින් data fetch කිරීම, සහ client components වලින් data submit කරන ආකාරය.">
+    <meta name="keywords" content="Next.js CRUD Sinhala, Next.js API routes, create note, read data, server components, client components, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module6.html">
+
+    <meta property="og:title" content="Module 6: Notes CRUD – Create & Read">
+    <meta property="og:description" content="Login වූ පරිශීලකයින්ට නව සටහන් ඇතුළත් කිරීමට සහ ඔවුන්ගේ සටහන් බැලීමට අවශ්‍ය functionality එක ගොඩනගමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module6.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module6.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 6: Notes CRUD – Create & Read</h1>
+            <p class="lead">අපේ app එකේ ප්‍රධානම කොටස වන, සටහන් ඇතුළත් කිරීමේ සහ බැලීමේ ක්‍රියාවලිය දැන් ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Notes API Route එක සෑදීම (`/api/notes`)</h2>
+            <p>නව සටහනක් database එකට ඇතුළත් කිරීමට (Create) සහ දැනට ඇති සටහන් ලබාගැනීමට (Read) අවශ්‍ය backend logic එක අපි එකම API route file එකක් තුළ ලියමු. HTTP Methods (<code>POST</code>, <code>GET</code>) අනුව ක්‍රියාවලිය වෙනස් වේ.</p>
+            <p><code>app/api/notes/route.ts</code> යන path එකට අලුත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { NextRequest, NextResponse } from 'next/server';
+import db from '@/lib/db';
+import { cookies } from 'next/headers';
+import jwt from 'jsonwebtoken';
+
+// Define a type for the decoded JWT payload
+interface UserPayload {
+  userId: number;
+  username: string;
+}
+
+// Helper function to get user from token
+function getUserFromToken() {
+  const token = cookies().get('session_token')?.value;
+  if (!token) return null;
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as UserPayload;
+    return decoded;
+  } catch (error) {
+    return null;
+  }
+}
+
+// GET: Fetch all notes for the logged-in user
+export async function GET() {
+  const user = getUserFromToken();
+  if (!user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const notes = db.prepare('SELECT * FROM notes WHERE user_id = ? ORDER BY created_at DESC').all(user.userId);
+  return NextResponse.json(notes);
+}
+
+// POST: Create a new note for the logged-in user
+export async function POST(request: NextRequest) {
+  const user = getUserFromToken();
+  if (!user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { title, content } = await request.json();
+    if (!title || !content) {
+      return NextResponse.json({ error: 'Title and content are required' }, { status: 400 });
+    }
+
+    const stmt = db.prepare('INSERT INTO notes (title, content, user_id) VALUES (?, ?, ?)');
+    const info = stmt.run(title, content, user.userId);
+
+    return NextResponse.json({ id: info.lastInsertRowid, title, content }, { status: 201 });
+  } catch (error) {
+    return NextResponse.json({ error: 'Failed to create note' }, { status: 500 });
+  }
+}
+</pre>
+            </div>
+            <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li><strong><code>getUserFromToken()</code>:</strong> මෙය අපි සෑදූ helper function එකකි. Cookie එකෙන් JWT token එක ලබාගෙන, එය verify කර, user ගේ තොරතුරු (විශේෂයෙන් <code>userId</code>) ආපසු ලබාදෙයි.</li>
+                <li><strong><code>GET function</code>:</strong> Login වී සිටින user ගේ <code>userId</code> එකට අදාළ සියලුම notes, database එකෙන් select කර, frontend එකට JSON format එකෙන් යවයි.</li>
+                <li><strong><code>POST function</code>:</strong> Frontend එකෙන් එවන <code>title</code> සහ <code>content</code> ලබාගෙන, login වී සිටින user ගේ <code>userId</code> එක සමඟ <code>notes</code> table එකට නව record එකක් ඇතුළත් කරයි.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. සටහන් ඇතුළත් කිරීමට Frontend Form එක</h2>
+            <p>නව සටහන් ඇතුළත් කිරීමට form එකක් අවශ්‍යයි. මෙය user input ලබාගන්නා නිසා, <code>"use client"</code> component එකක් විය යුතුය.</p>
+            <p>අපි කලින් සෑදූ <code>components</code> folder එක තුළ <code>AddNoteForm.tsx</code> නමින් අලුත් file එකක් සාදන්න.</p>
+            <div class="code-block">
+<pre>
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function AddNoteForm() {
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    await fetch('/api/notes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, content }),
+    });
+
+    // Clear the form
+    setTitle('');
+    setContent('');
+    // Refresh the page to show the new note
+    router.refresh(); 
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit} className="mb-4 p-4 border rounded bg-light"&gt;
+      &lt;h3&gt;Add a New Note&lt;/h3&gt;
+      &lt;div className="mb-3"&gt;
+        &lt;label htmlFor="title" className="form-label"&gt;Title&lt;/label&gt;
+        &lt;input
+          type="text"
+          id="title"
+          className="form-control"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+        /&gt;
+      &lt;/div&gt;
+      &lt;div className="mb-3"&gt;
+        &lt;label htmlFor="content" className="form-label"&gt;Content&lt;/label&gt;
+        &lt;textarea
+          id="content"
+          className="form-control"
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          required
+        /&gt;
+      &lt;/div&gt;
+      &lt;button type="submit" className="btn btn-primary"&gt;Add Note&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</pre>
+            </div>
+            <p>මෙහිදී <code>router.refresh()</code> භාවිතා කිරීමෙන්, form එක submit කළ පසු server-side එකෙන් නැවත data fetch කර, නව සටහන page එකේ දිස්වීමට සලස්වයි.</p>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. Notes Dashboard එක සහ සටහන් පෙන්වීම</h2>
+            <p>Login වූ user ගේ notes පෙන්වන ප්‍රධාන පිටුව (<code>/notes</code>) දැන් අපි නිර්මාණය කරමු. මෙය **Server Component** එකක් ලෙස සෑදීමෙන්, page එක load වීමට පෙර server එකේදීම data fetch කරගත හැකි නිසා, performance එක වැඩි වේ.</p>
+            <p><code>app/notes/page.tsx</code> යන path එකට file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import jwt from 'jsonwebtoken';
+import db from '@/lib/db';
+import AddNoteForm from '@/components/AddNoteForm';
+
+// Define a type for the note
+interface Note {
+  id: number;
+  title: string;
+  content: string;
+  created_at: string;
+}
+
+// Define a type for the JWT payload
+interface UserPayload {
+  userId: number;
+}
+
+// Server-side function to fetch notes
+async function getNotesForUser() {
+  const token = cookies().get('session_token')?.value;
+  if (!token) {
+    redirect('/auth/login');
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as UserPayload;
+    const notes: Note[] = db.prepare('SELECT id, title, content, created_at FROM notes WHERE user_id = ? ORDER BY created_at DESC').all(decoded.userId) as Note[];
+    return notes;
+  } catch (error) {
+    console.error("Failed to verify token or fetch notes", error);
+    redirect('/auth/login');
+  }
+}
+
+export default async function NotesPage() {
+  const notes = await getNotesForUser();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Notes&lt;/h1&gt;
+      
+      &lt;AddNoteForm /&gt;
+
+      &lt;div className="list-group"&gt;
+        {notes.length > 0 ? (
+          notes.map(note => (
+            &lt;div key={note.id} className="list-group-item list-group-item-action flex-column align-items-start"&gt;
+              &lt;div className="d-flex w-100 justify-content-between"&gt;
+                &lt;h5 className="mb-1"&gt;{note.title}&lt;/h5&gt;
+                &lt;small&gt;{new Date(note.created_at).toLocaleDateString()}&lt;/small&gt;
+              &lt;/div&gt;
+              &lt;p className="mb-1"&gt;{note.content}&lt;/p&gt;
+            &lt;/div&gt;
+          ))
+        ) : (
+          &lt;p&gt;You haven't created any notes yet.&lt;/p&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+            <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li>මෙය Server Component එකක් නිසා, <code>"use client"</code> සඳහන් කර නැත.</li>
+                <li><code>getNotesForUser</code> function එක server එකේදී run වේ. එය cookie එකෙන් user ID එක ලබාගෙන, කෙලින්ම database එකෙන් අදාළ notes ලබා ගනී. (API call එකක් කරනවාට වඩා මෙය performance açısından වඩා හොඳයි).</li>
+                <li>ලබාගත් <code>notes</code> array එක <code>.map()</code> function එකක් මගින් iterate කර, එක් එක් සටහන Bootstrap list group item එකක් ලෙස පෙන්වයි.</li>
+                <li>අපි කලින් සෑදූ <code>&lt;AddNoteForm /&gt;</code> component එකද මෙහි ඉහළින්ම ඇතුළත් කර ඇත.</li>
+            </ul>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module5.html" class="btn btn-secondary">⬅️ Module 5 වෙත ආපසු</a>
+            <a href="module7.html" class="btn btn-primary">Module 7 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

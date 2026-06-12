@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Object-Oriented Programming (OOP) Basics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #333;
+        }
+        .navbar {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .module-header {
+            background: linear-gradient(135deg, #0891b2, #164e63); /* Module 7 Cyan/Teal Gradient */
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-header {
+            background-color: #f9fafb;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        /* Code Block Styling */
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.2rem 1.5rem;
+            border-radius: 0.6rem;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            border: 1px solid #2d2d2d;
+            margin-top: 1rem;
+        }
+        .code-block code {
+            display: block;
+            white-space: pre;
+        }
+        /* Syntax Highlighting Classes */
+        .code-keyword { color: #569cd6; font-weight: 600; }
+        .code-type    { color: #4ec9b0; }
+        .code-method  { color: #dcdcaa; }
+        .code-string  { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-variable { color: #9cdcfe; }
+        .code-number  { color: #b5cea8; }
+
+        .sinhala-text {
+            font-style: italic;
+            color: #6b7280;
+            display: block;
+            margin-top: .5rem;
+        }
+        .btn-custom {
+            border-radius: 0.5rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Jobs</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          </ul>
+          <a href="#" class="btn btn-outline-primary btn-sm">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+        <header class="module-header">
+            <h1 class="display-6">Module 7 – Object-Oriented Programming (OOP) Basics</h1>
+            <p class="lead mb-0">OOP මූලික සංකල්ප</p>
+        </header>
+
+        <div class="card">
+            <div class="card-header">1. What is a Class & Object? (Class සහ Object යනු කුමක්ද?)</div>
+            <div class="card-body">
+                <p>Object-Oriented Programming (OOP) is a way of writing programs by modeling real-world things. The two most important concepts are **Classes** and **Objects**.</p>
+                <span class="sinhala-text">Object-Oriented Programming (OOP) යනු සැබෑ ලෝකයේ දේවල් ආකෘති නිර්මාණය කරමින් වැඩසටහන් ලිවීමේ ක්‍රමයකි. මෙහි ඇති වැදගත්ම සංකල්ප දෙක වන්නේ **Classes** සහ **Objects** ය.</span>
+                <ul>
+                    <li>A <strong>Class</strong> is a blueprint or a template for creating objects. It defines the properties (data) and methods (behaviors) that its objects will have. For example, a `Car` class could define properties like `color` and `model`.</li>
+                    <span class="sinhala-text"><strong>Class</strong> එකක් යනු object සෑදීම සඳහා වන සැලැස්මකි (blueprint). එමගින් object සතුව තිබිය යුතු ගුණාංග (properties) සහ ක්‍රියාකාරකම් (methods) නිර්වචනය කරයි. උදාහරණයක් ලෙස, `Car` class එකකට `color` සහ `model` වැනි properties තිබිය හැකිය.</span>
+                    <li>An <strong>Object</strong> is an instance of a class. It's the actual thing created from the blueprint. You can create many objects from one class, each with its own data. For example, a red Toyota and a blue Honda would be two different objects of the `Car` class.</li>
+                    <span class="sinhala-text"><strong>Object</strong> එකක් යනු class එකකින් සාදන ලද අවස්ථාවකි (instance). එය blueprint එකෙන් සාදන ලද සැබෑ දෙයයි. එක් class එකකින් objects ගොඩක් සෑදිය හැකි අතර, ඒ සෑම එකකටම තමන්ගේම දත්ත තිබිය හැකිය.</span>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">2. Creating a Simple Class (සරල Class එකක් සෑදීම)</div>
+            <div class="card-body">
+                <p>Let's create a `Student` class. This class will act as a blueprint for student objects. It will have properties for the student's name, age, and grade.</p>
+                <span class="sinhala-text">අපි `Student` class එකක් හදමු. මෙම class එක student objects සඳහා blueprint එකක් ලෙස ක්‍රියා කරයි. ශිෂ්‍යයාගේ නම, වයස, සහ ශ්‍රේණිය සඳහා එහි properties ඇත.</span>
+<div class="code-block"><code><span class="code-comment">// This code goes inside your namespace, but outside the Program class</span>
+<span class="code-keyword">public</span> <span class="code-keyword">class</span> <span class="code-type">Student</span>
+{
+    <span class="code-comment">// Properties (ගුණාංග)</span>
+    <span class="code-keyword">public</span> <span class="code-keyword">string</span> <span class="code-variable">name</span>;
+    <span class="code-keyword">public</span> <span class="code-keyword">int</span> <span class="code-variable">age</span>;
+    <span class="code-keyword">public</span> <span class="code-keyword">int</span> <span class="code-variable">grade</span>;
+}
+</code></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">3. Creating and Using Objects (Objects සෑදීම හා භාවිතය)</div>
+            <div class="card-body">
+                <p>Once you have the `Student` class (the blueprint), you can create `Student` objects from it in your `Main` method.</p>
+                <span class="sinhala-text">ඔබට `Student` class එක (blueprint එක) ලැබුණු පසු, ඔබේ `Main` method එක තුළ එයින් `Student` objects සෑදිය හැකිය.</span>
+<div class="code-block"><code><span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">Main</span>(<span class="code-keyword">string</span>[] args)
+{
+    <span class="code-comment">// Create a new Student object from the Student class</span>
+    <span class="code-type">Student</span> <span class="code-variable">student1</span> = <span class="code-keyword">new</span> <span class="code-type">Student</span>();
+
+    <span class="code-comment">// Assign values to the object's properties</span>
+    <span class="code-variable">student1</span>.name = <span class="code-string">"Kamal Perera"</span>;
+    <span class="code-variable">student1</span>.age = 15;
+    <span class="code-variable">student1</span>.grade = 10;
+
+    <span class="code-comment">// Access and display the properties</span>
+    <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Student Name: "</span> + <span class="code-variable">student1</span>.name);
+    <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">"Student Age: "</span> + <span class="code-variable">student1</span>.age);
+}
+</code></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">4. Small Program: Student Management</div>
+            <div class="card-body">
+                <p>Let's add a method inside our `Student` class to make it more useful. A method defines a behavior or action the object can perform.</p>
+                <span class="sinhala-text">අපගේ `Student` class එක වඩාත් ප්‍රයෝජනවත් කිරීමට අපි එයට method එකක් එකතු කරමු. Method එකකින් object එකකට කළ හැකි ක්‍රියාවක් හෝ හැසිරීමක් නිර්වචනය කරයි.</span>
+<div class="code-block"><code><span class="code-keyword">public</span> <span class="code-keyword">class</span> <span class="code-type">Student</span>
+{
+    <span class="code-keyword">public</span> <span class="code-keyword">string</span> <span class="code-variable">name</span>;
+    <span class="code-keyword">public</span> <span class="code-keyword">int</span> <span class="code-variable">age</span>;
+    <span class="code-keyword">public</span> <span class="code-keyword">int</span> <span class="code-variable">grade</span>;
+
+    <span class="code-comment">// A method to display student information</span>
+    <span class="code-keyword">public</span> <span class="code-keyword">void</span> <span class="code-method">DisplayInfo</span>()
+    {
+        <span class="code-type">Console</span>.<span class="code-method">WriteLine</span>(<span class="code-string">$"Name: {name}, Age: {age}, Grade: {grade}"</span>);
+    }
+}
+
+<span class="code-comment">// Now in your Main method, you can call this new method</span>
+<span class="code-keyword">static</span> <span class="code-keyword">void</span> <span class="code-method">Main</span>(<span class="code-keyword">string</span>[] args)
+{
+    <span class="code-type">Student</span> <span class="code-variable">student1</span> = <span class="code-keyword">new</span> <span class="code-type">Student</span>();
+    <span class="code-variable">student1</span>.name = <span class="code-string">"Kamal Perera"</span>;
+    <span class="code-variable">student1</span>.age = 15;
+    <span class="code-variable">student1</span>.grade = 10;
+    
+    <span class="code-variable">student1</span>.<span class="code-method">DisplayInfo</span>(); <span class="code-comment">// Call the method to print all details</span>
+}
+</code></div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="module6.html" class="btn btn-outline-secondary btn-custom">⬅ Back to Module 6</a>
+            <a href="module8.html" class="btn btn-primary btn-custom">Next: Real-Life Examples ➡</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

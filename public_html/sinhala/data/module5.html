@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Data Cleaning (Data Preprocessing) | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Data Cleaning යනු කුමක්ද? Pandas භාවිතා කර Missing Values handle කරන හැටි, Duplicates remove කරන හැටි සහ Data Type Conversions කරන හැටි ප්‍රායෝගිකව සිංහලෙන් ඉගෙන ගන්න. දත්ත විශ්ලේෂණයේ වැදගත්ම පියවර.">
+    <meta name="keywords" content="data cleaning sinhala, data preprocessing python, handle missing values pandas, remove duplicates pandas, pandas data types, දත්ත පිරිසිදු කිරීම, දත්ත සැකසීම, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module5.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .code-block .comment {
+            color: #6c757d;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-left: 5px solid #0d6efd;
+        }
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 05 – Data Cleaning (Data Preprocessing)</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 05: Data Cleaning</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">Pandas භාවිතයෙන් දත්ත අපගේ Python පරිසරයට ලබා ගන්නා ආකාරය ඔබ දැන් දන්නවා. නමුත් සැබෑ ලෝකයේ දත්ත කිසිවිටෙකත් 100%ක් පරිපූර්ණව අපට ලැබෙන්නේ නැහැ. ඒවායේ හිස්තැන් (missing values), අනුපිටපත් (duplicates), වැරදි දත්ත වර්ග (incorrect data types) වැනි බොහෝ ගැටලු අඩංගු විය හැකියි. අපගේ විශ්ලේෂණය නිවැරදි සහ විශ්වාසදායක වීමට නම්, මෙම "අපිරිසිදු" දත්ත පළමුව පිරිසිදු කළ යුතුය. මෙම ක්‍රියාවලිය **Data Cleaning** বা **Data Preprocessing** ලෙස හඳුන්වයි.</p>
+
+                    <div class="alert alert-info mt-3">
+                        <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> "Garbage In, Garbage Out" (GIGO)</h4>
+                        <p>මෙය දත්ත විද්‍යාවේ ඉතා වැදගත් සංකල්පයකි. මෙහි අර්ථය නම්, ඔබ විශ්ලේෂණය සඳහා වැරදි හෝ අපිරිසිදු දත්ත යෙදවුවහොත්, ඔබට ලැබෙන ප්‍රතිඵල සහ නිගමනද වැරදි සහ විශ්වාස කළ නොහැකි ඒවා වනු ඇති බවයි. එබැවින්, දත්ත පිරිසිදු කිරීම විශ්ලේෂණ ක්‍රියාවලියේ අත්‍යවශ්‍ය සහ වැදගත්ම පියවරකි.</p>
+                    </div>
+                    
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">1. Missing Values (හිස්තැන්) Handle කිරීම</h2>
+                    <p>Dataset එකක සමහර තැන්වල දත්ත නොමැති වීම (හිස් වීම) ඉතා සුලභ තත්වයකි. Pandas වල මේවා `NaN` (Not a Number) ලෙස නිරූපණය වේ. මෙම හිස්තැන් සමඟ කටයුතු කිරීමට ප්‍රධාන ක්‍රම දෙකක් තිබේ.</p>
+
+                    <h5>හිස්තැන් හඳුනාගැනීම</h5>
+                    <p>පළමුව, අපගේ DataFrame එකේ හිස්තැන් කොපමණ තිබේදැයි සහ ඒවා කොහේදැයි සොයාගත යුතුය. `isnull().sum()` යන function chain එක මේ සඳහා යොදාගත හැක.</p>
+                    <div class="code-block">
+                        <span class="comment"># උදාහරණයක් ලෙස DataFrame එකක් සාදාගනිමු</span>
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                        <span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+                        data = {'Name': ['Kasun', 'Nimali', 'Ruwan', 'Fathima', 'John'],
+                                'Age': [21, np.nan, 22, 24, 21],
+                                'Score': [85, 92, 78, np.nan, 95]}
+                        df = pd.DataFrame(data)
+
+                        <span class="comment"># එක් එක් තීරුවේ ඇති හිස්තැන් (NaN) ගණන සෙවීම</span>
+                        <span class="function">print</span>(df.isnull().sum())
+                    </div>
+                    
+                    <h5>ක්‍රමය 1: හිස්තැන් ඇති පේළි ඉවත් කිරීම (Dropping)</h5>
+                    <p>යම් පේළියක හිස්තැන් එකක් හෝ කිහිපයක් තිබේ නම්, එම සම්පූර්ණ පේළියම DataFrame එකෙන් ඉවත් කිරීමට `dropna()` ශ්‍රිතය භාවිතා කළ හැක. ඔබගේ dataset එක ඉතා විශාල නම් සහ හිස්තැන් ඇත්තේ ඉතා සුළු පේළි ගණනක නම් මෙම ක්‍රමය සුදුසු වේ.</p>
+                    <div class="code-block">
+                        <span class="comment"># හිස්තැන් ඇති ඕනෑම පේළියක් ඉවත් කිරීම</span>
+                        df_cleaned = df.dropna()
+                        <span class="function">print</span>(df_cleaned)
+                    </div>
+
+                    <h5>ක්‍රමය 2: හිස්තැන් පිරවීම (Imputation)</h5>
+                    <p>දත්ත ඉවත් කිරීමෙන් වටිනා තොරතුරු නැති වී යා හැකි නිසා, බොහෝ විට වඩාත් සුදුසු ක්‍රමය වන්නේ හිස්තැන් වෙනත් අගයකින් පිරවීමයි. `fillna()` ශ්‍රිතය මේ සඳහා යොදා ගැනේ.</p>
+                    <ul>
+                        <li><strong>සංඛ්‍යාත්මක තීරු සඳහා:</strong> සාමාන්‍යයෙන් එම තීරුවේ මධ්‍යන්‍යය (mean) හෝ මධ්‍යස්ථය (median) වැනි අගයකින් පුරවනු ලැබේ.</li>
+                        <li><strong>වර්ගීකරණ (Categorical) තීරු සඳහා:</strong> එම තීරුවේ බහුලවම පවතින අගය (mode) මගින් පුරවනු ලැබේ.</li>
+                    </ul>
+                     <div class="code-block">
+                        <span class="comment"># 'Age' තීරුවේ හිස්තැන්, එම තීරුවේ මධ්‍යන්‍යයෙන් (mean) පිරවීම</span>
+                        age_mean = df['Age'].mean()
+                        df['Age'].fillna(age_mean, inplace=True)
+
+                        <span class="comment"># 'Score' තීරුවේ හිස්තැන් 0 න් පිරවීම</span>
+                        df['Score'].fillna(0, inplace=True)
+                        
+                        <span class="function">print</span>(df)
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">2. Duplicates (අනුපිටපත්) Remove කිරීම</h2>
+                    <p>දත්ත එකතු කිරීමේදී ඇතිවන දෝෂ නිසා එකම පේළිය කිහිප වරක් dataset එකට ඇතුළත් විය හැකිය. මෙම අනුපිටපත් අපගේ විශ්ලේෂණයන්ගේ ප්‍රතිඵල විකෘති කළ හැකි බැවින්, ඒවා හඳුනාගෙන ඉවත් කිරීම වැදගත් වේ.</p>
+                    <div class="code-block">
+                        <span class="comment"># ඉහත DataFrame එකට අනුපිටපතක් එකතු කරමු</span>
+                        duplicate_row = pd.DataFrame([{'Name': 'Kasun', 'Age': 21.0, 'Score': 85.0}])
+                        df_with_duplicates = pd.concat([df, duplicate_row], ignore_index=True)
+                        
+                        <span class="comment"># අනුපිටපත් පේළි හඳුනාගැනීම</span>
+                        <span class="function">print</span>("Duplicates found:")
+                        <span class="function">print</span>(df_with_duplicates.duplicated())
+
+                        <span class="comment"># අනුපිටපත් ඉවත් කිරීම</span>
+                        df_no_duplicates = df_with_duplicates.drop_duplicates()
+                        <span class="function">print</span>("\nAfter dropping duplicates:")
+                        <span class="function">print</span>(df_no_duplicates)
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">3. Data Type Conversions (දත්ත වර්ග පරිවර්තනය)</h2>
+                    <p>සමහර විට, දත්ත import කිරීමේදී Pandas විසින් තීරුවක දත්ත වර්ගය වැරදියට හඳුනාගත හැකිය. උදාහරණයක් ලෙස, සංඛ්‍යාත්මක විය යුතු තීරුවක් object (string) ලෙස හඳුනාගත හැක. `astype()` ශ්‍රිතය භාවිතයෙන් අපට මෙම දත්ත වර්ග නිවැරදි කළ හැක.</p>
+                    <p>උදාහරණයක් ලෙස, අපගේ 'Age' තීරුව දැන් float (දශම සංඛ්‍යා) වර්ගයේ පවතී, මන්ද අප mean අගය යෙදූ නිසා. නමුත් වයස පූර්ණ සංඛ්‍යාවක් (integer) වීම වඩාත් සුදුසුය.</p>
+                    <div class="code-block">
+                        <span class="comment"># දත්ත වර්ග පරීක්ෂා කිරීම</span>
+                        <span class="function">print</span>("Data types before conversion:")
+                        <span class="function">print</span>(df.dtypes)
+                        
+                        <span class="comment"># 'Age' තීරුව integer බවට පරිවර්තනය කිරීම</span>
+                        df['Age'] = df['Age'].astype(int)
+
+                        <span class="comment"># පරිවර්තනයෙන් පසු දත්ත වර්ග පරීක්ෂා කිරීම</span>
+                        <span class="function">print</span>("\nData types after conversion:")
+                        <span class="function">print</span>(df.dtypes)
+                    </div>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module4.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 04 වෙත</a>
+                    <a href="module6.html" class="btn btn-primary">Module 06 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-1-circle"></i> "Garbage In, Garbage Out" සංකල්පය.</li>
+                                <li class="list-group-item"><i class="bi bi-2-circle"></i> `isnull()` සහ `sum()` මගින් හිස්තැන් සෙවීම.</li>
+                                <li class="list-group-item"><i class="bi bi-3-circle"></i> `dropna()` සහ `fillna()` භාවිතය.</li>
+                                <li class="list-group-item"><i class="bi bi-4-circle"></i> `duplicated()` සහ `drop_duplicates()` භාවිතය.</li>
+                                <li class="list-group-item"><i class="bi bi-5-circle"></i> `astype()` මගින් දත්ත වර්ග නිවැරදි කිරීම.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

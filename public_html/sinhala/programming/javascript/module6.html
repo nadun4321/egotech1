@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් JavaScript පාඨමාලාවේ 6 වන කොටස. for සහ while loops (පුනර්කරණ) භාවිතයෙන් කේත නැවත නැවත ක්‍රියාත්මක කරන ආකාරය ප්‍රායෝගික උදාහරණ 10ක් සමඟ ඉගෙන ගන්න.">
+    <meta name="keywords" content="JavaScript Loops Sinhala, for loop, while loop, learn JavaScript, ego-techworld">
+    <title>Module 6: Loops (පුනර්කරණ) - JS පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #fd7e14; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #fd7e14;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 6 – Loops</h1>
+            <p class="mb-0">පුනර්කරණ (Repetitive Tasks)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Loops යනු කුමක්ද?</h2>
+                <p>Programming වලදී, එකම කේත කොටසක් කිහිප වරක් නැවත නැවත ක්‍රියාත්මක කිරීමට අවශ්‍ය වූ විට Loops භාවිතා කරයි. මෙය අපගේ කේතය කෙටි සහ කාර්යක්ෂම කරයි.</p>
+                <p>JavaScript හි ප්‍රධාන වශයෙන් Loops වර්ග දෙකක් ඇත: <code>for</code> සහ <code>while</code>.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. `for` Loop</h2>
+                <p>යම් කාර්යයක් නිශ්චිත වාර ගණනක් සිදු කිරීමට අවශ්‍ය වූ විට <code>for</code> loop එක වඩාත් සුදුසු වේ. උදාහරණයක් ලෙස, 1 සිට 10 දක්වා ගණන් කිරීම හෝ array එකක ඇති සියලුම අයිතම පෙන්වීම.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <pre><code class="language-js">for (ආරම්භකය; කොන්දේසිය; වර්ධකය) {
+  // නැවත නැවත ක්‍රියාත්මක විය යුතු කේතය
+}</code></pre>
+                 <pre><code class="language-js">// 0 සිට 4 දක්වා අංක print කිරීම
+for (let i = 0; i < 5; i++) {
+  console.log("The number is " + i);
+}</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">3. `while` Loop</h2>
+                <p>යම් කොන්දේසියක් සත්‍ය (true) වී ඇති තාක් කල් කේත කොටසක් ක්‍රියාත්මක කිරීමට <code>while</code> loop එක භාවිතා කරයි. කොපමණ වාරයක් ක්‍රියාත්මක වේදැයි නිශ්චිතව නොදන්නා අවස්ථා සඳහා මෙය ප්‍රයෝජනවත් වේ.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                 <pre><code class="language-js">while (කොන්දේසිය) {
+  // නැවත නැවත ක්‍රියාත්මක විය යුතු කේතය
+}</code></pre>
+                 <pre><code class="language-js">let i = 0;
+while (i < 5) {
+  console.log("The number is " + i);
+  i++;
+}</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික HTML උදාහරණ 10ක්</h2>
+                     <p class="lead mb-4">Loops සහ HTML</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4">
+                    <div class="card-body"><h5 class="card-title">1. Array එකක ලැයිස්තුවක් පෙන්වීම</h5><button onclick="ex1()" class="btn btn-primary">ලැයිස්තුව පෙන්වන්න</button><ul id="ex1Result" class="list-group mt-3"></ul></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex1() {
+    const fruits = ["Apple", "Banana", "Orange", "Mango"];
+    const list = document.getElementById('ex1Result');
+    list.innerHTML = "";
+    for (let i = 0; i < fruits.length; i++) {
+        list.innerHTML += `&lt;li class="list-group-item"&gt;${fruits[i]}&lt;/li&gt;`;
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 2 -->
+                <div class="card example-card my-4">
+                    <div class="card-body"><h5 class="card-title">2. ගුණන වගුවක් සෑදීම</h5><input type="number" id="ex2Input" class="form-control mb-2" placeholder="අංකයක් ඇතුළත් කරන්න (උදා: 5)"><button onclick="ex2()" class="btn btn-primary">වගුව සාදන්න</button><div id="ex2Result" class="mt-3"></div></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex2() {
+    const num = document.getElementById('ex2Input').value;
+    const resultDiv = document.getElementById('ex2Result');
+    resultDiv.innerHTML = "";
+    if (num) {
+        for (let i = 1; i <= 10; i++) {
+            resultDiv.innerHTML += `&lt;p&gt;${num} x ${i} = ${num * i}&lt;/p&gt;`;
+        }
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">3. 1 සිට 10 දක්වා ගණන් කිරීම</h5><button onclick="ex3()" class="btn btn-primary">ගණන් කරන්න</button><p id="ex3Result" class="mt-2 fw-bold"></p></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex3() {
+    let output = "";
+    for (let i = 1; i <= 10; i++) {
+        output += i + " ";
+    }
+    document.getElementById('ex3Result').textContent = output;
+}
+&lt;/script&gt;</code></pre>
+
+                 <!-- Example 4 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">4. Array එකකින් Dropdown මෙනුවක් සෑදීම</h5><button onclick="ex4()" class="btn btn-primary">Dropdown සාදන්න</button><select id="ex4Result" class="form-select mt-2"></select></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex4() {
+    const countries = ["Sri Lanka", "India", "Australia", "Japan"];
+    const select = document.getElementById('ex4Result');
+    select.innerHTML = "";
+    for (let i = 0; i < countries.length; i++) {
+        select.innerHTML += `&lt;option value="${countries[i]}"&gt;${countries[i]}&lt;/option&gt;`;
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 5 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">5. ඉරට්ටේ සංඛ්‍යා සෙවීම</h5><input type="number" id="ex5Input" class="form-control mb-2" placeholder="උපරිම සීමාව ඇතුළත් කරන්න (උදා: 20)"><button onclick="ex5()" class="btn btn-primary">සොයන්න</button><p id="ex5Result" class="mt-2"></p></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex5() {
+    const limit = document.getElementById('ex5Input').value;
+    let evenNumbers = [];
+    if (limit) {
+        for (let i = 2; i <= limit; i += 2) {
+            evenNumbers.push(i);
+        }
+        document.getElementById('ex5Result').textContent = "Even numbers: " + evenNumbers.join(", ");
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                 <!-- Example 6 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">6. ලැයිස්තුවක් ආපසු පිළිවෙලට පෙන්වීම</h5><button onclick="ex6()" class="btn btn-primary">ආපසු පෙන්වන්න</button><ul id="ex6Result" class="list-group mt-3"></ul></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex6() {
+    const items = ["One", "Two", "Three", "Four"];
+    const list = document.getElementById('ex6Result');
+    list.innerHTML = "";
+    for (let i = items.length - 1; i >= 0; i--) {
+        list.innerHTML += `&lt;li class="list-group-item"&gt;${items[i]}&lt;/li&gt;`;
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">7. Div කොටු ජාලයක් සෑදීම (Nested Loop)</h5><button onclick="ex7()" class="btn btn-primary">ජාලය සාදන්න</button><div id="ex7Result" class="mt-3" style="line-height: 0.5;"></div></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex7() {
+    const grid = document.getElementById('ex7Result');
+    grid.innerHTML = "";
+    for (let i = 0; i < 5; i++) { // Rows
+        for (let j = 0; j < 10; j++) { // Columns
+            grid.innerHTML += '&lt;div style="width: 20px; height: 20px; background: #fd7e14; display: inline-block; margin: 1px;"&gt;&lt;/div&gt;';
+        }
+        grid.innerHTML += '&lt;br&gt;';
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">8. මුරපදය අනුමාන කිරීම (While Loop)</h5><button onclick="ex8()" class="btn btn-primary">අනුමාන කිරීම ආරම්භ කරන්න</button><p id="ex8Result" class="mt-2"></p></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex8() {
+    const correctPassword = "123";
+    let guess = "";
+    let attempts = 0;
+    while (guess !== correctPassword && attempts < 3) {
+        guess = prompt("Enter password (hint: 123). You have " + (3-attempts) + " attempts left:");
+        attempts++;
+    }
+    if (guess === correctPassword) {
+        document.getElementById('ex8Result').textContent = "Correct password!";
+    } else {
+        document.getElementById('ex8Result').textContent = "Incorrect password after 3 attempts.";
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">9. Array එකක අගයන්ගේ එකතුව සෙවීම</h5><button onclick="ex9()" class="btn btn-primary">එකතුව සොයන්න</button><p id="ex9Result" class="mt-2 fw-bold"></p></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex9() {
+    const numbers = [10, 20, 30, 40, 50];
+    let sum = 0;
+    for (let i = 0; i < numbers.length; i++) {
+        sum += numbers[i];
+    }
+    document.getElementById('ex9Result').textContent = "The sum of " + numbers.join(" + ") + " is " + sum;
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4">
+                     <div class="card-body"><h5 class="card-title">10. තරු රටාවක් සෑදීම</h5><button onclick="ex10()" class="btn btn-primary">රටාව සාදන්න</button><pre id="ex10Result" class="mt-2 bg-dark text-white p-2 rounded"></pre></div>
+                </div>
+                <pre><code class="language-html">&lt;script&gt;
+function ex10() {
+    let pattern = "";
+    for (let i = 1; i <= 5; i++) {
+        for (let j = 0; j < i; j++) {
+            pattern += "* ";
+        }
+        pattern += "\n";
+    }
+    document.getElementById('ex10Result').textContent = pattern;
+}
+&lt;/script&gt;</code></pre>
+
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module5.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module7.html" class="btn btn-primary">ඊළඟ කොටස: Functions →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

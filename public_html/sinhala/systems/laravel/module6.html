@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 6 – ගතික POS පද්ධතිය (Livewire)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 6</h1>
+            <p class="lead">ගතික POS පද්ධතිය (Laravel Livewire)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>JavaScript කේත විශාල ප්‍රමාණයක් ලිවීමෙන් තොරව, React හෝ Vue වැනි නවීන JavaScript රාමු මගින් ලැබෙන ගතික, තත්‍ය කාලීන පරිශීලක අත්දැකීමක්, Laravel Livewire නම් ප්‍රබල මෙවලම භාවිතයෙන් නිර්මාණය කිරීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> Laravel Livewire: PHP සඳහා JavaScript හි බලය</h5>
+            </div>
+            <div class="card-body">
+                <p>Livewire යනු Laravel සඳහා වන full-stack රාමුවකි. සරලවම කිවහොත්, Livewire මගින් ඔබට නවීන, ගතික අතුරුමුහුණත් (dynamic interfaces) නිර්මාණය කිරීමට ඉඩ ලබා දෙන අතර, ඒ සඳහා ඔබට ලිවීමට සිදුවන්නේ හුරුපුරුදු **PHP සහ Blade** පමණි.</p>
+                <h6>එය ක්‍රියා කරන්නේ කෙසේද?</h6>
+                <ol>
+                    <li>පරිශීලකයෙක් යම් ක්‍රියාවක් කළ විට (උදා: බොත්තමක් එබීම), Livewire විසින් පසුබිමින් (AJAX මගින්) එම ඉල්ලීම ඔබගේ Laravel යෙදුමේ ඇති අදාළ PHP class (Component) එකට යවයි.</li>
+                    <li>PHP class එක එම ඉල්ලීමට අනුව දත්ත යාවත්කාලීන කරයි.</li>
+                    <li>Livewire විසින් එම class එකට අදාළ Blade view කොටස නැවත render කර, වෙනස් වූ HTML කොටස පමණක් බුද්ධිමත්ව බ්‍රව්සරයට ආපසු එවයි.</li>
+                    <li>බ්‍රව්සරය, පිටුව reload නොකර, එම HTML කොටස යාවත්කාලීන කරයි.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Livewire Component එකක් නිර්මාණය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>Livewire component එකක් යනු PHP class එකක් සහ ඊට අදාළ Blade view ගොනුවක් යන දෙකේ එකතුවකි. Artisan විධානයකින් මෙය පහසුවෙන් සාදාගත හැක.</p>
+                <h6>Livewire ස්ථාපනය කිරීම:</h6>
+                <div class="code-block">
+composer require livewire/livewire
+                </div>
+                <h6>Component එක සෑදීම:</h6>
+                <div class="code-block">
+php artisan make:livewire PointOfSale
+                </div>
+                 <p>මෙම විධානයෙන් පසුව ගොනු දෙකක් සෑදේ:</p>
+                <ul>
+                    <li>PHP Class: `app/Livewire/PointOfSale.php`</li>
+                    <li>Blade View: `resources/views/livewire/point-of-sale.blade.php`</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: Livewire POS Component එක ගොඩනැගීම</h4>
+            
+            <p><strong>පියවර 1: PHP Class එක (`PointOfSale.php`) සැකසීම</strong></p>
+            <p>මෙම class එක තුළ අපගේ POS පද්ධතියේ සියලුම තර්කනය (logic) සහ දත්ත (properties) අඩංගු වේ.</p>
+            <div class="code-block">
+// In app/Livewire/PointOfSale.php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+use App\Models\Product;
+
+class PointOfSale extends Component
+{
+    public $search = '';
+    public $cart = [];
+    public $total = 0;
+
+    public function addItem(Product $product)
+    {
+        // Logic to add product to cart array
+        // ...
+        $this->calculateTotal();
+    }
+    
+    public function calculateTotal()
+    {
+        // Logic to calculate grand total
+        // ...
+    }
+
+    public function processSale()
+    {
+        // Logic to save sale details to the database (sales, sale_items tables)
+        // ...
+        $this->reset(); // Clear state after sale
+    }
+
+    public function render()
+    {
+        $products = $this->search === '' 
+            ? collect() 
+            : Product::where('name', 'like', '%' . $this->search . '%')->get();
+
+        return view('livewire.point-of-sale', [
+            'products' => $products
+        ]);
+    }
+}
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: Blade View එක (`point-of-sale.blade.php`) සැකසීම</strong></p>
+            <p>මෙම view එක තුළ පරිශීලකයා දකින අතුරුමුහුණත සහ Livewire directives අඩංගු වේ.</p>
+            <div class="code-block">
+&lt;!-- In resources/views/livewire/point-of-sale.blade.php --&gt;
+&lt;div&gt;
+    &lt;!-- Search Input --&gt;
+    &lt;input type="text" wire:model.live="search" placeholder="Search products..."&gt;
+
+    &lt;!-- Search Results --&gt;
+    &lt;ul&gt;
+        @foreach($products as $product)
+            &lt;li wire:click="addItem({{ $product->id }})"&gt;{{ $product->name }}&lt;/li&gt;
+        @endforeach
+    &lt;/ul&gt;
+
+    &lt;!-- Cart Items --&gt;
+    &lt;h3&gt;Cart&lt;/h3&gt;
+    &lt;table&gt;
+        @foreach($cart as $item)
+            &lt;tr&gt;&lt;td&gt;{{ $item['name'] }}&lt;/td&gt; &lt;!-- ... --&gt; &lt;/tr&gt;
+        @endforeach
+    &lt;/table&gt;
+    
+    &lt;h4&gt;Total: {{ $total }}&lt;/h4&gt;
+    &lt;button wire:click="processSale"&gt;Complete Sale&lt;/button&gt;
+&lt;/div&gt;
+            </div>
+            
+            <p class="mt-3"><strong>පියවර 3: Component එක ප්‍රධාන View එකට ඇතුළත් කිරීම</strong></p>
+            <p>අවසාන වශයෙන්, `pos.blade.php` වැනි ප්‍රධාන view ගොනුවක් සාදා, එහි Livewire component එක ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+&lt;!-- In resources/views/pos.blade.php --&gt;
+&lt;x-app-layout&gt;
+    &lt;div class="container"&gt;
+        @livewire('point-of-sale')
+    &lt;/div&gt;
+&lt;/x-app-layout&gt;
+            </div>
+            <p class="mt-2">`routes/web.php` ගොනුවේ මෙම `pos` view එකට route එකක් සාදා පිවිසෙන්න. දැන් ඔබට පිටුව reload නොවී, තත්‍ය කාලීනව නිෂ්පාදන සෙවීමට සහ බිල්පතට එකතු කිරීමට හැකි වනු ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module5.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 5)</a>
+            <a href="module7.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 7) ››</a>
+        </div>
+
+    </div>
+
+    @livewireScripts
+</body>
+</html>

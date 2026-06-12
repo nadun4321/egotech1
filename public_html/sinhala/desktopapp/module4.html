@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 4 – පළමු ව්‍යාපෘතිය: Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .sidebar { 
+            position: sticky; 
+            top: 1rem; 
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .main-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5>📚 පාඨමාලා ඒකක</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="module1.html">ඒකකය 1 – හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module2.html">ඒකකය 2 – පරිසරය සකසා ගැනීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module3.html">ඒකකය 3 – UI නිර්මාණය</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="module4.html">ඒකකය 4 – Calculator ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module5.html">ඒකකය 5 – Notes App ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module6.html">ඒකකය 6 – පැකේජ් කිරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module7.html">ඒකකය 7 – අතරමැදි විශේෂාංග</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module8.html">ඒකකය 8 – උසස් GUI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module9.html">ඒකකය 9 – බෙදාහැරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module10.html">ඒකකය 10 – අවසාන ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><hr><a class="nav-link" href="index.html">&laquo; මුල් පිටුවට යන්න</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4 main-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">ඒකකය 4 – පළමු ව්‍යාපෘතිය: සරල ගණක යන්ත්‍රයක් (Calculator) 🧮</h1>
+            </div>
+            <p>දැන් න්‍යාය (theory) ඇති! අපි 3 වන ඒකකයෙන් ඉගෙනගත් <strong>Widgets, Layouts</strong> සහ <strong>Button Commands</strong> යන සියල්ල එකට එකතු කර, අපගේ පළමු සැබෑ මෘදුකාංගය නිර්මාණය කිරීමටයි මේ සූදානම. මෙම ඒකකය අවසානයේ, ඔබට ඔබ විසින්ම නිර්මාණය කළ, සම්පූර්ණයෙන්ම ක්‍රියාත්මක වන Calculator මෘදුකාංගයක් ලැබෙනු ඇත.</p>
+
+            <h3>පියවර 1: ඉලක්කම් සහ ක්‍රියාකරුවන් සඳහා බොත්තම් නිර්මාණය</h3>
+            <p>Calculator එකක බොත්තම් ඉතා පිළිවෙලට, වගුවක මෙන් සකසා ඇත. එම නිසා, මෙම UI එක නිර්මාණය සඳහා අපට වඩාත්ම ගැලපෙන්නේ <code>grid()</code> layout manager එකයි. අපට අවශ්‍ය පේළිය (row) සහ තීරුව (column) සඳහන් කරමින් බොත්තම් ස්ථානගත කළ හැක.</p>
+            <p>0 සිට 9 දක්වා බොත්තම් නිර්මාණය කිරීමේදී, එකම කේතය දස වතාවක් ලිවීම වෙනුවට, අපට <code>for</code> loop එකක් භාවිතා කළ හැක. මෙය වඩාත් කාර්යක්ෂම සහ හොඳ ක්‍රමලේඛන පුරුද්දකි.</p>
+            <p>UI එක පිළිවෙලට තබා ගැනීමට, ඉහළින් පිළිතුර පෙන්වන <code>Entry</code> විජට් එකත්, පහළින් බොත්තම් ටිකත් වෙන වෙනම <code>Frame</code> දෙකක් තුළ තැබීම වඩාත් සුදුසුය.</p>
+            
+            <hr>
+
+            <h3>පියවර 2: බොත්තම් එබීම හැසිරවීම (Button Events)</h3>
+            <p>දැන් අපගේ මෘදුකාංගයට මොළයක් ලබා දීමට කාලයයි. පරිශීලකයා බොත්තමක් click කළ විට කුමක් සිදුවිය යුතුද යන්න අපි තීරණය කළ යුතුය.</p>
+            <ol>
+                <li>ඉලක්කම් සහ ගණිතමය πράξεις පෙන්වීම සඳහා, අපට ඉහළින් <code>Entry</code> විජට් එකක් අවශ්‍ය වේ.</li>
+                <li>අපි function එකක් නිර්මාණය කර, සියලුම ඉලක්කම් සහ ක්‍රියාකාරක (+, -, *, /) බොත්තම් වල <code>command</code> එකට මෙම function එක සම්බන්ධ කරමු.</li>
+                <li>මෙම function එක මඟින්, click කරන ලද බොත්තමේ අගය (උදා: '7' හෝ '+') ලබාගෙන, එය <code>Entry</code> විජට් එකේ දැනටමත් ඇති අගය අගට එකතු (append) කළ යුතුය.</li>
+            </ol>
+            
+            <hr>
+
+            <h3>පියවර 3: `eval()` භාවිතයෙන් පිළිතුර ගණනය කිරීම</h3>
+            <p>පරිශීලකයා "=" බොත්තම click කළ විට, අප <code>Entry</code> විජට් එකේ ඇති සම්පූර්ණ ගණිතමය ප්‍රකාශනය (උදා: "5*3+2") ගෙන, එහි පිළිතුර ගණනය කළ යුතුය. මේ සඳහා Python අපට ඉතා පහසු, බලවත් ශ්‍රිතයක් ලබා දේ: <strong><code>eval()</code></strong>.</p>
+            <p><code>eval()</code> ශ්‍රිතයට string එකක් (string of text) ලෙස ගණිතමය ප්‍රකාශනයක් ලබා දුන් විට, එය Python කේතයක් ලෙස ක්‍රියාත්මක කර, පිළිතුර ආපසු ලබා දේ. මෙය අපගේ Calculator එකේ ගණනය කිරීමේ එන්ජිමයි!</p>
+            
+            <div class="alert alert-danger">
+                <strong>⚠️ ආරක්ෂාව පිළිබඳව සැලකිලිමත් වන්න!</strong>
+                <p><code>eval()</code> යනු ඉතා බලවත් ශ්‍රිතයකි, නමුත් එය අවදානම් සහිත විය හැක. එයට හේතුව, එයට ඕනෑම Python කේතයක් ක්‍රියාත්මක කළ හැකි වීමයි. අපගේ මෙම සරල Calculator එකේදී මෙය ගැටළුවක් නොවේ. නමුත්, පරිශීලකයාට ඕනෑම දෙයක් ටයිප් කිරීමට ඉඩ දෙන මෘදුකාංගයක <code>eval()</code> භාවිතා කිරීමෙන්, අනිෂ්ට කේත (malicious code) ක්‍රියාත්මක වීමට ඉඩ ඇත. එමනිසා, විශ්වාස කළ නොහැකි දත්ත සමඟ <code>eval()</code> කිසිවිටෙක භාවිතා නොකරන්න.</p>
+            </div>
+            
+            <hr>
+            
+            <h3>පියවර 4: පිළිතුර පෙන්වීම සහ දෝෂ හැසිරවීම (Error Handling)</h3>
+            <p>පිළිතුර ගණනය කළ පසු, අපි <code>Entry</code> විජට් එකේ තිබූ පැරණි ප්‍රකාශනය මකා දමා, ඒ වෙනුවට ලැබුණු පිළිතුර පෙන්විය යුතුය. නමුත්, පරිශීලකයා "5 / 0" (බින්දුවෙන් බෙදීම) හෝ "5 + * 3" වැනි වැරදි ප්‍රකාශනයක් ඇතුළත් කළහොත් කුමක් සිදුවේද? අපගේ මෘදුකාංගය බිඳ වැටෙනු (crash) ඇත!</p>
+            <p>මෙය වළක්වා ගැනීමට, අපි <strong><code>try...except</code></strong> block එකක් භාවිතා කරමු. මෙය දෝෂ කළමනාකරණය (Error Handling) ලෙස හැඳින්වේ.</p>
+            <ul>
+                <li><strong><code>try</code>:</strong> අපි අපගේ ගණනය කිරීමේ කේතය (<code>eval()</code>) මෙම කොටස තුළ තබමු. Python මෙම කේතය ක්‍රියාත්මක කිරීමට "උත්සාහ" කරනු ඇත.</li>
+                <li><strong><code>except</code>:</strong> <code>try</code> කොටස තුළ යම් දෝෂයක් (error) ඇති වුවහොත්, මෘදුකාංගය නතර නොවී, <code>except</code> කොටස තුළ ඇති කේතය ක්‍රියාත්මක වේ. මෙහිදී අපට <code>Entry</code> විජට් එකේ "Error" වැනි පණිවිඩයක් පෙන්විය හැක.</li>
+            </ul>
+            <p>මෙම පියවර සියල්ල අවසානයේ, ඔබට පහත රූපයේ පරිදි ක්‍රියාත්මක වන Calculator මෘදුකාංගයක් ලැබෙනු ඇත.</p>
+            
+
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item"><a class="page-link" href="module3.html">පෙර පිටුව</a></li>
+                    <li class="page-item"><a class="page-link" href="module5.html">ඊළඟ පිටුව</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

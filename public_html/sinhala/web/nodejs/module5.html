@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Building RESTful APIs with Express</title>
+    <meta name="description" content="Learn to build RESTful APIs with Express.js in Sinhala. This guide covers CRUD operations, route parameters, query strings, and JSON responses.">
+    <meta name="keywords" content="restful api, express.js, node.js, crud, route parameters, query strings, json, sinhala">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            color: #c7254e;
+        }
+        .concept-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .table th {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 5: Building RESTful APIs with Express</h2>
+        <hr>
+
+        <h3>1. RESTful APIs යනු මොනවාද? 🌐</h3>
+        <p><strong>API (Application Programming Interface)</strong> යනු මෘදුකාංග දෙකකට එකිනෙකා සමඟ කතා කිරීමට ඉඩ සලසන අතරමැදියෙකි. Web API එකක් මගින් frontend application එකකට (web browser, mobile app) backend server එක සමඟ සන්නිවේදනය කර දත්ත හුවමාරු කර ගැනීමට ඉඩ සලසයි.</p>
+        <p><strong>REST (REpresentational State Transfer)</strong> යනු APIs නිර්මාණය කිරීම සඳහා භාවිතා කරන ගෘහ නිර්මාණ ශිල්පීය මූලධර්ම (architectural principles) සමූහයකි. REST මූලධර්ම අනුගමනය කරන API එකක් **RESTful API** ලෙස හැඳින්වේ. මෙමගින් APIs වඩාත් ක්‍රමවත්, තේරුම් ගැනීමට පහසු සහ නඩත්තු කිරීමට පහසු වේ.</p>
+        
+        <div class="concept-box">
+            <h4>REST හි මූලික මූලධර්ම:</h4>
+            <ul>
+                <li><strong>Client-Server Architecture:</strong> Client (frontend) සහ Server (backend) එකිනෙකින් ස්වාධීන විය යුතුය.</li>
+                <li><strong>Statelessness:</strong> Server එක client ගේ කිසිදු තොරතුරක් (state) මතක තබා නොගත යුතුය. Client ගෙන් එවන සෑම request එකකම, එය තේරුම් ගැනීමට අවශ්‍ය සියලුම තොරතුරු අඩංගු විය යුතුය.</li>
+                <li><strong>Uniform Interface:</strong> සම්පත් (resources) හඳුනාගැනීම සඳහා URLs භාවිතා කිරීම සහ දත්ත හැසිරවීම සඳහා HTTP Methods (GET, POST, PUT, DELETE) භාවිතා කිරීම.</li>
+            </ul>
+        </div>
+
+        <h3>2. CRUD Operations (ක්‍රියාදාමයන්)</h3>
+        <p>ඕනෑම application එකක දත්ත කළමනාකරණය කිරීමේදී මූලික ක්‍රියාදාමයන් හතරක් ඇත. මේවා <strong>CRUD</strong> ලෙස හඳුන්වයි.</p>
+        <table class="table table-bordered text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Operation</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>HTTP Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>C</strong>reate</td>
+                    <td>නිර්මාණය කිරීම</td>
+                    <td>අලුතින් දත්ත ඇතුළත් කිරීම.</td>
+                    <td><code>POST</code></td>
+                </tr>
+                <tr>
+                    <td><strong>R</strong>ead</td>
+                    <td>කියවීම</td>
+                    <td>දැනට ඇති දත්ත ලබා ගැනීම.</td>
+                    <td><code>GET</code></td>
+                </tr>
+                <tr>
+                    <td><strong>U</strong>pdate</td>
+                    <td>යාවත්කාලීන කිරීම</td>
+                    <td>දැනට ඇති දත්ත වෙනස් කිරීම.</td>
+                    <td><code>PUT</code> / <code>PATCH</code></td>
+                </tr>
+                <tr>
+                    <td><strong>D</strong>elete</td>
+                    <td>මකා දැමීම</td>
+                    <td>දැනට ඇති දත්ත ඉවත් කිරීම.</td>
+                    <td><code>DELETE</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>RESTful API එකකදී, අපි මෙම CRUD ක්‍රියාදාමයන් HTTP methods සමඟ සම්බන්ධ කර, සම්පත් (resources) මත ක්‍රියාත්මක කරමු. උදාහරණයක් ලෙස, "users" නමැති resource එකක් සඳහා CRUD මෙසේ විය හැක:</p>
+        <ul>
+            <li><code>GET /users</code> - සියලුම users ලා ලබා ගැනීම.</li>
+            <li><code>POST /users</code> - අලුත් user කෙනෙක් ඇතුළත් කිරීම.</li>
+            <li><code>PUT /users/:id</code> - නිශ්චිත user කෙනෙක්ගේ දත්ත update කිරීම.</li>
+            <li><code>DELETE /users/:id</code> - නිශ්චිත user කෙනෙක් මකා දැමීම.</li>
+        </ul>
+
+        <hr>
+
+        <h3>3. JSON Responses යැවීම සහ Route Parameters භාවිතය</h3>
+        <p>APIs වලදී දත්ත හුවමාරු කරගන්නා සම්මත ආකෘතිය (standard format) වන්නේ **JSON (JavaScript Object Notation)** ය. Express හි `res.json()` function එක මගින් JavaScript object එකක් JSON format එකට çevirip client එකට යැවීම ඉතා පහසු කරයි.</p>
+        <p><strong>Route Parameters</strong> යනු URL එකේ ඇති dynamic කොටස් වේ. උදාහරණයක් ලෙස `/users/1` හි `1` යනු parameter එකකි. Express හිදී, අපි path එකේ `:parameterName` ලෙස මෙය අර්ථ දක්වමු.</p>
+
+        <h4>Project Setup</h4>
+        <p>අපි දැන් මෙම සංකල්ප සියල්ල එකට එකතු කර සරල "Notes API" එකක් ගොඩනගමු. මේ සඳහා database එකක් වෙනුවට, server එක run වන විට මතකයේ (in-memory) රැඳෙන array එකක් භාවිතා කරමු.</p>
+        
+        <p><strong>`index.js` file එක:</strong></p>
+        <pre><code>
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON bodies
+// POST සහ PUT requests වලදී එවන JSON data (req.body) කියවීමට මෙය අත්‍යවශ්‍ය වේ.
+app.use(express.json());
+
+// In-memory "database"
+let notes = [
+    { id: 1, title: 'First Note', content: 'This is the first note.' },
+    { id: 2, title: 'Second Note', content: 'This is the second note.' }
+];
+
+// --- READ (GET) ---
+// 1. Get all notes
+app.get('/notes', (req, res) => {
+    res.json(notes);
+});
+
+// 2. Get a single note by ID
+// :id යනු route parameter එකයි
+app.get('/notes/:id', (req, res) => {
+    // req.params object එකෙන් parameter එක ලබා ගැනීම
+    const noteId = parseInt(req.params.id);
+    const note = notes.find(n => n.id === noteId);
+
+    if (note) {
+        res.json(note);
+    } else {
+        res.status(404).json({ message: 'Note not found' });
+    }
+});
+
+// --- CREATE (POST) ---
+// 3. Create a new note
+app.post('/notes', (req, res) => {
+    const newNote = {
+        id: notes.length > 0 ? notes[notes.length - 1].id + 1 : 1,
+        title: req.body.title,
+        content: req.body.content
+    };
+
+    notes.push(newNote);
+    res.status(201).json(newNote); // 201 = Created
+});
+
+// --- UPDATE (PUT) ---
+// 4. Update an existing note
+app.put('/notes/:id', (req, res) => {
+    const noteId = parseInt(req.params.id);
+    const noteIndex = notes.findIndex(n => n.id === noteId);
+
+    if (noteIndex !== -1) {
+        notes[noteIndex].title = req.body.title || notes[noteIndex].title;
+        notes[noteIndex].content = req.body.content || notes[noteIndex].content;
+        res.json(notes[noteIndex]);
+    } else {
+        res.status(404).json({ message: 'Note not found' });
+    }
+});
+
+// --- DELETE ---
+// 5. Delete a note
+app.delete('/notes/:id', (req, res) => {
+    const noteId = parseInt(req.params.id);
+    const noteIndex = notes.findIndex(n => n.id === noteId);
+
+    if (noteIndex !== -1) {
+        const deletedNote = notes.splice(noteIndex, 1);
+        res.json({ message: 'Note deleted successfully', deletedNote: deletedNote[0] });
+    } else {
+        res.status(404).json({ message: 'Note not found' });
+    }
+});
+
+
+app.listen(port, () => {
+    console.log(`Notes API server running at http://localhost:${port}`);
+});
+        </code></pre>
+
+        <p>මෙම API එක test කිරීමට ඔබට **Postman** හෝ VS Code හි **Thunder Client** extension එක වැනි මෙවලමක් භාවිතා කළ හැක.</p>
+
+        <hr>
+
+        <h3>4. Query Strings සමඟ වැඩ කිරීම</h3>
+        <p><strong>Query Strings</strong> යනු URL එකේ `?` ලකුණට පසුව එන key-value යුගල වේ. මේවා දත්ත filter කිරීමට, sort කිරීමට හෝ paginate කිරීමට වැනි optional parameters සඳහා භාවිතා වේ. උදා: `/search?q=nodejs&page=2`.</p>
+        <p>Express හිදී, query strings `req.query` object එක හරහා ලබාගත හැක.</p>
+
+        <h4>Query String උදාහරණයක්:</h4>
+        <p>අපි අපේ Notes API එකේ සියලු notes ලබාගන්නා (`GET /notes`) route එකට, title එක අනුව filter කිරීමේ හැකියාව එකතු කරමු.</p>
+        <pre><code>
+// Get all notes (with optional query string for filtering)
+app.get('/notes', (req, res) => {
+    const { title } = req.query; // URL එකේ ?title=... ලෙස එවන අගය ලබා ගැනීම
+
+    if (title) {
+        const filteredNotes = notes.filter(note => 
+            note.title.toLowerCase().includes(title.toLowerCase())
+        );
+        res.json(filteredNotes);
+    } else {
+        res.json(notes);
+    }
+});
+        </code></pre>
+        <p>දැන් ඔබට `http://localhost:3000/notes?title=first` වැනි URL එකකට request කිරීමෙන්, title එකේ "first" යන වචනය අඩංගු notes පමණක් ලබාගත හැක.</p>
+
+        <hr>
+
+        <a href="module4.html" class="btn btn-primary mt-4">Go Back to Module 4</a>
+        <a href="module6.html" class="btn btn-success mt-4">Go to Module 6</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

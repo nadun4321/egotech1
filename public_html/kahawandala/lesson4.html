@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04: බෝග වර්ගීකරණය</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+background-color: #f8f9fa;
+}
+.hero {
+background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/2252584/pexels-photo-2252584.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+background-size: cover;
+color: white;
+padding: 4rem 2rem;
+margin-bottom: 2rem;
+border-radius: 0.5rem;
+}
+.section-title {
+border-bottom: 3px solid #28a745;
+padding-bottom: 10px;
+margin-top: 2.5rem;
+margin-bottom: 1.5rem;
+color: #28a745;
+font-weight: bold;
+}
+.card-header {
+background-color: #e9ecef;
+font-weight: 500;
+}
+.table-responsive {
+margin-top: 1.5rem;
+}
+em {
+font-style: italic;
+}
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">04: බෝග වර්ගීකරණය (Crop Classification)</h1>
+            <p class="lead">විවිධ නිර්ණායක ඔස්සේ බෝග කාණ්ඩගත කිරීමේ අවශ්‍යතාව සහ ක්‍රමවේද පිළිබඳ හැඳින්වීමක්.</p>
+        </div>
+    
+        <p>ශාක විශාල සංඛ්‍යාවක් අධ්‍යයනය කිරීමේ හෝ වගා පාලනය කිරීමේ පහසුව සඳහා, සමාන ලක්ෂණ අනුව ඒවා කාණ්ඩ කිරීම **බෝග වර්ගීකරණය** ලෙස හැඳින්වේ. මෙය ප්‍රධාන වශයෙන් ආකාර දෙකකට සිදු කෙරේ:</p>
+        <ul>
+            <li>කෘෂිකාර්මික බෝග වර්ගීකරණය </li>
+            <li>විද්‍යාත්මක බෝග වර්ගීකරණය </li>
+        </ul>
+    
+        <h2 class="section-title">1.1 කෘෂිකාර්මික බෝග වර්ගීකරණය</h2>
+        <p>බෝග වගාවේදී පාලන හා නඩත්තු කටයුතු සඳහා උචිත වන පරිදි තෝරාගත් නිර්ණායක මත බෝග වර්ග කිරීම කෘෂිකාර්මික බෝග වර්ගීකරණයයි.</p>
+        
+        <div class="card">
+            <div class="card-header">
+                කෘෂිකාර්මික වර්ගීකරණයේ නිර්ණායක
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>ප්‍රයෝජන අනුව </li>
+                    <li>වැඩෙන පරිසරය අනුව </li>
+                    <li>බෝගවල වර්ධන විලාසය අනුව </li>
+                    <li>බෝගවල වයස අනුව </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <h4 class="text-center mt-4">ප්‍රයෝජන අනුව බෝග වර්ගීකරණය</h4>
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ප්‍රයෝජනය</th>
+                        <th>බෝග කාණ්ඩය</th>
+                        <th>උදාහරණ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="7"><strong>ආහාර සඳහා</strong></td>
+                        <td>ධාන්‍ය බෝග</td>
+                        <td>වී, කුරහන්, මෙනේරි, ඉදල් ඉරිඟු</td>
+                    </tr>
+                    <tr>
+                        <td>අල බෝග</td>
+                        <td>බතල, මඤ්ඤොක්කා, වැල්අල</td>
+                    </tr>
+                    <tr>
+                        <td>පලතුරු බෝග</td>
+                        <td>අඹ, රඹුටන්, අන්නාසි</td>
+                    </tr>
+                    <tr>
+                        <td>එළවළු බෝග</td>
+                        <td>බටු, ගෝවා, කරවිල</td>
+                    </tr>
+                    <tr>
+                        <td>මාෂ බෝග</td>
+                        <td>මුං, කව්පි, උඳු</td>
+                    </tr>
+                    <tr>
+                        <td>කුළු බඩු බෝග</td>
+                        <td>කහ, මිරිස්, ගම්මිරිස්</td>
+                    </tr>
+                    <tr>
+                        <td>කොළ එළවළු</td>
+                        <td>කංකුන්, ගොටුකොළ, සාරණ</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>කාර්මික කටයුතු සඳහා</strong></td>
+                        <td>කෙඳි බෝග</td>
+                        <td>හණ, කපු, ජූට්</td>
+                    </tr>
+                    <tr>
+                        <td>තෙල් බෝග</td>
+                        <td>තල, එඬරු, සූරියකාන්ත</td>
+                    </tr>
+                    <tr>
+                        <td>සීනි නිස්සාරක බෝග</td>
+                        <td>උක්, බීට්, තල්</td>
+                    </tr>
+                    <tr>
+                        <td>වැවිලි බෝග</td>
+                        <td>පොල්, රබර්, තේ</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>අපනයනය සඳහා</strong></td>
+                        <td>අපනයන ආර්ථික බෝග</td>
+                        <td>ගම්මිරිස්, කුරුඳු, පුවක්</td>
+                    </tr>
+                    <tr>
+                        <td>කැපුම් මල්</td>
+                        <td>ඇන්තූරියම්, ඕකිඩ්, ජර්බෙරා</td>
+                    </tr>
+                    <tr>
+                        <td>විසිතුරු පත්‍රික ශාක</td>
+                        <td>මීවන, පත්‍රික ඇන්තූරියම්, ක්‍රෝටන්</td>
+                    </tr>
+                    <tr>
+                        <td>වෙනත් බෝග</td>
+                        <td>කෙසෙල්, අන්නාසි, කිරිඅල</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ඖෂධ සඳහා</strong></td>
+                        <td>ඖෂධ බෝග</td>
+                        <td>හාතාවාරිය, නෙල්ලි, ඉඟුරු</td>
+                    </tr>
+                    <tr>
+                        <td><strong>දැව සඳහා</strong></td>
+                        <td>දැව බෝග</td>
+                        <td>තේක්ක, නැදුන්, මැහෝගනී</td>
+                    </tr>
+                    <tr>
+                        <td><strong>කොළ පොහොර සඳහා</strong></td>
+                        <td>කොළ පොහොර ශාක</td>
+                        <td>වල් සූරියකාන්ත, ග්ලිරිසීඩියා, අඬනහිරියා</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ඉඩම්වල සෝදා පාළුව වැළැක්වීම සඳහා</strong></td>
+                        <td>ආවරණ බෝග</td>
+                        <td>පියුරෙරියා, ඩෙස්මෝඩියම්</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="small text-muted text-center"></p>
+        </div>
+    
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="table-responsive">
+                    <h4 class="text-center mt-4">වැඩෙන පරිසරය අනුව</h4>
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr><td><strong>ගොඩබිම වැඩෙන බෝග</strong></td><td>අඹ, පොල්, බෝංචි</td></tr>
+                            <tr><td><strong>ජලාශ්‍රිතව වැඩෙන බෝග</strong></td><td>වී, කොහිල, කංකුන්</td></tr>
+                            <tr><td><strong>උඩරට වැවෙන බෝග</strong></td><td>පෙයාර්ස්, ස්ට්‍රෝබෙරි</td></tr>
+                            <tr><td><strong>පහතරට වැවෙන බෝග</strong></td><td>බුලත්, රඹුටන්, පොල්</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-muted text-center"></p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                 <div class="table-responsive">
+                    <h4 class="text-center mt-4">වර්ධන විලාසය සහ වයස අනුව</h4>
+                     <table class="table table-bordered">
+                        <tbody>
+                            <tr><td><strong>පැළෑටි (Herbs)</strong></td><td>බණ්ඩක්කා, අන්නාසි</td></tr>
+                            <tr><td><strong>පඳුරු (Shrubs)</strong></td><td>කෝපි, දෙළුම්, කුරුඳු</td></tr>
+                            <tr><td><strong>වෘක්ෂ (Trees)</strong></td><td>පොල්, රඹුටන්, තේක්ක</td></tr>
+                            <tr><td><strong>වාර්ෂික බෝග</strong></td><td>මෑ, මිරිස්, බණ්ඩක්කා</td></tr>
+                            <tr><td><strong>බහු වාර්ෂික බෝග</strong></td><td>පොල්, රබර්, අඹ</td></tr>
+                        </tbody>
+                    </table>
+                     <p class="small text-muted text-center"></p>
+                </div>
+            </div>
+        </div>
+    
+        <h2 class="section-title">1.2 විද්‍යාත්මක බෝග වර්ගීකරණය</h2>
+        <p>විද්‍යාත්මක වර්ගීකරණයේදී ශාකවල උද්භිද විද්‍යාත්මක ලක්ෂණ (පුෂ්ප, කඳ, පත්‍ර, මුල් ආදිය) පදනම් කර ගනී. දැනට පිළිගත් මෙම වර්ගීකරණය ස්වීඩන් ජාතික විද්‍යාඥයෙකු වූ **කැරොලස් ලිනේයස් (Carolus Linnaeus)** විසින් ඉදිරිපත් කරන ලදී. කෘෂිකර්මයේදී බෝග **කුලය**, **ගණය** සහ **විශේෂය** අනුව බෙදා දැක්වීම ඉතා වැදගත් වේ.</p>
+    
+        <h4>ද්වීපද නාමකරණය (Binomial Nomenclature)</h4>
+        <p>විද්‍යාත්මකව බෝගයක් හැඳින්වීමට පද දෙකක් භාවිත කෙරේ: පළමු පදය **ගණ නාමය** වන අතර දෙවන පදය **සුළු නාමයයි**. උදාහරණයක් ලෙස වී බෝගයේ විද්‍යාත්මක නාමය <em>Oryza sativa</em> L. වේ. මෙහි <em>Oryza</em> යනු ගණය වන අතර <em>sativa</em> යනු සුළු නාමයයි. විද්‍යාත්මක නාම ඇල අකුරින් (italics) ලිවීම හෝ යටින් ඉරි ඇඳීම සම්මත ක්‍රමයයි.</p>
+        
+        <div class="table-responsive">
+            <h4 class="text-center mt-4">කුල අනුව බෝග වර්ගීකරණය</h4>
+            <table class="table table-striped table-bordered">
+                <thead class="table-secondary">
+                    <tr><th>ශාක කුලය</th><th>අයත් වන බෝග</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>පොඒසියේ (Poaceae) - තෘණ කුලය</strong></td><td>වී, බඩ ඉරිඟු, කුරහන්, මෙනේරි, ඉදල් ඉරිඟු</td></tr>
+                    <tr><td><strong>ෆැබේසියේ (Fabaceae) - රනිල කුලය</strong></td><td>මෑ, උඳු, මුං, කඩල, බෝංචි</td></tr>
+                    <tr><td><strong>කුකර්බිටේසියේ (Cucurbitaceae)</strong></td><td>කරවිල, වැටකොලු, පතෝල, ලබු</td></tr>
+                    <tr><td><strong>සොලනේසියේ (Solanaceae)</strong></td><td>මිරිස්, බටු, තක්කාලි, අර්තාපල්</td></tr>
+                    <tr><td><strong>මැල්වේසියේ (Malvaceae)</strong></td><td>බණ්ඩක්කා, කපු</td></tr>
+                    <tr><td><strong>කොන්වොල්වුලේසියේ (Convolvulaceae)</strong></td><td>කංකුන්, බතල</td></tr>
+                    <tr><td><strong>ඇරිකේසියේ (Arecaceae)</strong></td><td>පුවක්, පොල්, කිතුල්</td></tr>
+                    <tr><td><strong>බ්‍රැසිකේසියේ (Brassicaceae)</strong></td><td>ගෝවා, අබ, සලාද</td></tr>
+                    <tr><td><strong>රුටේසියේ (Rutaceae)</strong></td><td>දෙහි, දොඩම්, බෙලි</td></tr>
+                    <tr><td><strong>සින්ජිබරේසියේ (Zingiberaceae)</strong></td><td>ඉඟුරු, කහ</td></tr>
+                </tbody>
+            </table>
+            <p class="small text-muted text-center"></p>
+        </div>
+    
+        <h2 class="section-title">1.3 බෝග වගාවේ දී වර්ගීකරණයේ ප්‍රයෝජන</h2>
+        <p>බෝග වර්ගීකරණය පිළිබඳ දැනුම කෘෂිකාර්මික කටයුතු කාර්යක්ෂමව කිරීමට பெரிதும் உதவுகிறது.</p>
+        <ul>
+            <li><strong>බිම් සැකසීමේ දී:</strong> අල බෝග සඳහා ගැඹුරට ද, ධාන්‍ය බෝග සඳහා නොගැඹුරට ද බිම් සැකසීම අවශ්‍ය වේ.</li>
+            <li><strong>පොහොර යෙදීමේ දී:</strong> එකම කුලයේ බෝග සඳහා එකම පොහොර මිශ්‍රණයක් යෙදීම පහසුය. උදාහරණයක් ලෙස, කරවිල කුලයේ (කුකර්බිටේසියේ) බෝග සඳහා එකම පොහොර මිශ්‍රණයක් යෙදිය හැක.</li>
+            <li><strong>බද්ධ කිරීමේ දී:</strong> බද්ධ කිරීම සාර්ථක වන්නේ එකම කුලයේ ශාක අතර පමණි. එකම විශේෂයේ ප්‍රභේද දෙකක් අතර බද්ධය වඩාත් සාර්ථක වේ.</li>
+            <li><strong>වල් නාශක භාවිතයේ දී:</strong> තෝරා නසන වල් නාශක භාවිතයේදී බෝගයේ කුලය වැදගත් වේ. උදාහරණයක් ලෙස, තෘණ කුලයේ (පොඒසියේ) වී වගාවකදී පළල් පත්‍ර සහිත වල් පැළ පමණක් විනාශ කරන වල් නාශක යෙදිය හැක.</li>
+            <li><strong>පළිබෝධ පාලනයේ දී:</strong> එකම කුලයේ බෝග එක දිගට වගා කිරීමෙන් පළිබෝධ හානි වැඩිවේ. එබැවින් විවිධ කුලවල බෝග මාරුවෙන් මාරුවට වගා කිරීම (බෝග මාරුව) මගින් පළිබෝධ පාලනය කළ හැක.</li>
+        </ul>
+    
+        <hr>
+    
+        <div class="card my-5">
+            <div class="card-header bg-info text-white">අභ්‍යාස</div>
+            <div class="card-body">
+                <p><strong>1.</strong> වෙළෙඳපොළක ඇති පහත සඳහන් ද්‍රව්‍ය විවිධ නිර්ණායක යටතේ වර්ගීකරණය කරන්න: බෝංචි, පැපොල්, කතුරුමුරුංගා මල්, බණ්ඩක්කා, කැරට්, ඉඟුරු, සහල්, කංකුන්, සුදුලූනු, මඤ්ඤොක්කා අල, අර්තාපල්, ඉන්නල, අමු මිරිස්, පතෝල, වට්ටක්කා, බඩ ඉරිඟු කරල්.</p>
+                <hr>
+                <p><strong>2.</strong> රසායනික පොහොර භාවිතයේ දී සහ රසායනික වල් පැළ පාලනයේ දී බෝග වර්ගීකරණය භාවිත වන අවස්ථා සඳහා නිදසුන් දෙන්න.</p>
+                 <hr>
+                <p><strong>3.</strong> සමහර බෝග කුල අතීතයේ හැඳින්වූ නාම වෙනුවට වර්තමානයේ වෙනස් නාම භාවිත කෙරේ. ඒ සඳහා නිදසුන් පිළිබඳව ඔබේ ගුරුතුමා සමඟ සාකච්ඡා කරන්න.</p>
+            </div>
+        </div>
+        
+        <hr>
+    
+        <h2 class="section-title">පාරිභාෂික ශබ්දමාලාව</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr><th>සිංහල පදය</th><th>English Term</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ශාක වර්ගීකරණය</td><td>Plant classification</td></tr>
+                    <tr><td>විද්‍යාත්මක වර්ගීකරණය</td><td>Scientific classification</td></tr>
+                    <tr><td>වාර්ෂික ශාක</td><td>Annual plants</td></tr>
+                    <tr><td>බහුවාර්ෂික ශාක</td><td>Perennial plants</td></tr>
+                    <tr><td>විසිතුරු ශාක</td><td>Ornamental plants</td></tr>
+                    <tr><td>පැළෑටි</td><td>Herbs</td></tr>
+                    <tr><td>පඳුරු</td><td>Shrubs</td></tr>
+                </tbody>
+            </table>
+             <p class="small text-muted text-center"></p>
+        </div>
+    
+    </div>
+    
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 - කෘෂිකර්ම අධ්‍යයන සටහන</p>
+    </footer>
+    
+    <script src="[https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js](https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js)"></script>
+</body>
+</html>

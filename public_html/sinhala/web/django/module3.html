@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 3: පරිශීලක සත්‍යාපනය | Django පාඨමාලාව</title>
+    <meta name="description" content="Django හි ඇති සූදානම් පරිශීලක පද්ධතිය (auth app) භාවිතයෙන් ලියාපදිංචිය, පිවිසීම (Login) සහ පිටවීම (Logout) සකසන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Django authentication, Django user login, Django registration, Django auth app, Sinhala Django">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+        }
+        .explanation-box {
+            background-color: #e9ecef;
+            border-left: 5px solid #fd7e14; /* Orange accent color */
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="module2.html">ඒකකය 2</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 3</li>
+            </ol>
+        </nav>
+
+        <article class="bg-white p-4 p-md-5 rounded border">
+            <header>
+                <h1 class="display-5 mb-4">3 වන ඒකකය: පරිශීලක සත්‍යාපනය (User Authentication)</h1>
+                <p class="lead">ඕනෑම වෙබ් යෙදුමක අත්‍යවශ්‍යම කොටසක් තමයි පරිශීලක ගිණුම් පද්ධතිය. Django වල තියෙන ලොකුම වාසියක් තමයි, මේ සම්පූර්ණ පද්ධතියම (ලියාපදිංචිය, login, logout, password reset) අපිට හදලම දීලා තියෙන එක. අපි බලමු ඒක පාවිච්චි කරන්නේ කොහොමද කියලා.</p>
+            </header>
+            
+            <hr class="my-4">
+            
+            <section id="auth-app">
+                <h2 class="h3">Django ගේ තෑග්ග: `auth` App එක</h2>
+                <div class="explanation-box">
+                    හිතන්න, ඔයා ගෙයක් හැදුවා, ඒකට ආරක්ෂිත දොරවල්, අගුල් දාන්න ඕන. ඒව ඔයාම හදනවට වඩා, හොඳ కంపెనీයකින් හදපු, පරීක්ෂා කරපු ආරක්ෂිත අගුල් පද්ධතියක් ගන්න එක නුවණක්කාරයි නේද? Django හි `django.contrib.auth` කියන්නේ අන්න ඒ වගේ කලින් හදපු, ඉතාමත් ආරක්ෂිත පරිශීලක කළමනාකරණ පද්ධතියක්.
+                </div>
+            </section>
+
+            <section id="migrate" class="mt-4">
+                <h2 class="h3">පියවර 1: පරිශීලක දත්ත සඳහා Database Tables සෑදීම</h2>
+                <p>මේ `auth` app එකට අදාළව පරිශීලකයන්ගේ නම්, මුරපද (passwords), email වැනි දත්ත ගබඩා කරන්න database එකේ වගු (tables) හදන්න ඕන. අපි `settings.py` වල `INSTALLED_APPS` බලද්දී `django.contrib.auth` කියන app එක කලින්ම ඇතුළත් වෙලා තිබුණා. ඒ නිසා අපිට තියෙන්නේ මේ command එක run කරන එක විතරයි.</p>
+                <pre class="code-block"><code># auth app එකට සහ අනෙකුත් default apps වලට අදාළ database tables සාදයි
+python manage.py migrate</code></pre>
+                <p>මේ command එකෙන් පස්සේ, ඔයාගේ SQLite database file එක ඇතුළේ users, groups, permissions වගේ දේවල් වලට අදාළ tables හැදෙනවා.</p>
+            </section>
+
+            <section id="createsuperuser" class="mt-4">
+                <h2 class="h3">පියවර 2: Superuser කෙනෙක් (පරිපාලක) සෑදීම</h2>
+                <p>වෙබ් අඩවියේ සියලුම දේ පාලනය කරන්න පුළුවන් admin කෙනෙක් අපිට ඕන. Django වල ඒකට කියන්නේ Superuser කියලා. Terminal එකේ මේ command එක run කරලා ඔයාගේ admin account එක හදාගන්න.</p>
+                <pre class="code-block"><code>python manage.py createsuperuser</code></pre>
+                <p>ඉන්පසු එය ඔබෙන් username, email සහ password එකක් ඉල්ලයි. ඒවා ලබා දුන් පසු ඔබගේ superuser ගිණුම සෑදේ.</p>
+                 <div class="alert alert-info mt-3">
+                    <strong>පරීක්ෂා කර බලමු:</strong> 
+                    <ol>
+                        <li>`python manage.py runserver` මගින් server එක run කරන්න.</li>
+                        <li>Browser එකේ <a href="http://127.0.0.1:8000/admin" target="_blank">http://127.0.0.1:8000/admin</a> වෙත යන්න.</li>
+                        <li>ඔබ දැන් සෑදූ superuser ගේ username සහ password දී login වෙන්න. Django Admin Panel එක ඔබට දැකගත හැකිවේවි!</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section id="protect-views" class="mt-4">
+                <h2 class="h3">පියවර 3: පිටු ආරක්ෂා කිරීම (`@login_required`)</h2>
+                <p>අපේ වෙබ් අඩවියේ සමහර පිටු (උදා: dashboard, profile page) බලන්න පුළුවන් වෙන්න ඕන login වුණු අයට විතරයි. ඒ වගේ පිටුවක් (view) ආරක්ෂා කරන්න Django අපිට හරිම ලේසි ක්‍රමයක් දීලා තියෙනවා. ඒ තමයි `@login_required` decorator එක.</p>
+                <p>අපි පස්සේ හදන views වලදී, view function එකට උඩින් `@login_required` කියලා එකතු කළාම ඒ কাজේ ඉබේම වෙනවා.</p>
+                <pre class="code-block"><code># notes/views.py (අනාගතයේදී අප හදන ආකාරය)
+
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def user_dashboard(request):
+    # මෙම පිටුවට පිවිසිය හැක්කේ ලොග් වූ පරිශීලකයින්ට පමණි
+    return render(request, 'dashboard.html')</code></pre>
+                <p>කවුරුහරි login නොවී මේ පිටුවට එන්න හැදුවොත්, Django ඉබේම ඔහුව login පිටුවට යොමු කරනවා.</p>
+            </section>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-outline-secondary">&laquo; පෙර ඒකකය: Project ව්‍යුහය</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ ඒකකය: Database Models &raquo;</a>
+            </div>
+            
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5 bg-white border-top">
+        <div class="container text-center text-muted">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

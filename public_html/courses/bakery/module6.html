@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Inventory & Recipe Management | Bakery Management System Course</title>
+    <meta name="description" content="Module 6 of the Bakery Management System course. Learn to implement an inventory system for raw ingredients and a recipe manager to track costs and automate stock deduction.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, inventory management php, recipe management, stock control">
+    <meta name="author" content="Ego Tech World">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .file-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 6: Inventory & Recipe Management</h1>
+            <p class="lead">Let's go deeper. Track raw materials and automate stock control by defining recipes for your products.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>From Products to Ingredients</h2>
+                        <p>A robust management system doesn't just track finished products; it tracks the raw materials used to create them. This is crucial for managing costs, planning purchases, and preventing shortages.</p>
+                        <p>In this module, we will build an inventory system for our raw ingredients (like flour, sugar, and eggs). Then, we'll create a recipe manager to link these ingredients to our final products. The most powerful part will be automating the inventory deduction: when a cake is sold, the system will automatically reduce the stock of the ingredients used to make it.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: Expanding the Database Schema</h3>
+                        <p>We need two new tables to support this functionality:</p>
+                        <ul>
+                            <li><strong>`ingredients`</strong>: This table will store our raw materials, their unit of measurement (e.g., kg, liters, units), and the current stock level.</li>
+                            <li><strong>`recipe_items`</strong>: This is a "linking" table that connects our `products` and `ingredients` tables. It will define how much of each ingredient is required for one unit of a product.</li>
+                        </ul>
+                        <p>Open phpMyAdmin, select your `bakery_db` database, and run the following SQL script.</p>
+                        <div class="code-block">
+                            <pre>
+--
+-- Table structure for table `ingredients`
+--
+CREATE TABLE `ingredients` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL,
+  `unit` VARCHAR(20) NOT NULL,
+  `stock` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `recipe_items`
+--
+CREATE TABLE `recipe_items` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `product_id` INT(11) NOT NULL,
+  `ingredient_id` INT(11) NOT NULL,
+  `quantity` DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: CRUD for Ingredients</h3>
+                        <p>Just like we did for categories and products, we need an admin page to manage our ingredients. Create a file named `manage_inventory.php` in the `admin/` folder. This page will allow you to add, view, update, and delete ingredients from your inventory.</p>
+                        <div class="code-block">
+                            <span class="file-name">admin/manage_inventory.php</span>
+                            <pre>
+&lt;?php
+session_start();
+require_once '../includes/db.php';
+
+// ... (Add your user authentication check here) ...
+
+// Handle form submissions for adding/updating ingredients
+// ... (Your CRUD logic for the 'ingredients' table goes here) ...
+
+// Fetch all ingredients
+$ingredients = $conn->query("SELECT * FROM ingredients ORDER BY name ASC");
+?&gt;
+&lt;h2&gt;Manage Inventory&lt;/h2&gt;
+
+&lt;!-- Form to add/edit ingredients --&gt;
+&lt;form action="manage_inventory.php" method="post"&gt;
+    &lt;input type="text" name="name" placeholder="Ingredient Name" required&gt;
+    &lt;input type="text" name="unit" placeholder="Unit (e.g., kg, l, pcs)" required&gt;
+    &lt;input type="number" step="0.01" name="stock" placeholder="Current Stock" required&gt;
+    &lt;button type="submit"&gt;Add Ingredient&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Table to display ingredients --&gt;
+&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;th&gt;Unit&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;
+    &lt;?php while ($row = $ingredients->fetch_assoc()): ?&gt;
+    &lt;tr&gt;
+        &lt;td&gt;&lt;?php echo htmlspecialchars($row['name']); ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?php echo $row['stock']; ?&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;?php echo htmlspecialchars($row['unit']); ?&gt;&lt;/td&gt;
+        &lt;td&gt;Edit / Delete&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;?php endwhile; ?&gt;
+&lt;/table&gt;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 3: Automating Stock Deduction in `process_order.php`</h3>
+                        <p>This is the integration step. We need to modify our existing `process_order.php` script. After an order is successfully placed, we will loop through each item sold, check its recipe, and deduct the corresponding ingredients from our inventory.</p>
+                        <p>This logic should be placed inside the database transaction to ensure that an order is not processed unless the ingredient stock can also be successfully updated.</p>
+                        <div class="code-block">
+                            <span class="file-name">admin/process_order.php (Modified)</span>
+                            <pre>
+&lt;?php
+// ... (database connection and existing order processing code) ...
+
+// Start a transaction
+$conn->begin_transaction();
+
+try {
+    // ... (1. Insert into the orders table) ...
+    // ... (2. Insert into order_items and update product stock) ...
+
+    // 3. NEW: Update ingredient stock based on recipes
+    $sql_get_recipe = "SELECT ingredient_id, quantity FROM recipe_items WHERE product_id = ?";
+    $sql_update_ingredient = "UPDATE ingredients SET stock = stock - ? WHERE id = ?";
+    
+    foreach ($cart as $product_id => $item) {
+        $product_quantity_sold = $item['quantity'];
+
+        if ($stmt_recipe = $conn->prepare($sql_get_recipe)) {
+            $stmt_recipe->bind_param("i", $product_id);
+            $stmt_recipe->execute();
+            $recipe = $stmt_recipe->get_result();
+
+            while ($ingredient = $recipe->fetch_assoc()) {
+                $ingredient_id = $ingredient['ingredient_id'];
+                // Quantity needed per product * number of products sold
+                $total_ingredient_needed = $ingredient['quantity'] * $product_quantity_sold;
+
+                $stmt_update_ing = $conn->prepare($sql_update_ingredient);
+                $stmt_update_ing->bind_param("di", $total_ingredient_needed, $ingredient_id);
+                $stmt_update_ing->execute();
+            }
+        }
+    }
+    
+    // If everything is successful, commit the transaction
+    $conn->commit();
+    echo "Success";
+
+} catch (Exception $e) {
+    // If any query fails, roll back the changes
+    $conn->rollback();
+    echo "Failed: " . $e->getMessage();
+}
+?&gt;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="module5.html" class="btn btn-outline-secondary">&laquo; Back to Module 5</a>
+                        <a href="module7.html" class="btn btn-primary">Go to Module 7 &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

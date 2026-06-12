@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Networking - Software Engineering Certificate Course | EgoTECH</title>
+  <meta name="description" content="Learn computer networking basics, including IP addressing, OSI model, and protocols. Part of the Software Engineering Certificate Course at EgoTECH." />
+  <meta name="keywords" content="Networking, OSI Model, TCP IP, IP Address, Subnetting, Network Topologies, EgoTECH course, Software Engineering" />
+  <meta name="author" content="EgoTECH" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa;">
+
+<!-- Header Section -->
+<div class="container mt-5 mb-4">
+  <div class="d-flex justify-content-between align-items-center p-4 bg-white shadow rounded">
+    <h3 class="fw-bold text-primary m-0">Software Engineering Certificate Course</h3>
+    <a href="../online test/online_cetificate.php" class="btn btn-primary btn-lg">Start Exam</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 border-end pe-4">
+      <h5 class="mb-3 text-primary">Course Topics</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link" href="architect.php">Architecture</a></li>
+        <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="#">Networking</a></li>
+        <li class="nav-item"><a class="nav-link" href="programming_intro.php">Programming</a></li>
+        <li class="nav-item"><a class="nav-link" href="uml.php">UML</a></li>
+        <li class="nav-item"><a class="nav-link" href="project_management.php">Project Management</a></li>
+        <li class="nav-item"><a class="nav-link" href="requirement_analysis.php">Requirement Analysis</a></li>
+        <li class="nav-item"><a class="nav-link" href="computer_security.php">Computer Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="web_development.php">Web</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 ps-4">
+      <h2 class="mt-4 border-start border-4 ps-3 border-primary">Networking Basics</h2>
+      <p>Networking in computing refers to the practice of connecting computers, devices, and systems to share data and resources, such as files, printers, and internet access. These connections can be made using wired or wireless methods, enabling devices to communicate with each other within a network.</p>
+
+      <h3 class="mt-4">Basic Concepts of Networking</h3>
+      <ul>
+        <li><strong>Nodes and Devices:</strong> Devices like computers, smartphones, and servers.</li>
+        <li><strong>Protocols:</strong> TCP/IP, HTTP, Bluetooth, Wi-Fi, Zigbee, Z-Wave.</li>
+        <li><strong>IP Address:</strong> Unique identifier (e.g., <code>172.16.254.1</code>).</li>
+        <li><strong>LAN, WAN, Internet:</strong> Local and global network classifications.</li>
+        <li><strong>Router and Switches:</strong> Routing and internal device communication.</li>
+        <li><strong>Bandwidth:</strong> Measured in Mbps or Gbps.</li>
+      </ul>
+
+      <h3 class="mt-4">Importance of Networking</h3>
+      <ul>
+        <li>Data sharing and communication</li>
+        <li>Resource sharing</li>
+        <li>Internet access</li>
+        <li>Cloud and IoT integration</li>
+      </ul>
+
+      <h3 class="mt-4">Network Types</h3>
+      <ul>
+        <li><strong>LAN:</strong> Limited area networks</li>
+        <li><strong>WAN:</strong> Wide area networks</li>
+        <li><strong>MAN:</strong> Metropolitan networks</li>
+        <li><strong>PAN:</strong> Personal area networks</li>
+      </ul>
+
+      <h3 class="mt-4">Network Topologies</h3>
+      <ul>
+        <li>Bus, Star, Ring, Mesh, Tree, Hybrid</li>
+      </ul>
+
+      <h3 class="mt-4">Network Architecture Models</h3>
+      <ul>
+        <li><strong>OSI Model:</strong> Physical, Data Link, Network, Transport, Session, Presentation, Application</li>
+        <li><strong>TCP/IP Model:</strong> Network Interface, Internet, Transport, Application</li>
+      </ul>
+
+      <h3 class="mt-4">Common Protocols</h3>
+      <ul>
+        <li>IP, TCP/UDP, HTTP/HTTPS, FTP, DNS</li>
+      </ul>
+
+      <h3 class="mt-4">IP Addressing</h3>
+      <ul>
+        <li><strong>IPv4:</strong> 32-bit, e.g., <code>192.168.1.1</code></li>
+        <li><strong>IPv6:</strong> 128-bit, e.g., <code>2001:0db8::1</code></li>
+        <li><strong>Classes:</strong> A, B, C, D, E</li>
+        <li><strong>Static vs. Dynamic:</strong> Manual vs. DHCP</li>
+      </ul>
+
+      <h3 class="mt-4">Subnetting</h3>
+      <p>Divides large IP networks into smaller, manageable segments using subnet masks like <code>255.255.255.0</code>.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

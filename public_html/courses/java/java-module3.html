@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 3: OOP Part 1 - Classes & Objects | Free Java Course</title>
+    <meta name="description" content="Dive into the heart of Java with Object-Oriented Programming (OOP). Learn what classes and objects are, and how to define fields, constructors, and methods.">
+    <meta name="keywords" content="java oop, java classes, java objects, java constructors, fields and methods java, object-oriented programming, free java course module 3">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 3: OOP Part 1 - Classes & Objects | Free Java Course">
+    <meta property="og:description" content="Understand the fundamental concepts of Object-Oriented Programming, the core paradigm of the Java language.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/java-module3.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 3: The Heart of Java</h1>
+                <p class="lead">Object-Oriented Programming (Part 1): Classes and Objects.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-object-group text-success me-2"></i>Thinking in Objects</h2>
+                                <p>Welcome to Module 3! You've learned the basic syntax of Java, but now we dive into the paradigm that makes Java so powerful: **Object-Oriented Programming (OOP)**. Instead of just writing lists of instructions, OOP allows us to model real-world things. We can create a `Car` that has a color and can `drive()`, or a `User` that has a name and can `login()`. This approach makes our code more organized, reusable, and easier to understand.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Classes vs. Objects: The Blueprint and the House</h2>
+                                <p>This is the most fundamental concept in OOP. It's best understood with an analogy:</p>
+                                <ul>
+                                    <li>A **Class** is a **blueprint**. A blueprint for a house defines what a house is: it has a number of bedrooms, a color, a front door, etc. The blueprint itself is not a house you can live in.</li>
+                                    <li>An **Object** is the **actual house** built from that blueprint. You can build many houses (objects) from the same blueprint. Each house can have different properties (e.g., one is blue with 3 bedrooms, another is white with 4 bedrooms), but they all share the same fundamental structure defined by the class.</li>
+                                </ul>
+
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-pencil-ruler me-2"></i>Defining a Class</h4>
+                                <p>Let's create a blueprint for a `Dog`. A dog has a name, an age, and a breed. These are its properties, or **fields**. A dog can also perform actions, like barking. These actions are its **methods**. In IntelliJ, you'd create a new Java Class file named `Dog.java`.</p>
+                                <pre><code>public class Dog {
+    <span class="comment">// Fields (State or Properties)</span>
+    String name;
+    int age;
+    String breed;
+
+    <span class="comment">// Method (Behavior)</span>
+    void bark() {
+        System.out.println("Woof Woof!");
+    }
+}</code></pre>
+                                
+                                <h4 class="h5 fw-bold mt-4"><i class="fas fa-igloo me-2"></i>Creating Objects (Instances)</h4>
+                                <p>Now that we have the `Dog` blueprint, we can create actual dog objects from it in our `Main.java` file. This is called **instantiation**.</p>
+                                <pre><code>public class Main {
+    public static void main(String[] args) {
+        <span class="comment">// Create a new Dog object from the Dog class</span>
+        Dog myDog = new Dog();
+
+        <span class="comment">// Set its properties (fields)</span>
+        myDog.name = "Buddy";
+        myDog.age = 3;
+        myDog.breed = "Golden Retriever";
+        
+        <span class="comment">// Access and print the properties</span>
+        System.out.println(myDog.name + " is a " + myDog.breed);
+
+        <span class="comment">// Call its method</span>
+        myDog.bark(); <span class="comment">// Outputs "Woof Woof!"</span>
+    }
+}</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Constructors: The Initial Setup</h2>
+                                <p>Setting the fields for each object one by one is tedious. A **constructor** is a special method that gets called when an object is created (`new Dog()`). It's used to set the initial values for the object's fields.</p>
+                                <p>A constructor has the same name as the class and no return type.</p>
+
+                                <h4 class="h5 fw-bold mt-4">Creating a Constructor</h4>
+                                <p>Let's add a constructor to our `Dog` class to make creating dogs easier.</p>
+                                <pre><code>public class Dog {
+    String name;
+    int age;
+    String breed;
+
+    <span class="comment">// Constructor</span>
+    public Dog(String dogName, int dogAge, String dogBreed) {
+        name = dogName;
+        age = dogAge;
+        breed = dogBreed;
+    }
+
+    void bark() { <span class="comment">...</span> }
+}</code></pre>
+                                <p class="mt-3">Now, we can create fully-formed `Dog` objects in a single, clean line:</p>
+                                <pre><code>public static void main(String[] args) {
+    <span class="comment">// Create two different Dog objects using the constructor</span>
+    Dog dog1 = new Dog("Buddy", 3, "Golden Retriever");
+    Dog dog2 = new Dog("Lucy", 5, "Poodle");
+
+    System.out.println(dog1.name + " is " + dog1.age + " years old.");
+    System.out.println(dog2.name + " is a " + dog2.breed);
+}</code></pre>
+                                <div class="alert alert-info mt-3" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i><strong>The `this` Keyword:</strong> Sometimes constructor parameters have the same name as the fields (e.g., `public Dog(String name, int age)`). To avoid confusion, you use the `this` keyword to refer to the object's field: `this.name = name;`. This means "set *this object's* name field to the value of the *name parameter*."
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module2.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Control Flow
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module2.html">2</a></li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="java-module3.html">3</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module4.html">4</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module4.html">
+                                        Next: OOP Part 2<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

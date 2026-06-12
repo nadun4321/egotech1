@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Data Fetching Basics - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ සිව්වන ඒකකය. getStaticProps (SSG) සහ getServerSideProps (SSR) භාවිතයෙන් බාහිර APIs වලින් දත්ත ලබාගන්නා ආකාරය (Data Fetching) සවිස්තරාත්මකව ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js data fetching sinhala, getStaticProps, getServerSideProps, SSG vs SSR sinhala, fetch API next.js, JSONPlaceholder, next.js module 4, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module4.html">
+    <meta property="og:title" content="Module 4: Data Fetching Basics | EgoTechWorld">
+    <meta property="og:description" content="Next.js හි ප්‍රබල data fetching ක්‍රමවේදයන් වන getStaticProps (SSG) සහ getServerSideProps (SSR) ගැන මුල සිට ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module4.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module4.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha348-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .alert-info {
+            background-color: #e0f2fe;
+            border-left: 5px solid #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 4: Data Fetching Basics</h1>
+            <p class="lead my-3">ඔබේ Next.js යෙදුමට බාහිර ලෝකයෙන් දත්ත ගෙන එන ආකාරය ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>Data Fetching යනු කුමක්ද?</h2>
+                <p>
+                    බොහෝ වෙබ් යෙදුම් වලට දත්ත (data) අවශ්‍ය වෙනවා. උදාහරණයක් ලෙස, blog එකකට blog posts, e-commerce site එකකට products, social media app එකකට user profiles වැනි දේ. මේ දත්ත සාමාන්‍යයෙන් තියෙන්නේ database එකක හෝ බාහිර API (Application Programming Interface) එකක. <strong>Data Fetching</strong> කියන්නේ, මේ දත්ත අපේ application එකට ලබාගෙන, පරිශීලකයාට (user) පෙන්වීමේ ක්‍රියාවලියයි.
+                </p>
+                <p>
+                    Next.js අපිට මේ සඳහා ඉතාමත් ප්‍රබල සහ නම්‍යශීලී (flexible) ක්‍රමවේද දෙකක් සපයනවා. මේවා pre-rendering ක්‍රමවේදයන්ට (SSG සහ SSR) කෙලින්ම සම්බන්ධයි.
+                </p>
+                <div class="alert alert-info" role="alert">
+                    <strong>සැලකිය යුතුයි:</strong> මෙම පාඩමේදී අප කතා කරන්නේ Next.js හි Pages Router (`pages` directory) සඳහා අදාළ data fetching ක්‍රමවේදයන් ගැනයි. නවතම App Router (`app` directory) හිදී data fetching සිදු කරන්නේ async Server Components භාවිතයෙනි. එය වඩාත් සරල ක්‍රමයකි. නමුත් Pages Router හි මූලික සිද්ධාන්ත අවබෝධ කරගැනීම ඉතා වැදගත් වේ.
+                </div>
+
+                <h2>1. `getStaticProps` (Static Site Generation - SSG)</h2>
+                <p>
+                    <code>getStaticProps</code> යනු Next.js හි SSG ක්‍රමවේදය සඳහා data fetch කිරීමට භාවිතා කරන function එකයි. මෙහි ඇති විශේෂත්වය නම්, මෙම function එක run වෙන්නේ <strong>build time එකේදී</strong>, එනම් ඔබ `npm run build` command එක run කරන විට පමණි.
+                </p>
+                <p>
+                    මෙහිදී වෙන්නේ, build එක හදන වෙලාවේදී Next.js විසින් <code>getStaticProps</code> function එක call කර, data ටික fetch කරගෙන, ඒ data වලින් page එකේ HTML එක generate කරලා, file එකක් විදියට save කරගන්නවා. User කෙනෙක් page එකට එනකොට, server එකේ කිසිම දෙයක් run වෙන්නේ නෑ. කලින් හදපු HTML file එක කෙලින්ම userට දෙනවා.
+                </p>
+                <strong>කවදාද භාවිතා කරන්නේ?</strong>
+                <ul>
+                    <li>Blog posts, documentation pages, portfolio sites වැනි දත්ත නිතර වෙනස් නොවන පිටු සඳහා.</li>
+                    <li>Headless CMS (Contentful, Strapi) එකකින් දත්ත ගෙන එන විට.</li>
+                    <li>Page එකේ content එක user request එක මත රඳා නොපවතින විට.</li>
+                </ul>
+                <strong>භාවිතා කරන ආකාරය:</strong>
+                <div class="code-block">
+<pre><code>// File: pages/blog.js
+
+// 1. Your page component
+export default function Blog({ posts }) {
+  // 3. The 'posts' data is available here as a prop
+  return (
+    &lt;ul&gt;
+      {posts.map((post) => (
+        &lt;li key={post.id}&gt;{post.title}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+// 2. The data fetching function
+export async function getStaticProps() {
+  // Fetch data from an external API
+  const res = await fetch('https://.../posts');
+  const posts = await res.json();
+
+  // The value of the `props` key will be
+  // passed to the `Blog` component
+  return {
+    props: {
+      posts,
+    },
+  };
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    <code>getStaticProps</code> function එක server-side එකේ විතරක් run වෙන නිසා, ඔබට මෙහි database queries, file system access වැනි දේ කෙලින්ම ලියන්න පුළුවන්. ඒ code එක client-side JavaScript bundle එකට එකතු වෙන්නේ නෑ.
+                </p>
+
+                <h2>2. `getServerSideProps` (Server-Side Rendering - SSR)</h2>
+                <p>
+                    <code>getServerSideProps</code> යනු Next.js හි SSR ක්‍රමවේදය සඳහා data fetch කිරීමට භාවිතා කරන function එකයි. <code>getStaticProps</code> මෙන් නොව, මෙම function එක run වෙන්නේ <strong>සෑම user request එකකදීම</strong> server එකේදීය.
+                </p>
+                <p>
+                    User කෙනෙක් page එකක් request කරාම, Next.js server එක විසින් <code>getServerSideProps</code> function එක run කර, data ටික fetch කරගෙන, ඒ මොහොතේම HTML page එක generate කරලා browser එකට එවනු ලබනවා. මේ නිසා, userට හැමවිටම ලැබෙන්නේ අලුත්ම (up-to-the-minute) දත්ත.
+                </p>
+                <strong>කවදාද භාවිතා කරන්නේ?</strong>
+                <ul>
+                    <li>User dashboard, profile pages වැනි user-specific දත්ත පෙන්වන පිටු සඳහා.</li>
+                    <li>Stock market data, news feeds වැනි තත්පරයෙන් තත්පරය වෙනස් වන දත්ත ඇති පිටු සඳහා.</li>
+                    <li>Page එකේ content එක user request එක මත (උදා: query parameters, cookies) රඳා පවතින විට.</li>
+                </ul>
+                <strong>භාවිතා කරන ආකාරය:</strong>
+                <div class="code-block">
+<pre><code>// File: pages/dashboard.js
+
+export default function Dashboard({ data }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Dashboard&lt;/h1&gt;
+      &lt;p&gt;Data: {data.someValue}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// This function runs on every request
+export async function getServerSideProps(context) {
+  // 'context' object contains request-specific parameters
+  // like params, req, res, query etc.
+  
+  const res = await fetch('https://.../data');
+  const data = await res.json();
+
+  // If data is not found, you can redirect or return a 404 page
+  if (!data) {
+    return {
+      notFound: true,
+    }
+  }
+
+  // Pass data to the page via props
+  return {
+    props: {
+      data,
+    },
+  };
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    <code>getServerSideProps</code> භාවිතා කිරීමේදී, page එකේ වේගය <code>getStaticProps</code> වලට වඩා තරමක් අඩු විය හැක. কারণ, server එකට සෑම request එකක්ම process කිරීමට සිදුවන නිසා. එමනිසා, SSG වලින් අවශ්‍යතාවය සපුරාගත නොහැකි අවස්ථා වලදී පමණක් SSR භාවිතා කිරීම වඩාත් සුදුසුය.
+                </p>
+
+                <h2>3. Hands-on: JSONPlaceholder API එකෙන් Posts Fetch කිරීම</h2>
+                <p>
+                    දැන් අපි <code>getStaticProps</code> භාවිතා කරලා, test API එකක් වන <a href="https://jsonplaceholder.typicode.com/" target="_blank">JSONPlaceholder</a> වෙතින් blog posts ලැයිස්තුවක් fetch කරගෙන අපේ page එකක පෙන්වමු.
+                </p>
+                <ol>
+                    <li>
+                        <strong>නව පිටුවක් සෑදීම:</strong>
+                        <p>ඔබේ project එකේ `pages` directory එක තුළ, `posts` නමින් අලුත් folder එකක් සාදන්න. ඒ තුළ `index.js` නමින් file එකක් සාදන්න. (File path: `pages/posts/index.js`).</p>
+                    </li>
+                    <li class="mt-3">
+                        <strong>Code එක ඇතුළත් කිරීම:</strong>
+                        <p>පහත code එක එම file එකට copy කර paste කරන්න.</p>
+                        <div class="code-block">
+<pre><code>// File: pages/posts/index.js
+import Link from 'next/link';
+
+export default function PostsPage({ posts }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;All Posts&lt;/h1&gt;
+      &lt;ul&gt;
+        {posts.map(post => (
+          &lt;li key={post.id}&gt;
+            &lt;h3&gt;{post.title}&lt;/h3&gt;
+            &lt;p&gt;{post.body.substring(0, 100)}...&lt;/p&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+export async function getStaticProps() {
+  console.log('Generating / Regenerating Posts Page');
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=10');
+  const posts = await res.json();
+
+  return {
+    props: {
+      posts,
+    },
+  };
+}
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-3">
+                        <strong>පරීක්ෂා කිරීම:</strong>
+                        <p>
+                            Development server එක run කර (`npm run dev`), browser එකෙන් <a href="http://localhost:3000/posts" target="_blank">http://localhost:3000/posts</a> වෙත පිවිසෙන්න. JSONPlaceholder API එකෙන් ගෙන ආ post 10ක தலைப்பு සහ content එකේ කොටසක් ඔබට පෙනෙනු ඇත.
+                        </p>
+                        <p>
+                            Terminal එකේ "Generating / Regenerating Posts Page" යන පණිවිඩය පෙන්වනවාදැයි බලන්න. Dev mode එකේදී page එක refresh කරන සැම විටම `getStaticProps` run වෙනවා. නමුත් production build එකකදී (`npm run build` & `npm start`), එය build time එකේදී එක් වරක් පමණක් run වේ.
+                        </p>
+                    </li>
+                </ol>
+
+                <div class="nav-buttons">
+                    <a href="module3.html" class="btn btn-outline-secondary">&laquo; Module 3: Components සහ Styling</a>
+                    <a href="module5.html" class="btn btn-primary">Module 5: Dynamic Data & Paths &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: User Authentication (Signup & Login) | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js app එකක user signup සහ login functionality එක හදන හැටි සිංහලෙන් ඉගෙන ගන්න. Bcrypt দিয়ে password hash කිරීම, API routes සෑදීම, සහ SQLite database එකේ user data ගබඩා කරන ආකාරය.">
+    <meta name="keywords" content="Next.js authentication Sinhala, bcrypt, password hashing, Next.js API routes, user login, user signup, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module4.html">
+
+    <meta property="og:title" content="Module 4: User Authentication (Signup & Login)">
+    <meta property="og:description" content=" පරිශීලකයින්ට ලියාපදිංචි වීමට සහ ඇතුල් වීමට හැකි වන පරිදි අපේ app එකේ authentication system එක ගොඩනගමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module4.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module4.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 4: User Authentication (Signup & Login)</h1>
+            <p class="lead">අපේ Notes App එකට පරිශීලකයින්ට ලියාපදිංචි වීමට සහ ඇතුල් වීමට අවශ්‍ය system එක ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Passwords Hash කිරීම සහ <code>bcrypt</code></h2>
+            <p>පරිශීලකයින්ගේ passwords කිසිවිටකවත් එලෙසම database එකේ ගබඩා කරන්නේ නැත. එය ඉතාමත් අනාරක්ෂිතයි. ඒ වෙනුවට, අපි password එක සංකීර්ණ, ආපසු හැරවිය නොහැකි අකුරු සහ ඉලක්කම් එකතුවක් (a "hash") බවට පත් කර database එකේ ගබඩා කරමු. මේ සඳහා <code>bcrypt</code> නමැති ජනප්‍රිය library එක භාවිතා කරමු.</p>
+            <p>පළමුව, terminal එකේ පහත command එක run කර <code>bcrypt</code> library එක install කරගන්න.</p>
+            <div class="code-block">npm install bcrypt</div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Signup (ලියාපදිංචි වීමේ) ක්‍රියාවලිය සෑදීම</h2>
+            <p>Signup ක්‍රියාවලියට කොටස් දෙකක් ඇත: <strong>Backend API Route</strong> එක (දත්ත ලබාගෙන database එකට ඇතුළත් කරන) සහ <strong>Frontend Form</strong> එක (පරිශීලකයාට දත්ත ඇතුළත් කිරීමට).</p>
+
+            <h5>➡️ Signup API Route (Backend)</h5>
+            <p>Next.js වලදී, <code>app</code> directory එක තුළ <code>api</code> නමින් folder එකක් සාදා, ඒ තුළ අපේ backend logic එක ලිවිය හැක. <code>app/api/auth/register/route.ts</code> යන path එකට අලුත් file එකක් සාදන්න.</p>
+            <p>දැන්, එම <code>route.ts</code> file එකට පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { NextResponse } from 'next/server';
+import db from '@/lib/db'; // Assuming db is in lib folder
+import bcrypt from 'bcrypt';
+
+export async function POST(request: Request) {
+  try {
+    const { username, password } = await request.json();
+
+    // Check if user already exists
+    const existingUser = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+    if (existingUser) {
+      return NextResponse.json({ error: 'Username already taken' }, { status: 409 });
+    }
+
+    // Hash the password
+    const hashedPassword = await bcrypt.hash(password, 10); // 10 is the salt rounds
+
+    // Insert user into the database
+    const stmt = db.prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)');
+    stmt.run(username, hashedPassword);
+
+    return NextResponse.json({ message: 'User created successfully' }, { status: 201 });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: 'An error occurred' }, { status: 500 });
+  }
+}
+</pre>
+            </div>
+            <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li><code>request.json()</code>: Frontend එකෙන් එවන username සහ password ලබාගනී.</li>
+                <li><code>db.prepare(...)</code>: Database එකට SQL query එකක් යැවීමට සූදානම් කරයි.</li>
+                <li><code>bcrypt.hash(password, 10)</code>: ලබාගත් password එක hash කරයි.</li>
+                <li><code>stmt.run(...)</code>: Hash කළ password එක සමඟ නව user ව database එකට ඇතුළත් කරයි.</li>
+            </ul>
+
+            <h5 class="mt-4">➡️ Signup Form (Frontend)</h5>
+            <p>දැන් <code>app/auth/register/page.tsx</code> යන path එකට file එකක් සාදා, user ට register වීමට අවශ්‍ය form එක නිර්මාණය කරමු. මෙය user සමග interact කරන නිසා, <code>"use client"</code> ලෙස සඳහන් කළ යුතුය.</p>
+             <div class="code-block">
+<pre>
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function RegisterPage() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+
+    const res = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+
+    if (res.ok) {
+      router.push('/auth/login'); // Redirect to login page on success
+    } else {
+      const data = await res.json();
+      setError(data.error || 'Registration failed.');
+    }
+  };
+
+  return (
+    &lt;div className="row justify-content-center"&gt;
+      &lt;div className="col-md-6"&gt;
+        &lt;h1&gt;Register&lt;/h1&gt;
+        &lt;form onSubmit={handleSubmit}&gt;
+          &lt;div className="mb-3"&gt;
+            &lt;label className="form-label"&gt;Username&lt;/label&gt;
+            &lt;input
+              type="text"
+              className="form-control"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="mb-3"&gt;
+            &lt;label className="form-label"&gt;Password&lt;/label&gt;
+            &lt;input
+              type="password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            /&gt;
+          &lt;/div&gt;
+          {error && &lt;p className="text-danger"&gt;{error}&lt;/p&gt;}
+          &lt;button type="submit" className="btn btn-primary"&gt;Register&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>3. Login (ඇතුල් වීමේ) ක්‍රියාවලිය සෑදීම</h2>
+            <p>Login ක්‍රියාවලියද signup මෙන්ම backend API route එකක් සහ frontend form එකකින් සමන්විත වේ.</p>
+            
+            <h5>➡️ Login API Route (Backend)</h5>
+            <p><code>app/api/auth/login/route.ts</code> යන path එකට අලුත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+<pre>
+import { NextResponse } from 'next/server';
+import db from '@/lib/db';
+import bcrypt from 'bcrypt';
+
+export async function POST(request: Request) {
+  try {
+    const { username, password } = await request.json();
+
+    // Find the user by username
+    const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username) as any;
+    if (!user) {
+      return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
+    }
+
+    // Compare the provided password with the stored hash
+    const isValid = await bcrypt.compare(password, user.password_hash);
+    if (!isValid) {
+      return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
+    }
+
+    // --- IMPORTANT ---
+    // In the next module, we will create a session (e.g., using JWT) here.
+    // For now, we just return a success message.
+    
+    return NextResponse.json({ message: 'Logged in successfully' }, { status: 200 });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: 'An error occurred' }, { status: 500 });
+  }
+}
+</pre>
+            </div>
+             <p class="mt-2"><strong>කේතය පැහැදිලි කිරීම:</strong></p>
+            <ul>
+                <li>පළමුව, username එක මගින් user ව database එකෙන් සොයා ගනී.</li>
+                <li><code>bcrypt.compare()</code> function එක මගින් user ඇතුළත් කළ password එකත්, database එකේ ඇති hash කළ password එකත් සසඳා බලයි.</li>
+                <li>Passwords දෙකම ගැලපේ නම්, login වීම සාර්ථක වේ.</li>
+            </ul>
+
+            <h5 class="mt-4">➡️ Login Form (Frontend)</h5>
+            <p>දැන් <code>app/auth/login/page.tsx</code> යන path එකට file එකක් සාදා login form එක නිර්මාණය කරමු.</p>
+             <div class="code-block">
+<pre>
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function LoginPage() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+
+    if (res.ok) {
+      router.push('/notes'); // Redirect to notes dashboard on success
+    } else {
+      const data = await res.json();
+      setError(data.error || 'Login failed.');
+    }
+  };
+
+  return (
+    &lt;div className="row justify-content-center"&gt;
+      &lt;div className="col-md-6"&gt;
+        &lt;h1&gt;Login&lt;/h1&gt;
+        &lt;form onSubmit={handleSubmit}&gt;
+          &lt;div className="mb-3"&gt;
+            &lt;label className="form-label"&gt;Username&lt;/label&gt;
+            &lt;input
+              type="text"
+              className="form-control"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="mb-3"&gt;
+            &lt;label className="form-label"&gt;Password&lt;/label&gt;
+            &lt;input
+              type="password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            /&gt;
+          &lt;/div&gt;
+          {error && &lt;p className="text-danger"&gt;{error}&lt;/p&gt;}
+          &lt;button type="submit" className="btn btn-primary"&gt;Login&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module3.html" class="btn btn-secondary">⬅️ Module 3 වෙත ආපසු</a>
+            <a href="module5.html" class="btn btn-primary">Module 5 වෙත යන්න ➡️</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

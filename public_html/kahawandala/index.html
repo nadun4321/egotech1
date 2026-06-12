@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මුල් පිටුව - කහවන්දල කෘෂි ඒකකය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* FIX 2: A more refined hero section overlay for better readability */
+        .hero-section {
+            background: 
+                /* This creates a gradient from subtle dark at the top to darker at the bottom */
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)),
+                url('images/main.png') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        /* FIX 1: CSS to make images inside the aspect-ratio box fit perfectly */
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div>
+                    🌱 කහවන්දල කෘෂි ඒකකය
+                    <small class="d-block" style="font-size: 0.65em; font-weight: normal; opacity: 0.8;">කහවන්දල විද්‍යාලයේ ශිෂ්‍ය ව්‍යාපෘතිය</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">මුල් පිටුව</a></li>
+                    <li class="nav-item"><a class="nav-link" href="buying.html">මිලදී ගන්න</a></li>
+                    <li class="nav-item"><a class="nav-link" href="growinfo.html">වගා දැනුම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="agribusiness.html">කෘෂි ව්‍යාපාර</a></li>
+                    <li class="nav-item"><a class="nav-link" href="notes.html">පාඩම් සටහන්</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">අපි ගැන</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container text-center hero-content">
+            <h1 class="display-4 fw-bold">කහවන්දල පාසල් කෘෂි ඒකකයට ඔබ සාදරයෙන් පිළිගනිමු!</h1>
+            <p class="lead">වස විසෙන් තොර, නැවුම් කෘෂි නිෂ්පාදන සහ ගුණාත්මක පැළ වර්ග.</p>
+            <a href="buying.html" class="btn btn-success btn-lg mt-3">අපේ නිෂ්පාදන බලන්න</a>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <h2 class="text-center mb-5">විශේෂාංග නිෂ්පාදන</h2>
+        <div class="row">
+    
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="ratio ratio-4x3 card-image-container">
+                        <img src="images/tomato.jpg" alt="නිරෝගී තක්කාලි පැළයක්">
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title"><i class="fas fa-leaf text-success me-2"></i>පරිසර කමිටුවෙන් පැළ</h5>
+                        <p class="card-text text-muted small">අපගේ පරිසර කමිටුවේ හරිත ව්‍යාපෘති යටතේ සෞඛ්‍ය සම්පන්නව වගා කරන ලද ශක්තිමත් පැළ. මෙම පැළ මිලදී ගැනීමෙන්, ඔබත් අපගේ පරිසර සංරක්ෂණ වැඩසටහන් සඳහා දායකත්වයක් ලබා දේ.</p>
+                        <a href="environment-committee.html" class="btn btn-outline-success mt-auto">වැඩි විස්තර</a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="ratio ratio-4x3 card-image-container">
+                        <img src="images/chilli.jpg" alt="දේශීය මිරිස් බීජ">
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title"><i class="fas fa-mountain text-success me-2"></i>කහවන්දල බීජ එකතුව</h5>
+                        <p class="card-text text-muted small">කහවන්දල සරුසාර පසෙහි, පරම්පරාගත දැනුම උපයෝගී කරගනිමින් වගා කරන ලද මව් ශාකවලින් ලබාගත් බීජ. ඉහළ ප්‍රරෝහණ ප්‍රතිශතයක් සහිත මෙමගින්, සාර්ථක අස්වැන්නක් සහතික කෙරේ.</p>
+                        <a href="our-village.html" class="btn btn-outline-success mt-auto">වැඩි විස්තර</a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="ratio ratio-4x3 card-image-container">
+                        <img src="images/compost.jpg" alt="කාබනික පොහොර">
+                    </div>
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title"><i class="fas fa-recycle text-success me-2"></i>කාබනික කොම්පෝස්ට්</h5>
+                        <p class="card-text text-muted small">පාසලේ අපද්‍රව්‍ය ප්‍රතිචක්‍රීකරණයෙන් නිපදවන ලද, ඉහළ පෝෂණ ගුණයෙන් යුත් අපගේම කාබනික කොම්පෝස්ට්. මෙමගින් ඔබගේ ගෙවත්තේ පස සජීවී කර, සශ්‍රීක වගාවක් සඳහා මග පාදයි.</p>
+                        <a href="buying.html" class="btn btn-outline-success mt-auto">වැඩි විස්තර</a>
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p>&copy; 2025 කහවන්දල කෘෂි ඒකකය. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

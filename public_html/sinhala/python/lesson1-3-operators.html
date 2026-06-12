@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 1.3: ක්‍රියාකරුවන් - Python පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .output-block {
+            background-color: #e9ecef;
+            color: #000000;
+            padding: 1rem;
+            border-left: 5px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Python පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-primary">මූලික සංකල්ප (Basic Concepts)</h1>
+                <h2 class="card-subtitle mb-4 text-muted">පාඩම 1.3: ක්‍රියාකරුවන් (Operators)</h2>
+
+                <p>ක්‍රියාකරුවන් කියන්නේ විචල්‍යයන් සහ අගයන් මත විවිධ මෙහෙයුම් (operations) සිදු කිරීමට යොදාගන්නා විශේෂ සංකේත. සරලවම කිව්වොත්, ගණන් හදන, සංසන්දනය කරන සහ තර්ක ගොඩනගන විදිහ තමයි මේ.</p>
+                <p>අපි ප්‍රධාන ක්‍රියාකරු වර්ග තුනක් ගැන බලමු.</p>
+
+                <h3 class="mt-5 text-primary">1. ගණිතමය ක්‍රියාකරුවන් (Arithmetic Operators) ➕➖</h3>
+                <p>මේවා සාමාන්‍ය ගණිත කර්ම සඳහා යොදාගන්නවා. අපි <code>a = 10</code> සහ <code>b = 3</code> ලෙස ගනිමු.</p>
+                <ul>
+                    <li><code>+</code> (එකතු කිරීම): <code>a + b</code> ප්‍රතිඵලය 13</li>
+                    <li><code>-</code> (අඩු කිරීම): <code>a - b</code> ප්‍රතිඵලය 7</li>
+                    <li><code>*</code> (ගුණ කිරීම): <code>a * b</code> ප්‍රතිඵලය 30</li>
+                    <li><code>/</code> (බෙදීම): <code>a / b</code> ප්‍රතිඵලය 3.333... (සැමවිටම දශම සංඛ්‍යාවක් ලබා දේ)</li>
+                    <li><code>//</code> (පූර්ණ සංඛ්‍යා බෙදීම): <code>a // b</code> ප්‍රතිඵලය 3 (බෙදීමෙන් ලැබෙන පූර්ණ සංඛ්‍යාව පමණක් ලබා දේ)</li>
+                    <li><code>%</code> (ශේෂය / Modulus): <code>a % b</code> ප්‍රතිඵලය 1 (බෙදූ විට ලැබෙන ඉතිරිය)</li>
+                    <li><code>**</code> (බලය / Exponent): <code>a ** b</code> ප්‍රතිඵලය 1000 (10 හි 3 වන බලය)</li>
+                </ul>
+                <div class="code-block">
+                    <pre><code>a = 10
+b = 3
+print("a + b =", a + b)
+print("a * b =", a * b)
+print("a / b =", a / b)
+print("a // b =", a // b)
+print("a % b =", a % b)
+print("a ** b =", a ** b)</code></pre>
+                </div>
+
+                <h3 class="mt-5 text-primary">2. සංසන්දනාත්මක ක්‍රියාකරුවන් (Comparison Operators) ⚖️</h3>
+                <p>අගයන් දෙකක් සංසන්දනය කර, එහි ප්‍රතිඵලය <code>True</code> හෝ <code>False</code> ලෙස ලබා දීමට මේවා භාවිතා කරනවා. අපි <code>x = 15</code> සහ <code>y = 20</code> ලෙස ගනිමු.</p>
+                <ul>
+                    <li><code>==</code> (සමානද?): <code>x == y</code> ප්‍රතිඵලය <code>False</code>. (වැදගත්: <code>==</code> යනු සංසන්දනයයි, <code>=</code> යනු පැවරීමයි).</li>
+                    <li><code>!=</code> (අසමානද?): <code>x != y</code> ප්‍රතිඵලය <code>True</code>.</li>
+                    <li><code>></code> (වඩා වැඩිද?): <code>y > x</code> ප්‍රතිඵලය <code>True</code>.</li>
+                    <li><code><</code> (වඩා අඩුද?): <code>x < y</code> ප්‍රතිඵලය <code>True</code>.</li>
+                    <li><code>>=</code> (වැඩි හෝ සමානද?): <code>x >= 15</code> ප්‍රතිඵලය <code>True</code>.</li>
+                    <li><code><=</code> (අඩු හෝ සමානද?): <code>y <= 15</code> ප්‍රතිඵලය <code>False</code>.</li>
+                </ul>
+                <div class="code-block">
+                    <pre><code>x = 15
+y = 20
+print("x == y is", x == y)
+print("x != y is", x != y)
+print("y > x is", y > x)</code></pre>
+                </div>
+                
+                <h3 class="mt-5 text-primary">3. තාර්කික ක්‍රියාකරුවන් (Logical Operators) 🤔</h3>
+                <p>බූලියන් අගයන් (<code>True</code>, <code>False</code>) එකිනෙක සම්බන්ධ කිරීමට හෝ ඒවායේ තත්ත්වය වෙනස් කිරීමට මේවා යොදාගන්නවා.</p>
+                <ul>
+                    <li><code>and</code>: කොන්දේසි දෙකම <code>True</code> නම් පමණක්, ප්‍රතිඵලය <code>True</code> වේ.</li>
+                    <li><code>or</code>: කොන්දේසි වලින් එකක් හෝ <code>True</code> නම්, ප්‍රතිඵලය <code>True</code> වේ.</li>
+                    <li><code>not</code>: ප්‍රතිඵලය අනෙක් පැත්ත හරවයි (<code>True</code> නම් <code>False</code> කරයි, <code>False</code> නම් <code>True</code> කරයි).</li>
+                </ul>
+                <div class="code-block">
+                    <pre><code>age = 25
+has_ticket = True
+
+# and උදාහරණය
+print("Can watch movie?", age > 18 and has_ticket) # ප්‍රතිඵලය: True
+
+# or උදාහරණය
+is_rainy = False
+is_sunny = True
+print("Good weather?", is_rainy or is_sunny) # ප්‍රතිඵලය: True
+
+# not උදාහරණය
+print("Is it NOT rainy?", not is_rainy) # ප්‍රතිඵලය: True</code></pre>
+                </div>
+
+                <div class="navigation-buttons">
+                    <a href="lesson1-2-variables.html" class="btn btn-secondary">&larr; පෙර පාඩම</a>
+                    <a href="lesson1-4-input-output.html" class="btn btn-primary">ඊළඟ පාඩම: ආදාන සහ ප්‍රතිදාන &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<h3 class="mt-5 text-primary">තවත් ප්‍රායෝගික උදාහරණ (More Practical Examples)</h3>
+
+                <h5>1. භාණ්ඩයක සම්පූර්ණ මිල ගණනය කිරීම</h5>
+                <div class="code-block"><pre><code>pen_price = 15
+book_count = 3
+book_price = 120
+total_cost = pen_price + (book_count * book_price)
+print(f"සම්පූර්ණ මිල: රු.{total_cost}")</code></pre></div>
+                <div class="output-block"><pre><code>සම්පූර්ණ මිල: රු.375</code></pre></div>
+
+                <h5>2. සංඛ්‍යාවක් ඔත්තේ ද ඉරට්ටේ ද කියා සෙවීම</h5>
+                <p>ඕනෑම සංඛ්‍යාවක් 2න් බෙදූ විට ශේෂය 0 නම්, එය ඉරට්ටේ සංඛ්‍යාවකි.</p>
+                <div class="code-block"><pre><code>number = 24
+is_even = (number % 2 == 0)
+print(f"{number} ඉරට්ටේ සංඛ්‍යාවක්ද? {is_even}")</code></pre></div>
+                <div class="output-block"><pre><code>24 ඉරට්ටේ සංඛ්‍යාවක්ද? True</code></pre></div>
+
+                <h5>3. ශිෂ්‍යයෙක් විභාගය සමත් ද?</h5>
+                <div class="code-block"><pre><code>marks = 65
+pass_mark = 50
+is_passed = marks >= pass_mark
+print(f"ශිෂ්‍යයා සමත්ද? {is_passed}")</code></pre></div>
+                <div class="output-block"><pre><code>ශිෂ්‍යයා සමත්ද? True</code></pre></div>
+
+                <h5>4. විනාඩි, පැය සහ විනාඩි වලට පරිවර්තනය කිරීම</h5>
+                <div class="code-block"><pre><code>total_minutes = 140
+hours = total_minutes // 60
+minutes = total_minutes % 60
+print(f"{total_minutes} යනු පැය {hours} සහ විනාඩි {minutes} කි.")</code></pre></div>
+                <div class="output-block"><pre><code>140 යනු පැය 2 සහ විනාඩි 20 කි.</code></pre></div>
+                
+                <h5>5. වට්ටමක් සඳහා සුදුසුකම් පරීක්ෂා කිරීම</h5>
+                <p>වයස 65ට වැඩි නම් හෝ ශිෂ්‍යයෙක් නම් වට්ටමක් ලැබේ.</p>
+                <div class="code-block"><pre><code>age = 20
+is_student = True
+is_eligible_for_discount = age > 65 or is_student
+print(f"වට්ටමක් සඳහා සුදුසුද? {is_eligible_for_discount}")</code></pre></div>
+                <div class="output-block"><pre><code>වට්ටමක් සඳහා සුදුසුද? True</code></pre></div>
+
+                <h5>6. නිදහස් ප්‍රවේශය සඳහා සුදුසුකම්</h5>
+                <p>වයස 10ට අඩු නම් සහ දෙමාපියන් සමඟ පැමිණේ නම් ප්‍රවේශය නොමිලේ.</p>
+                <div class="code-block"><pre><code>child_age = 8
+with_parent = True
+free_entry = child_age < 10 and with_parent
+print(f"නොමිලේ ඇතුල් විය හැකිද? {free_entry}")</code></pre></div>
+                <div class="output-block"><pre><code>නොමිලේ ඇතුල් විය හැකිද? True</code></pre></div>
+                
+                <h5>7. පරිශීලක නාමය සමානදැයි පරීක්ෂා කිරීම</h5>
+                <div class="code-block"><pre><code>saved_username = "user123"
+entered_username = "User123"
+is_match = (saved_username == entered_username)
+print(f"පරිශීලක නාම ගැලපේද? {is_match}")</code></pre></div>
+                <div class="output-block"><pre><code>පරිශීලක නාම ගැලපේද? False</code></pre></div>
+
+                <h5>8. දොරක් අගුළු දමා නැතිදැයි පරීක්ෂා කිරීම</h5>
+                <div class="code-block"><pre><code>is_locked = False
+can_open = not is_locked
+print(f"දොර විවෘත කළ හැකිද? {can_open}")</code></pre></div>
+                <div class="output-block"><pre><code>දොර විවෘත කළ හැකිද? True</code></pre></div>
+                
+                <h5>9. අගයක් පරාසයක තිබේදැයි සෙවීම</h5>
+                <p>ලකුණු 80ත් 100ත් අතර නම් A සාමාර්ථයකි.</p>
+                <div class="code-block"><pre><code>score = 92
+is_A_grade = score >= 80 and score <= 100
+print(f"A සාමාර්ථයක්ද? {is_A_grade}")</code></pre></div>
+                <div class="output-block"><pre><code>A සාමාර්ථයක්ද? True</code></pre></div>
+
+                <h5>10. ක්‍රියාකරුවන්ගේ ප්‍රමුඛතාවය (Operator Precedence)</h5>
+                <p>Python වලදී ගුණ කිරීම සහ බෙදීම, එකතු කිරීමට සහ අඩු කිරීමට පෙර සිදු වේ.</p>
+                <div class="code-block"><pre><code>result = 5 + 2 * 3
+print("5 + 2 * 3 =", result) # 2*3=6, 6+5=11
+
+result_with_brackets = (5 + 2) * 3
+print("(5 + 2) * 3 =", result_with_brackets) # 5+2=7, 7*3=21</code></pre></div>
+                <div class="output-block"><pre><code>5 + 2 * 3 = 11
+(5 + 2) * 3 = 21</code></pre></div>
+
+                <div class="navigation-buttons">
+                    <a href="lesson1-2-variables.html" class="btn btn-secondary">&larr; පෙර පාඩම</a>
+                    <a href="lesson1-4-input-output.html" class="btn btn-primary">ඊළඟ පාඩම: ආදාන සහ ප්‍රතිදාන &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+      <div class="text-center p-3">
+        © 2025 Python පාඨමාලාව
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

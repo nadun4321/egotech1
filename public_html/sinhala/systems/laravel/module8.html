@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 8 – ඉන්වෙන්ටරි සහ Events</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 8</h1>
+            <p class="lead">ඉන්වෙන්ටරි කළමනාකරණය සහ Events & Listeners</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>තොග මට්ටම් නිරීක්ෂණය සහ අඩු-තොග ඇඟවීම් සඳහා පද්ධතියක් නිර්මාණය කිරීම. එමෙන්ම, යෙදුමේ ප්‍රධාන ක්‍රියාවලීන් (core logic) එකිනෙකින් වෙන් කර, වඩාත් නඩත්තු කළ හැකි සහ පුළුල් කළ හැකි කේතයක් ලිවීම සඳහා Laravel Events සහ Listeners භාවිතා කිරීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> ඉන්වෙන්ටරි තත්ත්ව පිටුවක් නිර්මාණය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>සුපිරි වෙළඳසැලක මෙහෙයුම් සඳහා තොග කළමනාකරණය අත්‍යවශ්‍ය වේ. අපි තොග ප්‍රමාණය සහ නැවත ඇණවුම් කළ යුතු මට්ටම (`reorder_level`) සංසන්දනය කර, අවසන් වීමට ආසන්න නිෂ්පාදන සඳහා ඇඟවීම් පෙන්වන පිටුවක් නිර්මාණය කරමු.</p>
+                <h6>Migration එක වෙනස් කිරීම:</h6>
+                <p>පළමුව, `products` වගුවට `reorder_level` තීරුව එක් කිරීමට නව migration එකක් සෑදිය යුතුය.</p>
+                <div class="code-block">
+php artisan make:migration add_reorder_level_to_products_table --table=products
+                </div>
+                <p>ඉන්පසු, එම migration ගොනුවේ `up()` method එක තුළ schema එක නිර්වචනය කර `php artisan migrate` කරන්න.</p>
+                 <div class="code-block">
+$table->integer('reorder_level')->default(10)->after('quantity');
+                </div>
+            </div>
+        </div>
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Events සහ Listeners: යෙදුමේ ක්‍රියා වෙන් කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>Events සහ Listeners යනු **Observer design pattern** එක ක්‍රියාත්මක කිරීමකි. සරලවම, යම් සිදුවීමක් (Event) සිදු වූ විට, ඊට සවන් දෙන (Listen) එකක් හෝ කිහිපයක් ක්‍රියාත්මක වීමයි.</p>
+                <p><strong>අපගේ උදාහරණය:</strong></p>
+                <ul>
+                    <li><strong>Event (සිදුවීම):</strong> `SaleProcessed` (විකිණීමක් සාර්ථකව අවසන් වීම).</li>
+                    <li><strong>Listener (සවන් දෙන්නා):</strong> `UpdateStockQuantity` (අදාළ නිෂ්පාදනවල තොග ප්‍රමාණය අඩු කිරීම).</li>
+                </ul>
+                <p>මෙම ක්‍රමය මගින්, POS පද්ධතියේ Controller එකට, තොග අඩු කරන්නේ කෙසේදැයි දැනගැනීමට අවශ්‍ය නැත. එහි එකම වගකීම වන්නේ විකිණීම අවසන් වූ පසු `SaleProcessed` event එක `dispatch` කිරීම (සිදුවීම ප්‍රකාශයට පත් කිරීම) පමණි. ඉතිරි කාර්යය Listener එක මගින් බලා ගනී.</p>
+                <h6>Event සහ Listener සෑදීම:</h6>
+                <div class="code-block">
+php artisan make:event SaleProcessed
+php artisan make:listener UpdateStockQuantity --event=SaleProcessed
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: විකිණීමෙන් පසු තොග ස්වයංක්‍රීයව යාවත්කාලීන කිරීම</h4>
+
+            <p><strong>පියවර 1: Event (`SaleProcessed.php`) සහ Listener (`UpdateStockQuantity.php`) සකස් කිරීම</strong></p>
+            <p>`app/Events/SaleProcessed.php` ගොනුව විවෘත කර, constructor එක තුළ, සිදු වූ විකිණීමට අදාළ `Sale` model එක ලබාගැනීමට සකසන්න.</p>
+            <p>ඉන්පසු, `app/Listeners/UpdateStockQuantity.php` ගොනුවේ `handle()` method එක තුළ, එම `Sale` model එකෙන් විකිණූ භාණ්ඩ (sale items) ලබාගෙන, `@foreach` loop එකක් මගින් එක් එක් නිෂ්පාදනයේ `quantity` එක අඩු කිරීමට අවශ්‍ය Eloquent කේතය ලියන්න.</p>
+            <div class="code-block">
+// In UpdateStockQuantity.php -> handle()
+public function handle(SaleProcessed $event): void
+{
+    foreach ($event->sale->saleItems as $item) {
+        $product = $item->product;
+        $product->quantity -= $item->qty;
+        $product->save();
+    }
+}
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: POS Component එකෙන් Event එක Dispatch කිරීම</strong></p>
+            <p>අප 6 වන මොඩියුලයේදී සෑදූ `PointOfSale` Livewire component එකේ (හෝ ඔබගේ POS Controller එකේ), විකිණීම දත්ත සමුදායේ සටහන් කළ වහාම, `SaleProcessed` event එක dispatch කරන්න.</p>
+            <div class="code-block">
+// In PointOfSale.php -> processSale()
+use App\Events\SaleProcessed;
+// ...
+// After saving the sale to the database...
+$newSale = Sale::create([...]);
+// ...
+SaleProcessed::dispatch($newSale);
+            </div>
+            
+            <p class="mt-3"><strong>පියවර 3: ඉන්වෙන්ටරි පිටුව (`inventory.blade.php`) නිර්මාණය කිරීම</strong></p>
+            <p>`InventoryController` එකක් සහ ඊට අදාළ route එකක් සාදන්න. Controller එකේ `index` method එක තුළ, තොග අඩු (`quantity <= reorder_level`) සහ සියලුම නිෂ්පාදන ලබාගෙන view එකට යවන්න. View එක තුළ, Bootstrap table භාවිතයෙන් එම දත්ත පෙන්වන්න. තොග අඩු භාණ්ඩ සඳහා විශේෂ වර්ණයක් යොදන්න.</p>
+            
+            <p class="mt-2">දැන්, POS පද්ධතියෙන් විකිණීමක් සිදු කර, ඉන්වෙන්ටරි පිටුවට ගොස් බලන්න. අදාළ නිෂ්පාදනවල තොග ප්‍රමාණය ස්වයංක්‍රීයව අඩු වී ඇත්නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module7.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 7)</a>
+            <a href="module9.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 9) ››</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF--8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Spring Boot Tutorial: Simple Banking API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background-color: #6DB33F; /* Spring Green */
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,.03);
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .shell-code {
+            background-color: #333;
+            color: #fff;
+        }
+        code {
+            color: #e6db74;
+        }
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .function {
+            color: #61afef;
+        }
+        .string {
+            color: #98c379;
+        }
+        .annotation {
+            color: #abb2bf;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">Build a Banking API with Java Spring Boot ☕</h1>
+            <p class="lead">A Beginner's Guide to Creating a Simple Bank Service with REST Endpoints.</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">From the Command Line to the Web! 🌐</h4>
+            <p>You've built applications that run in the terminal. Now, let's create a backend service that can be accessed over the internet. This is the foundation of modern web applications.</p>
+            <hr>
+            <p class="mb-0">In this tutorial, we will use **Java Spring Boot**, a powerful framework that makes building robust web services incredibly fast and easy. We will build a simple banking API that can show an account balance, process deposits, and handle withdrawals.</p>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 0: Prerequisites & Goal 🎯
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Project Goal</h5>
+                <p>To create a simple REST API with three endpoints:</p>
+                <ul>
+                    <li>`GET /api/account` - Fetches the current balance.</li>
+                    <li>`POST /api/account/deposit` - Adds money to the account.</li>
+                    <li>`POST /api/account/withdraw` - Removes money from the account.</li>
+                </ul>
+                <h5 class="card-title mt-4">What You'll Need</h5>
+                <ul>
+                    <li><strong>Java Development Kit (JDK)</strong>: Version 17 or newer is recommended.</li>
+                    <li><strong>An IDE</strong>: IntelliJ IDEA, Eclipse, or Visual Studio Code with Java extensions.</li>
+                    <li><strong>Maven or Gradle</strong>: A build tool, usually integrated into your IDE.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 1: Setting Up the Spring Boot Project 🌱
+            </div>
+            <div class="card-body">
+                <p>The easiest way to start a new Spring Boot project is by using the **Spring Initializr**.</p>
+                <ol>
+                    <li>Go to the website: <a href="https://start.spring.io" target="_blank">start.spring.io</a></li>
+                    <li>Fill in the project metadata as shown:
+                        <ul>
+                            <li><strong>Project:</strong> Maven</li>
+                            <li><strong>Language:</strong> Java</li>
+                            <li><strong>Spring Boot:</strong> A recent stable version (e.g., 3.3.x)</li>
+                            <li><strong>Group:</strong> `com.example`</li>
+                            <li><strong>Artifact:</strong> `simple-bank`</li>
+                            <li><strong>Packaging:</strong> Jar</li>
+                            <li><strong>Java:</strong> 17</li>
+                        </ul>
+                    </li>
+                    <li>In the "Dependencies" section on the right, click "Add Dependencies" and add the following:
+                        <ul>
+                            <li><strong>Spring Web</strong>: For building RESTful web applications.</li>
+                            <li><strong>Spring Data JPA</strong>: For database interaction.</li>
+                            <li><strong>H2 Database</strong>: An in-memory database, perfect for development.</li>
+                        </ul>
+                    </li>
+                    <li>Click the "Generate" button. A ZIP file will be downloaded.</li>
+                    <li>Unzip the file and open the project folder in your IDE.</li>
+                </ol>
+                
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 2: The Data Model (The `Account` Entity) 🏛️
+            </div>
+            <div class="card-body">
+                <p>An **Entity** is a Java class that represents a table in our database. We need one to store our account information.</p>
+                <p>Inside `src/main/java/com/example/simplebank`, create a new Java class named `Account.java`.</p>
+                <pre><code><span class="keyword">package</span> com.example.simplebank;
+
+<span class="keyword">import</span> jakarta.persistence.Entity;
+<span class="keyword">import</span> jakarta.persistence.Id;
+<span class="keyword">import</span> jakarta.persistence.GeneratedValue;
+<span class="keyword">import</span> jakarta.persistence.GenerationType;
+
+<span class="annotation">@Entity</span> <span class="comment">// Tells JPA this class is a database entity</span>
+<span class="keyword">public class</span> Account {
+
+    <span class="annotation">@Id</span> <span class="comment">// Marks this field as the primary key</span>
+    <span class="annotation">@GeneratedValue(strategy = GenerationType.IDENTITY)</span> <span class="comment">// Auto-increments the ID</span>
+    <span class="keyword">private</span> Long id;
+
+    <span class="keyword">private double</span> balance;
+
+    <span class="comment">// Constructors, Getters, and Setters</span>
+    <span class="keyword">public</span> <span class="function">Account</span>() {}
+
+    <span class="keyword">public</span> Long <span class="function">getId</span>() { <span class="keyword">return</span> id; }
+    <span class="keyword">public void</span> <span class="function">setId</span>(Long id) { <span class="keyword">this</span>.id = id; }
+
+    <span class="keyword">public double</span> <span class="function">getBalance</span>() { <span class="keyword">return</span> balance; }
+    <span class="keyword">public void</span> <span class="function">setBalance</span>(<span class="keyword">double</span> balance) { <span class="keyword">this</span>.balance = balance; }
+}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 3: The Repository (The Data Access Layer) 🗄️
+            </div>
+            <div class="card-body">
+                <p>A **Repository** is an interface that handles all the database operations (like find, save, delete) for an entity. The magic of Spring Data JPA is that we only need to define the interface; Spring provides the implementation automatically!</p>
+                <p>Create a new Java interface named `AccountRepository.java`.</p>
+                <pre><code><span class="keyword">package</span> com.example.simplebank;
+
+<span class="keyword">import</span> org.springframework.data.jpa.repository.JpaRepository;
+<span class="keyword">import</span> org.springframework.stereotype.Repository;
+
+<span class="annotation">@Repository</span>
+<span class="keyword">public interface</span> AccountRepository <span class="keyword">extends</span> JpaRepository&lt;Account, Long&gt; {
+    <span class="comment">// By extending JpaRepository, we get methods like save(), findById(), findAll(), etc.
+    // for our Account entity, without writing any code!</span>
+}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 4: The Service (The Business Logic) ⚙️
+            </div>
+            <div class="card-body">
+                <p>A **Service** class holds the core logic of our application. It sits between the web controller and the data repository.</p>
+                <p>Create a new Java class named `AccountService.java`.</p>
+                <pre><code><span class="keyword">package</span> com.example.simplebank;
+
+<span class="keyword">import</span> org.springframework.beans.factory.annotation.Autowired;
+<span class="keyword">import</span> org.springframework.stereotype.Service;
+<span class="keyword">import</span> jakarta.annotation.PostConstruct;
+
+<span class="annotation">@Service</span>
+<span class="keyword">public class</span> AccountService {
+
+    <span class="annotation">@Autowired</span> <span class="comment">// Asks Spring to provide an instance of AccountRepository</span>
+    <span class="keyword">private</span> AccountRepository accountRepository;
+
+    <span class="comment">// Create a default account with a starting balance when the application starts</span>
+    <span class="annotation">@PostConstruct</span>
+    <span class="keyword">private void</span> <span class="function">init</span>() {
+        Account account = <span class="keyword">new</span> <span class="function">Account</span>();
+        account.<span class="function">setBalance</span>(<span class="number">100.00</span>); <span class="comment">// Initial balance</span>
+        accountRepository.<span class="function">save</span>(account);
+    }
+    
+    <span class="keyword">public</span> Account <span class="function">deposit</span>(<span class="keyword">double</span> amount) {
+        <span class="comment">// For simplicity, we'll always use the first account (ID 1)</span>
+        Account account = accountRepository.<span class="function">findById</span>(1L).orElseThrow(() -> <span class="keyword">new</span> <span class="function">RuntimeException</span>(<span class="string">"Account not found"</span>));
+        account.<span class="function">setBalance</span>(account.<span class="function">getBalance</span>() + amount);
+        <span class="keyword">return</span> accountRepository.<span class="function">save</span>(account);
+    }
+
+    <span class="keyword">public</span> Account <span class="function">withdraw</span>(<span class="keyword">double</span> amount) {
+        Account account = accountRepository.<span class="function">findById</span>(1L).orElseThrow(() -> <span class="keyword">new</span> <span class="function">RuntimeException</span>(<span class="string">"Account not found"</span>));
+        <span class="keyword">if</span> (account.<span class="function">getBalance</span>() &lt; amount) {
+            <span class="keyword">throw new</span> <span class="function">RuntimeException</span>(<span class="string">"Insufficient funds"</span>);
+        }
+        account.<span class="function">setBalance</span>(account.<span class="function">getBalance</span>() - amount);
+        <span class="keyword">return</span> accountRepository.<span class="function">save</span>(account);
+    }
+
+    <span class="keyword">public double</span> <span class="function">getBalance</span>() {
+        Account account = accountRepository.<span class="function">findById</span>(1L).orElseThrow(() -> <span class="keyword">new</span> <span class="function">RuntimeException</span>(<span class="string">"Account not found"</span>));
+        <span class="keyword">return</span> account.<span class="function">getBalance</span>();
+    }
+}
+</code></pre>
+                 <div class="alert alert-light mt-3">
+                    <strong>Key Concept: Dependency Injection.</strong> The `@Autowired` annotation is a core feature of Spring. Instead of us creating an `AccountRepository` object manually, we just declare it, and Spring "injects" a ready-to-use instance for us.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 5: The Controller (The API Endpoints) 🔌
+            </div>
+            <div class="card-body">
+                <p>A **Controller** is a class that listens for incoming HTTP requests and directs them to the right service method. This is how we expose our application to the outside world.</p>
+                <p>Create a new Java class named `AccountController.java`.</p>
+                <pre><code><span class="keyword">package</span> com.example.simplebank;
+
+<span class="keyword">import</span> org.springframework.beans.factory.annotation.Autowired;
+<span class="keyword">import</span> org.springframework.http.ResponseEntity;
+<span class="keyword">import</span> org.springframework.web.bind.annotation.*;
+
+<span class="annotation">@RestController</span> <span class="comment">// Marks this as a controller for REST APIs</span>
+<span class="annotation">@RequestMapping("/api/account")</span> <span class="comment">// All endpoints in this class start with /api/account</span>
+<span class="keyword">public class</span> AccountController {
+
+    <span class="annotation">@Autowired</span>
+    <span class="keyword">private</span> AccountService accountService;
+
+    <span class="annotation">@GetMapping</span>
+    <span class="keyword">public</span> ResponseEntity&lt;Double&gt; <span class="function">getBalance</span>() {
+        <span class="keyword">return</span> ResponseEntity.<span class="function">ok</span>(accountService.<span class="function">getBalance</span>());
+    }
+
+    <span class="annotation">@PostMapping("/deposit")</span>
+    <span class="keyword">public</span> ResponseEntity&lt;Account&gt; <span class="function">deposit</span>(<span class="annotation">@RequestParam</span> Double amount) {
+        <span class="keyword">return</span> ResponseEntity.<span class="function">ok</span>(accountService.<span class="function">deposit</span>(amount));
+    }
+
+    <span class="annotation">@PostMapping("/withdraw")</span>
+    <span class="keyword">public</span> ResponseEntity&lt;?&gt; <span class="function">withdraw</span>(<span class="annotation">@RequestParam</span> Double amount) {
+        <span class="keyword">try</span> {
+            <span class="keyword">return</span> ResponseEntity.<span class="function">ok</span>(accountService.<span class="function">withdraw</span>(amount));
+        <span class="keyword">} catch</span> (RuntimeException e) {
+            <span class="comment">// Return a 400 Bad Request status with the error message</span>
+            <span class="keyword">return</span> ResponseEntity.<span class="function">badRequest</span>().<span class="function">body</span>(e.<span class="function">getMessage</span>());
+        }
+    }
+}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 6: Configure & Run The Application! 🚀
+            </div>
+            <div class="card-body">
+                <p>We need to tell Spring Boot how to access our H2 in-memory database and enable its web console.</p>
+                <p>Open the file `src/main/resources/application.properties` and add the following lines:</p>
+                <pre><code><span class="comment"># Enable H2 web console</span>
+spring.h2.console.enabled=true
+<span class="comment"># Set the path for the console</span>
+spring.h2.console.path=/h2-console
+
+<span class="comment"># Datasource Properties for H2</span>
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+</code></pre>
+                <h5 class="mt-4">Running the Application</h5>
+                <p>Find the file `SimpleBankApplication.java` in your main package. It will have a `main` method. You can run the application by simply running this file from your IDE.</p>
+                <p>Alternatively, open a terminal in the project's root directory and run:</p>
+                <pre class="shell-code"><code>./mvnw spring-boot:run</code></pre>
+                
+                <h5 class="mt-4">Testing the API</h5>
+                <p>Once the server is running (usually on port 8080), you can test your endpoints using a tool like `curl` or Postman.</p>
+                
+                <p><strong>1. Get Balance:</strong></p>
+                <pre class="shell-code"><code>curl http://localhost:8080/api/account</code></pre>
+                <p><em>Expected Output: `100.0`</em></p>
+                
+                <p><strong>2. Make a Deposit:</strong></p>
+                <pre class="shell-code"><code>curl -X POST "http://localhost:8080/api/account/deposit?amount=50.50"</code></pre>
+                <p><em>Expected Output: A JSON object with the new balance of `150.5`</em></p>
+
+                <p><strong>3. Make a Withdrawal:</strong></p>
+                <pre class="shell-code"><code>curl -X POST "http://localhost:8080/api/account/withdraw?amount=20"</code></pre>
+                <p><em>Expected Output: A JSON object with the new balance of `130.5`</em></p>
+
+                <p><strong>4. Try to Withdraw too much:</strong></p>
+                <pre class="shell-code"><code>curl -X POST "http://localhost:8080/api/account/withdraw?amount=500"</code></pre>
+                <p><em>Expected Output: `Insufficient funds`</em></p>
+            </div>
+        </div>
+        
+        <div class="alert alert-success my-5">
+            <h4 class="alert-heading">Congratulations! You've Built a Java REST API! 🎉</h4>
+            <p>You have successfully created a fully functional backend service with Java Spring Boot. You learned how Spring's powerful components work together:</p>
+            <ul>
+                <li><strong>`@Entity`</strong> to model your data.</li>
+                <li><strong>`@Repository`</strong> to handle data access automatically.</li>
+                <li><strong>`@Service`</strong> to implement your core business rules.</li>
+                <li><strong>`@RestController`</strong> to expose your logic to the web.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">This project is the starting point for building much larger and more complex applications. You can now explore adding more features like multiple accounts, user authentication, and transaction histories.</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

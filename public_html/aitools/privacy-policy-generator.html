@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy Generator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="Create a basic Privacy Policy for your website or app for free. Enter your details to generate a standard privacy policy page instantly to inform users about your data practices.">
+    <meta name="keywords" content="privacy policy generator, free privacy policy, website policy generator, gdpr privacy policy, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/privacy-policy-generator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/privacy-policy-generator.html">
+    <meta property="og:title" content="Privacy Policy Generator | EgoTECH">
+    <meta property="og:description" content="Create a basic Privacy Policy for your website or app for free.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/privacy-policy-generator.html">
+    <meta property="twitter:title" content="Privacy Policy Generator | EgoTECH">
+    <meta property="twitter:description" content="Create a basic Privacy Policy for your website or app for free.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        #policy-output {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            height: 600px;
+            overflow-y: scroll;
+            font-size: 0.9rem;
+        }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none; }
+            #policy-output {
+                border: none;
+                height: auto;
+                overflow-y: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm no-print">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="text-center mb-5 no-print">
+            <h1 class="display-5 fw-bold text-dark mb-2">Privacy Policy Generator</h1>
+            <p class="text-muted fs-5">Fill in your details to generate a basic Privacy Policy for your website.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 no-print">
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4">
+                    <h5 class="fw-semibold mb-3">Your Details</h5>
+                    <div class="mb-3">
+                        <label for="company-name" class="form-label">Company Name</label>
+                        <input type="text" id="company-name" class="form-control" placeholder="Your Company LLC">
+                    </div>
+                    <div class="mb-3">
+                        <label for="website-name" class="form-label">Website Name</label>
+                        <input type="text" id="website-name" class="form-control" placeholder="My Awesome Website">
+                    </div>
+                     <div class="mb-3">
+                        <label for="website-url" class="form-label">Website URL</label>
+                        <input type="url" id="website-url" class="form-control" placeholder="https://example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact-email" class="form-label">Contact Email</label>
+                        <input type="email" id="contact-email" class="form-control" placeholder="contact@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">What kind of information do you collect?</label>
+                         <div class="form-check">
+                            <input class="form-check-input info-type" type="checkbox" value="cookies" id="info-cookies" checked>
+                            <label class="form-check-label" for="info-cookies">Cookies and Usage Data</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input info-type" type="checkbox" value="personal" id="info-personal" checked>
+                            <label class="form-check-label" for="info-personal">Personal Information (name, email, etc.)</label>
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                         <button id="generate-btn" class="btn btn-primary btn-lg">Generate</button>
+                    </div>
+                </div>
+                 <div class="alert alert-warning mt-4">
+                    <strong>Disclaimer:</strong> This is a generic template and is not a substitute for legal advice. Consult a legal professional to ensure compliance with all applicable laws like GDPR, CCPA, etc.
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                 <div class="d-flex justify-content-between align-items-center mb-2 no-print">
+                    <h5 class="fw-semibold mb-0">Generated Privacy Policy</h5>
+                    <div>
+                        <button id="copy-btn" class="btn btn-sm btn-outline-secondary"><i class="bi bi-clipboard"></i> Copy HTML</button>
+                        <button id="print-btn" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> Print</button>
+                    </div>
+                </div>
+                <div id="policy-output" class="p-4">
+                    <p class="text-muted">Your generated text will appear here after you fill in the details and click "Generate".</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const generateBtn = document.getElementById('generate-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const printBtn = document.getElementById('print-btn');
+            const outputDiv = document.getElementById('policy-output');
+
+            const inputs = {
+                companyName: document.getElementById('company-name'),
+                websiteName: document.getElementById('website-name'),
+                websiteUrl: document.getElementById('website-url'),
+                contactEmail: document.getElementById('contact-email')
+            };
+
+            function generatePolicy() {
+                const company = inputs.companyName.value || '[Company Name]';
+                const website = inputs.websiteName.value || '[Website Name]';
+                const url = inputs.websiteUrl.value || '[Website URL]';
+                const email = inputs.contactEmail.value || '[Contact Email]';
+                const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                let infoCollectionSection = '';
+                if(document.getElementById('info-personal').checked) {
+                    infoCollectionSection += `
+                        <p>While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). Personally identifiable information may include, but is not limited to:</p>
+                        <ul>
+                            <li>Email address</li>
+                            <li>First name and last name</li>
+                            <li>Cookies and Usage Data</li>
+                        </ul>`;
+                }
+                 if(document.getElementById('info-cookies').checked) {
+                    infoCollectionSection += `
+                        <p>We may also collect information on how the Service is accessed and used ("Usage Data"). This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>`;
+                }
+
+                const template = `
+                    <h2><strong>Privacy Policy for ${company}</strong></h2>
+                    <p>At ${website}, accessible from ${url}, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by ${website} and how we use it.</p>
+                    <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us through email at ${email}</p>
+
+                    <h3>Information We Collect</h3>
+                    ${infoCollectionSection}
+
+                    <h3>Use of Data</h3>
+                    <p>${company} uses the collected data for various purposes:</p>
+                    <ul>
+                        <li>To provide and maintain our Service</li>
+                        <li>To notify you about changes to our Service</li>
+                        <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
+                        <li>To provide customer support</li>
+                        <li>To gather analysis or valuable information so that we can improve our Service</li>
+                        <li>To monitor the usage of our Service</li>
+                        <li>To detect, prevent and address technical issues</li>
+                    </ul>
+
+                    <h3>Log Files</h3>
+                    <p>${website} follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.</p>
+                    
+                    <h3>Children's Information</h3>
+                    <p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
+                    <p>${website} does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>
+                    
+                    <h3>Changes to This Privacy Policy</h3>
+                    <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We will let you know via email and/or a prominent notice on our Service, prior to the change becoming effective and update the "effective date" at the top of this Privacy Policy.</p>
+                    
+                    <p><em>This policy is effective as of ${today}</em></p>
+                `;
+                outputDiv.innerHTML = template;
+            }
+
+            generateBtn.addEventListener('click', generatePolicy);
+
+            copyBtn.addEventListener('click', () => {
+                const htmlToCopy = outputDiv.innerHTML;
+                 if (!htmlToCopy.includes('Privacy Policy for')) {
+                     alert('Please generate the policy first!');
+                     return;
+                }
+                navigator.clipboard.writeText(htmlToCopy).then(() => {
+                    alert('HTML copied to clipboard!');
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            });
+
+            printBtn.addEventListener('click', () => {
+                 if (!outputDiv.innerHTML.includes('Privacy Policy for')) {
+                     alert('Please generate the policy first!');
+                     return;
+                }
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>

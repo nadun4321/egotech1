@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 03: අවශ්‍යතා විශ්ලේෂණය සහ පිරිවිතර</title>
+    <meta name="description" content="මෘදුකාංග ව්‍යාපෘතියක සාර්ථකත්වයට අත්‍යවශ්‍ය වන අවශ්‍යතා විශ්ලේෂණය (Requirements Analysis) යනු කුමක්දැයි ඉගෙන ගන්න. ක්‍රියාකාරී සහ ක්‍රියාකාරී නොවන අවශ්‍යතා හඳුනාගැනීම සහ SRS ලේඛනයක් සැකසීම පිළිබඳව අධ්‍යයනය කරන්න.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .content-section ul {
+            padding-left: 25px;
+        }
+        .req-type-card {
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #0d6efd;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .req-type-card h4 {
+            color: #0d6efd;
+        }
+        .req-type-card.non-functional {
+            border-left-color: #6f42c1;
+        }
+        .req-type-card.non-functional h4 {
+            color: #6f42c1;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 03: අවශ්‍යතා විශ්ලේෂණය සහ පිරිවිතර (Requirements Analysis)</h1>
+            <p class="lead mb-0">ඕනෑම මෘදුකාංග ව්‍යාපෘතියක අත්තිවාරම නිවැරදිව දමා ගැනීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>"අවශ්‍යතා" යනු ඇයි මෙතරම් වැදගත්?</h3>
+            <p>
+                පෙර මොඩියුලයේදී, මෘදුකාංගයක් නිර්මාණය කිරීම සඳහා විවිධ SDLC ආකෘති ඇති බව අපි ඉගෙන ගත්තෙමු. ඔබ කුමන ආකෘතිය තෝරා ගත්තත්, සෑම ව්‍යාපෘතියක්ම ආරම්භ වන්නේ එකම තැනකිනි: <strong>අවශ්‍යතා (Requirements)</strong> හඳුනා ගැනීම. සරලවම කිවහොත්, ඔබ නිවසක් තැනීමට පෙර එහි කාමර කීයක් තිබිය යුතුද, කුස්සිය කොතැනද, නාන කාමර කීයක් අවශ්‍යද යන්න නොදන්නේ නම්, ඔබට එම නිවස තැනිය නොහැක. මෘදුකාංගයක් නිර්මාණය කිරීමද එසේමය. "මෘදුකාංගයෙන් ඉටු විය යුත්තේ කුමක්ද?" සහ "එය ක්‍රියා කළ යුත්තේ කෙසේද?" යන්න පැහැදිලිව නිර්වචනය කර ගැනීම අවශ්‍යතා විශ්ලේෂණයේදී සිදුවේ.
+            </p>
+            <p>
+                මෙය මෘදුකාංග සංවර්ධන ජීවන චක්‍රයේ <strong>වඩාත්ම තීරණාත්මක අදියරයි.</strong> මෙම අදියරේදී සිදුවන කුඩා වැරැද්දක් හෝ වරදවා වටහා ගැනීමක්, පසුව නිවැරදි කිරීමට යන විට විශාල කාලයක් සහ මුදලක් වැය වීමට හේතු විය හැක. එබැවින්, ශක්තිමත් අත්තිවාරමක් දැමීම මෙම අදියරේ ප්‍රධාන අරමුණයි.
+            </p>
+
+            <h3>අවශ්‍යතා වර්ග (Types of Requirements)</h3>
+            <p>
+                මෘදුකාංගයක අවශ්‍යතා ප්‍රධාන කාණ්ඩ දෙකකට බෙදිය හැක. මෙම වෙනස තේරුම් ගැනීම ඉංජිනේරුවෙකුට ඉතා වැදගත් වේ.
+            </p>
+
+            <div class="req-type-card">
+                <h4>1. ක්‍රියාකාරී අවශ්‍යතා (Functional Requirements)</h4>
+                <p><strong>"මෘදුකාංගය කළ යුත්තේ කුමක්ද?"</strong> (What the system should DO?) යන ප්‍රශ්නයට පිළිතුරු සපයයි. මේවා මෘදුකාංගයේ මූලික ක්‍රියාකාරීත්වයන් සහ විශේෂාංග (features) වේ.</p>
+                <strong>උදාහරණ:</strong>
+                <ul>
+                    <li>පරිශීලකයෙකුට පරිශීලක නාමය (username) සහ මුරපදය (password) යොදා පද්ධතියට පිවිසීමට (login) හැකි විය යුතුය.</li>
+                    <li>පද්ධතිය මගින් පාරිභෝගිකයෙකුගේ සාප්පු කරත්තයේ (shopping cart) ඇති භාණ්ඩවල මුළු වටිනාකම ගණනය කළ යුතුය.</li>
+                    <li>ශිෂ්‍යයෙකුට පාඨමාලා සඳහා මාර්ගගතව (online) ලියාපදිංචි වීමට හැකි විය යුතුය.</li>
+                    <li>පරිපාලකයෙකුට (admin) නව පරිශීලක ගිණුම් සෑදීමට හැකි විය යුතුය.</li>
+                </ul>
+            </div>
+
+            <div class="req-type-card non-functional">
+                <h4>2. ක්‍රියාකාරී නොවන අවශ්‍යතා (Non-Functional Requirements)</h4>
+                <p><strong>"මෘදුකාංගය තම කාර්යයන් ඉටු කළ යුත්තේ කෙසේද?"</strong> (How the system should BE?) යන ප්‍රශ්නයට පිළිතුරු සපයයි. මේවා මෘදුකාංගයේ ගුණාත්මකභාවය, කාර්යසාධනය සහ ආරක්ෂාව වැනි ලක්ෂණ නිර්වචනය කරයි.</p>
+                <strong>උදාහරණ:</strong>
+                <ul>
+                    <li><strong>කාර්යසාධනය (Performance):</strong> වෙබ් අඩවියේ මුල් පිටුව තත්පර 2ක් ඇතුළත load විය යුතුය.</li>
+                    <li><strong>ආරක්ෂාව (Security):</strong> සියලුම පරිශීලක මුරපද දත්ත සමුදායේ (database) සංකේතනය (encrypt) කර ගබඩා කළ යුතුය.</li>
+                    <li><strong>විශ්වසනීයත්වය (Reliability):</strong> පද්ධතිය 99.9% ක කාලයක් බිඳ වැටීමකින් තොරව ක්‍රියාත්මක විය යුතුය (high availability).</li>
+                    <li><strong>පරිශීලක-හිතකාමී බව (Usability):</strong> පරිශීලකයෙකුට කිසිදු පුහුණුවකින් තොරව මිනිත්තු 10ක් ඇතුළත භාණ්ඩයක් මිලදී ගැනීමේ ක්‍රියාවලිය සම්පූර්ණ කිරීමට හැකි විය යුතුය.</li>
+                </ul>
+            </div>
+
+            <h3>අවශ්‍යතා ඉංජිනේරු ක්‍රියාවලිය</h3>
+            <p>
+                අවශ්‍යතා හඳුනාගෙන, ඒවා විශ්ලේෂණය කර, ලේඛනගත කිරීමේ ක්‍රමානුකූල ක්‍රියාවලිය "අවශ්‍යතා ඉංජිනේරු විද්‍යාව" (Requirements Engineering) ලෙස හැඳින්වේ. එහි ප්‍රධාන පියවර කිහිපයකි:
+            </p>
+            <ol>
+                <li><strong>අවශ්‍යතා හඳුනා ගැනීම (Elicitation):</strong> පාර්ශවකරුවන් (stakeholders - එනම්, පාරිභෝගිකයන්, කළමනාකරුවන්, පරිශීලකයන්) සමග සාකච්ඡා කිරීම, සම්මුඛ සාකච්ඡා පැවැත්වීම, සහ සමීක්ෂණ හරහා අවශ්‍යතා එක් රැස් කිරීම.</li>
+                <li><strong>අවශ්‍යතා විශ්ලේෂණය (Analysis):</strong> එකතු කරගත් තොරතුරු විශ්ලේෂණය කර, ඒවායේ ඇති ගැටුම්, අපැහැදිලි තැන් සහ අඩුපාඩු හඳුනා ගැනීම.</li>
+                <li><strong>අවශ්‍යතා පිරිවිතර කිරීම (Specification):</strong> විශ්ලේෂණය කර, දෙපාර්ශවයම එකඟ වූ අවශ්‍යතා, පැහැදිලිව සහ නිශ්චිතව ලේඛනගත කිරීම. මේ සඳහා සකසන ලියවිල්ල <strong>මෘදුකාංග අවශ්‍යතා පිරිවිතරය (Software Requirements Specification - SRS)</strong> ලෙස හැඳින්වේ. මෙය සංවර්ධන කණ්ඩායම සහ පාරිභෝගිකයා අතර ඇතිවන ගිවිසුමක් වැනිය.</li>
+                <li><strong>අවශ්‍යතා වලංගුකරණය (Validation):</strong> SRS ලේඛනයේ ඇති අවශ්‍යතා, පාරිභෝගිකයාගේ සැබෑ අවශ්‍යතාම දැයි නැවත තහවුරු කර ගැනීම.</li>
+            </ol>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                හොඳින් ලියන ලද, පැහැදිලි අවශ්‍යතා මාලාවක් යනු සාර්ථක මෘදුකාංග ව්‍යාපෘතියක කොඳු නාරටියයි. එය සංවර්ධන කණ්ඩායමට නිවැරදි මග පෙන්වීමක් ලබා දෙන අතර, ව්‍යාපෘතිය අතරමගදී සිදුවන අනවශ්‍ය වෙනස්කම් සහ වරදවා වටහා ගැනීම් අවම කරයි. 
+            </p>
+            <p>
+                දැන් අපි මෘදුකාංගයෙන් ඉටු විය යුතු දේ (WHAT) පිළිබඳව පැහැදිලිව දන්නා නිසා, අපගේ මීළඟ පියවර වන්නේ එම අවශ්‍යතාවලට අනුව මෘදුකාංගය ක්‍රියාත්මක වන ආකාරය (HOW) පිළිබඳව දෘශ්‍ය ආකෘතියක් (visual model) නිර්මාණය කිරීමයි. ඒ සඳහා අප ඊළඟ මොඩියුලයේදී, <strong>"UML භාවිතයෙන් පද්ධති ආකෘති නිර්මාණය"</strong> පිළිබඳව ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

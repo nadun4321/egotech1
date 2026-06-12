@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Features සහ Target වෙන් කරගැනීම | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 4 of our Sinhala Machine Learning course. Learn the critical step of splitting your Pandas DataFrame into features (X - Independent Variables) and the target (y - Dependent Variable) for model training.">
+    <meta name="keywords" content="features and target split, independent vs dependent variable, preparing data for machine learning, pandas drop column, selecting columns pandas, x and y in machine learning sinhala, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module4.html">
+
+    <meta property="og:title" content="Module 4: Features සහ Target වෙන් කරගැනීම">
+    <meta property="og:description" content="Learn the essential data preparation step of separating your dataset into what you know (Features, X) and what you want to predict (Target, y).">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module4-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module4.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #198754;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 4 of 10</p>
+            <h1>Features සහ Target වෙන් කරගැනීම</h1>
+            <p class="lead mt-3">අපගේ ML model එකට "උගන්වන්න" පෙර, එයට ප්‍රශ්න පත්‍රය සහ පිළිතුරු පත්‍රය වෙන් කර දිය යුතුය. ඒ පියවර දැන් ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module3.html">Module 3</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 4: Splitting Features & Target</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>පසුගිය මොඩියුලයේදී, අපි Python ලෝකයේ දත්ත විශ්ලේෂණය සඳහා ඇති ප්‍රබලම මෙවලම වන Pandas library එකට හඳුන්වා දීමක් ලබා ගත්තෙමු. අපි අපගේ ශිෂ්‍ය ලකුණු දත්ත, DataFrame නම් වූ පිළිවෙලට සකස් කළ වගුවකට load කර, `head()` සහ `describe()` වැනි විධාන මගින් එහි මූලික ගුණාංග පරීක්ෂා කළෙමු. දැන් අපගේ දත්ත program එක තුළ සුරක්ෂිතව ඇත. ඊළඟට ඇත්තේ Machine Learning model එකක් ගොඩනැගීමේ ක්‍රියාවලියේ ඇති, තීරණාත්මකම දත්ත පිළියෙල කිරීමේ පියවරකි.</p>
+            <p>
+                එය නම්, අපගේ සම්පූර්ණ දත්ත කට්ටලය, model එකට ඉගෙන ගැනීමට අවශ්‍ය කොටස් දෙකකට වෙන් කිරීමයි: <span class="key-term">Features (X)</span> සහ <span class="key-term">Target (y)</span>. මෙම මොඩියුලය සම්පූර්ණයෙන්ම වෙන්වන්නේ මෙම ක්‍රියාවලිය පැහැදිලි කිරීමටයි. මෙය නිවැරදිව තේරුම් ගැනීම, ඔබගේ සම්පූර්ණ ML ගමනටම අතිශයින් වැදගත් වනු ඇත.
+            </p>
+
+            <h2>ML Models වලට X → y Mapping එකක් අවශ්‍ය ඇයි?</h2>
+            <p>
+                අපි Module 1 හිදී කතා කළා, Supervised Machine Learning යනු දත්ත සහ ඊට අදාළ පිළිතුරු ලබා දී, පරිගණකයට ඒ අතර ඇති සම්බන්ධතාවය ඉගෙන ගැනීමට සැලැස්වීම බව. මෙය හරියටම අප දැන් කිරීමට සූදානම් වන දෙයයි.
+            </p>
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> විභාගයකට පාඩම් කරන ශිෂ්‍යයෙකු ගැන සිතන්න. ශිෂ්‍යයාට Past Papers පොතක් ලැබේ. එම පොතේ ප්‍රශ්න (Questions) සහ ඒවයේ පිළිතුරු (Answers) යන දෙකම ඇත. ශිෂ්‍යයා කරන්නේ ප්‍රශ්නය කියවා, පිළිතුර අධ්‍යයනය කර, ප්‍රශ්නය සහ පිළිතුර අතර ඇති සම්බන්ධය ඉගෙන ගැනීමයි. දහස් ගණනක් ප්‍රශ්න සහ පිළිතුරු මෙසේ අධ්‍යයනය කළ පසු, ශිෂ්‍යයාගේ මොළය තුළ රටාවක් ගොඩනැගේ. ඉන්පසු, සැබෑ විභාගයේදී, මින් පෙර නොදුටු අලුත් ප්‍රශ්නයක් (new question) දුටු විට, ඉගෙනගත් රටාව මත පදනම්ව, ඊට අදාළ පිළිතුර (answer) කුමක් විය හැකිදැයි අනුමාන කිරීමට ශිෂ්‍යයාට හැකියාව ලැබේ.</p>
+                <p class="mt-3">අපගේ ML model එකත් මේ ශිෂ්‍යයා වැනිය.
+                <ul>
+                    <li><span class="key-term">Features (X)</span> යනු ප්‍රශ්න පත්‍රයයි (Past Questions).</li>
+                    <li><span class="key-term">Target (y)</span> යනු පිළිතුරු පත්‍රයයි (Marking Scheme).</li>
+                </ul>
+                අපි model එකට X සහ y යන දෙකම ලබා දී එය "පුහුණු" (train) කරන්නේ, හරියට ශිෂ්‍යයාට Past Papers පොත ලබා දෙනවා වැනිය. Model එක, X සහ y අතර ඇති රටාව ඉගෙන ගනී. පුහුණුව අවසන් වූ පසු, අපි model එකට අලුත් X එකක් (අලුත් ශිෂ්‍යයෙකුගේ විෂය ලකුණු) ලබා දී, ඊට අදාළ y (ඔහුගේ Final Score) එක predict කරන ලෙස ඉල්ලා සිටිමු.</p>
+            </div>
+            <p>
+                එබැවින්, model එක පුහුණු කිරීමට පෙර, අපගේ සම්පූර්ණ DataFrame එකෙන්, "ප්‍රශ්න ටික" (X) සහ "පිළිතුරු ටික" (y) පැහැදිලිව වෙන් කර, කොටස් දෙකක් ලෙස සකස් කිරීම අනිවාර්ය වේ.
+            </p>
+            
+            <h2>Independent Variables (X) = Subject Marks</h2>
+            <p>
+                Independent Variables හෙවත් Features (X) යනු අපගේ අනාවැකිය කිරීමට පදනම් කරගන්නා තොරතුරුයි. අපගේ ව්‍යාපෘතියේදී, අප `FinalScore` එක predict කිරීමට භාවිතා කරන්නේ `Math`, `Science`, සහ `English` යන ලකුණුයි. එබැවින්, අපගේ X dataset එක මෙම තීරු තුනෙන් පමණක් සමන්විත විය යුතුය.
+            </p>
+            <p>
+                Pandas DataFrame එකකින් අපට අවශ්‍ය තීරු පමණක් තෝරා ගැනීම (selecting columns) ඉතා පහසුය. නමුත් මෙහිදී අපට අවශ්‍ය වන්නේ, මුල් DataFrame එකෙන් අපට <span class="key-term">අනවශ්‍ය</span> තීරු ඉවත් කිරීමයි. අපගේ X dataset එක නිර්මාණය කිරීමට, `df` DataFrame එකෙන් `FinalScore` සහ `StudentID` යන තීරු දෙක ඉවත් කළ යුතුය. `StudentID` ඉවත් කරන්නේ එය ශිෂ්‍යයාව හඳුනාගැනීමට ඇති ලේබලයක් මිස, ඔහුගේ ලකුණු කෙරෙහි බලපෑමක් ඇති කරන feature එකක් නොවන නිසාය.
+            </p>
+            <p>
+                තීරු ඉවත් කිරීම සඳහා Pandas හි <span class="key-term">`.drop()`</span> method එක භාවිතා කළ හැක.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Assuming 'df' is our DataFrame loaded in Module 3</span><br><br>
+                <span class="comment"># Features (X) - We drop the columns we DON'T need</span><br>
+                X = df.drop(columns=['StudentID', 'FinalScore'])<br><br>
+                <span class="comment"># Let's print the head of X to verify</span><br>
+                print("Features (X):")<br>
+                print(X.head())
+            </div>
+            <p>
+                මෙම code එක විග්‍රහ කරමු:
+            </p>
+            <ul>
+                <li><span class="key-term">`df.drop(...)`</span>: `df` DataFrame එකෙන් යමක් ඉවත් කිරීමට මෙම method එක call කරන්න.</li>
+                <li><span class="key-term">`columns=['StudentID', 'FinalScore']`</span>: ඉවත් කළ යුතු තීරු වල නම් ලැයිස්තුවක් (a list of column names) ලෙස ලබා දෙන්න. අපට තීරු එකකට වඩා ඉවත් කිරීමට අවශ්‍ය නිසා, අපි ඒවා `[]` වරහන් තුළ ලැයිස්තුවක් ලෙස ලබා දෙමු.</li>
+                <li><span class="key-term">`X = ...`</span>: ඉහත තීරු දෙක ඉවත් කළ පසු ඉතිරි වන DataFrame එක (එනම්, `Math`, `Science`, `English` තීරු පමණක් ඇති) `X` නම් නව විචල්‍යයකට assign කරන්න.</li>
+            </ul>
+            <p>
+                මෙම code එක run කළ විට, ඔබට `StudentID` සහ `FinalScore` නොමැතිව, අනෙක් තීරු තුන පමණක් සහිත DataFrame එකක මුල් පේළි 5 පෙනෙනු ඇත.
+            </p>
+            
+
+            <h2>Dependent Variable (y) = Final Score</h2>
+            <p>
+                Dependent Variable හෙවත් Target (y) යනු අප පුරෝකථනය කිරීමට උත්සාහ කරන දෙයයි. අපගේ ව්‍යාපෘතියේදී එය `FinalScore` වේ. අපට දැන් අවශ්‍ය වන්නේ, මුල් `df` DataFrame එකෙන් `FinalScore` තීරුව පමණක් තෝරාගෙන, එය `y` නම් විචල්‍යයකට assign කර ගැනීමයි.
+            </p>
+            <p>
+                Pandas DataFrame එකකින් තනි තීරුවක් තෝරා ගැනීමට ක්‍රම කිහිපයක් ඇත, නමුත් වඩාත්ම පැහැදිලි සහ සුලභ ක්‍රමය වන්නේ හතරැස් වරහන් `[]` භාවිතා කිරීමයි.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Target (y) - We select ONLY the column we want to predict</span><br>
+                y = df['FinalScore']<br><br>
+                <span class="comment"># Let's print the head of y to verify</span><br>
+                print("\nTarget (y):")<br>
+                print(y.head())
+            </div>
+            <p>
+                මෙම code එක විග්‍රහ කරමු:
+            </p>
+            <ul>
+                <li><span class="key-term">`df['FinalScore']`</span>: `df` DataFrame එකෙන්, 'FinalScore' යන නම ඇති තීරුව තෝරා ගන්න. තීරුවේ නම string එකක් (උද්ධෘත ලකුණු තුළ) ලෙස ලබා දිය යුතුය.</li>
+                <li><span class="key-term">`y = ...`</span>: තෝරාගත් `FinalScore` තීරුව, `y` නම් නව විචල්‍යයකට assign කරන්න.</li>
+            </ul>
+            <p>
+                මෙහිදී සිත්ගන්නා කරුණක් වන්නේ, `X` යනු තීරු කිහිපයක් ඇති <span class="key-term">DataFrame</span> එකක් වන අතර, `y` යනු තනි තීරුවක් පමණක් ඇති <span class="key-term">Pandas Series</span> එකක් වීමයි. Series යනු DataFrame එකක තනි තීරුවක් නියෝජනය කරන, එක්-මාන (1-dimensional) දත්ත ව්‍යුහයකි. Scikit-learn වැනි ML libraries අපෙන් බලාපොරොත්තු වන්නේ X DataFrame එකක් ලෙසත්, y Series එකක් ලෙසත් ලබා දීමයි.
+            </p>
+            <p>
+                මෙම code එක run කළ විට, ඔබට `FinalScore` තීරුවේ ඇති මුල් අගයන් 5 පමණක්, එහි දත්ත වර්ගය (dtype) සමඟින් පෙනෙනු ඇත.
+            </p>
+
+            <h3>සම්පූර්ණ Script එක</h3>
+            <p>
+                මෙම මොඩියුලය අවසානයේ, අපගේ සම්පූර්ණ Python script එක මේ ආකාරයෙන් දිස්විය යුතුය:
+            </p>
+            <div class="code-concept">
+<pre>
+import pandas as pd
+
+<span class="comment"># 1. Load the data (using the dictionary method for this example)</span>
+student_data = {
+    'StudentID': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Math': [85, 92, 78, 65, 95, 88, 71, 80, 98, 75],
+    'Science': [90, 88, 82, 70, 98, 85, 75, 78, 95, 80],
+    'English': [75, 85, 80, 72, 92, 89, 68, 83, 97, 79],
+    'FinalScore': [83, 88, 80, 69, 95, 87, 71, 80, 97, 78]
+}
+df = pd.DataFrame(student_data)
+
+<span class="comment"># 2. Separate into Features (X) and Target (y)</span>
+X = df.drop(columns=['StudentID', 'FinalScore'])
+y = df['FinalScore']
+
+<span class="comment"># 3. Verify the separation</span>
+print("----- FEATURES (X) -----")
+print(X.head())
+
+print("\n----- TARGET (y) -----")
+print(y.head())
+
+<span class="comment"># Verify the shapes</span>
+print(f"\nShape of X: {X.shape}")
+print(f"Shape of y: {y.shape}")
+</pre>
+            </div>
+
+
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">Mission Accomplished! Data is Prepared.</h4>
+                  <p>සුභ පැතුම්! ඔබ Machine Learning model එකක් පුහුණු කිරීමේදී ඇති වැදගත්ම දත්ත සකස් කිරීමේ පියවරක් සාර්ථකව නිම කර ඇත. දැන් අප සතුව "ප්‍රශ්න පත්‍රය" (X) සහ "පිළිතුරු පත්‍රය" (y) වෙන වෙනම සකස් කර ඇත. අපගේ දත්ත දැන් සූදානම්. ඊළඟට ඇත්තේ, මෙම දත්ත වලින් ඉගෙන ගත හැකි "බුද්ධිමත් ශිෂ්‍යයෙකු" (ML Algorithm) තෝරා ගැනීමයි.</p>
+                  <hr>
+                  <p class="mb-0">It's time to choose our learning algorithm.</p>
+                </div>
+                <a href="module5.html" class="btn btn-primary btn-lg mt-3">Go to Module 5: Linear Regression Algorithm →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

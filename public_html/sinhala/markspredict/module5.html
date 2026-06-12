@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Linear Regression Algorithm සරලව | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 5 of our Sinhala Machine Learning course. Understand the Linear Regression algorithm from scratch. We explain the y=mx+c formula with simple examples and introduce the powerful scikit-learn library.">
+    <meta name="keywords" content="linear regression sinhala, y=mx+c explained, scikit-learn tutorial sinhala, machine learning algorithms, regression analysis, model training basics, egotechworld, predictive modeling">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module5.html">
+
+    <meta property="og:title" content="Module 5: Linear Regression Algorithm සරලව">
+    <meta property="og:description" content="Let's meet the 'brain' of our project. A simple yet powerful algorithm that finds relationships in data by drawing a straight line.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module5-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module5.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #e0eafc;
+            border-left: 5px solid #0d6efd;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #fd7e14;
+        }
+        .formula-box {
+            background-color: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 5 of 10</p>
+            <h1>Linear Regression Algorithm</h1>
+            <p class="lead mt-3">අපේ ව්‍යාපෘතියේ "මොළය" හමුවෙමු. දත්ත අතර සරල රේඛීය සම්බන්ධතා සොයාගන්නා ඇල්ගොරිතමය තේරුම් ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module4.html">Module 4</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 5: Linear Regression</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>සුභ පැතුම්! ඔබ මේ වන විට ඉතා වැදගත් කඩඉමක් පසු කර ඇත. පසුගිය මොඩියුලයේදී, අපි අපගේ දත්ත කට්ටලය, Machine Learning model එකකට "පෝෂණය" කිරීමට සූදානම් කළෙමු. අපි එය "ප්‍රශ්න පත්‍රය" (<span class="key-term">Features - X</span>) සහ "පිළිතුරු පත්‍රය" (<span class="key-term">Target - y</span>) ලෙස පිළිවෙලට වෙන් කළෙමු. දැන් අපගේ දත්ත සූදානම්ව බලා සිටී. ඊළඟට ඇත්තේ, එම දත්ත වලින් ඉගෙනගෙන, රටා හඳුනාගෙන, අනාවැකි කීමට හැකි "බුද්ධිමත් ශිෂ්‍යයෙකු" හෙවත් Machine Learning Algorithm එකක් තෝරා ගැනීමයි.</p>
+            <p>
+                Machine Learning ලෝකයේ විවිධ කාර්යයන් සඳහා නිර්මාණය වූ ඇල්ගොරිතම සිය ගණනක් ඇත. නමුත් අපි අපගේ ගමන ආරම්භ කරන්නේ, තේරුම් ගැනීමට ඉතා පහසු, නමුත් අතිශයින්ම බලවත් සහ බහුලව භාවිතා වන ඇල්ගොරිතමයක් සමඟිනි. ඒ තමයි, <span class="key-term">Linear Regression</span>.
+            </p>
+
+            <h2>Linear Regression Concept එක</h2>
+            <p>
+                Linear Regression යනු කුමක්ද? එහි නමේම තේරුම සැඟවී ඇත. "Linear" යනු <span class="key-term">රේඛීය</span> හෙවත් සරල රේඛාවකට සම්බන්ධ දෙයකි. "Regression" යනු සංඛ්‍යාත්මක අගයක් (උදා: ලකුණු, මිල, උස) පුරෝකථනය කිරීමේ කාර්යයයි.
+            </p>
+            <p>
+                එබැවින්, <span class="key-term">Linear Regression යනු අපගේ features (X) සහ target (y) අතර ඇති සම්බන්ධතාවය, සරල රේඛාවක් (a straight line) ඇසුරෙන් විස්තර කිරීමට උත්සාහ කරන ඇල්ගොරිතමයකි.</span> එහි මූලිකම අරමුණ වන්නේ, දත්ත ලක්ෂ්‍යයන් (data points) හරහා යන, එම සියලුම ලක්ෂ්‍යයන්ට හැකි තරම් ආසන්නයෙන් පිහිටන <span class="key-term">"හොඳම ගැළපෙන සරල රේඛාව" (best-fitting straight line)</span> සොයා ගැනීමයි.
+            </p>
+            <p>
+                අපගේ ව්‍යාපෘතියේ විෂයයන් තුනක් තිබුනත්, තේරුම් ගැනීමේ පහසුව සඳහා, අපි මොහොතකට සිතමු `FinalScore` එක පුරෝකථනය කිරීමට අප භාවිතා කරන්නේ `Math` ලකුණු පමණක් කියා. අපි මෙම දත්ත ප්‍රස්තාරයක සටහන් කළහොත් (Math ලකුණු x-අක්ෂයේ සහ FinalScore y-අක්ෂයේ), අපට ලක්ෂ්‍ය එකතුවක් (a scatter plot) ලැබේ.
+            </p>
+            
+            <p>
+                මෙම ලක්ෂ්‍ය දෙස බැලූ විට, ඔබට දළ වශයෙන් රටාවක් පෙනෙනවා නේද? ගණිතය ලකුණු වැඩි වන විට, අවසාන ලකුණද වැඩි වන බවක් පෙනේ. Linear Regression ඇල්ගොරිතමයේ කාර්යය වන්නේ, මෙම රටාව නියෝජනය කරන තනි සරල රේඛාවක් මෙම ලක්ෂ්‍ය අතරින් ඇඳීමයි. එම රේඛාව ඇඳි පසු, අපට අලුත් ගණිත ලකුණක් (X) ලබා දී, එම රේඛාවට අනුව ඊට අනුරූප අවසාන ලකුණ (y) කුමක්දැයි සොයාගත හැකිය.
+            </p>
+            
+            
+            <h2>y = mX + c Idea එක Explained with Sinhala Examples</h2>
+            <p>
+                "සරල රේඛාවක්" යන වචනය ඇසූ විට, ඔබට පාසල් ගණිත පන්තියේදී ඉගෙනගත් සමීකරණයක් මතකයට එනවාද?
+            </p>
+            <div class="formula-box">
+                y = mX + c
+            </div>
+            <p>
+                මෙම සරල සමීකරණය තමයි Linear Regression ඇල්ගොරිතමයේ හදවත. Machine Learning වලදී, අපි මෙම සමීකරණයේ එක් එක් කොටසට ප්‍රායෝගික අර්ථයක් ලබා දෙන්නෙමු.
+            </p>
+            
+            <div class="analogy-box">
+                <p><strong>සිංහල උපමාවක්: පොල් ගෙඩියේ මිල</strong><br>
+                අපි හිතමු පොල් ගෙඩියක මිල (y) තීරණය වෙන්නේ එහි බර (X) අනුව කියලා. අපිට පොල් ගෙඩි කිහිපයක බර සහ ඒවායේ මිල ගණන් දන්නවා. මෙම දත්ත භාවිතා කර, Linear Regression model එකක්, මිල සහ බර අතර සම්බන්ධය `මිල = m * බර + c` සමීකරණයෙන් ඉගෙන ගන්නවා.</p>
+            </div>
+
+            <ul>
+                <li><span class="key-term">y</span>: මෙය අප පුරෝකථනය කිරීමට උත්සාහ කරන අගයයි (The <strong>Target</strong>). අපේ ව්‍යාපෘතියේදී, `y` යනු `FinalScore` වේ. පොල් උදාහරණයේදී, `y` යනු 'මිල' වේ.</li><br>
+                <li><span class="key-term">X</span>: මෙය අපගේ අනාවැකිය සඳහා භාවිතා කරන අගයයි (The <strong>Feature</strong>). අපේ ව්‍යාපෘතියේදී, `X` යනු `Math`, `Science`, `English` ලකුණු වේ. පොල් උදාහරණයේදී, `X` යනු 'බර' වේ.</li><br>
+                <li><span class="key-term">m</span>: මෙය <span class="key-term">සංගුණකය (Coefficient)</span> හෙවත් රේඛාවේ අනුක්‍රමණය (slope) වේ. Machine Learning වලදී, මෙය තමයි වැදගත්ම කොටස. `m` මගින්, <strong>X ඒකක එකකින් වෙනස් වන විට, y කොපමණ ප්‍රමාණයකින් වෙනස් වේද යන්න</strong> පෙන්වයි.
+                    <ul>
+                        <li>පොල් උදාහරණයේදී: `m` = 0.5 යැයි සිතමු. దీని තේරුම, පොල් ගෙඩියේ බර ග්‍රෑම් 1 කින් වැඩි වන විට, එහි මිල සත 50 කින් වැඩි වන බවයි. `m` මගින් 'බර' යන feature එක, 'මිල' කෙරෙහි කොතරම් බලපෑමක් ඇති කරයිද යන්න මනිනු ලබයි.</li>
+                    </ul>
+                </li><br>
+                <li><span class="key-term">c</span>: මෙය <span class="key-term">අන්තඃඛණ්ඩය (Intercept)</span> වේ. ගණිතමය වශයෙන්, මෙය X හි අගය බිංදුව (0) වන විට y හි අගයයි. ප්‍රායෝගිකව, මෙය අපගේ <span class="key-term">මූලික අගය (baseline value)</span> ලෙස සිතිය හැක.
+                    <ul>
+                        <li>පොල් උදාහරණයේදී: `c` = 10 යැයි සිතමු. దీని තේරුම, පොල් ගෙඩියේ බර 0 වුවත්, එහි මූලික මිල රු.10 ක් බවයි. මෙය වෙළෙන්දාගේ ස්ථාවර ගාස්තුවක්, බෑගයේ මිල, හෝ වෙනත් මූලික පිරිවැයක් විය හැක.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>
+                <span class="key-term">Machine Learning model එකේ කාර්යය වන්නේ, අප ලබා දෙන දත්ත (X සහ y) දෙස බලා, එම දත්ත වලට වඩාත්ම ගැළපෙන `m` සහ `c` අගයන් දෙක කුමක්දැයි ගණනය කර සොයා ගැනීමයි.</span>
+            </p>
+
+            <h3>විෂයයන් කිහිපයක් ඇති විට (Our Real Project)</h3>
+            <p>
+                අපගේ සැබෑ ව්‍යාපෘතියේදී, අපට feature එකක් වෙනුවට features තුනක් (`Math`, `Science`, `English`) ඇත. එවිට, අපගේ සමීකරණය සුළුවෙන් පුළුල් වේ. එක් `m` අගයක් වෙනුවට, එක් එක් feature එක සඳහා වෙනම `m` අගයක් (වෙනම බරක්) ඇත.
+            </p>
+            <div class="formula-box">
+                y = m<sub>1</sub>X<sub>1</sub> + m<sub>2</sub>X<sub>2</sub> + m<sub>3</sub>X<sub>3</sub> + c
+            </div>
+            <p>
+                මෙහි:
+            </p>
+            <ul>
+                <li>`y` = `FinalScore`</li>
+                <li>`X<sub>1</sub>` = `Math` score, `X<sub>2</sub>` = `Science` score, `X<sub>3</sub>` = `English` score</li>
+                <li>`m<sub>1</sub>`, `m<sub>2</sub>`, `m<sub>3</sub>` = `Math`, `Science`, `English` යන විෂයයන් `FinalScore` එකට කොතරම් බලපෑමක් කරයිද යන්න පෙන්වන සංගුණක (weights) වේ. උදාහරණයක් ලෙස, model එක ඉගෙනගත් පසු, `m<sub>1</sub>` (Math සඳහා) හි අගය අනෙක්වාට වඩා වැඩි නම්, ඉන් අදහස් වන්නේ, `FinalScore` එක පුරෝකථනය කිරීමේදී, ගණිත ලකුණු වලට වැඩි වැදගත්කමක් ඇති බවයි.</li>
+                <li>`c` = තවමත් මූලික (baseline) ලකුණයි.</li>
+            </ul>
+
+            <h2>Scikit-learn Library එක භාවිතා කිරීම</h2>
+            <p>
+                දැන් ඔබට Linear Regression පිටුපස ඇති ගණිතමය සිද්ධාන්තය පිළිබඳව හොඳ අවබෝධයක් ඇත. නමුත්, වාසනාවකට මෙන්, අපට මෙම `m` සහ `c` අගයන් සොයා ගැනීමේ සංකීර්ණ ගණනය කිරීම් අතින් සිදු කිරීමට අවශ්‍ය නැත. මේ සඳහා, Python ලෝකයේ Machine Learning සඳහාම වෙන්වූ, රන් ප්‍රමිතියක් ලෙස සැලකෙන library එකක් ඇත. ඒ තමයි <span class="key-term">Scikit-learn</span> (උච්චාරණය: සයි-කිට්-ලර්න්).
+            </p>
+            <p>
+                Scikit-learn යනු Linear Regression, Decision Trees, SVM වැනි සිය ගණනක් ML ඇල්ගොරිතම, භාවිතා කිරීමට ඉතා පහසු වන පරිදි සකසා ඇති, මෙවලම් පෙට්ටියක් (toolbox) වැනිය. අපට අවශ්‍ය වන්නේ, එම මෙවලම් පෙට්ටියෙන් අපට අවශ්‍ය ඇල්ගොරිතමය තෝරාගෙන, අපගේ දත්ත එයට ලබා දීම පමණි.
+            </p>
+            <p>
+                අපගේ ව්‍යාපෘතිය සඳහා, අපි Scikit-learn වෙතින් `LinearRegression` class එක import කරගන්නෙමු.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Import the LinearRegression class from the scikit-learn library</span><br>
+                from sklearn.linear_model import LinearRegression
+            </div>
+            <p>
+                මෙම code පේළියෙන් කියවෙන්නේ, "sklearn library එකේ, linear_model කියන මොඩියුලය තුළින්, LinearRegression නම් මෙවලම මගේ script එකට ගෙන්වා ගන්න" යන්නයි.
+            </p>
+            <p>
+                ඉන්පසු, අපි එම මෙවලමෙන් අපගේම "ඉගෙන ගන්නා" (learner) හෙවත් model object එකක් නිර්මාණය කරගන්නෙමු.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Create an instance of the Linear Regression model</span><br>
+                model = LinearRegression()
+            </div>
+            <p>
+                දැන්, <span class="key-term">`model`</span> නම් විචල්‍යය තුළ, අපගේ දත්ත වලින් ඉගෙන ගැනීමට සූදානම්, හිස් Linear Regression model එකක් ඇත. එය හරියට, කිසිවක් නොදන්නා, නමුත් ඉගෙන ගැනීමට සූදානම්ව සිටින බුද්ධිමත් ශිෂ්‍යයෙකු වැනිය.
+            </p>
+
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">The Learner is Ready!</h4>
+                  <p>නියමයි! ඔබ දැන් අපගේ ව්‍යාපෘතියේ "මොළය" වන Linear Regression ඇල්ගොරිතමය තෝරාගෙන, එහි ක්‍රියාකාරීත්වය තේරුම් ගෙන, Scikit-learn භාවිතයෙන් එය නිර්මාණය කර ඇත. අපගේ "ශිෂ්‍යයා" (`model`) දැන් සූදානම්. ඊළඟට ඇත්තේ, ඔහුට "පාඩම් පොත්" (අපගේ X සහ y දත්ත) ලබා දී, ඉගෙනීමේ ක්‍රියාවලිය ආරම්භ කිරීමයි. මෙම ක්‍රියාවලිය "Model Training" ලෙස හැඳින්වේ.</p>
+                  <hr>
+                  <p class="mb-0">Let's start the training process.</p>
+                </div>
+                <a href="module6.html" class="btn btn-primary btn-lg mt-3">Go to Module 6: Model Training →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

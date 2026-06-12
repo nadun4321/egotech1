@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 6: CRUD ක්‍රියාකාරකම් | Django පාඨමාලාව</title>
+    <meta name="description" content="Django හි CRUD (Create, Read, Update, Delete) ක්‍රියාකාරකම් ක්‍රියාවට නංවන ආකාරය ඉගෙන ගන්න. Database එකෙන් දත්ත ලබාගෙන template එකක පෙන්වන ආකාරය.">
+    <meta name="keywords" content="Django CRUD, Django create, Django read, Django list view, Django for loop">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+        }
+        .explanation-box {
+            background-color: #e9ecef;
+            border-left: 5px solid #d63384; /* Pink accent color */
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="module5.html">ඒකකය 5</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 6</li>
+            </ol>
+        </nav>
+
+        <article class="bg-white p-4 p-md-5 rounded border">
+            <header>
+                <h1 class="display-5 mb-4">6 වන ඒකකය: CRUD ක්‍රියාකාරකම්</h1>
+                <p class="lead">අපි දැන් අපේ යෙදුමේ වැදගත්ම කොටසට ඇතුල් වෙනවා. ඒ තමයි පරිශීලකයාට දත්ත සමඟ වැඩ කරන්න ඉඩ දීම. ඕනෑම දත්ත-පදනම් වූ යෙදුමක මූලික ක්‍රියාකාරකම් 4 ක් ඇත. ඒවා කෙටියෙන් **CRUD** ලෙස හඳුන්වයි.</p>
+            </header>
+            
+            <hr class="my-4">
+            
+            <section id="what-is-crud">
+                <h2 class="h3">CRUD යනු කුමක්ද?</h2>
+                <div class="explanation-box">
+                    හිතන්න, ඔයාගේ දුරකථනයේ Contacts App එක. ඔයාට පුළුවන්:
+                    <ul>
+                        <li><strong>Create</strong> - අලුත් contact එකක් <strong>ඇතුළත් කරන්න</strong>.</li>
+                        <li><strong>Read</strong> - දැනටමත් ඇති contact ලැයිස්තුව <strong>බලන්න</strong>.</li>
+                        <li><strong>Update</strong> - පවතින contact එකක නම හෝ අංකය <strong>වෙනස් කරන්න</strong>.</li>
+                        <li><strong>Delete</strong> - අනවශ්‍ය contact එකක් <strong>මකා දමන්න</strong>.</li>
+                    </ul>
+                    මේ ක්‍රියාකාරකම් හතර තමයි CRUD කියන්නේ. අපි දැන් බලමු අපේ Notes App එකට මේ ටික එකතු කරගන්නේ කොහොมද කියලා.
+                </div>
+            </section>
+
+            <section id="read-operation" class="mt-4">
+                <h2 class="h3">පියවර 1: Read - සියලුම සටහන් බැලීම (List View)</h2>
+                <p>අපි මුලින්ම database එකේ තියෙන සියලුම සටහන් එක පිටුවක ලැයිස්තුවක් විදිහට පෙන්වන්න හදමු. මේ සඳහා අපිට View එකක්, Template එකක් සහ URL එකක් අවශ්‍ය වෙනවා.</p>
+
+                <h5 class="mt-4">1a. View එක සෑදීම (`notes/views.py`)</h5>
+                <p>Database එකෙන් සියලුම `Note` objects ටික අරගෙන, ඒවා template එකකට යවන function එකක් අපි `views.py` ගොනුවේ ලියමු.</p>
+                <pre class="code-block"><code># notes/views.py
+from django.shortcuts import render
+from .models import Note # අපේ Note model එක import කරගන්න
+
+# ... අපේ home view එක මෙතන තියෙනවා ...
+
+def notes_list(request):
+    notes = Note.objects.all() # 1. සියලුම Note objects ලබාගන්න
+    context = {
+        'notes': notes # 2. ඒවා 'notes' කියන නමින් dictionary එකකට දාන්න
+    }
+    return render(request, 'notes_list.html', context) # 3. context එක template එකට යවන්න
+</code></pre>
+
+                <h5 class="mt-4">1b. Template එක සෑදීම (`notes_list.html`)</h5>
+                <p>`templates` folder එක ඇතුළේ `notes_list.html` නමින් අලුත් file එකක් සාදා, view එකෙන් එවන `notes` ලැයිස්තුව පෙන්වන්න කේතය ලියමු.</p>
+                <pre class="code-block"><code>&lt;!-- notes/templates/notes_list.html --&gt;
+{% extends 'base.html' %}
+
+{% block content %}
+&lt;h1 class="mb-4"&gt;මගේ සියලුම සටහන්&lt;/h1&gt;
+
+&lt;div class="list-group"&gt;
+    {% for note in notes %}
+        &lt;a href="#" class="list-group-item list-group-item-action"&gt;
+            &lt;div class="d-flex w-100 justify-content-between"&gt;
+                &lt;h5 class="mb-1"&gt;{{ note.title }}&lt;/h5&gt;
+                &lt;small&gt;{{ note.created_at|date:"Y-m-d" }}&lt;/small&gt;
+            &lt;/div&gt;
+            &lt;p class="mb-1"&gt;{{ note.content|truncatewords:20 }}&lt;/p&gt;
+        &lt;/a&gt;
+    {% empty %}
+        &lt;p&gt;ඔබ තවමත් කිසිදු සටහනක් ඇතුළත් කර නොමැත.&lt;/p&gt;
+    {% endfor %}
+&lt;/div&gt;
+{% endblock content %}</code></pre>
+                <p>මෙහි <strong>`{% for note in notes %}`</strong> යනු Django Template Language (DTL) හි for loop එකකි. View එකෙන් එවන `notes` ලැයිස්තුවේ ඇති එකින් එක `note` object එක අරගෙන, එහි `title`, `created_at`, `content` වැනි දත්ත පෙන්වයි.</p>
+
+                <h5 class="mt-4">1c. URL එක සකස් කිරීම (`notes/urls.py`)</h5>
+                <p>අවසාන වශයෙන්, `/notes/` යන ලිපිනයට කවුරුහරි ආවොත්, අපි දැන් සෑදූ `notes_list` view එක ක්‍රියාත්මක වෙන්න කියලා `urls.py` ගොනුවට කියන්න ඕන.</p>
+                <pre class="code-block"><code># notes/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('notes/', views.notes_list, name='notes-list'), # අලුත් URL එක
+]
+</code></pre>
+
+                 <div class="alert alert-info mt-3">
+                    <strong>දැන් Admin Panel එකෙන් සටහන් කිහිපයක් එකතු කර පරීක්ෂා කර බලන්න!</strong><br>
+                    Server එක run කර, <a href="http://1227.0.0.1:8000/notes/" target="_blank">http://127.0.0.1:8000/notes/</a> වෙත ගිය විට, ඔබ ඇතුළත් කළ සටහන් ලැයිස්තුව දැකගත හැකිවේවි!
+                </div>
+            </section>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a href="module5.html" class="btn btn-outline-secondary">&laquo; පෙර ඒකකය: Views සහ Templates</a>
+                <a href="module7.html" class="btn btn-primary">ඊළඟ ඒකකය: Django Forms &raquo;</a>
+            </div>
+            
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5 bg-white border-top">
+        <div class="container text-center text-muted">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

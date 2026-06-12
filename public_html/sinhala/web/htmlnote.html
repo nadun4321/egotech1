@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>HTML සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web නිර්මාණය මුල සිට ඉගෙනගමු</title>
+    <meta name="description" content="HTML සිංහලෙන් මුල සිට සරලව ඉගෙනගන්න. Web නිර්මාණයේ අත්තිවාරම වන HTML Tags, Attributes, Forms, Tables, Semantic HTML5 සහ තවත් බොහෝ දේ පිළිබඳ සම්පූර්ණ පාඩම් මාලාව.">
+    <meta name="keywords" content="html සිංහලෙන්, html in sinhala, web design sinhala, html tutorial sinhala, html full course sinhala, වෙබ් නිර්මාණය, html ඉගෙනගන්න, html basics sinhala, html a to z sinhala">
+    <meta name="author" content="EgoTechWorld Improvement Project">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="HTML සම්පූර්ණ පාඩම සිංහලෙන් (2025) - මුල සිට ඉගෙනගමු">
+    <meta property="og:description" content="වෙබ් නිර්මාණයේ අත්තිවාරම වන HTML, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/web/og-image-html.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/htmlnote.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HTML සම්පූර්ණ පාඩම සිංහලෙන් (2025) - මුල සිට ඉගෙනගමු">
+    <meta name="twitter:description" content="වෙබ් නිර්මාණයේ අත්තිවාරම වන HTML, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta name="twitter:image" content="https://egotechworld.com/sinhala/web/twitter-image-html.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: #0d6efd;
+        }
+        .section-title {
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        pre {
+            background-color: #282c34; /* Dark background for code */
+            color: #abb2bf; /* Light text for code */
+            border: 1px solid #ddd;
+            border-left: 5px solid #0d6efd;
+            padding: 1.2rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e9ecef;
+            padding: 3px 6px;
+            border-radius: 5px;
+            color: #c7254e;
+        }
+        pre code {
+           background-color: transparent;
+           color: inherit;
+           padding: 0;
+           border-radius: 0;
+        }
+        .card {
+            border-left: 5px solid #198754;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1200x400.png?text=HTML+Web+Development') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        .list-group-item-action {
+            font-weight: 500;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://egotechworld.com/sinhala/web/htmlnote.html"
+      },
+      "headline": "HTML සම්පූර්ණ පාඩම සිංහලෙන් (2025)",
+      "description": "වෙබ් නිර්මාණයේ අත්තිවාරම වන HTML, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.",
+      "image": "https://egotechworld.com/sinhala/web/og-image-html.jpg",  
+      "author": {
+        "@type": "Organization",
+        "name": "EgoTechWorld"
+      },  
+      "publisher": {
+        "@type": "Organization",
+        "name": "EgoTechWorld",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://egotechworld.com/logo.png"
+        }
+      },
+      "datePublished": "2025-09-22"
+    }
+    </script>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">HTML සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduction">හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#structure">මූලික ව්‍යුහය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#common-tags">මූලික Tags</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#advanced-topics">ගැඹුරු මාතෘකා</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#final-example">සම්පූර්ණ උදාහරණය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">නිතර අසන ප්‍රශ්න</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-9">
+                
+                <header class="hero">
+                    <h1 class="display-4">HTML සම්පූර්ණ පාඩම සිංහලෙන්</h1>
+                    <p class="lead">වෙබ් නිර්මාණ ලෝකයට පිවිසෙන ඔබට, එහි අත්තිවාරම වන HTML මුල සිට සරලව සහ සම්පූර්ණයෙන් ඉගෙන ගැනීමට මඟ පෙන්වීමක්.</p>
+                </header>
+
+                <article>
+                    <section id="introduction" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">1. HTML යනු කුමක්ද? (Introduction to HTML)</h2>
+                        <p>
+                            ආයුබෝවන්! නවීන ලෝකයේ නැතුවම බැරි අංගයක් වන වෙබ් අඩවි නිර්මාණයේ මූලිකම සහ වැදගත්ම පදනම වන HTML ලෝකයට ඔබව සාදරයෙන් පිළිගනිමු. ඔබ දකින ඕනෑම වෙබ් පිටුවක සැකිල්ල සකසා ඇත්තේ HTML වලිනි.
+                        </p>
+                        <p>
+                            HTML යනු <strong>HyperText Markup Language</strong> යන්නෙහි කෙටි නමයි. මෙය programming භාෂාවක් ලෙස බොහෝ දෙනා වරදවා වටහා ගත්තද, එය වෙබ් පිටුවක අන්තර්ගතය (Content) සහ එහි සැකැස්ම (Structure) තීරණය කරන "Markup" භාෂාවකි. සරලවම කිවහොත්, වෙබ් පිටුවක ඇති මාතෘකා, ඡේද, පින්තූර, සහ ලින්ක්ස් තිබිය යුත්තේ කොතැනද සහ කෙසේද යන්න වෙබ් බ්‍රව්සරයට (Google Chrome, Firefox වැනි) පවසන්නේ HTML මගිනි.
+                        </p>
+                        <div class="alert alert-info mt-4" role="alert">
+                            <h4 class="alert-heading">සරල උපමාවක්!</h4>
+                            <p>වෙබ් අඩවියක් මිනිස් සිරුරකට සමාන කළහොත්:</p>
+                            <ul>
+                                <li><strong>HTML</strong> යනු අපගේ <strong>ඇටසැකිල්ලයි</strong>. එය ශරීරයට හැඩය සහ ව්‍යුහය ලබා දෙයි.</li>
+                                <li><strong>CSS (Cascading Style Sheets)</strong> යනු අපගේ <strong>සම, හිසකෙස් සහ ඇඳුම්</strong> වැනිය. එය ඇටසැකිල්ලට පෙනුම සහ අලංකාරය ලබා දෙයි.</li>
+                                <li><strong>JavaScript</strong> යනු අපගේ <strong>මාංශ පේශී සහ ස්නායු පද්ධතියයි</strong>. එය ශරීරයට ක්‍රියාකාරීත්වය සහ චලනය (Interactivity) ලබා දෙයි.</li>
+                            </ul>
+                            <hr>
+                            <p class="mb-0">ඕනෑම වෙබ් අඩවියක් නිර්මාණය කිරීමේ පළමු සහ අනිවාර්ය පියවර වන්නේ HTML ඉගෙන ගැනීමයි.</p>
+                        </div>
+                        
+                        <h3 class="mt-4">HTML ඉගෙනගත යුත්තේ ඇයි?</h3>
+                        <p>වර්තමානයේ වෙබ් තාක්ෂණය ඉතා දියුණු වුවද, HTML හි වැදගත්කම තවමත් එලෙසම පවතී. Front-end developer, back-end developer, full-stack developer, UI/UX designer, SEO specialist, හෝ digital marketer වැනි ඕනෑම ක්ෂේත්‍රයකට පිවිසීමට HTML දැනුම අත්‍යවශ්‍ය වේ. එය වෙබ් ලෝකයේ "අක්ෂර මාලාව" බඳුය.</p>
+                    </section>
+
+                    <section id="structure" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">2. මූලික HTML පිටුවක ව්‍යුහය</h2>
+                        <p>සෑම HTML ලේඛනයක්ම නිශ්චිත ව්‍යුහයකට අනුව සකස් වී ඇත. මෙම මූලික කොටස් සෑම විටම අනිවාර්යයෙන්ම අඩංගු වේ. ඕනෑම text editor එකක් (Notepad, VS Code, Sublime Text වැනි) විවෘත කර පහත කේතය टाइप කර බලන්න.</p>
+                        <div class="card mt-4">
+                            <div class="card-header fw-bold">මූලික HTML සැකිල්ල</div>
+                            <div class="card-body">
+                                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;පිටුවේ මාතෘකාව&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- වෙබ් පිටුවේ පරිශීලකයාට පෙනෙන සියලුම අන්තර්ගතය මෙතැනට යොදනු ලැබේ --&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mt-4">මෙම Tags වලින් අදහස් වන්නේ කුමක්ද?</h4>
+                        <ul class="list-group mt-3">
+                            <li class="list-group-item"><code>&lt;!DOCTYPE html&gt;</code>: මෙය ටැග් එකක් නොවේ. මෙය මෙම ලේඛනය නවීන HTML5 ප්‍රමිතියට අනුව සකස් කර ඇති බව වෙබ් බ්‍රව්සරයට ලබාදෙන උපදෙසකි.</li>
+                            <li class="list-group-item"><code>&lt;html&gt;</code>: සම්පූර්ණ HTML පිටුවේම මූලිකම (root) ටැග් එකයි. අනෙකුත් සියලුම ටැග්ස් මේ තුළ ලියැවේ. <code>lang="si"</code> මගින් මෙම පිටුවේ භාෂාව සිංහල බව හඳුන්වයි.</li>
+                            <li class="list-group-item"><code>&lt;head&gt;</code>: වෙබ් පිටුව ගැන තොරතුරු (metadata) මෙහි ඇතුළත් වේ. මෙම කොටස පරිශීලකයාට සෘජුවම නොපෙනේ. පිටුවේ මාතෘකාව (title), CSS style sheets, meta tags වැනි දේ මෙහි අඩංගු වේ.</li>
+                            <li class="list-group-item"><code>&lt;meta charset="UTF-8"&gt;</code>: සිංහල වැනි ඕනෑම භාෂාවක අක්ෂර නිවැරදිව පෙන්වීමට උපකාරී වන character encoding එක නියම කරයි.</li>
+                            <li class="list-group-item"><code>&lt;title&gt;</code>: වෙබ් බ්‍රව්සරයේ ටැබ් එකේ සහ search engine ප්‍රතිඵලවල පෙන්වන මාතෘකාව මෙයයි.</li>
+                            <li class="list-group-item"><code>&lt;body&gt;</code>: වෙබ් පිටුවේ පරිශීලකයාට දර්ශනය වන සියලුම දේ (ශීර්ෂක, ඡේද, පින්තූර, ලින්ක්ස්) මෙම ටැග් දෙක අතර ලියනු ලැබේ.</li>
+                        </ul>
+                    </section>
+
+                    <section id="common-tags" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">3. බහුලව භාවිත වන මූලික HTML Tags</h2>
+                        <p>දැන් අපි වෙබ් පිටුවක අන්තර්ගතය සැකසීමට යොදාගන්නා මූලික සහ අත්‍යවශ්‍ය tags කිහිපයක් ගැන ඉගෙන ගනිමු.</p>
+
+                        <h3 class="mt-4">ශීර්ෂක (Headings) - <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></h3>
+                        <p>වෙබ් පිටුවක මාතෘකා සහ උප මාතෘකා දැක්වීමට ශීර්ෂක ටැග් භාවිතා කරයි. <code>&lt;h1&gt;</code> යනු වැදගත්ම සහ විශාලම ශීර්ෂකය වන අතර, SEO (Search Engine Optimization) සඳහා ඉතා වැදගත් වේ. සාමාන්‍යයෙන් එක් පිටුවකට ඇත්තේ එක් <code>&lt;h1&gt;</code> ටැගයක් පමණි. <code>&lt;h6&gt;</code> යනු කුඩාම සහ අඩුම වැදගත්කමක් ඇති ශීර්ෂකයයි.</p>
+                        <div class="p-3 border rounded">
+                            <h1>මෙය H1 ශීර්ෂකයකි</h1>
+                            <h2>මෙය H2 ශීර්ෂකයකි</h2>
+                            <h3>මෙය H3 ශීර්ෂකයකි</h3>
+                            <h4>මෙය H4 ශීර්ෂකයකි</h4>
+                            <h5>මෙය H5 ශීර්ෂකයකි</h5>
+                            <h6>මෙය H6 ශීර්ෂකයකි</h6>
+                        </div>
+
+                        <h3 class="mt-5">ඡේද (Paragraphs) - <code>&lt;p&gt;</code></h3>
+                        <p>ලිපි, විස්තර හෝ ඕනෑම ඡේදයක් දැක්වීමට <code>&lt;p&gt;</code> (paragraph) ටැගය භාවිතා කරයි. බ්‍රව්සරය ස්වයංක්‍රීයව එක් එක් ඡේදය අතර ඉඩක් (margin) තබයි.</p>
+                        <pre><code>&lt;p&gt;මෙය HTML වලින් ලියන ලද පළමු ඡේදයයි. ඔබට අවශ්‍ය ඕනෑම කරුණක් මෙහි සඳහන් කළ හැකිය.&lt;/p&gt;
+&lt;p&gt;මෙය දෙවන ඡේදයයි. සෑම &lt;p&gt; ටැගයක්ම නව පේළියකින් ආරම්භ වේ.&lt;/p&gt;</code></pre>
+
+                        <h3 class="mt-5">සබැඳි (Links / Anchors) - <code>&lt;a&gt;</code></h3>
+                        <p>වෙබ් පිටු එකිනෙක සම්බන්ධ කිරීමට (link) සහ වෙනත් වෙබ් අඩවි වෙත පිවිසීමට <code>&lt;a&gt;</code> (anchor) ටැගය භාවිතා කරයි. යා යුතු වෙබ් ලිපිනය <code>href</code> (hypertext reference) නම් attribute (ගුණාංගය) මගින් ලබා දේ.</p>
+                        <pre><code>&lt;a href="https://www.google.lk"&gt;Google වෙබ් අඩවියට පිවිසෙන්න&lt;/a&gt;</code></pre>
+                        <p><strong>ප්‍රතිඵලය:</strong> <a href="https://www.google.lk" target="_blank">Google වෙබ් අඩවියට පිවිසෙන්න</a></p>
+                        <div class="alert alert-warning mt-3">
+                            <strong>Pro Tip:</strong> <code>target="_blank"</code> attribute එක යෙදීමෙන් link එක මත click කළ විට එය නව ටැබ් එකකින් විවෘත වේ. මෙය පරිශීලකයා ඔබේ වෙබ් අඩවියෙන් ඉවත් වීම වළක්වයි.
+                        </div>
+
+                        <h3 class="mt-5">පින්තූර (Images) - <code>&lt;img&gt;</code></h3>
+                        <p>වෙබ් පිටුවට පින්තූර එක් කිරීමට <code>&lt;img&gt;</code> ටැගය භාවිතා කරයි. මෙය closing tag එකක් නොමැති "empty tag" එකකි. පින්තූරය ඇති ස්ථානය <code>src</code> (source) මගින් ද, කිසියම් හේතුවකින් පින්තූරය load නොවුවහොත් ඒ වෙනුවට පෙන්වන විස්තරය <code>alt</code> (alternative text) මගින් ද ලබාදේ. <code>alt</code> text එක SEO සඳහා සහ দৃষ্টিহীন පරිශීලකයින් සඳහා ඉතා වැදගත් වේ.</p>
+                        <pre><code>&lt;img src="https://via.placeholder.com/600x200.png?text=HTML+Image+Example" alt="HTML පින්තූරයක් සඳහා උදාහරණයක්" class="img-fluid"&gt;</code></pre>
+                        <img src="https://via.placeholder.com/600x200.png?text=HTML+Image+Example" alt="HTML පින්තූරයක් සඳහා උදාහරණයක්" class="img-fluid rounded shadow-sm mt-2">
+                        <p class="mt-2"><small><code>class="img-fluid"</code> යනු Bootstrap class එකක් වන අතර, එය පින්තූරය responsive කිරීමට (ඕනෑම තිරයකට ගැලපීමට) උපකාරී වේ.</small></p>
+                        
+                         <h3 class="mt-5">ලැයිස්තු (Lists)</h3>
+                        <p>දත්ත ලැයිස්තුගත කිරීමට HTML වල ප්‍රධාන ක්‍රම දෙකක් ඇත. සෑම ලැයිස්තු අයිතමයක්ම (list item) <code>&lt;li&gt;</code> ටැගයක් තුල යොදනු ලැබේ.</p>
+                        
+                        <h4 class="mt-4">Unordered List (<code>&lt;ul&gt;</code>)</h4>
+                        <p>අනුපිළිවෙලක් නැති, බුලට් පොයින්ට්ස් (bullet points) සහිත ලැයිස්තු සඳහා මෙය භාවිතා කරයි.</p>
+                        <pre><code>&lt;h4&gt;මිලදී ගතයුතු දේ:&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;කෙසෙල්&lt;/li&gt;
+  &lt;li&gt;කිරි&lt;/li&gt;
+  &lt;li&gt;පාන්&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        <div class="border p-3 rounded">
+                            <h4>මිලදී ගතයුතු දේ:</h4>
+                            <ul>
+                              <li>කෙසෙල්</li>
+                              <li>කිරි</li>
+                              <li>පාන්</li>
+                            </ul>
+                        </div>
+                        
+                        <h4 class="mt-4">Ordered List (<code>&lt;ol&gt;</code>)</h4>
+                        <p>අංක යෙදූ, නිශ්චිත අනුපිළිවෙලක් සහිත ලැයිස්තු සඳහා මෙය භාවිතා කරයි.</p>
+                        <pre><code>&lt;h4&gt;කළ යුතු දේ:&lt;/h4&gt;
+&lt;ol&gt;
+  &lt;li&gt;HTML ඉගෙනගැනීම&lt;/li&gt;
+  &lt;li&gt;වෙබ් පිටුවක් සෑදීම&lt;/li&gt;
+  &lt;li&gt;එය අන්තර්ජාලයට එක් කිරීම&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                        <div class="border p-3 rounded">
+                             <h4>කළ යුතු දේ:</h4>
+                            <ol>
+                              <li>HTML ඉගෙනගැනීම</li>
+                              <li>වෙබ් පිටුවක් සෑදීම</li>
+                              <li>එය අන්තර්ජාලයට එක් කිරීම</li>
+                            </ol>
+                        </div>
+                    </section>
+                    
+                    <section id="advanced-topics" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">4. HTML හි තවත් ගැඹුරු මාතෘකා</h2>
+                        <p>මූලික කරුණු අවබෝධ කරගත් පසු, වඩාත් වෘත්තීය මට්ටමේ වෙබ් පිටු සෑදීමට අවශ්‍ය වන තවත් වැදගත් සංකල්ප කිහිපයක් මෙහි දැක්වේ.</p>
+
+                        <h3 class="mt-4">HTML Attributes (ගුණාංග)</h3>
+                        <p>HTML elements වලට අමතර තොරතුරු ලබාදීමට Attributes භාවිතා කරයි. Attributes හැමවිටම ආරම්භක ටැගය (Opening Tag) තුළ ලියනු ලබන අතර, ඒවා <code>name="value"</code> ආකාරයෙන් යුගල වශයෙන් පැමිණේ.</p>
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <p>උදාහරණයක් ලෙස <code>&lt;a href="https://google.com"&gt;</code> ටැගයේ,</p>
+                                <ul>
+                                    <li><code>a</code> යනු element එකයි.</li>
+                                    <li><code>href</code> යනු attribute name එකයි.</li>
+                                    <li><code>"https://google.com"</code> යනු attribute value එකයි.</li>
+                                </ul>
+                                <p><strong>පොදුවේ භාවිතා වන Attributes:</strong></p>
+                                <ul class="list-unstyled">
+                                    <li><code>id</code> - Element එකකට අනන්‍ය හඳුනාගැනීමක් ලබාදෙයි.</li>
+                                    <li><code>class</code> - Elements කාණ්ඩයක් හඳුනාගැනීමට යොදාගනී (CSS styling සඳහා බහුලවම භාවිතා වේ).</li>
+                                    <li><code>style</code> - Element එකකට සෘජුවම CSS style එක් කිරීමට (Inline CSS).</li>
+                                    <li><code>src</code>, <code>href</code>, <code>alt</code> - අප ඉහත සාකච්ඡා කළ පරිදි.</li>
+                                    <li><code>disabled</code> - Form element එකක් අක්‍රීය කිරීමට.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h3 class="mt-5">Block-level vs. Inline Elements</h3>
+                        <p>HTML elements ප්‍රධාන වශයෙන් වර්ග දෙකකට බෙදේ. මෙය වෙබ් පිටුවේ සැකැස්ම (layout) සඳහා ඉතා වැදගත් සංකල්පයකි.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">Block-level Elements</div>
+                                    <div class="card-body">
+                                        <p>මේවා හැමවිටම නව පේළියකින් ආරම්භ වන අතර, තිරයේ සම්පූර්ණ පළල (full width) ලබාගනී.</p>
+                                        <p><strong>උදාහරණ:</strong></p>
+                                        <ul>
+                                            <li><code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code></li>
+                                            <li><code>&lt;p&gt;</code></li>
+                                            <li><code>&lt;div&gt;</code> (වෙනත් elements කාණ්ඩ කිරීමට යොදාගන්නා ප්‍රධාන block-level container එක)</li>
+                                            <li><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></li>
+                                            <li><code>&lt;form&gt;</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">Inline Elements</div>
+                                    <div class="card-body">
+                                        <p>මේවා නව පේළියකින් ආරම්භ නොවන අතර, අවශ්‍ය වන ඉඩ ප්‍රමාණය පමණක් ලබාගනී.</p>
+                                        <p><strong>උදාහරණ:</strong></p>
+                                        <ul>
+                                            <li><code>&lt;a&gt;</code></li>
+                                            <li><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code></li>
+                                            <li><code>&lt;img&gt;</code></li>
+                                            <li><code>&lt;span&gt;</code> (වචනයක් වැනි කුඩා කොටසක් style කිරීමට යොදාගන්නා ප්‍රධාන inline container එක)</li>
+                                            <li><code>&lt;input&gt;</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="mt-5">HTML වගු (Tables)</h3>
+                        <p>දත්ත පේළි (rows) සහ තීරු (columns) ලෙස ව්‍යුහගතව පෙන්වීමට වගු භාවිතා කරයි. දත්ත සංසන්දනය කිරීමට හෝ සංඛ්‍යාලේඛන පෙන්වීමට මෙය ඉතා ප්‍රයෝජනවත් වේ.</p>
+                        <pre><code>&lt;table class="table table-striped table-bordered"&gt;
+    &lt;thead class="table-dark"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;නම&lt;/th&gt;
+            &lt;th&gt;වයස&lt;/th&gt;
+            &lt;th&gt;නගරය&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;කමල් පෙරේරා&lt;/td&gt;
+            &lt;td&gt;28&lt;/td&gt;
+            &lt;td&gt;කොළඹ&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;නිමාලි සිල්වා&lt;/td&gt;
+            &lt;td&gt;32&lt;/td&gt;
+            &lt;td&gt;මහනුවර&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+                        <p>මෙහි <code>&lt;table&gt;</code> මගින් වගුව ද, <code>&lt;tr&gt;</code> මගින් පේළියක් (table row) ද, <code>&lt;th&gt;</code> මගින් මාතෘකා කොටුවක් (table header) ද, <code>&lt;td&gt;</code> මගින් දත්ත කොටුවක් (table data) ද නිරූපණය කරයි. <code>&lt;thead&gt;</code> සහ <code>&lt;tbody&gt;</code> මගින් වගුවේ මාතෘකා කොටස සහ දත්ත කොටස වෙන් කරයි.</p>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered mt-2">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>නම</th>
+                                        <th>වයස</th>
+                                        <th>නගරය</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>කමල් පෙරේරා</td>
+                                        <td>28</td>
+                                        <td>කොළඹ</td>
+                                    </tr>
+                                    <tr>
+                                        <td>නිමාලි සිල්වා</td>
+                                        <td>32</td>
+                                        <td>මහනුවර</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="mt-5">HTML ෆෝරම (Forms)</h3>
+                        <p>පරිශීලකයාගෙන් දත්ත (නම, email, password වැනි) ලබාගැනීමට ෆෝරම අත්‍යවශ්‍ය වේ. <code>&lt;form&gt;</code> ටැගය තුළ විවිධ input elements යොදාගනී.</p>
+                        <div class="card p-4 mt-3">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="exampleInputName" class="form-label">ඔබේ නම</label>
+                                    <input type="text" class="form-control" id="exampleInputName">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">ඊමේල් ලිපිනය</label>
+                                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                    <div id="emailHelp" class="form-text">අපි ඔබේ ඊමේල් ලිපිනය අන් අය සමග බෙදා නොගනිමු.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleMessage" class="form-label">ඔබේ පණිවිඩය</label>
+                                    <textarea class="form-control" id="exampleMessage" rows="3"></textarea>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                    <label class="form-check-label" for="exampleCheck1">නවතම තොරතුරු සඳහා ලියාපදිංචි වන්න</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit කරන්න</button>
+                            </form>
+                        </div>
+                        <p class="mt-3">ඉහත ෆෝරමය සෑදීමට භාවිතා කළ කේතය:</p>
+                        <pre><code>&lt;form&gt;
+    &lt;div class="mb-3"&gt;
+        &lt;label for="exampleInputName" class="form-label"&gt;ඔබේ නම&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="exampleInputName"&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+        &lt;label for="exampleInputEmail1" class="form-label"&gt;ඊමේල් ලිපිනය&lt;/label&gt;
+        &lt;input type="email" class="form-control" id="exampleInputEmail1"&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+        &lt;label for="exampleMessage" class="form-label"&gt;ඔබේ පණිවිඩය&lt;/label&gt;
+        &lt;textarea class="form-control" id="exampleMessage" rows="3"&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Submit කරන්න&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                        <p>මෙහි <code>&lt;input&gt;</code> ටැගයේ <code>type</code> attribute එක මගින් විවිධ වර්ගයේ (<code>text</code>, <code>email</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>, <code>date</code>) දත්ත ලබාගත හැක. <code>&lt;label&gt;</code> මගින් input field එකට නමක් ලබාදෙන අතර, <code>&lt;textarea&gt;</code> මගින් දිගු පණිවිඩ ලබාගත හැක.</p>
+
+                        <h3 class="mt-5">Semantic HTML5 Elements</h3>
+                        <p>HTML5 සමඟ හඳුන්වා දුන් Semantic Elements මගින් වෙබ් පිටුවේ විවිධ කොටස්වල අර්ථය (meaning) බ්‍රව්සරයට සහ search engines වලට වඩාත් පැහැදිලිව හඳුන්වා දේ. මෙය SEO සඳහා ඉතා වැදගත් වේ.</p>
+                        <p>සාමාන්‍යයෙන් <code>&lt;div&gt;</code> ටැගය පමණක් භාවිතා කරනවා වෙනුවට, අර්ථයට ගැලපෙන ටැගය භාවිතා කිරීම වඩාත් සුදුසුය.</p>
+                        <img src="https://via.placeholder.com/700x350.png?text=Semantic+HTML5+Layout" class="img-fluid rounded shadow-sm my-3" alt="Semantic HTML5 Layout Diagram">
+                        <ul class="list-group">
+                            <li class="list-group-item"><code>&lt;header&gt;</code> - පිටුවේ ඉහළම කොටස (logo, navigation bar).</li>
+                            <li class="list-group-item"><code>&lt;nav&gt;</code> - ප්‍රධාන මෙනුව (navigation links).</li>
+                            <li class="list-group-item"><code>&lt;main&gt;</code> - පිටුවේ ප්‍රධාන සහ වැදගත්ම අන්තර්ගතය.</li>
+                            <li class="list-group-item"><code>&lt;section&gt;</code> - අන්තර්ගතයේ තාර්කික කොටස් වෙන් කිරීමට.</li>
+                            <li class="list-group-item"><code>&lt;article&gt;</code> - ස්වාධීන අන්තර්ගතයක් (blog post, news article).</li>
+                            <li class="list-group-item"><code>&lt;aside&gt;</code> - ප්‍රධාන අන්තර්ගතයට අමතර තොරතුරු (sidebar).</li>
+                            <li class="list-group-item"><code>&lt;footer&gt;</code> - පිටුවේ පහළම කොටස (copyright, contact info).</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="final-example" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">5. සම්පූර්ණ උදාහරණය සහ ක්‍රියාත්මක කිරීම</h2>
+                        <p>ඉහත ඉගෙනගත් සියල්ල ඇතුළත් කර, Semantic HTML5 ද භාවිතා කර, ඔබේ පළමු සම්පූර්ණ වෙබ් පිටුව සදා ගනිමු. මෙම කේතය <strong><code>mypage.html</code></strong> යන නමින් save කර වෙබ් බ්‍රව්සරයකින් open කර බලන්න.</p>
+                        <div class="alert alert-success">
+                            <ol>
+                                <li>පහත ඇති සම්පූර්ණ කේතය copy කරගන්න.</li>
+                                <li>ඔබේ පරිගණකයේ Text Editor එකක් (Notepad, VS Code) open කරගන්න.</li>
+                                <li>Copy කරගත් කේතය එහි paste කරන්න.</li>
+                                <li>මෙම ෆයිල් එක <strong><code>mypage.html</code></strong> යන නමින් save කරගන්න.</li>
+                                <li>දැන් save කරගත් ෆයිල් එක වෙබ් බ්‍රව්සරයකින් (Chrome, Firefox) open කර බලන්න.</li>
+                            </ol>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;මගේ පළමු වෙබ් පිටුව&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        header, footer { background-color: #f2f2f2; padding: 10px; text-align: center; }
+        nav a { margin: 0 15px; }
+        section { margin-bottom: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;ආයුබෝවන් ලෝකය!&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="#"&gt;මුල් පිටුව&lt;/a&gt;
+            &lt;a href="#"&gt;මා ගැන&lt;/a&gt;
+            &lt;a href="#"&gt;සම්බන්ධ වන්න&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;මගේ වෙබ් නිර්මාණ ගමන&lt;/h2&gt;
+            &lt;p&gt;මම &lt;strong&gt;HTML&lt;/strong&gt; ඉගෙන ගනිමින් සිටිමි. මෙය ඉතා පහසු සහ විනෝදජනකයි! වෙබ් අඩවි ක්‍රියා කරන ආකාරය තේරුම් ගැනීමට මෙය හොඳම ආරම්භයයි.&lt;/p&gt;
+        &lt;/article&gt;
+        
+        &lt;section&gt;
+            &lt;h3&gt;මා ඉගෙනගත් දේවල්&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;ශීර්ෂක සහ ඡේද යෙදීමට&lt;/li&gt;
+                &lt;li&gt;ලැයිස්තු සැකසීමට&lt;/li&gt;
+                &lt;li&gt;වෙනත් පිටු වලට සබැඳි (links) යෙදීමට&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+        
+        &lt;section&gt;
+             &lt;p&gt;වැඩිදුර තොරතුරු සඳහා, ඔබට &lt;a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"&gt;MDN Web Docs&lt;/a&gt; වෙත පිවිසිය හැක.&lt;/p&gt;
+             &lt;img src="https://via.placeholder.com/300" alt="සතුටු මුහුණක ලාංඡනය"&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2025 - මගේ වෙබ් අඩවිය&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </section>
+
+                    <section id="faq" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">6. නිතර අසන ප්‍රශ්න (FAQ)</h2>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <strong>HTML ඉගෙනගන්න කොපමණ කාලයක් යනවද?</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        HTML හි මූලික කරුණු (tags, attributes) සතියක් වැනි කෙටි කාලයක් තුළ ඉතා පහසුවෙන් ඉගෙනගත හැක. නමුත්, HTML හි සියලුම tags සහ හොඳම භාවිතයන් (best practices) පිළිබඳව ප්‍රවීණයෙකු වීමට නම්, தொடர்ச்சியாக පුහුණුවීම සහ නව දේ ඉගෙනගැනීම වැදගත් වේ.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <strong>HTML සඳහා හොඳම Text Editor එක කුමක්ද?</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        ආරම්භකයෙකුට Windows වල Notepad හෝ Mac වල TextEdit වුවද ප්‍රමාණවත්ය. නමුත් වෘත්තීය මට්ටමේදී, <strong>Visual Studio Code (VS Code)</strong>, Sublime Text, හෝ Atom වැනි editors ඉතා ප්‍රයෝජනවත් වේ. ඒවායේ syntax highlighting, code completion වැනි පහසුකම් නිසා කේත ලිවීම වඩාත් පහසු සහ වේගවත් වේ.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <strong>HTML ඉගෙනගත් පසු මා ඉගෙනගත යුත්තේ කුමක්ද?</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        සුභ පැතුම්! HTML යනු පළමු පියවරයි. ඔබේ වෙබ් නිර්මාණ ගමනේ ඊළඟ පියවර විය යුත්තේ:
+                                        <ol>
+                                            <li><strong>CSS (Cascading Style Sheets):</strong> ඔබේ HTML පිටු වලට වර්ණ, layouts, සහ fonts එක් කර අලංකාර කිරීමට.</li>
+                                            <li><strong>JavaScript:</strong> ඔබේ වෙබ් පිටු වලට ක්‍රියාකාරීත්වය (interactivity), animations, සහ ගතික (dynamic) අංග එක් කිරීමට.</li>
+                                        </ol>
+                                        මෙම තාක්ෂණයන් තුන (HTML, CSS, JavaScript) Front-End Web Development හි පදනම වේ.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </article>
+
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="p-4 mb-3 bg-white rounded shadow-sm">
+                        <h4>පාඩම් අන්තර්ගතය</h4>
+                        <div class="list-group">
+                            <a href="#introduction" class="list-group-item list-group-item-action">1. හැඳින්වීම</a>
+                            <a href="#structure" class="list-group-item list-group-item-action">2. මූලික ව්‍යුහය</a>
+                            <a href="#common-tags" class="list-group-item list-group-item-action">3. මූලික Tags</a>
+                            <a href="#advanced-topics" class="list-group-item list-group-item-action">4. ගැඹුරු මාතෘකා</a>
+                            <a href="#final-example" class="list-group-item list-group-item-action">5. සම්පූර්ණ උදාහරණය</a>
+                            <a href="#faq" class="list-group-item list-group-item-action">6. නිතර අසන ප්‍රශ්න</a>
+                        </div>
+                    </div>
+                     <div class="p-4 bg-white rounded shadow-sm">
+                        <h4>ඊළඟට කුමක්ද?</h4>
+                        <p>ඔබ දැන් සාර්ථකව HTML හි මූලික සහ අතරමැදි කරුණු ඉගෙනගෙන අවසන්. මෙය ඔබගේ වෙබ් නිර්මාණ ගමනේ විශිෂ්ට ජයග්‍රහණයකි. මීළඟට, වෙබ් පිටු අලංකාර කිරීමට යොදාගන්නා <strong>CSS (Cascading Style Sheets)</strong> ඉගෙනගැනීමට උත්සාහ කරන්න.</p>
+                        <a href="#" class="btn btn-success w-100">CSS පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 - HTML සිංහලෙන් පාඩම් මාලාව | EgoTechWorld වැඩිදියුණු කිරීමකි</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

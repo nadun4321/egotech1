@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 7: Forms (ෆෝරම)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 7: Forms (ෆෝරම)</h1>
+            <p class="lead">ලියාපදිංචි වීමේ (sign-up) සිට දත්ත ඇතුළත් කිරීම දක්වා ඕනෑම web යෙදුමක අනිවාර්ය අංගයක් වන forms, Angular හිදී නිර්මාණය කරන ප්‍රධාන ක්‍රම දෙක පිළිබඳව ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Template-Driven සහ Reactive (Model-Driven) Forms</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular හි forms නිර්මාණය කිරීමට ප්‍රධාන ප්‍රවේශ දෙකක් ඇත:</p>
+                <dl class="row">
+                    <dt class="col-sm-3">Template-Driven Forms</dt>
+                    <dd class="col-sm-9">සරල forms සඳහා සුදුසු වේ. මෙහිදී, form එකේ තර්කනය (logic) වැඩි වශයෙන් HTML template එක තුළම (`[(ngModel)]`, `required` වැනි directives ব্যবহার করে) පාලනය වේ. සැකසීමට පහසු සහ වේගවත් ය.</dd>
+
+                    <dt class="col-sm-3 mt-2">Reactive Forms</dt>
+                    <dd class="col-sm-9 mt-2">වඩාත් සංකීර්ණ, ගතික (dynamic) forms සඳහා සුදුසු වේ. මෙහිදී, form model එක TypeScript class එක තුළ (`FormControl`, `FormGroup`) නිර්මාණය කරනු ලැබේ. මෙය වඩාත් පැහැදිලි (explicit), පරීක්ෂා කිරීමට (testable) පහසු, සහ පරිමාණය කළ හැකි (scalable) ප්‍රවේශයකි.</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Template-Driven Forms උදාහරණයක්</h3>
+            </div>
+            <div class="card-body">
+                <p>මෙය භාවිතා කිරීමට `app.module.ts` වෙත `FormsModule` import කළ යුතුය.</p>
+                <pre><code class="language-html">&lt;!-- contact-form.component.html --&gt;
+&lt;form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)"&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="name" class="form-label"&gt;Name&lt;/label&gt;
+    &lt;input 
+      type="text" 
+      class="form-control" 
+      id="name"
+      name="name" 
+      ngModel
+      required
+      #name="ngModel"&gt;
+    &lt;div *ngIf="name.invalid && name.touched" class="text-danger"&gt;
+      Name is required.
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <pre><code class="language-typescript">// contact-form.component.ts
+import { Component } from '@angular/core';
+import { NgForm } from '@angular/forms';
+
+@Component({ ... })
+export class ContactFormComponent {
+  onSubmit(form: NgForm) {
+    console.log('Form Submitted!', form.value);
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Reactive Forms උදාහරණයක්</h3>
+            </div>
+            <div class="card-body">
+                <p>මෙය භාවිතා කිරීමට `app.module.ts` වෙත `ReactiveFormsModule` import කළ යුතුය.</p>
+                <pre><code class="language-typescript">// profile-editor.component.ts
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+
+@Component({ ... })
+export class ProfileEditorComponent implements OnInit {
+  profileForm: FormGroup;
+
+  ngOnInit() {
+    this.profileForm = new FormGroup({
+      firstName: new FormControl('', Validators.required),
+      lastName: new FormControl(''),
+    });
+  }
+  
+  onSubmit() {
+    console.log(this.profileForm.value);
+  }
+}</code></pre>
+                <pre><code class="language-html">&lt;!-- profile-editor.component.html --&gt;
+&lt;form [formGroup]="profileForm" (ngSubmit)="onSubmit()"&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="firstName" class="form-label"&gt;First Name&lt;/label&gt;
+    &lt;input type="text" id="firstName" class="form-control" formControlName="firstName"&gt;
+  &lt;/div&gt;
+  &lt;!-- Error handling can be done here by checking profileForm.get('firstName').invalid --&gt;
+
+  &lt;button type="submit" class="btn btn-primary" [disabled]="!profileForm.valid"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Form Validation ( වලංගුභාවය පරීක්ෂා කිරීම)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular මගින් පරිශීලකයා ඇතුළත් කරන දත්ත නිවැරදිදැයි පරීක්ෂා කිරීමට built-in validators සපයයි.</p>
+                <ul>
+                    <li><b>required:</b> අනිවාර්යයෙන් පිරවිය යුතු field එකක්.</li>
+                    <li><b>minLength:</b> අවම අක්ෂර ගණන.</li>
+                    <li><b>maxLength:</b> උපරිම අක්ෂර ගණන.</li>
+                    <li><b>pattern:</b> නිශ්චිත රටාවකට (regular expression) ගැලපේදැයි පරීක්ෂා කරයි (උදා: email).</li>
+                    <li><b>email:</b> නිවැරදි email ආකෘතියක්දැයි පරීක්ෂා කරයි.</li>
+                </ul>
+                <p>Reactive forms වලදී මේවා `Validators` class එකෙන් ලබා දෙන අතර, අපට අවශ්‍ය පරිදි <b>Custom Validators</b> සහ <b>Async Validators</b> (උදා: username එකක් server එකේ තිබේදැයි පරීක්ෂා කිරීම) ද නිර්මාණය කළ හැකිය.</p>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module6.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 6)</a>
+            <a href="module8.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 8) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 7: React Components: කේතය කුඩා කොටස් වලට වෙන් කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 7: React Components: කේතය කුඩා කොටස් වලට වෙන් කිරීම 🧱</h1>
+        <p class="lead">React හි ප්‍රධානතම ශක්තියක් වන Components භාවිතයෙන්, අපගේ app එකේ කේතය වඩාත් පිළිවෙලට සහ නැවත භාවිතා කළ හැකි ලෙස සකස් කරමු.</p>
+        <hr>
+
+        <h2>Components යනු කුමක්ද?</h2>
+        <p>සරලවම කිවහොත්, Components යනු ඔබගේ UI (User Interface) එකේ ස්වාධීන, නැවත භාවිතා කළ හැකි කොටස් වේ. LEGO කෑලි වලින් විවිධ දේ සෑදීම මෙන්, React වලදී අප Components එකලස් කර සම්පූර්ණ UI එකක් නිර්මාණය කරයි. මෙහි ප්‍රධාන වාසි කිහිපයකි:</p>
+        <ul>
+            <li><strong>කේතය පිළිවෙලට තබා ගැනීම (Organization):</strong> එක් එක් component එකට අදාළ logic සහ පෙනුම (JSX) එම component එක තුලම තබාගත හැක.</li>
+            <li><strong>නැවත භාවිතා කිරීම (Reusability):</strong> එකම component එක, app එකේ විවිධ ස්ථාන වල, විවිධ දත්ත සමඟ නැවත නැවත භාවිතා කළ හැක.</li>
+            <li><strong>කළමනාකරණය පහසු වීම (Maintainability):</strong> යම් කොටසක වෙනසක් කිරීමට අවශ්‍ය වූ විට, සම්පූර්ණ app එකම වෙනස් නොකර, අදාළ component එක පමණක් වෙනස් කිරීම ප්‍රමාණවත් වේ.</li>
+        </ul>
+        <hr>
+        
+        <h2>නව ෆෝල්ඩර් ව්‍යුහය</h2>
+        <p>අපගේ Counter Card එක, තවත් කුඩා components තුනකට (Header, Display, Actions) වෙන් කරමු. ඒ සඳහා, `components` ෆෝල්ඩරය තුල තවත් අලුත් ගොනු 3ක් සාදමු.</p>
+        <pre class="bg-light p-3 rounded"><code>counter-app/
+└── src/
+    ├── <strong>components/</strong>
+    │   ├── <strong>Counter.jsx</strong>          &lt;-- Parent Component
+    │   ├── <strong>CounterDisplay.jsx</strong>   &lt;-- අලුත් Component
+    │   ├── <strong>CounterActions.jsx</strong>   &lt;-- අලුත් Component
+    │   └── <strong>CounterHeader.jsx</strong>    &lt;-- අලුත් Component
+    ├── App.jsx
+    └── main.jsx
+</code></pre>
+
+        <h2>Props යනු කුමක්ද?</h2>
+        <p><strong>Props (properties என்பதன் சுருக்கம்)</strong> යනු parent component එකක සිට child component එකකට දත්ත ගෙන යාමට භාවිතා කරන ක්‍රමයයි. HTML attributes මෙන්, අපට component tags වලට props ලබා දිය හැක. Child component එක තුල, මෙම props, function එකේ argument එකක් ලෙස ලබාගෙන භාවිතා කළ හැක.</p>
+        <hr>
+
+        <h2>1. කුඩා UI Components නිර්මාණය කිරීම (Child Components)</h2>
+
+        <h3>`CounterHeader.jsx` (මාතෘකාව සඳහා)</h3>
+        <p>මෙය සරලවම Card Header එක පෙන්වන component එකයි. `src/components/` තුල `CounterHeader.jsx` නමින් ගොනුවක් සාදා මෙම කේතය ඇතුළත් කරන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterHeader.jsx
+
+function CounterHeader() {
+  return (
+    &lt;div className="card-header"&gt;
+      React Counter App
+    &lt;/div&gt;
+  );
+}
+
+export default CounterHeader;
+</code></pre>
+
+        <h3>`CounterDisplay.jsx` (අගය පෙන්වීමට)</h3>
+        <p>මෙම component එකට `count` අගය පෙන්වීමට අවශ්‍යයි. එම අගය parent component එකෙන් `prop` එකක් ලෙස ලබා ගනිමු. `src/components/` තුල `CounterDisplay.jsx` නමින් ගොනුවක් සාදන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterDisplay.jsx
+
+function CounterDisplay({ count }) { // count අගය prop එකක් ලෙස ලබා ගැනීම
+  return (
+    &lt;div className="card-body"&gt;
+      &lt;h1 className="display-1"&gt;{count}&lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CounterDisplay;
+</code></pre>
+
+        <h3>`CounterActions.jsx` (බොත්තම් සඳහා)</h3>
+        <p>මෙම component එකට බොත්තම් click කළ විට ක්‍රියාත්මක විය යුතු functions අවශ්‍යයි. ඒවාද props ලෙස ලබා ගනිමු. `src/components/` තුල `CounterActions.jsx` නමින් ගොනුවක් සාදන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterActions.jsx
+
+// Functions, props ලෙස ලබා ගැනීම
+function CounterActions({ onIncrement, onDecrement, onReset }) {
+  return (
+    &lt;div className="card-footer"&gt;
+      &lt;button className="btn btn-success me-2" onClick={onIncrement}&gt;Plus (+)&lt;/button&gt;
+      &lt;button className="btn btn-warning me-2" onClick={onReset}&gt;Reset&lt;/button&gt;
+      &lt;button className="btn btn-danger" onClick={onDecrement}&gt;Minus (-)&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CounterActions;
+</code></pre>
+
+        <hr>
+        <h2>2. `Counter.jsx` Component එක එකලස් කිරීම (Parent Component)</h2>
+        <p>දැන්, අපගේ `Counter.jsx` ගොනුව, state සහ logic තබාගෙන, ඉහත සෑදූ child components තුන එකලස් කරන parent component එක ලෙස ක්‍රියා කරයි. අවශ්‍ය දත්ත සහ functions, props හරහා child components වලට ලබා දෙනු ඇත.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/Counter.jsx
+
+import { useState } from 'react';
+// 1. Child components import කර ගැනීම
+import CounterHeader from './CounterHeader';
+import CounterDisplay from './CounterDisplay';
+import CounterActions from './CounterActions';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const handleIncrement = () => setCount(count + 1);
+  const handleDecrement = () => { if (count > 0) setCount(count - 1); };
+  const handleReset = () => setCount(0);
+
+  return (
+    &lt;div className="card text-center"&gt;
+      {/* 2. Child components භාවිතා කර props ලබා දීම */}
+      &lt;CounterHeader /&gt;
+      &lt;CounterDisplay count={count} /&gt;
+      &lt;CounterActions 
+        onIncrement={handleIncrement} 
+        onDecrement={handleDecrement} 
+        onReset={handleReset} 
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;
+</code></pre>
+
+        <h2>3. `App.jsx` Component එක (වෙනසක් නැත)</h2>
+        <p>මෙම සියලු වෙනස්කම් `components` ෆෝල්ඩරය තුල සිදු කළ නිසා, අපගේ ප්‍රධාන `App.jsx` ගොනුවේ කිසිදු වෙනසක් සිදු කිරීමට අවශ්‍ය නැත! එය තවමත් පෙර පරිදිම `Counter` component එක render කරයි.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx
+
+import Counter from './components/Counter';
+
+function App() {
+  return (
+    &lt;div className="container mt-5"&gt;
+      &lt;div className="row justify-content-center"&gt;
+        &lt;div className="col-md-6"&gt;
+          &lt;Counter /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre>
+        
+        <h2>ප්‍රතිඵලය (Result)</h2>
+        <p>මෙම සියලු වෙනස්කම් save කළ විට, ඔබගේ browser එකේ පෙනුමේ කිසිදු වෙනසක් සිදු නොවේ. නමුත් දැන්, අපගේ කේතය ඉතාමත් පිළිවෙලට, එක් එක් කොටසට අදාළ වගකීම් සහිතව, කුඩා components වලට වෙන් කර ඇත.</p>
+        
+        <p class="alert alert-info mt-4"><strong>සාරාංශය:</strong> අපි අපගේ UI එක කුඩා, නැවත භාවිතා කළ හැකි components (`CounterHeader`, `CounterDisplay`, `CounterActions`) වලට කැඩුවා. State සහ Logic, parent component එක වන `Counter.jsx` හි තබාගෙන, අවශ්‍ය දත්ත සහ functions, props හරහා child components වලට ලබා දුන්නා.</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

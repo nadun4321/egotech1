@@ -1,0 +1,10 @@
+{
+  "files": {
+    "main.js": "/products/todo/static/js/main.6a712310.js",
+    "index.html": "/products/todo/index.html",
+    "main.6a712310.js.map": "/products/todo/static/js/main.6a712310.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.6a712310.js"
+  ]
+}

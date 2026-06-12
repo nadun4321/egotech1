@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Model to Web App: Integrating Machine Learning with Django</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background-color: #00796B; /* Teal */
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,.03);
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .shell-code {
+            background-color: #333;
+            color: #fff;
+        }
+        code {
+            color: #e6db74;
+        }
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .function {
+            color: #61afef;
+        }
+        .string {
+            color: #98c379;
+        }
+        .number {
+            color: #d19a66;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">From Model to Web App 🌐</h1>
+            <p class="lead">A practical, step-by-step tutorial on integrating a machine learning model with the Django web framework.</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">The Final Step: Going Live! 🚀</h4>
+            <p>You've learned the theory, built models, and understood the statistics. Now it's time for the most exciting part: making your model accessible to the world! A model is only useful if people can interact with it. A web application is the most common way to do this.</p>
+            <hr>
+            <p class="mb-0">In this tutorial, we will take our simple **House Price Predictor** model from the first tutorial and build a Django web app around it. A user will be able to enter a house size into a web form and get an instant price prediction.</p>
+        </div>
+        
+        <h2 class="text-center my-4">The Project Blueprint 🏗️</h2>
+        <p>Our plan involves two major phases: first, preparing our model, and second, building the web interface to use it.</p>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 0: Prerequisites & Setup 🛠️
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">What You'll Need</h5>
+                <p>Before we start, make sure you have Python and Pip installed. We will need three main libraries: Django for the web framework, and Scikit-learn & Pandas for our model.</p>
+                <p>Open your terminal or command prompt and install them:</p>
+                <pre class="shell-code"><code>pip install django scikit-learn pandas joblib</code></pre>
+                <div class="alert alert-light mt-3">
+                    <strong>Note:</strong> We're also installing `joblib`, a library perfect for saving and loading Python objects, which is exactly what we need for our trained model.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 1: Train & Save The Model (The "Offline" Phase) 🧠
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Why We Save The Model</h5>
+                <p>Training a model can take minutes, hours, or even days. We cannot retrain our model every time a user visits our website. Instead, we perform a one-time training process and then **save the trained model to a file**. Our web application will then simply **load** this pre-trained model to make instant predictions.</p>
+                
+                <h6 class="mt-4">The Training Script</h6>
+                <p>Create a Python file named `train_model.py`. This script will contain the code from our first tutorial, with one crucial addition at the end: saving the model.</p>
+
+                <pre><code><span class="comment"># train_model.py</span>
+
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+<span class="keyword">import</span> joblib
+
+<span class="comment"># 1. Our historical data</span>
+data = {
+    <span class="string">'Size (sqft)'</span>: [<span class="number">1500</span>, <span class="number">2000</span>, <span class="number">1200</span>, <span class="number">2800</span>, <span class="number">1800</span>],
+    <span class="string">'Price ($k)'</span>: [<span class="number">300</span>, <span class="number">410</span>, <span class="number">250</span>, <span class="number">550</span>, <span class="number">350</span>]
+}
+df = pd.<span class="function">DataFrame</span>(data)
+
+<span class="comment"># 2. Prepare the data for scikit-learn</span>
+X = df[[<span class="string">'Size (sqft)'</span>]]
+y = df[<span class="string">'Price ($k)'</span>]
+
+<span class="comment"># 3. Create and train the model</span>
+model = <span class="function">LinearRegression</span>()
+model.<span class="function">fit</span>(X, y)
+<span class="function">print</span>(<span class="string">"Model trained successfully!"</span>)
+
+<span class="comment"># 4. Save the trained model to a file</span>
+joblib.<span class="function">dump</span>(model, <span class="string">'house_price_model.joblib'</span>)
+<span class="function">print</span>(<span class="string">"Model saved to house_price_model.joblib"</span>)
+</code></pre>
+                <p>Run this script from your terminal:</p>
+                <pre class="shell-code"><code>python train_model.py</code></pre>
+                <p>After running it, you will see a new file named <strong>`house_price_model.joblib`</strong> in the same directory. This file contains all the "learning" of our model. This is the asset we'll use in our web app.</p>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 2: Setting Up the Django Project 🏗️
+            </div>
+            <div class="card-body">
+                <p>Now, let's create the skeleton of our web application.</p>
+                <h6 class="mt-4">Commands to Run</h6>
+                <p>In your terminal, run these commands one by one:</p>
+                <pre class="shell-code"><code><span class="comment"># 1. Create a new Django project called 'ml_project'</span>
+django-admin startproject ml_project
+
+<span class="comment"># 2. Navigate into the new project directory</span>
+cd ml_project
+
+<span class="comment"># 3. Create a new Django app within the project called 'predictor'</span>
+python manage.py startapp predictor</code></pre>
+                <p>Your directory should now look something like this:</p>
+                <pre><code>ml_project/
+├── manage.py
+├── ml_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── ...
+└── predictor/
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    └── views.py</code></pre>
+                <p>Finally, move the <strong>`house_price_model.joblib`</strong> file you created in Step 1 into the `predictor` app directory.</p>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 3: Creating The View (The Application Brains) 🧠
+            </div>
+            <div class="card-body">
+                <p>A "view" in Django is a Python function that takes a web request and returns a web response. This is where we'll load our model and perform the prediction.</p>
+                <h6 class="mt-4">Editing `predictor/views.py`</h6>
+                <p>Open the file `predictor/views.py` and replace its contents with this code:</p>
+                <pre><code><span class="keyword">from</span> django.shortcuts <span class="keyword">import</span> render
+<span class="keyword">import</span> joblib
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Load the model from the file</span>
+model = joblib.<span class="function">load</span>(<span class="string">'./predictor/house_price_model.joblib'</span>)
+
+<span class="keyword">def</span> <span class="function">predict</span>(request):
+    result = <span class="number">None</span>
+    <span class="comment"># Check if the request is a POST request (i.e., form submitted)</span>
+    <span class="keyword">if</span> request.method == <span class="string">'POST'</span>:
+        <span class="comment"># Get the 'size' from the POST data</span>
+        size_sqft = request.POST.get(<span class="string">'size'</span>, <span class="string">''</span>)
+        
+        <span class="keyword">try</span>:
+            size_sqft = <span class="function">float</span>(size_sqft)
+            <span class="comment"># Reshape the data for the model (it expects a 2D array)</span>
+            prediction_input = np.array([[size_sqft]])
+            
+            <span class="comment"># Use the loaded model to make a prediction</span>
+            predicted_price = model.<span class="function">predict</span>(prediction_input)[<span class="number">0</span>]
+            
+            <span class="comment"># Format the result for display</span>
+            result = f<span class="string">"Estimated Price: ${predicted_price:.2f}k"</span>
+        <span class="keyword">except</span> (ValueError, TypeError):
+            result = <span class="string">"Invalid input. Please enter a valid number."</span>
+
+    <span class="comment"># Render the HTML page, passing the result to it</span>
+    <span class="keyword">return</span> <span class="function">render</span>(request, <span class="string">'predictor/index.html'</span>, {<span class="string">'result'</span>: result})
+</code></pre>
+                <div class="alert alert-light mt-3">
+                    <strong>Key Concept: The Request-Response Cycle.</strong> When you first visit the page, it's a `GET` request, and we just show the form. When you submit the form, it's a `POST` request. Our code checks for this, grabs the user's input, runs the prediction, and then re-renders the same page but now with a result to display.
+                </div>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 4: Building The Template (The Application Face) 🖥️
+            </div>
+            <div class="card-body">
+                <p>This is the HTML that the user will see and interact with.</p>
+                <p>First, create the necessary directories. Inside your `predictor` app folder, create a folder named `templates`, and inside that, another folder named `predictor`.</p>
+                <pre class="shell-code"><code><span class="comment"># From inside the ml_project directory</span>
+mkdir -p predictor/templates/predictor</code></pre>
+                <p>Now, create a file inside that new directory called `index.html` and add this code:</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;House Price Predictor&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;div class="card"&gt;
+            &lt;div class="card-header bg-primary text-white"&gt;
+                &lt;h1&gt;🏡 House Price Predictor&lt;/h1&gt;
+            &lt;/div&gt;
+            &lt;div class="card-body"&gt;
+                &lt;p class="card-text"&gt;Enter the size of the house in square feet to get an estimated price.&lt;/p&gt;
+                
+                &lt;!-- The Form --&gt;
+                &lt;form action="" method="post"&gt;
+                    <span class="comment">&lt;!-- Django security token --&gt;</span>
+                    {% csrf_token %}
+                    &lt;div class="mb-3"&gt;
+                        &lt;label for="size" class="form-label"&gt;Size (sqft):&lt;/label&gt;
+                        &lt;input type="number" class="form-control" id="size" name="size" required&gt;
+                    &lt;/div&gt;
+                    &lt;button type="submit" class="btn btn-primary"&gt;Predict Price&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+
+            <span class="comment">&lt;!-- Display the result if it exists --&gt;</span>
+            {% if result %}
+            &lt;div class="card-footer"&gt;
+                &lt;div class="alert alert-success mt-3"&gt;
+                    &lt;h4&gt;{{ result }}&lt;/h4&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            {% endif %}
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 5: Wiring Up The URLs (The Application Address) 🔌
+            </div>
+            <div class="card-body">
+                <p>We need to tell Django which view to run for which URL. This is a two-step process.</p>
+                <h6 class="mt-4">1. Main Project URLs (`ml_project/urls.py`)</h6>
+                <p>First, open `ml_project/urls.py` and tell it to include the URLs from our `predictor` app.</p>
+                <pre><code><span class="keyword">from</span> django.contrib <span class="keyword">import</span> admin
+<span class="keyword">from</span> django.urls <span class="keyword">import</span> path, include <span class="comment"># Make sure to import 'include'</span>
+
+urlpatterns = [
+    path(<span class="string">'admin/'</span>, admin.site.urls),
+    path(<span class="string">''</span>, include(<span class="string">'predictor.urls'</span>)), <span class="comment"># Add this line</span>
+]
+</code></pre>
+
+                <h6 class="mt-4">2. Predictor App URLs (`predictor/urls.py`)</h6>
+                <p>This file doesn't exist yet, so create a new file named `urls.py` inside your `predictor` app directory. Add the following code:</p>
+                <pre><code><span class="keyword">from</span> django.urls <span class="keyword">import</span> path
+<span class="keyword">from</span> . <span class="keyword">import</span> views
+
+urlpatterns = [
+    <span class="comment"># When the root URL is visited, run the 'predict' view function</span>
+    path(<span class="string">''</span>, views.predict, name=<span class="string">'predict'</span>),
+]
+</code></pre>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 6: Run The Server & Test! 🚀
+            </div>
+            <div class="card-body">
+                <p>Everything is now in place! Go to your terminal (make sure you're in the `ml_project` directory where `manage.py` is) and run the development server:</p>
+                <pre class="shell-code"><code>python manage.py runserver</code></pre>
+                <p>You should see output indicating the server is running. Now, open your web browser and go to this address:</p>
+                <h4 class="text-center"><a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a></h4>
+
+                <p>You will see your web form. Enter a number like `2200` into the size field and click "Predict Price". The page will reload, and you should see the prediction displayed below the form!</p>
+                
+            </div>
+        </div>
+
+        <div class="alert alert-success my-5">
+            <h4 class="alert-heading">Congratulations! You're a Full-Stack Data Scientist! 🏆</h4>
+            <p>You have successfully bridged the gap between machine learning and web development. This is a critical skill in the industry. You took a model trained in a Python script and deployed it inside a robust web framework, making it accessible and interactive.</p>
+            <p>You learned to:</p>
+            <ul>
+                <li><strong>Persist</strong> a trained model using `joblib`.</li>
+                <li>Set up a basic <strong>Django project</strong> and app.</li>
+                <li>Handle user input and server logic in a Django <strong>view</strong>.</li>
+                <li>Create an interactive HTML <strong>template</strong>.</li>
+                <li>Connect URLs to your logic using Django's <strong>URL dispatcher</strong>.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">This pattern is the foundation for deploying all kinds of machine learning models on the web. You can now build on this to create more complex and powerful AI-driven applications!</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 3: Components, Templates & Data Binding</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 3: Components, Templates & Data Binding</h1>
+            <p class="lead">Angular යෙදුමක මූලිකම ගොඩනැගීමේ ඒකකය වන Component එක සහ දත්ත බැඳ තබන (Data Binding) විවිධ ක්‍රම පිළිබඳව මෙහිදී ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Component එකක අංග (Anatomy of a Component)</h3>
+            </div>
+            <div class="card-body">
+                <p>Component එකක් ප්‍රධාන කොටස් 4 කින් සමන්විත වේ:</p>
+                <ul>
+                    <li><b>Class:</b> Component එකේ දත්ත (properties) සහ ක්‍රියාකාරීත්වය (methods) අඩංගු TypeScript class එක.</li>
+                    <li><b>Template:</b> Component එකේ දර්ශනය (view) නිර්වචනය කරන HTML.</li>
+                    <li><b>Metadata:</b> `@Component` decorator එක මගින් Class එක Component එකක් ලෙස හඳුන්වා දෙන අතර, selector, templateUrl, styleUrls වැනි වින්‍යාස (configurations) අඩංගු වේ.</li>
+                    <li><b>Styles:</b> Component එකට පමණක් අදාළ වන CSS styles.</li>
+                </ul>
+                <pre><code class="language-typescript">// user-profile.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-user-profile', // How you use this component in HTML (<app-user-profile></app-user-profile>)
+  templateUrl: './user-profile.component.html', // Link to the HTML file
+  styleUrls: ['./user-profile.component.css'] // Link to the CSS file
+})
+export class UserProfileComponent {
+  // --- Class Properties ---
+  userName: string = 'සුපුන් පෙරේරා';
+  userRole: string = 'Developer';
+
+  // --- Class Method ---
+  showRole() {
+    alert(`My role is: ${this.userRole}`);
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Template Syntax සහ දත්ත බැඳීම (Data Binding)</h3>
+            </div>
+            <div class="card-body">
+                <p>Data Binding යනු Component Class එක (TypeScript) සහ Template එක (HTML) අතර සන්නිවේදනය කිරීමයි. ප්‍රධාන ක්‍රම 4 කි.</p>
+                
+                <h5>1. Interpolation (One-way binding: TS to HTML)</h5>
+                <p>Class එකේ ඇති දත්තයක් Template එකේ පෙන්වීම සඳහා <code>{{ }}</code> භාවිතා කරයි.</p>
+                <pre><code class="language-html">&lt;h1&gt;Welcome, {{ userName }}!&lt;/h1&gt;</code></pre>
+
+                <h5>2. Property Binding (One-way binding: TS to HTML)</h5>
+                <p>HTML element එකක property එකකට (උදා: `src`, `disabled`) Class එකේ දත්තයක් bind කිරීමට <code>[ ]</code> භාවිතා කරයි.</p>
+                <pre><code class="language-html">&lt;img [src]="imageUrl"&gt;
+&lt;button [disabled]="isButtonDisabled"&gt;Click Me&lt;/button&gt;</code></pre>
+
+                <h5>3. Event Binding (One-way binding: HTML to TS)</h5>
+                <p>HTML element එකක event එකක් (උදා: `click`, `keyup`) සිදු වූ විට Class එකේ method එකක් ක්‍රියාත්මක කිරීමට <code>( )</code> භාවිතා කරයි.</p>
+                <pre><code class="language-html">&lt;button (click)="saveData()"&gt;Save&lt;/button&gt;</code></pre>
+
+                <h5>4. Two-Way Binding</h5>
+                <p>දත්ත Class එකේ සිට Template එකටත්, Template එකේ සිට Class එකටත් එකවර යාවත්කාලීන වේ. <code>[(ngModel)]</code> directive එක භාවිතා කරයි (මෙය `FormsModule` හි කොටසකි).</p>
+                <pre><code class="language-html">&lt;input [(ngModel)]="userName"&gt;
+&lt;p&gt;You are typing: {{ userName }}&lt;/p&gt;</code></pre>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Directives (නියමයන්)</h3>
+            </div>
+            <div class="card-body">
+                <p>Directives යනු DOM (Document Object Model) එකේ පෙනුම හෝ හැසිරීම වෙනස් කරන උපදෙස් වේ.</p>
+                <h5>Structural Directives</h5>
+                <p>HTML layout එක වෙනස් කරයි. (DOM එකට elements එකතු කිරීම, ඉවත් කිරීම, හෝ නැවත සකස් කිරීම). ඒවාට පෙර <code>*</code> ලකුණක් ඇත.</p>
+                 <ul>
+                    <li><code>*ngIf</code>: කොන්දේසියක් සත්‍ය නම් element එකක් පෙන්වයි.</li>
+                    <li><code>*ngFor</code>: Array එකක ඇති દરેક අයිතමයක් සඳහා element එකක් නැවත නැවතත් නිර්මාණය කරයි.</li>
+                </ul>
+                <pre><code class="language-html">&lt;div *ngIf="isLoggedIn"&gt;Welcome back, user!&lt;/div&gt;
+
+&lt;ul&gt;
+  &lt;li *ngFor="let user of users"&gt;{{ user.name }}&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+                 <h5>Attribute Directives</h5>
+                <p>Element එකක පෙනුම හෝ හැසිරීම වෙනස් කරයි (නමුත් DOM ව්‍යුහය වෙනස් නොකරයි).</p>
+                <ul>
+                    <li><code>ngClass</code>: කොන්දේසි මත පදනම්ව CSS class එකතු කරයි/ඉවත් කරයි.</li>
+                    <li><code>ngStyle</code>: කොන්දේසි මත පදනම්ව inline styles යොදයි.</li>
+                </ul>
+                <pre><code class="language-html">&lt;div [ngClass]="{ 'active': isActive, 'disabled': isDisabled }"&gt;...&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Component අතර සන්නිවේදනය</h3>
+            </div>
+            <div class="card-body">
+                <p>විවිධ Components අතර දත්ත හුවමාරු කරගැනීම සඳහා Angular හි ක්‍රම කිහිපයක් ඇත.</p>
+                <ul>
+                    <li><b>@Input():</b> Parent component එකක සිට Child component එකකට දත්ත යැවීම සඳහා.</li>
+                    <li><b>@Output() සහ EventEmitter:</b> Child component එකක සිට Parent component එකකට දත්ත (event එකක් ලෙස) යැවීම සඳහා.</li>
+                </ul>
+                <p>මෙම මාතෘකා ඉදිරි මොඩියුල වලදී වඩාත් විස්තරාත්මකව ආවරණය කෙරේ.</p>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module2.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 2)</a>
+            <a href="module4.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 4) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

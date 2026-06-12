@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 2 – දත්ත සමුදාය සහ Migrations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto; /* Add scroll for long code blocks */
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 2</h1>
+            <p class="lead">දත්ත සමුදාය, Migrations සහ Eloquent Models</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>phpMyAdmin වැනි මෙවලම් භාවිතයෙන් අතින් (manually) වගු සෑදීම වෙනුවට, Laravel Migrations නම් ප්‍රබල ක්‍රමවේදය භාවිතයෙන්, PHP කේත ලෙසම දත්ත සමුදා ව්‍යුහය නිර්වචනය කිරීමට සහ කළමනාකරණය කිරීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> Migrations: දත්ත සමුදාය සඳහා Version Control</h5>
+            </div>
+            <div class="card-body">
+                <p>Migrations යනු ඔබගේ දත්ත සමුදාය සඳහා වන **"version control"** පද්ධතියක් වැනිය. Git භාවිතයෙන් ඔබගේ කේතයේ වෙනස්කම් කළමනාකරණය කරන්නා සේම, migrations මගින් ඔබගේ දත්ත සමුදායේ ව්‍යුහයේ (schema) වෙනස්කම් කළමනාකරණය කරයි.</p>
+                <p>phpMyAdmin වෙත ගොස් වගු සහ තීරු click කර සෑදීම වෙනුවට, අපි PHP class ගොනු ලෙස ඒවා නිර්වචනය කරමු. මෙමගින් කණ්ඩායමක් ලෙස වැඩ කිරීමේදී සහ ව්‍යාපෘතිය යාවත්කාලීන කිරීමේදී විශාල පහසුවක් ලැබේ.</p>
+                <h6>ප්‍රධාන වාසි:</h6>
+                <ul>
+                    <li>කණ්ඩායමේ ඕනෑම කෙනෙකුට එකම විධානයකින් (`php artisan migrate`) සම්පූර්ණ දත්ත සමුදායම සෑදිය හැක.</li>
+                    <li>දත්ත සමුදායේ සිදුකළ සියලුම වෙනස්කම් ඉතිහාසයක් ලෙස ගබඩා වේ.</li>
+                    <li>ව්‍යුහය වෙනස් කිරීම සහ ආපසු හැරවීම (rollback) ඉතා පහසුය.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Migration සහ Model එකවර සෑදීම</h5>
+            </div>
+            <div class="card-body">
+                <p>Laravel හිදී, සෑම දත්ත සමුදා වගුවකටම අදාළ **Model** එකක් ඇත. Model එක මගින් එම වගුව සමඟ කටයුතු කිරීමට Eloquent ORM වෙත පහසුකම් සපයයි. `php artisan make:model` විධානය සමඟ `-m` flag එක යෙදීමෙන්, අදාළ Model එක සහ Migration ගොනුව එකවරම සාදාගත හැක.</p>
+                <div class="code-block">
+php artisan make:model Product -m
+                </div>
+                <p>මෙම විධානය ක්‍රියාත්මක කළ විට:</p>
+                <ol>
+                    <li>`app/Models/Product.php` නමින් Model ගොනුවක් සෑදේ.</li>
+                    <li>`database/migrations/` ෆෝල්ඩරය තුළ `..._create_products_table.php` නමින් Migration ගොනුවක් සෑදේ.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">3</span> Migration ගොනුව තුළ Schema නිර්වචනය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>Migration ගොනුව තුළ `up()` නමින් function එකක් ඇත. දත්ත සමුදා ව්‍යුහය නිර්වචනය කරන්නේ මෙම function එක තුළය. Laravel හි Schema builder මගින් විවිධ වර්ගයේ තීරු (columns) පහසුවෙන් සෑදිය හැක.</p>
+                <p>උදාහරණයක් ලෙස, `..._create_products_table.php` ගොනුවේ `up()` function එක මෙසේ සකස් කළ හැක:</p>
+                <div class="code-block">
+public function up(): void
+{
+    Schema::create('products', function (Blueprint $table) {
+        $table->id(); // Auto-incrementing primary key (BIGINT)
+        $table->string('name');
+        $table->foreignId('category_id')->constrained()->onDelete('cascade');
+        $table->decimal('price', 8, 2);
+        $table->integer('quantity');
+        $table->string('image')->nullable();
+        $table->timestamps(); // created_at and updated_at columns
+    });
+}
+                </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: දත්ත සමුදාය සහ වගු නිර්මාණය කිරීම</h4>
+            
+            <p><strong>පියවර 1: `.env` ගොනුව සකස් කිරීම</strong></p>
+            <p>ඔබගේ Laravel ව්‍යාපෘතියේ root directory එකේ ඇති `.env` ගොනුව විවෘත කර, දත්ත සමුදා සම්බන්ධතා තොරතුරු ඇතුළත් කරන්න. පළමුව phpMyAdmin හි `supermarket_laravel` නමින් හිස් දත්ත සමුදායක් සාදන්න.</p>
+            <div class="code-block">
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=supermarket_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: අවශ්‍ය Models සහ Migrations සෑදීම</strong></p>
+            <p>Command Prompt එකේ, ඔබගේ ව්‍යාපෘති ෆෝල්ඩරය තුළ සිට පහත විධාන එකින් එක ක්‍රියාත්මක කරන්න.</p>
+            <div class="code-block">
+php artisan make:model Category -m
+php artisan make:model Product -m
+php artisan make:model Sale -m
+php artisan make:model SaleItem -m
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: Migration ගොනු සංස්කරණය කිරීම</strong></p>
+            <p>`database/migrations` ෆෝල්ඩරයේ ඇති අලුතින් සෑදුණු migration ගොනු විවෘත කර, ඉහත උදාහරණයේ පරිදි, අපගේ සුපිරි වෙළඳසැල් පද්ධතියට අවශ්‍ය සියලුම තීරු (columns) සහ සම්බන්ධතා (foreign keys) නිර්වචනය කරන්න.</p>
+
+            <p class="mt-3"><strong>පියවර 4: දත්ත සමුදාය Migrate කිරීම</strong></p>
+            <p>සියලුම migration ගොනු සූදානම් කළ පසු, පහත විධානය ක්‍රියාත්මක කරන්න. මෙමගින් Laravel, ඔබගේ migration ගොනු කියවා, `.env` ගොනුවේ ඇති දත්ත සමුදාය තුළ අදාළ සියලුම වගු ස්වයංක්‍රීයව නිර්මාණය කරනු ඇත.</p>
+            <div class="code-block">
+php artisan migrate
+            </div>
+            <p class="mt-2">දැන් phpMyAdmin වෙත ගොස් `supermarket_laravel` දත්ත සමුදාය පරීක්ෂා කරන්න. ඔබ නිර්වචනය කළ සියලුම වගු (`users`, `products`, `categories`, etc.) එහි දිස්වන්නේ නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module1.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 1)</a>
+            <a href="module3.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 3) ››</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

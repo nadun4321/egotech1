@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EgoTECH — Simple CV Builder</title>
+    <style>
+        :root {
+            --accent: #0d6efd;
+            --muted: #6c757d;
+            --card: #ffffff;
+            --bg: #f4f6fb;
+            --border-color: #e6eef8;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #f7f9ff 0%, var(--bg) 100%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* --- Custom Navbar --- */
+        .navbar {
+            background-color: var(--card);
+            padding: 12px 28px;
+            box-shadow: 0 4px 12px rgba(15, 30, 50, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 20px;
+            color: #000;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 16px;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .nav-links .btn-login {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .nav-links .btn-login:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Header --- */
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        h1 {
+            font-size: 20px;
+            margin: 0;
+        }
+        p.lead {
+            margin: 4px 0 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* --- Form Card --- */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(15, 30, 50, 0.06);
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+        input[type=text], input[type=email], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #fbfdff;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row .col {
+            flex: 1;
+        }
+        .small {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .btn.ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(13, 110, 253, 0.12);
+        }
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* --- Dynamic Lists --- */
+        .list-item {
+            border: 1px dashed var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            background: #fcfdff;
+        }
+        .list-controls {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+        .link-like {
+            background: none;
+            border: 0;
+            color: var(--accent);
+            cursor: pointer;
+            padding: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* --- Resume Preview --- */
+        .preview-wrap {
+            position: sticky;
+            top: 28px;
+            height: calc(100vh - 56px);
+            overflow: auto;
+            padding-right: 8px;
+        }
+        .resume {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 0 6px 24px rgba(12, 24, 48, 0.08);
+            color: #333;
+        }
+        .resume h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .resume .sub {
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        .resume .section {
+            margin-top: 20px;
+        }
+        .resume .section h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+        .resume ul {
+            padding-left: 20px;
+            margin: 6px 0 12px 0;
+        }
+        .resume ul li {
+            margin-bottom: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .skill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f1f6ff;
+            margin: 6px 6px 0 0;
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* --- Print & Responsive Styles --- */
+        @media print {
+            body { background: #fff; }
+            .navbar, header, .form-card { display: none !important; }
+            .container { grid-template-columns: 1fr !important; padding: 0;}
+            .preview-wrap { position: static; height: auto; }
+            .resume { box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+        }
+
+        @media (max-width: 980px) {
+            .container { grid-template-columns: 1fr; }
+            .preview-wrap { height: auto; position: static; }
+            .navbar { flex-direction: column; gap: 10px; padding: 15px;}
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;}
+            .nav-links a { margin-left: 0;}
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            h1 { font-size: 18px; }
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <div>
+                <h1>CV Builder from <a href="https://www.egotechworld.com">Egotechworld.com</a></h1>
+                <p class="lead">Create a clean, printable CV in your browser. No signup required.</p>
+            </div>
+            <div class="muted">Simple • Fast • Shareable</div>
+        </header>
+
+        <div class="card form-card" id="formCard">
+            <h2 style="margin:0 0 8px 0">Build your CV</h2>
+            <p class="small">Fill the fields, click <strong>Generate</strong> to update the preview, and then <strong>Download PDF</strong> to save.</p>
+            
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" placeholder="Suranjith Prasad" autocomplete="name" />
+            
+            <div class="row">
+                <div class="col">
+                    <label for="title">Title / Profession</label>
+                    <input id="title" type="text" placeholder="Software Engineer" autocomplete="organization-title" />
+                </div>
+                <div class="col">
+                    <label for="location">Location</label>
+                    <input id="location" type="text" placeholder="Colombo, Sri Lanka" autocomplete="address-level2" />
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                </div>
+                <div class="col">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="text" placeholder="+94 77 123 4567" autocomplete="tel" />
+                </div>
+            </div>
+            
+            <label for="summary">Professional summary</label>
+            <textarea id="summary" placeholder="A brief, 2-3 line summary about your professional background and goals..."></textarea>
+            
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:10px">
+                <button class="btn" onclick="generateResume()">Generate Preview</button>
+                <button class="btn ghost" onclick="printResume()">Download PDF</button>
+                <button class="btn ghost" onclick="resetForm()">Clear</button>
+            </div>
+            
+            <hr style="margin:20px 0; border:none; border-top:1px solid #f1f6ff">
+            
+            <h3 style="margin:0 0 6px 0">Experience</h3>
+            <p class="small">Add your work roles, starting with the most recent.</p>
+            <div id="expList"></div>
+            <div class="list-controls">
+                <button class="link-like" onclick="addExperience()">+ Add experience</button>
+            </div>
+            
+            <hr style="margin:20px 0; border:none; border-top:1px solid #f1f6ff">
+            
+            <h3 style="margin:0 0 6px 0">Education</h3>
+            <p class="small">List your degrees, diplomas, or certifications.</p>
+            <div id="eduList"></div>
+            <div class="list-controls">
+                <button class="link-like" onclick="addEducation()">+ Add education</button>
+            </div>
+            
+            <hr style="margin:20px 0; border:none; border-top:1px solid #f1f6ff">
+            
+            <h3 style="margin:0 0 6px 0">Skills</h3>
+            <p class="small">Enter skills separated by commas (e.g., JavaScript, PHP, MySQL).</p>
+            <input id="skills" type="text" placeholder="JavaScript, PHP, MySQL, HTML, CSS" />
+        </div>
+
+        <div class="preview-wrap">
+            <div class="resume" id="resume">
+                <div id="rHeader" style="border-bottom:1px solid var(--border-color); padding-bottom:14px; margin-bottom: 14px;">
+                    <h2 id="rName">Your Name</h2>
+                    <div class="sub" id="rTitle">Job Title • Location</div>
+                    <div style="margin-top:8px" id="rContact" class="small">email • phone</div>
+                </div>
+                
+                <div class="section" id="rSummarySection">
+                    <h3>Profile</h3>
+                    <p id="rSummary" class="muted" style="line-height:1.5; font-size: 13px;">Your professional summary will appear here once you click 'Generate Preview'.</p>
+                </div>
+                
+                <div class="section" id="rExpSection" style="display:none">
+                    <h3>Experience</h3>
+                    <div id="rExp"></div>
+                </div>
+                
+                <div class="section" id="rEduSection" style="display:none">
+                    <h3>Education</h3>
+                    <div id="rEdu"></div>
+                </div>
+                
+                <div class="section" id="rSkillsSection" style="display:none">
+                    <h3>Skills</h3>
+                    <div id="rSkills"></div>
+                </div>
+                
+                <div style="margin-top:24px; color:var(--muted); font-size:12px; text-align:center;">
+                    Generated with EgoTECH CV Builder
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Helper to create elements
+        function el(tag, props) {
+            const e = document.createElement(tag);
+            if (props) Object.assign(e, props);
+            return e;
+        }
+
+        // --- DYNAMIC LIST MANAGEMENT ---
+        function addExperience(data = {}) {
+            const list = document.getElementById('expList');
+            const item = el('div', { className: 'list-item' });
+            item.innerHTML = `
+                <label>Role / Job Title</label>
+                <input type="text" class="exp-role" placeholder="Software Engineer" value="${escapeHtml(data.role || '')}" />
+                <div class="row">
+                    <div class="col"><label>Company</label><input type="text" class="exp-company" placeholder="Company Ltd" value="${escapeHtml(data.company || '')}" /></div>
+                    <div class="col"><label>Dates</label><input type="text" class="exp-dates" placeholder="2019 — Present" value="${escapeHtml(data.dates || '')}" /></div>
+                </div>
+                <label>Responsibilities / achievements (one per line)</label>
+                <textarea class="exp-desc" placeholder="- Built X feature which increased user engagement by 15%...">${escapeHtml((data.desc || []).join('\n'))}</textarea>
+                <div style="display:flex; justify-content:flex-end; margin-top:8px">
+                    <button class="link-like" onclick="this.closest('.list-item').remove(); generateResume()">Remove</button>
+                </div>`;
+            list.prepend(item);
+        }
+
+        function addEducation(data = {}) {
+            const list = document.getElementById('eduList');
+            const item = el('div', { className: 'list-item' });
+            item.innerHTML = `
+                <label>Degree / Certification</label>
+                <input type="text" class="edu-degree" placeholder="BSc Computer Science" value="${escapeHtml(data.degree || '')}" />
+                <div class="row">
+                    <div class="col"><label>Institution</label><input type="text" class="edu-school" placeholder="University of Colombo" value="${escapeHtml(data.school || '')}" /></div>
+                    <div class="col"><label>Year</label><input type="text" class="edu-year" placeholder="2023" value="${escapeHtml(data.year || '')}" /></div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; margin-top:8px">
+                    <button class="link-like" onclick="this.closest('.list-item').remove(); generateResume()">Remove</button>
+                </div>`;
+            list.prepend(item);
+        }
+
+        // --- DATA COLLECTION ---
+        function collectExperiences() {
+            const out = [];
+            document.querySelectorAll('#expList .list-item').forEach(li => {
+                const role = li.querySelector('.exp-role').value.trim();
+                if (!role) return;
+                out.push({
+                    role,
+                    company: li.querySelector('.exp-company').value.trim(),
+                    dates: li.querySelector('.exp-dates').value.trim(),
+                    desc: li.querySelector('.exp-desc').value.trim().split('\n').map(s => s.trim()).filter(Boolean)
+                });
+            });
+            return out;
+        }
+
+        function collectEducation() {
+            const out = [];
+            document.querySelectorAll('#eduList .list-item').forEach(li => {
+                const degree = li.querySelector('.edu-degree').value.trim();
+                if (!degree) return;
+                out.push({
+                    degree,
+                    school: li.querySelector('.edu-school').value.trim(),
+                    year: li.querySelector('.edu-year').value.trim()
+                });
+            });
+            return out;
+        }
+
+        // --- UI GENERATION & ACTIONS ---
+        function generateResume() {
+            // Header
+            const name = document.getElementById('fullName').value.trim() || 'Your Name';
+            const title = document.getElementById('title').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            document.getElementById('rName').innerText = name;
+            document.getElementById('rTitle').innerText = [title, location].filter(Boolean).join(' • ');
+            document.getElementById('rContact').innerText = [email, phone].filter(Boolean).join(' • ');
+
+            // Summary
+            const summary = document.getElementById('summary').value.trim();
+            document.getElementById('rSummary').innerText = summary || 'Add a brief summary to highlight your strengths.';
+            document.getElementById('rSummarySection').style.display = summary ? 'block' : 'none';
+
+            // Experience
+            const exps = collectExperiences();
+            const rExp = document.getElementById('rExp');
+            rExp.innerHTML = '';
+            document.getElementById('rExpSection').style.display = exps.length ? 'block' : 'none';
+            exps.forEach(e => {
+                const wrap = el('div');
+                let descHtml = '';
+                if (e.desc && e.desc.length) {
+                    descHtml = '<ul>' + e.desc.map(d => `<li>${escapeHtml(d)}</li>`).join('') + '</ul>';
+                }
+                wrap.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-top: 12px;">
+                        <strong>${escapeHtml(e.role)}</strong>
+                        <span class="small">${escapeHtml(e.dates)}</span>
+                    </div>
+                    <div class="small" style="margin-bottom:6px">${escapeHtml(e.company)}</div>
+                    ${descHtml}`;
+                rExp.appendChild(wrap);
+            });
+
+            // Education
+            const eds = collectEducation();
+            const rEdu = document.getElementById('rEdu');
+            rEdu.innerHTML = '';
+            document.getElementById('rEduSection').style.display = eds.length ? 'block' : 'none';
+            eds.forEach(e => {
+                const div = el('div');
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-top: 12px;">
+                        <strong>${escapeHtml(e.degree)}</strong>
+                        <span class="small">${escapeHtml(e.year)}</span>
+                    </div>
+                    <div class="small">${escapeHtml(e.school)}</div>`;
+                rEdu.appendChild(div);
+            });
+
+            // Skills
+            const skills = document.getElementById('skills').value.split(',').map(s => s.trim()).filter(Boolean);
+            const rSkills = document.getElementById('rSkills');
+            rSkills.innerHTML = '';
+            document.getElementById('rSkillsSection').style.display = skills.length ? 'block' : 'none';
+            skills.forEach(s => {
+                const sp = el('span', { className: 'skill' });
+                sp.innerText = s;
+                rSkills.appendChild(sp);
+            });
+
+            saveSnapshot(); // Save changes to local storage
+        }
+
+        function resetForm() {
+            if (!confirm('Are you sure you want to clear all fields?')) return;
+            document.querySelectorAll('#formCard input, #formCard textarea').forEach(i => i.value = '');
+            document.querySelectorAll('#expList .list-item, #eduList .list-item').forEach(n => n.remove());
+            addExperience();
+            addEducation();
+            generateResume();
+        }
+
+        function printResume() {
+            generateResume();
+            window.print();
+        }
+
+        function escapeHtml(str) {
+            return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        
+        // --- LOCAL STORAGE ---
+        function saveSnapshot() {
+             try {
+                const snap = {
+                    name: document.getElementById('fullName').value.trim(),
+                    title: document.getElementById('title').value.trim(),
+                    location: document.getElementById('location').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    summary: document.getElementById('summary').value.trim(),
+                    skills: document.getElementById('skills').value.split(',').map(s => s.trim()).filter(Boolean),
+                    exps: collectExperiences(),
+                    eds: collectEducation()
+                };
+                localStorage.setItem('egotech_cv_snapshot', JSON.stringify(snap));
+            } catch (e) {
+                console.error("Could not save snapshot to localStorage", e);
+            }
+        }
+
+        function loadSnapshot() {
+            try {
+                const data = localStorage.getItem('egotech_cv_snapshot');
+                if (!data) {
+                    addExperience(); 
+                    addEducation();
+                    return;
+                };
+                const snap = JSON.parse(data);
+                if (!snap) return;
+
+                document.getElementById('fullName').value = snap.name || '';
+                document.getElementById('title').value = snap.title || '';
+                document.getElementById('location').value = snap.location || '';
+                document.getElementById('email').value = snap.email || '';
+                document.getElementById('phone').value = snap.phone || '';
+                document.getElementById('summary').value = snap.summary || '';
+                document.getElementById('skills').value = (snap.skills || []).join(', ');
+                
+                (snap.exps || []).length > 0 ? (snap.exps || []).forEach(e => addExperience(e)) : addExperience();
+                (snap.eds || []).length > 0 ? (snap.eds || []).forEach(e => addEducation(e)) : addEducation();
+                
+                generateResume();
+            } catch (e) {
+                console.error("Could not load snapshot from localStorage", e);
+                addExperience();
+                addEducation();
+            }
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', loadSnapshot);
+
+    </script>
+</body>
+</html>

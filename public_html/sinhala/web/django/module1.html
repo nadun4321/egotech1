@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 1: Django හැඳින්වීම | Django පාඨමාලාව</title>
+    <meta name="description" content="Django යනු කුමක්ද, SQLite භාවිතය, සහ Django project එකක් ආරම්භ කරන ආකාරය සිංහලෙන් සරලව ඉගෙන ගන්න.">
+    <meta name="keywords" content="Django Sinhala, SQLite Sinhala, Python web development Sri Lanka, Django tutorial Sinhala, EgoTechWorld">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa; /* A light grey background */
+        }
+        .code-block {
+            background-color: #212529; /* Dark background for code */
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-wrap; /* Helps in wrapping long code lines */
+        }
+        .explanation-box {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 1</li>
+            </ol>
+        </nav>
+
+        <article class="bg-white p-4 p-md-5 rounded border">
+            <header>
+                <h1 class="display-5 mb-4">1 වන ඒකකය: Django සහ SQLite හැඳින්වීම</h1>
+                <p class="lead">අපි මේ පාඩමෙන් අපේ ගමන ආරම්භ කරමු. මෙහිදී, Django කියන්නේ මොකක්ද, අපි SQLite පාවිච්චි කරන්නේ ඇයි කියලා සරලව තේරුම් අරගෙන, අපේ පළමු Django project එක පටන් ගමු.</p>
+            </header>
+            
+            <hr class="my-4">
+            
+            <section id="what-is-django">
+                <h2 class="h3">Django යනු කුමක්ද? (සරලවම)</h2>
+                <p>හිතන්න, ඔයා ගෙයක් හදනවා කියලා. ඔයාට පුළුවන් හැම ගඩොලක්ම, හැම ලීයක්ම මුල ඉඳන්ම කපලා හදාගන්න. ඒකට ගොඩක් කල් යනවා, මහන්සියි. ඒ වෙනුවට, කවුරුහරි ඔයාට කලින් හදපු ජනෙල්, දොරවල්, වහල වගේ දේවල් දුන්නොත් ඔයාගේ වැඩේ කොච්චර ලේසිද?</p>
+                <p><strong>Django කියන්නේ අන්න ඒ වගේ කලින් හදපු කොටස් තියෙන "මෙවලම් පෙට්ටියක්" (Framework).</strong> Python භාෂාවෙන් වෙබ් අඩවි හදද්දී, Login系统, Admin Panel, Database සම්බන්ධතා වගේ නිතරම ඕන වෙන දේවල් Django අපිට හදලම දෙනවා. ඒ නිසා අපිට ඉක්මනට සහ ආරක්ෂිතව වෙබ් අඩවියක් හදාගන්න පුළුවන්.</p>
+            </section>
+
+            <section id="why-sqlite" class="mt-4">
+                <h2 class="h3">ආරම්භකයින් සඳහා SQLite හොඳම ඇයි?</h2>
+                <p>Database එකක් කියන්නේ තොරතුරු ගබඩා කරන තැනක්. MySQL, PostgreSQL වගේ ලොකු Database වර්ග තියෙනවා. ඒවා හරියට විශාල පුස්තකාලයක් වගේ. හැමදේම තියෙනවා, ඒත් පාවිච්චි කරන්න ටිකක් සංකීර්ණයි.</p>
+                <div class="explanation-box">
+                    <strong>SQLite කියන්නේ හරියට "සටහන් පොතක්" වගේ.</strong> ඒක පොඩි, සැහැල්ලුයි, සහ ඔයාගේ project එකේම කොටසක් විදිහට තියාගන්න පුළුවන්. වෙනම කිසිම software එකක් install කරන්න ඕන නෑ. ඉගෙන ගන්න කෙනෙක්ට මේක තමයි ලේසිම සහ හොඳම විකල්පය.
+                </div>
+            </section>
+
+            <section id="setup" class="mt-4">
+                <h2 class="h3">පියවර 1: Python සහ Django ස්ථාපනය කිරීම</h2>
+                <p>මේ වැඩේට Django install කරගන්න ඕන. ඔයාගේ පරිගණකයේ Terminal (macOS/Linux) හෝ Command Prompt (Windows) එක open කරලා, මේ command එක type කරලා Enter කරන්න.</p>
+                <pre class="code-block"><code># pip කියන්නේ Python වල පැකේජ කළමනාකරුයි
+pip install django</code></pre>
+            </section>
+
+            <section id="create-project" class="mt-4">
+                <h2 class="h3">පියවර 2: අපේ පළමු Django ව්‍යාපෘතිය (Project) සෑදීම</h2>
+                <p>දැන් ඔයාට project එක හදන්න ඕන තැනට Terminal එකෙන් යන්න. ඊටපස්සේ මේ command එක run කරන්න. මෙතන `mysite` කියන තැනට ඔයාට කැමති නමක් දෙන්න පුළුවන්.</p>
+                <pre class="code-block"><code># 'mysite' නමින් නව Django project එකක් සාදන්න
+django-admin startproject mysite</code></pre>
+                <p>මේ command එකෙන් පස්සේ, `mysite` නමින් අලුත් folder එකක් හැදෙයි. ඒක ඇතුළේ Django project එකට අදාළ files ටික තියෙනවා.</p>
+            </section>
+            
+            <section id="run-server" class="mt-4">
+                <h2 class="h3">පියවර 3: Development Server එක ක්‍රියාත්මක කිරීම</h2>
+                <p>අපි හදපු project එක වැඩ කරනවද කියලා බලන්න ඕන. ඒකට, Terminal එකෙන් අර `mysite` කියන folder එක ඇතුළට යන්න (`cd mysite` command එකෙන්). ඊටපස්සේ, මේ command එක run කරන්න.</p>
+                <pre class="code-block"><code># Django හි development server එක පණගන්වන්න
+python manage.py runserver</code></pre>
+                <p class="mt-3">දැන් ඔයාගේ Web Browser එකේ address bar එකේ <a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a> කියලා type කරලා Enter කරන්න. රොකට්ටුවක් උඩ යන ලස්සන Django පිළිගැනීමේ පිටුවක් ආවොත්, ඔයාගේ පළමු පියවර සාර්ථකයි!</p>
+            </section>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a href="index.html" class="btn btn-outline-secondary">&laquo; නැවත මුල් පිටුවට</a>
+                <a href="module2.html" class="btn btn-primary">ඊළඟ ඒකකය: Project ව්‍යුහය &raquo;</a>
+            </div>
+            
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5 bg-white border-top">
+        <div class="container text-center text-muted">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

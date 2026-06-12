@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 5 – ප්‍රවර්ග සහ සැපයුම්කරුවන් කළමනාකරණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 5</h1>
+            <p class="lead">ප්‍රවර්ග (Category) සහ සැපයුම්කරුවන් (Supplier) කළමනාකරණය</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>නිෂ්පාදන කාර්යක්ෂමව සංවිධානය කිරීම සඳහා ප්‍රවර්ග සහ සැපයුම්කරුවන් සඳහා වෙනම කළමනාකරණ පද්ධති (CRUD) නිර්මාණය කර, ඒවා නිෂ්පාදන කළමනාකරණ පද්ධතිය සමඟ ඒකාබද්ධ කිරීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> ප්‍රවර්ග සහ සැපයුම්කරුවන් වෙනම කළමනාකරණය කළ යුත්තේ ඇයි?</h5>
+            </div>
+            <div class="card-body">
+                <p>දත්ත සමුදා සැලසුම්කරණයේදී <strong>"සාමාන්‍යකරණය" (Normalization)</strong> යනු ඉතා වැදගත් සංකල්පයකි. මෙහිදී දත්ත නැවත නැවත යෙදීම (data redundancy) සහ නොගැලපීම් (inconsistencies) අවම කරනු ලැබේ.</p>
+                <p>උදාහරණයක් ලෙස, සෑම නිෂ්පාදනයක් සඳහාම ප්‍රවර්ගයේ නම ටයිප් කරනවා වෙනුවට (`products` වගුවේම), අපි `categories` නමින් වෙනම වගුවක් සාදා එහි ID එක පමණක් `products` වගුවේ ගබඩා කරමු.</p>
+                <h6>ප්‍රධාන වාසි:</h6>
+                <ul>
+                    <li><strong>දත්තවල ඒකාග්‍රතාවය (Data Integrity):</strong> "Beverages" සහ "beverage" ලෙස වැරදීමකින් ඇතුළත් වීම වැළකේ. සියලුම නිෂ්පාදන එකම ප්‍රවර්ග ID එකකට සම්බන්ධ වේ.</li>
+                    <li><strong>කළමනාකරණයේ පහසුව:</strong> ප්‍රවර්ගයක නම වෙනස් කිරීමට අවශ්‍ය වුවහොත්, එය `categories` වගුවේ එක් තැනක පමණක් වෙනස් කළ විට, එම ප්‍රවර්ගයට අදාළ සියලුම නිෂ්පාදන සඳහා එය ස්වයංක්‍රීයව යාවත්කාලීන වේ.</li>
+                    <li><strong>කාර්යක්ෂමතාව:</strong> දත්ත සමුදාය කුඩා වන අතර සෙවුම් (queries) වේගවත් වේ.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> නිෂ්පාදන ෆෝරමයට ගතික ඩ්‍රොප්ඩවුන් (Dynamic Dropdown) එක් කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>මොඩියුල 4 හි අප සෑදූ නිෂ්පාදන එකතු කිරීමේ (`product_add.php`) ෆෝරමයේ, ප්‍රවර්ග තෝරාගැනීම සඳහා වන ඩ්‍රොප්ඩවුන් මෙනුව දැන් දත්ත සමුදායෙන් ගෙන පෙන්විය යුතුය. ඒ සඳහා, ෆෝරමය පූරණය (load) වන විට, `categories` වගුවෙන් සියලුම ප්‍රවර්ග ලබාගෙන ඒවා `<option>` ටැග් ලෙස ජනනය කළ යුතුය.</p>
+                <div class="code-block">
+&lt;select name="category_id" class="form-control" required&gt;
+    &lt;option value=""&gt;-- Select Category --&lt;/option&gt;
+    &lt;?php
+        // Fetch categories from the database
+        $sql = "SELECT id, name FROM categories ORDER BY name ASC";
+        $result = mysqli_query($conn, $sql);
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "&lt;option value='" . $row['id'] . "'&gt;" . htmlspecialchars($row['name']) . "&lt;/option&gt;";
+        }
+    ?&gt;
+&lt;/select&gt;
+                </div>
+                <p>මෙම කේත කොටස `product_add.php` සහ `product_edit.php` යන ගොනු දෙකේම ප්‍රවර්ග ඩ්‍රොප්ඩවුන් මෙනුව සඳහා යෙදිය යුතුය.</p>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: ප්‍රවර්ග කළමනාකරණ පිටුව නිර්මාණය කිරීම</h4>
+            <p>අපි ප්‍රවර්ග බැලීම, එකතු කිරීම, සහ සංස්කරණය කිරීම සඳහා සරල, තනි පිටුවක CRUD පද්ධතියක් ගොඩනගමු. මෙය මොඩියුල 4 ට වඩා වෙනස්, කාර්යක්ෂම ක්‍රමයකි.</p>
+
+            <p><strong>පියවර 1: `categories.php` ගොනුව නිර්මාණය කිරීම</strong></p>
+            <p>මෙම තනි ගොනුව තුළ ප්‍රවර්ග ලැයිස්තුවක්, නව ප්‍රවර්ගයක් එක් කිරීමට ෆෝරමයක් සහ Edit/Delete බොත්තම් අඩංගු වේ.</p>
+            <div class="code-block">
+&lt;?php
+// categories.php
+session_start();
+// ... (Check if user is logged in and is an admin) ...
+include 'includes/db_connect.php';
+
+// Handle Form Submission for Add/Edit
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['cat_name'])) {
+    $cat_name = $_POST['cat_name'];
+    // Logic to either INSERT a new category or UPDATE an existing one
+    // ...
+    header("location: categories.php");
+    exit;
+}
+
+// Handle Delete
+if (isset($_GET['delete'])) {
+    $id_to_delete = $_GET['delete'];
+    // Logic to DELETE category
+    // ...
+    header("location: categories.php");
+    exit;
+}
+
+// Fetch all categories to display
+$categories_result = mysqli_query($conn, "SELECT * FROM categories");
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Manage Categories&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;!-- Add/Edit Form Column --&gt;
+        &lt;div class="col-md-4"&gt;
+            &lt;h3&gt;Add New Category&lt;/h3&gt;
+            &lt;form action="categories.php" method="POST"&gt;
+                &lt;div class="mb-3"&gt;
+                    &lt;label for="cat_name"&gt;Category Name&lt;/label&gt;
+                    &lt;input type="text" name="cat_name" class="form-control" required&gt;
+                &lt;/div&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Save Category&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+        
+        &lt;!-- Category List Column --&gt;
+        &lt;div class="col-md-8"&gt;
+            &lt;h3&gt;Category List&lt;/h3&gt;
+            &lt;table class="table table-bordered"&gt;
+                &lt;!-- Table headers --&gt;
+                &lt;tbody&gt;
+                    &lt;?php while($row = mysqli_fetch_assoc($categories_result)): ?&gt;
+                    &lt;tr&gt;
+                        &lt;td&gt;&lt;?php echo $row['id']; ?&gt;&lt;/td&gt;
+                        &lt;td&gt;&lt;?php echo htmlspecialchars($row['name']); ?&gt;&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="#" class="btn btn-sm btn-primary"&gt;Edit&lt;/a&gt; &lt;!-- Edit functionality can be added with JavaScript or a separate page --&gt;
+                            &lt;a href="categories.php?delete=&lt;?php echo $row['id']; ?&gt;" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')"&gt;Delete&lt;/a&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;?php endwhile; ?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: `product_add.php` සහ `product_edit.php` යාවත්කාලීන කිරීම</strong></p>
+            <p>ඉහත "ගතික ඩ්‍රොප්ඩවුන්" කොටසේ පෙන්වා ඇති PHP කේතය ඔබගේ නිෂ්පාදන ෆෝරමවලට ඇතුළත් කරන්න. දැන් ඔබට නව ප්‍රවර්ගයක් `categories.php` පිටුවෙන් එකතු කළ විට, එය ස්වයංක්‍රීයව නිෂ්පාදන එකතු කිරීමේ ෆෝරමයේ ඩ්‍රොප්ඩවුන් මෙනුවේ දිස්වනු ඇත.</p>
+
+            <p class="mt-3"><strong>අමතර අභියෝගය: සැපයුම්කරුවන් කළමනාකරණය (Supplier Management)</strong></p>
+            <p>ප්‍රවර්ග සඳහා අප සෑදූ CRUD පද්ධතිය ආදර්ශයට ගෙන, සැපයුම්කරුවන් සඳහා ද එවැනිම කළමනාකරණ පද්ධතියක් ඔබම නිර්මාණය කිරීමට උත්සාහ කරන්න. මේ සඳහා `suppliers` නමින් නව වගුවක් (`id`, `name`, `contact_number` වැනි තීරු සහිතව) සහ `suppliers.php` නමින් ගොනුවක් අවශ්‍ය වනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module4.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 4)</a>
+            <a href="module6.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 6) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intelligence Test: Word Scramble</title>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-content {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .quiz-container {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .ad-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+        #timer, #progress-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        /* New Styles for Word Scramble */
+        #game-wrapper {
+            position: relative;
+            margin: 1.5rem auto;
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+        }
+        #scrambled-word {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            min-height: 60px;
+        }
+        .letter-tile {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0d6efd;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #answer-input {
+            font-size: 1.25rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        #feedback {
+            min-height: 24px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .feedback-correct { color: #198754; }
+        .feedback-incorrect { color: #dc3545; }
+
+        #success-message {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(25, 135, 84, 0.95);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12">
+                <div class="quiz-container">
+                    <h1>Word Scramble</h1>
+                    <p class="lead text-muted">Unscramble the letters to find the hidden word.</p>
+                    
+                    <div class="d-flex justify-content-around align-items-center my-4">
+                        <div id="timer-container">
+                            <small>Time</small>
+                            <div id="timer">00:00</div>
+                        </div>
+                        <div id="progress-container">
+                            <small>Solved</small>
+                            <div id="progress-counter">0 / 7</div>
+                        </div>
+                    </div>
+
+                    <div id="game-wrapper">
+                        <div id="scrambled-word"></div>
+                        <form id="answer-form">
+                            <input type="text" id="answer-input" class="form-control" placeholder="TYPE YOUR ANSWER" autocomplete="off" disabled>
+                        </form>
+                        <div id="feedback"></div>
+                        <div id="success-message">
+                            <p>Word Wizard!</p>
+                            <small>Redirecting...</small>
+                        </div>
+                    </div>
+                    
+                    <button id="startButton" class="btn btn-primary btn-lg mt-4">Start Game</button>
+                </div>
+            </div>
+
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 d-lg-none">
+            <div class="col-md-6 mb-3">
+                 <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Configuration & Elements ---
+    const REDIRECT_URL = 'https://egotechworld.com/jobs.php';
+    const WORDS_TO_WIN = 7;
+    const wordList = ["JUNGLE", "PLANET", "WIZARD", "CASTLE", "FOREST", "DRAGON", "LEGEND", "MYSTERY", "SECRET", "PUZZLE", "AVENUE", "GALAXY", "BRIDGE", "FUTURE", "HONEST", "IMAGINE", "JOURNEY"];
+    
+    const scrambledWordEl = document.getElementById('scrambled-word');
+    const answerInput = document.getElementById('answer-input');
+    const answerForm = document.getElementById('answer-form');
+    const feedbackEl = document.getElementById('feedback');
+    const timerEl = document.getElementById('timer');
+    const progressCounter = document.getElementById('progress-counter');
+    const startButton = document.getElementById('startButton');
+    const successMessage = document.getElementById('success-message');
+
+    // --- State Variables ---
+    let timerInterval = null;
+    let timeElapsed = 0;
+    let wordsSolved = 0;
+    let currentWord = "";
+    let availableWords = [];
+
+    // ===================================
+    // TIMER & WIN LOGIC
+    // ===================================
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timeElapsed = 0;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeElapsed++;
+            updateTimerDisplay();
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeElapsed / 60);
+        const seconds = timeElapsed % 60;
+        timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function handleWin() {
+        clearInterval(timerInterval);
+        answerInput.disabled = true;
+        successMessage.style.display = 'flex';
+        setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+        }, 2500);
+    }
+
+    // ===================================
+    // WORD SCRAMBLE LOGIC
+    // ===================================
+    function setNextWord() {
+        answerInput.value = '';
+        feedbackEl.textContent = '';
+        
+        if (availableWords.length === 0) {
+            // Should not happen if wordList is larger than WORDS_TO_WIN, but a good fallback.
+            handleWin();
+            return;
+        }
+
+        const wordIndex = Math.floor(Math.random() * availableWords.length);
+        currentWord = availableWords[wordIndex];
+        availableWords.splice(wordIndex, 1); // Remove the word so it's not picked again
+        
+        let scrambled = currentWord.split('').sort(() => 0.5 - Math.random()).join('');
+        // Ensure the scrambled word is not the same as the original
+        while (scrambled === currentWord) {
+            scrambled = currentWord.split('').sort(() => 0.5 - Math.random()).join('');
+        }
+        
+        scrambledWordEl.innerHTML = '';
+        scrambled.split('').forEach(letter => {
+            const tile = document.createElement('div');
+            tile.className = 'letter-tile';
+            tile.textContent = letter;
+            scrambledWordEl.appendChild(tile);
+        });
+    }
+
+    function checkAnswer(event) {
+        event.preventDefault();
+        const userAnswer = answerInput.value.trim().toUpperCase();
+
+        if (userAnswer === currentWord) {
+            wordsSolved++;
+            progressCounter.textContent = `${wordsSolved} / ${WORDS_TO_WIN}`;
+            feedbackEl.textContent = 'Correct!';
+            feedbackEl.className = 'feedback-correct';
+
+            if (wordsSolved === WORDS_TO_WIN) {
+                handleWin();
+            } else {
+                setTimeout(setNextWord, 1000); // Wait a second before showing the next word
+            }
+        } else {
+            feedbackEl.textContent = 'Try Again!';
+            feedbackEl.className = 'feedback-incorrect';
+            answerInput.value = '';
+        }
+    }
+
+    // ===================================
+    // INITIALIZATION
+    // ===================================
+    function initializeGame() {
+        startButton.disabled = true;
+        startButton.textContent = 'Good Luck!';
+        successMessage.style.display = 'none';
+        answerInput.disabled = false;
+        answerInput.focus();
+
+        // Reset state
+        wordsSolved = 0;
+        progressCounter.textContent = `0 / ${WORDS_TO_WIN}`;
+        availableWords = [...wordList];
+
+        setNextWord();
+        startTimer();
+    }
+
+    answerForm.addEventListener('submit', checkAnswer);
+    startButton.addEventListener('click', initializeGame);
+});
+</script>
+
+</body>
+</html>

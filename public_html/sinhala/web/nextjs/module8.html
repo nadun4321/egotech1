@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: UI & Styling | Next.js Sinhala Course</title>
+    
+    <meta name="description" content="Next.js app එකේ UI එක Bootstrap ব্যবহার කරමින් uluchch karana හැටි සිංහලෙන් ඉගෙන ගන්න. Responsive layouts, toast notifications, සහ clean dashboard design එකක් හදන ආකාරය.">
+    <meta name="keywords" content="Next.js UI design Sinhala, Bootstrap styling, responsive layout, toast notifications, flash messages, egotechworldm">
+    <meta name="author" content="egotechworldm.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/nextjs/module8.html">
+
+    <meta property="og:title" content="Module 8: UI & Styling">
+    <meta property="og:description" content="අපේ application එකේ පෙනුම uluchch කර, responsive layout එකක් සාදා, user හට feedback ලබාදීමට toast notifications එකතු කරමු.">
+    <meta property="og:image" content="https://egotechworld.com/images/nextjs-sqlite-module8.png"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/nextjs/module8.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .content-section {
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            color: #c7254e;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="module-header mb-5">
+        <div class="container">
+            <h1 class="display-5">Module 8: UI සහ Styling</h1>
+            <p class="lead">හොඳ functionality එකක් මෙන්ම, පිරිසිදු සහ භාවිතයට පහසු UI (User Interface) එකක්ද සාර්ථක application එකකට අත්‍යවශ්‍යයි.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. Bootstrap භාවිතයෙන් පිරිසිදු Dashboard UI එකක්</h2>
+            <p>අපි මේ වන විටත් Bootstrap library එක අපේ project එකට CDN link එකක් හරහා එකතු කරගෙන, එහි මූලික classes (<code>container</code>, <code>btn</code>, <code>form-control</code>) භාවිතා කළා. දැන් අපි UI එක තවදුරටත් uluchch කිරීමට Bootstrap Cards සහ Grid System එක භාවිතා කරමු.</p>
+            <p>Module 7 හි අපි සෑදූ <code>NotesList.tsx</code> component එකේ notes list එක <code>list-group</code> එකක් ලෙස සෑදුවෙමු. අපි එය දැන් <strong>Bootstrap Cards</strong> බවට පත් කර, grid layout එකක පෙන්වමු. එමගින් එක් එක් සටහන වෙන් වෙන්ව, පිළිවෙලකට පෙනෙනු ඇත.</p>
+
+            <h5>➡️ <code>NotesList.tsx</code> හි සටහන් Cards ලෙස පෙන්වීම</h5>
+            <p>ඔබේ <code>components/NotesList.tsx</code> file එකේ <code>return</code> statement එක තුළ ඇති notes list එකට අදාළ කේතය පහත පරිදි වෙනස් කරන්න. මෙහිදී අපි <code>list-group</code> වෙනුවට <code>row</code> සහ <code>col</code> classes භාවිතා කර grid එකක් සාදා, එක් එක් note එක <code>card</code> එකක් ලෙස පෙන්වමු.</p>
+            <div class="code-block">
+<pre>
+// Inside NotesList.tsx return statement
+
+&lt;div className="row g-3"&gt; {/* g-3 adds gaps between cards */}
+  {notes.length > 0 ? (
+    notes.map(note => (
+      &lt;div key={note.id} className="col-md-6 col-lg-4"&gt;
+        &lt;div className="card h-100"&gt;
+          &lt;div className="card-body d-flex flex-column"&gt;
+            &lt;h5 className="card-title"&gt;{note.title}&lt;/h5&gt;
+            &lt;p className="card-text flex-grow-1"&gt;{note.content}&lt;/p&gt;
+            &lt;small className="text-muted"&gt;
+              {new Date(note.created_at).toLocaleDateString()}
+            &lt;/small&gt;
+            &lt;div className="mt-3"&gt;
+              &lt;button className="btn btn-sm btn-secondary me-2" onClick={() => handleEdit(note)}&gt;Edit&lt;/button&gt;
+              &lt;button className="btn btn-sm btn-danger" onClick={() => handleDelete(note.id)}&gt;Delete&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    ))
+  ) : (
+    &lt;div className="col-12"&gt;
+      &lt;p&gt;You haven't created any notes yet.&lt;/p&gt;
+    &lt;/div&gt;
+  )}
+&lt;/div&gt;
+</pre>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="content-section">
+            <h2>2. Responsive Layout (Mobile & Desktop)</h2>
+            <p>Responsive design යනු වෙබ් අඩවියේ layout එක screen size එක අනුව (mobile, tablet, desktop) ස්වයංක්‍රීයව වෙනස් වීමයි. Bootstrap හි Grid System එක මේ සඳහා අපට විශාල සහයක් ලබා දේ.</p>
+            <p>ඉහත කේතයේ අප භාවිතා කළ classes වල තේරුම:</p>
+            <ul>
+                <li><strong><code>row</code>:</strong> Cards තිරස් අතට පිළිවෙලකට තැබීමට container එකක් ලෙස ක්‍රියා කරයි.</li>
+                <li><strong><code>col-md-6</code>:</strong> Medium (md) screen sizes වලදී (tablets සහ ඊට ඉහළ), grid එකේ columns 12න් 6ක් (එනම් 50% පළලක්) ලබා ගනී. ඒ අනුව, පේළියකට cards දෙකක් පෙන්වයි.</li>
+                <li><strong><code>col-lg-4</code>:</strong> Large (lg) screen sizes වලදී (desktops), columns 12න් 4ක් (33.3% පළලක්) ලබා ගනී. ඒ අනුව, පේළියකට cards තුනක් පෙන්වයි.</li>
+                <li>Mobile screens වලදී, මෙම class ක්‍රියාත්මක නොවන නිසා, එක් card එකක් 100% පළලක් ලබාගෙන, එකක් යට එකක් ලෙස පිළිවෙලකට පෙන්වයි.</li>
+            </ul>
+            <p>මේ ආකාරයට, කිසිදු අමතර CSS කේතයක් නොමැතිව අපේ app එක විවිධ devices වලට ගැලපෙන ලෙස සකස් වී ඇත.</p>
+        </section>
+
+        <hr>
+        
+        <section class="content-section">
+            <h2>3. Flash Messages / Toast Notifications</h2>
+            <p>User කෙනෙක් යම් ක්‍රියාවක් (සටහනක් save කිරීම, delete කිරීම) කළ පසු, "Your note was saved successfully" වැනි පණිවිඩයක් පෙන්වීම ඉතා හොඳ user experience (UX) එකකි. මේවා **Flash Messages** හෝ **Toast Notifications** ලෙස හැඳින්වේ.</p>
+            
+            <h5>➡️ <code>Toast.tsx</code> Component එක සෑදීම</h5>
+            <p><code>components</code> folder එක තුළ <code>Toast.tsx</code> නමින් අලුත් file එකක් සාදා, toast එක පෙන්වීමට අවශ්‍ය UI සහ logic එක නිර්මාණය කරමු.</p>
+            <div class="code-block">
+<pre>
+'use client';
+
+import { useEffect } from 'react';
+
+interface ToastProps {
+  message: string;
+  type: 'success' | 'error';
+  onClose: () => void;
+}
+
+export default function Toast({ message, type, onClose }: ToastProps) {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onClose();
+    }, 3000); // Close the toast after 3 seconds
+
+    return () => clearTimeout(timer);
+  }, [onClose]);
+
+  const bgColor = type === 'success' ? 'bg-success' : 'bg-danger';
+
+  return (
+    &lt;div 
+      className={`position-fixed top-0 end-0 p-3`} 
+      style={{ zIndex: 1050 }}
+    &gt;
+      &lt;div className={`toast show ${bgColor} text-white`} role="alert"&gt;
+        &lt;div className="d-flex"&gt;
+            &lt;div className="toast-body"&gt;
+                {message}
+            &lt;/div&gt;
+            &lt;button type="button" className="btn-close btn-close-white me-2 m-auto" onClick={onClose}&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+            </div>
+
+            <h5 class="mt-4">➡️ <code>NotesList.tsx</code> එකට Toast එක Integrate කිරීම</h5>
+            <p>දැන් අපි <code>NotesList.tsx</code> file එක update කර, note එකක් delete හෝ update කළ විට toast එකක් පෙන්වීමට සලස්වමු.</p>
+            <p>පළමුව, <code>Toast</code> component එක import කර, toast එක handle කිරීමට state එකක් සාදාගන්න.</p>
+            <div class="code-block">
+<pre>
+// Inside components/NotesList.tsx
+
+import { useState, useEffect } from 'react';
+import Toast from './Toast'; // Import the Toast component
+
+// ... inside the NotesList component function
+const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
+// Update handleDelete function
+const handleDelete = async (id: number) => {
+  if (confirm('Are you sure you want to delete this note?')) {
+    await fetch(`/api/notes/${id}`, { method: 'DELETE' });
+    setNotes(notes.filter(note => note.id !== id));
+    setToast({ message: 'Note deleted successfully', type: 'success' }); // Show toast
+  }
+};
+
+// Update handleUpdate function
+const handleUpdate = async (e: React.FormEvent) => {
+  // ... (existing code)
+  if (res.ok) {
+    // ... (existing code)
+    setEditingNote(null);
+    setToast({ message: 'Note updated successfully', type: 'success' }); // Show toast
+  } else {
+    setToast({ message: 'Failed to update note', type: 'error' }); // Show error toast
+  }
+};
+
+// Inside the return statement, add the Toast component
+return (
+  &lt;&gt;
+    {toast && &lt;Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} /&gt;}
+    {/* ... rest of the component (notes grid and modal) ... */}
+  &lt;/&gt;
+);
+</pre>
+            </div>
+            <p>දැන් ඔබ note එකක් update හෝ delete කළ විට, තත්පර 3ක් සඳහා තිරයේ දකුණුපස ඉහළ කෙළවරේ සාර්ථක/අසාර්ථක බවට පණිවිඩයක් දිස්වී, ඉබේම மறைந்து යනු ඇත.</p>
+        </section>
+
+        <div class="navigation-buttons">
+            <a href="module7.html" class="btn btn-secondary">⬅️ Module 7 වෙත ආපසු</a>
+            <a href="module9.html" class="btn btn-primary">Module 9 වෙත යන්න ➡️</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: PHP Backend - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="p-5 mb-4 bg-primary text-white rounded-3">
+            <div class="container-fluid py-4">
+                <h1 class="display-5 fw-bold">Module 4: Ajax සඳහා PHP Backend එක සකස් කිරීම</h1>
+                <p class="col-md-10 fs-5">
+                    අපගේ JavaScript "පණිවිඩකරු" විසින් එවන ලද ඉල්ලීම භාරගෙන, ಅದಕ್ಕೆ පිළිතුරක් සපයන PHP file එක නිර්මාණය කරමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                
+                <h2>1. Backend එකේ කාර්යභාරය</h2>
+                <p>
+                    පෙර පාඩමේදී, අපගේ JavaScript කේතය <code>fetch-data.php</code> නමැති file එකකට request එකක් යැවූ නමුත්, එම file එක නොතිබූ නිසා අපට 404 දෝෂයක් ලැබුණා. දැන් අපගේ කාර්යය වන්නේ එම file එක නිර්මාණය කිරීමයි.
+                </p>
+                <p>
+                    මෙම PHP script එකේ කාර්යය වන්නේ JavaScript වෙතින් එන request එක භාරගෙන, අවශ්‍ය කාර්යය ඉටු කර, ප්‍රතිචාරයක් (response) ලෙස දත්ත නැවත JavaScript වෙත යැවීමයි.
+                </p>
+
+                <hr class="my-4">
+
+                <h2>2. `fetch-data.php` File එක නිර්මාණය කිරීම</h2>
+                <p>
+                    ඔබගේ project folder එකේ (<code>live-crud-ajax</code>), <code>fetch-data.php</code> නමින් අලුත් file එකක් සාදා පහත <strong>PHP කේතය</strong> ඇතුලත් කරන්න.
+                </p>
+
+                <div class="code-block">
+<pre><code>&lt;?php
+
+// මෙය අපගේ සරල server-side script එකයි.
+// මෙම script එක මගින් "echo" කරන ඕනෑම දෙයක්,
+// Ajax response එක ලෙස JavaScript වෙත නැවත යැවේ.
+
+// එය dynamic බව පෙන්වීමට අපි server එකේ වත්මන් වේලාව යවමු.
+echo "Hello from your PHP Server! The current time is " . date("h:i:s A");
+
+?&gt;</code></pre>
+                </div>
+                <p><strong>කේතය පැහැදිලි කිරීම:</strong> <code>echo</code> මගින් ප්‍රතිදානය කරන text එක තමයි JavaScript හි <code>responseText</code> එක ලෙස ලැබෙන්නේ. අපි <code>date("h:i:s A")</code> ශ්‍රිතය භාවිතා කරන්නේ, බොත්තම click කරන සෑම වාරයකදීම වේලාව වෙනස් වන නිසා, server එකෙන් live data එන බව තහවුරු කරගැනීමටයි.</p>
+
+                <hr class="my-4">
+
+                <h2>3. සම්පූර්ණ ක්‍රියාවලිය Test කිරීම</h2>
+                <p>
+                    දැන් ඔබගේ <code>fetch-data.php</code> file එක save කර, නැවත browser එකෙන් <code>test-ajax.html</code> file එක වෙත යන්න.
+                </p>
+                <p>
+                    "Load Data from Server" බොත්තම click කරන්න.
+                </p>
+                <div class="alert alert-success" role="alert">
+                    <h4 class="alert-heading">සුභ පැතුම්! (Congratulations!)</h4>
+                    <p>
+                        ඔබට දැන් 404 දෝෂය වෙනුවට, අපගේ PHP file එකෙන් එවූ පණිවිඩය `div` එක තුල දිස්වනු ඇත! උදාහරණයක් ලෙස:
+                    </p>
+                    <hr>
+                    <p class="mb-0">
+                        Hello from your PHP Server! The current time is 12:10:45 PM
+                    </p>
+                </div>
+                <p>ඔබ බොත්තම නැවත නැවත click කරන විට, වේලාව යාවත්කාලීන වන ආකාරය බලන්න. මෙය ඔබගේ පළමු සාර්ථක Ajax client-server සන්නිවේදනයයි!</p>
+                <p>මීළඟ පාඩමේදී, මෙවැනි සරල text එකක් වෙනුවට, අපගේ MySQL database එකෙන් සැබෑ දත්ත ලබාගෙන ඒවා ප්‍රදර්ශනය කරන ආකාරය ඉගෙන ගනිමු.</p>
+                
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="module3.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                    <a href="module5.html" class="btn btn-primary">Next Module &raquo;</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center p-3">
+        <p class="mb-0">&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

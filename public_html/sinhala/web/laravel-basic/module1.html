@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම් මාලාව 1: Laravel Framework හැඳින්වීම</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto+Sans+Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <div class="container my-5">
+        
+        <header class="p-4 mb-4 text-center bg-white rounded-3 shadow-sm">
+            <h1 class="display-6 fw-bold">📜 පාඩම් මාලාව 1</h1>
+            <p class="fs-4">Laravel Framework හැඳින්වීම</p>
+        </header>
+
+        <main>
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Laravel යනු කුමක්ද?</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>Laravel</strong> යනු වෙබ් යෙදුම් (web applications) නිර්මාණය කිරීම සඳහා භාවිතා කරන, නොමිලේ ලබා දෙන, විවෘත මූලාශ්‍ර (open-source) <strong>PHP framework</strong> එකකි. 
+                    </p>
+                    <p class="card-text">
+                        සරලව කිවහොත්, මෙය වෙබ් අඩවි සහ වෙබ් යෙදුම් වේගවත්ව සහ ක්‍රමවත්ව නිර්මාණය කිරීමට උපකාරී වන මෙවලම් කට්ටලයක් (toolkit) වැනිය. අප මුල සිට සියල්ලම කේත (code) කරනවා වෙනුවට, Laravel මගින් දැනටමත් සකසා ඇති බොහෝ දේවල් අපට ලබා දේ. මෙය හරියට ගෙයක් හදන විට, මුල සිටම ගඩොල්, සිමෙන්ති හදනවා වෙනුවට, සූදානම් කළ බිත්ති, ජනෙල් භාවිතා කිරීමක් වැනිය.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Laravel ජනප්‍රිය වීමට හේතු</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✨ <strong>Elegant Syntax:</strong> Laravel කේත කියවීමට සහ ලිවීමට ඉතා පහසුය. එය ඉතා පිරිසිදු සහ අලංකාරවත්ව සකසා ඇත.</li>
+                        <li class="list-group-item">🚀 <strong>වේගවත් සංවර්ධනය (Rapid Development):</strong> Laravel මගින් ලබා දෙන මෙවලම් නිසා ඉතා කෙටි කාලයකින් සංකීර්ණ යෙදුම් පවා නිර්මාණය කළ හැක.</li>
+                        <li class="list-group-item">🛡️ <strong>ඉහළ ආරක්ෂාව (High Security):</strong> SQL injection, cross-site scripting (XSS) වැනි පොදු ආරක්ෂක තර්ජන වලින් යෙදුම ආරක්ෂා කිරීමට Laravel හි built-in පහසුකම් ඇත.</li>
+                        <li class="list-group-item">👥 <strong>විශාල ප්‍රජාව සහ සහාය (Large Community):</strong> ලොව පුරා විශාල සංවර්ධකයින් පිරිසක් Laravel භාවිතා කරන නිසා, ගැටළුවක් ඇති වූ විට උපකාර ලබාගැනීමට ඉතා පහසුය.</li>
+                        <li class="list-group-item">📚 <strong>විශිෂ්ට ලියකියවිලි (Excellent Documentation):</strong> Laravel භාවිතා කරන ආකාරය පිළිබඳව ඉතා පැහැදිලි සහ සවිස්තරාත්මක උපදෙස් මාලාවක් (documentation) ඔවුන්ගේ නිල වෙබ් අඩවියේ ඇත.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">MVC ගෘහ නිර්මාණ ශිල්පය (Architecture)</h3>
+                </div>
+                <div class="card-body">
+                    <p>Laravel, MVC (Model–View–Controller) නම් ගෘහ නිර්මාණ රටාව අනුගමනය කරයි. මෙය යෙදුමක කේත, කොටස් තුනකට සංවිධානය කර තබාගැනීමේ ක්‍රමයකි.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Model 🧠</h5>
+                                    <p class="card-text">දත්ත සමග වැඩ කරන කොටස මෙයයි. දත්ත ගබඩාව (database) සමග සන්නිවේදනය කිරීම, දත්ත ලබා ගැනීම, ගබඩා කිරීම සහ යාවත්කාලීන කිරීම Model මගින් සිදු කරයි.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">View 🎨</h5>
+                                    <p class="card-text">පරිශීලකයාට පෙනෙන කොටස (User Interface) මෙයයි. Model එකෙන් ලැබෙන දත්ත පරිශීලකයාට පෙන්වීම View මගින් සිදු කරයි. (උදා: HTML පිටු)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Controller ⚙️</h5>
+                                    <p class="card-text">මෙය Model සහ View අතර සම්බන්ධීකාරකයා ලෙස ක්‍රියා කරයි. පරිශීලක ඉල්ලීම් (requests) භාරගෙන, Model එකට අවශ්‍ය දේ දන්වා, ලැබෙන දත්ත View එකට යොමු කිරීම Controller මගින් සිදු කරයි.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h3 class="mb-0">භාවිතා කරන මෙවලම් සහ තාක්ෂණයන්</h3>
+                </div>
+                <div class="card-body">
+                    <p>මෙම පාඨමාලාව සඳහා අප පහත සඳහන් මෙවලම් භාවිතා කරමු:</p>
+                    <ul>
+                        <li><strong>PHP:</strong> Laravel framework එක නිර්මාණය කර ඇති ප්‍රධාන පරිගණක භාෂාව.</li>
+                        <li><strong>MySQL:</strong> අපගේ යෙදුමේ දත්ත (උදා: පරිශීලක නාම) ගබඩා කර තබාගන්නා දත්ත ගබඩාව (database).</li>
+                        <li><strong>XAMPP:</strong> අපගේ පරිගණකය වෙබ් සර්වර් (web server) එකක් ලෙස ක්‍රියා කිරීමට අවශ්‍ය Apache, MySQL, සහ PHP යන සියල්ලම එකවර ස්ථාපනය කර දෙන මෘදුකාංගයකි.</li>
+                        <li><strong>Composer:</strong> PHP සඳහා වන පැකේජ කළමනාකරුවෙකි (dependency manager). අපගේ Laravel ව්‍යාපෘතියට අවශ්‍ය අනෙකුත් කේත පුස්තකාල (libraries) ස්වයංක්‍රීයව බාගත කර කළමනාකරණය කිරීමට මෙය උපකාරී වේ.</li>
+                        <li><strong>VS Code (Visual Studio Code):</strong> අපගේ කේත ලිවීම සඳහා භාවිතා කරන text editor එක.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="index.html" class="btn btn-secondary">🏠 මුල් පිටුවට</a>
+                <a href="module2.html" class="btn btn-primary">ඊළඟ පාඩම වෙත යන්න ❯</a>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

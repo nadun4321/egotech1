@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>CSS සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web Design අලංකාර කරමු</title>
+    <meta name="description" content="CSS සිංහලෙන් මුල සිට සරලව ඉගෙනගන්න. HTML පිටු අලංකාර කරන CSS Selectors, Box Model, Flexbox, Grid, Responsive Design සහ තවත් බොහෝ දේ පිළිබඳ සම්පූර්ණ පාඩම් මාලාව.">
+    <meta name="keywords" content="css සිංහලෙන්, css in sinhala, css tutorial sinhala, web design sinhala, flexbox sinhala, responsive design sinhala, css selectors, css box model, css ඉගෙනගන්න">
+    <meta name="author" content="EgoTechWorld Improvement Project">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="CSS සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web Design අලංකාර කරමු">
+    <meta property="og:description" content="HTML පිටු වලට පණ පොවන CSS, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/web/og-image-css.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/web/cssnote.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSS සම්පූර්ණ පාඩම සිංහලෙන් (2025) - Web Design අලංකාර කරමු">
+    <meta name="twitter:description" content="HTML පිටු වලට පණ පොවන CSS, සිංහලෙන් මුල සිට සරලව සහ ගැඹුරින් ඉගෙනගැනීමට සම්පූර්ණ මාර්ගෝපදේශය.">
+    <meta name="twitter:image" content="https://egotechworld.com/sinhala/web/twitter-image-css.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        /* Custom Purple Theme for CSS Tutorial */
+        .navbar-dark.bg-purple, .btn-purple {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: #6f42c1; /* Purple */
+        }
+        .section-title {
+            border-bottom: 3px solid #6f42c1;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            border: 1px solid #ddd;
+            border-left: 5px solid #6f42c1;
+            padding: 1.2rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f3eefc;
+            padding: 3px 6px;
+            border-radius: 5px;
+            color: #6f42c1;
+        }
+        pre code {
+           background-color: transparent;
+           color: inherit;
+           padding: 0;
+           border-radius: 0;
+        }
+        .card {
+            border-left: 5px solid #0dcaf0; /* Info Blue */
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1200x400.png?text=CSS+Styling') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        .list-group-item-action {
+            font-weight: 500;
+        }
+        .box-model-visual {
+            border: 2px dashed #6c757d;
+            background-color: rgba(111, 66, 193, 0.1);
+            padding: 20px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .box-model-visual .border {
+            border: 10px solid #6f42c1;
+            background-color: rgba(13, 202, 240, 0.2);
+            padding: 20px;
+        }
+        .box-model-visual .content {
+            background-color: rgba(25, 135, 84, 0.3);
+            padding: 40px 20px;
+            font-weight: bold;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://egotechworld.com/sinhala/web/cssnote.html"
+      },
+      "headline": "CSS සම්පූර්ණ පාඩම සිංහලෙන් (2025)",
+      "description": "HTML පිටු අලංකාර කරන CSS Selectors, Box Model, Flexbox, Grid, Responsive Design සහ තවත් බොහෝ දේ පිළිබඳ සම්පූර්ණ මාර්ගෝපදේශය.",
+      "image": "https://egotechworld.com/sinhala/web/og-image-css.jpg",  
+      "author": {
+        "@type": "Organization",
+        "name": "EgoTechWorld"
+      },  
+      "publisher": {
+        "@type": "Organization",
+        "name": "EgoTechWorld",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://egotechworld.com/logo.png"
+        }
+      },
+      "datePublished": "2025-09-22",
+      "proficiencyLevel": "Beginner"
+    }
+    </script>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-purple sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">CSS සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduction">හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#syntax">මූලික ව්‍යුහය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#selectors">Selectors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#properties">ප්‍රධාන Properties</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#layout">Layouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#responsive">Responsive Design</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-9">
+                
+                <header class="hero">
+                    <h1 class="display-4">CSS සම්පූර්ණ පාඩම සිංහලෙන්</h1>
+                    <p class="lead">ඔබේ HTML පිටු වලට වර්ණ, හැඩතල සහ ජීවයක් ලබාදී, ඒවා අලංකාර සහ වෘත්තීය නිර්මාණ බවට පත්කරන CSS ලෝකයට පිවිසෙමු.</p>
+                </header>
+
+                <article>
+                    <section id="introduction" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">1. CSS යනු කුමක්ද? (Introduction to CSS)</h2>
+                        <p>
+                            ඔබ HTML පාඩම සාර්ථකව නිමකළාට අපගේ උණුසුම් සුබ පැතුම්! ඔබ දැන් දන්නවා වෙබ් පිටුවක ඇටසැකිල්ල (structure) නිර්මාණය කරන්නේ කෙසේද කියා. දැන්, එම ඇටසැකිල්ලට සමක්, හිසකෙස් සහ ඇඳුම් පැළඳුම් ලබාදී එය පණගන්වන වෙලාවයි. ඒ සඳහා අප භාවිතා කරන්නේ CSS ය.
+                        </p>
+                        <p>
+                            CSS යනු <strong>Cascading Style Sheets</strong> යන්නෙහි කෙටි යෙදුමයි. සරලවම, HTML මගින් "කුමක්ද පෙන්විය යුත්තේ" (what) යන්න තීරණය කරන විට, CSS මගින් "එය කෙසේද පෙන්විය යුත්තේ" (how) යන්න තීරණය කරයි. අකුරුවල වර්ණය, පිටුවේ පසුබිම, කොටස්වල පළල, උස, සහ ඒවා තිරයේ පිහිටන ආකාරය වැනි සියලුම දෘශ්‍ය අංග (visual aspects) පාලනය කරන්නේ CSS මගිනි.
+                        </p>
+                        <div class="alert alert-info mt-4" role="alert">
+                            <h4 class="alert-heading">CSS නැතිව වෙබ් අඩවි?</h4>
+                            <p>CSS නොමැතිව, අන්තර්ජාලය යනු කළු-සුදු අකුරු සහ නිල් පැහැති ලින්ක්ස් වලින් පමණක් පිරුණු ඉතාමත් නීරස තැනක් වනු ඇත. නූතන, අලංකාර වෙබ් අඩවි නිර්මාණය වීමට මූලිකම හේතුව CSS හි බලයයි.</p>
+                        </div>
+                        
+                        <h3 class="mt-4">HTML වලට CSS එකතු කරන ක්‍රම 3</h3>
+                        <p>CSS අපගේ HTML ලේඛනයට සම්බන්ධ කිරීමට ප්‍රධාන ක්‍රම 3ක් ඇත. ඒ එක් එක් ක්‍රමයේ වාසි සහ අවාසි ඇත.</p>
+                        <ol>
+                            <li><strong>External CSS (වඩාත්ම නිර්දේශිත ක්‍රමය):</strong> සියලුම CSS කේත <code>styles.css</code> වැනි වෙනම ගොනුවක තබා, එය <code>&lt;link&gt;</code> ටැගය භාවිතයෙන් HTML පිටුවේ <code>&lt;head&gt;</code> කොටසට සම්බන්ධ කරයි. වෙබ් අඩවියේ පිටු සියල්ලටම එකම පෙනුමක් ලබාදීමට සහ නඩත්තු කිරීමට මෙය ඉතා පහසුය.
+                            <pre><code class="language-html">&lt;head&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;</code></pre>
+                            </li>
+                            <li><strong>Internal CSS:</strong> CSS කේත, HTML පිටුවේම <code>&lt;head&gt;</code> කොටස තුල <code>&lt;style&gt;</code> ටැග් දෙකක් අතර ලියනු ලැබේ. මෙය එක් පිටුවකට පමණක් විශේෂිත වූ මෝස්තර සඳහා සුදුසු වේ.
+                            <pre><code class="language-html">&lt;head&gt;
+    &lt;style&gt;
+        body { background-color: #f0f2f5; }
+        h1 { color: purple; }
+    &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+                            </li>
+                            <li><strong>Inline CSS (හැකි සෑමවිටම 피해 සිටිය යුතු ක්‍රමය):</strong> කිසියම් එක් HTML ටැගයකට පමණක් මෝස්තරයක් යෙදීමට <code>style</code> attribute එක භාවිතා කරයි. මෙය කේතය කියවීමට සහ නඩත්තු කිරීමට ඉතා අපහසු කරන බැවින්, විශේෂිත අවස්ථාවකදී හැර භාවිතා නොකිරීමට වගබලා ගන්න.
+                            <pre><code class="language-html">&lt;p style="color: red; font-size: 20px;"&gt;මෙය රතු පැහැති ඡේදයකි.&lt;/p&gt;</code></pre>
+                            </li>
+                        </ol>
+                    </section>
+                    
+                    <section id="syntax" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">2. CSS රීතියක මූලික ව්‍යුහය (Syntax)</h2>
+                        <p>CSS කේත ලියනු ලබන්නේ "රීති" (Rules) භාවිතා කරමිනි. සෑම රීතියක්ම ප්‍රධාන කොටස් දෙකකින් සමන්විත වේ: <strong>Selector</strong> (සිලෙක්ටරය) සහ <strong>Declaration Block</strong> (ප්‍රකාශන කොටස).</p>
+                        <div class="card mt-4">
+                            <div class="card-header fw-bold">CSS රීතියක ව්‍යුහය</div>
+                            <div class="card-body">
+                                <pre><code>selector {
+    property: value;
+    /* තවත් property: value; */
+}</code></pre>
+                                <p class="mt-3">උදාහරණයක් ලෙස, වෙබ් පිටුවේ ඇති සියලුම <code>&lt;h2&gt;</code> ශීර්ෂක තැඹිලි පාට කිරීමට:</p>
+                                <pre><code>h2 {
+    color: orange;
+    font-size: 24px;
+}</code></pre>
+                                <ul>
+                                    <li><strong>Selector (<code>h2</code>):</strong> මෝස්තරය යෙදිය යුතු HTML කොටස කුමක්ද යන්න තෝරාගනී.</li>
+                                    <li><strong>Declaration Block (<code>{...}</code>):</strong> ගුලි වරහන් දෙකක් තුල, යෙදිය යුතු මෝස්තර ලැයිස්තුව අඩංගු වේ.</li>
+                                    <li><strong>Property (<code>color</code>, <code>font-size</code>):</strong> වෙනස් කිරීමට අවශ්‍ය ගුණාංගය (උදා: වර්ණය, අකුරේ ප්‍රමාණය).</li>
+                                    <li><strong>Value (<code>orange</code>, <code>24px</code>):</strong> එම ගුණාංගයට ලබා දෙන අගය.</li>
+                                </ul>
+                                <div class="alert alert-warning mt-2">සෑම ප්‍රකාශනයක්ම (declaration) අවසානයේ අර්ධ විරාමයක් (semicolon <code>;</code>) යෙදීම අනිවාර්ය වේ.</div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="selectors" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">3. CSS Selectors: HTML කොටස් තෝරාගැනීම</h2>
+                        <p>CSS හි බලය රැඳී ඇත්තේ නිවැරදි HTML කොටස (element) තෝරාගෙන එයට මෝස්තර යෙදීමේ හැකියාව මතය. මේ සඳහා විවිධාකාරයේ Selectors ඇත.</p>
+
+                        <h4 class="mt-4">මූලික Selectors</h4>
+                        <ul class="list-group">
+                            <li class="list-group-item"><strong>Element Selector:</strong> කිසියම් වර්ගයක සියලුම HTML ටැග්ස් තෝරාගනී. (උදා: <code>p { ... }</code>)</li>
+                            <li class="list-group-item"><strong>Class Selector:</strong> තිතකින් (<code>.</code>) ආරම්භ වේ. එකම class නාමය elements කිහිපයකටම ලබා දිය හැක. (උදා: <code>.highlight { ... }</code>)</li>
+                            <li class="list-group-item"><strong>ID Selector:</strong> හැෂ් ලකුණකින් (<code>#</code>) ආරම්භ වේ. පිටුවක එක් element එකක් සඳහා පමණක් අනන්‍යව භාවිතා කරයි. (උදා: <code>#main-logo { ... }</code>)</li>
+                            <li class="list-group-item"><strong>Universal Selector (<code>*</code>):</strong> පිටුවේ ඇති සියලුම HTML elements තෝරාගනී. (උදා: <code>* { box-sizing: border-box; }</code>)</li>
+                             <li class="list-group-item"><strong>Grouping Selector:</strong> selectors කිහිපයකට එකම style එක යෙදීමට, ඒවා කොමාවකින් (<code>,</code>) වෙන් කරයි. (උදා: <code>h1, h2, h3 { color: navy; }</code>)</li>
+                        </ul>
+
+                        <h4 class="mt-5">Combinator Selectors (සංයෝජන සිලෙක්ටර්ස්)</h4>
+                        <p>Elements අතර ඇති සම්බන්ධතාවය මත පදනම්ව ඒවා තෝරාගැනීමට මේවා භාවිතා කරයි.</p>
+                        <ul class="list-group">
+                            <li class="list-group-item"><strong>Descendant Selector (space):</strong> කිසියම් element එකක් තුල ඇති සියලුම අදාළ elements තෝරාගනී. (උදා: <code>div p</code> - <code>div</code> එකක් තුල ඇති සියලුම <code>p</code> ටැග්)</li>
+                            <li class="list-group-item"><strong>Child Selector (<code>></code>):</strong> කිසියම් element එකක සෘජු දරු (direct children) elements පමණක් තෝරාගනී. (උදා: <code>ul > li</code>)</li>
+                            <li class="list-group-item"><strong>Adjacent Sibling Selector (<code>+</code>):</strong> කිසියම් element එකකට liền kềව ඊළඟට එන සහෝදර (sibling) element එක පමණක් තෝරාගනී. (උදා: <code>h2 + p</code>)</li>
+                        </ul>
+                        
+                        <h4 class="mt-5">Pseudo-class & Pseudo-element Selectors</h4>
+                        <p>Element එකක විශේෂිත තත්වයක් (state) හෝ කොටසක් තෝරාගැනීමට මේවා යොදාගනී.</p>
+                        <ul>
+                            <li><strong><code>:hover</code> (Pseudo-class):</strong> මූසිකය (mouse) element එකක් මතට ගෙන ආ විට මෝස්තර යෙදීමට. (උදා: <code>button:hover { background-color: green; }</code>)</li>
+                            <li><strong><code>:first-child</code> (Pseudo-class):</strong> කිසියම් මාපිය (parent) element එකක පළමු දරුවා තෝරාගැනීමට. (උදා: <code>p:first-child { font-weight: bold; }</code>)</li>
+                            <li><strong><code>::before</code> & <code>::after</code> (Pseudo-elements):</strong> Element එකක අන්තර්ගතයට පෙර හෝ පසුව අලුතින් අන්තර්ගතයක් CSS මගින් එක් කිරීමට.</li>
+                        </ul>
+                    </section>
+
+                    <section id="properties" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">4. බහුලව භාවිතා වන CSS Properties</h2>
+                        
+                        <h3 class="mt-4">Colors (වර්ණ)</h3>
+                        <p>වර්ණ ලබාදීමට ක්‍රම කිහිපයක් ඇත: Named Colors (<code>red</code>), HEX (<code>#FF0000</code>), RGB (<code>rgb(255, 0, 0)</code>), සහ RGBA (<code>rgba(255, 0, 0, 0.5)</code> - මෙහි 0.5 යනු විනිවිදභාවයයි).</p>
+                        <pre><code>.box {
+    color: #333; /* අකුරුවල වර්ණය */
+    background-color: #f1f1f1; /* පසුබිම් වර්ණය */
+    border: 1px solid red; /* දාරයේ වර්ණය */
+}</code></pre>
+                        
+                        <h3 class="mt-5">Typography (අක්ෂර සැකැස්ම)</h3>
+                        <p>වෙබ් පිටුවක කියවීමේ පහසුව (readability) සඳහා අකුරු නිවැරදිව හැඩගැන්වීම ඉතා වැදගත් වේ.</p>
+                         <pre><code>p.article {
+    font-family: 'Georgia', serif; /* අකුරු වර්ගය */
+    font-size: 18px; /* අකුරේ ප්‍රමාණය */
+    font-weight: normal; /* අකුරේ තදකම (bold, normal) */
+    line-height: 1.6; /* පේළි අතර පරතරය */
+    text-align: justify; /* Text alignment (left, right, center, justify) */
+}</code></pre>
+
+                        <h3 class="mt-5">CSS Box Model</h3>
+                        <p>වෙබ් පිටුවක ඇති සෑම HTML කොටසක්ම සෘජුකෝණාස්‍රාකාර පෙට්ටියක් ලෙස සැලකේ. මෙම පෙට්ටිය <strong>Content, Padding, Border,</strong> සහ <strong>Margin</strong> යන කොටස් 4කින් සමන්විත වේ.</p>
+                        <div class="box-model-visual">
+                            <strong>Margin</strong>
+                            <div class="border">
+                                <strong>Border & Padding</strong>
+                                <div class="content">Content</div>
+                            </div>
+                        </div>
+                        <ul>
+                            <li><strong>Content:</strong> ඔබගේ ලියවිල්ල, පින්තූරය.</li>
+                            <li><strong>Padding:</strong> Content එක සහ Border එක අතර ඇති හිස් ඉඩ.</li>
+                            <li><strong>Border:</strong> Padding එක වටා ඇති දාරය.</li>
+                            <li><strong>Margin:</strong> Border එකෙන් පිටත, එම කොටස සහ අනෙකුත් කොටස් අතර ඇති හිස් ඉඩ.</li>
+                        </ul>
+                        <pre><code>.my-box {
+    width: 300px; /* පෙට්ටියේ පළල */
+    height: 200px; /* පෙට්ටියේ උස */
+    padding: 20px; /* ඇතුළත පරතරය */
+    border: 5px solid purple; /* දාරය */
+    margin: 25px; /* පිටත පරතරය */
+}</code></pre>
+                        <div class="alert alert-success mt-3">
+                            <strong>Pro Tip:</strong> <code>* { box-sizing: border-box; }</code> යන රීතිය ඔබේ CSS ගොනුවේ ඉහළින්ම යොදන්න. මින්, ඔබ ලබාදෙන `width` සහ `height` අගයන්ට `padding` සහ `border` ද ඇතුළත් වේ. මෙය layouts සෑදීම ඉතා පහසු කරයි.
+                        </div>
+                    </section>
+                    
+                    <section id="layout" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">5. CSS Layouts: පිටු සැකැස්ම නිර්මාණය</h2>
+                        <p>වෙබ් පිටුවක කොටස් (header, sidebar, content, footer) නිසි පරිදි ස්ථානගත කිරීම Layout නිර්මාණය ලෙස හැඳින්වේ. මේ සඳහා නූතන CSS හි ප්‍රධාන ක්‍රම දෙකක් ඇත: <strong>Flexbox</strong> සහ <strong>Grid</strong>.</p>
+
+                        <h3 class="mt-4">The `display` Property</h3>
+                        <p>`display` ගුණාංගය මගින් element එකක් හැසිරෙන ආකාරය තීරණය කරයි. එහි ප්‍රධාන අගයන් කිහිපයකි:</p>
+                        <ul>
+                            <li><code>block</code>: සම්පූර්ණ පළලම ලබාගනී, නව පේළියකින් ආරම්භ වේ. (උදා: <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>)</li>
+                            <li><code>inline</code>: අවශ්‍ය පළල පමණක් ලබාගනී, නව පේළියකින් ආරම්භ නොවේ. (උදා: <code>&lt;a&gt;</code>, <code>&lt;span&gt;</code>)</li>
+                            <li><code>inline-block</code>: Inline මෙන් එකම පේළියේ රැඳෙන නමුත්, Block මෙන් width, height, margin, padding යෙදිය හැක.</li>
+                            <li><code>none</code>: Element එක සම්පූර්ණයෙන්ම සඟවයි.</li>
+                            <li><code>flex</code>: Flexbox layout එකක් සක්‍රීය කරයි.</li>
+                            <li><code>grid</code>: Grid layout එකක් සක්‍රීය කරයි.</li>
+                        </ul>
+                        
+                        <h3 class="mt-5">Flexbox</h3>
+                        <p>Flexbox යනු එක් මානයක (one-dimensional) - එනම් පේළියක් හෝ තීරුවක් ඔස්සේ - කොටස් සැකසීම සඳහා නිර්මාණය වූ ඉතා බලවත් layout ක්‍රමයකි. Navigation bars, card layouts වැනි දේ සඳහා මෙය ඉතා යෝග්‍ය වේ.</p>
+                        <p>Flexbox ක්‍රියාත්මක කිරීමට, මාපිය container එකට <code>display: flex;</code> යෙදිය යුතුය.</p>
+                        <div class="card p-3">
+                            <p><strong>Flex Container Properties:</strong></p>
+                            <ul>
+                                <li><code>flex-direction</code>: අයිතම සකස් විය යුතු දිශාව (<code>row</code>, <code>column</code>).</li>
+                                <li><code>justify-content</code>: ප්‍රධාන අක්ෂය ඔස්සේ අයිතම සකස් කරන ආකාරය (<code>flex-start</code>, <code>center</code>, <code>space-between</code>).</li>
+                                <li><code>align-items</code>: හරස් අක්ෂය ඔස්සේ අයිතම සකස් කරන ආකාරය (<code>flex-start</code>, <code>center</code>, <code>stretch</code>).</li>
+                            </ul>
+                        </div>
+                        <pre><code>.flex-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 10px;
+}
+.flex-item {
+    background-color: purple;
+    color: white;
+    padding: 20px;
+    margin: 5px;
+}</code></pre>
+
+                        <h3 class="mt-5">CSS Grid</h3>
+                        <p>Grid යනු ද්විමාන (two-dimensional) - එනම් පේළි සහ තීරු දෙකම ඔස්සේ - සංකීර්ණ සැකසුම් නිර්මාණය කිරීමට ඇති ප්‍රබලම ක්‍රමයයි. සම්පූර්ණ වෙබ් පිටුවේ ප්‍රධාන සැකැස්ම (page layout) සඳහා Grid ඉතාමත් සුදුසුය.</p>
+                        <pre><code>.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto; /* තීරු 3ක් */
+    grid-gap: 10px; /* කොටු අතර පරතරය */
+    background-color: #f0f0f0;
+    padding: 10px;
+}
+.grid-item {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}</code></pre>
+                    </section>
+                    
+                    <section id="responsive" class="mb-5 p-4 bg-white shadow-sm rounded">
+                        <h2 class="section-title">6. Responsive Web Design</h2>
+                        <p>Responsive Design යනු වෙබ් අඩවියක් ඕනෑම තිරයක ප්‍රමාණයකට (desktop, tablet, mobile) ස්වයංක්‍රීයව ගැලපෙන පරිදි නිර්මාණය කිරීමයි. මෙය නූතන වෙබ් නිර්මාණයේ අනිවාර්ය අංගයකි. මේ සඳහා CSS හි <strong>Media Queries</strong> භාවිතා කරයි.</p>
+                        <p>Media Query එකක් මගින්, තිරයේ පළල වැනි යම් කොන්දේසියක් සපුරාලූ විට පමණක් ක්‍රියාත්මක වන CSS රීති ලිවිය හැක.</p>
+                        <pre><code>/* --- Default styles (for mobile first) --- */
+.container {
+    width: 100%;
+}
+.sidebar {
+    display: none; /* කුඩා තිර වල sidebar එක සඟවමු */
+}
+
+/* --- For screens 768px and wider (tablets) --- */
+@media (min-width: 768px) {
+    .container {
+        width: 80%;
+        margin: auto;
+    }
+    .sidebar {
+        display: block; /* විශාල තිර වල sidebar එක පෙන්වමු */
+    }
+}
+
+/* --- For screens 1200px and wider (desktops) --- */
+@media (min-width: 1200px) {
+    .container {
+        width: 1140px;
+    }
+}</code></pre>
+                        <div class="alert alert-primary mt-3">
+                            <strong>සැ.යු:</strong> මෙම පාඩම් පිටුව සඳහා අප භාවිතා කරන Bootstrap Framework එක, Responsive Design ඉතා පහසු කරන pre-built grid system එකක් සහ classes රැසක් අපට ලබාදේ. එබැවින් අපට මේවා මුල සිට ලිවීමට අවශ්‍ය නොවේ.
+                        </div>
+                    </section>
+                </article>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="p-4 mb-3 bg-white rounded shadow-sm">
+                        <h4>පාඩම් අන්තර්ගතය</h4>
+                        <div class="list-group">
+                            <a href="#introduction" class="list-group-item list-group-item-action">1. හැඳින්වීම</a>
+                            <a href="#syntax" class="list-group-item list-group-item-action">2. මූලික ව්‍යුහය</a>
+                            <a href="#selectors" class="list-group-item list-group-item-action">3. CSS Selectors</a>
+                            <a href="#properties" class="list-group-item list-group-item-action">4. ප්‍රධාන Properties</a>
+                            <a href="#layout" class="list-group-item list-group-item-action">5. Layouts (Flexbox/Grid)</a>
+                            <a href="#responsive" class="list-group-item list-group-item-action">6. Responsive Design</a>
+                        </div>
+                    </div>
+                     <div class="p-4 bg-white rounded shadow-sm">
+                        <h4>ඊළඟට කුමක්ද?</h4>
+                        <p>සුභ පැතුම්! ඔබ දැන් වෙබ් පිටුවකට සැකිල්ල (HTML) සහ අලංකරණය (CSS) යන දෙකම ලබාදීමට දනී. ඔබගේ ගමනේ මීළඟ සහ වඩාත් උද්වේගකර පියවර වන්නේ වෙබ් පිටුවකට ක්‍රියාකාරීත්වයක් සහ බුද්ධියක් එක් කරන <strong>JavaScript</strong> භාෂාව ඉගෙන ගැනීමයි.</p>
+                        <a href="#" class="btn btn-warning w-100 fw-bold">JavaScript පාඩම වෙත යන්න</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 - CSS සිංහලෙන් පාඩම් මාලාව | EgoTechWorld වැඩිදියුණු කිරීමකි</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

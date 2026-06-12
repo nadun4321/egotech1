@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 6: Event Binding</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+                      <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">Angular Fast Track</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>පාඩම 6: Button Clicks හැසිරවීම (Event Binding) 🖱️</h1>
+        <p class="lead">HTML බොත්තම් click කළ විට TypeScript functions ක්‍රියාත්මක කරමු.</p>
+        <hr>
+
+        <h2>Functions නිර්මාණය කිරීම</h2>
+        <p>`src/app/app.component.ts` ගොනුවේ, අපගේ `count` variable එකට පහළින්, අගය වැඩි කිරීමට, අඩු කිරීමට සහ reset කිරීමට functions 3ක් සාදා ගනිමු.</p>
+        <pre class="bg-light p-3 rounded"><code>export class AppComponent {
+  title = 'counter-app';
+  count: number = 0;
+
+  // මෙම functions 3 අලුතින් එකතු කරන්න
+  increment() {
+    this.count = this.count + 1;
+  }
+
+  decrement() {
+    if (this.count > 0) {
+      this.count = this.count - 1;
+    }
+  }
+
+  reset() {
+    this.count = 0;
+  }
+}
+</code></pre>
+
+        <h2>Event Binding</h2>
+        <p>දැන් මෙම functions, HTML බොත්තම් වල click event එකට සම්බන්ධ කළ යුතුයි. ඒ සඳහා **Event Binding** `(click)="functionName()"` භාවිතා කරයි.</p>
+        <p>`src/app/app.component.html` ගොනුවේ ඇති බොත්තම් 3 පහත පරිදි වෙනස් කරන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>...
+&lt;div class="card-footer"&gt;
+  &lt;button class="btn btn-success me-2" (click)="increment()"&gt;Plus (+)&lt;/button&gt;
+  &lt;button class="btn btn-warning me-2" (click)="reset()"&gt;Reset&lt;/button&gt;
+  &lt;button class="btn btn-danger" (click)="decrement()"&gt;Minus (-)&lt;/button&gt;
+&lt;/div&gt;
+...
+</code></pre>
+        <p>සියල්ල save කර දැන් browser එක බලන්න. Plus, Minus සහ Reset බොත්තම් click කළ විට counter එක නිවැරදිව ක්‍රියාත්මක වන බව ඔබට පෙනෙනු ඇත!</p>
+        <p class="alert alert-success mt-4"><strong>සුබ පැතුම්!</strong> ඔබ ඔබගේ පළමු Angular Application එක සාර්ථකව නිර්මාණය කර ඇත.</p>
+
+        <a href="angular-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+  </body>
+</html>

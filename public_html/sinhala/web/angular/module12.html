@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 12: Testing (පරීක්ෂා කිරීම)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 12: Testing (පරීක්ෂා කිරීම)</h1>
+            <p class="lead">උසස් තත්ත්වයේ, විශ්වාසදායක යෙදුමක් නිර්මාණය කිරීම සඳහා testing අත්‍යවශ්‍ය වේ. Angular යෙදුමක විවිධ කොටස් පරීක්ෂා කරන ආකාරය සහ ඒ සඳහා භාවිතා කරන මෙවලම් පිළිබඳව ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Testing වර්ග</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular හි ප්‍රධාන වශයෙන් testing වර්ග දෙකක් කෙරෙහි අවධානය යොමු කෙරේ:</p>
+                <dl class="row">
+                    <dt class="col-sm-3">Unit Testing (ඒකක පරීක්ෂාව)</dt>
+                    <dd class="col-sm-9">යෙදුමේ කුඩාම, හුදකලා කොටස් (units) - එනම් components, services, pipes වැනි දේ - නිවැරදිව ක්‍රියා කරන්නේ දැයි තනි තනිව පරීක්ෂා කිරීම. මෙය වේගවත් සහ නිතර සිදු කරන පරීක්ෂාවකි.</dd>
+
+                    <dt class="col-sm-3 mt-2">End-to-End (E2E) Testing</dt>
+                    <dd class="col-sm-9 mt-2">සම්පූර්ණ යෙදුම, පරිශීලයෙකු එය භාවිතා කරන ආකාරයටම, ආරම්භයේ සිට අවසානය දක්වා (end-to-end) පරීක්ෂා කිරීම. උදාහරණයක් ලෙස, ලොග් වීම, යමක් සෙවීම, සහ ලොග් අවුට් වීම වැනි සම්පූර්ණ පරිශීලක ක්‍රියාවලියක් (user flow) පරීක්ෂා කරයි. මෙය සාපේක්ෂව මන්දගාමී පරීක්ෂාවකි.</dd>
+                </dl>
+                            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Unit Testing: Components, Services, Pipes</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular CLI මගින් component, service, හෝ pipe එකක් generate කරන විට, ඊට අදාළ මූලික test file එකක් (`.spec.ts`) ද ස්වයංක්‍රීයව නිර්මාණය වේ. මෙම පරීක්ෂා ලිවීම සඳහා <b>Jasmine</b> framework එක සහ ඒවා browser එකක ක්‍රියාත්මක කිරීමට <b>Karma</b> test runner එක default ලෙස භාවිතා වේ.</p>
+                
+                <h5>Component එකක් Test කිරීම</h5>
+                <p>Component test එකකදී, component එක නිවැරදිව render වන්නේද, පරිශීලක අන්තර්ක්‍රියා (user interactions) වලට නිවැරදිව ප්‍රතිචාර දක්වන්නේද, සහ දත්ත නිවැරදිව පෙන්වන්නේද යන්න පරීක්ෂා කරයි.</p>
+                <pre><code class="language-typescript">// my-component.component.spec.ts
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MyComponentComponent } from './my-component.component';
+
+describe('MyComponentComponent', () => {
+  let component: MyComponentComponent;
+  let fixture: ComponentFixture&lt;MyComponentComponent&gt;;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ MyComponentComponent ]
+    })
+    .compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(MyComponentComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should have a title `My App`', () => {
+    expect(component.title).toEqual('My App');
+  });
+});</code></pre>
+                <p>Tests run කිරීමට CLI command එක: <code>ng test</code></p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>End-to-End (E2E) Testing</h3>
+            </div>
+            <div class="card-body">
+                <p>E2E tests මගින් යෙදුමේ විවිධ කොටස් එකට සම්බන්ධ වී නිවැරදිව ක්‍රියා කරන්නේ දැයි තහවුරු කරයි. පරිශීලකයෙකුගේ දෘෂ්ටිකෝණයෙන් යෙදුම පරීක්ෂා කරයි.</p>
+                <p>පෙරදී Angular හි default E2E testing framework එක <b>Protractor</b> වුවද, දැන් <b>Cypress</b> සහ <b>Playwright</b> වැනි නවීන, වඩාත් විශ්වාසදායක මෙවලම් බහුලව භාවිතා වේ. Angular CLI v12 සහ ඉන් ඉහළ සංස්කරණ වලදී මෙම නවීන මෙවලම් සඳහා සහාය දක්වයි.</p>
+                
+                <h5>Cypress උදාහරණයක්</h5>
+                <pre><code class="language-typescript">// sample.e2e-spec.ts
+describe('My First E2E Test', () => {
+  it('should visit the homepage and find the title', () => {
+    // 1. Visit the home page
+    cy.visit('/');
+
+    // 2. Find an element with the text 'Welcome'
+    cy.contains('Welcome');
+  });
+});</code></pre>
+                 <p>E2E tests run කිරීමට CLI command එක: <code>ng e2e</code></p>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module11.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 11)</a>
+            <a href="module13.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 13) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

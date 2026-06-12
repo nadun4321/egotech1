@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>React සිංහලෙන්: ආරම්භක පාඨමාලාව (සජීවී කවුන්ටරය)</title>
+
+    <meta name="description" content="React.js සිංහලෙන් මුල සිට සරලව ඉගෙන ගන්න. මෙම සම්පූර්ණ ආරම්භක පාඨමාලාව මගින් Components, State, Hooks, සහ Real-time ක්‍රියාකාරීත්වය සහිත සජීවී කවුන්ටරයක් නිර්මාණය කරන ආකාරය පියවරෙන් පියවර උගන්වයි.">
+    <meta name="keywords" content="React Sinhala, React tutorial in Sinhala, සිංහලෙන් React, React පාඨමාලාව, JavaScript, Web Development Sinhala, useState, useEffect, Socket.IO">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/react/index.html">
+
+    <meta property="og:title" content="React සිංහලෙන්: සම්පූර්ණ ආරම්භක පාඨමාලාව">
+    <meta property="og:description" content="React.js මුල සිට සරලව ඉගෙන ගෙන, ඔබගේම සජීවී කවුන්ටර් යෙදුමක් (Real-time Counter App) නිර්මාණය කරන්න.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/react/index.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .course-header {
+            background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.75rem;
+        }
+        .course-header h1 {
+            font-weight: 700;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: none;
+        }
+        .module-list .list-group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+        }
+        .module-list .badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            background-color: #e9ecef;
+            text-align: center;
+        }
+        .highlight-section {
+            background-color: #e9f5ff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container mt-4 mb-4">
+
+        <header class="course-header text-center">
+            <h1>React සිංහලෙන් - සම්පූර්ණ ආරම්භක පාඨමාලාව</h1>
+            <p class="lead">මුල සිට සරලව ඉගෙන ගෙන, ඔබගේම සජීවී, ක්‍රියාකාරී වෙබ් යෙදුමක් (Real-time Counter App) නිර්මාණය කරන්න.</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="card-body p-4">
+                    <h2 class="card-title">මෙම පාඨමාලාවෙන් ඔබ හරියටම ඉගෙන ගන්නේ කුමක්ද? 🤔</h2>
+                    <p>React යනු වර්තමානයේ වෙබ් යෙදුම් නිර්මාණය කිරීමට භාවිත කරන වඩාත්ම ජනප්‍රිය සහ බලවත් JavaScript library එකකි. මෙම පාඨමාලාව, කිසිදු පූර්ව React දැනුමක් නොමැති ආරම්භකයින් ඉලක්ක කරගෙන, ඉතා සරලව, පියවරෙන් පියවර සකස් කර ඇත. අපි මෙහිදී, බොත්තමක් click කළ විට අගය වෙනස් වන **"කවුන්ටරයක්"** මුල සිටම ගොඩනගමු.</p>
+                    <p>පාඨමාලාව අවසානයේ, ඔබට පහත ප්‍රධාන React සංකල්ප පිළිබඳව මනා ප්‍රායෝගික අවබෝධයක් ලැබෙනු ඇත:</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">✅ **Components:** UI කොටස් වලට කඩා නැවත භාවිත කිරීම.</li>
+                                <li class="list-group-item">✅ **JSX:** JavaScript තුල HTML වැනි කේත ලිවීම.</li>
+                                <li class="list-group-item">✅ **State (`useState`):** Component එකක දත්ත මතක තබා ගැනීම.</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                             <ul class="list-group list-group-flush">
+                                <li class="list-group-item">✅ **Events:** පරිශීලක ක්‍රියාකාරකම් වලට ප්‍රතිචාර දැක්වීම.</li>
+                                <li class="list-group-item">✅ **Effects (`useEffect`):** බාහිර ලෝකය සමග සන්නිවේදනය කිරීම.</li>
+                                <li class="list-group-item">✅ **Real-time Communication:** (Bonus) Socket.IO භාවිතය.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card highlight-section">
+                <div class="card-body p-4">
+                    <h2 class="card-title">2025 දී React ඉගෙනගත යුත්තේ ඇයි? 🚀</h2>
+                    <p>React යනු හුදෙක් තාක්ෂණයක් පමණක් නොවේ; එය නවීන වෙබ් ලෝකයේ රැකියා අවස්ථා සඳහා විවෘත වන දොරටුවකි. Facebook, Instagram, Netflix, Airbnb වැනි ලොව ප්‍රමුඛතම සමාගම් තම යෙදුම් සඳහා React භාවිත කරයි. React ඉගෙන ගැනීමෙන්:</p>
+                    <ul>
+                        <li><strong>ඉහළ ඉල්ලුමක් ඇති කුසලතාවක්</strong> ඔබට හිමි වේ.</li>
+                        <li><strong>වේගවත්, ක්‍රියාකාරී, සහ ආකර්ෂණීය</strong> වෙබ් යෙදුම් නිර්මාණය කිරීමට ඔබට හැකි වේ.</li>
+                        <li><strong>විශාල සහ ක්‍රියාකාරී ප්‍රජාවකගේ (Community)</strong> සහයෝගය ඔබට ලැබේ.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-body p-4">
+                    <h2 class="card-title">පාඨමාලාවට පෙර සූදානම 🛠️</h2>
+                    <p>මෙම පාඨමාලාව සාර්ථකව නිම කිරීමට, ඔබට පහත දේවල් පිළිබඳ මූලික දැනුමක් තිබීම සහ ඔබේ පරිගණකයේ ස්ථාපනය කර තිබීම අත්‍යවශ්‍ය වේ.</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>HTML, CSS, සහ JavaScript</strong> පිළිබඳ මූලික අවබෝධය.</li>
+                        <li class="list-group-item">පරිගණකයේ <strong>Node.js</strong> සහ <strong>npm</strong> ස්ථාපනය කර තිබීම. (<a href="https://nodejs.org/" target="_blank">nodejs.org</a> වෙතින් බාගත කරන්න)</li>
+                        <li class="list-group-item"><strong>VS Code</strong> වැනි කේත සංස්කාරකයක් (Code Editor).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h3>පාඩම් මාලාව (Modules)</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p>පාඨමාලාව පහත දැක්වෙන කොටස් වලට බෙදා ඇත. පළමු පාඩමෙන් ආරම්භ කර පිළිවෙලින් ඉදිරියට යන්න.</p>
+                    <div class="list-group module-list">
+                        <a href="module1.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>පාඩම 1:</strong> Project එක සකස් කිරීම
+                                <small class="d-block text-muted">React හැඳින්වීම සහ Vite භාවිතයෙන් අපේ පළමු project එක නිර්මාණය කිරීම.</small>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill">මූලික</span>
+                        </a>
+                        <a href="module2.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>පාඩම 2:</strong> JSX සහ Components
+                                <small class="d-block text-muted">React හි ගොඩනැගුම් ඒකක වන Components සහ JSX ගැන ඉගෙන ගැනීම.</small>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill">මූලික</span>
+                        </a>
+                        <a href="module3.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>පාඩම 3:</strong> State සහ Events
+                                <small class="d-block text-muted">`useState` භාවිතයෙන් දත්ත මතක තබා ගැනීමට සහ බොත්තම් ක්‍රියාත්මක කිරීමට ඉගෙන ගැනීම.</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">වැදගත්</span>
+                        </a>
+                        <a href="module4.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>පාඩම 4:</strong> Effects සහ Lifecycle
+                                <small class="d-block text-muted">`useEffect` භාවිතයෙන් component එකෙන් පිටත ක්‍රියාකාරකම් සිදු කිරීම.</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">වැදගත්</span>
+                        </a>
+                         <a href="module5.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>පාඩම 5:</strong> වැඩිදුර විශේෂාංග
+                                <small class="d-block text-muted">Step අගයක් එක් කිරීම සහ `localStorage` මගින් දත්ත මතක තබා ගැනීම.</small>
+                            </div>
+                            <span class="badge bg-info rounded-pill">උසස්</span>
+                        </a>
+                         <a href="module-bonus.html" class="list-group-item list-group-item-action">
+                            <div>
+                                <strong>Bonus පාඩම:</strong> Real-time ක්‍රියාකාරීත්වය
+                                <small class="d-block text-muted">Socket.IO සමග Node.js server එකක් සාදා browsers අතර දත්ත sync කිරීම.</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">Bonus ✨</span>
+                        </a>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="module1.html" class="btn btn-primary btn-lg">පාඨමාලාව ආරම්භ කරන්න &raquo;</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 සිංහලෙන් React පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!-- Responsive Popup Window -->
+<div id="popupBox" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90%;
+    max-width:450px;
+    height:70%;
+    background:#ffffff;
+    border:2px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    z-index:9999;
+    overflow:hidden;
+">
+  <!-- Close button -->
+  <span onclick="document.getElementById('popupBox').style.display='none'" 
+        style="cursor:pointer;position:absolute;top:5px;right:10px;font-weight:bold;
+               background:#fff;padding:2px 6px;border-radius:50%;font-size:18px;">&times;</span>
+  
+  <!-- Embedded site -->
+  <iframe src="https://egotechworld.com" 
+          width="100%" height="100%" 
+          style="border:0;"></iframe>
+</div>
+
+<script>
+// Show popup after 3 seconds
+window.onload = function() {
+    setTimeout(function(){
+        document.getElementById('popupBox').style.display = 'block';
+    }, 3000);
+};
+</script>

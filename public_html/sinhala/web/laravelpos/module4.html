@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 - Authentication (Login & Register)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+        
+        /* CHANGE: Removed default code and command-block styles; Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #f8d7da;
+            border-left: 5px solid #721c24;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 4: Authentication (Login & Register)</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>1. Install Laravel Breeze (Simple Authentication)</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Laravel Breeze යනු සරල, සම්පූර්ණ authentication system එකක් (Login, Register, Password Reset) ඉතා ඉක්මනින් අපේ project එකට එකතු කර ගැනීමට ඇති starter kit එකකි.
+            </p>
+            <p>පළමුව, Breeze package එක Composer හරහා install කරගනිමු.</p>
+            <pre><code class="language-bash">composer require laravel/breeze --dev</code></pre>
+
+            <p>Install වූ පසු, Breeze අපේ project එකට setup කිරීමට පහත command එක run කරන්න.</p>
+            <pre><code class="language-bash">php artisan breeze:install</code></pre>
+            
+            <p>
+                මෙවිට ඔබෙන් stack එකක් තෝරන ලෙස අසයි. අපි Blade භාවිතා කරන නිසා, <strong>Blade with Alpine</strong> (or just Blade) තෝරා Enter යතුර ඔබන්න. Dark mode support වැනි දේ අවශ්‍ය නම් 'yes' ලෙස යොදන්න.
+            </p>
+
+            <p>අවසාන වශයෙන්, අවශ්‍ය JavaScript packages install කර compile කිරීමට පහත commands run කරන්න.</p>
+            <pre><code class="language-bash">npm install
+npm run dev</code></pre>
+            
+            <p>
+                දැන් <code>php artisan migrate</code> command එක run කරන්න. Breeze මගින් password reset වැනි දේට අදාළව නව tables සෑදෙන නිසා migrate කිරීම අවශ්‍ය වේ.
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>2. Setup Login, Registration, and Logout</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Breeze install කිරීමෙන් පසුව, Login, Register, සහ Logout සඳහා අවශ්‍ය සියලුම routes, controllers, සහ views ස්වයංක්‍රීයව නිර්මාණය වේ.
+            </p>
+            <p>
+                ඔබගේ browser එකේ <code>http://127.0.0.1:8000</code> වෙත ගිය විට, navigation bar එකේ දකුණුපස "Log in" සහ "Register" links පෙනෙනු ඇත.
+            </p>
+            <p>
+                Register link එක click කර නව ගිණුමක් සාදා, login වී බලන්න. Login වූ පසු, ඔබව <code>/dashboard</code> පිටුවට රැගෙන යනු ඇත. Logout වීමටද option එකක් ඔබට පෙනෙනු ඇත.
+            </p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>3. Roles: Admin (shop owner), Cashier (sales staff)</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                අපගේ POS පද්ධතියේ විවිධ user වර්ග දෙකක් ඇත: <strong>Admin</strong> (සියලු දේ කළ හැකි) සහ <strong>Cashier</strong> (Sales පමණක් කළ හැකි). මෙය වෙන් කිරීමට, <code>users</code> table එකට <code>role</code> නමින් නව column එකක් එකතු කරමු.
+            </p>
+            <p>මේ සඳහා නව migration එකක් සාදමු.</p>
+            <pre><code class="language-bash">php artisan make:migration add_role_to_users_table --table=users</code></pre>
+
+            <p>දැන් <code>database/migrations/</code> ෆෝල්ඩරයේ සෑදුණු නව migration file එක open කර <code>up()</code> function එකට පහත code එක ඇතුලත් කරන්න.</p>
+            
+            <p><strong>File:</strong> <code>database/migrations/..._add_role_to_users_table.php</code></p>
+            <pre><code class="language-php">
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // We add a 'role' column that can be 'admin' or 'cashier'.
+            // The default value will be 'cashier'.
+            $table->string('role')->default('cashier');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('role');
+        });
+    }
+};
+            </code></pre>
+            
+            <p>දැන් migration එක run කර database එක update කරන්න.</p>
+            <pre><code class="language-bash">php artisan migrate</code></pre>
+            
+            <p>දැන් <code>users</code> table එකේ <code>role</code> නමින් නව column එකක් ඇති අතර, අලුතින් register වන ඕනෑම user කෙනෙක් default වශයෙන් 'cashier' කෙනෙක් වනු ඇත. Admin user ව manually database එක හරහා වෙනස් කරගත හැක.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>4. Sinhala Explanation of Authentication Workflow</h4>
+        </div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Authentication (සත්‍යාපනය) යනු කුමක්ද?</h5>
+                <p>
+                    Authentication කියන්නේ පද්ධතියකට ඇතුළු වීමට උත්සහ කරන user, තමන් කියන පුද්ගලයාමදැයි තහවුරු කරගැනීමේ ක්‍රියාවලියයි. සරලවම, "ඔබ කවුද?" කියා පද්ධතිය ප්‍රශ්න කර, එයට නිවැරදි පිළිතුරක් (සාක්ෂි) ලබා දීමයි.
+                </p>
+                <p>
+                    <strong>උදාහරණයක්:</strong> ඔබ කාර්යාලයකට ඇතුළු වන විට, ආරක්ෂක නිලධාරියා (security guard) ඔබේ හැඳුනුම්පත (ID card) ඉල්ලා, එහි ඇති ඡායාරූපය සහ ඔබේ මුහුණ ගලපා බලනවා. ID එක හරි නම් පමණක් ඔබට ඇතුළු වීමට අවසර දෙනවා.
+                </p>
+                <ul>
+                    <li>මෙහි <strong>ඔබ (User)</strong> පද්ධතියට ඇතුළු වීමට උත්සහ කරනවා.</li>
+                    <li><strong>ආරක්ෂක නිලධාරියා (System)</strong> ඔබේ අනන්‍යතාවය පරීක්ෂා කරනවා.</li>
+                    <li><strong>ඔබේ හැඳුනුම්පත (Username/Password)</strong> යනු ඔබ, ඔබම බවට දෙන සාක්ෂියයි.</li>
+                </ul>
+                <p>
+                    Laravel Breeze මගින් මේ සම්පූර්ණ ක්‍රියාවලියම (Register form, Login form, password check කිරීම, session එකක් පවත්වාගෙන යාම) අපිට ලේසියෙන්ම හදලා දෙනවා.
+                </p>
+                <p>
+                    <strong>Authorization (අවසර දීම):</strong> Authentication වලට පසුව එන පියවර. මෙහිදී, "ඔබ කවුදැයි හඳුනාගත් පසු, ඔබට මේ පද්ධතිය තුල මොනවාද කිරීමට අවසර ඇත්තේ?" යන්න තීරණය කිරීමයි. (උදා: Admin ට product delete කරන්න පුළුවන්, නමුත් Cashier ට බෑ.)
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module3.html" class="btn btn-secondary">&larr; Previous: Module 3</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 5 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

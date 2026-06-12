@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="දත්ත සමුදායක් (Database) යනු කුමක්ද? මෙම සවිස්තරාත්මක Sinhala ICT Notes මාර්ගෝපදේශය මගින් SQL, NoSQL, DBMS, Tables, Keys, සහ SQL Commands පිළිබඳ මූලික දැනුමක් ලබාගන්න. O/L සහ A/L සිසුන් සඳහාමයි.">
+    <meta name="keywords" content="database යනු, sinhala ICT notes, DBMS in sinhala, SQL sinhala, relational database sinhala, දත්ත සමුදා, O/L ICT, A/L ICT">
+    <title>Database යනු? | Sinhala Database Basics for Students</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; }
+        h1, h2, h3 { color: #0056b3; font-weight: 600; }
+        h2 { border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; }
+        code { background-color: #f0f0f0; padding: 2px 5px; border-radius: 4px; color: #c7254e; }
+        pre { color: #000; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        table.table-bordered { border: 1px solid #dee2e6; }
+        table.table-bordered th, table.table-bordered td { border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center">
+        <h1 class="display-4">දත්ත සමුදායක් (Database) යනු කුමක්ද?</h1>
+        <p class="lead">තොරතුරු තාක්ෂණයේ කොඳු නාරටිය බඳු දත්ත සමුදායන් පිළිබඳ මූලික සිද්ධාන්ත සහ ප්‍රායෝගික භාවිතය සිංහලෙන්, සරලව.</p>
+    </div>
+
+    <p>අපි ජීවත් වන ඩිජිටල් යුගයේ සෑම දෙයක්ම පාහේ දත්ත මත රඳා පවතී. ඔබ දුරකථනයෙන් ගන්නා ඡායාරූප, යහළුවන්ට යවන පණිවිඩ, අන්තර්ජාලයෙන් මිලදී ගන්නා භාණ්ඩ, මේ සියල්ල පිටුපස ඇත්තේ එම දත්ත කාර්යක්ෂමව ගබඩා කර, කළමනාකරණය කරන පද්ධතියකි. එම පද්ධතියේ හදවත තමයි **දත්ත සමුදාය (Database)** എന്ന് പറയുന്നത്.</p>
+    <p>O/L හෝ A/L මට්ටමේ තොරතුරු තාක්ෂණය හදාරන ඔබට, දත්ත සමුදායක් යනු කුමක්ද යන්න පිළිබඳ පැහැදිලි අවබෝධයක් තිබීම ඉතා වැදගත්. මෙම ලිපියෙන් අපි දත්ත සමුදායන්ගේ මූලික සංකල්ප සරල උදාහරණ ඔස්සේ මුල සිට ඉගෙන ගනිමු.</p>
+    
+    <h4>මෙම ලිපියෙන් ඔබ ඉගෙන ගන්නා දේ:</h4>
+    <ul>
+        <li>දත්ත සමුදායක සරල අර්ථ දැක්වීම සහ එහි අරමුණු.</li>
+        <li>Database එකක් සහ <strong>DBMS (Database Management System)</strong> එකක් අතර වෙනස.</li>
+        <li>ප්‍රධාන දත්ත සමුදා වර්ග: <strong>Relational (SQL)</strong> සහ <strong>Non-Relational (NoSQL)</strong>.</li>
+        <li>වගු, යතුරු (Keys) වැනි Relational Database සංකල්ප.</li>
+        <li>දත්ත සමුදායන් සමඟ සන්නිවේදනය කරන <strong>SQL</strong> භාෂාවේ මූලික විධාන.</li>
+        <li>සරල Database එකක් නිර්මාණය කරන ආකාරය පිළිබඳ ප්‍රායෝගික උදාහරණයක්.</li>
+    </ul>
+
+    <hr>
+
+    <h2>1. දත්ත සමුදායක් (Database) යනු කුමක්ද? 🗄️</h2>
+    <p>සරලම අර්ථ දැක්වීමට අනුව, **දත්ත සමුදායක් යනු, පහසුවෙන් ප්‍රවේශ වීමට, කළමනාකරණය කිරීමට සහ යාවත්කාලීන කිරීමට හැකි වන පරිදි ව්‍යුහගතව සකස් කරන ලද දත්ත එකතුවකි.** මෙහිදී "ව්‍යුහගත" (structured) යන්න ඉතා වැදගත්. අහඹු ලෙස එකතු කළ දත්ත ගොඩක් දත්ත සමුදායක් නොවේ. එය නිශ්චිත අරමුණක් සඳහා, තාර්කිකව සංවිධානය කර තිබිය යුතුය.</p>
+    
+    <h3>1.1 මූලික සංකල්පය: සංවිධානාත්මක දත්ත එකතුවක්</h3>
+    <p>Database එකක් තේරුම් ගැනීමට හොඳම ක්‍රමය නම් එය කාර්යාලයක ඇති **ලිපි ගොනු කැබිනට්ටුවකට (Filing Cabinet)** සමාන කිරීමයි.</p>
+    
+    <ul>
+        <li><strong>Database:</strong> සම්පූර්ණ Filing Cabinet එක.</li>
+        <li><strong>Tables (වගු):</strong> Cabinet එකේ ඇති "සිසුන්", "ගුරුවරු" වැනි ලේබල් ගැසූ එක් එක් ලාච්චුව.</li>
+        <li><strong>Records (වාර්තා):</strong> එක ලාච්චුවක් තුළ ඇති එක් ශිෂ්‍යයෙකුට අදාළ තනි ෆෝල්ඩරය.</li>
+        <li><strong>Fields (ක්ෂේත්‍ර):</strong> එම ෆෝල්ඩරය තුළ ඇති "නම", "වයස", "ලිපිනය" වැනි එක් එක් තොරතුරු කැබැල්ල.</li>
+    </ul>
+    <p>මෙලෙස දත්ත සංවිධානය කළ විට, අපිට අවශ්‍ය ඕනෑම තොරතුරක් ඉක්මනින් හා නිවැරදිව සොයාගත හැක. පරිගණක දත්ත සමුදායකදී මිලියන ගණනක් වාර්තා සමඟ වුවද මෙම ක්‍රියාවලිය තත්පර ගණනකින් සිදු කළ හැක.</p>
+
+    <div class="alert alert-info">
+        <strong>දත්ත (Data) vs. තොරතුරු (Information):</strong> දත්ත සමුදායන් <strong>දත්ත</strong> (අමු කරුණු, උදා: "කමල්", 17) ගබඩා කරයි. එම දත්ත සකස් කිරීමෙන් අපි අර්ථවත් <strong>තොරතුරු</strong> ("කමල් 17 හැවිරිදි ශිෂ්‍යයෙකි") ලබා ගනිමු.
+    </div>
+    
+    <hr>
+
+    <h2>2. දත්ත සමුදා කළමනාකරණ පද්ධතිය (DBMS) 🧑‍💼</h2>
+    <p>බොහෝ දෙනෙක් "Database" සහ "DBMS" යන වචන එකම අර්ථයෙන් භාවිතා කළත්, මේ දෙක අතර පැහැදිලි වෙනසක් පවතී.</p>
+    
+    <h3>2.1 Database vs. DBMS: වෙනස කුමක්ද?</h3>
+    <p>අපේ Filing Cabinet උදාහරණයට අනුව:</p>
+    <ul>
+        <li><strong>Database:</strong> යනු දත්ත ඇතුළත් Filing Cabinet එකයි.</li>
+        <li><strong>DBMS (Database Management System):</strong> යනු එම Cabinet එක භාරව සිටින, එයට ප්‍රවේශ වන ආකාරය පාලනය කරන පුස්තකාලයාධිපති (Librarian) වැනි <strong>මෘදුකාංගයකි (Software)</strong>.</li>
+    </ul>
+    <p>අපි කෙලින්ම Database එක සමඟ ගනුදෙනු නොකරයි; අපි DBMS එක හරහා ඉල්ලීම් යවයි. DBMS එක එම ඉල්ලීම අනුව Database එකෙන් දත්ත ලබා දීම, එයට දත්ත ඇතුළත් කිරීම හෝ වෙනස් කිරීම සිදු කරයි.</p>
+
+    <h3>2.2 DBMS එකක ප්‍රධාන කාර්යයන්</h3>
+    <p>DBMS මෘදුකාංගයක් මගින් ඉතා වැදගත් කාර්යයන් රැසක් ඉටු කරයි:</p>
+    <ul>
+        <li><strong>දත්ත නිර්වචනය (Data Definition):</strong> දත්ත සමුදායේ ව්‍යුහය (Tables, Columns) නිර්මාණය කිරීමට ඉඩ සලසයි.</li>
+        <li><strong>දත්ත හැසිරවීම (Data Manipulation):</strong> දත්ත ඇතුළත් කිරීමට (`INSERT`), ලබා ගැනීමට (`SELECT`), යාවත්කාලීන කිරීමට (`UPDATE`), සහ මැකීමට (`DELETE`) පහසුකම් සපයයි. (CRUD Operations).</li>
+        <li><strong>දත්ත ආරක්ෂාව (Data Security):</strong> අනවසර ප්‍රවේශයන් වැළැක්වීම සහ පරිශීලක අවසරයන් පාලනය කිරීම.</li>
+        <li><strong>දත්ත ඒකාග්‍රතාවය (Data Integrity):</strong> දත්තවල නිරවද්‍යතාවය සහ ස්ථාවරත්වය තහවුරු කිරීම සඳහා නීති රීති පැනවීම.</li>
+        <li><strong>Backup and Recovery:</strong> දත්ත සමුදායට හානියක් සිදු වුවහොත් එය නැවත යථා තත්ත්වයට පත් කිරීම.</li>
+    </ul>
+
+    <p><strong>ප්‍රචලිත DBMS උදාහරණ:</strong> MySQL, PostgreSQL, Microsoft SQL Server, Oracle Database, SQLite, සහ MongoDB.</p>
+    
+    <hr>
+    
+    <h2>3. දත්ත සමුදා වර්ග (Types of Databases) 📚</h2>
+    <p>දත්ත ගබඩා කරන ව්‍යුහය අනුව දත්ත සමුදායන් ප්‍රධාන කාණ්ඩ දෙකකට බෙදිය හැක: **Relational (SQL)** සහ **Non-Relational (NoSQL)**.</p>
+    
+    <h3>3.1 Relational Databases (සම්බන්ධතා දත්ත සමුදා - SQL)</h3>
+    <p>මෙය වඩාත් ප්‍රචලිත සහ බහුලවම භාවිතා වන දත්ත සමුදා ආකෘතියයි. මෙහිදී දත්ත, එකිනෙකට තාර්කිකව සම්බන්ධ වූ **වගු (Tables)** වල ගබඩා කෙරේ.</p>
+    
+    <h4>3.1.1 මූලික ව්‍යුහය සහ යතුරු (Keys)</h4>
+    <p>Relational Database එකක් Microsoft Excel spreadsheet එකකට සමාන කළ හැකි නමුත්, එය නීති රීති මගින් වඩාත් විධිමත් කර ඇත.</p>
+    <p><strong>උදාහරණයක් ලෙස `Students` වගුව:</strong></p>
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>student_id (Primary Key)</th>
+                <th>first_name</th>
+                <th>last_name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>S001</td>
+                <td>Nimal</td>
+                <td>Perera</td>
+            </tr>
+            <tr>
+                <td>S002</td>
+                <td>Kamala</td>
+                <td>Silva</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <ul>
+        <li><strong>Primary Key (ප්‍රාථමික යතුර):</strong> වගුවක ඇති සෑම වාර්තාවක්ම (row) අනන්‍යව (uniquely) හඳුනාගැනීමට භාවිතා කරන ක්ෂේත්‍රය (`student_id` වැනි). මෙහි අගයන් නැවත නැවත යෙදිය නොහැකි අතර හිස්ව තැබිය නොහැක.</li>
+        <li><strong>Foreign Key (විදේශීය යතුර):</strong> එක් වගුවක Primary Key එකක්, තවත් වගුවක් සමඟ සම්බන්ධතාවයක් ගොඩනැගීම සඳහා එම දෙවන වගුවේ භාවිතා කරන විට එය Foreign Key එකක් වේ. උදාහරණයක් ලෙස, `Borrowals` (පොත් ලබාගැනීම්) වගුවක `student_id` තිබීමෙන්, එය `Students` වගුවට සම්බන්ධ කළ හැක.</li>
+    </ul>
+
+    <h4>3.1.2 වාසි සහ අවාසි</h4>
+    <ul>
+        <li><strong>වාසි:</strong> දත්තවල නිරවද්‍යතාවය සහ ස්ථාවරත්වය (Data Integrity) ඉහළයි, ව්‍යුහගත දත්ත සඳහා ඉතාම සුදුසුයි, SQL භාෂාව මගින් ඉතා සංකීර්ණ ආකාරයට දත්ත ලබාගත හැක.</li>
+        <li><strong>අවාසි:</strong> ව්‍යුහය (schema) නිර්මාණය කළ පසු එය වෙනස් කිරීම අපහසුයි (Rigid Schema), ඉතා විශාල දත්ත ප්‍රමාණයක් සමඟ වැඩ කිරීමේදී කාර්යක්ෂමතාව අඩු විය හැක.</li>
+    </ul>
+    
+    <h3>3.2 Non-Relational Databases (සම්බන්ධතා නොවන දත්ත සමුදා - NoSQL)</h3>
+    <p>NoSQL ("Not Only SQL") යනු Relational ආකෘතියට වඩා වෙනස්, නම්‍යශීලී දත්ත ආකෘති භාවිතා කරන දත්ත සමුදා වර්ගයකි. සමාජ මාධ්‍ය post, පින්තූර වැනි ව්‍යුහගත නොවූ (unstructured) දත්ත කළමනාකරණය සඳහා මේවා බිහි විය.</p>
+    
+    <h4>3.2.1 ප්‍රධාන NoSQL වර්ග</h4>
+    <ul>
+        <li><strong>Document Databases (e.g., MongoDB):</strong> දත්ත, JSON වැනි document ආකෘතියෙන් ගබඩා කරයි.</li>
+        <li><strong>Key-Value Stores (e.g., Redis):</strong> යතුරක් (key) සහ ඊට අදාළ අගයක් (value) ලෙස දත්ත ගබඩා කරයි.</li>
+        <li><strong>Column-Family Stores (e.g., Cassandra):</strong> දත්ත පේළි (rows) ලෙස නොව, තීරු (columns) ලෙස ගබඩා කරයි.</li>
+        <li><strong>Graph Databases (e.g., Neo4j):</strong> දත්ත සහ ඒවා අතර ඇති සම්බන්ධතා (relationships) වලට ප්‍රමුඛත්වය දෙයි.</li>
+    </ul>
+     <h4>3.2.2 වාසි සහ අවාසි</h4>
+    <ul>
+        <li><strong>වාසි:</strong> නම්‍යශීලී ව්‍යුහය (Flexible Schema), විශාල දත්ත ප්‍රමාණ සඳහා පහසුවෙන් පරිමාණය (Scalable) කළ හැකි වීම.</li>
+        <li><strong>අවාසි:</strong> Relational Databases තරම් දත්ත ස්ථාවරත්වය පිළිබඳ දැඩි නීති නොමැති වීම, SQL වැනි සම්මත භාෂාවක් නොමැති වීම.</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. SQL: දත්ත සමුදායන්ගේ භාෂාව 🗣️</h2>
+    <p><strong>SQL (Structured Query Language)</strong> යනු relational දත්ත සමුදායන් සමඟ සන්නිවේදනය කිරීමට (දත්ත ඉල්ලීමට, ඇතුළත් කිරීමට, වෙනස් කිරීමට) භාවිතා කරන සම්මත පරිගණක භාෂාවයි.</p>
+    
+    <h3>4.1 SQL හි ප්‍රධාන විධාන</h3>
+    <p>SQL විධාන, ඒවායේ ක්‍රියාකාරීත්වය අනුව ප්‍රධාන කාණ්ඩ කිහිපයකට බෙදිය හැක. ඉන් DDL සහ DML වඩාත් වැදගත් වේ.</p>
+
+    <h4>DDL - Data Definition Language (ව්‍යුහය නිර්වචනයට)</h4>
+    <p>මේවා දත්ත සමුදායේ ව්‍යුහය (schema) නිර්මාණය කිරීමට සහ වෙනස් කිරීමට භාවිතා කරයි.</p>
+    <ul>
+        <li><strong>`CREATE TABLE`</strong>: නව වගුවක් නිර්මාණය කරයි.
+        <pre><code>CREATE TABLE Students (
+    student_id VARCHAR(10) PRIMARY KEY,
+    first_name VARCHAR(50),
+    grade INT
+);</code></pre>
+        </li>
+        <li><strong>`ALTER TABLE`</strong>: පවතින වගුවක ව්‍යුහය වෙනස් කරයි.</li>
+        <li><strong>`DROP TABLE`</strong>: වගුවක් සම්පූර්ණයෙන්ම මකා දමයි.</li>
+    </ul>
+
+    <h4>DML - Data Manipulation Language (දත්ත හැසිරවීමට)</h4>
+    <p>මේවා වගු තුළ ඇති දත්ත කළමනාකරණය කිරීමට භාවිතා කරයි.</p>
+    <ul>
+        <li><strong>`INSERT INTO`</strong>: වගුවකට නව දත්ත පේළියක් ඇතුළත් කරයි.
+        <pre><code>INSERT INTO Students (student_id, first_name, grade) 
+VALUES ('S003', 'Saman', 10);</code></pre>
+        </li>
+        <li><strong>`UPDATE`</strong>: පවතින දත්ත යාවත්කාලීන කරයි. <strong>`WHERE`</strong> කොටස භාවිතා කිරීම අනිවාර්ය වේ, නැතහොත් සියලු දත්ත වෙනස් වේ.
+        <pre><code>UPDATE Students 
+SET grade = 11 
+WHERE student_id = 'S003';</code></pre>
+        </li>
+        <li><strong>`DELETE FROM`</strong>: දත්ත පේළියක් මකා දමයි. මෙහිදීද <strong>`WHERE`</strong> කොටස අනිවාර්ය වේ.
+        <pre><code>DELETE FROM Students 
+WHERE student_id = 'S003';</code></pre>
+        </li>
+        <li><strong>`SELECT`</strong>: දත්ත සමුදායෙන් දත්ත ලබාගැනීමට භාවිතා කරන වඩාත්ම වැදගත් විධානයයි.
+        <pre><code>-- සියලුම සිසුන්ගේ සියලු තොරතුරු ලබාගැනීම
+SELECT * FROM Students;
+
+-- 10 ශ්‍රේණියේ සිසුන්ගේ නම් පමණක් ලබාගැනීම
+SELECT first_name
+FROM Students 
+WHERE grade = 10;</code></pre>
+        </li>
+    </ul>
+    
+    <hr>
+    
+    <h2>5. ප්‍රායෝගික උදාහරණය: සරල පුස්තකාල පද්ධතියක් 🏗️</h2>
+    <p>අපි ඉගෙනගත් දේවල් භාවිතා කර, සරල පුස්තකාල පද්ධතියක් සඳහා database එකක් නිර්මාණය කරමු.</p>
+    
+    <h3>5.1 පියවර 1: වගු සැලසුම් කිරීම (Schema Design)</h3>
+    <p>අපේ පද්ධතියට `Students`, `Books`, සහ පොත් ලබාගැනීම් සඳහා `Borrowals` ලෙස වගු තුනක් අවශ්‍ය වේ.</p>
+    
+    <h3>5.2 පියවර 2: `CREATE TABLE` විධාන ලිවීම</h3>
+    <p>දැන් අපි මේ වගු තුන නිර්මාණය කිරීමට අවශ්‍ය SQL කේතය ලියමු.</p>
+    <pre><code>-- Students Table
+CREATE TABLE Students (
+    student_id VARCHAR(10) PRIMARY KEY,
+    first_name VARCHAR(100),
+    grade INT
+);
+
+-- Books Table
+CREATE TABLE Books (
+    book_id VARCHAR(10) PRIMARY KEY,
+    title VARCHAR(255),
+    author VARCHAR(255)
+);
+
+-- Borrowals Table
+CREATE TABLE Borrowals (
+    borrow_id INT PRIMARY KEY,
+    student_id VARCHAR(10),
+    book_id VARCHAR(10),
+    borrow_date DATE,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (book_id) REFERENCES Books(book_id)
+);
+</code></pre>
+    
+    <h3>5.3 පියවර 3: දත්ත ඇතුළත් කිරීම (`INSERT`)</h3>
+    <p>`INSERT` විධානය භාවිතා කර අපේ වගු වලට දත්ත කිහිපයක් ඇතුළත් කරමු.</p>
+    <pre><code>-- Inserting a student
+INSERT INTO Students VALUES ('S001', 'Nimal', 10);
+-- Inserting a book
+INSERT INTO Books VALUES ('B01', 'Madol Doova', 'Martin Wickramasinghe');
+-- Inserting a borrowing record
+INSERT INTO Borrowals VALUES (1, 'S001', 'B01', '2025-09-19');
+</code></pre>
+
+    <h3>5.4 පියවර 4: තොරතුරු ලබා ගැනීම (`SELECT`)</h3>
+    <p>අපේ database එක දැන් සූදානම්! දැන් අපිට අවශ්‍ය තොරතුරු ලබාගැනීමට `SELECT` queries ලියමු.</p>
+    <p><strong>ප්‍රශ්නය: 'Madol Doova' (B01) පොත ලබාගත් ශිෂ්‍යයාගේ නම කුමක්ද?</strong></p>
+    <p>මේ සඳහා අපිට වගු කිහිපයක් සම්බන්ධ කිරීමට (`JOIN`) සිදුවේ.</p>
+    <pre><code>SELECT S.first_name
+FROM Students S
+JOIN Borrowals B ON S.student_id = B.student_id
+WHERE B.book_id = 'B01';
+</code></pre>
+    <p>මෙම query එක මගින් `Students` සහ `Borrowals` වගු දෙක `student_id` එක හරහා සම්බන්ධ කර, `book_id` එක 'B01' වන වාර්තාවට අදාළ ශිෂ්‍යයාගේ නම ලබා දෙයි.</p>
+
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>මෙම ලිපියෙන් අපි දත්ත සමුදා ලෝකයේ මූලික සංකල්ප ආවරණය කළා. දත්ත සමුදායක් යනු හුදෙක් දත්ත ගබඩාවක් නොව, නූතන ඩිජිටල් යෙදුම්වල (applications) පදනම වන, මනාව සංවිධානය වූ, බලවත් ව්‍යුහයක් බව දැන් ඔබට පැහැදිලි විය යුතුය.</p>
+    <p>අපි ආවරණය කළ ප්‍රධාන කරුණු:</p>
+    <ul>
+        <li><strong>Database</strong> යනු සංවිධානාත්මක දත්ත එකතුවක් වන අතර, <strong>DBMS</strong> යනු එය කළමනාකරණය කරන මෘදුකාංගයයි.</li>
+        <li><strong>Relational (SQL)</strong> දත්ත සමුදායන් වගු සහ සම්බන්ධතා මත පදනම් වන අතර, <strong>NoSQL</strong> දත්ත සමුදායන් නම්‍යශීලී දත්ත සඳහා යොදා ගැනේ.</li>
+        <li><strong>Primary Keys</strong> සහ <strong>Foreign Keys</strong> මගින් වගු අතර සම්බන්ධතා සහ දත්තවල ඒකාග්‍රතාවය තහවුරු කරයි.</li>
+        <li><strong>SQL</strong> භාෂාව මගින් දත්ත සමුදාය සමඟ ගනුදෙනු කළ හැක.</li>
+    </ul>
+    <p>මෙම ලිපියෙන් ඔබ ලබාගත් දැනුම, ඔබේ ICT අධ්‍යාපන කටයුතු සඳහා මෙන්ම, අනාගතයේදී මෘදුකාංග ක්ෂේත්‍රයේ ඉදිරියට යාමටත් ශක්තිමත් අඩිතාලමක් වනු ඇත.</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

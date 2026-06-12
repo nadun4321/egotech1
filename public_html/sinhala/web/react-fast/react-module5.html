@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 5: State යාවත්කාලීන කිරීම සහ Events</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 5: State යාවත්කාලීන කිරීම සහ Events 🖱️</h1>
+        <p class="lead">බොත්තම් click කිරීම වැනි පරිශීලක ක්‍රියා (user events) හසුරුවා ගන්නා ආකාරය සහ ඒ හරහා state එක යාවත්කාලීන කරන ආකාරය ඉගෙන ගනිමු.</p>
+        <hr>
+
+        <!-- ********* අලුතින් එකතු කළ කොටස ********* -->
+        <h2>අපි වෙනස් කරන ගොනුව (File to Edit)</h2>
+        <p>මෙම පාඩමේදී අප සිදුකරන සියලුම වෙනස්කම්, අපගේ ප්‍රධාන component ගොනුව වන `src/App.jsx` තුල සිදු කෙරේ. ඔබගේ project ෆෝල්ඩරයේ ව්‍යුහය මෙසේ දිස්වනු ඇත:</p>
+        <pre class="bg-light p-3 rounded"><code>counter-app/
+└── src/
+    ├── App.css
+    ├── <strong>App.jsx</strong>  &lt;-- ✍️ අපි වෙනස් කරන්නේ මෙම ගොනුවයි
+    ├── index.css
+    └── main.jsx
+</code></pre>
+        <hr>
+        <!-- ********* කොටස මෙතනින් අවසන් ********* -->
+
+        <h2 class="mb-3">සජීවී ආදර්ශනය (Live Demo) 🚀</h2>
+        <p>මෙම පාඩමේදී අප ලියන කේතය සම්පූර්ණ වූ විට, අපගේ Counter App එක මෙසේ ක්‍රියාත්මක වනු ඇත. පහත බොත්තම් click කර බලන්න!</p>
+        
+        <!-- React App එක render වන ස්ථානය -->
+        <div id="live-app-root" class="mb-5"></div>
+        <hr>
+
+        <h2>React වල Event Handling</h2>
+        <p>React වලදී events හැසිරවීම, සාමාන්‍ය HTML වලට බොහෝ සෙයින් සමානයි. නමුත් ප්‍රධාන වෙනස්කම් දෙකක් ඇත:</p>
+        <ol>
+            <li>React events නම් කරන්නේ `camelCase` ක්‍රමයටයි (උදා: `onclick` වෙනුවට `onClick`).</li>
+            <li>String එකක් ලෙස function call එකක් ලබා දෙනවා වෙනුවට, JSX වලදී event handler එකට curly braces <code>{}</code> තුල function එකම ලබා දේ.</li>
+        </ol>
+        <pre class="bg-light p-3 rounded"><code>&lt;!-- සාමාන්‍ය HTML --&gt;
+&lt;button onclick="myFunction()"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- React JSX --&gt;
+&lt;button onClick={myFunction}&gt;Click Me&lt;/button&gt;
+</code></pre>
+
+        <h2>Event Handler Functions නිර්මාණය කිරීම</h2>
+        <p>අපගේ Counter App එකේ බොත්තම් තුන සඳහා, අගය වැඩි කිරීමට, අඩු කිරීමට, සහ reset කිරීමට functions තුනක් `App` component එක තුල නිර්මාණය කරමු. මෙම functions තුලදී, state එක යාවත්කාලීන කිරීමට පෙර පාඩමේදී අපට ලැබුණු `setCount` function එක භාවිතා කරමු.</p>
+        
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx
+
+import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  // 1. Event handler functions 3 නිර්මාණය කරන්න
+  const handleIncrement = () => {
+    setCount(count + 1);
+  };
+
+  const handleDecrement = () => {
+    setCount(count - 1);
+  };
+
+  const handleReset = () => {
+    setCount(0);
+  };
+
+  return (
+    //... JSX කේතය
+  );
+}
+
+export default App;
+</code></pre>
+        <p>මෙහිදී, `setCount(count + 1)` ලෙස call කළ විට, React හට `count` state එකේ නව අගය `count + 1` බව දන්වයි. එවිට React ස්වයංක්‍රීයව component එක re-render කර, UI එකේ පෙන්වන අගය යාවත්කාලීන කරයි.</p>
+        <hr>
+        <h2>Functions, බොත්තම් වලට සම්බන්ධ කිරීම</h2>
+        <p>අවසාන පියවර ලෙස, අප නිර්මාණය කළ functions, අදාළ බොත්තම් වල `onClick` event එකට සම්බන්ධ කරමු.</p>
+
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx (සම්පූර්ණ කේතය)
+
+import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  const handleIncrement = () => {
+    setCount(count + 1);
+  };
+
+  const handleDecrement = () => {
+    setCount(count - 1);
+  };
+
+  const handleReset = () => {
+    setCount(0);
+  };
+
+  return (
+    &lt;div className="container mt-5"&gt;
+      &lt;div className="row justify-content-center"&gt;
+        &lt;div className="col-md-6"&gt;
+          &lt;div className="card text-center"&gt;
+            &lt;div className="card-header"&gt;
+              React Counter App
+            &lt;/div&gt;
+            &lt;div className="card-body"&gt;
+              &lt;h1 className="display-1"&gt;{count}&lt;/h1&gt;
+            &lt;/div&gt;
+            &lt;div className="card-footer"&gt;
+              {/* 2. onClick event handlers සම්බන්ධ කරන්න */}
+              &lt;button className="btn btn-success me-2" onClick={handleIncrement}&gt;Plus (+)&lt;/button&gt;
+              &lt;button className="btn btn-warning me-2" onClick={handleReset}&gt;Reset&lt;/button&gt;
+              &lt;button className="btn btn-danger" onClick={handleDecrement}&gt;Minus (-)&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre>
+        
+        <h2>ප්‍රතිඵලය (Result)</h2>
+        <p>මෙම වෙනස්කම් save කර, ඔබගේ `counter-app` project එකේ browser window එක බලන්න. දැන් Plus (+), Reset, සහ Minus (-) බොත්තම් click කළ විට, counter එකේ අගය නිවැරදිව යාවත්කාලීන වන බව ඔබට දැකගත හැකි වනු ඇත. ඉහත සජීවී ආදර්ශනය ක්‍රියාත්මක වන්නේද මෙම කේතයෙනි.</p>
+
+        <p class="alert alert-success mt-4"><strong>සුබ පැතුම්!</strong> 🎉 ඔබ දැන් state එකක් සහිත, පරිශීලකයාට ක්‍රියා කළ හැකි (interactive) React component එකක් සාර්ථකව නිර්මාණය කර ඇත.</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+
+    <!-- React සහ Babel CDN Scripts -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- සජීවී ආදර්ශනය සඳහා React කේතය -->
+    <script type="text/babel">
+      const { useState } = React;
+
+      function App() {
+        const [count, setCount] = useState(0);
+
+        const handleIncrement = () => {
+          setCount(currentCount => currentCount + 1);
+        };
+
+        const handleDecrement = () => {
+          setCount(currentCount => currentCount - 1);
+        };
+
+        const handleReset = () => {
+          setCount(0);
+        };
+
+        return (
+          <div className="row justify-content-center">
+            <div className="col-md-8">
+              <div className="card text-center border-primary shadow-sm">
+                <div className="card-header bg-primary text-white">React Counter App (Live Demo)</div>
+                <div className="card-body">
+                  <h1 className="display-1">{count}</h1>
+                </div>
+                <div className="card-footer">
+                  <button className="btn btn-success me-2" onClick={handleIncrement}>Plus (+)</button>
+                  <button className="btn btn-warning text-dark me-2" onClick={handleReset}>Reset</button>
+                  <button className="btn btn-danger" onClick={handleDecrement}>Minus (-)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const container = document.getElementById('live-app-root');
+      const root = ReactDOM.createRoot(container);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
+

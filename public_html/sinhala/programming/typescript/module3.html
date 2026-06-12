@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 3 වන කොටස. Arrays, Tuples, සහ Enums වැනි දත්ත ව්‍යුහයන් (data structures) භාවිතයෙන් දත්ත කළමනාකරණය කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript Arrays Sinhala, TypeScript Tuples, Enums, learn TypeScript, ego-techworld">
+    <title>Module 3: Arrays, Tuples & Enums - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 3 – Arrays, Tuples & Enums</h1>
+            <p class="mb-0">දත්ත එකතු</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Arrays (ලැයිස්තු)</h2>
+                <p>Array යනු එකම වර්ගයේ අයිතම (items) එකතුවක් ගබඩා කිරීමට භාවිතා කරන දත්ත ව්‍යුහයකි. TypeScript හි, array එකක ඇති සියලුම අයිතම කුමන වර්ගයේද යන්න අපට ප්‍රකාශ කළ හැක.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong> <code>let [variableName]: [type][] = [value1, value2, ...];</code></p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Tuples (ටපල්)</h2>
+                <p>Tuple එකක් ද array එකක් මෙන් පෙනුනත්, එහි ප්‍රධාන වෙනස්කම් දෙකක් ඇත: 1) එහි ඇති අයිතම සංඛ්‍යාව ස්ථාවර වේ (fixed number of elements), 2) එක් එක් අයිතමයේ type එක වෙනස් විය හැකි අතර, එය නිර්වචනය කරන පිළිවෙලටම පැවතිය යුතුය.</p>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Enums (එනුම්)</h2>
+                <p>Enum යනු එකිනෙකට සම්බන්ධ නියතයන් (constants) සමූහයකට හිතකාමී නම් (friendly names) ලබා දීමට ඇති ක්‍රමයකි. මෙමගින් අපගේ කේතය කියවීමට සහ තේරුම් ගැනීමට පහසු වේ. උදාහරණයක් ලෙස, 0, 1, 2 වෙනුවට ADMIN, READ_ONLY, AUTHOR ලෙස නම් භාවිතා කිරීම.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. `number` Array එකක් සෑදීම</h5><pre><code class="language-typescript">let numbers: number[] = [10, 20, 30, 40];
+console.log(numbers[1]); // Accessing the second element</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>20</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. `string` Array එකක් සෑදීම</h5><pre><code class="language-typescript">let fruits: string[] = ["Apple", "Banana", "Orange"];
+fruits.push("Mango"); // Adding a new element
+console.log(fruits);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>["Apple", "Banana", "Orange", "Mango"]</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Array Type Error එකක්</h5><p>`number` array එකකට `string` එකක් එකතු කිරීමට උත්සාහ කළ විට දෝෂයක් ඇතිවේ.</p><pre><code class="language-typescript">let scores: number[] = [100, 95, 88];
+
+// The following line will cause a compilation error:
+// Argument of type 'string' is not assignable to parameter of type 'number'.
+// scores.push("Good");</code></pre><div class="alert alert-danger mt-2">මෙම කේතය compile කිරීමට උත්සාහ කළහොත් දෝෂයක් ඇතිවේ.</div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Tuple එකක් ප්‍රකාශයට පත් කිරීම</h5><p>මෙහි පළමු අයිතමය `string` ද, දෙවැන්න `number` ද විය යුතුය.</p><pre><code class="language-typescript">// Declare a tuple type
+let user: [string, number];
+
+// Initialize it
+user = ["Kamal", 25];
+console.log(user);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>["Kamal", 25]</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Tuple එකක අංග වෙත පිවිසීම</h5><pre><code class="language-typescript">let employee: [number, string] = [101, "Nimal"];
+
+console.log(`Employee ID: ${employee[0]}`);
+console.log(`Employee Name: ${employee[1]}`);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Employee ID: 101</code><br><code>Employee Name: Nimal</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Tuple Type Error එකක්</h5><p>Tuple එකක නිර්වචනය කළ type එකට වෙනස් අගයක් පැවරීමට උත්සාහ කිරීම.</p><pre><code class="language-typescript">let product: [string, number] = ["Book", 500];
+
+// The following line will cause a compilation error:
+// Type 'string' is not assignable to type 'number'.
+// product[1] = "Five Hundred";</code></pre></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Numeric Enum එකක් සෑදීම</h5><p>Default ලෙස, enums 0 සිට ආරම්භ වන අංක ලබා දෙයි.</p><pre><code class="language-typescript">enum Role { ADMIN, READ_ONLY, AUTHOR };
+
+let currentUser: Role = Role.ADMIN;
+
+console.log(currentUser); // It will print the index</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>0</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Enum එකක් `if` statement එකක භාවිතය</h5><pre><code class="language-typescript">enum Role { ADMIN, READ_ONLY, AUTHOR };
+
+let userRole: Role = Role.ADMIN;
+
+if (userRole === Role.ADMIN) {
+    console.log("User is an administrator.");
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>User is an administrator.</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. String Enum එකක්</h5><p>අංක වෙනුවට, අපට අවශ්‍ය string අගයන් ද enum එකකට ලබා දිය හැක.</p><pre><code class="language-typescript">enum Direction {
+    UP = "UP",
+    DOWN = "DOWN",
+    LEFT = "LEFT",
+    RIGHT = "RIGHT"
+}
+
+let move: Direction = Direction.LEFT;
+console.log(`Move direction: ${move}`);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Move direction: LEFT</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. `any` Array එකක්</h5><p>Array එකකට විවිධ වර්ගයේ දත්ත ඇතුළත් කිරීමට අවශ්‍ය නම්, `any[]` භාවිතා කළ හැක.</p><pre><code class="language-typescript">let mixedArray: any[] = ["Hello", 123, true];
+console.log(mixedArray);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>["Hello", 123, true]</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module2.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module4.html" class="btn btn-primary">ඊළඟ කොටස: Functions →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

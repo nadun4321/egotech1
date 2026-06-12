@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: පාරිභෝගික ලියාපදිංචිය සහ ඇණවුම් කිරීම - Laravel 11 Course</title>
+
+    <meta name="description" content="Learn to build the customer registration and booking system. Create forms with dropdowns to select related data from other tables in Laravel 11.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module6.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item"><a href="module5.html">Module 5</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 6</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 6: පාරිභෝගික ලියාපදිංචි කිරීම සහ ඇණවුම් කිරීම</h1>
+            <p class="fs-5 text-muted mt-2">මෙම මොඩියුලයේදී, අපි පාරිභෝගික ලියාපදිංචි කිරීමේ ක්‍රියාවලිය සහ පද්ධතියේ ප්‍රධානම කොටස වන, රියදුරෙකු වෙන් කරවා ගැනීමේ (Booking) ක්‍රියාවලිය නිර්මාණය කරමු.</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module6Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 6.1: පාරිභෝගික ලියාපදිංචි කිරීමේ ක්‍රියාවලිය</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module6Accordion">
+                        <div class="accordion-body">
+                            <p>පාරිභෝගික ලියාපදිංචි කිරීමේ ක්‍රියාවලිය, අප 5 වන මොඩියුලයේදී නිර්මාණය කළ රියදුරු ලියාපදිංචි කිරීමේ ක්‍රියාවලියට බොහෝ සෙයින් සමාන වේ.</p>
+                            <p><strong>අනුගමනය කළ යුතු පියවර:</strong></p>
+                            <ol>
+                                <li><strong>Routes:</strong> `routes/web.php` ගොනුවේ, customer registration form එක පෙන්වීමට (GET) සහ දත්ත ලබාගැනීමට (POST) routes දෙකක් `CustomerController` එකට යොමු කරන්න.</li>
+                                <li><strong>Controller:</strong> `CustomerController` එක තුළ `create()` සහ `store()` නමින් functions දෙකක් සාදන්න.</li>
+                                <li><strong>View:</strong> `resources/views/customers/create.blade.php` නමින් view file එකක් සාදා, එහි නම (`name`) සහ දුරකථන අංකය (`phone`) ලබාගැනීමට form එකක් නිර්මාණය කරන්න.</li>
+                                <li><strong>Logic:</strong> `store()` function එක තුළ, `Request` එකෙන් එන දත්ත validate කර, `Customer` model එක භාවිතා කර database එකට save කරන්න.</li>
+                            </ol>
+                            <div class="alert alert-info mt-3">මෙය 5 වන මොඩියුලය සඳහා ඉතා හොඳ පුනරීක්ෂණයකි (revision). එම පියවරයන්ම `Customer` සඳහාද නැවත සිදු කරන්න.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 6.2 & 6.3: Booking Form එක සහ Controller Logic එක</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module6Accordion">
+                        <div class="accordion-body">
+                            <p>දැන් අපි පද්ධතියේ වැදගත්ම කොටස වන Booking ක්‍රියාවලිය නිර්මාණය කරමු. මෙහිදී, අපට ලියාපදිංචි වී ඇති පාරිභෝගිකයින් සහ රියදුරන් dropdown මෙනු වලින් තෝරා ගැනීමට හැකි form එකක් අවශ්‍ය වේ.</p>
+
+                            <h5 class="mt-4">1. Controller Logic: දත්ත View එකට ලබා දීම</h5>
+                            <p>`BookingController` එකේ `create` function එක තුළ, අපට සියලුම Customers සහ Drivers ලා database එකෙන් ලබාගෙන, ඒවා view එකට යැවිය යුතුය.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>// app/Http/Controllers/BookingController.php
+use App\Models\Customer;
+use App\Models\Driver;
+
+public function create()
+{
+    $customers = Customer::all();
+    $drivers = Driver::all();
+
+    return view('bookings.create', [
+        'customers' => $customers,
+        'drivers' => $drivers
+    ]);
+}</code></pre>
+
+                            <h5 class="mt-4">2. View File (Blade Form) එක නිර්මාණය කිරීම</h5>
+                            <p>`resources/views/bookings/create.blade.php` file එක සාදා, පහත කේතය ඇතුළත් කරන්න. Controller එකෙන් එවන ලද `$customers` සහ `$drivers` variables, `foreach` loop එකක් මගින් dropdown options සෑදීමට යොදාගනී.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;!-- Dropdown for Customers --&gt;
+&lt;div class="mb-3"&gt;
+    &lt;label for="customer_id" class="form-label"&gt;Select Customer&lt;/label&gt;
+    &lt;select class="form-select" name="customer_id" required&gt;
+        @foreach ($customers as $customer)
+            &lt;option value="{{ $customer->id }}"&gt;{{ $customer->name }}&lt;/option&gt;
+        @endforeach
+    &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;!-- Dropdown for Drivers --&gt;
+&lt;div class="mb-3"&gt;
+    &lt;label for="driver_id" class="form-label"&gt;Select Driver&lt;/label&gt;
+    &lt;select class="form-select" name="driver_id" required&gt;
+        @foreach ($drivers as $driver)
+            &lt;option value="{{ $driver->id }}"&gt;{{ $driver->name }} - {{ $driver->vehicle_type }}&lt;/option&gt;
+        @endforeach
+    &lt;/select&gt;
+&lt;/div&gt;
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 6.4: Booking දත්ත Save කර පෙන්වීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module6Accordion">
+                        <div class="accordion-body">
+                            <p>අවසාන වශයෙන්, booking form එක submit කළ විට, දත්ත validate කර, `bookings` table එකට save කර, සියලුම bookings ලැයිස්තුවක් ලෙස පෙන්වමු.</p>
+                            
+                            <h5 class="mt-4">1. Booking දත්ත Save කිරීම (`store` function)</h5>
+                            <p>`BookingController` එකේ `store` function එක සාදන්න. මෙහිදී `customer_id` සහ `driver_id` වලංගු දැයි (`exists` rule) පරීක්ෂා කිරීම වැදගත් වේ.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// app/Http/Controllers/BookingController.php
+use App\Models\Booking;
+use Illuminate\Http\Request;
+
+public function store(Request $request)
+{
+    $validatedData = $request->validate([
+        'customer_id' => 'required|exists:customers,id',
+        'driver_id' => 'required|exists:drivers,id',
+        'booking_date' => 'required|date',
+    ]);
+
+    Booking::create($validatedData);
+
+    return redirect('/bookings')->with('success', 'Booking created successfully!');
+}</code></pre>
+                            
+                            <h5 class="mt-4">2. Bookings ලැයිස්තුව පෙන්වීම</h5>
+                            <p>සියලුම bookings, ඒවාට අදාළ customer සහ driver ගේ නම් සමඟින් පෙන්වීමට, අප Module 3 හිදී සෑදූ <strong>Eloquent Relationships</strong> භාවිතා කරමු. `BookingController` එකේ `index` function එක සාදන්න.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>// In BookingController
+public function index()
+{
+    $bookings = Booking::with(['customer', 'driver'])->get();
+    return view('bookings.index', ['bookings' => $bookings]);
+}
+
+// In bookings/index.blade.php
+@foreach ($bookings as $booking)
+    &lt;tr&gt;
+        &lt;td&gt;{{ $booking->id }}&lt;/td&gt;
+        &lt;td&gt;{{ $booking->customer->name }}&lt;/td&gt; &lt;!-- Relationship Magic! --&gt;
+        &lt;td&gt;{{ $booking->driver->name }}&lt;/td&gt;   &lt;!-- Relationship Magic! --&gt;
+        &lt;td&gt;{{ $booking->booking_date }}&lt;/td&gt;
+        &lt;td&gt;{{ $booking->status }}&lt;/td&gt;
+    &lt;/tr&gt;
+@endforeach
+</code></pre>
+                             <div class="alert alert-success mt-3"><code>$booking->customer->name</code> ලෙස ඉතා පහසුවෙන් සම්බන්ධිත දත්ත ලබා ගැනීමට Eloquent Relationships අපට උදව් වේ. දැන් අපගේ පද්ධතියේ මූලික ක්‍රියාකාරීත්වය සම්පූර්ණයි!</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="module5.html" class="btn btn-secondary">← Previous Module: Driver Registration</a>
+                <a href="module7.html" class="btn btn-primary">Next Module: Admin Panel →</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

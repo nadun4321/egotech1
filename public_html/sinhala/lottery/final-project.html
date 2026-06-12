@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 අවසන් ව්‍යාපෘතිය: ඔබේම AI Web App එකක් තනමු</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #198754; /* Green */
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #198754;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+        .step-heading {
+            font-weight: bold;
+            color: #198754;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">පාඨමාලා ඒකක</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">🎓 අවසන් ව්‍යාපෘතිය: ඔබේම AI Web App එකක් තනමු</h1>
+            <p class="lead">ඔබ ඉගෙනගත් සියල්ල භාවිතා කර, ඔබගේ AI ආකෘතිය අන්තර්ජාලය හරහා ක්‍රියාත්මක වන වෙබ් යෙදුමක් බවට පත් කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current="page">අවසන් ව්‍යාපෘතිය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">ඔබේ නිර්මාණය ලෝකයට ගෙන යමු 🌐</h2>
+                <p class="text-justify">
+                    සුභ පැතුම්! ඔබ පාඨමාලාවේ අවසාන අදියරට පැමිණ ඇත. 10 වන ඒකකයේදී අපි command-line වැඩසටහනක් සෑදුවා. දැන්, අපි එය තවත් පියවරක් ඉදිරියට ගෙන ගොස්, ඕනෑම කෙනෙකුට වෙබ් බ්‍රව්සරයක් හරහා භාවිතා කළ හැකි සරල වෙබ් යෙදුමක් (Web Application) බවට පත් කරමු.
+                </p>
+                <p class="text-justify">
+                    මේ සඳහා අපි **Django** නම් ඉතා ජනප්‍රිය සහ බලවත් Python web framework එක භාවිතා කරමු. Django මගින් සංකීර්ණ වෙබ් යෙදුම් නිර්මාණය ඉතා පහසු කරයි. මෙම ව්‍යාපෘතියේදී, අපි Django හි මූලිකම කරුණු පමණක් භාවිතා කර, අපේ AI ආකෘතිය ක්‍රියාත්මක වන එක පිටුවක වෙබ් අඩවියක් නිර්මාණය කරමු.
+                </p>
+
+                <h3 class="mt-5 step-heading">ව්‍යාපෘති අවශ්‍යතා:</h3>
+                <ul>
+                    <li>පරිශීලකයාට වෙබ් පිටුවක් පෙන්විය යුතුය.</li>
+                    <li>එම පිටුවේ "අනාවැකිය ලබා ගන්න" ලෙස බොත්තමක් තිබිය යුතුය.</li>
+                    <li>බොත්තම click කළ විට, අපේ AI ආකෘතිය ක්‍රියාත්මක වී, අනාවැකි පළ කළ අංක ටික එම පිටුවේම පෙන්විය යුතුය.</li>
+                </ul>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවරෙන් පියවර Django வழிகாட்டி</h2>
+                
+                <p class="step-heading">පියවර 1: Django ස්ථාපනය කිරීම</p>
+                <p>ඔබේ Terminal (or Command Prompt) එකේ පහත විධානය ක්‍රියාත්මක කරන්න.</p>
+                <div class="code-block"><code>pip install django</code></div>
+
+                <p class="mt-4 step-heading">පියවර 2: Django ව්‍යාපෘතිය ආරම්භ කිරීම</p>
+                <p>ඔබේ ව්‍යාපෘතිය තැනීමට අවශ්‍ය folder එකට ගොස්, පහත විධාන එකින් එක ක්‍රියාත්මක කරන්න.</p>
+                <div class="code-block">
+                    <code>
+# 'lottery_project' නමින් Django project එකක් සාදයි
+django-admin startproject lottery_project
+
+# එම project folder එකට යයි
+cd lottery_project
+
+# 'predictor' නමින් අපේ අනාවැකි app එක සාදයි
+python manage.py startapp predictor
+                    </code>
+                </div>
+
+                <p class="mt-4 step-heading">පියවර 3: අපේ App එක Django වලට හඳුන්වා දීම</p>
+                <p>`lottery_project/settings.py` ගොනුව විවෘත කර, `INSTALLED_APPS` ලැයිස්තුවට `'predictor'` යන්න ඇතුළත් කරන්න.</p>
+                <div class="code-block"><code>INSTALLED_APPS = [<br>    ...,<br>    'django.contrib.staticfiles',<br>    'predictor', # <--- මේ පේළිය එකතු කරන්න<br>]</code></div>
+
+                <p class="mt-4 step-heading">පියවර 4: AI Logic එක ලිවීම (`views.py`)</p>
+                <p>
+                    පරිශීලකයෙක් වෙබ් පිටුවට එන විට හෝ බොත්තමක් click කරන විට ක්‍රියාත්මක විය යුතු Python කේතය අපි ලියන්නේ `predictor/views.py` ගොනුවේය. ඔබගේ `lottery_predictor_model.keras`, `scaler.gz`, සහ `lottery_data.csv` යන ගොනු තුන `predictor` folder එකට copy කරන්න. ඉන්පසු `predictor/views.py` ගොනුව විවෘත කර පහත කේතය ඇතුළත් කරන්න.
+                </p>
+                <div class="code-block">
+                    <code>
+# predictor/views.py
+
+from django.shortcuts import render
+import pandas as pd
+import numpy as np
+import tensorflow as tf
+import joblib
+import os
+
+# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def predict_view(request):
+    prediction = None
+    if request.method == 'POST':
+        try:
+            model_path = os.path.join(BASE_DIR, 'lottery_predictor_model.keras')
+            scaler_path = os.path.join(BASE_DIR, 'scaler.gz')
+            data_path = os.path.join(BASE_DIR, 'lottery_data.csv')
+            
+            model = tf.keras.models.load_model(model_path)
+            scaler = joblib.load(scaler_path)
+            df = pd.read_csv(data_path)
+            
+            SEQUENCE_LENGTH = 10
+            number_cols = ['number_1', 'number_2', 'number_3', 'number_4', 'bonus']
+            NUM_FEATURES = len(number_cols)
+
+            last_sequence_df = df.tail(SEQUENCE_LENGTH)
+            scaled_input = scaler.transform(last_sequence_df[number_cols])
+            input_for_prediction = np.reshape(scaled_input, (1, SEQUENCE_LENGTH, NUM_FEATURES))
+            
+            predicted_scaled = model.predict(input_for_prediction)
+            predicted_numbers = scaler.inverse_transform(predicted_scaled)
+            final_prediction = np.round(predicted_numbers).astype(int)
+            prediction = sorted(final_prediction[0])
+            
+        except Exception as e:
+            prediction = [f"Error: {e}"]
+
+    return render(request, 'predictor/index.html', {'prediction': prediction})
+                    </code>
+                </div>
+
+                <p class="mt-4 step-heading">පියවර 5: වෙබ් පිටුව නිර්මාණය (`template`)</p>
+                <p>`predictor` folder එක තුළ `templates` නමින් අලුත් folder එකක්ද, ඒ තුළ `predictor` නමින් තවත් folder එකක්ද සාදන්න. අවසාන වශයෙන්, එම folder එක තුළ `index.html` නමින් ගොනුවක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+                <div class="code-block">
+                    <code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;si&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;AI ලොතරැයි අනාවැකි&lt;/title&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container text-center mt-5&quot;&gt;
+        &lt;h1&gt;🧠 AI ලොතරැයි අනාවැකිය&lt;/h1&gt;
+        &lt;p class=&quot;lead&quot;&gt;ඊළඟ දිනුම් ඇදීම සඳහා අනාවැකියක් ලබා ගැනීමට පහත බොත්තම ඔබන්න.&lt;/p&gt;
+        
+        &lt;form method=&quot;post&quot;&gt;
+            {% csrf_token %}
+            &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary btn-lg&quot;&gt;අනාවැකිය ලබා ගන්න&lt;/button&gt;
+        &lt;/form&gt;
+        
+        {% if prediction %}
+        &lt;div class=&quot;card mt-4&quot;&gt;
+            &lt;div class=&quot;card-body&quot;&gt;
+                &lt;h3 class=&quot;card-title&quot;&gt;🔮 ඔබගේ අනාවැකිය:&lt;/h3&gt;
+                &lt;h2 class=&quot;display-4&quot;&gt;{{ prediction|join:', ' }}&lt;/h2&gt;
+                &lt;p class=&quot;text-muted&quot;&gt;මෙය අධ්‍යාපනික අරමුණු සඳහා පමණි. ජයග්‍රහණය සහතික නොවේ.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        {% endif %}
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                    </code>
+                </div>
+
+                <p class="mt-4 step-heading">පියවර 6: URL එක සකස් කිරීම</p>
+                <p>මුලින්ම, `predictor` folder එක තුළ `urls.py` නමින් අලුත් ගොනුවක් සාදා පහත කේතය යොදන්න.</p>
+                <div class="code-block"><code># predictor/urls.py<br>from django.urls import path<br>from . import views<br><br>urlpatterns = [<br>    path('', views.predict_view, name='predict'),<br>]</code></div>
+                <p class="mt-2">දැන්, ප්‍රධාන project එකේ `lottery_project/urls.py` ගොනුව විවෘත කර, අපේ app එකේ URL ටික එයට සම්බන්ධ කරන්න.</p>
+                <div class="code-block"><code># lottery_project/urls.py<br>from django.contrib import admin<br>from django.urls import path, include # <--- include එකතු කරන්න<br><br>urlpatterns = [<br>    path('admin/', admin.site.urls),<br>    path('', include('predictor.urls')), # <--- මේ පේළිය එකතු කරන්න<br>]</code></div>
+
+                <p class="mt-4 step-heading">පියවර 7: Web Server එක ක්‍රියාත්මක කිරීම!</p>
+                <p>සියල්ල සූදානම්! දැන් ඔබේ Terminal එකේ, `manage.py` ගොනුව ඇති තැන සිට, පහත විධානය ක්‍රියාත්මක කරන්න.</p>
+                <div class="code-block"><code>python manage.py runserver</code></div>
+                <p class="mt-2">ඉන්පසු, ඔබේ වෙබ් බ්‍රව්සරය විවෘත කර, <a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a> යන ලිපිනයට යන්න. ඔබේ AI Web App එක ක්‍රියාත්මක වන ආකාරය ඔබට දැකගත හැකි වනු ඇත!</p>
+                
+
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center mt-5">
+            <a href="index.html" class="btn btn-success btn-lg">&laquo; නැවත මුල් පිටුවට</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel 11 CRUD Tutorial: Simple Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,.03);
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .shell-code {
+            background-color: #333;
+            color: #fff;
+        }
+        code {
+            color: #e6db74;
+        }
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .function {
+            color: #61afef;
+        }
+        .string {
+            color: #98c379;
+        }
+        .variable {
+            color: #e06c75;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">Build a CRUD App with Laravel 11 🚀</h1>
+            <p class="lead">A Beginner's Guide to Creating a Simple Task Manager from Start to Finish.</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">Welcome to the World of Laravel! ✨</h4>
+            <p>Laravel is an elegant and powerful PHP framework designed to make web development enjoyable. It provides a rich set of tools and conventions that streamline common web development tasks.</p>
+            <hr>
+            <p class="mb-0">In this tutorial, we will build a complete **Task Manager** application that demonstrates the four fundamental **CRUD** operations: **C**reate, **R**ead, **U**pdate, and **D**elete tasks.</p>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 0: Prerequisites & Goal 🎯
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Project Goal</h5>
+                <p>To create a web application where a user can view a list of tasks, add new tasks, edit existing ones, and delete them.</p>
+                <h5 class="card-title mt-4">What You'll Need</h5>
+                <ul>
+                    <li><strong>PHP</strong> (version 8.2 or newer).</li>
+                    <li><strong>Composer</strong> for managing PHP dependencies.</li>
+                    <li>A local development environment (e.g., Laragon, Laravel Herd, XAMPP).</li>
+                </ul>
+                <div class="alert alert-light mt-3">
+                    <strong>Good News!</strong> Laravel 11 is configured to use an SQLite database by default. This means you don't need to install a separate database server like MySQL or PostgreSQL. Laravel will handle creating the database file for you!
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 1: Setting Up Your Laravel 11 Project 🏗️
+            </div>
+            <div class="card-body">
+                <p>First, we'll use Composer to create a brand new Laravel project.</p>
+                <h6 class="mt-4">1. Create the Project</h6>
+                <p>Open your terminal and run the following command:</p>
+                <pre class="shell-code"><code>composer create-project laravel/laravel task-manager</code></pre>
+                <p>This will download Laravel and all its dependencies into a new folder called `task-manager`.</p>
+                <h6 class="mt-4">2. Set up the Database</h6>
+                <p>Navigate into your new project's directory:</p>
+                <pre class="shell-code"><code>cd task-manager</code></pre>
+                <p>Now, run the initial migration command. This will automatically create the `database/database.sqlite` file and set up the default tables (like for users).</p>
+                <pre class="shell-code"><code>php artisan migrate</code></pre>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 2: The Model and Migration (The Data Structure) 🏛️
+            </div>
+            <div class="card-body">
+                <p>We need a `Task` model to represent a task in our application and a migration to create the `tasks` table in our database.</p>
+                <p>Laravel's command-line tool, **Artisan**, can create both for us with a single command:</p>
+                <pre class="shell-code"><code>php artisan make:model Task -m</code></pre>
+                <p>The `-m` flag tells Artisan to also create a database migration file for the `Task` model.</p>
+                
+                <h6 class="mt-4">1. Define the Table Structure (Migration)</h6>
+                <p>Open the new migration file located at `database/migrations/...._create_tasks_table.php`. Let's add columns for a `title` and a `completed` status.</p>
+                <pre><code><span class="comment">// ... inside the up() method</span>
+Schema::<span class="function">create</span>(<span class="string">'tasks'</span>, <span class="keyword">function</span> (Blueprint <span class="variable">$table</span>) {
+    <span class="variable">$table</span>-><span class="function">id</span>();
+    <span class="variable">$table</span>-><span class="function">string</span>(<span class="string">'title'</span>);
+    <span class="variable">$table</span>-><span class="function">boolean</span>(<span class="string">'completed'</span>)-><span class="function">default</span>(<span class="keyword">false</span>);
+    <span class="variable">$table</span>-><span class="function">timestamps</span>();
+});
+</code></pre>
+                
+                <h6 class="mt-4">2. Run the Migration</h6>
+                <p>Now, apply this new migration to create the `tasks` table in your database:</p>
+                <pre class="shell-code"><code>php artisan migrate</code></pre>
+
+                <h6 class="mt-4">3. Configure the Model</h6>
+                <p>Open the model file at `app/Models/Task.php`. We need to specify which fields are "fillable" to prevent mass-assignment vulnerabilities.</p>
+                <pre><code><span class="keyword">namespace</span> App\Models;
+
+<span class="keyword">use</span> Illuminate\Database\Eloquent\Factories\HasFactory;
+<span class="keyword">use</span> Illuminate\Database\Eloquent\Model;
+
+<span class="keyword">class</span> Task <span class="keyword">extends</span> Model
+{
+    <span class="keyword">use</span> HasFactory;
+
+    <span class="comment">/**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */</span>
+    <span class="keyword">protected</span> <span class="variable">$fillable</span> = [<span class="string">'title'</span>, <span class="string">'completed'</span>];
+}
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 3: The Controller (The Business Logic) ⚙️
+            </div>
+            <div class="card-body">
+                <p>A **Controller** handles the application logic. We'll create one to manage our tasks. Using the `--resource` flag will pre-fill the controller with methods for each CRUD action.</p>
+                <pre class="shell-code"><code>php artisan make:controller TaskController --resource</code></pre>
+                <p>Now, open `app/Http/Controllers/TaskController.php` and fill in the logic.</p>
+                <pre><code><span class="keyword">namespace</span> App\Http\Controllers;
+
+<span class="keyword">use</span> App\Models\Task;
+<span class="keyword">use</span> Illuminate\Http\Request;
+
+<span class="keyword">class</span> TaskController <span class="keyword">extends</span> Controller
+{
+    <span class="comment">// Display a listing of the tasks.</span>
+    <span class="keyword">public function</span> <span class="function">index</span>()
+    {
+        <span class="variable">$tasks</span> = Task::<span class="function">latest</span>()-><span class="function">get</span>();
+        <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'tasks.index'</span>, compact(<span class="string">'tasks'</span>));
+    }
+
+    <span class="comment">// Show the form for creating a new task.</span>
+    <span class="keyword">public function</span> <span class="function">create</span>()
+    {
+        <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'tasks.create'</span>);
+    }
+
+    <span class="comment">// Store a newly created task in storage.</span>
+    <span class="keyword">public function</span> <span class="function">store</span>(Request <span class="variable">$request</span>)
+    {
+        <span class="variable">$request</span>-><span class="function">validate</span>([<span class="string">'title'</span> => <span class="string">'required|max:255'</span>]);
+        Task::<span class="function">create</span>(<span class="variable">$request</span>-><span class="function">all</span>());
+        <span class="keyword">return</span> redirect()-><span class="function">route</span>(<span class="string">'tasks.index'</span>)-><span class="function">with</span>(<span class="string">'success'</span>, <span class="string">'Task created successfully.'</span>);
+    }
+
+    <span class="comment">// Show the form for editing the specified task.</span>
+    <span class="keyword">public function</span> <span class="function">edit</span>(Task <span class="variable">$task</span>)
+    {
+        <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'tasks.edit'</span>, compact(<span class="string">'task'</span>));
+    }
+
+    <span class="comment">// Update the specified task in storage.</span>
+    <span class="keyword">public function</span> <span class="function">update</span>(Request <span class="variable">$request</span>, Task <span class="variable">$task</span>)
+    {
+        <span class="variable">$request</span>-><span class="function">validate</span>([<span class="string">'title'</span> => <span class="string">'required|max:255'</span>]);
+        <span class="variable">$task</span>-><span class="function">update</span>(<span class="variable">$request</span>-><span class="function">all</span>());
+        <span class="keyword">return</span> redirect()-><span class="function">route</span>(<span class="string">'tasks.index'</span>)-><span class="function">with</span>(<span class="string">'success'</span>, <span class="string">'Task updated successfully.'</span>);
+    }
+
+    <span class="comment">// Remove the specified task from storage.</span>
+    <span class="keyword">public function</span> <span class="function">destroy</span>(Task <span class="variable">$task</span>)
+    {
+        <span class="variable">$task</span>-><span class="function">delete</span>();
+        <span class="keyword">return</span> redirect()-><span class="function">route</span>(<span class="string">'tasks.index'</span>)-><span class="function">with</span>(<span class="string">'success'</span>, <span class="string">'Task deleted successfully.'</span>);
+    }
+}
+</code></pre>
+                <div class="alert alert-light mt-3">
+                    <strong>Key Concept: Route-Model Binding.</strong> Notice how in `edit(Task $task)`, Laravel automatically finds the Task from the database with the ID from the URL. This is a powerful feature called Route-Model Binding that makes your code cleaner.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 4: The Routes (The URL Endpoints) 🔌
+            </div>
+            <div class="card-body">
+                <p>A **Route** connects a URL to a controller action. Instead of defining each CRUD route manually, Laravel provides a convenient "resource" route that does it all in one line.</p>
+                <p>Open `routes/web.php` and add the following code:</p>
+                <pre><code><span class="keyword">use</span> App\Http\Controllers\TaskController;
+<span class="keyword">use</span> Illuminate\Support\Facades\Route;
+
+Route::<span class="function">get</span>(<span class="string">'/'</span>, <span class="keyword">function</span> () {
+    <span class="keyword">return</span> redirect()-><span class="function">route</span>(<span class="string">'tasks.index'</span>);
+});
+
+Route::<span class="function">resource</span>(<span class="string">'tasks'</span>, TaskController::<span class="keyword">class</span>);
+</code></pre>
+                <p>This single `Route::resource` line creates all the necessary routes for viewing, creating, editing, and deleting tasks. It's incredibly efficient!</p>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 5: The Blade Views (The User Interface) 🖥️
+            </div>
+            <div class="card-body">
+                <p>**Blade** is Laravel's powerful templating engine. We'll create a few files in the `resources/views/tasks` directory (you'll need to create the `tasks` folder).</p>
+                
+                <h6 class="mt-4">1. `layout.blade.php` (The Main Template)</h6>
+                <p>Create a `layout.blade.php` file in `resources/views`. This will be our main site template.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Task Manager&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        @yield('content')
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+                <h6 class="mt-4">2. `tasks/index.blade.php` (The Task List)</h6>
+                <p>This view will display all the tasks.</p>
+                <pre><code>@extends('layout')
+
+@section('content')
+    &lt;h1&gt;Task List&lt;/h1&gt;
+    &lt;a href="{{ route('tasks.create') }}" class="btn btn-primary mb-3"&gt;Add New Task&lt;/a&gt;
+
+    @if ($message = Session::get('success'))
+        &lt;div class="alert alert-success"&gt;{{ $message }}&lt;/div&gt;
+    @endif
+
+    &lt;table class="table table-bordered"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;ID&lt;/th&gt;
+            &lt;th&gt;Title&lt;/th&gt;
+            &lt;th width="280px"&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+        @foreach ($tasks as $task)
+        &lt;tr&gt;
+            &lt;td&gt;{{ $task-&gt;id }}&lt;/td&gt;
+            &lt;td&gt;{{ $task-&gt;title }}&lt;/td&gt;
+            &lt;td&gt;
+                &lt;form action="{{ route('tasks.destroy',$task-&gt;id) }}" method="POST"&gt;
+                    &lt;a class="btn btn-info" href="{{ route('tasks.edit',$task-&gt;id) }}"&gt;Edit&lt;/a&gt;
+                    @csrf
+                    @method('DELETE')
+                    &lt;button type="submit" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        @endforeach
+    &lt;/table&gt;
+@endsection
+</code></pre>
+
+                <h6 class="mt-4">3. `tasks/create.blade.php` (Create Task Form)</h6>
+                <pre><code>@extends('layout')
+
+@section('content')
+    &lt;h1&gt;Add New Task&lt;/h1&gt;
+
+    @if ($errors-&gt;any())
+        &lt;div class="alert alert-danger"&gt;
+            &lt;strong&gt;Whoops!&lt;/strong&gt; There were some problems with your input.&lt;br&gt;&lt;br&gt;
+            &lt;ul&gt;
+                @foreach ($errors-&gt;all() as $error)
+                    &lt;li&gt;{{ $error }}&lt;/li&gt;
+                @endforeach
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    @endif
+
+    &lt;form action="{{ route('tasks.store') }}" method="POST"&gt;
+        @csrf
+        &lt;div class="mb-3"&gt;
+            &lt;label for="title" class="form-label"&gt;Title:&lt;/label&gt;
+            &lt;input type="text" name="title" class="form-control" placeholder="Title"&gt;
+        &lt;/div&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+        &lt;a class="btn btn-secondary" href="{{ route('tasks.index') }}"&gt; Back&lt;/a&gt;
+    &lt;/form&gt;
+@endsection
+</code></pre>
+
+                <h6 class="mt-4">4. `tasks/edit.blade.php` (Edit Task Form)</h6>
+                <pre><code>@extends('layout')
+
+@section('content')
+    &lt;h1&gt;Edit Task&lt;/h1&gt;
+
+    @if ($errors-&gt;any())
+        &lt;div class="alert alert-danger"&gt;
+            &lt;strong&gt;Whoops!&lt;/strong&gt; There were some problems with your input.&lt;br&gt;&lt;br&gt;
+            &lt;ul&gt;
+                @foreach ($errors-&gt;all() as $error)
+                    &lt;li&gt;{{ $error }}&lt;/li&gt;
+                @endforeach
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    @endif
+
+    &lt;form action="{{ route('tasks.update',$task-&gt;id) }}" method="POST"&gt;
+        @csrf
+        @method('PUT')
+        &lt;div class="mb-3"&gt;
+            &lt;label for="title" class="form-label"&gt;Title:&lt;/label&gt;
+            &lt;input type="text" name="title" value="{{ $task-&gt;title }}" class="form-control" placeholder="Title"&gt;
+        &lt;/div&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+        &lt;a class="btn btn-secondary" href="{{ route('tasks.index') }}"&gt; Back&lt;/a&gt;
+    &lt;/form&gt;
+@endsection
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 6: Run The Application! 🏁
+            </div>
+            <div class="card-body">
+                <p>Everything is now ready! Go to your terminal (in the `task-manager` directory) and start the Laravel development server:</p>
+                <pre class="shell-code"><code>php artisan serve</code></pre>
+                <p>Now, open your web browser and navigate to the address provided (usually http://127.0.0.1:8000).</p>
+                <h4 class="text-center"><a href="http://127.0.0.1:8000/tasks" target="_blank">http://127.0.0.1:8000/tasks</a></h4>
+                <p>You should see your task list application. You can now add, edit, and delete tasks!</p>
+                
+            </div>
+        </div>
+        
+        <div class="alert alert-success my-5">
+            <h4 class="alert-heading">Congratulations! You've Built a Laravel 11 CRUD Application! 🎉</h4>
+            <p>You have successfully created a complete web application from scratch using Laravel. This project covers the essential workflow of modern web development.</p>
+            <p>You learned how to:</p>
+            <ul>
+                <li>Set up a new Laravel 11 project with an SQLite database.</li>
+                <li>Use **Artisan** to generate models, migrations, and controllers.</li>
+                <li>Define database structure with **Migrations**.</li>
+                <li>Interact with the database using the **Eloquent ORM**.</li>
+                <li>Handle application logic in a **Controller**.</li>
+                <li>Define URL endpoints with **Resource Routing**.</li>
+                <li>Build a user interface with **Blade Templates**.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">This is a solid foundation for building more complex and feature-rich a

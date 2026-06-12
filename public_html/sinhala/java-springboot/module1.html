@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Java Spring Boot පාඨමාලාවේ 1 වන මාතෘකාව. Java සහ Spring Boot යනු කුමක්දැයි ඉගෙන ගෙන, ඔබගේ සංවර්ධන පරිසරය (JDK, Maven, IDE) සකසා ගන්න.">
+    <meta name="keywords" content="java හැඳින්වීම, spring boot යනු කුමක්ද, java environment setup sinhala, install jdk sinhala, spring initializr, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/courses/java-springboot-sinhala/module1.html">
+    
+    <title>මාතෘකාව 1: Java සහ Spring Boot හැඳින්වීම | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .module-header {
+            background-color: #122b40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #122b40;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: left;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-color: #b6e0ff;
+            color: #004085;
+        }
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">පාඨමාලා මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">මාතෘකාව 1</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">මාතෘකාව 1: හැඳින්වීම - වේදිකාව සැකසීම</h1>
+            <p class="lead">ආයුබෝවන්! මෙම පළමු මාතෘකාව තුළ, අපි වෘත්තීය Java සංවර්ධනයට පිවිසීම සඳහා අත්‍යවශ්‍ය අඩිතාලම ගොඩනගමු.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <section class="content-section">
+                    <h2>1.1 Java යනු කුමක්ද? එය ව්‍යාපාරික මෘදුකාංග සඳහා භාවිතා කරන්නේ ඇයි?</h2>
+                    <p>
+                        Java යනු 1995 දී Sun Microsystems විසින් නිර්මාණය කරන ලද ඉහළ-පෙළේ, 객체-지향 (object-oriented), සහ ආරක්ෂිත ක්‍රමලේඛන භාෂාවකි. එතැන් සිට එය ලෝකයේ, විශේෂයෙන්ම මහා පරිමාණ හෙවත් "ව්‍යාපාරික" (enterprise) මෘදුකාංග ක්ෂේත්‍රයේ වඩාත්ම ජනප්‍රිය ක්‍රමලේඛන භාෂාවක් බවට පත්ව ඇත.
+                    </p>
+                    <p>
+                        Java, <strong>අහස උසට නැඟෙන ගොඩනැගිල්ලක වාස්තු විද්‍යාත්මක සැලැස්ම සහ වානේ රාමුව</strong> ලෙස සිතන්න. නිම කිරීමේ කටයුතු සඳහා වෙනත් ද්‍රව්‍ය භාවිතා කළ හැකි වුවද, මූලික ශක්තිය, විශ්වසනීයත්වය සහ ප්‍රමිතිගත ව්‍යුහය ලැබෙන්නේ වානේ රාමුවෙනි. ඒ හා සමානව, මිලියන ගණනක් පරිශීලකයින්ට සේවය කරන සංකීර්ණ යෙදුම් සඳහා ශක්තිමත්, පරිමාණය කළ හැකි සහ ආරක්ෂිත කොඳු නාරටිය සපයන්නේ Java මගිනි.
+                    </p>
+                    <h4 class="mt-4">Java හි ප්‍රධාන මූලධර්ම:</h4>
+                    <ul>
+                        <li><strong>Platform Independent (WORA):</strong> මෙය Java හි වඩාත්ම ප්‍රසිද්ධ පොරොන්දුවයි: "එක් වරක් ලියන්න, ඕනෑම තැනක ධාවනය කරන්න" (Write Once, Run Anywhere). Java කේතය bytecode නම් අතරමැදි ආකෘතියකට සම්පාදනය (compile) කෙරේ. මෙම bytecode, යටින් පවතින දෘඩාංග හෝ මෙහෙයුම් පද්ධතිය (Windows, macOS, Linux) කුමක් වුවත්, Java Virtual Machine (JVM) එකක් ඇති ඕනෑම යන්ත්‍රයක ධාවනය කළ හැකිය. මෙම අතේ ගෙන යා හැකි බව, විවිධ පද්ධති මත ක්‍රියාත්මක වන ව්‍යාපාරික සමාගම් සඳහා විශාල වාසියකි.</li>
+                        <li><strong>Object-Oriented Programming (OOP):</strong> Java ගොඩනඟා ඇත්තේ "වස්තු" (objects) සංකල්පය වටා වන අතර, එමඟින් දත්ත සහ එම දත්ත මත ක්‍රියාත්මක වන ක්‍රම (methods) එකට එකතු කරයි. මෙම ප්‍රවේශය, මහා පරිමාණ යෙදුම්වල සංකීර්ණත්වය කළමනාකරණය කිරීම සඳහා අත්‍යවශ්‍ය වන modular, නැවත භාවිතා කළ හැකි සහ නඩත්තු කළ හැකි කේත නිර්මාණය කිරීමට සංවර්ධකයින්ට උපකාරී වේ.</li>
+                        <li><strong>ශක්තිමත් සහ ආරක්ෂිත (Robust and Secure):</strong> Java නිර්මාණය කර ඇත්තේ විශ්වසනීයත්වය මනසේ තබාගෙනය. ස්වයංක්‍රීය මතක කළමනාකරණය (garbage collection) වැනි විශේෂාංග එහි ඇති අතර, එය පොදු ක්‍රමලේඛන දෝෂ වළක්වයි. JVM විසින් බලාත්මක කරන ලද එහි ආරක්ෂක ආකෘතිය, සත්කාරක පද්ධතිය අනිෂ්ට කේත වලින් ආරක්ෂා කරන sandbox පරිසරයක් සපයයි.</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h2>1.2 Spring Boot යනු කුමක්ද? එය Java සංවර්ධනය සරල කරන්නේ කෙසේද?</h2>
+                    <p>
+                        Java යනු ශක්තිමත් සහ විශ්වාසදායක එන්ජිම නම්, <strong>Spring Framework</strong> යනු ඔබට ඉමහත් බලයක් සහ පාලනයක් ලබා දෙන ඉහළ-කාර්යසාධන සම්ප්‍රේෂණ සහ චැසි පද්ධතියකි. කෙසේ වෙතත්, මෙම පද්ධතිය එකලස් කිරීමට සාම්ප්‍රදායිකව විශාල අතින් සිදුකරන වින්‍යාස කිරීම් (manual configuration) අවශ්‍ය විය.
+                    </p>
+                    <p>
+                        <strong>Spring Boot</strong> යනු Spring හි විප්ලවීය පරිණාමයයි. එය අලුත් framework එකක් නොව, අවම වෙහෙසකින් Spring-පාදක යෙදුම් නිර්මාණය කිරීමේ ක්‍රමයකි.
+                    </p>
+                    <p>
+                        උපමාවක් භාවිතා කරමු: ඔබට ඉහළ-කාර්යසාධන මෝටර් රථයක් තැනීමට අවශ්‍ය යැයි සිතන්න.
+                        <ul>
+                            <li><strong>Spring Framework</strong> යනු හැකි සෑම එන්ජින් කොටසක්, ඉස්කුරුප්පුවක් සහ වයරයක් සහිත සම්පූර්ණ කට්ටලයක් (kit) වැනිය. ඔබට ඕනෑම දෙයක් ගොඩනගා ගත හැකි නමුත්, ඒ සියල්ල නිවැරදිව එකලස් කිරීමට ඔබ ප්‍රවීණ කාර්මිකයෙකු විය යුතුය.</li>
+                            <li><strong>Spring Boot</strong> යනු කර්මාන්තශාලාවෙන් නිමවූ අලුත්ම ක්‍රීඩා මෝටර් රථයක් වැනිය. එය kit එකේ ඇති සියලුම හොඳම කොටස් වලින්, එකට පරිපූර්ණව ක්‍රියා කිරීමට විශේෂඥ ලෙස වින්‍යාස කර ඇත. ඔබට ඇතුල් වී ධාවනය කළ හැකිය. ඔබට අවශ්‍ය නම්, ඔබට තවමත් bonnet එක විවෘත කර ඕනෑම කොටසක් රිසිකරණය කළ හැකි නමුත්, එය අනිවාර්ය නොවේ.</li>
+                        </ul>
+                    </p>
+                    <h4 class="mt-4">Spring Boot මෙම සරල බව ලබා ගන්නේ කෙසේද:</h4>
+                    <ul>
+                        <li><strong>Autoconfiguration:</strong> ඔබගේ ව්‍යාපෘතියට ඔබ එකතු කළ libraries (dependencies) දෙස බලා Spring Boot ස්වයංක්‍රීයව ඒවා ඔබ වෙනුවෙන් වින්‍යාස කරයි. උදාහරණයක් ලෙස, එය web library එකක් දුටුවහොත්, එය ස්වයංක්‍රීයව web server එකක් සකසයි.</li>
+                        <li><strong>Standalone Applications:</strong> Spring Boot යෙදුම්, ගොඩනඟන ලද web server (Tomcat වැනි) එකක් සමඟ පැමිණේ. මෙයින් අදහස් කරන්නේ ඔබට බාහිර server එකකට deploy නොකර, තනි විධානයකින් (single command) ඔබගේ සම්පූර්ණ web යෙදුම ධාවනය කළ හැකි බවයි.</li>
+                        <li><strong>Opinionated Defaults:</strong> ව්‍යාපෘතියක් වින්‍යාස කිරීමට හොඳම ක්‍රමය පිළිබඳව Spring Boot "මත" සමඟ පැමිණේ. එය කොටුවෙන් පිටත (out of the box) සංවේදී පෙරනිමි වින්‍යාසයන් සමූහයක් සපයන අතර, boilerplate කේත ටොන් ගණනක් ඉවත් කරයි.</li>
+                    </ul>
+                </section>
+                
+                <section class="content-section">
+                    <h2>1.4 ඔබගේ වෘත්තීය සංවර්ධන පරිසරය සකසා ගැනීම</h2>
+                    <p>මෙය මෙම මාතෘකාවේ ඇති වඩාත්ම තීරණාත්මක ප්‍රායෝගික කොටසයි. වෘත්තීය Java සහ Spring Boot සංවර්ධනය සඳහා ඔබගේ පරිගණකය සැකසීමට මෙම පියවර ප්‍රවේශමෙන් අනුගමනය කරන්න. අප භාවිතා කරන සියලුම මෙවලම් නොමිලේ වේ.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> <strong>සැලකිය යුතුයි:</strong> අපි පොදු පියවර සපයන්නෙමු. ඔබගේ මෙහෙයුම් පද්ධතිය (Windows, macOS, හෝ Linux) මත පදනම්ව නිශ්චිත විධාන සුළු වශයෙන් වෙනස් විය හැකිය.
+                    </div>
+
+                    <h4 class="mt-4">පියවර 1: Java Development Kit (JDK) ස්ථාපනය කිරීම</h4>
+                    <p>JDK යනු Java යෙදුම් සංවර්ධනය සඳහා වන මූලික මෙවලම් කට්ටලයයි. එයට Java Compiler සහ Java Virtual Machine (JVM) ඇතුළත් වේ.</p>
+                    <ol>
+                        <li>අපි OpenJDK distribution එකක් භාවිතා කිරීමට නිර්දේශ කරමු. <strong>Eclipse Adoptium (Temurin)</strong> යනු ඉතා හොඳ තේරීමකි.</li>
+                        <li><a href="https://adoptium.net/" target="_blank">Adoptium වෙබ් අඩවියට</a> පිවිසෙන්න.</li>
+                        <li>නවතම <strong>LTS (Long-Term Support)</strong> අනුවාදය (උදා: JDK 17 හෝ 21) සඳහා installer එක බාගත කර ස්ථාපනය කරන්න.</li>
+                        <li>ස්ථාපන wizard එක අනුගමනය කරන්න. එය ඔබගේ පද්ධතියේ PATH විචල්‍යයට Java එක් කරන බවට වග බලා ගන්න.</li>
+                        <li><strong>ස්ථාපනය සත්‍යාපනය කරන්න:</strong> නව terminal එකක් හෝ command prompt එකක් විවෘත කර පහත විධානය ක්‍රියාත්මක කරන්න:</li>
+                    </ol>
+                    <div class="code-block">java -version</div>
+                    <p>ඔබ දැන් ස්ථාපනය කළ Java අනුවාදය පෙන්වන ප්‍රතිදානයක් ඔබට දැකගත හැකි විය යුතුය.</p>
+
+                    <h4 class="mt-4">පියවර 2: Integrated Development Environment (IDE) එකක් ස්ථාපනය කිරීම</h4>
+                    <p>IDE යනු කේත ලිවීම, ධාවනය කිරීම සහ දෝෂහරණය කිරීම (debugging) වඩාත් පහසු කරන බලවත් text editor එකකි. ඔබට නොමිලේ ලබාගත හැකි විශිෂ්ට විකල්ප කිහිපයක් තිබේ:</p>
+                    <ul>
+                        <li><a href="https://www.jetbrains.com/idea/download/" target="_blank"><strong>IntelliJ IDEA Community Edition (නිර්දේශිතයි):</strong></a> Java සංවර්ධනය සඳහා ඉතා බුද්ධිමත් සහ ජනප්‍රිය IDE එකකි. පාඨමාලාවේදී මෙය භාවිතා කෙරේ.</li>
+                        <li><a href="https://www.eclipse.org/downloads/" target="_blank"><strong>Eclipse IDE:</strong></a> Java ප්‍රජාව තුළ ඇති තවත් ඉතා බලවත් සහ දිගුකාලීන IDE එකකි.</li>
+                        <li><a href="https://code.visualstudio.com/" target="_blank"><strong>Visual Studio Code:</strong></a> Java සංවර්ධනය සඳහා වින්‍යාසගත කළ හැකි සැහැල්ලු නමුත් ඉතා දක්ෂ editor එකකි.</li>
+                    </ul>
+
+                    <h4 class="mt-4">පියවර 3: Spring Initializr සමඟින් ඔබගේ පළමු ව්‍යාපෘතිය නිර්මාණය කිරීම</h4>
+                    <p><strong>Spring Initializr</strong> යනු ඔබට අවශ්‍ය සියලුම වින්‍යාසයන් සහිතව ආරම්භක Spring Boot ව්‍යාපෘතියක් ජනනය කරන web මෙවලමකි.</p>
+                    <ol>
+                        <li><a href="https://start.spring.io" target="_blank">start.spring.io</a> වෙත පිවිසෙන්න.</li>
+                        <li>පහත සැකසුම් සමඟ ඔබගේ ව්‍යාපෘතිය වින්‍යාස කරන්න:
+                            <ul>
+                                <li><strong>Project:</strong> Maven</li>
+                                <li><strong>Language:</strong> Java</li>
+                                <li><strong>Spring Boot:</strong> නවතම ස්ථාවර අනුවාදය තෝරන්න.</li>
+                                <li><strong>Project Metadata:</strong>
+                                    <ul>
+                                        <li><strong>Group:</strong> <code>com.egotechworld</code></li>
+                                        <li><strong>Artifact:</strong> <code>bank-system</code></li>
+                                        <li><strong>Packaging:</strong> Jar</li>
+                                        <li><strong>Java:</strong> ඔබ ස්ථාපනය කළ අනුවාදයම තෝරන්න (උදා: 17).</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Dependencies:</strong> "ADD DEPENDENCIES" ක්ලික් කර "<strong>Spring Web</strong>" එක් කරන්න.</li>
+                            </ul>
+                        </li>
+                        <li>"GENERATE" බොත්තම ක්ලික් කරන්න. මෙය <code>.zip</code> ගොනුවක් බාගත කරනු ඇත.</li>
+                        <li>ගොනුව unzip කර ඔබගේ IDE (IntelliJ) මගින් "Open" කරන්න.</li>
+                    </ol>
+                    <p>සුභ පැතුම්! ඔබ දැන් සාර්ථකව වෘත්තීය සංවර්ධන පරිසරයක් සකසා ඔබගේ පළමු Spring Boot යෙදුම් සැකිල්ල නිර්මාණය කර ඇත. ඔබ කේත ලිවීමට සූදානම්!</p>
+                </section>
+                
+                <nav class="module-nav">
+                    <a href="index.html" class="btn btn-outline-secondary">&larr; පාඨමාලා දළ සැකැස්ම වෙත ආපසු</a>
+                    <a href="module2.html" class="btn btn-primary">මාතෘකාව 2 වෙත යන්න &rarr;</a>
+                </nav>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+            <p>
+                <a href="#" class="px-2">අප ගැන</a> | 
+                <a href="#" class="px-2">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</a> | 
+                <a href="#" class="px-2">අප අමතන්න</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7
+    

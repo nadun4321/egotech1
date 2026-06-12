@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Conclusion & Extensions - අවසානය සහ ඉදිරි පියවර | EgoTechWorld</title>
+    <meta name="description" content="The final module of our Sinhala Machine Learning course. We review our project, discuss limitations like small datasets and overfitting, and explore exciting extensions like classification and ranking.">
+    <meta name="keywords" content="machine learning project conclusion, overfitting explained sinhala, model limitations, future machine learning projects, classification vs regression, student ranking algorithm, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module10.html">
+
+    <meta property="og:title" content="Module 10: Conclusion & Extensions - අවසානය සහ ඉදිරි පියවර">
+    <meta property="og:description" content="We've built our model! Let's reflect on what we've learned, understand the limitations of our project, and see where we can go from here.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module10-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module10.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #e6f9f1;
+            border-left: 5px solid #20c997;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .final-message {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .card-deck .card {
+            min-width: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 10 of 10</p>
+            <h1>Conclusion & Extensions</h1>
+            <p class="lead mt-3">අපේ ගමන නිමයි! අපි ඉගෙනගත් දේ, එහි සීමාවන්, සහ Data Science ලෝකයේ මීළඟට යා හැකි තැන් ගැන කතා කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module9.html">Module 9</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 10: Conclusion</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>සුභ පැතුම්! ඔබ "Student Exam Marks → Predict 1st Place Student" Machine Learning මිනි කෝස් එක සාර්ථකව නිම කර ඇත. ඔබ, අදහසක් පමණක්ව තිබූ ගැටළුවක් ගෙන, දත්ත නිර්මාණය කර, Python සහ Pandas භාවිතයෙන් එය විශ්ලේෂණය කර, Scikit-learn භාවිතයෙන් Machine Learning model එකක් පුහුණු කර, අනාවැකි ලබාගෙන, ප්‍රතිඵල දෘශ්‍යමාන කර, අවසානයේදී අපගේ මූලික අරමුණ ඉටු කර ගැනීමට සමත් වී ඇත. මෙය සුළුපටු ජයග්‍රහණයක් නොවේ. ඔබ දැන්, Data Science ව්‍යාපෘතියක සම්පූර්ණ ජීවන චක්‍රය (end-to-end lifecycle) පිළිබඳව ප්‍රායෝගික අත්දැකීමක් ලබා ඇත.</p>
+            <p>
+                මෙම අවසන් මොඩියුලයේදී, අපි code ලියන්නේ නැත. ඒ වෙනුවට, අපි විද්‍යාඥයින් ලෙස සිතමු. අපි අපගේ ව්‍යාපෘතිය දෙස විවේචනාත්මකව (critically) බලා, එහි සාර්ථකත්වය, එහි දුර්වලතා, සහ මෙම දැනුම පදනම් කරගෙන අපට ගොඩනැගිය හැකි තවත් අනාගත ව්‍යාපෘති මොනවාදැයි සාකච්ඡා කරමු.
+            </p>
+
+            <h2>Insights: Does ML Predict Correctly?</h2>
+            <p>
+                අපගේ model එක කෙතරම් සාර්ථකද? Module 7 සහ 9 හිදී අප දුටු පරිදි, අපගේ Linear Regression model එකේ අනාවැකි, සැබෑ ලකුණු වලට ඉතා ආසන්නව පිහිටා තිබුණි. Scatter plot එකේදී, දත්ත ලක්ෂ්‍යයන්, පරිපූර්ණ අනාවැකිය නිරූපණය කරන විකර්ණ රේඛාවට ඉතා ආසන්නව ගොනු වී තිබුණි. Bar chart එකේදී, එක් එක් ශිෂ්‍යයා සඳහා සැබෑ සහ අනාවැකි තීරු අතර උසෙහි වෙනස ඉතා කුඩා විය.
+            </p>
+            <p>
+                මෙයින් අපට ගත හැකි නිගමනය කුමක්ද? <span class="key-term">විෂය ලකුණු (`Math`, `Science`, `English`) සහ අවසාන ලකුණ (`FinalScore`) අතර ශක්තිමත් රේඛීය සම්බන්ධතාවයක් (a strong linear relationship) පවතී.</span> අපගේ model එක එම සම්බන්ධතාවය සාර්ථකව හඳුනාගෙන, ගණිතමය සමීකරණයක් (`y = m1*X1 + m2*X2 + m3*X3 + c`) බවට පත් කිරීමට සමත් විය. මෙම කුඩා, සරල dataset එක සඳහා, Linear Regression ඇල්ගොරිතමය ඉතා හොඳ තේරීමක් බව ඔප්පු විය.
+            </p>
+            
+            <h2>Limitations (අපේ ව්‍යාපෘතියේ සීමාවන්)</h2>
+            <p>
+                ඕනෑම විද්‍යාත්මක පර්යේෂණයකදී මෙන්, අපගේ කාර්යයේ සීමාවන් අවංකව හඳුනා ගැනීම ඉතා වැදගත් වේ. මෙය අපව වඩා හොඳ Data Scientists ලා බවට පත් කරයි.
+            </p>
+            
+            <h3>Small Dataset (කුඩා දත්ත කට්ටලය)</h3>
+            <p>
+                අපගේ ලොකුම සීමාව වූයේ අපගේ දත්ත කට්ටලයේ ප්‍රමාණයයි. අපි භාවිතා කළේ ශිෂ්‍යයින් 10 දෙනෙකුගේ දත්ත පමණි. සැබෑ ලෝකයේදී, Machine Learning models, දහස් ගණනක්, මිලියන ගණනක්, හෝ ඊටත් වඩා වැඩි දත්ත ලක්ෂ්‍යයන් මත පුහුණු කරනු ලැබේ. දත්ත ප්‍රමාණය වැඩි වන තරමට, model එකට වඩාත් සාමාන්‍යකරණය වූ (generalized) සහ ශක්තිමත් රටා ඉගෙන ගැනීමට හැකියාව ලැබේ. ශිෂ්‍යයින් 10 දෙනෙකුගේ දත්ත වලින් ඉගෙනගත් model එකක්, සම්පූර්ණ පාසලකම ශිෂ්‍යයින් සඳහා නිවැරදි අනාවැකි පළ කරනු ඇතැයි අපට විශ්වාස කළ නොහැක.
+            </p>
+            
+            <h3>Overfitting (අධි-ගැළපීම)</h3>
+            <p>
+                Overfitting යනු Machine Learning හි ඇති පොදු ගැටළුවකි. මෙය සිදුවන්නේ, <span class="key-term">model එක, පුහුණු දත්ත (training data) වලට පමණට වඩා හොඳින් "ගැළපෙන" විටයි.</span> එය දත්ත වල යටින් පවතින සැබෑ රටාව ඉගෙන ගන්නවා වෙනුවට, පුහුණු දත්ත වල ඇති "හඬ" (noise) සහ අහඹු උච්චාවචනයන් (random fluctuations) පවා කටපාඩම් කිරීමට පටන් ගනී.
+            </p>
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> Module 6 හිදී අප කතා කළ Past Papers කටපාඩම් කරන ශිෂ්‍යයාගේ කතාව මතකද? ඔහු training data (Past Papers) වලට 100% ක් නිවැරදි පිළිතුරු ලබා දෙයි, නමුත් මින් පෙර නොදුටු testing data (සැබෑ විභාගය) වලදී අසමත් වේ. Overfitting යනු එයයි. අපගේ model එක, ශිෂ්‍යයින් 10 දෙනාගේ දත්ත වලට පමණක් විශේෂිත වූ රටා ඉගෙනගෙන, අලුත් ශිෂ්‍යයෙකුගේ දත්ත දුන් විට, වැරදි අනාවැකි පළ කිරීමට ඉඩ ඇත.</p>
+            </div>
+            <p>
+                අපගේ ව්‍යාපෘතියේදී, train-test split එකක් සිදු නොකිරීමට (කුඩා dataset එක නිසා) තීරණය කිරීම, Overfitting අවදානම වැඩි කරයි. සැබෑ ව්‍යාපෘතියකදී, testing set එකේ ක්‍රියාකාරීත්වය මැනීම, Overfitting සිදුවී ඇත්දැයි හඳුනා ගැනීමට ඇති හොඳම ක්‍රමයයි.
+            </p>
+
+            <h2>Extensions (මෙම ව්‍යාපෘතිය දියුණු කළ හැකි ආකාර)</h2>
+            <p>
+                මෙම කුඩා ව්‍යාපෘතිය, විශාල දේවල් සඳහා වන ආරම්භක ලක්ෂ්‍යයකි. අපගේ දැනුම සහ කුසලතා මත පදනම්ව, අපට මෙම ව්‍යාපෘතිය තවත් බොහෝ දිශාවන්ට ගෙන යා හැකිය.
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">🚀 Predict Future Marks (අනාගත ලකුණු අනාවැකි කීම)</h5>
+                            <p class="card-text">අපට තවත් features එකතු කළ හැකිය. උදාහරණයක් ලෙස, පළමු වාරයේ, දෙවන වාරයේ ලකුණු, පැමිණීම (attendance), සහ ගෙදර වැඩ වල ලකුණු වැනි දත්ත එකතු කර, අවසාන විභාගයේ ලකුණු පුරෝකථනය කරන model එකක් නිර්මාණය කළ හැකිය.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">🎯 Classify Pass/Fail (සමත්/අසමත් ලෙස වර්ගීකරණය)</h5>
+                            <p class="card-text">අප මෙතෙක් කළේ <span class="key-term">Regression</span> (සංඛ්‍යාත්මක අගයක් predict කිරීම) කාර්යයකි. අපට ගැටළුව වෙනස් කර, ශිෂ්‍යයෙකුගේ විෂය ලකුණු මත, ඔහු/ඇය විභාගය "සමත්" වේවිද "අසමත්" වේවිද යන්න predict කළ හැකිය. මෙය <span class="key-term">Classification (වර්ගීකරණය)</span> නම් ML කාර්යයකි. இதற்காக Logistic Regression বা Decision Tree වැනි වෙනත් ඇල්ගොරිතම භාවිතා කිරීමට සිදුවේ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">🏆 Rank All Students (සියලුම ශිෂ්‍යයින් ශ්‍රේණිගත කිරීම)</h5>
+                            <p class="card-text">අපි පළමු ස්ථානය පමණක් සොයා ගත්තෙමු. අපට `PredictedScore` තීරුව, අවරෝහණ අනුපිළිවෙලට (descending order) සකස් කර (sort), සියලුම ශිෂ්‍යයින් සඳහා අපේක්ෂිත ශ්‍රේණිගත කිරීමක් (expected rank) ලබා දිය හැකිය. මෙය Pandas හි `.sort_values()` function එක භාවිතයෙන් පහසුවෙන් කළ හැක.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <h2>ඔබේ ගමන දැන් ආරම්භ විය!</h2>
+                <p class="lead">මෙම මිනි කෝස් එක, Data Science සහ Machine Learning නම් වූ વિશાળ සාගරයේ ඔබ තැබූ පළමු පියවර පමණි. ඔබ දැන් ගැටළුවක් දත්ත-මත-පදනම්ව (data-driven) විසඳන ආකාරය පිළිබඳව මූලික කුසලතා ලබා ඇත. නිරන්තරයෙන් ඉගෙන ගන්න, කුතුහලයෙන් ප්‍රශ්න අසන්න, තවත් datasets සොයාගෙන, ඔබගේම ව්‍යාපෘති ගොඩනගන්න. Data Science ලෝකය ඔබව සාදරයෙන් පිළිගනී!</p>
+                <a href="index.html" class="btn btn-primary btn-lg mt-3">← Back to Course Home</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

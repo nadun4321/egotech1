@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Module 3 – User Authentication</title>
+    <link href="https://cdn.jsdelivr/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .step-heading {
+            border-left: 4px solid #ffc107;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Laravel Pizza Ordering System</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="mb-4">Module 3 – User Authentication (ලියාපදිංචිය සහ ඇතුල්වීම)</h1>
+        <p class="lead">මේ කොටසින් අපි අපේ වෙබ් අඩවියට පරිශීලකයින්ට ලියාපදිංචි වීමට (Register) සහ ඇතුල් වීමට (Login) අවශ්‍ය system එක හදාගන්නවා. Laravel වලදී මේක හරිම පහසුයි!</p>
+
+        <hr>
+
+        <h3 class="step-heading" id="step1">පියවර 1: Laravel/UI Package එක Install කිරීම 📦</h3>
+        <p>Login/Register පිටු ඉතා ඉක්මනින් හදාගැනීම සඳහා Laravel අපට `laravel/ui` නමින් package එකක් ලබා දෙනවා. අපි මුලින්ම එය අපේ project එකට install කරගමු.</p>
+        <p>ඔබේ Terminal එකේ, project folder එක තුළට ගොස් පහත command එක run කරන්න.</p>
+        
+        <div class="code-block">
+            <code>composer require laravel/ui</code>
+        </div>
+        
+        <p>මෙමගින් අවශ්‍ය සියලුම files අපේ project එකට download වනු ඇත.</p>
+
+        <hr>
+
+        <h3 class="step-heading" id="step2">පියවර 2: Authentication Scaffolding එක Generate කිරීම 🏗️</h3>
+        <p>දැන් අපි install කරගත් package එක භාවිතයෙන් Login/Register පිටු වලට අදාල Views, Routes, සහ Controllers ස්වයංක්‍රීයව හදාගමු. අපි Bootstrap design එක භාවිත කරන නිසා පහත command එක දෙන්න.</p>
+
+        <div class="code-block">
+            <code>php artisan ui bootstrap --auth</code>
+        </div>
+        <p>මෙම command එක run කළ පසු, ඔබට `npm install && npm run dev` ලෙස command දෙකක් run කරන්න කියා පණිවිඩයක් පෙන්වයි. ඒ, අපේ CSS සහ JavaScript file ටික compile කරගැනීමටයි. ඒ command දෙක එකින් එක run කරන්න.</p>
+        
+        <div class="code-block">
+            <code>npm install</code>
+        </div>
+        
+        <div class="code-block">
+            <code>npm run dev</code>
+        </div>
+
+        <div class="alert alert-warning">
+            <strong>සටහන:</strong> `npm` command එක වැඩ කිරීමට ඔබේ පරිගණකයේ <a href="https://nodejs.org/" target="_blank">Node.js</a> install කර තිබිය යුතුය.
+        </div>
+        
+        <hr>
+
+        <h3 class="step-heading" id="step3">පියවර 3: Database Migration කිරීම ⛓️</h3>
+        <p>User ගේ තොරතුරු (නම, email, password) ගබඩා කර තබාගැනීමට අපේ database එකේ `users` නමින් table එකක් අවශ්‍ය වෙනවා. Laravel project එකක් හදනකොටම මේ table එකට අදාල migration file එක සෑදී ඇත. අපි දැන් එය database එකේ හදාගැනීමට migrate කරමු.</p>
+        
+        <div class="code-block">
+            <code>php artisan migrate</code>
+        </div>
+        
+        <p>මෙය සාර්ථකව run වූ පසු, ඔබේ `pizza_app` database එකේ `users`, `password_resets` වැනි tables කිහිපයක් සෑදී ඇති බව phpMyAdmin හරහා බලාගන්න.</p>
+        
+        
+        <hr>
+        
+        <h3 class="step-heading" id="step4">පියවර 4: Authentication පරීක්ෂා කිරීම ✅</h3>
+        <p>දැන් සියල්ල සූදානම්! අපි බලමු අපේ system එක වැඩ කරනවද කියලා. නැවතත් project එක serve කරන්න.</p>
+        <div class="code-block">
+            <code>php artisan serve</code>
+        </div>
+        <p>දැන් `http://127.0.0.1:8000` වෙත ගිය විට, ඔබට වෙබ් පිටුවේ ඉහල දකුණු කෙළවරේ **"LOGIN"** සහ **"REGISTER"** ලෙස අලුත් link දෙකක් පෙනේවි.</p>
+        
+        <ol>
+            <li>**Register** link එක click කරන්න.</li>
+            <li>එන form එකේ ඔබේ නම, email, සහ password ඇතුළත් කර Register button එක ඔබන්න.</li>
+            <li>ඔබව `/home` හෝ `/dashboard` නමැති පිටුවකට redirect වේවි. ඒ කියන්නේ ඔබ සාර්ථකව register වී login වූ බවයි!</li>
+            <li>දැන් ඉහල දකුණු කෙළවරේ ඇති ඔබේ නම click කර **Logout** වන්න.</li>
+            <li>නැවත **Login** link එක click කර, ඔබ register වීමට යොදාගත් email සහ password දී ඇතුල් වී බලන්න.</li>
+        </ol>
+        
+        <p>ඔබට මේ සියල්ල සාර්ථකව කරගැනීමට හැකි වුනා නම්, ඔබ සම්පූර්ණ Authentication System එකක් නිර්මාණය කර අවසන්!</p>
+        
+        
+        <hr>
+
+        <p class="text-success fw-bold fs-5">නියමයි! Command කිහිපයකින් අපි අපේ system එකට ලොකු ආරක්ෂාවක් සහ පහසුවක් එකතු කරගත්තා. ඊළඟ කොටසින් අපි අපේ Pizza සහ Orders වලට අදාලව Database Tables හදන හැටි ඉගෙන ගමු.</p>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module-2.html" class="btn btn-secondary">&laquo; පෙර පාඩම: Project Setup</a>
+            <a href="module-4.html" class="btn btn-primary">ඊළඟ පාඩම: Database & Models &raquo;</a>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 bg-dark text-white">
+        <p>&copy; 2025 Laravel සිංහලෙන්. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

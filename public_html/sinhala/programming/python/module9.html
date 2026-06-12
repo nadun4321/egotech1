@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 9 වන කොටස. Object-Oriented Programming (OOP) හි මූලික සංකල්ප වන Classes, Objects, සහ Inheritance උදාහරණ 20ක් සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Python OOP Sinhala, python class, python object, inheritance, learn Python, ego-techworld">
+    <title>Module 9: Introduction to OOP - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6f42c1; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #6f42c1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 9 – Introduction to Object-Oriented Programming (OOP)</h1>
+            <p class="mb-0">වස්තු-පාදක ක්‍රමලේඛනය හැඳින්වීම</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. OOP යනු කුමක්ද?</h2>
+                <p>Object-Oriented Programming (OOP) යනු සැබෑ ලෝකයේ ඇති "වස්තු" (objects) සංකල්පය මත පදනම් වූ ක්‍රමලේඛන ක්‍රමවේදයකි. මෙහිදී, අපි දත්ත (attributes) සහ එම දත්ත මත ක්‍රියා කරන ශ්‍රිත (methods) එකට එකතු කර "වස්තු" නිර්මාණය කරමු. මෙම වස්තු, class (පන්ති) නමින් හැඳින්වෙන සැලසුම් (blueprints) මත පදනම් වේ.</p>
+                <p><strong>OOP හි ප්‍රධාන සංකල්ප:</strong></p>
+                <ul>
+                    <li><strong>Class:</strong> වස්තුවක් නිර්මාණය කිරීම සඳහා වන සැලසුම (blueprint). උදා: 'Car' class එක.</li>
+                    <li><strong>Object:</strong> Class එකකින් සාදන ලද අවස්ථාවක් (instance). උදා: Toyota, BMW යනු Car class එකේ objects වේ.</li>
+                    <li><strong>Inheritance:</strong> එක් class එකක ගුණාංග (properties) සහ ක්‍රම (methods) තවත් class එකකට ලබා ගැනීම.</li>
+                    <li><strong>Encapsulation:</strong> දත්ත සහ methods එකම ඒකකයක් (class) තුළට අසුරා තැබීම.</li>
+                    <li><strong>Polymorphism:</strong> එකම ක්‍රියාවක් විවිධ ආකාරවලින් සිදු කිරීමේ හැකියාව.</li>
+                </ul>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Practical Examples Part -->
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 20ක්</h2>
+                </div>
+                
+                <!-- Part 1: Classes and Objects -->
+                <h4 class="mt-5 text-center">Part 1: Classes and Objects</h4>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">1. සරල Class එකක් සෑදීම</h5><pre><code class="language-python">class Dog:
+    pass # 'pass' means the class is empty for now
+
+# Creating an object (instance) of the Dog class
+my_dog = Dog()
+print(my_dog)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>&lt;__main__.Dog object at ...&gt;</code></div></div></div>
+                
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">2. Class එකකට Attributes එකතු කිරීම</h5><pre><code class="language-python">class Dog:
+    # Class attribute (same for all dogs)
+    species = "Canis familiaris"
+
+my_dog = Dog()
+print(f"My dog is a {my_dog.species}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>My dog is a Canis familiaris</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">3. `__init__()` Method (Constructor)</h5><p>Object එකක් සාදන විට ස්වයංක්‍රීයව ක්‍රියාත්මක වන විශේෂ method එකකි.</p><pre><code class="language-python">class Dog:
+    def __init__(self, name, age):
+        # Instance attributes (different for each dog)
+        self.name = name
+        self.age = age
+
+dog1 = Dog("Buddy", 4)
+print(f"{dog1.name} is {dog1.age} years old.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Buddy is 4 years old.</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">4. Objects කිහිපයක් සෑදීම</h5><pre><code class="language-python">class Dog:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+dog1 = Dog("Buddy", 4)
+dog2 = Dog("Lucy", 2)
+
+print(f"{dog1.name} is {dog1.age}.")
+print(f"{dog2.name} is {dog2.age}.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Buddy is 4.</code><br><code>Lucy is 2.</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">5. Class එකකට Method එකක් එකතු කිරීම</h5><pre><code class="language-python">class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    # This is a method
+    def bark(self):
+        return "Woof!"
+
+my_dog = Dog("Rex")
+print(f"{my_dog.name} says: {my_dog.bark()}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Rex says: Woof!</code></div></div></div>
+
+                <!-- Part 2: More on Attributes and Methods -->
+                <h4 class="mt-5 text-center">Part 2: More on Attributes and Methods</h4>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">6. Parameter සහිත Method එකක්</h5><pre><code class="language-python">class Calculator:
+    def add(self, x, y):
+        return x + y
+
+calc = Calculator()
+result = calc.add(10, 5)
+print(f"The result is {result}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The result is 15</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">7. `self` Keyword එකේ භාවිතය</h5><p>`self` මගින් class එකේ වත්මන් instance (object) එක නියෝජනය කරයි.</p><pre><code class="language-python">class Person:
+    def __init__(self, name):
+        self.name = name
+    
+    def introduce(self):
+        print(f"My name is {self.name}.")
+
+p1 = Person("Kamal")
+p1.introduce()</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>My name is Kamal.</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">8. Car Class එකක්</h5><pre><code class="language-python">class Car:
+    def __init__(self, make, model):
+        self.make = make
+        self.model = model
+    
+    def display_info(self):
+        return f"This is a {self.make} {self.model}."
+
+my_car = Car("Toyota", "Corolla")
+print(my_car.display_info())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>This is a Toyota Corolla.</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">9. Attribute එකක් වෙනස් කිරීම</h5><pre><code class="language-python">class Car:
+    def __init__(self, make, year):
+        self.make = make
+        self.year = year
+
+car1 = Car("Honda", 2020)
+print(f"Original year: {car1.year}")
+
+# Change the attribute value
+car1.year = 2022
+print(f"New year: {car1.year}")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Original year: 2020</code><br><code>New year: 2022</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">10. Method මගින් Attribute එකක් වෙනස් කිරීම</h5><pre><code class="language-python">class Account:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"New balance: {self.balance}")
+
+my_account = Account(1000)
+my_account.deposit(500)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>New balance: 1500</code></div></div></div>
+
+                <!-- Part 3: Inheritance -->
+                <h4 class="mt-5 text-center">Part 3: Inheritance</h4>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">11. සරල Inheritance</h5><p>Parent class (`Animal`) එකකින් Child class (`Cat`) එකක් සාදමු.</p><pre><code class="language-python">class Animal: # Parent class
+    def speak(self):
+        return "Some animal sound"
+
+class Cat(Animal): # Child class
+    pass
+
+my_cat = Cat()
+print(my_cat.speak()) # Inherited from Animal</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Some animal sound</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">12. Method Overriding</h5><p>Child class එකට parent class එකේ method එකක් වෙනස් කළ හැක.</p><pre><code class="language-python">class Animal:
+    def speak(self):
+        return "Some animal sound"
+
+class Cat(Animal):
+    def speak(self): # Overriding the parent's method
+        return "Meow!"
+
+my_cat = Cat()
+print(my_cat.speak())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Meow!</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">13. `super()` භාවිතය</h5><p>Child class එකේ සිට parent class එකේ method එකක් call කිරීමට `super()` භාවිතා කරයි.</p><pre><code class="language-python">class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, grade):
+        super().__init__(name) # Calling parent's __init__
+        self.grade = grade
+
+s1 = Student("Amal", 10)
+print(f"{s1.name} is in grade {s1.grade}.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Amal is in grade 10.</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">14. Child Class එකට නව Method එකක්</h5><pre><code class="language-python">class Animal:
+    def eat(self):
+        return "Eating..."
+
+class Dog(Animal):
+    def bark(self): # New method in child class
+        return "Woof!"
+
+my_dog = Dog()
+print(my_dog.eat())
+print(my_dog.bark())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Eating...</code><br><code>Woof!</code></div></div></div>
+
+                 <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">15. බහු මට්ටමේ Inheritance (Multi-level)</h5><pre><code class="language-python">class Grandparent:
+    def greet(self):
+        return "Hello from Grandparent"
+class Parent(Grandparent):
+    pass
+class Child(Parent):
+    pass
+
+c = Child()
+print(c.greet())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello from Grandparent</code></div></div></div>
+
+                 <!-- Part 4: Advanced Concepts -->
+                <h4 class="mt-5 text-center">Part 4: Polymorphism & Encapsulation</h4>
+                
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">16. Polymorphism (බහුරූපතාව)</h5><p>වෙනස් classes වල objects එකම interface එකක් (function) සමඟ ක්‍රියා කිරීම.</p><pre><code class="language-python">class Cat:
+    def speak(self): return "Meow"
+class Dog:
+    def speak(self): return "Woof"
+
+def animal_sound(animal):
+    print(animal.speak())
+
+animal_sound(Cat())
+animal_sound(Dog())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Meow</code><br><code>Woof</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">17. Loop එකක් සමඟ Polymorphism</h5><pre><code class="language-python">class Cat:
+    def speak(self): return "Meow"
+class Dog:
+    def speak(self): return "Woof"
+
+cat1 = Cat()
+dog1 = Dog()
+
+for animal in [cat1, dog1]:
+    print(animal.speak())</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Meow</code><br><code>Woof</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">18. Encapsulation (Public Attributes)</h5><p>Default ලෙස, class එකක සියලුම attributes සහ methods public වේ.</p><pre><code class="language-python">class Student:
+    def __init__(self, name):
+        self.name = name # This is a public attribute
+
+s1 = Student("Sunil")
+print(s1.name) # Can be accessed directly
+s1.name = "Ajith" # Can be changed directly
+print(s1.name)</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Sunil</code><br><code>Ajith</code></div></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">19. Protected Attributes (`_`)</h5><p>තනි underscore `_` එකකින් ආරම්භ වන attributes, class එකෙන් පිටත භාවිතා නොකළ යුතු බවට වන සම්මුතියකි (convention).</p><pre><code class="language-python">class Car:
+    def __init__(self):
+        self._speed = 0 # Protected attribute
+
+my_car = Car()
+# Although it works, it's a convention not to access it directly
+# my_car._speed = 100 
+print("It is not recommended to access protected attributes directly.")</code></pre></div></div>
+
+                <div class="card example-card mt-4"><div class="card-body"><h5 class="card-title">20. Private Attributes (`__`)</h5><p>Double underscore `__` දෙකකින් ආරම්භ වන attributes, පිටතින් ඍජුවම පිවිසිය නොහැකි ලෙස Python විසින් නම වෙනස් කරයි (name mangling).</p><pre><code class="language-python">class BankAccount:
+    def __init__(self):
+        self.__balance = 1000 # Private attribute
+
+acc = BankAccount()
+# The following line will cause an AttributeError
+# print(acc.__balance)
+print("Accessing a private attribute directly causes an error.")</code></pre><div class="alert alert-danger mt-2">`__balance` වෙත ඍජුවම පිවිසීමට උත්සාහ කළහොත් <strong>AttributeError</strong> එකක් ඇතිවේ.</div></div></div>
+                
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ කොටස: Final Project →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

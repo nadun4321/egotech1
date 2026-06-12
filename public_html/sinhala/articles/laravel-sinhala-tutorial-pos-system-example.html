@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PHP Laravel framework එක සිංහලෙන්, මුල සිට ඉගෙන ගන්න. මෙම Laravel Sinhala tutorial එක මගින් සරල POS (Point of Sale) පද්ධතියක මූලිකාංග පියවරෙන් පියවර නිර්මාණය කරන ආකාරය උගන්වයි.">
+    <meta name="keywords" content="laravel sinhala, sinhala laravel tutorial, php laravel sinhala, laravel pos system">
+    <title>Laravel Sinhala Tutorial | POS System හදමු</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --laravel-red: #FF2D20;
+            --laravel-red-dark: #E02416;
+            --laravel-red-light: #FFF5F4;
+            --text-dark: #2c3e50;
+            --text-medium: #34495e;
+        }
+
+        body { 
+            font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif; 
+            line-height: 1.8; 
+            font-size: 1.1rem; 
+            background-color: #f8f9fa;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+        }
+        h2 { 
+            color: var(--text-dark);
+            border-bottom: 3px solid var(--laravel-red); 
+            padding-bottom: 10px; 
+            margin-top: 3rem; 
+            margin-bottom: 1.5rem;
+        }
+        h3 { 
+            margin-top: 2.5rem; 
+            color: var(--text-medium); 
+        }
+        /* Inline code styling */
+        code:not(pre > code) { 
+            background-color: var(--laravel-red-light); 
+            padding: 0.2em 0.4em; 
+            margin: 0;
+            font-size: 85%;
+            border-radius: 6px;
+            color: var(--laravel-red);
+            border: 1px solid #ffddd9;
+        }
+        /* Code block styling for Prism.js */
+        pre[class*="language-"] {
+            padding: 1.2em;
+            margin: 1.5em 0;
+            overflow: auto;
+            border-radius: 0.5rem;
+            font-size: 0.95em;
+        }
+        .navbar-brand {
+            font-weight: 700 !important;
+        }
+        .header-section {
+            background-color: var(--laravel-red-light);
+        }
+        /* Custom Laravel-style Alert Box */
+        .alert-info {
+            background-color: var(--laravel-red-light);
+            border-left: 5px solid var(--laravel-red);
+            color: #b92115;
+        }
+        /* Overriding Bootstrap's primary color to Laravel Red */
+        .btn-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: var(--laravel-red);
+            --bs-btn-border-color: var(--laravel-red);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: var(--laravel-red-dark);
+            --bs-btn-hover-border-color: var(--laravel-red-dark);
+            --bs-btn-active-bg: var(--laravel-red-dark);
+            --bs-btn-active-border-color: var(--laravel-red-dark);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="https://www.egotechworld.com/index.php" title="EgoTECH Home">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="Courses">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About Us">About</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-primary" title="Login to your account">Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid p-5 mb-4 rounded-3 header-section text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-4">Laravel Sinhala Tutorial</h1>
+        <p class="fs-5 text-muted">"The PHP Framework for Web Artisans" - අපි එකට එකතු වී සරල Point of Sale (POS) පද්ධතියක අත්තිවාරම දමමු.</p>
+    </div>
+</div>
+
+ <div class="container">
+        <div class="row mt-3">
+            <div class="col-lg-10 mx-auto">
+
+                <div class="card shadow-lg border-secondary">
+                    <div class="card-header bg-dark text-white d-flex align-items-center">
+                        <div>
+                            <span class="preview-dot" style="background-color: #ff5f57;"></span>
+                            <span class="preview-dot" style="background-color: #ffbd2e;"></span>
+                            <span class="preview-dot" style="background-color: #28c940;"></span>
+                        </div>
+                        <span class="ms-3 flex-grow-1 text-center">Preview - POS System | Contact 0778543475</span>
+                    </div>
+                    <div class="card-body p-4" style="background-color: #ffffff;">
+                        <div class="row g-4">
+                            <div class="col-md-8">
+                                <h4 class="mb-3 text-dark">නිෂ්පාදන ලැයිස්තුව</h4>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="input-group" style="max-width: 300px;">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" placeholder="සොයන්න...">
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">නම</th>
+                                                <th scope="col">මිල (රු.)</th>
+                                                <th scope="col">ප්‍රමාණය</th>
+                                                <th scope="col" class="text-center">ක්‍රියා</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Milk Bread</td>
+                                                <td>150.00</td>
+                                                <td>50</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-sm btn-outline-primary py-0 px-1"><i class="bi bi-pencil-square"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Chocolate Cake (1kg)</td>
+                                                <td>2500.00</td>
+                                                <td>12</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-sm btn-outline-primary py-0 px-1"><i class="bi bi-pencil-square"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Fish Bun</td>
+                                                <td>80.00</td>
+                                                <td>120</td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-sm btn-outline-primary py-0 px-1"><i class="bi bi-pencil-square"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-section p-3">
+                                    <h5 class="mb-3 text-dark">නව නිෂ්පාදනයක් එක් කරන්න</h5>
+                                    <form>
+                                        <div class="mb-3">
+                                            <label for="productName" class="form-label">නිෂ්පාදනයේ නම</label>
+                                            <input type="text" class="form-control" id="productName" placeholder="උදා: Kimbula Bun">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="productPrice" class="form-label">මිල (රු.)</label>
+                                            <input type="number" class="form-control" id="productPrice" placeholder="100.00">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="productQuantity" class="form-label">ප්‍රමාණය</label>
+                                            <input type="number" class="form-control" id="productQuantity" placeholder="50">
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-success"><i class="bi bi-plus-circle"></i> නිෂ්පාදනය සුරකින්න</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </div>
+
+
+<div class="container">
+    <div class="row mt-3">
+        <div class="col-lg-10 mx-auto">
+            <p>ඔබ PHP ක්‍රමලේඛන භාෂාව පිළිබඳව මූලික දැනුමක් ලබාගෙන, සරල වෙබ් පිටු නිර්මාණයෙන් ඔබ්බට ගොස්, බලවත්, දත්ත-පදනම් වූ වෙබ් යෙදුම් (Web Applications) නිර්මාණය කිරීමට බලාපොරොත්තු වන්නේ නම්, <strong>Laravel</strong> යනු ඔබ සඳහාම ඇති හොඳම මෙවලමයි. Laravel යනු ලොව පුරා PHP සංවර්ධකයින් අතර වඩාත්ම ජනප්‍රිය, අලංකාර වාක්‍ය වින්‍යාසයක් (elegant syntax) සහිත, නොමිලේ සහ විවෘත මූලාශ්‍ර (open-source) වෙබ් රාමුවකි (Web Framework).</p>
+            <p>Django පාඩමේදී මෙන්, වෙබ් රාමුවක් යනු වෙහෙසකර, පුනරාවර්තන කාර්යයන් (දත්ත සමුදා සම්බන්ධතා, ආරක්ෂාව, URL මාර්ගගත කිරීම) අප වෙනුවෙන් සිදු කර, අපගේ යෙදුමේ සුවිශේෂී තර්කනය (business logic) පිළිබඳව පමණක් අවධානය යොමු කිරීමට ඉඩ සලසන පෙර-නිර්මිත ව්‍යුහයකි.</p>
+    
+            <h3>Laravel හි MVC ගෘහ නිර්මාණ ශිල්පය</h3>
+            <p>Laravel, <strong>Model-View-Controller (MVC)</strong> නම් ඉතා ජනප්‍රිය ගෘහ නිර්මාණ ශිල්පීය රටාව මත පදනම් වේ.</p>
+            <div class="alert alert-info">
+                <ul>
+                    <li><strong>Model:</strong> යෙදුමේ දත්ත සහ ව්‍යාපාරික තර්කනය නිරූපණය කරයි. සරලවම, මෙය ඔබගේ දත්ත සමුදා වගුව (database table) සමඟ සෘජුවම ගනුදෙනු කරන කොටසයි.</li>
+                    <li><strong>View:</strong> පරිශීලකයා දකින අතුරුමුහුණතයි (User Interface). මෙය Model එකෙන් ලැබෙන දත්ත, පරිශීලකයාට පෙනෙන ආකාරයට සකස් කරයි (HTML කේතය).</li>
+                    <li><strong>Controller:</strong> මේ දෙක අතර සිටින "රථවාහන පාලකයායි". පරිශීලකයෙකුගෙන් ඉල්ලීමක් (request) පැමිණි විට, එය භාරගෙන, අවශ්‍ය දත්ත Model එකෙන් ලබාගෙන, එම දත්ත View එකට යවා, අවසන් ප්‍රතිචාරය (response) නැවත පරිශීලකයාට යවන්නේ Controller එක මගිනි.</li>
+                </ul>
+            </div>
+            
+            <p>මෙම නිබන්ධනයෙන්, අපි MVC රටාව ප්‍රායෝගිකව භාවිතා කරමින්, ඕනෑම වෙළඳසැලකට අවශ්‍ය වන සරල <strong>Point of Sale (POS) පද්ධතියක</strong> මූලිකම කොටස වන <strong>නිෂ්පාදන කළමනාකරණය (Product Management)</strong> ගොඩනගමු. මෙම පාඩම අවසානයේදී, ඔබට Laravel ව්‍යාපෘතියක් ආරම්භ කර, දත්ත සමුදායකට නිෂ්පාදන (products) ඇතුළත් කිරීමට සහ එම නිෂ්පාදන ලැයිස්තුවක් වෙබ් පිටුවක පෙන්වීමට හැකි වනු ඇත.</p>
+            <p><strong>පූර්ව අවශ්‍යතා:</strong> මෙම පාඩම සඳහා PHP පිළිබඳ මූලික අවබෝධයක් සහ XAMPP/WAMP වැනි local server environment එකක් පිළිබඳව හුරුපුරුදු බවක් උපකාරී වේ.</p>
+    
+            <h2>1 වන කොටස: Laravel වැඩබිම සකසා ගැනීම (Setting Up the Environment) 🛠️</h2>
+            <p>Laravel ව්‍යාපෘතියක් ආරම්භ කිරීමට, අපට ප්‍රධාන මෙවලම් කිහිපයක් අවශ්‍ය වේ.</p>
+            <ol>
+                <li><strong>Local Server Environment:</strong> ඔබගේ පරිගණකයේ Apache, MySQL, සහ PHP ස්ථාපනය කරගැනීමට ඇති පහසුම ක්‍රමය වන්නේ <a href="https://www.apachefriends.org" target="_blank">XAMPP</a> හෝ WAMP වැනි මෘදුකාංගයක් ස්ථාපනය කර ගැනීමයි.</li>
+                <li><strong>Composer:</strong> PHP සඳහා වන පැකේජ කළමනාකරු (dependency manager) මෙයයි. ඔබගේ ව්‍යාපෘතියට අවශ්‍ය සියලුම લાઇబ్రරි (libraries) බාගත කර කළමනාකරණය කරන්නේ Composer මගිනි. එය <a href="https://getcomposer.org/" target="_blank">getcomposer.org</a> වෙතින් බාගත කර ස්ථාපනය කරගන්න.</li>
+            </ol>
+            
+            <h3>1.1 නව Laravel ව්‍යාපෘතියක් නිර්මාණය කිරීම</h3>
+            <p>ඔබගේ පරිගණකයේ Command Prompt (Windows) හෝ Terminal (Mac/Linux) එක විවෘත කර, ඔබගේ XAMPP හි <code>htdocs</code> ෆෝල්ඩරය හෝ WAMP හි <code>www</code> ෆෝල්ඩරය වෙත පිවිසෙන්න. ඉන්පසු, Composer භාවිතා කර නව Laravel ව්‍යාපෘතියක් නිර්මාණය කිරීමට පහත විධානය ක්‍රියාත්මක කරන්න.</p>
+            <pre><code class="language-bash">composer create-project laravel/laravel pos-system</code></pre>
+            <p>මෙමගින් <code>pos-system</code> නමින් නව ෆෝල්ඩරයක්, Laravel ව්‍යාපෘතියට අවශ්‍ය සියලුම ගොනු සහ ෆෝල්ඩර සමඟ නිර්මාණය වනු ඇත.</p>
+    
+            <h3>1.2 Artisan සංවර්ධන සර්වරය</h3>
+            <p>Laravel, <strong>Artisan</strong> නමින් ඉතා බලවත් command-line interface (CLI) එකක් සපයයි. අපගේ ව්‍යාපෘතිය සංවර්ධනය කරන අතරතුර එය පරීක්ෂා කිරීමට, Artisan මගින් වෙබ් සර්වරයක් පණ ගැන්විය හැක.</p>
+            <ol>
+                <li>පළමුව, ඔබ දැන් සෑදූ ව්‍යාපෘති ෆෝල්ඩරය වෙත terminal එකෙන් පිවිසෙන්න:
+                    <pre><code class="language-bash">cd pos-system</code></pre>
+                </li>
+                <li>ඉන්පසු, සර්වරය පණ ගැන්වීමට පහත විධානය ක්‍රියාත්මක කරන්න:
+                    <pre><code class="language-bash">php artisan serve</code></pre>
+                </li>
+            </ol>
+            <p>දැන් ඔබගේ වෙබ් බ්‍රව්සරය විවෘත කර, <code>http://127.0.0.1:8000/</code> යන ලිපිනයට පිවිසෙන්න. ඔබට Laravel හි අලංකාර පිළිගැනීමේ පිටුව දිස්වන්නේ නම්, ඔබගේ ව්‍යාපෘතිය සාර්ථකව ආරම්භ වී ඇත!</p>
+    
+            <h2>2 වන කොටස: දත්ත සමුදාය සැකසීම සහ Migrations 🗃️</h2>
+            <p>අපගේ POS පද්ධතියේ නිෂ්පාදන (Products) ගබඩා කිරීමට, අපට දත්ත සමුදායක් අවශ්‍ය වේ.</p>
+            <ol>
+                <li><strong>දත්ත සමුදාය නිර්මාණය කිරීම:</strong> ඔබගේ XAMPP/WAMP control panel එකෙන් Apache සහ MySQL පණ ගන්වා, <code>phpMyAdmin</code> වෙත පිවිසෙන්න. එහිදී, <code>pos_system</code> නමින් නව දත්ත සමුදායක් (database) නිර්මාණය කරන්න.</li>
+                <li><strong><code>.env</code> ගොනුව සැකසීම:</strong> ඔබගේ Laravel ව්‍යාපෘතියේ මූල ෆෝල්ඩරයේ ඇති <code>.env</code> ගොනුව VS Code එකෙන් විවෘත කරන්න. එහි ඇති දත්ත සමුදා සම්බන්ධතා තොරතුරු, ඔබ දැන් සෑදූ දත්ත සමුදායට ගැලපෙන පරිදි වෙනස් කරන්න.
+                    <pre><code class="language-ini">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pos_system
+DB_USERNAME=root
+DB_PASSWORD=
+</code></pre>
+                    (XAMPP හි සාමාන්‍යයෙන් username එක <code>root</code> වන අතර, password එකක් නොමැත).
+                </li>
+                <li><strong>Model සහ Migration නිර්මාණය කිරීම:</strong> දත්ත සමුදායේ ව්‍යුහය (schema) කේතය මගින් පාලනය කිරීමට Laravel, <strong>Migrations</strong> භාවිතා කරයි. අපි <code>Product</code> model එක සහ ඊට අදාළ migration ගොනුව එකවර සෑදීමට Artisan භාවිතා කරමු.
+                    <pre><code class="language-bash">php artisan make:model Product -m</code></pre>
+                </li>
+                <li><strong>Migration ගොනුව සංස්කරණය කිරීම:</strong> <code>database/migrations/</code> ෆෝල්ඩරයේ අලුතින් සෑදුණු migration ගොනුව විවෘත කරන්න. එහි <code>up</code> method එක තුළ, අපගේ <code>products</code> වගුවට අවශ්‍ය තීරු (columns) නිර්වචනය කරමු.
+                    <pre><code class="language-php">use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id(); // Auto-incrementing Primary Key
+            $table->string('name');
+            $table->decimal('price', 8, 2); // 8 total digits, 2 decimal places
+            $table->integer('quantity')->default(0);
+            $table->timestamps(); // created_at and updated_at columns
+        });
+    }
+    // ... down method
+};
+</code></pre>
+                </li>
+                <li><strong>Migration එක ක්‍රියාත්මක කිරීම:</strong> දැන්, මෙම සැලැස්මට අනුව දත්ත සමුදායේ නියම වගුව නිර්මාණය කිරීමට පහත විධානය ක්‍රියාත්මක කරන්න.
+                    <pre><code class="language-bash">php artisan migrate</code></pre>
+                    දැන් ඔබ phpMyAdmin වෙත ගොස් බැලුවහොත්, <code>products</code> නමින් නව වගුවක් නිර්මාණය වී ඇති ආකාරය දැකගත හැක.
+                </li>
+            </ol>
+    
+            <h2>3 වන කොටස: MVC ක්‍රියාත්මකයි - නිෂ්පාදන ලැයිස්තුගත කිරීම  M-V-C</h2>
+            <p>දැන් අපි MVC රටාව අනුගමනය කරමින්, අපගේ දත්ත සමුදායේ ඇති නිෂ්පාදන, වෙබ් පිටුවක පෙන්වමු.</p>
+            <ol>
+                <li><strong>Controller නිර්මාණය කිරීම:</strong> නිෂ්පාදන සම්බන්ධ සියලුම ඉල්ලීම් (requests) හැසිරවීමට Controller එකක් නිර්මාණය කරමු.
+                    <pre><code class="language-bash">php artisan make:controller ProductController</code></pre>
+                </li>
+                <li><strong>Route (මාර්ගය) නිර්වචනය කිරීම:</strong> පරිශීලකයෙක් <code>/products</code> යන URL එකට පිවිසෙන විට, අප දැන් සෑදූ <code>ProductController</code> එකේ <code>index</code> නම් method එකක් ක්‍රියාත්මක විය යුතු බවට Laravel ට දන්වමු. <code>routes/web.php</code> ගොනුව විවෘත කර පහත කේතය එක් කරන්න.
+                    <pre><code class="language-php">use App\Http\Controllers\ProductController;
+
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+</code></pre>
+                </li>
+                <li><strong>Controller Logic එක ලිවීම:</strong> <code>app/Http/Controllers/ProductController.php</code> ගොනුව විවෘත කර, <code>index</code> method එක නිර්මාණය කරමු.
+                    <pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Product; // අපගේ Product model එක import කරන්න
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::all(); // Eloquent ORM මගින් සියලුම products ලබා ගැනීම
+        return view('products.index', ['products' => $products]);
+    }
+}
+</code></pre>
+                </li>
+                <li><strong>View (Blade Template) එක නිර්මාණය කිරීම:</strong> Controller එකෙන් එවන <code>$products</code> දත්ත පෙන්වීමට View එකක් නිර්මාණය කරමු.
+                    <ul>
+                        <li><code>resources/views/</code> ෆෝල්ඩරය තුළ <code>products</code> නමින් නව ෆෝල්ඩරයක් සාදන්න.</li>
+                        <li>එම <code>products</code> ෆෝල්ඩරය තුළ <code>index.blade.php</code> නමින් නව ගොනුවක් සාදා, පහත කේතය යොදන්න.</li>
+                    </ul>
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;නිෂ්පාදන ලැයිස්තුව&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h1 class="mb-4"&gt;ගබඩාවේ ඇති නිෂ්පාදන&lt;/h1&gt;
+        &lt;table class="table table-bordered table-striped"&gt;
+            &lt;thead class="table-dark"&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;ID&lt;/th&gt;
+                    &lt;th&gt;නම&lt;/th&gt;
+                    &lt;th&gt;මිල (රු.)&lt;/th&gt;
+                    &lt;th&gt;ප්‍රමාණය&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($products as $product)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $product->id }}&lt;/td&gt;
+                        &lt;td&gt;{{ $product->name }}&lt;/td&gt;
+                        &lt;td&gt;{{ number_format($product->price, 2) }}&lt;/td&gt;
+                        &lt;td&gt;{{ $product->quantity }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="4" class="text-center"&gt;No products found.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                </li>
+            </ol>
+            <p>දැන් සර්වරය ක්‍රියාත්මකව තිබියදී (<code>php artisan serve</code>), <code>http://127.0.0.1:8000/products</code> වෙත පිවිසෙන්න. ඔබට "No products found" ලෙස පණිවිඩයක් සහිත හිස් වගුවක් පෙනෙනු ඇත.</p>
+    
+            <hr class="my-5">
+    
+            <h2>සාරාංශය සහ මීළඟ පියවර ✨</h2>
+            <p>සුබ පැතුම්! ඔබ Laravel හි MVC ගෘහ නිර්මාණ ශිල්පය අනුගමනය කරමින්, දත්ත සමුදායකින් දත්ත ලබාගෙන, ඒවා වෙබ් පිටුවක පෙන්වන සම්පූර්ණ ක්‍රියාවලිය සාර්ථකව නිම කළා. මෙය ඕනෑම දත්ත-පදනම් වූ වෙබ් යෙදුමක අත්තිවාරමයි.</p>
+            <p><strong>ඔබට කළ හැකි මීළඟ පියවර:</strong> මෙම යෙදුම තවදුරටත් දියුණු කරන්න. නව නිෂ්පාදන ඇතුළත් කිරීමට HTML form එකක් සහිත create page එකක් නිර්මාණය කරන්න. එම form එකෙන් ලැබෙන දත්ත, Controller එකේ <code>store</code> method එකක් මගින් දත්ත සමුදායට ඇතුළත් කිරීමට උත්සාහ කරන්න.</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+</body>
+</html>

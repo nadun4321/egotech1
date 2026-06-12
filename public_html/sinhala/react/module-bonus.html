@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonus පාඩම: Real-time ක්‍රියාකාරීත්වය (Socket.IO) - React සිංහලෙන්</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .lesson-header {
+            background: linear-gradient(45deg, #0d6efd, #6f42c1);
+            color: white;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+        }
+        .code-block code {
+            color: #f8f9fa;
+        }
+        .terminal-command {
+            background-color: #e9ecef;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .flowchart {
+            text-align: center;
+            padding: 1rem;
+            border: 1px dashed #6c757d;
+            border-radius: .5rem;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-4">
+
+        <header class="lesson-header text-center">
+            <h1>🌟 Bonus පාඩම: Real-time ක්‍රියාකාරීත්වය (Socket.IO)</h1>
+            <p class="lead">අපේ React App එක, බහු-පරිශීලක (multi-user) අත්දැකීමක් බවට පත් කරමු. එක් අයෙක් කරන වෙනසක්, සැමටම සජීවීව පෙනෙන ලෙස සකසමු!</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="card-body">
+                    <h2 class="card-title">"Real-time" යන්නෙහි සැබෑ අරුත කුමක්ද? ⏱️</h2>
+                    <p>
+                        මේ වන විටත්, අපේ React app එක "real-time" ලෙස දැනෙනවා. ඒ, බොත්තමක් click කළ සැනින් කිසිදු page refresh වීමකින් තොරව UI එක update වන නිසයි. මෙය React හි state කළමනාකරණයේ ප්‍රතිඵලයකි. නමුත් මෙය සිදුවන්නේ **එක් පරිශීලකයෙකුගේ browser එක තුල පමණි**.
+                    </p>
+                    <p>
+                        සැබෑ "Real-time" යෙදුමකදී (True real-time application), සිදුවන්නේ ඊට වඩා දෙයකි. එහිදී, එක් පරිශීලකයෙක් (Client A) යම් වෙනසක් කළ විට, එම වෙනස ඒ මොහොතේදීම මධ්‍යම server එකක් හරහා ගොස්, එම යෙදුම භාවිත කරන අනෙක් සියලුම පරිශීලකයින්ට (Client B, Client C, ...) ස්වයංක්‍රීයව ලැබී ඔවුන්ගේ තිරයන් ද update වීමයි.
+                    </p>
+                    <p><strong>ප්‍රායෝගික උදාහරණ:</strong></p>
+                    <ul>
+                        <li><strong>Chat Applications (WhatsApp, Messenger):</strong> ඔබ පණිවිඩයක් යැවූ සැනින්, අනෙක් අයට එය ලැබීම.</li>
+                        <li><strong>Online Gaming:</strong> එක් ක්‍රීඩකයෙක් චලනය වන විට, අනෙක් සියලුම ක්‍රීඩකයින්ට එය පෙනීම.</li>
+                        <li><strong>Collaborative Editing (Google Docs):</strong> කිහිප දෙනෙක් එකම document එකේ type කරන විට, කරන වෙනස්කම් සැමටම සජීවීව පෙනීම.</li>
+                    </ul>
+                    <p>මෙය සිදුකිරීමට, client (browser) සහ server අතර නිරන්තර, දෙපැත්තටම ක්‍රියාත්මක වන සන්නිවේදන මාර්ගයක් (persistent, bidirectional connection) අවශ්‍ය වේ. මේ සඳහා WebSockets නම් තාක්ෂණය බහුලව භාවිත වන අතර, Socket.IO යනු එය ඉතා පහසුවෙන් ක්‍රියාවට නැංවීමට අපට උපකාර වන library එකකි.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-body">
+                    <h2 class="card-title">පියවර 1: Node.js Server එක නිර්මාණය කිරීම 🖥️</h2>
+                    <p>
+                        කවුන්ටරයේ වත්මන් අගය තවදුරටත් එක් එක් browser එකේ වෙන් වෙන්ව තබා නොගෙන, සියලු දෙනාටම පොදු මධ්‍යම ස්ථානයක තබා ගනිමු. මෙම මධ්‍යම ස්ථානය තමයි අපේ **Server** එක. කවුරුන් හෝ කවුන්ටරය වෙනස් කළ විට, ඔවුන් දැනුම් දෙන්නේ server එකටයි. ඉන්පසු server එක විසින් එම නව අගය අනෙක් සැමටම දැනුම් දෙනු ලබයි.
+                    </p>
+                    
+                    <h5 class="mt-4">2.1: Server Project එක සකස් කිරීම</h5>
+                    <p>ඔබේ `react-counter` project folder එකෙන් පිටතට පැමිණ, ඒ අසලින් `server` නමින් අලුත් folder එකක් සාදන්න. ඉන්පසු terminal එකක් open කර, එම `server` folder එකට ඇතුල් වන්න.</p>
+                    <p class="terminal-command"><code>cd path/to/your/projects/server</code></p>
+                    <p>දැන්, මෙම folder එක Node.js project එකක් බවට පත් කිරීමට `npm init -y` command එක run කරන්න. මෙය `package.json` ගොනුවක් සාදනු ඇත.</p>
+                    <p class="terminal-command"><code>npm init -y</code></p>
+                    <p>අපේ server එකට අවශ්‍ය libraries දෙක වන `Express` සහ `Socket.IO` දැන් install කරගනිමු.</p>
+                    <p class="terminal-command"><code>npm install express socket.io</code></p>
+
+                    <h5 class="mt-4">2.2: Server කේතය ලිවීම (`index.js`)</h5>
+                    <p>`server` folder එක තුල `index.js` නමින් අලුත් ගොනුවක් සාදා, පහත සම්පූර්ණ කේතය അതിൽ copy-paste කරන්න. එක් එක් පේළියෙන් සිදුවන්නේ කුමක්දැයි කේතය පහලින් විස්තර කර ඇත.</p>
+                    <div class="code-block">
+                        <code style="display:block; white-space: pre;">
+// server/index.js
+
+const express = require('express');
+const http = require('http');
+const { Server } = require("socket.io");
+
+const app = express();
+const server = http.createServer(app);
+
+// CORS දෝෂ මගහැරවීමට, ඕනෑම origin එකකින් එන සම්බන්ධතා වලට ඉඩ දීම
+const io = new Server(server, {
+  cors: {
+    origin: "*", 
+    methods: ["GET", "POST"]
+  }
+});
+
+// කවුන්ටරයේ අගය server එකේ මතක තබා ගැනීම (Single Source of Truth)
+let count = 0; 
+
+// Client කෙනෙක් connect වූ විට කුමක් කල යුතුද යන්න මෙහි định nghĩa කරයි
+io.on('connection', (socket) => {
+  console.log('✅ a user connected:', socket.id);
+
+  // 1. අලුතින් connect වූ client ට පමණක් වත්මන් 'count' අගය යැවීම
+  socket.emit('count', count);
+
+  // 2. client කෙනෙක් 'increment' event එකක් එව්වොත් සවන් දීම
+  socket.on('increment', (step = 1) => {
+    count += Number(step);
+    // 3. සියලුම clients ලාටම අලුත් 'count' අගය broadcast කිරීම
+    io.emit('count', count); 
+  });
+
+  // 4. client කෙනෙක් 'reset' event එකක් එව්වොත් සවන් දීම
+  socket.on('reset', () => {
+    count = 0;
+    // 5. සියලුම clients ලාටම අලුත් 'count' අගය (0) broadcast කිරීම
+    io.emit('count', count);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('❌ user disconnected:', socket.id);
+  });
+});
+
+const PORT = 3001;
+server.listen(PORT, () => {
+  console.log(`🚀 Socket.IO server running on http://localhost:${PORT}`);
+});
+                        </code>
+                    </div>
+
+                    <div class="alert alert-secondary mt-3">
+                        <strong>කේතය පැහැදිලි කිරීම:</strong>
+                        <ul>
+                            <li><span class="highlight">`io.on('connection', ...)`</span>: Client කෙනෙක් අපේ server එකට connect වූ සැණින් මෙම function එක ක්‍රියාත්මක වේ.</li>
+                            <li><span class="highlight">`socket.emit(...)`</span>: යම් event එකක්, එම මොහොතේ connect වූ **එක් client කෙනෙකුට පමණක්** යැවීමට භාවිත කරයි. (උදා: අලුතින් ආ කෙනාට count එක යැවීම).</li>
+                            <li><span class="highlight">`socket.on(...)`</span>: Client කෙනෙක් එවනු ලබන event එකකට **සවන් දීමට** (listen කිරීමට) server එකේදී භාවිත කරයි.</li>
+                            <li><span class="highlight">`io.emit(...)`</span>: යම් event එකක්, server එකට connect වී සිටින **සියලුම clients ලාට** එකවර යැවීමට (broadcast) භාවිත කරයි. (උදා: count එක update වූ පසු සැමටම දැනුම් දීම).</li>
+                        </ul>
+                    </div>
+
+                    <h5 class="mt-4">2.3: Server එක Run කිරීම</h5>
+                    <p>දැන්, server එකේ terminal එක තුල පහත command එක run කර server එක ආරම්භ කරන්න.</p>
+                    <p class="terminal-command"><code>node index.js</code></p>
+                    <p>ඔබට `🚀 Socket.IO server running on http://localhost:3001` ලෙස පණිවිඩයක් දිස්විය යුතුය. Server එක දැන් සූදානම්!</p>
+
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-body">
+                    <h2 class="card-title">පියවර 2: React Client එක Server එකට සම්බන්ධ කිරීම 🔗</h2>
+                    <p>
+                        දැන් අපේ React app එක (Client), අලුතින් සෑදූ server එක සමග සන්නිවේදනය කරන ලෙස සකස් කරමු.
+                    </p>
+
+                    <h5 class="mt-4">3.1: Client Library එක Install කිරීම</h5>
+                    <p>දැන්, `react-counter` project එකේ terminal එක වෙත ගොස් (අවශ්‍ය නම් අලුත් terminal tab එකක් open කරන්න), Socket.IO client library එක install කරන්න.</p>
+                    <p class="terminal-command"><code>npm install socket.io-client</code></p>
+                    
+                    <h5 class="mt-4">3.2: `Counter.jsx` ගොනුව යාවත්කාලීන කිරීම</h5>
+                    <p>දැන් `localStorage` සහ අනෙකුත් දේවල් අනවශ්‍යයි, මන්ද, කවුන්ටරයේ "සත්‍ය අගය" (source of truth) දැන් තිබෙන්නේ server එකේය. `src/Counter.jsx` ගොනුව open කර, එහි සම්පූර්ණ කේතය පහත කේතයෙන් replace කරන්න.</p>
+                     <div class="code-block">
+                        <code style="display:block; white-space: pre;">
+// src/Counter.jsx
+
+import React, { useState, useEffect } from 'react';
+import { io } from "socket.io-client"; // 1. Client library එක import කිරීම
+
+// 2. අපේ server එකට සම්බන්ධතාවය ගොඩනැගීම
+const socket = io("http://localhost:3001");
+
+export default function Counter() {
+  // වත්මන් count අගය තබා ගැනීමට state එකක්. ආරම්භක අගය server එකෙන් ලැබේ.
+  const [count, setCount] = useState('...');
+  const [step, setStep] = useState(1);
+  
+  // Component එක mount වූ විට socket listeners සකස් කිරීම
+  useEffect(() => {
+    // 3. Server එකෙන් එවන 'count' event එකට සවන් දීම
+    socket.on('count', (newCount) => {
+      setCount(newCount); // Server එකෙන් එවන නව අගයෙන් state එක update කිරීම
+    });
+
+    // 4. Cleanup: Component එක unmount වන විට listener එක ඉවත් කිරීම
+    // මෙය memory leaks වළක්වා ගැනීමට ඉතා වැදගත්!
+    return () => {
+      socket.off('count');
+    };
+  }, []); // [] හිස් නිසා, මෙය component එක mount වන විට එක් වරක් පමණක් run වේ
+
+  // 5. බොත්තම් click කළ විට, state එක update කරනවා වෙනුවට, server එකට event යැවීම
+  const increment = () => socket.emit('increment', step);
+  const decrement = () => socket.emit('increment', -step); // අඩු කිරීමට, ঋণাত্মক step එකක් යැවීම
+  const reset = () => socket.emit('reset');
+
+  return (
+    &lt;div className="counter"&gt;
+      &lt;div className="display"&gt;
+        Count: &lt;strong&gt;{count}&lt;/strong&gt;
+      &lt;/div&gt;
+
+      &lt;div className="controls"&gt;
+        &lt;button onClick={decrement} aria-label="decrement"&gt;-&lt;/button&gt;
+        &lt;button onClick={increment} aria-label="increment"&gt;+&lt;/button&gt;
+        &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="step"&gt;
+        &lt;label&gt;
+          Step:
+          &lt;input
+            type="number"
+            min="1"
+            value={step}
+            onChange={e => setStep(e.target.value)}
+          /&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+                        </code>
+                    </div>
+
+                    <div class="flowchart mt-4">
+                        <p class="mb-1"><strong>නව ක්‍රියාවලිය (New Flow):</strong></p>
+                        <p>User Click ➡️ React `socket.emit()` ➡️ Node.js Server ➡️ Server `io.emit()` ➡️ All Connected React Clients ➡️ `socket.on()` updates state ➡️ UI Re-renders</p>
+                    </div>
+
+                </div>
+            </section>
+            
+             <section class="card">
+                <div class="card-body">
+                    <h2 class="card-title">පියවර 3: The Grand Finale! - අවසන් පරීක්ෂාව 🥳</h2>
+                    <p>
+                        දැන් සියල්ල සූදානම්. අපි අපේ නිර්මාණය ක්‍රියාත්මක කර බලමු!
+                    </p>
+                    <ol>
+                        <li>ඔබේ **server එකේ terminal** එකේ `node index.js` ක්‍රියාත්මක වන බවට වග බලා ගන්න.</li>
+                        <li>ඔබේ **React app එකේ terminal** එකේ `npm run dev` ක්‍රියාත්මක වන බවට වග බලා ගන්න.</li>
+                        <li>දැන්, ඔබේ web browser එකේ අලුත් **windows දෙකක්** (හෝ එකක් normal සහ එකක් incognito) open කර, දෙකේදීම `http://localhost:5173` (හෝ ඔබේ React app URL එක) වෙත පිවිසෙන්න.</li>
+                        <li>එක් window එකක ඇති `+` බොත්තම click කරන්න.</li>
+                    </ol>
+                    <div class="alert alert-success mt-3">
+                        <strong>ප්‍රතිඵලය:</strong> ඔබ එක් window එකක අගය වෙනස් කළ සැනින්, අනෙක් window එකේ ඇති කවුන්ටරයේ අගය ද ඒ මොහොතේදීම update වන ආකාරය ඔබට දැකගත හැකි වනු ඇත! ඔබ සාර්ථකව සම්පූර්ණ Real-time web application එකක් නිර්මාණය කර ඇත!
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="module5.html" class="btn btn-secondary">&laquo; පෙර පාඩම: වැඩිදුර විශේෂාංග</a>
+                <a href="index.html" class="btn btn-success">පාඨමාලාව අවසන් කරන්න &raquo;</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5 mb-3">
+            <p>&copy; 2025 සිංහලෙන් React පාඨමාලාව.</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

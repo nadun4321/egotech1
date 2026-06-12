@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 3 – Tkinter සමඟ UI නිර්මාණය</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        .sidebar { 
+            position: sticky; 
+            top: 1rem; 
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .main-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <nav class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5>📚 පාඨමාලා ඒකක</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="module1.html">ඒකකය 1 – හැඳින්වීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module2.html">ඒකකය 2 – පරිසරය සකසා ගැනීම</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="module3.html">ඒකකය 3 – UI නිර්මාණය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module4.html">ඒකකය 4 – Calculator ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module5.html">ඒකකය 5 – Notes App ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module6.html">ඒකකය 6 – පැකේජ් කිරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module7.html">ඒකකය 7 – අතරමැදි විශේෂාංග</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module8.html">ඒකකය 8 – උසස් GUI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module9.html">ඒකකය 9 – බෙදාහැරීම</a></li>
+                    <li class="nav-item"><a class="nav-link" href="module10.html">ඒකකය 10 – අවසාන ව්‍යාපෘතිය</a></li>
+                    <li class="nav-item"><hr><a class="nav-link" href="index.html">&laquo; මුල් පිටුවට යන්න</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4 main-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">ඒකකය 3 – Tkinter සමඟ UI (පරිශීලක අතුරුමුහුණත) නිර්මාණය</h1>
+            </div>
+            <p>UI (User Interface) යනු මෘදුකාංගයක පරිශීලකයා (user) දකින සහ භාවිතා කරන කොටසයි. එනම්, එහි පෙනුමයි. Tkinter මඟින් මෙම පෙනුම සෑදීම සඳහා අපට "විජට්" (Widgets) නමින් හැඳින්වෙන ගොඩනැගිලි ද්‍රව්‍ය රාශියක් ලබා දේ.</p>
+
+            <h3>🧱 මූලික Widgets: Labels, Buttons, සහ Entry fields</h3>
+            <p>මේවා ඕනෑම මෘදුකාංගයක පාහේ දකින්නට ලැබෙන, අත්‍යවශ්‍යම විජට් වර්ග තුනකි.</p>
+            <ul>
+                <li><strong>Labels (ලේබල්):</strong> මේවා මෘදුකාංගයේ තොරතුරු පෙන්වන පුවරු වැනිය. පරිශීලකයාට වෙනස් කළ නොහැකි මාතෘකා, උපදෙස්, හෝ පණිවිඩ පෙන්වීමට යොදා ගනී.</li>
+                <li><strong>Buttons (බොත්තම්):</strong> යම්කිසි ක්‍රියාවක් ආරම්භ කිරීමට (උදා: "Save", "Delete", "Calculate") පරිශීලකයාට click කිරීමට සලස්වන විජට් එකකි. එය මෘදුකාංගයක ඇති ස්විච් එකක් වැනිය.</li>
+                <li><strong>Entry fields (එන්ට්‍රි ෆීල්ඩ්):</strong> පරිශීලකයාගෙන් තොරතුරු (උදා: නම, වයස, මුරපදය) ලබා ගැනීමට භාවිතා කරන තනි පේළියේ ටෙක්ස්ට් box එකකි.</li>
+            </ul>
+            
+            <hr>
+
+            <h3>📐 Frames සහ Layouts (pack, grid)</h3>
+            <p>අපි මේ විජට්ස් නිර්මාණය කළාට පසුව, ඒවා වින්ඩෝව තුළ පිළිවෙලකට සකස් කළ යුතුය. මේ සඳහා Tkinter අපට "Layout Managers" ලබා දේ. ප්‍රධාන කළමනාකරුවන් දෙදෙනෙකි.</p>
+            
+            <h4>Frames (ෆ්‍රේම්)</h4>
+            <p>Layout Managers ගැන කතා කිරීමට පෙර, Frames ගැන දැන සිටීම වැදගත්. <strong>Frame</strong> යනු අනිත් විජට්ස් ඇතුළේ දමා කාණ්ඩ කිරීමට (group) හැකි, නොපෙනෙන රාමුවක් හෝ පෙට්ටියක් වැනිය. සංකීර්ණ UI නිර්මාණයේදී, කොටස් වලට වෙන් කර වැඩ කිරීම පහසු කිරීමට මෙය ඉතා ප්‍රයෝජනවත් වේ.</p>
+
+            <h4>Layout Managers</h4>
+            <ul>
+                <li>
+                    <strong><code>pack()</code>:</strong> මෙය සරලම ක්‍රමයයි. ඔබ <code>pack()</code> භාවිතා කරන විට, එය ස්වයංක්‍රීයව විජට් එක වින්ඩෝව තුළ ඇති ඉඩ ප්‍රමාණයට අනුව "අසුරනු" ලබයි. සාමාන්‍යයෙන්, එය විජට් එකින් එක, ඉහළ සිට පහළට පිළිවෙලට තබයි. සරල UI සඳහා මෙය ඉතා ඉක්මන් සහ පහසු ක්‍රමයකි.
+                </li>
+                <li>
+                    <strong><code>grid()</code>:</strong> මෙය වඩාත් බලවත් සහ නම්‍යශීලී ක්‍රමයයි. මෙහිදී, වින්ඩෝව නොපෙනෙන වගුවක් මෙන් පේළි (rows) සහ තීරු (columns) වලට බෙදා, ඔබට අවශ්‍ය විජට් එක, අවශ්‍ය පේළියේ සහ තීරුවේ ස්ථානගත කළ හැක. Calculator එකක් වැනි, විජට්ස් නිශ්චිත ස්ථානවල තැබිය යුතු අවස්ථා සඳහා <code>grid()</code> ඉතාම සුදුසු වේ.
+                </li>
+            </ul>
+            <hr>
+
+            <h3>🎨 වර්ණ සහ අක්ෂර මෝස්තර (Fonts) එකතු කිරීම</h3>
+            <p>ඔබේ මෘදුකාංගය වඩාත් ආකර්ෂණීය සහ පරිශීලක-හිතකාමී (user-friendly) කිරීමට, ඔබට විජට් වල පෙනුම වෙනස් කළ හැක.</p>
+            <ul>
+                <li><strong><code>bg</code> (background):</strong> විජට් එකේ පසුබිම් වර්ණය වෙනස් කිරීමට.</li>
+                <li><strong><code>fg</code> (foreground):</strong> විජට් එකේ ඇති අකුරුවල වර්ණය වෙනස් කිරීමට.</li>
+                <li><strong><code>font</code>:</strong> අකුරුවල මෝස්තරය (font family) සහ ප්‍රමාණය (size) වෙනස් කිරීමට.</li>
+            </ul>
+            <p>උදාහරණයක් ලෙස:</p>
+            <pre class="bg-dark text-light p-3 rounded"><code>
+# නිල් පසුබිමක් සහ සුදු අකුරු සහිත බොත්තමක්
+my_button = tk.Button(root, 
+                      text="Click Me", 
+                      fg="white", 
+                      bg="blue", 
+                      font=("Helvetica", 12))
+            </code></pre>
+
+            <hr>
+            
+            <h3>🖱️ බොත්තම් click කිරීම හැසිරවීම (Handling button clicks)</h3>
+            <p>බොත්තමක් click කළ විට කිසිවක් සිදු නොවන්නේ නම්, එයින් කිසිදු ප්‍රයෝජනයක් නැත. බොත්තමක් click කළ විට යම් කාර්යයක් සිදු වීමට සැලැස්වීම සඳහා, අපි Python ශ්‍රිතයක් (function) භාවිතා කර, එය බොත්තමේ <code>command</code> යන විකල්පයට (option) සම්බන්ධ කරමු.</p>
+            <p>පහත උදාහරණය බලන්න:</p>
+            <pre class="bg-dark text-light p-3 rounded"><code>
+# 1. බොත්තම click කළ විට ක්‍රියාත්මක විය යුතු function එක නිර්මාණය කිරීම
+def on_button_click():
+    print("බොත්තම click කරන ලදී!")
+
+# 2. බොත්තම නිර්මාණය කර, 'command' එකට ඉහත function එක ලබා දීම
+# වැදගත්: on_button_click() ලෙස වරහන් යොදන්නේ නැත.
+button = tk.Button(root, text="මාව click කරන්න", command=on_button_click)
+button.pack()
+            </code></pre>
+            <p>දැන්, ඔබ මෙම බොත්තම click කරන සෑම අවස්ථාවකම, "බොත්තම click කරන ලදී!" යන පණිවිඩය ඔබේ terminal/console එකේ දිස්වනු ඇත. දැන් ඔබට පරිශීලකයා සමඟ අන්තර්ක්‍රියා කළ හැකි (interactive) මෘදුකාංග නිර්මාණය කිරීමේ මූලික දැනුම තිබේ!</p>
+            
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-end">
+                    <li class="page-item"><a class="page-link" href="module2.html">පෙර පිටුව</a></li>
+                    <li class="page-item"><a class="page-link" href="module4.html">ඊළඟ පිටුව</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

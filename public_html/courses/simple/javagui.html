@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Java GUI App Tutorial: Swing Greeter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background-color: #5382a1; /* Java Blue */
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.3rem;
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,.03);
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .shell-code {
+            background-color: #333;
+            color: #fff;
+        }
+        code {
+            color: #e6db74;
+        }
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .function {
+            color: #61afef;
+        }
+        .string {
+            color: #98c379;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="hero text-center">
+            <h1 class="display-4">Build a Java Desktop App with Swing ☕</h1>
+            <p class="lead">A Beginner's Guide to Creating a Simple GUI Application.</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">Beyond the Console! 🖥️</h4>
+            <p>You've built applications that run in the command line. Now, let's create an application with a visual, interactive interface that users can click and type into. We'll use **Java Swing**, a built-in GUI toolkit that's part of standard Java.</p>
+            <hr>
+            <p class="mb-0">In this tutorial, we will build a simple **"Greeting App"**. A user will be able to enter their name in a text box, click a button, and see a personalized greeting message.</p>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 0: Prerequisites & Goal 🎯
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Project Goal</h5>
+                <p>To create a simple desktop window with three components:</p>
+                <ul>
+                    <li>A text field to enter a name.</li>
+                    <li>A button to submit the name.</li>
+                    <li>A label to display the greeting.</li>
+                </ul>
+                <h5 class="card-title mt-4">What You'll Need</h5>
+                <ul>
+                    <li><strong>Java Development Kit (JDK)</strong> installed on your system.</li>
+                    <li>A simple text editor or a Java IDE like IntelliJ IDEA, Eclipse, or VS Code.</li>
+                </ul>
+                <div class="alert alert-light mt-3">
+                    <strong>No External Libraries Needed!</strong> Java Swing is included with the standard JDK, so you don't need to download or install anything extra.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 1: The Basic Window (The `JFrame`) 🖼️
+            </div>
+            <div class="card-body">
+                <p>The main window of any Swing application is called a `JFrame`. Let's create a class for our application that extends `JFrame` to inherit all the properties of a window.</p>
+                <p>Create a new file named `GreeterApp.java` and add the following basic structure:</p>
+                <pre><code><span class="keyword">import</span> javax.swing.*;
+
+<span class="keyword">public class</span> GreeterApp <span class="keyword">extends</span> JFrame {
+
+    <span class="comment">// The constructor is where we'll set up our window</span>
+    <span class="keyword">public</span> <span class="function">GreeterApp</span>() {
+        <span class="comment">// 1. Set the title of the window</span>
+        <span class="function">setTitle</span>(<span class="string">"Greeter App"</span>);
+
+        <span class="comment">// 2. Set the size of the window (width, height)</span>
+        <span class="function">setSize</span>(<span class="number">400</span>, <span class="number">150</span>);
+
+        <span class="comment">// 3. Tell the program to exit when the window is closed</span>
+        <span class="function">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+    }
+
+    <span class="keyword">public static void</span> <span class="function">main</span>(String[] args) {
+        <span class="comment">// Create and show the GUI on the Event Dispatch Thread</span>
+        SwingUtilities.<span class="function">invokeLater</span>(() -> {
+            GreeterApp app = <span class="keyword">new</span> <span class="function">GreeterApp</span>();
+            app.<span class="function">setVisible</span>(<span class="keyword">true</span>); <span class="comment">// 4. Make the window visible</span>
+        });
+    }
+}
+</code></pre>
+                <div class="alert alert-light mt-3">
+                    <strong>Key Concept: The Event Dispatch Thread (EDT).</strong> The `SwingUtilities.invokeLater()` is a rule in Swing that ensures all GUI-related code runs on a special, dedicated thread. This keeps the user interface responsive and prevents freezing. For now, just remember to always create and show your `JFrame` inside it.
+                </div>
+            </div>
+        </div>
+        
+        <div class="card my-4">
+            <div class="card-header">
+                Step 2 & 3: Adding Components & Managing Layout 🧩
+            </div>
+            <div class="card-body">
+                <p>An empty window isn't very useful. We need to add our components (also called widgets). We also need a **Layout Manager** to tell Swing how to arrange them.</p>
+                <p>We will use `FlowLayout`, the simplest layout manager, which places components one after another in a row.</p>
+                <p>Let's modify our `GreeterApp.java` file.</p>
+                <pre><code><span class="keyword">import</span> javax.swing.*;
+<span class="keyword">import</span> java.awt.*; <span class="comment">// Import for FlowLayout</span>
+<span class="keyword">import</span> java.awt.event.*; <span class="comment">// Import for event handling (we'll use this in the next step)</span>
+
+<span class="keyword">public class</span> GreeterApp <span class="keyword">extends</span> JFrame {
+
+    <span class="comment">// Declare our components as instance variables</span>
+    <span class="keyword">private</span> JLabel instructionLabel;
+    <span class="keyword">private</span> JTextField nameField;
+    <span class="keyword">private</span> JButton greetButton;
+    <span class="keyword">private</span> JLabel greetingLabel;
+
+    <span class="keyword">public</span> <span class="function">GreeterApp</span>() {
+        <span class="function">setTitle</span>(<span class="string">"Greeter App"</span>);
+        <span class="function">setSize</span>(<span class="number">400</span>, <span class="number">150</span>);
+        <span class="function">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+
+        <span class="comment">// --- LAYOUT ---</span>
+        <span class="comment">// Set the layout manager for the window</span>
+        <span class="function">setLayout</span>(<span class="keyword">new</span> <span class="function">FlowLayout</span>());
+
+        <span class="comment">// --- COMPONENTS ---</span>
+        <span class="comment">// 1. Create the components</span>
+        instructionLabel = <span class="keyword">new</span> <span class="function">JLabel</span>(<span class="string">"Enter your name:"</span>);
+        nameField = <span class="keyword">new</span> <span class="function">JTextField</span>(<span class="number">15</span>); <span class="comment">// 15 is the approximate width</span>
+        greetButton = <span class="keyword">new</span> <span class="function">JButton</span>(<span class="string">"Greet!"</span>);
+        greetingLabel = <span class="keyword">new</span> <span class="function">JLabel</span>(<span class="string">""</span>); <span class="comment">// Initially empty</span>
+
+        <span class="comment">// 2. Add the components to the window's content pane</span>
+        <span class="function">add</span>(instructionLabel);
+        <span class="function">add</span>(nameField);
+        <span class="function">add</span>(greetButton);
+        <span class="function">add</span>(greetingLabel);
+    }
+    
+    <span class="comment">// main method remains the same</span>
+    <span class="keyword">public static void</span> <span class="function">main</span>(String[] args) {
+        SwingUtilities.<span class="function">invokeLater</span>(() -> {
+            GreeterApp app = <span class="keyword">new</span> <span class="function">GreeterApp</span>();
+            app.<span class="function">setVisible</span>(<span class="keyword">true</span>);
+        });
+    }
+}
+</code></pre>
+                 <p>If you compile and run the code now, you'll see a window with all the components arranged in a line. However, clicking the button does nothing yet.</p>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 4: Event Handling (Making it Interactive) ✨
+            </div>
+            <div class="card-body">
+                <p>GUI applications are **event-driven**. They wait for the user to do something (like click a button) and then react to that event. We need to attach an **`ActionListener`** to our button to define what happens when it's clicked.</p>
+                <p>We will add this logic inside the `GreeterApp` constructor, right after we create the components.</p>
+                <pre><code><span class="comment">// ... inside the GreeterApp constructor, after adding components ...</span>
+
+<span class="comment">// --- EVENT HANDLING ---</span>
+<span class="comment">// Add an ActionListener to the button.
+// We'll use a lambda expression for concise code.</span>
+greetButton.<span class="function">addActionListener</span>(e -> {
+    <span class="comment">// This is the code that runs when the button is clicked</span>
+    String name = nameField.<span class="function">getText</span>(); <span class="comment">// Get text from the text field</span>
+    
+    <span class="comment">// Check if the name is not empty</span>
+    <span class="keyword">if</span> (!name.<span class="function">trim</span>().<span class="function">isEmpty</span>()) {
+        greetingLabel.<span class="function">setText</span>(<span class="string">"Hello, "</span> + name + <span class="string">"!"</span>); <span class="comment">// Set the label's text</span>
+    } <span class="keyword">else</span> {
+        greetingLabel.<span class="function">setText</span>(<span class="string">"Please enter a name."</span>);
+    }
+});
+</code></pre>
+                 <div class="alert alert-light mt-3">
+                    <strong>Key Concept: Lambda Expressions.</strong> The `e -> { ... }` syntax is a modern Java feature (Java 8+) called a lambda expression. It's a clean and simple way to provide a block of code to be executed later, which is perfect for event listeners.
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4">
+            <div class="card-header">
+                Step 5: The Complete Program & How to Run It 🏁
+            </div>
+            <div class="card-body">
+                <p>Here is the final, complete code for `GreeterApp.java`. You can copy this into a file and run it.</p>
+                <pre><code><span class="keyword">import</span> javax.swing.*;
+<span class="keyword">import</span> java.awt.*;
+<span class="keyword">import</span> java.awt.event.*;
+
+<span class="keyword">public class</span> GreeterApp <span class="keyword">extends</span> JFrame {
+
+    <span class="keyword">private</span> JLabel instructionLabel;
+    <span class="keyword">private</span> JTextField nameField;
+    <span class="keyword">private</span> JButton greetButton;
+    <span class="keyword">private</span> JLabel greetingLabel;
+
+    <span class="keyword">public</span> <span class="function">GreeterApp</span>() {
+        <span class="function">setTitle</span>(<span class="string">"Greeter App"</span>);
+        <span class="function">setSize</span>(<span class="number">400</span>, <span class="number">150</span>);
+        <span class="function">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        <span class="function">setLayout</span>(<span class="keyword">new</span> <span class="function">FlowLayout</span>());
+
+        instructionLabel = <span class="keyword">new</span> <span class="function">JLabel</span>(<span class="string">"Enter your name:"</span>);
+        nameField = <span class="keyword">new</span> <span class="function">JTextField</span>(<span class="number">15</span>);
+        greetButton = <span class="keyword">new</span> <span class="function">JButton</span>(<span class="string">"Greet!"</span>);
+        greetingLabel = <span class="keyword">new</span> <span class="function">JLabel</span>(<span class="string">""</span>);
+
+        <span class="function">add</span>(instructionLabel);
+        <span class="function">add</span>(nameField);
+        <span class="function">add</span>(greetButton);
+        <span class="function">add</span>(greetingLabel);
+
+        greetButton.<span class="function">addActionListener</span>(e -> {
+            String name = nameField.<span class="function">getText</span>();
+            <span class="keyword">if</span> (!name.<span class="function">trim</span>().<span class="function">isEmpty</span>()) {
+                greetingLabel.<span class="function">setText</span>(<span class="string">"Hello, "</span> + name + <span class="string">"!"</span>);
+            } <span class="keyword">else</span> {
+                greetingLabel.<span class="function">setText</span>(<span class="string">"Please enter a name."</span>);
+            }
+        });
+    }
+
+    <span class="keyword">public static void</span> <span class="function">main</span>(String[] args) {
+        SwingUtilities.<span class="function">invokeLater</span>(() -> {
+            GreeterApp app = <span class="keyword">new</span> <span class="function">GreeterApp</span>();
+            app.<span class="function">setVisible</span>(<span class="keyword">true</span>);
+        });
+    }
+}
+</code></pre>
+                <h5 class="mt-4">How to Run the Application</h5>
+                <p><strong>1. Using an IDE (Recommended):</strong></p>
+                <p>Simply open the `GreeterApp.java` file in IntelliJ, Eclipse, or another Java IDE and click the "Run" button next to the `main` method.</p>
+                <p><strong>2. Using the Command Line:</strong></p>
+                <p>Open a terminal, navigate to the folder where you saved `GreeterApp.java`, and run these two commands:</p>
+                <pre class="shell-code"><code><span class="comment"># Compile the Java code into bytecode</span>
+javac GreeterApp.java
+
+<span class="comment"># Run the compiled program</span>
+java GreeterApp
+</code></pre>
+                <p>A window should appear on your screen. Type your name and click the button!</p>
+                
+            </div>
+        </div>
+        
+        <div class="alert alert-success my-5">
+            <h4 class="alert-heading">Congratulations! You've Built a Java GUI Application! 🎉</h4>
+            <p>You have successfully created a working desktop application with an interactive graphical interface. This is a huge step beyond console programs!</p>
+            <p>You learned the three core concepts of Swing GUI development:</p>
+            <ul>
+                <li><strong>Components:</strong> Creating widgets like `JLabel`, `JTextField`, and `JButton`.</li>
+                <li><strong>Layout Management:</strong> Using a `FlowLayout` to arrange components in a window.</li>
+                <li><strong>Event Handling:</strong> Making the application respond to user actions like button clicks using an `ActionListener`.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">This is the foundation for building much more complex and powerful desktop applications. You can now explore different layout managers (like `BorderLayout` or `GridLayout`), more components, and more complex event handling.</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Object-Oriented Programming (OOP) යනු කුමක්ද? Classes, Objects සහ OOP හි ප්‍රධාන කුළුණු හතර වන Encapsulation, Abstraction, Inheritance, Polymorphism පිළිබඳව සිංහලෙන් ගැඹුරින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="OOP in Sinhala, Object Oriented sinhala tutorial, classes in sinhala, objects in sinhala, ICT notes, programming sinhala">
+    <title>Object-Oriented Programming (OOP) යනු? | සම්පූර්ණ සිංහල මාර්ගෝපදේශය</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; font-size: 1.1rem; }
+        h1, h2, h3, h4 { color: #0056b3; font-weight: 600; }
+        h2 { border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; }
+        code { background-color: #f0f0f0; padding: 3px 6px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+        pre { color: #000; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; font-size: 1em; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        .alert-success { background-color: #e8f5e9; border-left-color: #4caf50; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center">
+        <h1 class="display-4">Object-Oriented Programming (OOP) යනු?</h1>
+        <p class="lead">නූතන මෘදුකාංග ලෝකය පාලනය කරන, කේතකරණයේ විප්ලවීය වෙනසක් කළ ක්‍රමලේඛන චින්තන රටාව (Paradigm) පිළිබඳ ගැඹුරුම විග්‍රහය.</p>
+    </div>
+
+    <p>අපි මීට පෙර ලිපි මාලාවෙන් Variables, Loops, Functions සහ Databases වැනි programming වල මූලිකාංග ගැන ඉගෙන ගත්තා. ඒවායින් අපිට සරල වැඩසටහන් නිර්මාණය කරන්න පුළුවන්. නමුත්, ඔබ ෆේස්බුක් වැනි සමාජ ජාලයක්, Photoshop වැනි සංකීර්ණ මෘදුකාංගයක්, හෝ ඔබ සෙල්ලම් කරන video game එකක් ගැන සිතුවොත්, ඒ වගේ දැවැන්ත පද්ධති නිර්මාණය කරන්නේ කොහොමද? ඒ සඳහා සරල උපදෙස් මාලාවක් (a list of instructions) ලිවීම ප්‍රමාණවත්ද?</p>
+    <p>පිළිතුර 'නැහැ'. ඒ සඳහා අපිට වඩාත් සංවිධානාත්මක, බලවත් චින්තන රටාවක් අවශ්‍ය වෙනවා. අන්න ඒ චින්තන රටාවට තමයි **Object-Oriented Programming (OOP)** හෙවත් **වස්තු-කේන්ද්‍රීය ක්‍රමලේඛනය** කියලා කියන්නේ.</p>
+    <p>OOP කියන්නේ programming language එකක් නෙවෙයි. එය **ක්‍රමලේඛන සුසමාදර්ශයක් (Programming Paradigm)**, එනම්, වැඩසටහන් නිර්මාණය කිරීම සහ ව්‍යුහගත කිරීම පිළිබඳව සිතන ආකාරයක්. සරලවම කිව්වොත්, program එක උපදෙස් මාලාවක් ලෙස දකිනවා වෙනුවට, එකිනෙකා සමඟ ගනුදෙනු කරන **"වස්තූන්" (Objects)** එකතුවක් ලෙස දකින එක තමයි OOP වලින් වෙන්නේ.</p>
+    
+    <h4>මේ ලිපියෙන් අපි OOP ලෝකයට කිමිදෙමු:</h4>
+    <ul>
+        <li>OOP වලට පෙර තිබූ Procedural Programming සහ OOP අතර වෙනස.</li>
+        <li>OOP හි මූලිකම ඒකකය වන <strong>වස්තුව (Object)</strong> සහ එහි <strong>Blueprint</strong> එක වන <strong>පන්තිය (Class)</strong> යනු කුමක්ද?</li>
+        <li>OOP හි නොසෙල්වෙන පදනම වන ප්‍රධාන කුළුණු හතර: <strong>Encapsulation, Abstraction, Inheritance, සහ Polymorphism</strong>.</li>
+        <li>OOP භාවිතා කිරීමේ අතිවිශාල වාසි මොනවාද?</li>
+    </ul>
+
+    <hr>
+
+    <h2>1. Procedural Programming සිට OOP දක්වා: වෙනස කුමක්ද? 🤔</h2>
+    <p>OOP තේරුම් ගැනීමට පෙර, ඊට පෙර පැවති ප්‍රධාන ක්‍රමය වන **Procedural Programming** ගැන කෙටියෙන් දැන සිටීම වැදගත්. C, Pascal, FORTRAN වැනි භාෂා මේ ක්‍රමයට අයත්.</p>
+    <ul>
+        <li><strong>Procedural Programming (ක්‍රියා පටිපාටිගත ක්‍රමලේඛනය):</strong> මෙය හරියට කෑම වට්ටෝරුවක් (Recipe) වගේ. Program එක යනු ඉහළ සිට පහළට, පියවරෙන් පියවර ක්‍රියාත්මක වන උපදෙස් (procedures or functions) මාලාවක්. දත්ත (Data) සහ එම දත්ත මත ක්‍රියාත්මක වන Functions වෙන් වෙන්ව පවතිනවා.</li>
+        <li><strong>Object-Oriented Programming (වස්තු-කේන්ද්‍රීය ක්‍රමලේඛනය):</strong> මෙය හරියට LEGO වලින් සෙල්ලම් කරනවා වගේ. අපි මුලින්ම විවිධ වර්ගයේ LEGO කෑලි (Objects) නිර්මාණය කරගන්නවා. සෑම කෑල්ලකටම ඒකටම ආවේණික හැඩයක් (Data) සහ වෙනත් කෑලි සමඟ සම්බන්ධ විය හැකි ආකාරයක් (Functions) තියෙනවා. ඉන්පසු, අපි මේ කෑලි එකිනෙක සම්බන්ධ කරලා අපිට අවශ්‍ය ඕනෑම දෙයක් (ගෙයක්, වාහනයක්) නිර්මාණය කරනවා. මෙහිදී දත්ත සහ Functions එකට බැඳී, තනි ඒකකයක් ලෙස පවතිනවා.</li>
+    </ul>
+
+    <div class="alert alert-info">
+        OOP හි ප්‍රධාන අදහස නම්, සංකීර්ණ පද්ධතියක්, එකිනෙකා සමඟ සන්නිවේදනය කරන, ස්වයං-අන්තර්ගත (self-contained) වස්තූන් සමූහයකට කැඩීමයි.
+    </div>
+
+    <hr>
+
+    <h2>2. OOP හි මූලිකාංග: වස්තූන් (Objects) සහ පන්ති (Classes) 🧱</h2>
+    <p>OOP ලෝකයේ සෑම දෙයක්ම පාහේ ගොඩනැගී ඇත්තේ මේ සංකල්ප දෙක මතයි.</p>
+
+    <h3>2.1 වස්තුවක් (Object) යනු කුමක්ද?</h3>
+    <p>අප අවට ලෝකය දෙස බලන්න. ඒක පිරිලා තියෙන්නේ වස්තූන්ගෙන්: මනුෂ්‍යයෙක්, බල්ලෙක්, පෑනක්, මෝටර් රථයක්. මේ සෑම වස්තුවකටම ප්‍රධාන ලක්ෂණ දෙකක් තියෙනවා:</p>
+    <ol>
+        <li><strong>තත්ත්වය / ගුණාංග (State / Attributes / Properties):</strong> එම වස්තුව විස්තර කරන දත්ත. (උදා: මෝටර් රථයක නම්, <strong>වර්ණය, වෙළඳ නාමය, මාදිලිය, වත්මන් වේගය</strong>).</li>
+        <li><strong>හැසිරීම / ක්‍රියාකාරීත්වය (Behavior / Methods):</strong> එම වස්තුවට කළ හැකි ක්‍රියා. (උදා: මෝටර් රථයක නම්, <strong>එන්ජිම පණ ගැන්වීම, නැවැත්වීම, වේගය වැඩි කිරීම, තිරිංග යෙදීම</strong>).</li>
+    </ol>
+    <p>Programming වලදී Object එකක් කියන්නෙත් මේකෙම ඩිජිටල් ආකෘතියක්. **Object එකක් යනු, ඊට අදාළ දත්ත (Attributes) සහ එම දත්ත මත ක්‍රියාත්මක වන ශ්‍රිත (Methods) එකට එකතු කර සෑදූ මෘදුකාංග ඒකකයකි.**</p>
+    
+    <h3>2.2 පන්තියක් (Class) යනු කුමක්ද?</h3>
+    <p>Object එකක් යනු සැබෑවටම පවතින දෙයක් නම්, Class එකක් යනු එම Object එක නිර්මාණය කිරීමට භාවිතා කරන **සැලැස්ම (Blueprint)** හෝ **අච්චුව (Template)** වේ.</p>
+    <p>මෝටර් රථ කර්මාන්ත ශාලාවක් ගැන සිතන්න. ඔවුන් එකම මාදිලියේ මෝටර් රථ දහස් ගණනක් නිෂ්පාදනය කරනවා. මේ සෑම මෝටර් රථයක්ම (Objects) වෙනස් වෙන්න පුළුවන් (එකක් රතු, එකක් නිල්). නමුත් ඒ සියල්ලම නිර්මාණය කරන්නේ එකම ඉංජිනේරු සැලැස්ම (Blueprint) භාවිතා කරලයි. අන්න ඒ සැලැස්ම තමයි **Class** එක.</p>
+    
+    <div class="alert alert-success">
+        <strong>Class vs. Object:</strong> Class එක යනු මෝටර් රථයේ සැලැස්මයි. Object එකක් යනු ඒ සැලැස්මෙන් නිර්මාණය කළ, අපිට පදවන්න පුළුවන්, සැබෑ මෝටර් රථයයි. Class එකක් යනු තාර්කික (logical) දෙයකි, Object එකක් යනු භෞතිකව (physically - in memory) පවතින දෙයකි. එක Class එකකින් Objects විශාල ප්‍රමාණයක් නිර්මාණය කළ හැක. මේ Objects නිර්මාණය කිරීමේ ක්‍රියාවලියට **Instantiation** යැයි කියනු ලැබේ.
+    </div>
+
+    <h3>2.3 Python වලින් සරල Class සහ Object උදාහරණයක්</h3>
+    <p>Java, C++, C#, Python වැනි බොහෝ නූතන භාෂා OOP සඳහා සහාය දක්වයි. අපි Python භාවිතා කර `Car` class එකක් සහ objects කිහිපයක් හදමු.</p>
+    <pre><code># 1. පන්තිය නිර්වචනය කිරීම (Creating the Blueprint)
+class Car:
+    # Constructor Method: Object එකක් හදනකොට මුලින්ම ක්‍රියාත්මක වෙන method එක
+    def __init__(self, brand, model, color):
+        # Attributes (ගුණාංග)
+        self.brand = brand
+        self.model = model
+        self.color = color
+        self.is_engine_on = False
+
+    # Methods (ක්‍රියාකාරීත්වය)
+    def start_engine(self):
+        self.is_engine_on = True
+        print(f"The {self.brand} {self.model}'s engine is now on. Vroom!")
+
+    def stop_engine(self):
+        self.is_engine_on = False
+        print(f"The {self.brand} {self.model}'s engine is now off.")
+
+# 2. පන්තියෙන් වස්තූන් නිර්මාණය කිරීම (Creating actual cars from the blueprint)
+my_car = Car("Toyota", "Corolla", "Red")
+your_car = Car("Honda", "Civic", "Blue")
+
+# 3. වස්තූන්ගේ attributes සහ methods භාවිතා කිරීම
+print(f"My car is a {my_car.color} {my_car.brand}.") # Accessing attributes
+print(f"Your car is a {your_car.color} {your_car.brand}.")
+
+my_car.start_engine() # Calling a method
+your_car.start_engine()
+your_car.stop_engine()
+</code></pre>
+    <p>මෙහි `Car` යනු Class එකයි. `my_car` සහ `your_car` යනු එම Class එකෙන් සෑදූ Objects (instances) දෙකකි.</p>
+    
+    <hr>
+    
+    <h2>3. OOP හි ප්‍රධාන කුළුණු හතර (The Four Pillars of OOP) 🏛️</h2>
+    <p>OOP හි බලය සහ අලංකාරය රැඳී පවතින්නේ එහි මූලික මූලධර්ම හෙවත් කුළුණු හතර මතයි. මේවා තේරුම් ගැනීම OOP ප්‍රගුණ කිරීමට අත්‍යවශ්‍ය වේ.</p>
+    
+    <h3>3.1 පළමු කුළුණ: Encapsulation (ඇසුරුම්කරණය)</h3>
+    <p>Encapsulation යනු **දත්ත (attributes) සහ එම දත්ත මත ක්‍රියාත්මක වන methods, එකට එකතු කර, තනි ඒකකයක් (Class/Object) ලෙස "ඇසිරීමයි".** මෙය හරියට බෙහෙත් කරලක් (capsule) වගෙයි. කරලේ ප්ලාස්ටික් ආවරණය, ඇතුළේ ඇති බෙහෙත් කුඩු ටික බාහිර ලෝකයෙන් ආරක්ෂා කර තබා ගනී.</p>
+    <p>මෙහි ප්‍රධාන අරමුණ වන්නේ **දත්ත සැඟවීම (Data Hiding)** යි. එනම්, object එකක ඇති දත්ත වලට පිටතින් කෙලින්ම, පාලනයකින් තොරව ප්‍රවේශ වීම සහ වෙනස් කිරීම වැළැක්වීමයි. ඔබට එම දත්ත සමඟ ගනුදෙනු කිරීමට අවශ්‍ය නම්, ඔබ ඒ සඳහා object එක විසින්ම සපයා ඇති public methods භාවිතා කළ යුතුය. අපේ `Car` උදාහරණයේ, `is_engine_on` attribute එක කෙලින්ම වෙනස් කරනවා වෙනුවට, `start_engine()` සහ `stop_engine()` methods භාවිතා කිරීම හොඳ පුරුද්දකි.</p>
+    <ul>
+        <li><strong>වාසිය:</strong> දත්තවල ආරක්ෂාව සහ ඒකාග්‍රතාවය (integrity) තහවුරු වේ. Object එක ස්වයං-අන්තර්ගත "කළු පෙට්ටියක්" (black box) බවට පත් වේ, එමගින් කේතය නඩත්තු කිරීම සහ දෝෂ නිවැරදි කිරීම පහසු වේ.</li>
+    </ul>
+
+    <h3>3.2 දෙවන කුළුණ: Abstraction (වියුක්තකරණය)</h3>
+    <p>Abstraction යනු **සංකීර්ණ ක්‍රියාකාරීත්වය සඟවා, පරිශීලකයාට අවශ්‍ය අත්‍යවශ්‍ය තොරතුරු පමණක් පෙන්වීමයි.** ඔබ මෝටර් රථයක් පදවන විට, ඔබ භාවිතා කරන්නේ සුක්කානම, ඇක්සලරේටරය, සහ තිරිංග පමණි. එන්ජිම ඇතුළේ ඉන්ධන දැවෙන ආකාරය, ගියර් මාරු වන ආකාරය වැනි සංකීර්ණ දේවල් ඔබ දැනගත යුතු නැත. මෝටර් රථය එම සංකීර්ණත්වය ඔබෙන් "සඟවා" (abstracted away) ඇත.</p>
+    <p>Programming වලදී, Abstraction මගින් අපි පරිශීලකයාට සරල interface එකක් (public methods) ලබා දෙන අතර, එම methods ඇතුළේ සිදුවන සංකීර්ණ ක්‍රියාවලිය සඟවා තබමු. `my_car.start_engine()` කියා call කළ විට, එය ඇතුළේ spark plug, fuel injection වැනි ක්‍රියාවලි සිය ගණනක් සිදු විය හැකි නමුත්, අපිට පෙනෙන්නේ සරල method call එක පමණි.</p>
+    <ul>
+        <li><strong>Encapsulation සහ Abstraction අතර සම්බන්ධය:</strong> Encapsulation යනු දත්ත සහ methods එකට බැඳීමේ *ක්‍රමවේදයයි*. Abstraction යනු එමගින් ලැබෙන *ප්‍රතිඵලයයි* (සංකීර්ණත්වය සැඟවීම).</li>
+        <li><strong>වාසිය:</strong> කේතය භාවිතා කිරීම ඉතා පහසු වේ. අභ්‍යන්තර ක්‍රියාකාරීත්වය වෙනස් කළද, එය භාවිතා කරන බාහිර කේතයට බලපෑමක් සිදු නොවේ.</li>
+    </ul>
+
+    <h3>3.3 තෙවන කුළුණ: Inheritance (පරම්පරාගතය)</h3>
+    <p>Inheritance යනු **එක් class එකක් (Child Class / Subclass) විසින් තවත් class එකක (Parent Class / Superclass) attributes සහ methods උරුම කර ගැනීමේ හැකියාවයි.** මෙය හරියට දරුවන් දෙමව්පියන්ගෙන් ගති ලක්ෂණ උරුම කර ගන්නවා වගෙයි. මෙමගින් කේතය නැවත නැවත ලිවීම (code duplication) වලක්වා ගත හැක.</p>
+    <p>Inheritance මගින් **"IS-A"** සම්බන්ධතාවයක් නිරූපණය කරයි. උදාහරණයක් ලෙස:</p>
+    <ul>
+        <li>A `SportsCar` **IS-A** `Car`.</li>
+        <li>A `Car` **IS-A** `Vehicle`.</li>
+        <li>A `Dog` **IS-A** `Animal`.</li>
+    </ul>
+
+    <h4>Python උදාහරණය:</h4>
+    <p>අපි මුලින්ම පොදු `Vehicle` class එකක් හදමු. ඉන්පසු, එයින් `Car` සහ `Motorcycle` යන class දෙක උරුම කරවමු.</p>
+    <pre><code># Parent Class (Superclass)
+class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+        print("Vehicle object created.")
+
+    def move(self):
+        print("Moving forward...")
+
+# Child Class (Subclass) that inherits from Vehicle
+class Car(Vehicle):
+    def __init__(self, brand, doors):
+        super().__init__(brand) # Call parent's constructor
+        self.doors = doors
+        print("Car object created.")
+
+    def honk(self):
+        print("Beep beep!")
+
+# Another Child Class
+class Motorcycle(Vehicle):
+    def wheelie(self):
+        print("Doing a cool wheelie!")
+
+my_new_car = Car("Nissan", 4)
+my_motorcycle = Motorcycle("Yamaha")
+
+my_new_car.move() # 'move' method is inherited from Vehicle
+my_new_car.honk() # 'honk' is its own method
+
+my_motorcycle.move() # Inherited method
+my_motorcycle.wheelie() # Own method
+</code></pre>
+    <p>මෙහි `Car` සහ `Motorcycle` යන class දෙකටම `Vehicle` class එකේ ඇති `move()` method එක උරුම වී ඇත, එබැවින් එය නැවත ලිවීමට අවශ්‍ය නැත.</p>
+    <ul>
+        <li><strong>වාසිය:</strong> කේතය නැවත භාවිතා කිරීම (Code Reusability) සහ සංවිධානය කිරීම ඉතා පහසු වේ.</li>
+    </ul>
+
+    <h3>3.4 හතරවන කුළුණ: Polymorphism (බහුරූපතාව)</h3>
+    <p>Polymorphism යනු ග්‍රීක වචනයක් වන අතර, එහි තේරුම **"බොහෝ ආකාර (many forms)"** යන්නයි. OOP වලදී, polymorphism යනු **විවිධ classes වලට අයත් objects, එකම නම ඇති method එකකට, තමන්ටම ආවේණික ආකාරයට ප්‍රතිචාර දැක්වීමේ හැකියාවයි.**</p>
+    <p>සරලම උදාහරණය නම් "+" ලකුණයි. සංඛ්‍යා (`int`) දෙකක් අතර යෙදූ විට එය **එකතු කිරීමක්** (`5 + 3 = 8`) සිදු කරයි. නමුත් string දෙකක් අතර යෙදූ විට එය **සම්බන්ධ කිරීමක්** (`"hello" + "world" = "helloworld"`) සිදු කරයි. එකම ක්‍රියාකරු (`+`) විවිධ දත්ත වර්ග මත විවිධ ආකාරයට හැසිරේ.</p>
+    <p>Inheritance සමඟ මෙය ඉතා බලවත් වේ. Parent class එකේ ඇති method එකක්, child class එකේදී වෙනස් ආකාරයකට ක්‍රියාත්මක වන ලෙස නැවත ලිවිය හැක. ഇതിന് **Method Overriding** എന്ന് പറയുന്നു.</p>
+
+    <h4>Python උදාහරණය:</h4>
+    <pre><code>class Animal:
+    def speak(self):
+        print("Some generic animal sound")
+
+class Dog(Animal):
+    # Overriding the parent's speak method
+    def speak(self):
+        print("Woof woof!")
+
+class Cat(Animal):
+    # Overriding the parent's speak method
+    def speak(self):
+        print("Meow!")
+
+# Create a list of different animal objects
+animals = [Dog(), Cat(), Animal()]
+
+# Call the same method on different objects
+for animal in animals:
+    animal.speak()
+</code></pre>
+    <p><strong>ප්‍රතිදානය (Output):</strong></p>
+    <pre><code>Woof woof!
+Meow!
+Some generic animal sound
+</code></pre>
+    <p>මෙම උදාහරණයේ, අපි `animal.speak()` යන එකම method call එක භාවිතා කළත්, `Dog` object එක වෙනස් විදිහකටත්, `Cat` object එක වෙනස් විදිහකටත් ප්‍රතිචාර දක්වයි. මේක තමයි Polymorphism.</p>
+    <ul>
+        <li><strong>වාසිය:</strong> නම්‍යශීලී (flexible) සහ ව්‍යාප්ත කළ හැකි (extensible) පද්ධති නිර්මාණය කිරීමට ඉඩ සලසයි.</li>
+    </ul>
+    
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>Object-Oriented Programming යනු හුදෙක් කේත ලියන ක්‍රමයක් පමණක් නොවේ; එය සංකීර්ණ ගැටළු විසඳීම සඳහා වූ බලවත් චින්තන මෙවලමකි. එය අපට සැබෑ ලෝකය, මෘදුකාංගයක් තුළ වඩාත් තාත්විකව නිරූපණය කිරීමට ඉඩ සලසයි.</p>
+    <p>අපි ඉගෙන ගත් ප්‍රධාන කරුණු:</p>
+    <ul>
+        <li>OOP හිදී, වැඩසටහන් ගොඩනගන්නේ එකිනෙක හා සම්බන්ධ <strong>Objects</strong> (වස්තූන්) මගිනි.</li>
+        <li><strong>Class</strong> (පන්තිය) යනු Objects නිර්මාණය කිරීමට භාවිතා කරන සැලැස්ම (Blueprint) වේ.</li>
+        <li><strong>Encapsulation:</strong> දත්ත සහ methods එකට ඇසිරීම.</li>
+        <li><strong>Abstraction:</strong> සංකීර්ණත්වය සඟවා, සරල බව පෙන්වීම.</li>
+        <li><strong>Inheritance:</strong> කේතය නැවත භාවිතා කිරීම සඳහා ගුණාංග උරුම කර ගැනීම.</li>
+        <li><strong>Polymorphism:</strong> එකම ක්‍රියාවකට විවිධ ආකාරයෙන් ප්‍රතිචාර දැක්වීමේ හැකියාව.</li>
+    </ul>
+    <p>ඔබ Java, C#, Python, C++ වැනි භාෂාවක් ඉගෙන ගනිමින් සිටින්නේ නම්, OOP මූලධර්ම පිළිබඳව මනා අවබෝධයක් ලබා ගැනීම, ඔබව සාමාන්‍ය කේත රචකයෙකුගේ සිට දක්ෂ මෘදුකාංග නිර්මාණ ශිල්පියෙකු දක්වා ඔසවා තබනු ඇත. මෙම සංකල්ප භාවිතා කර කුඩා ව්‍යාපෘති නිර්මාණය කරමින් පුහුණු වීම, මේවා ප්‍රගුණ කිරීමට ඇති හොඳම මාර්ගයයි.</p>
+    <p><strong>ඊළඟට කුමක්ද?</strong> ඔබ දැන් programming වල මූලික සහ උසස් සංකල්ප රැසක් දන්නවා. O/L සහ A/L විභාග සඳහා මෙම දැනුම ඉතා වැදගත්. අපගේ ඊළඟ ලිපි මාලාවෙන්, අපි **O/L ICT විභාග සටහන්** පිළිබඳව අවධානය යොමු කරමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

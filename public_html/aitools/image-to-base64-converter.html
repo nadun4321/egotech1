@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image to Base64 Converter - Free Online Tool</title>
+    <meta name="description" content="Easily convert any image (JPG, PNG, GIF, SVG) into a Base64 encoded string. Get the ready-to-use data URI for embedding in HTML and CSS.">
+    <meta name="keywords" content="image to base64, base64 converter, image encoder, data uri, embed image in html, css background image, online tool">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .converter-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #upload-label {
+            cursor: pointer;
+            border: 2px dashed #dee2e6;
+            display: block;
+            padding: 40px 20px;
+            transition: background-color 0.2s ease;
+        }
+        #upload-label:hover {
+            background-color: #e9ecef;
+        }
+        #image-preview {
+            max-width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border: 1px solid #dee2e6;
+        }
+        .output-textarea {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="https://egotechworld.com/aitools/list.php">EgoTechWorld AI Tools</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Image to Base64 Converter</h1>
+            <p class="lead">Convert your images into a text-based format for direct embedding.</p>
+        </header>
+
+        <div class="card converter-card">
+            <div class="card-body p-4 text-center">
+                <input type="file" id="image-upload" class="d-none" accept="image/*">
+                <label for="image-upload" id="upload-label" class="rounded">
+                    <i class="bi bi-upload fs-1 text-primary"></i>
+                    <h5 class="mt-2">Click to Upload Image</h5>
+                    <p class="text-muted mb-0">or drag and drop here</p>
+                </label>
+
+                <div id="results-container" class="d-none text-start mt-4">
+                    <div class="row g-4">
+                        <div class="col-lg-5 text-center">
+                            <h5 class="mb-3">Image Preview</h5>
+                            <img id="image-preview" src="" alt="Image Preview" class="rounded">
+                            <div id="image-info" class="mt-2 text-muted small"></div>
+                        </div>
+                        <div class="col-lg-7" id="copy-container">
+                            <div class="mb-3">
+                                <label for="output-data-uri" class="form-label fw-bold">CSS Background Rule</label>
+                                <div class="input-group">
+                                    <textarea id="output-data-uri" class="form-control output-textarea" rows="4" readonly></textarea>
+                                    <button class="btn btn-outline-secondary copy-btn" data-target="output-data-uri" title="Copy"><i class="bi bi-clipboard"></i></button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="output-html-img" class="form-label fw-bold">HTML Image Tag</label>
+                                <div class="input-group">
+                                    <textarea id="output-html-img" class="form-control output-textarea" rows="4" readonly></textarea>
+                                    <button class="btn btn-outline-secondary copy-btn" data-target="output-html-img" title="Copy"><i class="bi bi-clipboard"></i></button>
+                                </div>
+                            </div>
+                             <div class="mb-3">
+                                <label for="output-base64" class="form-label fw-bold">Raw Base64 String</label>
+                                <div class="input-group">
+                                    <textarea id="output-base64" class="form-control output-textarea" rows="4" readonly></textarea>
+                                    <button class="btn btn-outline-secondary copy-btn" data-target="output-base64" title="Copy"><i class="bi bi-clipboard"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is Base64 Encoding?</h2>
+            <p><strong>Base64</strong> is a method of encoding binary data (like an image) into a text-based format using a specific set of 64 ASCII characters. The resulting text string is known as a <strong>Data URI</strong> or <strong>Data URL</strong>. This allows you to embed the image's data directly into a file, such as an HTML or CSS document, instead of loading it from a separate file.</p>
+            
+            <h3 class="mt-4">Why Embed Images with Base64?</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Pros</h5>
+                    <ul>
+                        <li><strong>Reduces HTTP Requests:</strong> The browser doesn't need to make a separate network request to fetch the image, which can speed up the initial rendering of a page.</li>
+                        <li><strong>Portability:</strong> An HTML file with embedded images can be easily shared as a single file without needing an associated image folder.</li>
+                        <li><strong>Prevents Caching Issues:</strong> Ensures the image is always loaded with the CSS or HTML, avoiding problems with outdated cached images.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Cons</h5>
+                    <ul>
+                        <li><strong>Increased File Size:</strong> Base64 encoding increases the data size by approximately 33%. A 30KB image becomes a ~40KB text string.</li>
+                        <li><strong>No Browser Caching:</strong> Unlike external images, Base64 data is re-downloaded every time the host HTML or CSS file is requested, as it cannot be cached separately.</li>
+                        <li><strong>Less Readable Code:</strong> Large Base64 strings can make your HTML and CSS files harder to read and maintain.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-3"><strong>Best Practice:</strong> Base64 encoding is ideal for very small, critical images like logos, icons, or background patterns that are needed for the initial page view. It is generally not recommended for large images where the file size increase and lack of caching would negatively impact performance.</p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const imageUpload = document.getElementById('image-upload');
+            const uploadLabel = document.getElementById('upload-label');
+            const resultsContainer = document.getElementById('results-container');
+            const imagePreview = document.getElementById('image-preview');
+            const imageInfo = document.getElementById('image-info');
+            const copyContainer = document.getElementById('copy-container');
+
+            const outputs = {
+                dataUri: document.getElementById('output-data-uri'),
+                htmlImg: document.getElementById('output-html-img'),
+                base64: document.getElementById('output-base64')
+            };
+            
+            const formatBytes = (bytes) => {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            };
+
+            const displayResults = (dataUrl, file) => {
+                imagePreview.src = dataUrl;
+                imageInfo.textContent = `${file.name} (${formatBytes(file.size)})`;
+
+                const rawBase64 = dataUrl.split(',')[1];
+                
+                outputs.dataUri.value = `background-image: url('${dataUrl}');`;
+                outputs.htmlImg.value = `<img src="${dataUrl}" alt="${file.name}">`;
+                outputs.base64.value = rawBase64;
+                
+                resultsContainer.classList.remove('d-none');
+            };
+
+            const handleFileSelect = (file) => {
+                if (!file || !file.type.startsWith('image/')) return;
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    displayResults(e.target.result, file);
+                };
+                reader.readAsDataURL(file);
+            };
+
+            // --- Event Listeners ---
+            imageUpload.addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+
+            // Drag and Drop
+            uploadLabel.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadLabel.classList.add('bg-light');
+            });
+            uploadLabel.addEventListener('dragleave', () => {
+                uploadLabel.classList.remove('bg-light');
+            });
+            uploadLabel.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadLabel.classList.remove('bg-light');
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelect(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Copy buttons (using event delegation)
+            copyContainer.addEventListener('click', (e) => {
+                const button = e.target.closest('.copy-btn');
+                if (!button) return;
+
+                const targetId = button.dataset.target;
+                const targetTextarea = document.getElementById(targetId);
+                
+                if (targetTextarea && targetTextarea.value) {
+                    navigator.clipboard.writeText(targetTextarea.value).then(() => {
+                        const originalIcon = button.innerHTML;
+                        button.innerHTML = '<i class="bi bi-check-lg"></i>';
+                        button.classList.add('btn-success');
+                        setTimeout(() => {
+                            button.innerHTML = originalIcon;
+                            button.classList.remove('btn-success');
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

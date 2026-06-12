@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 2: පළමු App එක</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+                            <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">Angular Fast Track</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>පාඩම 2: පළමු Angular App එක නිර්මාණය කිරීම 🚀</h1>
+        <p class="lead">Angular CLI භාවිතා කර අපගේ පළමු project එක සාදා එය run කර බලමු.</p>
+        <hr>
+
+        <h2>Project එක නිර්මාණය කිරීම</h2>
+        <p>Command Prompt (CMD) හෝ Terminal එක open කර, ඔබට project එක සෑදීමට අවශ්‍ය folder එකට යන්න (උදා: Desktop). ඉන්පසු පහත command එක run කරන්න. මෙහි `counter-app` යනු අපගේ project එකේ නමයි.</p>
+        <pre class="bg-light p-3 rounded"><code>ng new counter-app</code></pre>
+        <p>මෙම process එක අතරතුරදී, Angular CLI ඔබෙන් ප්‍රශ්න කිහිපයක් අසනු ඇත:</p>
+        <ul>
+            <li>`Would you like to add Angular routing?` - දැනට `N` (No) ලෙස type කර Enter කරන්න.</li>
+            <li>`Which stylesheet format would you like to use?` - `CSS` තෝරා Enter කරන්න.</li>
+        </ul>
+        <p>මීටපසු, Angular CLI විසින් අවශ්‍ය සියලුම files සහ folders අප වෙනුවෙන් නිර්මාණය කරනු ඇත.</p>
+
+        <h2>Project එක Run කිරීම</h2>
+        <p>Project එක සෑදූ පසු, එම folder එකට ඇතුළු වී app එක run කිරීමට පහත commands භාවිතා කරන්න.</p>
+        <pre class="bg-light p-3 rounded"><code>cd counter-app
+ng serve --open</code></pre>
+        <p><code>ng serve</code> command එක මගින් development server එකක් start කරන අතර, <code>--open</code> මගින් ස්වයංක්‍රීයව ඔබගේ web browser එකේ `http://localhost:4200/` ලිපිනය open කරනු ඇත. ඔබට එහි Angular හි default welcome page එක දැකගත හැකිවනු ඇත.</p>
+
+        <a href="angular-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+  </body>
+</html>

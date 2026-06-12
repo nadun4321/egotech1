@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ක්ලවුඩ් පරිගණනය (Cloud Computing) - AWS/Azure | මොඩියුලය 18</title>
+    <meta name="description" content="නූතන යෙදුම් ක්‍රියාත්මක වන යටිතල පහසුකම් ගැන ඉගෙන ගන්න. ක්ලවුඩ් පරිගණනය යනු කුමක්ද? එහි වාසි මොනවාද? IaaS, PaaS, SaaS යන සේවා ආකෘති සහ AWS, Azure වැනි ප්‍රධාන සැපයුම්කරුවන් පිළිබඳව හැඳින්වීමක්.">
+    <meta name="keywords" content="cloud computing sinhala, what is cloud computing, aws sinhala, azure sinhala, iaas paas saas, cloud services sri lanka, ක්ලවුඩ් පරිගණනය, amazon web services, microsoft azure">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .service-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .service-card h4 {
+            color: #1a237e;
+        }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 18: ක්ලවුඩ් පරිගණනය (Cloud Computing - AWS/Azure)</h1>
+            <p class="lead mb-0">නූතන මෘදුකාංග ලෝකය බලගන්වන යටිතල පහසුකම්.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>ක්ලවුඩ් පරිගණනය යනු කුමක්ද?</h3>
+            <p>
+                අතීතයේදී, වෙබ් අඩවියක් හෝ මෘදුකාංගයක් ක්‍රියාත්මක කිරීමට අවශ්‍ය වූ විට, සමාගමකට භෞතික සේවාදායක (physical servers) මිලදී ගැනීමට, ඒවා තැබීමට ස්ථානයක් (data center) සකස් කිරීමට, ජාලගත කිරීමට, සහ ඒවායේ නඩත්තුව සහ ආරක්ෂාව පිළිබඳව වගකීම ගැනීමට සිදු විය. මෙය අධික පිරිවැයක් සහ කාලයක් ගතවන, නම්‍යශීලී නොවන ක්‍රියාවලියකි.
+            </p>
+            <p>
+                <strong>ක්ලවුඩ් පරිගණනය (Cloud Computing)</strong> යනු මෙම ගැටළුවට විසඳුමයි. සරලවම කිවහොත්, මෙය අන්තර්ජාලය හරහා, ඔබට අවශ්‍ය පරිගණක සම්පත් (සේවාදායක, දත්ත ගබඩා, මෘදුකාංග) "කුලියට" ගැනීමේ ක්‍රමයයි. ඔබ භාවිතා කරන සම්පත් සඳහා පමණක් ගෙවීම (pay-as-you-go) මෙහිදී සිදුවේ.
+            </p>
+            <p>
+                <strong>උපමාව:</strong> මෙය හරියට විදුලිය 💡 භාවිතා කරනවා වැනිය. ඔබගේ නිවසට විදුලිය ලබා ගැනීමට, ඔබ ජෙනරේටරයක් මිලදී ගෙන, ඉන්ධන ගසා, එය නඩත්තු කරන්නේ නැත. ඒ වෙනුවට, ඔබ ජාතික විදුලිබල පද්ධතියට (the cloud) සම්බන්ධ වී, ඔබ භාවිතා කරන විදුලි ප්‍රමාණයට පමණක් බිල ගෙවයි. ඔබට වැඩිපුර විදුලිය අවශ්‍ය නම්, එය ක්ෂණිකව ලබා ගත හැක (scalability). ක්ලවුඩ් පරිගණනයද එසේමය.
+            </p>
+
+            <h3>වලාකුළු සේවා ආකෘති (Cloud Service Models)</h3>
+            <p>"Pizza as a Service" 🍕 උපමාවෙන් අපි මේවා තේරුම් ගනිමු.</p>
+
+            <div class="service-card">
+                <h4>1. IaaS (Infrastructure as a Service)</h4>
+                <p><strong>මෙහිදී ඔබට ලැබෙන්නේ:</strong> මූලික යටිතල පහසුකම් (virtual servers, storage, networking). 
+                <br><strong>ඔබගේ වගකීම:</strong> මෙහෙයුම් පද්ධතිය (OS) ස්ථාපනය කිරීමේ සිට, යෙදුම ක්‍රියාත්මක කිරීම දක්වා සියල්ල.
+                <br><strong>Pizza උපමාව:</strong> ඔබට පීසා සෑදීමට මුළුතැන්ගෙය, උඳුන සහ අමුද්‍රව්‍ය ලැබේ. පීසා එක ඔබ විසින්ම සාදා ගත යුතුය. (උපරිම පාලනය ඔබට). 
+                <br><strong>උදාහරණ:</strong> Amazon EC2, Microsoft Azure VMs.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h4>2. PaaS (Platform as a Service)</h4>
+                <p><strong>මෙහිදී ඔබට ලැබෙන්නේ:</strong> යෙදුම ක්‍රියාත්මක කිරීමට සූදානම් කළ වේදිකාවක් (platform). යටිතල පහසුකම් කළමනාකරණය කරන්නේ ක්ලවුඩ් සැපයුම්කරු විසිනි.
+                <br><strong>ඔබගේ වගකීම:</strong> ඔබගේ කේතය සහ දත්ත කළමනාකරණය කිරීම පමණි.
+                <br><strong>Pizza උපමාව:</strong> ඔබට සූදානම් කළ පීසා එකක් (take-and-bake) ලැබේ. ඔබ කළ යුත්තේ එය ඔබගේ උඳුනේ පුළුස්සා ගැනීම පමණි.
+                <br><strong>උදාහරණ:</strong> Heroku, AWS Elastic Beanstalk.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h4>3. SaaS (Software as a Service)</h4>
+                <p><strong>මෙහිදී ඔබට ලැබෙන්නේ:</strong> සම්පූර්ණයෙන්ම ක්‍රියාත්මක වන, භාවිතයට සූදානම් මෘදුකාංගයක්.
+                <br><strong>ඔබගේ වගකීම:</strong> මෘදුකාංගය භාවිතා කිරීම පමණි. කිසිදු තාක්ෂණික කළමනාකරණයක් අවශ්‍ය නැත.
+                <br><strong>Pizza උපමාව:</strong> ඔබ ආපන ශාලාවකට ගොස්, පිළියෙල කළ පීසා එකක් ඇණවුම් කර, එය අනුභව කරයි.
+                <br><strong>උදාහරණ:</strong> Gmail, Netflix, Salesforce.
+                </p>
+            </div>
+
+            <h3>වලාකුළු දැවැන්තයන්: AWS සහ Azure</h3>
+            <p>ක්ලවුඩ් සේවා සපයන සමාගම් බොහෝමයක් තිබුණත්, ලොව ප්‍රමුඛයන් වන්නේ:</p>
+            <ul>
+                <li><strong>Amazon Web Services (AWS):</strong> වෙළඳපොළේ ප්‍රමුඛයා වන අතර, වඩාත්ම පුළුල් සේවා පරාසයක් ලබා දෙයි. 2006 දී ආරම්භ විය.</li>
+                <li><strong>Microsoft Azure:</strong> දෙවන ස්ථානයේ පසුවන අතර, විශේෂයෙන්ම Microsoft නිෂ්පාදන භාවිතා කරන විශාල ව්‍යාපාර (enterprises) අතර ඉතා ජනප්‍රියයි.</li>
+                <li><strong>Google Cloud Platform (GCP):</strong> තෙවන ස්ථානයේ පසුවන අතර, දත්ත විශ්ලේෂණය (Data Analytics) සහ යන්ත්‍ර ඉගෙනුම (Machine Learning) යන ක්ෂේත්‍රවල ඉහළ හැකියාවක් පෙන්වයි.</li>
+            </ul>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                ක්ලවුඩ් පරිගණනය යනු අද දවසේ මෘදුකාංග සංවර්ධනයේ පදනමයි. කුඩා ආරම්භක ව්‍යාපාරයක (startup) සිට දැවැන්ත ගෝලීය සමාගම් දක්වා, සියලු දෙනාටම අවශ්‍ය පරිගණක බලය, නම්‍යශීලී බව සහ විශ්වාසනීයත්වය ලබා දීමට එය සමත් වී ඇත. DevOps, Microservices වැනි සියලුම නූතන සංකල්ප ක්‍රියාත්මක වන්නේ ක්ලවුඩ් යටිතල පහසුකම් මතයි.
+            </p>
+            <p>
+                අපි මේ දක්වා වෙබ්-පාදක යෙදුම් (web-based applications) පිළිබඳව වැඩි අවධානයක් යොමු කළෙමු. නමුත්, මෘදුකාංග ලෝකයේ තවත් විශාල කොටසක් වන්නේ ජංගම දුරකථන සඳහා වන යෙදුම්ය. අපගේ ඊළඟ මොඩියුලයෙන්, අපි <strong>"ජංගම යෙදුම් සංවර්ධනය (Mobile App Development)"</strong> පිළිබඳව හැඳින්වීමක් ලබා ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

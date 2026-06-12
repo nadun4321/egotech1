@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Complete Live CRUD App - Sinhala Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+        .action-btns {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="p-5 mb-4 bg-success text-white rounded-3">
+            <div class="container-fluid py-4">
+                <h1 class="display-5 fw-bold">Module 10: සම්පූර්ණ Live CRUD යෙදුමක්</h1>
+                <p class="col-md-10 fs-5">
+                    සුභ පැතුම්! ඔබ පාඨමාලාවේ අවසානයට පැමිණ ඇත. දැන් අපි පෙර පාඩම් වල ඉගෙනගත් සියල්ල එකතු කර සම්පූර්ණ Live CRUD (Create, Read, Update, Delete) යෙදුමක් නිර්මාණය කරමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                
+                <h2>1. The Final Application Interface (HTML)</h2>
+                <p>
+                    මෙම යෙදුම සඳහා අපට අවශ්‍ය සියලුම HTML කොටස්—Add form, user table, edit modal, සහ delete modal—එකම file එකක අඩංගු වේ.
+                </p>
+                <p>
+                    ඔබගේ project folder එකේ, <code>live-crud-app.html</code> නමින් අලුත් file එකක් සාදා පහත <strong>HTML කේතය</strong> ඇතුලත් කරන්න.
+                </p>
+
+                <div class="code-block">
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;Complete Live CRUD App&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="container mt-5"&gt;
+    &lt;h1&gt;User Management Dashboard&lt;/h1&gt;
+    &lt;p&gt;A complete single-page application to manage users without page reloads.&lt;/p&gt;
+
+    &lt;!-- Add User Form --&gt;
+    &lt;div class="card mb-4"&gt;
+        &lt;div class="card-header"&gt;Add New User&lt;/div&gt;
+        &lt;div class="card-body"&gt;
+            &lt;form id="addUserForm"&gt;
+                &lt;div class="row"&gt;
+                    &lt;div class="col-md-5 mb-2"&gt;&lt;input type="text" id="name" class="form-control" placeholder="Name" required&gt;&lt;/div&gt;
+                    &lt;div class="col-md-5 mb-2"&gt;&lt;input type="email" id="email" class="form-control" placeholder="Email" required&gt;&lt;/div&gt;
+                    &lt;div class="col-md-2 mb-2"&gt;&lt;button type="submit" class="btn btn-primary w-100"&gt;Add User&lt;/button&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="messageDiv"&gt;&lt;/div&gt;
+    &lt;div id="userTableDiv"&gt;Loading...&lt;/div&gt;
+
+    &lt;!-- Edit User Modal --&gt;
+    &lt;div class="modal fade" id="editUserModal"&gt;
+        &lt;div class="modal-dialog"&gt;
+            &lt;div class="modal-content"&gt;
+                &lt;div class="modal-header"&gt;&lt;h5 class="modal-title"&gt;Edit User&lt;/h5&gt;&lt;/div&gt;
+                &lt;div class="modal-body"&gt;
+                    &lt;form id="editUserForm"&gt;
+                        &lt;input type="hidden" id="editUserId"&gt;
+                        &lt;div class="mb-3"&gt;&lt;input type="text" id="editName" class="form-control" required&gt;&lt;/div&gt;
+                        &lt;div class="mb-3"&gt;&lt;input type="email" id="editEmail" class="form-control" required&gt;&lt;/div&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+                &lt;div class="modal-footer"&gt;
+                    &lt;button type="button" class="btn btn-secondary" data-bs-dismiss="modal"&gt;Cancel&lt;/button&gt;
+                    &lt;button type="button" id="saveChangesBtn" class="btn btn-primary"&gt;Save Changes&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Delete Confirmation Modal --&gt;
+    &lt;div class="modal fade" id="deleteConfirmModal"&gt;
+        &lt;div class="modal-dialog"&gt;
+            &lt;div class="modal-content"&gt;
+                &lt;div class="modal-header"&gt;&lt;h5 class="modal-title"&gt;Confirm Deletion&lt;/h5&gt;&lt;/div&gt;
+                &lt;div class="modal-body"&gt;Are you sure?&lt;/div&gt;
+                &lt;div class="modal-footer"&gt;
+                    &lt;button type="button" class="btn btn-secondary" data-bs-dismiss="modal"&gt;Cancel&lt;/button&gt;
+                    &lt;button type="button" id="confirmDeleteBtn" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script src="app-script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <hr class="my-4">
+
+                <h2>2. The Complete Application Logic (JavaScript)</h2>
+                <p>
+                    මෙම JavaScript file එක අපගේ යෙදුමේ මොළයයි. සියලුම Ajax calls, event listeners, සහ DOM manipulations මෙහි අඩංගු වේ. 
+                    <code>app-script.js</code> නමින් අලුත් file එකක් සාදා පහත සම්පූර්ණ කේතය ඇතුලත් කරන්න.
+                </p>
+                <div class="code-block">
+<pre><code>document.addEventListener('DOMContentLoaded', function() {
+    // --- DOM Elements ---
+    const addUserForm = document.getElementById('addUserForm');
+    const userTableDiv = document.getElementById('userTableDiv');
+    const messageDiv = document.getElementById('messageDiv');
+    
+    // --- Modals ---
+    const editModal = new bootstrap.Modal(document.getElementById('editUserModal'));
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+
+    // --- Modal Buttons & Forms ---
+    const saveChangesBtn = document.getElementById('saveChangesBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    
+    let userIdToDelete = null;
+
+    // --- 1. READ: Function to fetch and display all users ---
+    function fetchUsers() {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', 'fetch-data.php', true);
+        xhr.onload = function() {
+            if (this.status === 200) {
+                const users = JSON.parse(this.responseText);
+                let output = `&lt;table class="table table-bordered table-striped"&gt;&lt;thead&gt;&lt;tr&gt;
+                              &lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;
+                              &lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;`;
+                users.forEach(user => {
+                    output += `&lt;tr id="user-${user.id}"&gt;
+                                &lt;td&gt;${user.id}&lt;/td&gt;
+                                &lt;td&gt;${user.name}&lt;/td&gt;
+                                &lt;td&gt;${user.email}&lt;/td&gt;
+                                &lt;td class="action-btns"&gt;
+                                    &lt;button class="btn btn-sm btn-primary btn-edit" data-id="${user.id}"&gt;Edit&lt;/button&gt;
+                                    &lt;button class="btn btn-sm btn-danger btn-delete" data-id="${user.id}"&gt;Delete&lt;/button&gt;
+                                &lt;/td&gt;
+                               &lt;/tr&gt;`;
+                });
+                output += '&lt;/tbody&gt;&lt;/table&gt;';
+                userTableDiv.innerHTML = output;
+            }
+        };
+        xhr.send();
+    }
+
+    // --- 2. CREATE: Handle Add User Form Submission ---
+    addUserForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const params = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
+        
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'insert-data.php', true);
+        xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+        xhr.onload = function() {
+            if (this.status === 200) {
+                const response = JSON.parse(this.responseText);
+                if (response.status === 'success') {
+                    addUserForm.reset();
+                    fetchUsers(); // Refresh table
+                }
+                // Show message (e.g., in a toast or alert)
+            }
+        };
+        xhr.send(params);
+    });
+
+    // --- 3. UPDATE & 4. DELETE: Event Delegation for Edit/Delete Buttons ---
+    userTableDiv.addEventListener('click', function(e) {
+        // --- Handle Edit Button Click ---
+        if (e.target.classList.contains('btn-edit')) {
+            const userId = e.target.getAttribute('data-id');
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'get-user.php?id=' + userId, true);
+            xhr.onload = function() {
+                if (this.status === 200) {
+                    const user = JSON.parse(this.responseText);
+                    document.getElementById('editUserId').value = user.id;
+                    document.getElementById('editName').value = user.name;
+                    document.getElementById('editEmail').value = user.email;
+                    editModal.show();
+                }
+            };
+            xhr.send();
+        }
+
+        // --- Handle Delete Button Click ---
+        if (e.target.classList.contains('btn-delete')) {
+            userIdToDelete = e.target.getAttribute('data-id');
+            deleteModal.show();
+        }
+    });
+
+    // --- Handle "Save Changes" in Edit Modal ---
+    saveChangesBtn.addEventListener('click', function() {
+        const id = document.getElementById('editUserId').value;
+        const name = document.getElementById('editName').value;
+        const email = document.getElementById('editEmail').value;
+        const params = `id=${id}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'update-data.php', true);
+        xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+        xhr.onload = function() {
+            if (this.status === 200) {
+                editModal.hide();
+                fetchUsers(); // Refresh table
+            }
+        };
+        xhr.send(params);
+    });
+
+    // --- Handle "Confirm Delete" in Delete Modal ---
+    confirmDeleteBtn.addEventListener('click', function() {
+        if (userIdToDelete) {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete-data.php', true);
+            xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (this.status === 200) {
+                    deleteModal.hide();
+                    fetchUsers(); // Refresh table
+                }
+            };
+            xhr.send('id=' + userIdToDelete);
+            userIdToDelete = null;
+        }
+    });
+
+    // --- Initial Load ---
+    fetchUsers();
+});
+</code></pre>
+                </div>
+                
+                <hr class="my-4">
+
+                <h2>3. PHP Backend Files</h2>
+                <p>
+                    මෙම යෙදුම ක්‍රියාත්මක වීමට පෙර පාඩම් වලදී අප සෑදූ සියලුම PHP backend files අවශ්‍ය වේ. ඔබගේ project folder එකේ පහත files සියල්ල ඇති බවට වග බලා ගන්න:
+                </p>
+                <ul>
+                    <li><code>db.php</code> (Database Connection)</li>
+                    <li><code>fetch-data.php</code> (Read all users)</li>
+                    <li><code>insert-data.php</code> (Create a user)</li>
+                    <li><code>get-user.php</code> (Read a single user for editing)</li>
+                    <li><code>update-data.php</code> (Update a user)</li>
+                    <li><code>delete-data.php</code> (Delete a user)</li>
+                </ul>
+
+                <div class="alert alert-success" role="alert">
+                    <h4 class="alert-heading">පාඨමාලාව සාර්ථකව නිම කිරීම ගැන ඔබට උණුසුම් සුභ පැතුම්!</h4>
+                    <p>
+                        ඔබ දැන් JavaScript, PHP, සහ MySQL භාවිතා කරමින්, නවීන, dynamic, single-page web applications නිර්මාණය කිරීමේ මූලික කුසලතා ලබා ඇත. මෙම දැනුම ඔබගේ ඉදිරි web development ගමනට ශක්තිමත් අඩිතාලමක් වනු ඇත.
+                    </p>
+                </div>
+
+                <div class="d-flex justify-content-start mt-5">
+                    <a href="module9.html" class="btn btn-secondary">&laquo; Previous Module</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center p-3">
+        <p class="mb-0">&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

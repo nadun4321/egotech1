@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 5 – Eloquent Relationships සහ දත්ත සම්බන්ධ කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #FF2D20; /* Laravel Red */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 5</h1>
+            <p class="lead">Eloquent Relationships සහ දත්ත සම්බන්ධ කිරීම</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>දත්ත සමුදායේ වගු අතර ඇති තාර්කික සම්බන්ධතා (උදා: නිෂ්පාදනයක් ප්‍රවර්ගයකට අයත් වීම) Eloquent Models තුළ නිර්වචනය කිරීමට සහ එමගින් සංකීර්ණ SQL JOIN queries වෙනුවට, ඉතා සරල සහ කියවීමට පහසු කේත ලිවීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">1</span> Eloquent Relationships යනු මොනවාද?</h5>
+            </div>
+            <div class="card-body">
+                <p>Eloquent Relationships මගින් ඔබගේ දත්ත සමුදා වගු අතර ඇති සම්බන්ධතා Models තුළ functions ලෙස නිර්වචනය කිරීමට ඉඩ සලසයි. මෙමගින් ඔබට අදාළ දත්ත ඉතා පහසුවෙන් ලබාගත හැක.</p>
+                <p>උදාහරණයක් ලෙස, නිෂ්පාදනයක ප්‍රවර්ගයේ නම ලබාගැනීමට, SQL `JOIN` විධානයක් ලිවීම වෙනුවට, `$product->category->name` වැනි සරල syntax එකක් භාවිතා කළ හැක.</p>
+                <h6>ප්‍රධාන සම්බන්ධතා වර්ග:</h6>
+                <ul>
+                    <li>`hasOne`: එක්-පේළියකට-එක්-පේළියක් සම්බන්ධතාවය. (උදා: User කෙනෙකුට එක් Phone එකක් තිබීම).</li>
+                    <li>`hasMany`: එක්-පේළියකට-පේළි-කිහිපයක් සම්බන්ධතාවය. (උදා: එක් Category එකකට Products කිහිපයක් තිබීම).</li>
+                    <li>`belongsTo`: `hasMany` සම්බන්ධතාවයේ ප්‍රතිවිරුද්ධ පැත්ත. (උදා: එක් Product එකක් එක් Category එකකට අයත් වීම).</li>
+                    <li>`belongsToMany`: පේළි-කිහිපයකට-පේළි-කිහිපයක් සම්බන්ධතාවය (Many-to-Many).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-danger me-2">2</span> Models තුළ සම්බන්ධතා නිර්වචනය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>සම්බන්ධතා නිර්වචනය කරන්නේ අදාළ Model ගොනු තුළ, කිසිදු arguments නොගන්නා public function එකක් ලෙසය.</p>
+                
+                <p><strong>`Product` model (`app/Models/Product.php`):</strong></p>
+                <p>සෑම නිෂ්පාදනයක්ම එක් ප්‍රවර්ගයකට **අයත් වේ** (`belongsTo`).</p>
+                <div class="code-block">
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    // ...
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+}
+                </div>
+
+                <p class="mt-3"><strong>`Category` model (`app/Models/Category.php`):</strong></p>
+                <p>සෑම ප්‍රවර්ගයකටම නිෂ්පාදන **කිහිපයක් තිබිය හැක** (`hasMany`).</p>
+                 <div class="code-block">
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Category extends Model
+{
+    // ...
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+}
+                 </div>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: සම්බන්ධතා ගොඩනගා, ගතික ඩ්‍රොප්ඩවුන් මෙනුවක් සෑදීම</h4>
+            
+            <p><strong>පියවර 1: Models තුළ Relationships නිර්වචනය කිරීම</strong></p>
+            <p>ඉහත උදාහරණ වල පෙන්වා ඇති පරිදි, ඔබගේ `Product.php` සහ `Category.php` model ගොනු විවෘත කර, `category()` සහ `products()` යන relationship functions දෙක නිර්වචනය කරන්න. එලෙසම, `Sale` සහ `User` අතර ද (`Sale` `belongsTo` `User`) සම්බන්ධතාවයක් ගොඩනගන්න.</p>
+
+            <p class="mt-3"><strong>පියවර 2: Controller එකෙන් අදාළ දත්ත ලබාගැනීම (Eager Loading)</strong></p>
+            <p>නිෂ්පාදන ලැයිස්තුව පෙන්වන විට, එක් එක් නිෂ්පාදනය සඳහා වෙන වෙනම category එක ලබාගැනීමට query කිරීම (N+1 ගැටළුව) වෙනුවට, `with()` method එක භාවිතයෙන් සියලුම නිෂ්පාදන සමඟම ඒවාට අදාළ ප්‍රවර්ග දත්ත ද එකම query එකකින් ලබාගත හැක. මෙය **Eager Loading** ලෙස හැඳින්වේ.</p>
+            <p>`ProductController` හි `index()` method එක මෙසේ වෙනස් කරන්න:</p>
+            <div class="code-block">
+// In ProductController.php -> index()
+$products = Product::with('category')->latest()->get();
+return view('products.index', compact('products'));
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: View එකේ Relationship එක භාවිත කිරීම</strong></p>
+            <p>`products/index.blade.php` ගොනුවේ, ප්‍රවර්ගය පෙන්වන කොටස මෙසේ වෙනස් කරන්න. දැන් අපට `$product->category` ලෙස අදාළ Category model එකටත්, `$product->category->name` ලෙස එහි නමටත් සෘජුවම පිවිසිය හැක.</p>
+            <div class="code-block">
+&lt;!-- In products/index.blade.php --&gt;
+&lt;td&gt;{{ $product->category->name ?? 'N/A' }}&lt;/td&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 4: නිෂ්පාදන ෆෝරමයට ගතික ඩ්‍රොප්ඩවුන් මෙනුවක් සෑදීම</strong></p>
+            <p>`ProductController` හි `create()` method එක තුළ, සියලුම ප්‍රවර්ග ලබාගෙන, එය `create` view එකට යවන්න.</p>
+            <div class="code-block">
+// In ProductController.php -> create()
+$categories = Category::all();
+return view('products.create', compact('categories'));
+            </div>
+            <p>දැන් `products/create.blade.php` ගොනුවේ, ප්‍රවර්ග තෝරාගැනීමේ ඩ්‍රොප්ඩවුන් මෙනුව මෙලෙස සකසන්න:</p>
+            <div class="code-block">
+&lt;select name="category_id" class="form-control"&gt;
+    @foreach ($categories as $category)
+        &lt;option value="{{ $category->id }}"&gt;{{ $category->name }}&lt;/option&gt;
+    @endforeach
+&lt;/select&gt;
+            </div>
+            <p class="mt-2">මෙම පියවර `edit` view එක සඳහා ද සිදු කරන්න. දැන් ඔබට ප්‍රවර්ග කළමනාකරණ පිටුවෙන් නව ප්‍රවර්ග එකතු කළ විට, ඒවා ස්වයංක්‍රීයව නිෂ්පාදන ෆෝරමයේ දිස්වනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module4.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 4)</a>
+            <a href="module6.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 6) ››</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

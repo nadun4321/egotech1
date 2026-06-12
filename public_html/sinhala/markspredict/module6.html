@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Model Training - ML Model එක පුහුණු කරමු | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 6 of our Sinhala Machine Learning course. Learn how to train (fit) your Linear Regression model using X and y data with scikit-learn. Understand what coefficients and intercept values mean after training.">
+    <meta name="keywords" content="model training sinhala, scikit-learn fit method, model.fit(X, y), machine learning coefficients, model intercept, training vs testing data split, egotechworld, fit a model">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module6.html">
+
+    <meta property="og:title" content="Module 6: Model Training - ML Model එක පුහුණු කරමු">
+    <meta property="og:description" content="This is where the magic happens! Feed your data to the model and watch it learn the patterns. Understand the .fit() command and what the model learns.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module6-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module6.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f_fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #d1ecf1;
+            border-left: 5px solid #0dcaf0;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #6f42c1;
+        }
+        .important-note {
+            background-color: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 6 of 10</p>
+            <h1>Model Training</h1>
+            <p class="lead mt-3">මෙතන තමයි මැජික් එක වෙන්නේ! අපේ දත්ත, model එකට ලබා දී, රටා ඉගෙන ගන්නා ආකාරය බලමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module5.html">Module 5</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 6: Model Training</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>පෙර මොඩියුල වලදී, අපි අපගේ ව්‍යාපෘතියට අවශ්‍ය අත්තිවාරම සකස් කළෙමු. අපි දත්ත නිර්මාණය කළා, Pandas භාවිතයෙන් ඒවා DataFrame එකකට ගෙනාවා, ඒවා X (Features) සහ y (Target) ලෙස වෙන් කළා, අවසානයේදී, එම දත්ත වලින් ඉගෙන ගැනීමට Linear Regression නම් ඇල්ගොරිතමය තෝරා ගත්තා. අපගේ "ශිෂ්‍යයා" (<span class="key-term">model</span>) සහ ඔහුගේ "පාඩම් පොත්" (<span class="key-term">X</span> සහ <span class="key-term">y</span>) දැන් සූදානම්. දැන් කාලයයි, ඉගෙනීමේ ක්‍රියාවලිය ආරම්භ කිරීමට.</p>
+            <p>
+                Machine Learning වලදී, මෙම ඉගෙනීමේ ක්‍රියාවලියට කියන නම තමයි <span class="key-term">Model Training</span> හෙවත් <span class="key-term">"ආකෘතිය පුහුණු කිරීම"</span>. සමහර විට මෙය <span class="key-term">"Fitting the model"</span> ලෙසද හඳුන්වයි. මන්ද, අපි කරන්නේ අපගේ දත්ත ලක්ෂ්‍යයන්ට වඩාත්ම ගැළපෙන (best fit) රේඛාව සොයා ගැනීමට model එකට පැවසීමයි. මෙම මොඩියුලයේදී, අපි Scikit-learn හි එක් සරල විධානයකින් මෙම සම්පූර්ණ ක්‍රියාවලියම සිදු කරන ආකාරය ඉගෙන ගනිමු.
+            </p>
+
+            <h2>Train / Fit a Model using X and y</h2>
+            <p>
+                Scikit-learn library එක නිර්මාණය කර ඇත්තේ ඉතාමත් සරල සහ ස්ථාවර අතුරු මුහුණතක් (consistent API) සහිතවයි. බොහෝ ඇල්ගොරිතම පුහුණු කිරීම සඳහා එකම function එක භාවිතා කරයි. ඒ තමයි <span class="key-term">`.fit()`</span> method එක.
+            </p>
+            
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> අපේ `model` object එක, කිසිවක් නොදන්නා, නමුත් ඉගෙන ගැනීමට සූදානම් බුද්ධිමත් ශිෂ්‍යයෙක් කියා සිතන්න. `.fit()` method එක call කිරීම, හරියටම ඒ ශිෂ්‍යයාට, "මෙන්න ඔයාගේ ප්‍රශ්න පත්‍රය (X) සහ මෙන්න ඒවට අදාළ පිළිතුරු පත්‍රය (y), දැන් මේ දෙකම හොඳට අධ්‍යයනය කරලා, මේවා අතර තියෙන සම්බන්ධය පාඩම් කරගන්න" කියා පවසනවා වැනිය. </p>
+            </div>
+            
+            <p>
+                `.fit()` method එක, තර්ක දෙකක් (two arguments) බලාපොරොත්තු වේ:
+            </p>
+            <ol>
+                <li><strong>Features (X):</strong> ප්‍රශ්න පත්‍රය. අපගේ දත්ත වල `Math`, `Science`, සහ `English` ලකුණු අඩංගු DataFrame එක.</li>
+                <li><strong>Target (y):</strong> පිළිතුරු පත්‍රය. අපගේ දත්ත වල `FinalScore` අඩංගු Pandas Series එක.</li>
+            </ol>
+            <p>
+                අපගේ code එකේදී, එය ක්‍රියාත්මක වන්නේ මෙසේය:
+            </p>
+            <div class="code-concept">
+                <span class="comment"># We continue from Module 5 where we created the 'model' object</span><br>
+                <span class="comment"># and from Module 4 where we created X and y</span><br><br>
+                
+                <span class="comment"># The training step! This is where the learning happens.</span><br>
+                model.fit(X, y)
+            </div>
+            <p>
+                එපමණයි! මෙම තනි code පේළිය ක්‍රියාත්මක වූ විට, Scikit-learn විසින් තිරය පිටුපස (behind the scenes) බොහෝ දේ සිදු කරයි. Linear Regression ඇල්ගොරිතමය, අප ලබා දුන් X සහ y දත්ත විශ්ලේෂණය කර, සියලුම දත්ත ලක්ෂ්‍යයන්ට ඇති සාමාන්‍ය දෝෂය (average error) අවම වන, හොඳම `m` (coefficients) සහ `c` (intercept) අගයන් ගණනය කරයි. මෙම ක්‍රියාවලිය අවසන් වූ පසු, අපගේ `model` object එක තවදුරටත් "හිස්" එකක් නොවේ. එය දැන් පුහුණු වූ (trained), "දැනුමැති" model එකකි. එය X සහ y අතර ඇති ගණිතමය සම්බන්ධතාවය දැන් "දනී".
+            </p>
+            
+            <h2>Coefficients සහ Intercept කියන්නේ මොනවද?</h2>
+            <p>
+                පුහුණුව අවසන්. අපේ "ශිෂ්‍යයා" පාඩම් කර අවසන්. දැන් ඔහු ඉගෙන ගත් දේ කුමක්දැයි අපට පරීක්ෂා කළ හැකිය. Module 5 හිදී අප සාකච්ඡා කළ `y = mX + c` සමීකරණය මතකද? Model training යනු එම සමීකරණයේ `m` සහ `c` අගයන් සොයා ගැනීමයි. පුහුණු වූ model එකකින්, අපට එම අගයන් පහසුවෙන් ලබාගත හැක.
+            </p>
+
+            <h3>Intercept (අන්තඃඛණ්ඩය - c)</h3>
+            <p>
+                Intercept යනු අපගේ මූලික අගයයි (baseline). එනම්, සියලුම features (`Math`, `Science`, `English`) වල අගයන් බිංදුව (0) වන විට, `FinalScore` එක සඳහා අපේක්ෂා කරන අගයයි. මෙය model එකේ <span class="key-term">`.intercept_`</span> attribute එකෙන් ලබාගත හැක.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Get the intercept (c) value that the model learned</span><br>
+                c = model.intercept_<br>
+                print(f"Intercept (c): {c}")
+            </div>
+
+            <h3>Coefficients (සංගුණක - m)</h3>
+            <p>
+                Coefficients යනු අපගේ එක් එක් feature එක, target එක කෙරෙහි කොතරම් බලපෑමක් ඇති කරයිද යන්න පෙන්වන බර (weights) වේ. අපට features තුනක් ඇති නිසා, model එක coefficients තුනක් ඉගෙන ගනු ඇත. මේවා model එකේ <span class="key-term">`.coef_`</span> attribute එකෙන් ලබාගත හැක.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Get the coefficients (m1, m2, m3) for each feature</span><br>
+                m = model.coef_<br>
+                print(f"Coefficients (m): {m}")
+            </div>
+            <p>
+                මෙම ප්‍රතිදානයෙන් අපට ලැබෙන්නේ සංඛ්‍යා තුනක් සහිත ලැයිස්තුවකි. පළමු සංඛ්‍යාව `Math` (`X` හි පළමු තීරුව) සඳහා වන `m` අගයයි. දෙවැන්න `Science` සඳහා වන `m` අගයයි, යනාදී වශයෙනි.
+            </p>
+            <p>
+                උදාහරණයක් ලෙස, ප්‍රතිදානය මෙසේ දිස්විය හැකියැයි සිතමු:
+            </p>
+            <ul>
+                <li><strong>Intercept (c):</strong> `1.5`</li>
+                <li><strong>Coefficients (m):</strong> `[0.35, 0.40, 0.25]`</li>
+            </ul>
+            <p>
+                මෙම අගයන් වල තේරුම කුමක්ද?
+            </p>
+            <ul>
+                <li><strong>Intercept:</strong> ගණිතය, විද්‍යාව, සහ ඉංග්‍රීසි යන සියලුම විෂයයන් සඳහා ලකුණු 0 ක් ලබා ගත් ශිෂ්‍යයෙකුට පවා, අපේ model එකට අනුව, 1.5 ක මූලික `FinalScore` එකක් ලැබේ.</li>
+                <li><strong>Coefficients:</strong>
+                    <ul>
+                        <li><span class="key-term">Math (0.35):</span> අනෙක් විෂයයන්ගේ ලකුණු නියතව තිබියදී, ගණිතය ලකුණු එකකින් (1) වැඩි වන විට, `FinalScore` එක 0.35 කින් වැඩි වනු ඇතැයි model එක විශ්වාස කරයි.</li>
+                        <li><span class="key-term">Science (0.40):</span> විද්‍යාව ලකුණු එකකින් වැඩි වන විට, `FinalScore` එක 0.40 කින් වැඩි වේ.</li>
+                        <li><span class="key-term">English (0.25):</span> ඉංග්‍රීසි ලකුණු එකකින් වැඩි වන විට, `FinalScore` එක 0.25 කින් වැඩි වේ.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>
+                මෙම සංගුණක දෙස බැලීමෙන්, අපගේ model එකට අනුව, `FinalScore` එක කෙරෙහි වැඩිම බලපෑමක් ඇත්තේ <span class="key-term">Science</span> විෂයට බව අපට පෙනේ (එහි සංගුණකය ඉහළම අගයයි: 0.40). මෙය අපගේ කුඩා dataset එක මත පදනම් වූ, model එක විසින්ම ඉගෙනගත් "insight" එකකි!
+            </p>
+            
+            <h2>Training vs Testing Datasets</h2>
+            <p>
+                මෙය Machine Learning හි ඇති ඉතාමත් වැදගත් සහ මූලික සංකල්පයකි. සැබෑ ලෝකයේ ව්‍යාපෘතියකදී, අප කිසිවිටෙකත් අප සතු සම්පූර්ණ dataset එකම model එක පුහුණු කිරීමට භාවිතා කරන්නේ නැත. ඒ වෙනුවට, අපි එය කොටස් දෙකකට වෙන් කරමු:
+            </p>
+            <ol>
+                <li><span class="key-term">Training Set (පුහුණු කට්ටලය):</span> මෙය විශාල කොටසයි (සාමාන්‍යයෙන් 70%-80%). Model එකට රටා ඉගෙන ගැනීමට ලබා දෙන්නේ මෙම දත්ත කොටසයි. අප මෙතෙක් කතා කළ `.fit(X, y)` ක්‍රියාවලිය සිදු කරන්නේ මෙම Training Set එක මතයි.</li>
+                <li><span class="key-term">Testing Set (පරීක්ෂණ කට්ටලය):</span> මෙය කුඩා කොටසයි (සාමාන්‍යයෙන් 20%-30%). මෙම දත්ත කොටස, model එක පුහුණු කිරීමේදී එයට කිසිසේත්ම <span class="key-term">පෙන්වන්නේ නැත</span>. එය අගුලු දමා, වෙනම තබයි.</li>
+            </ol>
+            <p>
+                පුහුණුව අවසන් වූ පසු, අපි මෙම Testing Set එක භාවිතා කර, model එකේ ක්‍රියාකාරීත්වය ඇගයීමට ලක් කරමු. අපි model එකට Testing Set එකේ features (X_test) ලබා දී, ඊට අදාළ targets (y_test) predict කරන ලෙස ඉල්ලා සිටිමු. ඉන්පසු, model එකේ predictions, සැබෑ පිළිතුරු (actual y_test) සමඟ සසඳා බලමු.
+            </p>
+            <p>
+                <strong>මෙසේ කරන්නේ ඇයි?</strong>
+                අපගේ ශිෂ්‍යයාගේ උදාහරණයට නැවත යමු. ශිෂ්‍යයෙක් Past Papers පොතේ ඇති සියලුම ප්‍රශ්න සහ පිළිතුරු කටපාඩම් කළහොත්, ඔහුට එම Past Papers පොතෙන් දෙන ඕනෑම ප්‍රශ්නයකට 100% නිවැරදි පිළිතුරු දිය හැක. නමුත්, සැබෑ විභාගයේදී, මින් පෙර නොදුටු, තරමක් වෙනස් ප්‍රශ්නයක් පැමිණි විට, ඔහුට පිළිතුරු දීමට නොහැකි වනු ඇත. මන්ද, ඔහු විෂය "ඉගෙනගෙන" නැත, ඔහු කර ඇත්තේ පිළිතුරු "කටපාඩම්" කිරීම පමණි.
+            </p>
+            <p>
+                Testing Set එකක් භාවිතා කිරීම, සැබෑ විභාගයක් පැවැත්වීම වැනිය. Model එක, පුහුණු දත්ත වලට පමණක් හොඳින් ක්‍රියා කර, මින් පෙර නොදුටු (unseen) දත්ත වලට දුර්වල ලෙස ක්‍රියා කරයි නම්, එය <span class="key-term">Overfitting</span> නම් තත්ත්වයකි. Testing Set එකක් මගින්, අපගේ model එක සැබෑ ලෝකයේදී කෙතරම් හොඳින් ක්‍රියා කරයිද යන්න පිළිබඳව අපක්ෂපාතී (unbiased) ඇගයීමක් ලබා ගැනීමට අපට හැකි වේ.
+            </p>
+            <div class="important-note">
+                <strong>අපගේ ව්‍යාපෘතිය සඳහා සටහන:</strong> අපගේ dataset එකේ ඇත්තේ දත්ත ලක්ෂ්‍ය 10 ක් වැනි ඉතා කුඩා ප්‍රමාණයක් බැවින්, එය Training සහ Testing ලෙස කොටස් දෙකකට වෙන් කිරීම ප්‍රායෝගික නොවේ. එසේ කළහොත්, model එකට ඉගෙන ගැනීමට ප්‍රමාණවත් දත්ත නොලැබී යනු ඇත. එබැවින්, මෙම කුඩා, ඉගෙනීමේ ව්‍යාපෘතිය සඳහා පමණක්, අපි සම්පූර්ණ dataset එකම training සඳහා භාවිතා කරමු. නමුත්, ඔබ සැබෑ ලෝකයේ ව්‍යාපෘතියක් කරන විට, <span class="key-term">සැමවිටම</span> ඔබගේ දත්ත train/test ලෙස වෙන් කළ යුතු බව මතක තබා ගන්න!
+            </div>
+            
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">The Model is Trained and Ready!</h4>
+                  <p>විශිෂ්ටයි! ඔබ දැන් Machine Learning model එකක් පුහුණු කර, එය ඉගෙනගත් දේ (coefficients & intercept) පරීක්ෂා කර, train/test split හි වැදගත්කමද තේරුම් ගෙන ඇත. අපගේ model එක දැන් අනාවැකි කීමට සූදානම්. ඊළඟ මොඩියුලයේදී, අපි මෙම පුහුණු වූ model එක භාවිතා කර, අපගේ ශිෂ්‍යයින් සඳහා ලකුණු පුරෝකථනය කර, එම ප්‍රතිඵල විශ්ලේෂණය කරමු.</p>
+                  <hr>
+                  <p class="mb-0">It's time to make some predictions.</p>
+                </div>
+                <a href="module7.html" class="btn btn-primary btn-lg mt-3">Go to Module 7: Predictions →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lorem Ipsum Generator - Free Placeholder Text | EgoTECH</title>
+    <meta name="description" content="Generate custom Lorem Ipsum placeholder text for your designs and mockups. Choose the number of paragraphs, sentences, or words you need with our free and easy-to-use tool.">
+    <meta name="keywords" content="lorem ipsum generator, dummy text generator, placeholder text, lipsum, design mockup, web design tool, copy paste text, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        #generated-text {
+            min-height: 300px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Lorem Ipsum Generator</h1>
+        <p class="lead text-muted">Create the perfect placeholder text for your next project.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form id="generator-form" class="row g-3 align-items-center justify-content-center">
+                        <div class="col-auto">
+                            <label class="form-check-label fw-bold">Generate:</label>
+                        </div>
+                        <div class="col-auto">
+                            <input class="form-control" type="number" id="amount" value="5" min="1" max="100" style="width: 80px;">
+                        </div>
+                        <div class="col-auto">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="generate-type" id="type-paragraphs" value="paragraphs" checked>
+                                <label class="form-check-label" for="type-paragraphs">Paragraphs</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="generate-type" id="type-sentences" value="sentences">
+                                <label class="form-check-label" for="type-sentences">Sentences</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="generate-type" id="type-words" value="words">
+                                <label class="form-check-label" for="type-words">Words</label>
+                            </div>
+                        </div>
+                         <div class="col-12 col-md-auto">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="start-with-lorem">
+                                <label class="form-check-label" for="start-with-lorem">
+                                    Start with 'Lorem ipsum...'
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto">
+                            <button type="submit" class="btn btn-primary w-100">Generate Text</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4 shadow-sm">
+                <div class="card-header d-flex justify-content-end">
+                    <button class="btn btn-secondary btn-sm" id="copy-btn">
+                        <i class="bi bi-clipboard"></i> Copy to Clipboard
+                    </button>
+                </div>
+                <div class="card-body">
+                    <textarea id="generated-text" class="form-control" rows="10" readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">About Lorem Ipsum</h2>
+                <p><strong>Lorem Ipsum</strong> is simply dummy text used in the design and printing industries. It serves as placeholder text before the final copy is available. Its purpose is to fill a space on a page to show how the final publication will look, allowing designers to focus on the layout, typography, and visual hierarchy without being distracted by readable content.</p>
+
+                <h3 class="h4 mt-4">Where Does It Come From?</h3>
+                <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. The text is derived from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero. The standard Lorem Ipsum passage used since the 1500s is a scrambled version of this original text.</p>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. Why use Lorem Ipsum instead of just repeating "text here"?</p>
+                <p>Lorem Ipsum uses a varied vocabulary and sentence structure, which creates a more realistic-looking block of text. This helps in accurately assessing the visual impact of a design's typography and layout, something that simple repetitive text cannot achieve.</p>
+
+                <p class="faq-question mt-3">2. Does the text actually mean anything?</p>
+                <p>In its original form from Cicero's work, it does. However, the standard "Lorem Ipsum" text is a heavily modified and scrambled version, with words added and removed, making it nonsensical Latin. Its value lies in its appearance as text, not its meaning.</p>
+
+                <p class="faq-question mt-3">3. Is it okay to leave Lorem Ipsum text in a final design?</p>
+                <p>No, you should always replace placeholder text with the final, meaningful content before a project goes live. Leaving Lorem Ipsum in a finished product is unprofessional and can confuse users and search engines.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('generator-form');
+        const amountInput = document.getElementById('amount');
+        const startWithLoremCheckbox = document.getElementById('start-with-lorem');
+        const outputTextarea = document.getElementById('generated-text');
+        const copyBtn = document.getElementById('copy-btn');
+
+        const loremWords = ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit', 'a', 'ac', 'accumsan', 'ad', 'aenean', 'aliquam', 'aliquet', 'ante', 'aptent', 'arcu', 'at', 'auctor', 'augue', 'bibendum', 'blandit', 'class', 'commodo', 'condimentum', 'congue', 'consequat', 'conubia', 'convallis', 'cras', 'cubilia', 'curabitur', 'curae', 'dapibus', 'diam', 'dictum', 'dictumst', 'dignissim', 'dis', 'donec', 'dui', 'duis', 'efficitur', 'egestas', 'eget', 'eleifend', 'elementum', 'enim', 'erat', 'eros', 'est', 'et', 'etiam', 'eu', 'euismod', 'ex', 'facilisi', 'facilisis', 'fames', 'faucibus', 'felis', 'fermentum', 'feugiat', 'finibus', 'fringilla', 'fusce', 'gravida', 'habitant', 'habitasse', 'hac', 'hendrerit', 'hymenaeos', 'iaculis', 'id', 'imperdiet', 'in', 'inceptos', 'integer', 'interdum', 'justo', 'lacinia', 'lacus', 'laoreet', 'lectus', 'leo', 'libero', 'ligula', 'litora', 'lobortis', 'luctus', 'maecenas', 'magna', 'magnis', 'malesuada', 'massa', 'mattis', 'mauris', 'maximus', 'metus', 'mi', 'molestie', 'mollis', 'montes', 'morbi', 'mus', 'nam', 'nascetur', 'natoque', 'nec', 'neque', 'netus', 'nibh', 'nisi', 'nisl', 'non', 'nostra', 'nulla', 'nullam', 'nunc', 'odio', 'orci', 'ornare', 'parturient', 'pellentesque', 'penatibus', 'per', 'pharetra', 'phasellus', 'placerat', 'platea', 'porta', 'porttitor', 'posuere', 'potenti', 'praesent', 'pretium', 'primis', 'proin', 'pulvinar', 'purus', 'quam', 'quis', 'quisque', 'rhoncus', 'ridiculus', 'risus', 'rutrum', 'sagittis', 'sapien', 'scelerisque', 'sed', 'sem', 'semper', 'senectus', 'sociosqu', 'sodales', 'sollicitudin', 'suscipit', 'suspendisse', 'taciti', 'tellus', 'tempor', 'tempus', 'tincidunt', 'torquent', 'tortor', 'tristique', 'turpis', 'ullamcorper', 'ultrices', 'ultricies', 'urna', 'ut', 'varius', 'vehicula', 'vel', 'velit', 'venenatis', 'vestibulum', 'vitae', 'vivamus', 'viverra', 'volutpat', 'vulputate'];
+        const classicStart = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
+
+        const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
+        const generateSentence = () => {
+            const len = getRandomInt(8, 20);
+            let sentence = [];
+            for (let i = 0; i < len; i++) {
+                sentence.push(loremWords[getRandomInt(0, loremWords.length - 1)]);
+            }
+            if (len > 10) {
+                sentence.splice(getRandomInt(3, 7), 0, `${sentence.splice(getRandomInt(3, 7), 1)},`);
+            }
+            return capitalize(sentence.join(' ')) + '.';
+        };
+
+        const generateParagraph = () => {
+            const len = getRandomInt(4, 8);
+            let paragraph = [];
+            for (let i = 0; i < len; i++) {
+                paragraph.push(generateSentence());
+            }
+            return paragraph.join(' ');
+        };
+        
+        const handleGenerate = (e) => {
+            if (e) e.preventDefault();
+
+            const amount = parseInt(amountInput.value, 10);
+            const type = document.querySelector('input[name="generate-type"]:checked').value;
+            const startWithLorem = startWithLoremCheckbox.checked;
+
+            let result = [];
+            let classicUsed = false;
+
+            if (type === 'words') {
+                for (let i = 0; i < amount; i++) {
+                    result.push(loremWords[getRandomInt(0, loremWords.length - 1)]);
+                }
+                if (startWithLorem && amount > 5) {
+                    result.splice(0, 5, 'lorem', 'ipsum', 'dolor', 'sit', 'amet');
+                }
+                outputTextarea.value = result.join(' ');
+                return;
+            }
+
+            if (type === 'sentences') {
+                if (startWithLorem) {
+                    result.push(classicStart);
+                    classicUsed = true;
+                }
+                for (let i = (classicUsed ? 1 : 0); i < amount; i++) {
+                    result.push(generateSentence());
+                }
+                outputTextarea.value = result.join(' ');
+                return;
+            }
+
+            if (type === 'paragraphs') {
+                if (startWithLorem) {
+                    let firstPara = [classicStart];
+                    const remainingSentences = getRandomInt(3, 7);
+                    for(let i = 0; i < remainingSentences; i++) {
+                        firstPara.push(generateSentence());
+                    }
+                    result.push(firstPara.join(' '));
+                    classicUsed = true;
+                }
+                for (let i = (classicUsed ? 1 : 0); i < amount; i++) {
+                    result.push(generateParagraph());
+                }
+                outputTextarea.value = result.join('\n\n');
+                return;
+            }
+        };
+        
+        const handleCopy = () => {
+            if (!outputTextarea.value) return;
+            
+            navigator.clipboard.writeText(outputTextarea.value).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
+            });
+        };
+
+        form.addEventListener('submit', handleGenerate);
+        copyBtn.addEventListener('click', handleCopy);
+        
+        handleGenerate();
+    });
+</script>
+</body>
+</html>

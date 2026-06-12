@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>පාඩම 09: අනිෂ්ට මෘදුකාංග විශ්ලේෂණය | EgoTechWorld</title>
+    <meta name="description" content="Ethical Hacking පාඨමාලාවේ නවවන පාඩම. Malware හෙවත් අනිෂ්ට මෘදුකාංග යනු කුමක්ද? වෛරස් (Virus), වර්ම් (Worm), ට්‍රෝජන් (Trojan), සහ රැන්සම්වෙයාර් (Ransomware) අතර වෙනස සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="malware analysis sinhala, what is a virus sinhala, computer worm sinhala, trojan horse explained, ransomware sinhala, how to prevent malware, අනිෂ්ට මෘදුකාංග">
+    <meta name="author" content="EgoTechWorld.com">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/hacking/module9.html">
+
+    <meta property="og:title" content="පාඩම 09: අනිෂ්ට මෘදුකාංග විශ්ලේෂණය (Malware Analysis)">
+    <meta property="og:description" content="පරිගණක පද්ධති ආක්‍රමණය කරන ඩිජිටල් වසංගත. වෛරස්, වර්ම්, ට්‍රෝජන් සහ රැන්සම්වෙයාර් ගැන ගැඹුරින්.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://egotechworld.com/sinhala/hacking/module9.html">
+    <meta property="og:image" content="https://egotechworld.com/images/ethical-hacking-module9.jpg"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #343a40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .malware-card {
+            border: 1px solid #dee2e6;
+            transition: box-shadow 0.3s ease;
+        }
+        .malware-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .prevention-card {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+        }
+        .card-header-custom {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hacking Sinhala</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">පාඩම් මාලාව</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">පාඩම 09: අනිෂ්ට මෘදුකාංග (Malware)</h1>
+            <p class="lead">පරිගණක පද්ධතිවලට හානි කිරීමට, දත්ත සොරකම් කිරීමට හෝ පාලනය පැහැර ගැනීමට නිර්මාණය කළ ඩිජිටල් අවි.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="content-section">
+                    
+                    <h3 class="mb-4">9.1 අනිෂ්ට මෘදුකාංග (Malware) යනු කුමක්ද?</h3>
+                    <p><strong>Malware</strong> යනු "<strong>Mal</strong>icious Soft<strong>ware</strong>" යන වචන දෙක එක් වීමෙන් සෑදුණු පදයකි. එහි අර්ථය "අනිෂ්ට මෘදුකාංග" යන්නයි. පරිශීලකයාගේ අවසරයකින් තොරව පරිගණක පද්ධතියකට ඇතුළු වී, එයට හානි කිරීම, දත්ත සොරකම් කිරීම, පද්ධතියේ ක්‍රියාකාරීත්වයට බාධා කිරීම හෝ හැකර්වරයෙකුට එම පද්ධතියේ පාලනය ලබා දීම වැනි අනිෂ්ට අරමුණු සඳහාම නිර්මාණය කරන ලද ඕනෑම මෘදුකාංගයක් Malware ලෙස හැඳින්වේ.</p>
+                    <p>Malware විවිධ ස්වරූප වලින් පැමිණිය හැකිය. ඒවායේ හැසිරීම සහ ව්‍යාප්ත වන ආකාරය අනුව ප්‍රධාන වර්ග කිහිපයකට බෙදා දැක්විය හැක. සදාචාරාත්මක හැකර්වරයෙකු මෙම වර්ග පිළිබඳව දැන සිටීම, ඒවා හඳුනා ගැනීමට සහ ඒවායින් පද්ධති ආරක්ෂා කර ගැනීමට අත්‍යවශ්‍ය වේ.</p>
+                    
+                    <hr class="my-5">
+
+                    <h3 class="mb-4">9.2 අනිෂ්ට මෘදුකාංග වල ප්‍රධාන වර්ග</h3>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 malware-card">
+                                <div class="card-header bg-danger text-white card-header-custom">වෛරසය (Virus)</div>
+                                <div class="card-body">
+                                    <p>පරිගණක වෛරසයක්, ජීව විද්‍යාත්මක වෛරසයක් මෙන් ක්‍රියා කරයි. එයට තනිවම පැවතිය නොහැක. එය පැතිරීම සඳහා වෙනත් නීත්‍යානුකූල වැඩසටහනකට හෝ ගොනුවකට (Host) ඇමිණිය යුතුය. පරිශීලකයෙකු එම ආසාදිත ගොනුව ක්‍රියාත්මක කළ විට (උදා: .exe ගොනුවක් open කළ විට), වෛරසය සක්‍රීය වී, පරිගණකයේ ඇති වෙනත් ගොනු වලටද ආසාදනය වෙමින් පැතිර යයි.</p>
+                                    <p><strong>අරමුණ:</strong> ගොනු දූෂණය කිරීම, දත්ත මැකීම, පද්ධතියේ ක්‍රියාකාරීත්වය අඩපණ කිරීම.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 malware-card">
+                                <div class="card-header bg-warning text-dark card-header-custom">වර්ම් (Worm)</div>
+                                <div class="card-body">
+                                    <p>වර්ම් එකක් යනු වෛරසයකට වඩා දියුණු සහ භයානක වර්ගයකි. වෛරසයක් මෙන් නොව, වර්ම් එකකට පැතිරීම සඳහා මිනිස් ක්‍රියාකාරීත්වයක් හෝ වෙනත් ගොනුවකට ඇමිණීමක් අවශ්‍ය නැත. එයට පරිගණක ජාලයක් (Network) හරහා ස්වයංක්‍රීයව පිටපත් වෙමින් (self-replicate), ජාලයේ ඇති අනෙකුත් පරිගණක වලටද ආසාදනය විය හැකිය. ජාලයේ ඇති ආරක්ෂක දුර්වලතා මේ සඳහා එය ප්‍රයෝජනයට ගනී.</p>
+                                    <p><strong>අරමුණ:</strong> ජාල තදබදයක් (Network Traffic) ඇති කිරීම, විශාල පරිගණක සංඛ්‍යාවක් ආසාදනය කර Botnet එකක් නිර්මාණය කිරීම.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                             <div class="card h-100 malware-card">
+                                <div class="card-header bg-primary text-white card-header-custom">ට්‍රෝජන් (Trojan Horse)</div>
+                                <div class="card-body">
+                                    <p>ට්‍රෝජන් අශ්වයාගේ කතාව මෙන්, මෙම මෘදුකාංගයද ප්‍රයෝජනවත් හෝ හානිකර නොවන දෙයක් ලෙස (උදා: පරිගණක ක්‍රීඩාවක්, utility software එකක්) පෙනී සිටිමින් පරිශීලකයා රවටා, පරිගණකයේ ස්ථාපනය කරවා ගනී. නමුත් ඇතුළතින්, එය හැකර්වරයාට පද්ධතියට රහස් ප්‍රවේශයක් (Backdoor) ලබා දීම, මුරපද සොරකම් කිරීම වැනි අනිෂ්ට ක්‍රියා සිදු කරයි.</p>
+                                    <p><strong>අරමුණ:</strong> දත්ත සොරකම් කිරීම, පරිගණකය දුරස්ථව පාලනය කිරීම, වෙනත් malware ස්ථාපනය කිරීම.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                             <div class="card h-100 malware-card">
+                                <div class="card-header bg-dark text-white card-header-custom">රැන්සම්වෙයාර් (Ransomware)</div>
+                                <div class="card-body">
+                                    <p>මෙය වර්තමානයේ ඇති ඉතාම භයානක malware වර්ගයකි. පරිගණකයට ඇතුළු වූ පසු, රැන්සම්වෙයාර් මගින් එහි ඇති සියලුම වැදගත් ගොනු (documents, photos) ශක්තිමත් ගුප්තකේතනයකින් (strong encryption) අගුළු දමයි. එම ගොනු නැවත විවෘත කිරීමට නම්, හැකර්වරයාට කප්පම් මුදලක් (බොහෝ විට Bitcoin වැනි cryptocurrency වලින්) ගෙවිය යුතුය. මුදල් ගෙවූවද, ගොනු නැවත ලබාගත හැකි බවට කිසිදු සහතිකයක් නැත.</p>
+                                     <p><strong>අරමුණ:</strong> පරිශීලකයාගෙන් කප්පම් මුදල් ලබා ගැනීම.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+                    
+                    <h3 class="mt-5 mb-4">9.3 අනිෂ්ට මෘදුකාංග වලින් ආරක්ෂා වන්නේ කෙසේද?</h3>
+                    <p>හොඳම ආරක්ෂාව වන්නේ ආසාදනය වීමට පෙර එය වළක්වා ගැනීමයි. ඒ සඳහා පහත පුරුදු අනුගමනය කිරීම ඉතා වැදගත් වේ.</p>
+                    
+                    <div class="card p-4 prevention-card">
+                        <h5 class="card-title">ආරක්ෂිතව සිටීමට උපදෙස්:</h5>
+                        <ul>
+                            <li>🛡️ <strong>Antivirus මෘදුකාංගයක් භාවිතා කරන්න:</strong> විශ්වාසවන්ත Antivirus හෝ Anti-malware මෘදුකාංගයක් ස්ථාපනය කර, එය සැමවිටම යාවත්කාලීනව (up-to-date) තබා ගන්න.</li>
+                            <li>🔄 <strong>සියල්ල යාවත්කාලීන කරන්න (Keep Everything Updated):</strong> ඔබගේ මෙහෙයුම් පද්ධතිය (Windows, Linux) සහ අනෙකුත් සියලුම මෘදුකාංග (Web Browser, Office Suite) වල නවතම යාවත්කාලීනයන් (updates) ලද සැනින් ස්ථාපනය කරන්න. මෙම updates වල බොහෝ විට ආරක්ෂක දුර්වලතා සඳහා පිළියම් අඩංගු වේ.</li>
+                            <li>❓ <strong>නොදන්නා මූලාශ්‍ර වලින් කිසිවක් බාගත නොකරන්න:</strong> විශ්වාස කළ නොහැකි වෙබ් අඩවි වලින්, විශේෂයෙන්ම "cracked" මෘදුකාංග හෝ ක්‍රීඩා ලබාදෙන වෙබ් අඩවි වලින් කිසිවක් බාගත (download) කිරීමෙන් වළකින්න.</li>
+                            <li>📧 <strong>සැක සහිත ඊමේල් ඇමුණුම් විවෘත නොකරන්න:</strong> නොදන්නා අයෙකුගෙන් ලැබෙන හෝ සැක සහිත ඊමේල් වල ඇති ඇමුණුම් (attachments), විශේෂයෙන් `.exe`, `.zip`, `.scr` වැනි ගොනු විවෘත නොකරන්න.</li>
+                            <li>💾 <strong>දත්ත උපස්ථ කරන්න (Backup Your Data):</strong> ඔබගේ වැදගත් දත්ත වල පිටපත් (backups) නිතිපතා ලබාගෙන, ඒවා පරිගණකයට සම්බන්ධ නොකළ බාහිර ගබඩා මාධ්‍යයක (external hard drive) හෝ cloud සේවාවක තබන්න. මෙය රැන්සම්වෙයාර් ප්‍රහාරයකදී ඔබගේ දත්ත නැවත ලබා ගැනීමට ඇති හොඳම ක්‍රමයයි.</li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <a href="module8.html" class="btn btn-secondary">&laquo; පාඩම 08 වෙත යන්න</a>
+                        <a href="module10.html" class="btn btn-primary">අවසාන පාඩම වෙත යන්න &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

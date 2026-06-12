@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 8: Delete (දත්ත ඉවත් කිරීම) - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Laravel CRUD යෙදුමක දත්ත මකා දමන (Delete) ආකාරය ඉගෙන ගන්න. Delete button එකක් එක් කිරීම, Controller හි destroy method එක සෑදීම සහ JavaScript confirmation එකක් යොදන ආකාරය.">
+    <meta name="keywords" content="laravel delete data, remove data, destroy method, javascript confirm, laravel crud, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module8.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 8: Delete (දත්ත ඉවත් කිරීම)</h1>
+
+                    <article>
+                        <p>අපගේ CRUD (Create, Read, Update, Delete) චක්‍රයේ අවසාන සහ සරලම කොටස වන "Delete" ක්‍රියාවලිය දැන් ක්‍රියාත්මක කරමු. මෙහිදී, ශිෂ්‍ය දත්ත පේළියක් දත්ත සමුදායෙන් සම්පූර්ණයෙන්ම ඉවත් කිරීමට අවශ්‍ය පියවර සකස් කරමු.</p>
+
+                        <h3 class="mt-4">1. ශිෂ්‍ය ලැයිස්තුවට "Delete" බොත්තම එක් කිරීම</h3>
+                        <p>`resources/views/index.blade.php` ගොනුව විවෘත කර, "Actions" තීරුව තුළ, "Edit" බොත්තම пору "Delete" බොත්තමක් එක් කරන්න. දත්ත මකා දැමීම සඳහා අපි HTML පෝරමයක් (form) භාවිතා කරමු. ምክንያදයත්, DELETE ඉල්ලීම් (requests) ආරක්ෂිතව යැවිය යුත්තේ සබැඳි (links) හරහා නොව පෝරම් හරහාය.</p>
+                        <pre><code>&lt;!-- index.blade.php --&gt;
+&lt;td&gt;
+    &lt;a href="/edit/{{ $student->id }}" class="btn btn-warning btn-sm"&gt;Edit&lt;/a&gt;
+    
+    &lt;!-- Delete Form --&gt;
+    &lt;form action="/delete/{{ $student->id }}" method="POST" class="d-inline"&gt;
+        @csrf
+        @method('DELETE')
+        &lt;button type="submit" class="btn btn-danger btn-sm"&gt;Delete&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/td&gt;
+</code></pre>
+                        <p class="small text-muted"><code>@method('DELETE')</code> directive එක මගින් Laravel වෙත දන්වන්නේ මෙය සාමාන්‍ය POST ඉල්ලීමක් නොව DELETE ඉල්ලීමක් බවයි. <code>d-inline</code> class එක මගින් බොත්තම් දෙක එකම පේළියේ තබා ගනී.</p>
+
+                        <h3 class="mt-4">2. Controller හි `destroy` Method එක සෑදීම</h3>
+                        <p>දැන් `app/Http/Controllers/StudentController.php` ගොනුවට ගොස්, ලබා දෙන ID එකට අදාළ ශිෂ්‍ය දත්ත සොයාගෙන එය දත්ත සමුදායෙන් ඉවත් කිරීමට `destroy` නමින් නව ශ්‍රිතයක් (method) එක් කරන්න.</p>
+                        <pre><code>// StudentController.php
+
+public function destroy($id)
+{
+    // ID එකට අදාළ student record එක සොයාගැනීම
+    $student = Student::find($id);
+    
+    // එම record එක මකා දැමීම
+    $student->delete();
+    
+    // සාර්ථක පණිවිඩයක් සමඟින් redirect කිරීම
+    return redirect('/students')->with('status', 'ශිෂ්‍ය දත්ත සාර්ථකව මකා දමන ලදී!');
+}
+</code></pre>
+                        
+                        <h3 class="mt-4">3. Route එක සැකසීම</h3>
+                        <p>අවසාන වශයෙන්, `routes/web.php` ගොනුවට ගොස් දත්ත මකා දැමීමේ ක්‍රියාවලිය සඳහා වන route එක එක් කරන්න.</p>
+                        <pre><code>// web.php
+
+Route::delete('/delete/{id}', [StudentController::class, 'destroy']);
+</code></pre>
+
+                        <h3 class="mt-4">4. (Optional) මකා දැමීමට පෙර තහවුරු කිරීම</h3>
+                        <p>පරිශීලකයෙකු අත්වැරදීමකින් "Delete" බොත්තම ක්ලික් කිරීම වැළැක්වීමට, JavaScript confirmation dialog box එකක් එක් කිරීම ඉතා හොඳ පුරුද්දකි. `index.blade.php` හි ඇති Delete form එකට `onsubmit` attribute එකක් එක් කරන්න.</p>
+                        <pre><code>&lt;!-- index.blade.php --&gt;
+&lt;form action="/delete/{{ $student->id }}" method="POST" class="d-inline"
+      onsubmit="return confirm('මෙම ශිෂ්‍ය දත්ත මකා දැමීමට ඔබට විශ්වාසද?');"&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type="submit" class="btn btn-danger btn-sm"&gt;Delete&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+                        <p>දැන් යමෙකු "Delete" බොත්තම ක්ලික් කළ විට, "මෙම ශිෂ්‍ය දත්ත මකා දැමීමට ඔබට විශ්වාසද?" යනුවෙන් පණිවිඩයක් සහිත pop-up box එකක් දිස්වනු ඇත. "OK" ක්ලික් කළහොත් පමණක් දත්ත මකා දැමීම සිදුවේ.</p>
+                        <p>සුභ පැතුම්! 🎉 ඔබ දැන් Laravel භාවිතයෙන් සම්පූර්ණ CRUD යෙදුමක් සාර්ථකව නිර්මාණය කර ඇත. ඊළඟ ඒකකයේදී, පරිශීලක உள்ளீடுகளை சரிபார்த்தல் (validation) மற்றும் பிழைகளை கையாளுதல் (error handling) பற்றி பார்ப்போம்.</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module7.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module9.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 2: Database & Eloquent ORM | Free Laravel Course</title>
+    <meta name="description" content="Learn to connect Laravel to a database, use migrations for schema version control, and master the Eloquent ORM for easy data manipulation (CRUD operations).">
+    <meta name="keywords" content="laravel database, eloquent orm, laravel crud, laravel migrations, php artisan migrate, .env database connection, laravel model, free laravel course">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 2: Database & Eloquent ORM | Free Laravel Course">
+    <meta property="og:description" content="Dive into the core of web applications by learning how Laravel handles databases with migrations and the elegant Eloquent ORM.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/module2.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .step-icon {
+            font-size: 2rem;
+            color: #6f42c1;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 2: The Core Logic</h1>
+                <p class="lead">Database, Migrations & The Eloquent ORM.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-database text-success me-2"></i>Storing and Managing Your Data</h2>
+                                <p>Welcome to Module 2! Now that you have a working Laravel application, it's time to give it a brain. Nearly every web application needs to store information—user accounts, blog posts, products, comments, and so on. This is where databases come in. In this module, we'll demystify database interactions in Laravel. You'll learn how to connect your app to a database, structure it using powerful "migrations," and interact with your data using Laravel's most beloved feature: the Eloquent ORM.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Connecting to Your Database</h2>
+                                <p>First things first, you need a database and a way for Laravel to talk to it. If you installed XAMPP/MAMP in Module 1, you already have a MySQL database server running. The next step is to create a new, empty database for your project.</p>
+                                <ol>
+                                    <li><strong>Create a Database:</strong> Open your web browser and navigate to `http://localhost/phpmyadmin`. This is a graphical tool for managing your databases. Click on the "Databases" tab, enter a name for your new database (e.g., `my_first_app_db`), choose a collation like `utf8mb4_unicode_ci`, and click "Create".</li>
+                                    <li><strong>Configure Laravel:</strong> Now, you need to tell Laravel how to find this database. Open your project's `.env` file, located in the root directory. This file holds all your environment-specific settings. Find the section that looks like this:</li>
+                                </ol>
+                                <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+                                <p class="mt-3">Update these values to match your new database. For a default XAMPP setup, you only need to change the `DB_DATABASE` name. The username is typically `root` with no password.</p>
+                                <pre><code><span class="comment"># ... other settings ...</span>
+DB_DATABASE=my_first_app_db
+DB_USERNAME=root
+DB_PASSWORD=
+<span class="comment"># ... other settings ...</span></code></pre>
+                                <div class="alert alert-success mt-3" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i><strong>Connection Ready!</strong> Save the `.env` file. Laravel now knows how to communicate with your database.
+                                </div>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Database Migrations: Version Control for Your Schema</h2>
+                                <p>Instead of manually creating tables and columns in phpMyAdmin, Laravel uses a far superior method called <strong>migrations</strong>. A migration is a PHP file that contains instructions for creating or modifying a database table. Think of it as version control (like Git) for your database structure.</p>
+
+                                <h4 class="h5 fw-bold mt-4">Creating Your First Migration</h4>
+                                <p>Let's create a migration for a `posts` table that will store blog posts. We'll need columns for a title and the main content. We can use an Artisan command to generate the migration file for us. In your terminal, run:</p>
+                                <pre><code>php artisan make:migration create_posts_table</code></pre>
+                                <p class="mt-3">This creates a new file in the `database/migrations` directory. The filename will be timestamped, like `2025_08_23_183000_create_posts_table.php`. Let's open it and define our table structure inside the `up()` method:</p>
+                                <pre><code>public function up(): void
+{
+    Schema::create('posts', function (Blueprint $table) {
+        $table->id(); <span class="comment">// Creates an auto-incrementing primary key 'id'</span>
+        $table->string('title'); <span class="comment">// Creates a VARCHAR column for the title</span>
+        $table->text('content'); <span class="comment">// Creates a TEXT column for the post body</span>
+        $table->timestamps(); <span class="comment">// Creates 'created_at' and 'updated_at' columns</span>
+    });
+}</code></pre>
+                                
+                                <h4 class="h5 fw-bold mt-4">Running Migrations</h4>
+                                <p>Once your migration is defined, you can execute it to create the table in your database. Run the following Artisan command:</p>
+                                <pre><code>php artisan migrate</code></pre>
+                                <p class="mt-3">Laravel will run all pending migrations. Now, if you go back to phpMyAdmin and look at your `my_first_app_db` database, you'll see a brand new `posts` table with the exact columns we defined! You'll also see some default tables that Laravel includes for users and other features.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Eloquent ORM: The Fun Part!</h2>
+                                <p>Now for the main event: <strong>Eloquent</strong>. This is Laravel's Object-Relational Mapper (ORM). It allows you to interact with your database tables as if they were PHP objects, completely abstracting away the raw SQL queries.</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">Creating a Model</h4>
+                                <p>For every table in your database, you'll typically have a corresponding Eloquent "Model". A model is a PHP class that represents that table. Let's create a `Post` model for our `posts` table. Use Artisan:</p>
+                                <pre><code>php artisan make:model Post</code></pre>
+                                <p class="mt-3">This creates a new file at `app/Models/Post.php`. By convention, Laravel knows that the `Post` model corresponds to the `posts` table (plural, snake_case). The file is very simple to start:</p>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    use HasFactory;
+}</code></pre>
+                                <p class="mt-3">That's it! We don't need to tell it about the `title` or `content` columns. Eloquent handles that automatically. (For security, we sometimes need to list fillable fields, but we'll cover that later).</p>
+                                
+                                <h4 class="h5 fw-bold mt-4">CRUD Operations with Eloquent</h4>
+                                <p>CRUD stands for <strong>C</strong>reate, <strong>R</strong>ead, <strong>U</strong>pdate, and <strong>D</strong>elete. These are the four basic operations of data persistence. Let's see how easy Eloquent makes them.</p>
+
+                                <p>To experiment with this, we can use another amazing Artisan tool called `tinker`. It's an interactive command-line shell for your application. Start it by running:</p>
+                                <pre><code>php artisan tinker</code></pre>
+                                <p class="mt-3">Now you can run PHP code directly in your terminal.</p>
+                                
+                                <p><strong>1. Create a new post:</strong></p>
+                                <pre><code>$post = new App\Models\Post;
+$post->title = 'My First Blog Post';
+$post->content = 'This is the amazing content of my very first post!';
+$post->save();</code></pre>
+                                <p class="mt-3">That's it! Eloquent creates a new row in the `posts` table.</p>
+
+                                <p><strong>2. Read (Find) posts:</strong></p>
+                                <pre><code><span class="comment">// Get all posts</span>
+$allPosts = App\Models\Post::all();
+
+<span class="comment">// Find a specific post by its ID</span>
+$foundPost = App\Models\Post::find(1);</code></pre>
+
+                                <p class="mt-3"><strong>3. Update a post:</strong></p>
+                                <pre><code><span class="comment">// First, find the post you want to update</span>
+$postToUpdate = App\Models\Post::find(1);
+
+<span class="comment">// Change its properties</span>
+$postToUpdate->title = 'My Updated Post Title';
+
+<span class="comment">// Save the changes to the database</span>
+$postToUpdate->save();</code></pre>
+
+                                <p class="mt-3"><strong>4. Delete a post:</strong></p>
+                                <pre><code><span class="comment">// Find the post</span>
+$postToDelete = App\Models\Post::find(1);
+
+<span class="comment">// Delete it</span>
+$postToDelete->delete();</code></pre>
+
+                                <div class="alert alert-info mt-4" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i><strong>Recap:</strong> You've successfully connected to a database, defined a table schema with migrations, and performed all four CRUD operations using the beautiful syntax of Eloquent. You are now controlling your application's data!
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="module1.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Getting Started
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module1.html">1</a>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="module2.html">2</a>
+                                </li>
+                                <li class="page-item d-none d-sm-block">
+                                    <a class="page-link" href="module3.html">3</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="module3.html">
+                                        Next: Blade Templating<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

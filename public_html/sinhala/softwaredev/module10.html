@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoSQL දත්ත සමුදා (Advanced Databases) | මොඩියුලය 10</title>
+    <meta name="description" content="SQL වලින් ඔබ්බට යන්න. NoSQL දත්ත සමුදා යනු කුමක්ද? Big Data සහ නම්‍යශීලී දත්ත ආකෘති සඳහා ඒවා වැදගත් වන්නේ ඇයි? Document, Key-Value, Column-Family, සහ Graph යන NoSQL වර්ග, MongoDB වැනි උදාහරණ සමගින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="nosql sinhala, nosql databases, mongodb sinhala, what is nosql, sql vs nosql sinhala, document database, key-value store, graph database, NoSQL දත්ත සමුදා, big data">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .concept-card h4 {
+            font-weight: 600;
+        }
+        .concept-card .badge {
+            font-size: 0.9rem;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 10: උසස් දත්ත සමුදා සංකල්ප (NoSQL)</h1>
+            <p class="lead mb-0">නූතන වෙබ් යෙදුම් සහ Big Data සඳහා නිර්මාණය වූ දත්ත සමුදා ලෝකය.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>NoSQL අවශ්‍ය වූයේ ඇයි?</h3>
+            <p>
+                පෙර මොඩියුලයේදී, අපි ව්‍යුහගත දත්ත (structured data) ගබඩා කිරීම සඳහා ඉතා ප්‍රබල සහ විශ්වාසනීය ක්‍රමයක් වන SQL දත්ත සමුදා පිළිබඳව ඉගෙන ගත්තෙමු. බැංකු ගනුදෙනු, පරිශීලක ලියාපදිංචි කිරීම් වැනි දත්ත සඳහා ඒවා අදටත් හොඳම විසඳුමයි. නමුත්, අන්තර්ජාලයේ වර්ධනයත් සමග, සම්ප්‍රදායික SQL දත්ත සමුදා වලට කළමනාකරණය කිරීමට අපහසු, නව ආකාරයේ දත්ත සහ අභියෝග බිහි විය.
+            </p>
+            <ul>
+                <li><strong>විශාල දත්ත (Big Data):</strong> Facebook, Google වැනි සමාගම් දිනකට ජනනය කරන ටෙරාබයිට් ගණනක දත්ත.</li>
+                <li><strong>නම්‍යශීලී දත්ත (Flexible Data):</strong> සෑම පරිශීලකයෙකුටම වෙනස් තොරතුරු තිබිය හැකි user profiles, JSON APIs වලින් ලැබෙන දත්ත වැනි ව්‍යුහගත නොවූ (unstructured) දත්ත.</li>
+                <li><strong>ඉහළ පරිමාණය (High Scalability):</strong> මිල අධික තනි server එකක් (Vertical Scaling) මත යැපෙනවා වෙනුවට, මිල අඩු servers විශාල ගණනක් අතර දත්ත බෙදා හැරීමේ අවශ්‍යතාව (Horizontal Scaling).</li>
+            </ul>
+            <p>
+                මෙම අභියෝග ජය ගැනීම සඳහා නිර්මාණය වූ දත්ත සමුදා වර්ගීකරණය <strong>NoSQL</strong> (Not Only SQL) ලෙස හැඳින්වේ. මේවා නිශ්චිත කාර්යයන් සඳහා ඉහළ වේගයක් සහ නම්‍යශීලී බවක් ලබා දේ.
+            </p>
+
+            <h3>NoSQL දත්ත සමුදා වර්ග</h3>
+            <p>NoSQL යනු තනි තාක්ෂණයක් නොව, විවිධ වර්ගයේ දත්ත සමුදා එකතුවකි. අපි ප්‍රධාන වර්ග කිහිපයක් බලමු.</p>
+
+            <div class="concept-card">
+                <h4>1. Document Databases <span class="badge bg-primary">උදා: MongoDB</span></h4>
+                <p>මෙහිදී දත්ත, JSON (JavaScript Object Notation) වැනි document ආකෘතියෙන් ගබඩා කෙරේ. සෑම document එකක්ම ස්වයං අන්තර්ගත වන අතර, ඒවායේ ව්‍යුහය එකිනෙකට වෙනස් විය හැක. මෙය නම්‍යශීලී දත්ත ආකෘති සඳහා ඉතා සුදුසුය.</p>
+                <strong>භාවිතා කරන අවස්ථා:</strong> Content management systems, e-commerce නිෂ්පාදන නාමාවලි, පරිශීලක පැතිකඩ (user profiles).
+            </div>
+
+            <div class="concept-card">
+                <h4>2. Key-Value Stores <span class="badge bg-success">උදා: Redis</span></h4>
+                <p>මෙය සරලම NoSQL වර්ගයයි. සෑම දත්තයක්ම අද්විතීය "යතුරක්" (key) සහ ඊට අදාළ "අගයක්" (value) ලෙස ගබඩා කෙරේ. මෙය ශබ්දකෝෂයක් වැනිය; යතුර (වචනය) ලබා දුන් විට, අගය (තේරුම) ඉතා වේගයෙන් ලබා ගත හැක.</p>
+                <strong>භාවිතා කරන අවස්ථා:</strong> Caching (නිතර භාවිතා කරන දත්ත තාවකාලිකව ගබඩා කිරීම), User session management, Real-time leaderboards.
+            </div>
+
+            <div class="concept-card">
+                <h4>3. Column-Family Stores <span class="badge bg-warning text-dark">උදා: Apache Cassandra</span></h4>
+                <p>සම්ප්‍රදායික දත්ත සමුදා මෙන් පේළි (rows) වශයෙන් දත්ත ගබඩා කරනවා වෙනුවට, මෙහිදී තීරු (columns) වශයෙන් දත්ත ගබඩා කරයි. විශාල දත්ත ප්‍රමාණයක් මත විශ්ලේෂණාත්මක විමසුම් (analytical queries) සිදු කිරීමේදී මෙය අතිශය කාර්යක්ෂම වේ.</p>
+                <strong>භාවිතා කරන අවස්ථා:</strong> Big Data analytics, Log data analysis, Time-series data (උදා: කාලගුණ දත්ත).
+            </div>
+
+            <div class="concept-card">
+                <h4>4. Graph Databases <span class="badge bg-danger">උදා: Neo4j</span></h4>
+                <p>දත්ත අතර ඇති සංකීර්ණ සම්බන්ධතා (relationships) ගබඩා කිරීම සහ විමසීම සඳහාම විශේෂයෙන් නිර්මාණය කර ඇත. මෙහිදී දත්ත "nodes" (entities) ලෙසත්, ඒවා අතර ඇති සම්බන්ධතා "edges" ලෙසත් නිරූපණය කෙරේ.</p>
+                <strong>භාවිතා කරන අවස්ථා:</strong> සමාජ ජාල (Social networks - "friend of a friend" සෙවීම), Recommendation engines (Amazon හි "Customers who bought this also bought..."), වංචා හඳුනාගැනීම (fraud detection).
+            </div>
+            
+            <h3>SQL ද? NoSQL ද? - නිවැරදි තේරීම</h3>
+            <p>
+                "වඩා හොඳ කුමක්ද?" යන ප්‍රශ්නයට පිළිතුර "එය ඔබ විසඳන ගැටළුව මත රඳා පවතී" යන්නයි. මේවා එකිනෙකට තරඟකරුවන් නොව, විවිධ කාර්යයන් සඳහා ඇති විවිධ මෙවලම් වේ.
+            </p>
+            <ul>
+                <li>ඔබගේ දත්ත ඉතා ව්‍යුහගත නම්, දත්තවල නිරවද්‍යතාවය (consistency) ඉතා වැදගත් නම්, <strong>SQL</strong> හොඳම තේරීමයි.</li>
+                <li>ඔබගේ දත්ත ව්‍යුහගත නොවූ හෝ නිතර වෙනස් වන සුළු නම්, ඔබට අධික වේගයක් සහ විශාල පරිමාණයකට පහසුවෙන් යාමට අවශ්‍ය නම්, <strong>NoSQL</strong> වර්ගයක් වඩාත් සුදුසු විය හැක.</li>
+            </ul>
+            <p>
+                බොහෝ නවීන මහා පරිමාණ යෙදුම්, මෙම ප්‍රවේශයන් දෙකම එකට භාවිතා කරයි (Polyglot Persistence). උදාහරණයක් ලෙස, මූලික පරිශීලක දත්ත සඳහා SQL ද, caching සඳහා Key-Value store එකක් ද භාවිතා කළ හැක.
+            </p>
+            <p>
+                දැන් අපි පරිගණක මතකයේ සහ ස්ථිර ආචයනයේ (persistent storage) දත්ත කළමනාකරණය කරන විවිධ ක්‍රම පිළිබඳව පුළුල් අවබෝධයක් ලබාගෙන ඇත. අපගේ ඊළඟ පියවර වන්නේ, පරිශීලකයා මෙම දත්ත දකින සහ අන්තර්ක්‍රියා කරන කොටස, එනම් වෙබ් අඩවියේ ඉදිරිපස (Frontend) නිර්මාණය කරන ආකාරය ඉගෙන ගැනීමයි. ඒ සඳහා, අපි ඊළඟ මොඩියුලයෙන් <strong>"වෙබ් සංවර්ධනයේ මූලික කරුණු (HTML, CSS, JavaScript)"</strong> සමගින් අපගේ ගමන ඉදිරියට ගෙන යමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

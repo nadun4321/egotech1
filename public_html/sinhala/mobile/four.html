@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොබයිල් ඇප් නිර්මාණය කිරීමේ හතරවන පියවර: නිර්මාණය කිරීම (Coding) - EgoTECH ශ්‍රී ලංකා</title>
+    <meta name="description" content="ඇප් එකක් නිර්මාණය කිරීමේදී (Coding) අනුගමනය කළ යුතු ප්‍රධාන පියවර, backend සහ frontend ගැන සිංහලෙන් සවිස්තරාත්මකව ඉගෙන ගන්න.">
+    <meta name="keywords" content="ඇප් නිර්මාණය, coding, මොබයිල් ඇප්, frontend, backend, database, API, mobile app development sinhala, programming, coding in sinhala, Clean Code, Dart, Flutter, React Native, Firebase">
+    
+    <!-- Bootstrap CSS Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f0f4f8;
+            line-height: 1.8;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+        }
+        .section-header {
+            border-left: 5px solid #007bff;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #0d6efd;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            font-family: monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container my-5 p-5">
+
+        <!-- Main Title and Introduction -->
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">මොබයිල් ඇප් නිර්මාණය කිරීමේ හතරවන පියවර: නිර්මාණය කිරීම (Coding)</h1>
+            <p class="lead text-muted mt-3">අදහසක්, සැලැස්මක් සහ හොඳ සැලසුමක් ඇති පසු, ඔබේ සිහිනය යථාර්ථයක් බවට පත් කරන කොටස තමයි කෝඩ් ලිවීම. මෙම පියවරේදී, අපි ඇප් එකක ඉදිරිපස (Frontend) සහ පසුපස (Backend) කොටස්, කෝඩ් කිරීමේ පියවර සහ හොඳම භාවිතයන් ගැන සවිස්තරාත්මකව සාකච්ඡා කරමු.</p>
+        </header>
+
+        <hr class="my-5">
+
+        <!-- Section 1: Frontend vs Backend -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">Frontend සහ Backend යනු කුමක්ද?</h2>
+            </div>
+            <p class="text-secondary">මොබයිල් ඇප් එකක් නිර්මාණය කිරීමේදී ප්‍රධාන කොටස් දෙකක් තිබෙනවා. මෙය නිවසක් ගොඩනැගීමේදී, නිවසේ පෙනුම (ඉදිරිපස) සහ එහි ශක්තිමත් පදනම (පසුපස) අතර ඇති සම්බන්ධයට සමානයි.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-primary">Frontend (ඉදිරිපස කොටස)</h3>
+            <p class="text-secondary">Frontend යනු ඇප් එකේ පෙනුමයි. එනම්, ඔබ ඇප් එක විවෘත කළ විට දකින සියලුම දේවල්—බොත්තම්, පින්තූර, පෙළ, සහ layout එක —මෙහිදී නිර්මාණය කෙරේ. මෙය පරිශීලකයාට ඇප් එක සමඟ සෘජුවම අන්තර්ක්‍රියා කළ හැකි කොටසයි. අපි සාමාන්‍යයෙන් UI/UX සැලසුමේදී සකස් කරගත් සැලසුම අනුව Frontend එක කෝඩ් කරනවා. මේ සඳහා Flutter (Dart) හෝ React Native (JavaScript) වැනි තාක්ෂණික Frameworks භාවිතා කරනවා.</p>
+            <p class="text-secondary">Frontend සංවර්ධනයේදී සිදුවන්නේ පරිශීලකයාගේ ක්‍රියා (උදා: බොත්තමක් එබීම, පෙළක් ඇතුළු කිරීම) හසුරුවා, Backend වෙත දත්ත යවා, නැවත ලැබෙන දත්ත පරිශීලකයාට පෙන්වීමට අවශ්‍ය කෝඩ් ලිවීමයි. මෙය පරිශීලක අත්දැකීම (UX) සැබවින්ම ක්‍රියාත්මක කරන පියවරයි.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-success">Backend (පසුපස කොටස)</h3>
+            <p class="text-secondary">Backend එක යනු ඇප් එකේ පිටුපසින් ක්‍රියාත්මක වන තර්කනයයි (logic). මෙය පරිශීලකයාට නොපෙනුනත්, ඇප් එකේ සියලුම වැදගත් කටයුතු සිදුවන්නේ මෙහිදීයි. දත්ත ගබඩා කිරීම, පරිශීලකයින් කළමනාකරණය කිරීම (ලියාපදිංචි වීම, ලොග් වීම), මුදල් ගනුදෙනු හැසිරවීම, සහ ගිණුම් තොරතුරු සුරක්ෂිතව තබා ගැනීම වැනි සංකීර්ණ කටයුතු සිදු වේ. ඔබට දත්ත සුරැකීමට හෝ පරිශීලකයන් කිහිප දෙනෙකුට එකවර ඇප් එක භාවිතා කිරීමට අවශ්‍ය නම්, Backend එකක් අත්‍යවශ්‍යයි.</p>
+            <p class="text-secondary">Backend සංවර්ධනය සඳහා Python (Django/Flask), Node.js, PHP, හෝ Java වැනි භාෂා භාවිතා කරනවා. දත්ත ගබඩා කිරීම සඳහා <strong class="text-info">Firebase</strong>, MongoDB, හෝ MySQL වැනි දත්ත සමුදා පද්ධති (Databases) යොදාගනී. Firebase වැනි සේවා ආරම්භකයින්ට ඉතා පහසුයි, මොකද එය දත්ත ගබඩා කිරීම, පරිශීලක authentication සහ hosting වැනි දේවල් ඉතා පහසුවෙන් සපයනවා.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Section 2: Step-by-step Coding Process -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">පියවරෙන් පියවර කෝඩ් කිරීමේ ක්‍රියාවලිය</h2>
+            </div>
+            <p class="text-secondary">ඔබේ ව්‍යාපෘතියේ අරමුණ අනුව මෙම පියවර වෙනස් විය හැක. නමුත් පොදුවේ ගත් කල, මෙම ක්‍රියාවලිය පහත අනුපිළිවෙලට සිදුවේ. මෙය ආරම්භක සංවර්ධකයෙකුට කදිම මාර්ගෝපදේශයකි.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-secondary">පියවර 1: සංවර්ධන පරිසරය සකස් කිරීම</h3>
+            <p class="text-secondary">මුලින්ම, ඔබ ඇප් එක නිර්මාණය කරන පරිගණකයේ අවශ්‍ය සියලුම මෘදුකාංග ස්ථාපනය කරගන්න. ඔබ Flutter භාවිතා කරනවා නම්, Flutter SDK එක, Visual Studio Code (VS Code) වැනි කෝඩ් එඩිටරයක් (code editor), සහ Dart plugin එක ස්ථාපනය කළ යුතුයි. React Native සඳහා Node.js සහ VS Code අවශ්‍ය වේ. අවශ්‍ය දේවල් ස්ථාපනය කරගත් පසු, ඔබගේ IDE එකේ (VS Code වැනි) Flutter Doctor කමාන්ඩ් එක භාවිතා කර සියල්ල නිවැරදිව ස්ථාපනය වී ඇත්දැයි පරීක්ෂා කරගන්න.</p>
+            <div class="code-block my-3">
+                <p><code>flutter doctor</code></p>
+            </div>
+            <p class="text-secondary">මෙම කමාන්ඩ් එක මඟින් ඔබේ පරිගණකයේ ඇති අඩුපාඩු පෙන්වා දෙනවා. උදාහරණයක් ලෙස, Android SDK එක ස්ථාපනය වී නැතිනම් ඒ පිළිබඳව පණිවිඩයක් ලැබෙනවා.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-secondary">පියවර 2: මූලික ව්‍යාපෘතියක් ආරම්භ කිරීම</h3>
+            <p class="text-secondary">දැන් ඔබගේ පරිසරය සූදානම්. ඔබ තෝරාගත් Framework එක භාවිතා කර අලුත් ව්‍යාපෘතියක් ආරම්භ කරන්න. මෙය ඔබගේ කෝඩ් ගොනු ගබඩා කරගැනීමට අවශ්‍ය ව්‍යුහය (structure) ස්වයංක්‍රීයව සකස් කර දෙනවා. උදාහරණයක් ලෙස Flutter හිදී, command line එකේ පහත කමාන්ඩ් එක භාවිතා කළ හැකිය:</p>
+            <div class="code-block my-3">
+                <p><code>flutter create my_first_app</code></p>
+            </div>
+            <p class="text-secondary">මෙය my_first_app නමින් නව ෆෝල්ඩරයක් සාදා, එහි Flutter ඇප් එකක් සඳහා අවශ්‍ය මූලික කෝඩ් සහ ෆයිල් සියල්ල එකතු කරයි. මෙම මූලික ව්‍යාපෘතිය run කර බලන විට, ඔබට බොත්තමක් එබූ විට සංඛ්‍යාවක් වැඩි වන සරල ඇප් එකක් දැකගත හැකිය. මෙය ඔබට පළමු සාර්ථකත්වයක් ලබා දෙනවා.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-secondary">පියවර 3: Frontend සංවර්ධනය</h3>
+            <p class="text-secondary">දැන් ඔබේ UI/UX සැලසුමට අනුව ඇප් එකේ පෙනුම නිර්මාණය කිරීම ආරම්භ කරන්න. ඔබ Flutter භාවිතා කරනවා නම්, මේ සඳහා Widgets භාවිතා කළ යුතුයි. Widgets කියන්නේ ඇප් එකක් හදන්න අවශ්‍ය කොටස්. උදාහරණයක් ලෙස, පෙළක් පෙන්වීමට <code>Text</code> Widget එක, බොත්තමක් සඳහා <code>ElevatedButton</code> Widget එක සහ පිටු අතර layout එක සඳහා <code>Column</code> සහ <code>Row</code> වැනි Widgets භාවිතා කරයි.</p>
+            <p class="text-secondary"><strong>Flutter කෝඩ් උදාහරණයක්:</strong></p>
+            <div class="code-block my-3">
+                <pre><code>
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('මගේ පළමු ඇප් එක'),
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              const Text(
+                'සුබ පැතුම්, ඔබ ඇප් එකක් සාදමින් සිටියි!',
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  // බොත්තම එබූ විට සිදුවිය යුතු දේ මෙහි ලියන්න
+                },
+                child: const Text('මෙහි ඔබන්න'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+                </code></pre>
+            </div>
+            <p class="text-secondary">මෙම කෝඩ් කොටස මඟින් සරල පිටුවක්, එහි මාතෘකාවක්, පෙළක් සහ බොත්තමක් සාදාගන්නා ආකාරය දැක්වේ. Flutter හි ඇති Hot Reload පහසුකම නිසා, ඔබ කෝඩ් එකේ කරන වෙනස්කම් ක්ෂණිකව ඇප් එකේ දැකගත හැකියි. මෙය සංවර්ධන ක්‍රියාවලිය ඉතා වේගවත් කරනවා.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-secondary">පියවර 4: Backend සහ API සම්බන්ධ කිරීම</h3>
+            <p class="text-secondary">ඔබේ ඇප් එකට දත්ත ගබඩා කිරීම හෝ පරිශීලකයින් කළමනාකරණය කිරීම අවශ්‍ය නම්, දැන් Backend එක සම්බන්ධ කරන්න. ඔබට Firebase වැනි Backend-as-a-Service (BaaS) එකක් භාවිතා කළ හැකියි. Firebase භාවිතා කරන්නේ නම්, ඔබට දත්ත සමුදාය, authentication, සහ ගබඩා කිරීමේ සේවා (storage) ඉතා පහසුවෙන් ක්‍රියාත්මක කරගන්න පුළුවන්. මෙය කෝඩ් කිරීමේදී ඇති සංකීර්ණතා අඩු කරනවා.</p>
+            <p class="text-secondary"><strong>උදාහරණයක්: Firebase භාවිතා කර දත්ත ගබඩා කිරීම</strong></p>
+            <div class="code-block my-3">
+                <pre><code>
+// Flutter කෝඩ් එකක Firebase භාවිතා කරන ආකාරය
+Future&lt;void&gt; addUser() async {
+  // Firebase Firestore database එකට දත්ත එකතු කිරීම
+  CollectionReference users = FirebaseFirestore.instance.collection('users');
+  return users
+    .add({
+      'full_name': 'John Doe',
+      'age': 30,
+      'city': 'Colombo'
+    })
+    .then((value) => print("User Added"))
+    .catchError((error) => print("Failed to add user: $error"));
+}
+                </code></pre>
+            </div>
+
+            <h3 class="h4 fw-bold mt-4 text-secondary">පියවර 5: ක්‍රියාකාරීත්වය එකතු කිරීම</h3>
+            <p class="text-secondary">දැන් ඔබේ ඇප් එකේ කෝඩ් එකට ප්‍රධාන ක්‍රියාකාරීත්වය (functionality) එකතු කරන්න. උදාහරණයක් ලෙස, පරිශීලකයෙකුගේ Login තොරතුරු පරීක්ෂා කිරීම, දත්ත සමුදායෙන් තොරතුරු කියවීම, සහ පරිශීලකයා ඇතුළු කරන දත්ත Database එකට සුරැකීම වැනි දේවල් මෙහිදී සිදු වේ. මේවා ඇප් එකේ තර්කනය (logic) අනුව සකස් කළ යුතුයි.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Section 3: Best Practices for Coding -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">හොඳම භාවිතයන් (Best Practices)</h2>
+            </div>
+            <p class="text-secondary">හොඳ වැඩසටහන්කරුවෙකු වීමට, කෝඩ් ලිවීමේදී යම් හොඳ පුරුදු අනුගමනය කිරීම වැදගත්. මෙය ඔබේ කෝඩ් එක කියවීමට, තේරුම් ගැනීමට, සහ පවත්වාගෙන යාමට පහසු කරනවා.</p>
+            <ul class="list-group list-group-flush mt-3 feature-list">
+                <li class="list-group-item text-secondary"><i class="fas fa-code text-primary me-2"></i><strong>Clean Code:</strong> ඔබේ කෝඩ් එක පැහැදිලි, සරල සහ පහසුවෙන් කියවිය හැකි විය යුතුය. ඒ සඳහා විචල්‍යයන්ට (variables) සහ ශ්‍රිතයන්ට (functions) අර්ථවත් නම් දෙන්න. අනවශ්‍ය කෝඩ් කොටස් (redundant code) ඉවත් කරන්න.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-file-code text-success me-2"></i><strong>කමෙන්ට්ස් (Comments):</strong> ඔබ ලියන සංකීර්ණ කෝඩ් කොටස් වලට කමෙන්ට්ස් දමන්න. එය ඔබටත්, අනාගතයේදී වෙනත් සංවර්ධකයෙකුටත් කෝඩ් එක තේරුම් ගැනීමට උදව් වෙනවා.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-sitemap text-warning me-2"></i><strong>නිවැරදි ව්‍යුහයක් (Correct Structure):</strong> කෝඩ් ගොනු (files) නිවැරදි ෆෝල්ඩරවලට දමා, ව්‍යාපෘතියට නිවැරදි ව්‍යුහයක් දෙන්න. මෙය ව්‍යාපෘතිය විශාල වන විට ඉතා වැදගත් වේ.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-bug text-danger me-2"></i><strong>නිතරම පරීක්ෂා කිරීම (Frequent Testing):</strong> කුඩා කෝඩ් කොටසක් ලිවීමෙන් පසු එය නිතරම run කර බලන්න. මෙය විශාල දෝෂ (bugs) ඇතිවීම වළක්වනවා.</li>
+            </ul>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Conclusion -->
+        <section>
+            <p class="text-secondary">කෝඩ් කිරීම යනු නිරන්තරයෙන් ඉගෙන ගන්නා සහ ගැටලු විසඳන ක්‍රියාවලියකි. ආරම්භයේදී දෝෂ (errors) ඇති වීම සාමාන්‍ය දෙයකි. නමුත් ඒවා විසඳීමෙන් ඔබගේ දැනුම වැඩිදියුණු වේ. කෝඩ් ලිවීම යනු ඔබේ ඇප් අදහස සැබෑ ජීවිතයට ගෙන ඒමේ ප්‍රධාන පියවරයි. මේ පියවර හොඳින් සිදු කළ පසු, ඔබට ඊළඟ පියවර වන 'පරීක්ෂා කිරීම' වෙත යා හැකිය.</p>
+            <p class="text-secondary text-center mt-4">සාර්ථක සංවර්ධනයක් වේවා! 🚀</p>
+        </section>
+
+        <!-- Bootstrap JS Script -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</body>
+</html>

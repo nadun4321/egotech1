@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 10: අවසන් ව්‍යාපෘතිය සහ ඉදිරි පියවර - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="සම්පූර්ණ Laravel CRUD පද්ධතිය සමාලෝචනය කර, navigation bar එකක් එක් කර, XAMPP/Hosting මත deploy කරන ආකාරය සහ Authentication වැනි ඉදිරි පියවර ගැන සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="laravel final project, deploy laravel, laravel navigation, next steps, laravel authentication, laravel api, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module10.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 10: අවසන් ව්‍යාපෘතිය සහ ඉදිරි පියවර</h1>
+
+                    <article>
+                        <p>සුභ පැතුම්! 🎉 ඔබ මෙම පාඨමාලාවේ අවසාන ඒකකය වෙත පැමිණ ඇත. ඔබ දැන් Laravel 11 භාවිතයෙන් සම්පූර්ණ CRUD (Create, Read, Update, Delete) යෙදුමක් මුල සිට ගොඩනැගීමට අවශ්‍ය මූලික දැනුම ලබාගෙන ඇත.</p>
+
+                        <h3 class="mt-4">1. සම්පූර්ණ CRUD පද්ධතිය සමාලෝචනය</h3>
+                        <p>අපි මෙම පාඨමාලාව පුරාවට සිදු කළ දේ ඉක්මනින් මතක් කර ගනිමු:</p>
+                        <ul>
+                            <li><strong>Setup:</strong> Laravel ව්‍යාපෘතියක් සහ MySQL දත්ත සමුදායක් සකස් කළා.</li>
+                            <li><strong>Migrations:</strong> `students` වගුව නිර්මාණය කිරීමට migrations භාවිතා කළා.</li>
+                            <li><strong>MVC:</strong> `Student` Model එක, `StudentController` එක සහ අදාළ Blade Views නිර්මාණය කළා.</li>
+                            <li><strong>Routing:</strong> පරිශීලක ඉල්ලීම් අදාළ Controller methods වෙත යොමු කිරීමට routes අර්ථ දැක්වුවා.</li>
+                            <li><strong>CRUD Operations:</strong> දත්ත ඇතුළත් කිරීමට (Create), පෙන්වීමට (Read), යාවත්කාලීන කිරීමට (Update) සහ මකා දැමීමට (Delete) අවශ්‍ය සියලුම කේත සකස් කළා.</li>
+                            <li><strong>Validation:</strong> පරිශීලක உள்ளீடுகளை சரிபார்த்து දෝෂ පණිවිඩ පෙන්වීමට validation යෙදුවා.</li>
+                        </ul>
+
+                        <h3 class="mt-4">2. සරල Navigation Bar එකක් එක් කිරීම</h3>
+                        <p>අපගේ යෙදුමේ පිටු අතර පහසුවෙන් සැරිසැරීමට, Bootstrap navigation bar එකක් එක් කරමු. `resources/views/` ෆෝල්ඩරය තුළ `layouts` නමින් නව ෆෝල්ඩරයක් සාදා, එහි `app.blade.php` නමින් layout ගොනුවක් සාදන්න. ඉන්පසු, අනෙකුත් සියලුම view ගොනු මෙම layout එක extend කරන ලෙස සකසන්න.</p>
+                        <p>උදාහරණයක් ලෙස, `index.blade.php` ගොනුවේ ඉහළින්ම `@extends('layouts.app')` සහ `@section('content')` directives යොදා, layout එකේ අදාළ ස්ථානයේ `@yield('content')` යොදන්න. මෙමගින් ඔබට navbar එක වැනි පොදු කොටස් එක තැනක පාලනය කිරීමට හැකි වේ.</p>
+                        
+                        <h3 class="mt-4">3. ව්‍යාපෘතිය Deploy කිරීම</h3>
+                        <p>ඔබගේ ව්‍යාපෘතිය අන් අයට පෙන්වීමට ක්‍රම කිහිපයක් තිබේ:</p>
+                        <ul>
+                            <li><strong>Local (XAMPP/WAMP):</strong> ඔබේ පරිගණකයේම වෙබ් සර්වර් එකක් මත ධාවනය කිරීම. ව්‍යාපෘති ෆෝල්ඩරය `htdocs` (XAMPP) හෝ `www` (WAMP) ෆෝල්ඩරය තුළ තබා virtual host එකක් සැකසීම මගින් මෙය කළ හැක.</li>
+                            <li><strong>Shared Hosting:</strong> බොහෝ shared hosting සපයන්නන් cPanel හරහා Laravel ව්‍යාපෘති deploy කිරීමට සහාය දක්වයි.</li>
+                            <li><strong>Cloud (VPS):</strong> DigitalOcean, AWS, Linode වැනි VPS සේවා සපයන්නන් හරහා ඔබට ඔබේම සර්වර් එකක් සකසා ව්‍යාපෘතිය deploy කළ හැක.</li>
+                        </ul>
+                        
+                        <h3 class="mt-4">4. ඉදිරි පියවර (Next Steps)</h3>
+                        <p>ඔබ දැන් Laravel හි මූලික කරුණු හොඳින් දන්නා නිසා, ඔබට තවත් බොහෝ දේ ඉගෙන ගත හැකිය. මෙන්න යෝජනා කිහිපයක්:</p>
+                        <ul>
+                            <li><strong>Authentication:</strong> පරිශීලකයින්ට ලියාපදිංචි වීමට සහ පිවිසීමට හැකි පද්ධතියක් (login/register) සෑදීම. Laravel Breeze හෝ Jetstream මේ සඳහා ඉතා පහසු විසඳුම් සපයයි.</li>
+                            <li><strong>Relationships:</strong> දත්ත සමුදා වගු අතර සම්බන්ධතා (One to Many, Many to Many) ගොඩනැගීම. උදා: එක් පාඨමාලාවකට ශිෂ්‍යයින් කිහිප දෙනෙක් සිටීම.</li>
+                            <li><strong>APIs:</strong> ජංගම දුරකථන යෙදුම් (mobile apps) වැනි වෙනත් යෙදුම් සමඟ සන්නිවේදනය කිරීමට හැකි RESTful APIs නිර්මාණය කිරීම.</li>
+                        </ul>
+                        <p>මෙම පාඨමාලාව සාර්ථකව නිම කිරීමට ඔබ දැක්වූ උනන්දුවට ස්තූතියි! දිගටම ඉගෙන ගන්න, අලුත් දේ අත්හදා බලන්න. ඔබට ජය!</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module9.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="index.html" class="btn btn-success">පාඨමාලාව අවසන්</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 1 of the Java Spring Boot course. Kickstart your journey by learning what Java and Spring Boot are, see the project overview, and set up your complete development environment (JDK, Maven, IDE).">
+    <meta name="keywords" content="java basics, what is spring boot, setup java environment, install jdk, spring initializr, maven setup, java for beginners, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/courses/java-springboot/module1.html">
+    
+    <title>Module 1: Introduction to Java & Spring Boot | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .module-header {
+            background-color: #122b40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #122b40;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-color: #b6e0ff;
+            color: #004085;
+        }
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Course Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Module 1</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 1: Introduction - Setting the Stage</h1>
+            <p class="lead">Welcome! In this first module, we'll build the essential foundation for our journey into professional Java development.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <section class="content-section">
+                    <h2>1.1 What is Java? Why It Dominates Enterprise Software</h2>
+                    <p>
+                        Java is a high-level, object-oriented, and secure programming language created by Sun Microsystems in 1995. It has since become one of the most popular programming languages in the world, especially in the domain of large-scale, or "enterprise," software.
+                    </p>
+                    <p>
+                        Think of Java as the <strong>architectural blueprint and steel frame for a skyscraper</strong>. While other materials might be used for finishing touches, the core strength, reliability, and standardized structure come from the steel. Similarly, Java provides the robust, scalable, and secure backbone for complex applications that serve millions of users.
+                    </p>
+                    <h4 class="mt-4">Key Principles of Java:</h4>
+                    <ul>
+                        <li><strong>Platform Independent (WORA):</strong> This is Java's most famous promise: "Write Once, Run Anywhere." Java code is compiled into an intermediate format called bytecode. This bytecode can be run on any machine that has a Java Virtual Machine (JVM), regardless of the underlying hardware or operating system (Windows, macOS, Linux). This portability is a massive advantage for enterprise companies that operate on diverse systems.</li>
+                        <li><strong>Object-Oriented Programming (OOP):</strong> Java is built around the concept of "objects," which bundle data and the methods that operate on that data. This approach helps developers create modular, reusable, and maintainable code, which is essential for managing the complexity of large applications. We will dive deep into this in Module 2.</li>
+                        <li><strong>Robust and Secure:</strong> Java was designed with reliability in mind. It has features like automatic memory management (garbage collection) that prevent common programming errors. Its security model, enforced by the JVM, provides a sandboxed environment that protects the host system from malicious code.</li>
+                        <li><strong>Rich Ecosystem:</strong> Java has been around for decades, resulting in a vast and mature ecosystem of libraries, frameworks, and tools that solve almost any conceivable problem. This saves developers from reinventing the wheel and accelerates development.</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h2>1.2 What is Spring Boot? How It Simplifies Java Development</h2>
+                    <p>
+                        If Java is the strong and reliable engine, the <strong>Spring Framework</strong> is a high-performance transmission and chassis system that gives you immense power and control. However, assembling this system traditionally required a lot of manual configuration.
+                    </p>
+                    <p>
+                        <strong>Spring Boot</strong> is the revolutionary evolution of Spring. It's not a new framework, but rather a way to create Spring-based applications with minimal fuss.
+                    </p>
+                    <p>
+                        Let's use an analogy: Imagine you want to build a high-performance car.
+                        <ul>
+                            <li>The <strong>Spring Framework</strong> is like a complete kit with every possible engine part, screw, and wire. You can build anything, but you need to be an expert mechanic to assemble it all correctly.</li>
+                            <li><strong>Spring Boot</strong> is like a brand-new, factory-assembled sports car. It's built with all the best parts from the kit, expertly configured to work together perfectly. You can just get in and drive. If you want to, you can still pop the hood and customize any part you like, but you don't have to.</li>
+                        </ul>
+                    </p>
+                    <h4 class="mt-4">How Spring Boot Achieves This Simplicity:</h4>
+                    <ul>
+                        <li><strong>Autoconfiguration:</strong> Spring Boot intelligently looks at the libraries (dependencies) you've added to your project and automatically configures them for you. For example, if it sees a web library, it automatically sets up a web server. If it sees a database library, it automatically configures a data source.</li>
+                        <li><strong>Standalone Applications:</strong> Spring Boot applications come with an embedded web server (like Tomcat) built-in. This means you can run your entire web application with a single command, without needing to deploy it to an external server. This dramatically simplifies development and deployment.</li>
+                        <li><strong>Opinionated Defaults:</strong> Spring Boot comes with "opinions" on the best way to configure a project. It provides a set of sensible default configurations out of the box, eliminating tons of boilerplate code. This allows you to focus on writing your business logic, not on setting up the application infrastructure.</li>
+                    </ul>
+                </section>
+                
+                <section class="content-section">
+                    <h2>1.3 Overview of the Project: Bank Account Management System</h2>
+                    <p>
+                        Theory is good, but practice is better. The centerpiece of this course is the <strong>Bank Account Management System</strong>. By building this project, you will gain practical, real-world experience that directly translates to job skills. This is the kind of complex, data-driven application that companies build every day.
+                    </p>
+                    <h4 class="mt-4">Core Features We Will Build:</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="fas fa-user-plus text-primary me-2"></i>Customer Management System</li>
+                                <li class="list-group-item"><i class="fas fa-university text-primary me-2"></i>Account Creation (Savings/Checking)</li>
+                                <li class="list-group-item"><i class="fas fa-money-bill-wave text-primary me-2"></i>Core Transactions (Deposit, Withdraw)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="fas fa-exchange-alt text-primary me-2"></i>Fund Transfers Between Accounts</li>
+                                <li class="list-group-item"><i class="fas fa-history text-primary me-2"></i>Transaction History API</li>
+                                <li class="list-group-item"><i class="fas fa-shield-alt text-primary me-2"></i>User Login & Role-Based Security</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h2>1.4 Setting Up Your Professional Development Environment</h2>
+                    <p>This is the most crucial hands-on part of this module. Follow these steps carefully to set up your computer for professional Java and Spring Boot development. All the tools we use are free.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> <strong>Note:</strong> We will provide general steps. Specific commands might vary slightly based on your operating system (Windows, macOS, or Linux).
+                    </div>
+
+                    <h4 class="mt-4">Step 1: Install Java Development Kit (JDK)</h4>
+                    <p>The JDK is the core toolset for developing Java applications. It includes the Java Compiler and the Java Virtual Machine (JVM).</p>
+                    <ol>
+                        <li>We recommend using an OpenJDK distribution. A great choice is <strong>Eclipse Adoptium (Temurin)</strong>.</li>
+                        <li>Go to the <a href="https://adoptium.net/" target="_blank">Adoptium website</a>.</li>
+                        <li>Download and install the installer for the latest <strong>LTS (Long-Term Support)</strong> version (e.g., JDK 17 or 21).</li>
+                        <li>Follow the installation wizard. Ensure it adds Java to your system's PATH variable.</li>
+                        <li><strong>Verify the installation:</strong> Open a new terminal or command prompt and run the following command:</li>
+                    </ol>
+                    <div class="code-block">java -version</div>
+                    <p>You should see output displaying the Java version you just installed.</p>
+
+                    <h4 class="mt-4">Step 2: Install an Integrated Development Environment (IDE)</h4>
+                    <p>An IDE is a powerful text editor that makes writing, running, and debugging code much easier. You have several great, free options:</p>
+                    <ul>
+                        <li><a href="https://www.jetbrains.com/idea/download/" target="_blank"><strong>IntelliJ IDEA Community Edition (Recommended):</strong></a> A highly intelligent and popular IDE for Java development. This will be used in the course videos.</li>
+                        <li><a href="https://www.eclipse.org/downloads/" target="_blank"><strong>Eclipse IDE for Java EE Developers:</strong></a> Another very powerful and long-standing IDE in the Java community.</li>
+                        <li><a href="https://code.visualstudio.com/" target="_blank"><strong>Visual Studio Code with Java Extension Pack:</strong></a> A lightweight but very capable editor that can be configured for Java development.</li>
+                    </ul>
+                    <p>Download and install your chosen IDE by following the instructions on their website.</p>
+
+                    <h4 class="mt-4">Step 3: Understanding Your Build Tool (Maven)</h4>
+                    <p>Maven is a build automation tool that manages your project's dependencies (the external libraries your code needs) and builds your final application. You don't need a separate installation, as IntelliJ and Eclipse come with Maven bundled.</p>
+                    <p>When we create our project, Maven will create a file called <code>pom.xml</code>. This file is the heart of our project's configuration. We'll tell it what libraries we need (like Spring Boot Web), and Maven will automatically download and manage them for us.</p>
+                    
+                    <h4 class="mt-4">Step 4: Create Your First Project with Spring Initializr</h4>
+                    <p>The <strong>Spring Initializr</strong> is a web tool that generates a starter Spring Boot project for you with all the necessary configurations.</p>
+                    <ol>
+                        <li>Go to <a href="https://start.spring.io" target="_blank">start.spring.io</a>.</li>
+                        <li>Configure your project with the following settings:
+                            <ul>
+                                <li><strong>Project:</strong> Maven</li>
+                                <li><strong>Language:</strong> Java</li>
+                                <li><strong>Spring Boot:</strong> Select the latest stable version (not SNAPSHOT or M).</li>
+                                <li><strong>Project Metadata:</strong>
+                                    <ul>
+                                        <li><strong>Group:</strong> <code>com.egotechworld</code> (This is like your organization's domain)</li>
+                                        <li><strong>Artifact:</strong> <code>bank-system</code> (This is your project's name)</li>
+                                        <li><strong>Packaging:</strong> Jar</li>
+                                        <li><strong>Java:</strong> Select the same version you installed (e.g., 17 or 21).</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Dependencies:</strong> Click "ADD DEPENDENCIES" and add "<strong>Spring Web</strong>". This dependency includes everything we need to build web applications and REST APIs.</li>
+                            </ul>
+                        </li>
+                        <li>Click the "GENERATE" button. This will download a <code>.zip</code> file.</li>
+                        <li>Unzip the file to a location where you store your projects.</li>
+                        <li>Open your IDE (IntelliJ) and choose "Open". Navigate to the folder you just unzipped and select it. The IDE will automatically detect it as a Maven project and set everything up for you.</li>
+                    </ol>
+                    <p>Congratulations! You have now successfully set up a professional development environment and created your first Spring Boot application skeleton. You are ready to start coding!</p>
+                </section>
+                
+                <nav class="module-nav">
+                    <a href="index.html" class="btn btn-outline-secondary">&larr; Back to Course Outline</a>
+                    <a href="module2.html" class="btn btn-primary">Go to Module 2: Java Basics Refresher &rarr;</a>
+                </nav>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+            <p>
+                <a href="#" class="px-2">About Us</a> | 
+                <a href="#" class="px-2">Privacy Policy</a> | 
+                <a href="#" class="px-2">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

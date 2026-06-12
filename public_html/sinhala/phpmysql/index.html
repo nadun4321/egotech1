@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <!-- 
+    ===================================================================
+    PHP සහ MySQL භාවිතයෙන් E-Learning වෙබ් අඩවියක් නිර්මාණය කිරීමේ නිබන්ධනය
+    Tutorial for Creating an E-Learning Website using PHP & MySQL
+    ===================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO (Search Engine Optimization) Tags -->
+    <title>PHP සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)</title>
+    <meta name="description" content="PHP, MySQL, සහ Bootstrap භාවිතයෙන් ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="keywords" content="php tutorial sinhala, mysql sinhala, web development sinhala, e-learning website php, student dashboard php, ගුරු උපකරණ පුවරුව, ශිෂ්‍ය උපකරණ පුවරුව, වෙබ් නිර්මාණය සිංහල">
+    <meta name="author" content="Gemini AI">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PHP සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta property="og:description" content="PHP, MySQL, සහ Bootstrap භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0275d8/ffffff?text=PHP+E-Learning+Tutorial">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PHP සහ MySQL E-Learning වෙබ් අඩවි නිබන්ධනය (සිංහල)">
+    <meta name="twitter:description" content="PHP, MySQL, සහ Bootstrap භාවිතයෙන් e-learning වෙබ් අඩවියක් පියවරෙන් පියවර සිංහලෙන් නිර්මාණය කරන්නේ කෙසේදැයි ඉගෙන ගන්න.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/0275d8/ffffff?text=PHP+E-Learning+Tutorial">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Prism.js CSS for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            position: relative;
+        }
+        .navbar-brand, h1, h2, h3 {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+            font-weight: 700;
+        }
+        .jumbotron {
+            background-color: #0275d8;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            border-bottom: 2px solid #0275d8;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .sidebar-nav .nav-link {
+            color: #555;
+            padding: 0.5rem 1rem;
+        }
+        .sidebar-nav .nav-link.active {
+            color: #0275d8;
+            font-weight: bold;
+            border-left: 3px solid #0275d8;
+        }
+        .sidebar-nav {
+            position: sticky;
+            top: 20px;
+        }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .alert-info {
+            background-color: #e2f3ff;
+            border-color: #b6e2ff;
+            color: #004085;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sidebar" data-bs-offset="100">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">Bakery Management System- PHP MySQL </a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">E-Learning Platform නිබන්ධනය</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        
+        <!-- Jumbotron -->
+        <div class="jumbotron text-center">
+            <h1 class="display-4">PHP සහ MySQL E-Learning වෙබ් අඩවිය</h1>
+            <p class="lead">ශිෂ්‍ය සහ ගුරු උපකරණ පුවරු සහිත සම්පූර්ණ e-learning වෙබ් අඩවියක් පියවරෙන් පියවර නිර්මාණය කරමු.</p>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3">
+                <nav id="sidebar" class="sidebar-nav d-none d-md-block">
+                    <div class="nav flex-column nav-pills">
+                        <a class="nav-link active" href="#section1">හැඳින්වීම</a>
+                        <a class="nav-link" href="#section2">ව්‍යාපෘති ව්‍යුහය</a>
+                        <a class="nav-link" href="#section3">දත්ත සමුදාය</a>
+                        <a class="nav-link" href="#section4">PHP මූලික ගොනු</a>
+                        <a class="nav-link" href="#section5">පොදු පිටු</a>
+                        <a class="nav-link" href="#section6">ශිෂ්‍ය උපකරණ පුවරුව</a>
+                        <a class="nav-link" href="#section7">ගුරු උපකරණ පුවරුව</a>
+                        <a class="nav-link" href="#section8">අවසාන සටහන්</a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Tutorial Content -->
+            <div class="col-md-9">
+                
+                <!-- Section 1: Introduction -->
+                <section id="section1">
+                    <h2 class="section-title">1. හැඳින්වීම (Introduction)</h2>
+                    <p>මෙම නිබන්ධනය මගින්, ඔබ ලබාදුන් වීඩියෝවේ ඇති ආකාරයේ e-learning platform එකක් නිර්මාණය කරන්නේ කෙසේදැයි පියවරෙන් පියවර කියාදෙනු ලැබේ. මෙහිදී අපි PHP (server-side scripting), MySQL (database), සහ Bootstrap (front-end framework) භාවිතා කරමු.</p>
+                    <div class="alert alert-info">
+                        <strong>ප්‍රධාන අංග:</strong>
+                        <ul>
+                            <li>සිංහල භාෂා සහාය (Unicode/UTF-8)</li>
+                            <li>පරිශීලක ලියාපදිංචිය සහ පිවිසීම (Login/Logout)</li>
+                            <li>ශිෂ්‍ය උපකරණ පුවරුව (Student Dashboard)</li>
+                            <li>ගුරු උපකරණ පුවරුව (Teacher Dashboard)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 2: Project Structure -->
+                <section id="section2">
+                    <h2 class="section-title">2. ව්‍යාපෘතියේ ව්‍යුහය (Project Structure)</h2>
+                    <p>පළමුව, අපගේ ව්‍යාපෘතිය සඳහා පහත පරිදි ෆෝල්ඩර සහ ගොනු ව්‍යුහයක් සකසා ගනිමු. මෙය කේතය සංවිධානාත්මකව තබා ගැනීමට උපකාරී වේ.</p>
+<pre><code class="language-bash">
+/e-learning-platform/
+|-- config/
+|   `-- db_connect.php
+|-- student/
+|   |-- index.php
+|   |-- lessons.php
+|   `-- profile.php
+|-- teacher/
+|   |-- index.php
+|   |-- manage_lessons.php
+|   `-- create_lesson.php
+|-- assets/
+|   `-- css/
+|       `-- style.css
+|-- login.php
+|-- register.php
+|-- logout.php
+`-- index.php
+</code></pre>
+                </section>
+
+                <!-- Section 3: Database Setup -->
+                <section id="section3">
+                    <h2 class="section-title">3. දත්ත සමුදාය සැකසීම (MySQL Database)</h2>
+                    <p>phpMyAdmin හෝ වෙනත් MySQL client එකක් භාවිතයෙන් <code>elearning_db</code> නමින් දත්ත සමුදායක් සාදන්න. ඉන්පසු පහත SQL කේතය ක්‍රියාත්මක කර අවශ්‍ය වගු (tables) සාදාගන්න.</p>
+<pre><code class="language-sql">
+-- පරිශීලකයන් (users) සඳහා වගුව
+CREATE TABLE `users` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `full_name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `user_type` ENUM('student', 'teacher') NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- පාඩම් (lessons) සඳහා වගුව
+CREATE TABLE `lessons` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `teacher_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `content` TEXT NOT NULL,
+  FOREIGN KEY (`teacher_id`) REFERENCES `users`(`id`)
+);
+
+-- ශිෂ්‍ය ප්‍රගතිය (student_progress) සඳහා වගුව
+CREATE TABLE `student_progress` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `student_id` INT NOT NULL,
+    `lesson_id` INT NOT NULL,
+    `status` ENUM('completed', 'in_progress') DEFAULT 'in_progress',
+    FOREIGN KEY (`student_id`) REFERENCES `users`(`id`),
+    FOREIGN KEY (`lesson_id`) REFERENCES `lessons`(`id`)
+);
+</code></pre>
+                </section>
+
+                <!-- Section 4: Core PHP Files -->
+                <section id="section4">
+                    <h2 class="section-title">4. PHP මූලික ගොනු (Core PHP Files)</h2>
+                    <p>ව්‍යාපෘතියේ හරය වන දත්ත සමුදා සම්බන්ධතාවය සකසමු.</p>
+                    <h5><code>config/db_connect.php</code></h5>
+                    <p>මෙම ගොනුව අපගේ වෙබ් අඩවිය සහ MySQL දත්ත සමුදාය අතර සම්බන්ධතාවය ගොඩනගයි. සිංහල භාෂාව සඳහා <code>utf8</code> character set එක භාවිතා කිරීම අනිවාර්ය වේ.</p>
+<pre><code class="language-php">
+&lt;?php
+session_start();
+
+$host = 'localhost';
+$username = 'root'; // ඔබගේ username
+$password = '';     // ඔබගේ password
+$dbname = 'elearning_db';
+
+// Create connection
+$conn = new mysqli($host, $username, $password, $dbname);
+
+// Check connection
+if ($conn-&gt;connect_error) {
+    die("සම්බන්ධතාවය අසාර්ථකයි: " . $conn-&gt;connect_error);
+}
+
+// Set character set to UTF-8 for Sinhala support
+mysqli_set_charset($conn, "utf8");
+?&gt;
+</code></pre>
+                </section>
+
+                <!-- Section 5: Public Pages -->
+                <section id="section5">
+                    <h2 class="section-title">5. පොදු පිටු (Public Pages)</h2>
+                    <p>සියලුම පරිශීලකයින්ට පිවිසිය හැකි login සහ register පිටු නිර්මාණය කරමු.</p>
+                    <h5><code>login.php</code></h5>
+                    <p>පරිශීලකයින්ට පද්ධතියට පිවිසීමට මෙම පිටුව භාවිතා කරයි. සාර්ථක පිවිසීමකින් පසු, ඔවුන්ව ඔවුන්ගේ අදාළ උපකරණ පුවරුව වෙත යොමු කෙරේ.</p>
+<pre><code class="language-php">
+&lt;?php
+require 'config/db_connect.php';
+$error = '';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $sql = "SELECT id, password, user_type FROM users WHERE email = ?";
+    $stmt = $conn-&gt;prepare($sql);
+    $stmt-&gt;bind_param("s", $email);
+    $stmt-&gt;execute();
+    $result = $stmt-&gt;get_result();
+
+    if ($result-&gt;num_rows == 1) {
+        $user = $result-&gt;fetch_assoc();
+        if (password_verify($password, $user['password'])) {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_type'] = $user['user_type'];
+
+            if ($user['user_type'] == 'student') {
+                header("Location: student/index.php");
+            } else {
+                header("Location: teacher/index.php");
+            }
+            exit();
+        } else {
+            $error = "මුරපදය වැරදියි!";
+        }
+    } else {
+        $error = "මෙම විද්‍යුත් තැපෑල ලියාපදිංචි වී නොමැත!";
+    }
+}
+// HTML form for login goes here...
+?&gt;
+</code></pre>
+                    <div class="alert alert-warning mt-3">
+                        <strong>සටහන:</strong> <code>register.php</code> ගොනුවද මීට සමානව සාදාගත යුතුය. එහිදී පරිශීලකයාගේ නම, විද්‍යුත් තැපෑල, මුරපදය, සහ පරිශීලක වර්ගය (student/teacher) ලබාගෙන <code>password_hash()</code> ශ්‍රිතය භාවිතයෙන් මුරපදය සුරක්ෂිතව දත්ත සමුදායට ඇතුළත් කරන්න.
+                    </div>
+                </section>
+
+                <!-- Section 6: Student Dashboard -->
+                <section id="section6">
+                    <h2 class="section-title">6. ශිෂ්‍ය උපකරණ පුවරුව (Student Dashboard)</h2>
+                    <h5><code>student/index.php</code></h5>
+                    <p>ශිෂ්‍යයෙකු පිවිසි පසු පෙනෙන ප්‍රධාන පිටුව මෙයයි. මෙහිදී ශිෂ්‍යයාට අදාළ පාඩම්, ප්‍රගතිය, සහ අනෙකුත් තොරතුරු පෙන්වයි.</p>
+<pre><code class="language-php">
+&lt;?php
+require '../config/db_connect.php';
+
+// Check if user is logged in and is a student
+if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] != 'student') {
+    header("Location: ../login.php");
+    exit();
+}
+
+$student_id = $_SESSION['user_id'];
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;ශිෂ්‍ය උපකරණ පුවරුව&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;ආයුබෝවන්, ශිෂ්‍යයා!&lt;/h1&gt;
+        &lt;p&gt;ඔබගේ පාඩම් මෙතනින් ආරම්භ කරන්න.&lt;/p&gt;
+        &lt;!-- Display lessons assigned to the student --&gt;
+        &lt;a href="../logout.php" class="btn btn-danger"&gt;ඉවත් වන්න&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                </section>
+                
+                <!-- Section 7: Teacher Dashboard -->
+                <section id="section7">
+                    <h2 class="section-title">7. ගුරු උපකරණ පුවරුව (Teacher Dashboard)</h2>
+                    <h5><code>teacher/index.php</code></h5>
+                    <p>ගුරුවරයෙකු පිවිසි පසු පෙනෙන ප්‍රධාන පිටුව මෙයයි. මෙහිදී ගුරුවරයාට පාඩම් කළමනාකරණය කිරීමට සහ ශිෂ්‍යයන්ගේ විස්තර බැලීමට හැකිය.</p>
+<pre><code class="language-php">
+&lt;?php
+require '../config/db_connect.php';
+
+// Check if user is logged in and is a teacher
+if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] != 'teacher') {
+    header("Location: ../login.php");
+    exit();
+}
+
+$teacher_id = $_SESSION['user_id'];
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;title&gt;ගුරු උපකරණ පුවරුව&lt;/title&gt;
+    &lt;!-- Bootstrap CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;ආයුබෝවන්, ගුරුතුමනි!&lt;/h1&gt;
+        &lt;p&gt;ඔබගේ පාඩම් මෙතනින් කළමනාකරණය කරන්න.&lt;/p&gt;
+        &lt;a href="create_lesson.php" class="btn btn-primary"&gt;නව පාඩමක් සාදන්න&lt;/a&gt;
+        &lt;a href="manage_lessons.php" class="btn btn-secondary"&gt;පාඩම් කළමනාකරණය&lt;/a&gt;
+        &lt;a href="../logout.php" class="btn btn-danger"&gt;ඉවත් වන්න&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                </section>
+
+                <!-- Section 8: Final Notes -->
+                <section id="section8">
+                    <h2 class="section-title">8. අවසාන සටහන් (Final Notes)</h2>
+                    <p>මෙම නිබන්ධනය මගින් ඔබට e-learning වෙබ් අඩවියක මූලික රාමුවක් ලබා දේ. මෙය තවදුරටත් දියුණු කිරීමට ඔබට හැකිය.</p>
+                    <div class="alert alert-success">
+                        <strong>වැඩිදුර දියුණු කිරීම්:</strong>
+                        <ul>
+                            <li>ගෙවීම් පද්ධතියක් (Payment Gateway) ඒකාබද්ධ කිරීම.</li>
+                            <li>ශිෂ්‍ය ප්‍රගතිය නිරීක්ෂණය සහ වාර්තා ලබා දීම.</li>
+                            <li>පාඩම් සඳහා වීඩියෝ සහ PDF වැනි මාධ්‍ය එක් කිරීම.</li>
+                            <li>වඩාත් ආකර්ශනීය සහ පරිශීලක-හිතකාමී අතුරුමුහුණතක් (UI) නිර්මාණය කිරීම.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 E-Learning Platform නිබන්ධනය. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Prism.js for Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+</body>
+</html>

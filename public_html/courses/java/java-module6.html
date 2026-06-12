@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 6: Final Project - Banking App | Free Java Course</title>
+    <meta name="description" content="Apply your Java skills by building a complete console-based banking application. This final project uses classes, objects, ArrayLists, and user input (Scanner).">
+    <meta name="keywords" content="java final project, java beginner project, java banking application, java scanner class, console application java, java portfolio project, free java course module 6">
+    <meta name="author" content="Your Name or Brand">
+
+    <meta property="og:title" content="Module 6: Final Project - Banking App | Free Java Course">
+    <meta property="og:description" content="Put your Java knowledge to the test! Build a complete application from scratch and solidify your skills in this capstone project module.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.yourwebsite.com/java-module6.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background: #6f42c1; /* Bootstrap Purple */
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        pre {
+            background-color: #212529; /* Bootstrap Dark */
+            color: #f8f9fa; /* Bootstrap Light */
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .comment {
+            color: #6c757d; /* Bootstrap muted gray */
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        footer {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+          <div class="container">
+            <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+              <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+                </li>
+              </ul>
+              <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="module-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Module 6: Capstone Project</h1>
+                <p class="lead">Building a Simple Console-Based Banking Application.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card p-4 p-md-5">
+                            <div class="card-body">
+
+                                <h2 class="fw-bold mb-3"><i class="fas fa-award text-success me-2"></i>Putting It All Together</h2>
+                                <p>Welcome to the final module! The best way to solidify your knowledge is to build something real. In this capstone project, you will apply every concept you've learned—from variables and loops to classes and collections—to build a functional, interactive console application. This project will not only test your skills but also give you a tangible piece of software for your portfolio to show what you've accomplished.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">1</span>Project: Simple Banking Application</h2>
+                                <p>We are going to build a program that simulates the basic functions of a bank. It will run in the console and allow a user to interact with it by typing commands.</p>
+                                <h4 class="h5 fw-bold mt-4">Core Features:</h4>
+                                <ul>
+                                    <li>Create a new bank account with an account number and initial deposit.</li>
+                                    <li>Deposit money into an existing account.</li>
+                                    <li>Withdraw money from an existing account (with checks for insufficient funds).</li>
+                                    <li>Check the balance of an account.</li>
+                                    <li>Display all created accounts.</li>
+                                    <li>Exit the application.</li>
+                                </ul>
+                                <h4 class="h5 fw-bold mt-4">Concepts We'll Use:</h4>
+                                <p><strong>OOP:</strong> An `Account` class to blueprint what a bank account is.
+                                <br><strong>Encapsulation:</strong> Private fields for account details, accessed via public methods.
+                                <br><strong>Data Structures:</strong> An `ArrayList` to hold all the bank accounts.
+                                <br><strong>User Input:</strong> The `Scanner` class to read commands from the user.
+                                <br><strong>Control Flow:</strong> A `while` loop to keep the program running and a `switch` statement to handle the main menu.</p>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">2</span>Step 1: Creating the `Account` Blueprint</h2>
+                                <p>First, we need to define what an `Account` is. Create a new class called `Account.java`. It will have private fields for the account number and balance, and public methods to interact with them.</p>
+                                <pre><code>public class Account {
+    private String accountNumber;
+    private double balance;
+    
+    public Account(String accountNumber, double initialDeposit) {
+        this.accountNumber = accountNumber;
+        this.balance = initialDeposit;
+    }
+
+    public String getAccountNumber() { return accountNumber; }
+    public double getBalance() { return balance; }
+    
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposit successful. New balance: " + balance);
+        }
+    }
+    
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawal successful. New balance: " + balance);
+        } else {
+            System.out.println("Withdrawal failed. Insufficient funds.");
+        }
+    }
+}</code></pre>
+                                <hr class="my-5">
+
+                                <h2 class="fw-bold mb-3"><span class="badge bg-primary rounded-pill me-2">3</span>Step 2: Building the Main Application</h2>
+                                <p>Now, in your `Main.java` file, we'll write the logic to manage the application flow, display a menu, and handle user input.</p>
+                                <pre><code>import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList&lt;Account&gt; accounts = new ArrayList&lt;&gt;();
+        boolean running = true;
+        
+        while (running) {
+            System.out.println("\n--- Banking Menu ---");
+            System.out.println("1. Create Account");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = scanner.nextInt();
+            
+            switch (choice) {
+                case 1:
+                    <span class="comment">// Logic to create an account</span>
+                    break;
+                case 2:
+                    <span class="comment">// Logic to deposit</span>
+                    break;
+                <span class="comment">// ... other cases ...</span>
+                case 5:
+                    running = false;
+                    System.out.println("Thank you for using our bank!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+}</code></pre>
+                                <div class="alert alert-info mt-4" role="alert">
+                                    <i class="fas fa-tasks me-2"></i><strong>Your Challenge:</strong> The code above provides the skeleton. Your task is to fill in the logic for each `case` in the `switch` statement. You'll need to prompt the user for information (like account number and amount), find the correct account in the `ArrayList`, and call the appropriate methods on that `Account` object. Good luck!
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav aria-label="Module navigation" class="mt-5">
+                            <ul class="pagination justify-content-between">
+                                <li class="page-item">
+                                    <a class="page-link" href="java-module5.html">
+                                        <i class="fas fa-arrow-left me-2"></i>Previous: Data Structures
+                                    </a>
+                                </li>
+                                <li class="page-item d-none d-sm-block"><a class="page-link" href="java-module5.html">5</a></li>
+                                <li class="page-item active" aria-current="page">
+                                    <a class="page-link" href="java-module6.html">6</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="index.html">
+                                        Back to Home<i class="fas fa-home ms-2"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-4 border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2025 Your Brand Name. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

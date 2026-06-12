@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Image Cropper</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body { background-color: #f8f9fa; }
+        
+        /* Container for the image to be cropped */
+        .img-container {
+            max-height: 500px; /* Limit height to keep it visible */
+            background-color: #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        /* Ensure image fits container */
+        #imageToCrop {
+            max-width: 100%;
+            display: block; /* Important for Cropper.js */
+        }
+
+        .preview-box {
+            overflow: hidden;
+            width: 100%;
+            height: 200px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+<div class="container">
+    <div class="text-center mb-4">
+        <h1 class="display-5 fw-bold">Image Crop Tool</h1>
+        <p class="lead text-muted">Upload, crop to exact aspect ratios, and save.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="img-container">
+                        <img id="imageToCrop" src="https://via.placeholder.com/800x500?text=Upload+Image+to+Start" alt="Picture">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h5 class="mb-3">1. Upload</h5>
+                <input type="file" class="form-control mb-3" id="cropInput" accept="image/*">
+
+                <h5 class="mb-2">2. Aspect Ratio</h5>
+                <div class="btn-group w-100 mb-3" role="group">
+                    <button type="button" class="btn btn-outline-primary" onclick="setRatio(16/9)">16:9</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="setRatio(4/3)">4:3</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="setRatio(1)">1:1</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="setRatio(NaN)">Free</button>
+                </div>
+
+                <h5 class="mb-2">3. Actions</h5>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success" id="btnCropDownload">
+                        Crop & Download
+                    </button>
+                    <button class="btn btn-outline-danger" onclick="resetCropper()">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3 small">
+                <strong>Tip:</strong> Use <strong>16:9</strong> for YouTube/Hero banners and <strong>1:1</strong> for Profile pictures.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    const image = document.getElementById('imageToCrop');
+    const input = document.getElementById('cropInput');
+    let cropper;
+
+    // Initialize Cropper on load (optional, just to show UI)
+    initCropper();
+
+    function initCropper() {
+        if(cropper) cropper.destroy();
+        
+        cropper = new Cropper(image, {
+            aspectRatio: 16 / 9, // Default ratio
+            viewMode: 1,         // Restrict crop box to image size
+            autoCropArea: 0.8,
+            responsive: true,
+        });
+    }
+
+    // 1. Handle File Upload
+    input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                // Must replace the src and rebuild cropper
+                image.src = e.target.result;
+                initCropper();
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 2. Change Aspect Ratio
+    function setRatio(ratio) {
+        if(cropper) {
+            cropper.setAspectRatio(ratio);
+        }
+    }
+
+    // 3. Reset
+    function resetCropper() {
+        if(cropper) cropper.reset();
+    }
+
+    // 4. Crop and Download
+    document.getElementById('btnCropDownload').addEventListener('click', () => {
+        if (!cropper) return;
+
+        // Get the cropped canvas
+        const canvas = cropper.getCroppedCanvas({
+            width: 1200, // Optional: cap the output width
+            height: 1200,
+        });
+
+        // Convert to Blob/URL and Download
+        canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'cropped-image.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }, 'image/jpeg', 0.9); // Save as JPG, 90% quality
+    });
+</script>
+<section class="bg-white py-5 mt-5 border-top">
+    <div class="container">
+        
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Aspect Ratio Cheat Sheet</h2>
+                    <p class="text-muted">Not sure which shape to choose? Use this guide.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Ratio</th>
+                                <th>Shape</th>
+                                <th>Best Used For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-primary">1:1</span></td>
+                                <td>Square</td>
+                                <td>
+                                    <strong>Social Media:</strong> Instagram Posts, Facebook Profile Pictures.<br>
+                                    <strong>E-commerce:</strong> Product thumbnails on Amazon/Shopify.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger">16:9</span></td>
+                                <td>Widescreen</td>
+                                <td>
+                                    <strong>Video:</strong> YouTube Thumbnails, TV screens.<br>
+                                    <strong>Web:</strong> Full-width "Hero" website banners and headers.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-success">4:3</span></td>
+                                <td>Standard Photo</td>
+                                <td>
+                                    <strong>Photography:</strong> The default shape for most Digital Cameras and Micro Four Thirds sensors.<br>
+                                    <strong>Print:</strong> Standard 8x10 prints usually crop from this ratio.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-secondary">Free</span></td>
+                                <td>Custom</td>
+                                <td>
+                                    <strong>Freedom:</strong> Manually adjust the box to remove a specific distraction (like a photobomber) without adhering to a fixed shape.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 text-center">
+                <h3 class="h4 mb-4">Pro Tips for Better Crops</h3>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary">📐 The Rule of Thirds</h5>
+                        <p class="card-text small text-muted">
+                            Don't always center your subject. Try placing the main subject along the grid lines (specifically where lines intersect). This creates a more energetic and interesting photo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary">✂️ Crop Tight</h5>
+                        <p class="card-text small text-muted">
+                            "If your pictures aren't good enough, you aren't close enough." – Robert Capa. Don't be afraid to crop out empty backgrounds to make the subject fill the frame.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary">📉 Avoid Upscaling</h5>
+                        <p class="card-text small text-muted">
+                            Cropping makes images smaller. If you crop a tiny part of a photo and try to stretch it to full screen, it will look pixelated. Always start with the highest resolution image possible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8">
+                <div class="accordion" id="cropFaq">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq1">
+                                What happens to the parts I crop out?
+                            </button>
+                        </h2>
+                        <div id="cfaq1" class="accordion-collapse collapse show" data-bs-parent="#cropFaq">
+                            <div class="accordion-body text-muted">
+                                They are permanently removed from the downloaded file. However, your <strong>original file</strong> on your computer remains untouched. We only save a <em>copy</em> of the edited version.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq2">
+                                Does cropping reduce file size?
+                            </button>
+                        </h2>
+                        <div id="cfaq2" class="accordion-collapse collapse" data-bs-parent="#cropFaq">
+                            <div class="accordion-body text-muted">
+                                Yes! Since you are removing pixels from the image, the computer has less data to store. Cropping is an excellent way to optimize images for faster website loading speeds.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="bg-dark text-white py-4 mt-auto text-center">
+    <div class="container">
+        <p class="mb-0">&copy; 2023 Web Image Tools. Secure, Private, and Free.</p>
+    </div>
+</footer>
+</body>
+</html>

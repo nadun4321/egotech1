@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Java පාඨමාලාවේ 1 වන කොටස. Java හැඳින්වීම සහ ඔබේ පරිගණකයේ JDK සහ VS Code ස්ථාපනය කරගන්නා ආකාරය පියවරෙන් පියවර ඉගෙන ගන්න.">
+    <meta name="keywords" content="Java Introduction Sinhala, Install Java JDK, Java Setup, learn Java, ego-techworld">
+    <title>Module 1: Introduction & Setup - Java Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header {
+            background: linear-gradient(to right, #5382a1, #e86f00);
+            color: white;
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-java"] { /* Corrected language class */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .step-card {
+            border-left: 4px solid #5382a1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 1 – Introduction to Java & Setup</h1>
+            <p class="mb-0"> හැඳින්වීම සහ ස්ථාපනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction to Java -->
+            <section>
+                <h2 class="mb-3">1. Java යනු කුමක්ද?</h2>
+                <p>Java යනු ලොව පුරා මිලියන ගණනක් developers විසින් භාවිතා කරන, ඉතා බලවත්, object-oriented programming භාෂාවකි. එහි ඇති "Write Once, Run Anywhere" (WORA) යන සංකල්පය නිසා, Java වලින් ලියන ලද වැඩසටහනක් කිසිදු වෙනසක් නොකර Windows, Mac, සහ Linux වැනි ඕනෑම මෙහෙයුම් පද්ධතියක ක්‍රියාත්මක කළ හැකිය.</p>
+                <div class="alert alert-info">
+                    <strong>Java භාවිතා කරන ප්‍රධාන ක්ෂේත්‍ර කිහිපයක්:</strong>
+                    <ul>
+                        <li><strong>Android App Development:</strong> ඇන්ඩ්‍රොයිඩ් යෙදුම් නිර්මාණය කිරීමේ නිල භාෂාවකි.</li>
+                        <li><strong>Enterprise Applications:</strong> බැංකු, රක්ෂණ වැනි විශාල ආයතන වල මහා පරිමාණ පද්ධති නිර්මාණය.</li>
+                        <li><strong>Web Applications:</strong> Spring, Hibernate වැනි frameworks භාවිතයෙන් වෙබ් යෙදුම් වල backend කොටස නිර්මාණය.</li>
+                        <li><strong>Big Data Technologies:</strong> Hadoop වැනි Big Data පද්ධති Java මත පදනම් වී ඇත.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Setup Guide -->
+            <section>
+                <h2 class="mb-3">2. Java පරිසරය සකසා ගැනීම</h2>
+                <p>Java කේත ලිවීමට සහ ක්‍රියාත්මක කිරීමට පෙර, අපගේ පරිගණකයේ අවශ්‍ය මෘදුකාංග ස්ථාපනය කරගත යුතුය.</p>
+
+                <!-- Step 1 -->
+                <div class="card step-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 1: Java Development Kit (JDK) ස්ථාපනය කිරීම</h5>
+                        <p>Java වැඩසටහන් compile කිරීමට සහ run කිරීමට අවශ්‍ය මෙවලම් (tools) JDK එකේ අඩංගු වේ.</p>
+                        <ol>
+                            <li><a href="https://www.oracle.com/java/technologies/downloads/" target="_blank">Oracle JDK Downloads</a> වෙත පිවිසෙන්න. (නවතම LTS - Long-Term Support - අනුවාදය බාගත කිරීම නිර්දේශ කෙරේ).</li>
+                            <li>ඔබගේ මෙහෙයුම් පද්ධතියට (Windows, macOS, Linux) ගැලපෙන Installer එක බාගත කරන්න.</li>
+                            <li>බාගත කළ ගොනුව විවෘත කර, ලබා දෙන උපදෙස් අනුව JDK එක ස්ථාපනය කරගන්න. ස්ථාපන ක්‍රියාවලියේදී PATH එක ස්වයංක්‍රීයව සකස් කරනු ඇත.</li>
+                        </ol>
+                        
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card step-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 2: Visual Studio Code (VS Code) ස්ථාපනය කිරීම</h5>
+                        <p>Java කේත ලිවීම සඳහා අපි <strong>Visual Studio Code (VS Code)</strong> භාවිතා කරමු. එය නොමිලේ ලබා දෙන ඉතා ජනප්‍රිය code editor එකකි. <a href="https://code.visualstudio.com/download" target="_blank">මෙතනින්</a> එය බාගත කර ස්ථාපනය කරගන්න.</p>
+                    </div>
+                </div>
+                
+                 <!-- Step 3 -->
+                <div class="card step-card">
+                    <div class="card-body">
+                        <h5 class="card-title">පියවර 3: VS Code සඳහා Java Extension Pack එක ස්ථාපනය කිරීම</h5>
+                        <p>VS Code මගින් Java සඳහා පූර්ණ සහය ලබා දීමට, අපට extension pack එකක් ස්ථාපනය කළ යුතුය.</p>
+                         <ol>
+                            <li>VS Code විවෘත කරන්න.</li>
+                            <li>වම් පස ඇති "Extensions" අයිකනය (කොටු 4ක් සහිත) click කරන්න.</li>
+                            <li>සෙවුම් තීරුවේ "Extension Pack for Java" ලෙස ටයිප් කර, Microsoft විසින් නිර්මාණය කරන ලද extension pack එක සොයාගෙන "Install" බොත්තම click කරන්න.</li>
+                        </ol>
+                         
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- First Program -->
+            <section>
+                 <h2 class="mb-3">3. ඔබගේ පළමු Java වැඩසටහන</h2>
+                 <p>දැන් ඔබගේ පරිසරය සකස් කර අවසන්! අපි සරල "Hello, World!" වැඩසටහනක් ලියා එය ක්‍රියාත්මක කර බලමු.</p>
+                 <ol>
+                     <li>VS Code විවෘත කර, "File" > "New Text File" වෙත යන්න.</li>
+                     <li>පහත කේතය එහි ටයිප් කරන්න:</li>
+                 </ol>
+                 <pre><code class="language-java">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World! Welcome to Java.");
+    }
+}</code></pre>
+                 <ol start="3">
+                     <li>මෙම ගොනුව ඔබගේ පරිගණකයේ සුරකින්න. <strong>වැදගත්ම දෙය:</strong> ගොනුවේ නම සහ public class එකේ නම එකම විය යුතුය. එබැවින්, මෙම ගොනුව <code>HelloWorld.java</code> ලෙස සුරකින්න.</li>
+                     <li>VS Code හි ඉහළ දකුණු කෙළවරේ ඇති "Run Java" (▶️) අයිකනය click කරන්න.</li>
+                     <li>ඔබට "Hello, World! Welcome to Java." යන පණිවිඩය පහළින් ඇති TERMINAL කවුළුවේ දිස්වනු ඇත.</li>
+                 </ol>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-end">
+                <a href="module2.html" class="btn btn-primary">ඊළඟ කොටස: Variables & Data Types →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් JavaScript පාඨමාලාවේ 4 වන කොටස. if, else if, සහ else ප්‍රකාශන භාවිතයෙන් ඔබේ කේතයේ තීරණ ගන්නා ආකාරය ප්‍රායෝගික HTML උදාහරණ සමඟ ඉගෙන ගන්න.">
+    <meta name="keywords" content="JavaScript Control Flow Sinhala, if else statement, conditional logic, learn JavaScript, ego-techworld, javascript html examples">
+    <title>Module 4: Control Flow (If/Else) - JS පාඨමාලාව</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6c757d; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #0d6efd;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 4 – Control Flow</h1>
+            <p class="mb-0">තීරණ ගැනීම (If / Else Statements)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. `if` ප්‍රකාශය (`if` Statement)</h2>
+                <p>යම්කිසි කොන්දේසියක් (condition) සත්‍ය (true) නම් පමණක් කේත කොටසක් ක්‍රියාත්මක කරවීමට <code>if</code> statement එක භාවිතා කරයි.</p>
+                <pre><code class="language-js">let age = 20;
+if (age >= 18) {
+    console.log("ඔබ ඡන්දය දීමට සුදුසුකම් ලබා ඇත.");
+}</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. `if...else` ප්‍රකාශය (`if...else` Statement)</h2>
+                <p>කොන්දේසිය සත්‍ය නම් එක් කේත කොටසක්ද, අසත්‍ය (false) නම් අනෙක් කේත කොටසද ක්‍රියාත්මක වේ.</p>
+                <pre><code class="language-js">let temperature = 32;
+if (temperature > 30) {
+    console.log("අද උණුසුම් දවසක්!");
+} else {
+    console.log("කාලගුණය සිසිල් ය.");
+}</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">3. `if...else if...else` ප්‍රකාශය</h2>
+                <p>කොන්දේසි කිහිපයක් පිළිවෙලින් පරීක්ෂා කෙරේ. සත්‍ය වන පළමු කොන්දේසියට අදාළ කේත කොටස ක්‍රියාත්මක වූ පසු ඉතිරිය මඟ හැරේ.</p>
+                <pre><code class="language-js">let score = 75;
+if (score >= 80) {
+    console.log("ශ්‍රේණිය: A");
+} else if (score >= 65) {
+    console.log("ශ්‍රේණිය: B");
+} else {
+    console.log("ශ්‍රේණිය: F");
+}</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික HTML උදාහරණ</h2>
+                     <p class="lead mb-4">(Practical HTML Examples)</p>
+                    <p class="mx-auto" style="max-width: 600px;">`if/else` ලොජික් එක වෙබ් පිටු අන්තර්ක්‍රියාකාරී (interactive) කරන්නේ කෙසේදැයි දැන් බලමු. මෙම උදාහරණ වලදී, JavaScript මගින් පරිශීලකයාගේ යෙදවුම් (user input) හෝ බ්‍රවුසරයේ දත්ත ලබාගෙන, විවිධ කොන්දේසි මත පදනම්ව HTML අන්තර්ගතය සහ මෝස්තර (styles) වෙනස් කරයි.</p>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">1. ඡන්දය දීමට වයස පරීක්ෂාව (Age Checker for Voting)</h5>
+                        <p class="card-text">පුද්ගලයෙකුට ඡන්දය දීමට සුදුසුකම් ඇත්දැයි බැලීමට වයස ඇතුළත් කරන්න.</p>
+                        <input type="number" id="ageInput" class="form-control mb-2" placeholder="වයස ඇතුළත් කරන්න">
+                        <button onclick="checkAge()" class="btn btn-primary">පරීක්ෂා කරන්න</button>
+                        <p id="ageResult" class="mt-2 fw-bold"></p>
+                        <div class="alert alert-light mt-3"><strong>සටහන:</strong> මෙම ස්ක්‍රිප්ට් එක මගින් input ක්ෂේත්‍රයේ අගය ලබාගෙන, එය 18ට වැඩි හෝ සමාන දැයි පරීක්ෂා කර, ප්‍රතිඵලය පෙන්වන ඡේදයේ (paragraph) පාඨය සහ වර්ණය යාවත්කාලීන කරයි.</div>
+                    </div>
+                </div>
+                <pre><code class="language-html">&lt;!-- HTML Structure --&gt;
+&lt;input type="number" id="ageInput" class="form-control mb-2" placeholder="වයස ඇතුළත් කරන්න"&gt;
+&lt;button onclick="checkAge()" class="btn btn-primary"&gt;පරීක්ෂා කරන්න&lt;/button&gt;
+&lt;p id="ageResult" class="mt-2 fw-bold"&gt;&lt;/p&gt;
+
+&lt;!-- JavaScript Logic --&gt;
+&lt;script&gt;
+function checkAge() {
+    const age = document.getElementById('ageInput').value;
+    const resultP = document.getElementById('ageResult');
+    if (age >= 18) {
+        resultP.textContent = "ඔබ ඡන්දය දීමට සුදුසුකම් ලබා ඇත.";
+        resultP.style.color = "green";
+    } else {
+        resultP.textContent = "ඔබ තවමත් ඡන්දය දීමට සුදුසුකම් ලබා නැත.";
+        resultP.style.color = "red";
+    }
+}
+&lt;/script&gt;</code></pre>
+
+                <!-- Example 2 -->
+                <div class="card example-card my-4">
+                    <div class="card-body">
+                        <h5 class="card-title">2. වේලාව අනුව ආචාරය (Time-Based Greeting)</h5>
+                        <p class="card-text">දවසේ වේලාව අනුව සුබ පැතුමක් ලබා ගන්න.</p>
+                        <button onclick="showGreeting()" class="btn btn-primary">ආචාරය ලබා ගන්න</button>
+                        <p id="greetingResult" class="mt-2 fw-bold"></p>
+                         <div class="alert alert-light mt-3"><strong>සටහන:</strong> මෙය `new Date().getHours()` ශ්‍රිතය භාවිතයෙන් බ්‍රවුසරයෙන් වත්මන් පැය ලබාගෙන උදෑසන, දහවල් හෝ සවස සඳහා වෙනස් පණිවිඩයක් පෙන්වයි.</div>
+                    </div>
+                </div>
+                <pre><code class="language-html">&lt;!-- HTML Structure --&gt;
+&lt;button onclick="showGreeting()" class="btn btn-primary"&gt;ආචාරය ලබා ගන්න&lt;/button&gt;
+&lt;p id="greetingResult" class="mt-2 fw-bold"&gt;&lt;/p&gt;
+
+&lt;!-- JavaScript Logic --&gt;
+&lt;script&gt;
+function showGreeting() {
+    const hour = new Date().getHours();
+    const resultP = document.getElementById('greetingResult');
+    if (hour < 12) {
+        resultP.textContent = "සුබ උදෑසනක්!";
+    } else if (hour < 18) {
+        resultP.textContent = "සුබ සන්ධ්‍යාවක්!";
+    } else {
+        resultP.textContent = "සුබ සැන්දෑවක්!";
+    }
+}
+&lt;/script&gt;</code></pre>
+                
+                <!-- Example 3: Show/Hide Element -->
+                 <div class="card example-card my-4">
+                    <div class="card-body">
+                        <h5 class="card-title">3. අංගයක් සඟවන්න/පෙන්වන්න (Show/Hide an Element)</h5>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="visibilityToggle" onchange="toggleVisibility()">
+                          <label class="form-check-label" for="visibilityToggle">රහස් පණිවිඩය පෙන්වන්න</label>
+                        </div>
+                        <div id="secretMessage" class="alert alert-info mt-2" style="display: none;">මෙය රහස් පණිවිඩයකි!</div>
+                        <div class="alert alert-light mt-3"><strong>සටහන:</strong> `if` ප්‍රකාශය මගින් checkbox එකෙහි `checked` අගය පරීක්ෂා කරයි. එය `true` නම්, පණිවිඩයේ CSS `display` අගය 'block' (පෙන්වීමට) ලෙසත්, `false` නම් 'none' (සැඟවීමට) ලෙසත් වෙනස් කරයි.</div>
+                    </div>
+                </div>
+                <pre><code class="language-html">&lt;!-- HTML Structure --&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="visibilityToggle" onchange="toggleVisibility()"&gt;
+  &lt;label class="form-check-label" for="visibilityToggle"&gt;රහස් පණිවිඩය පෙන්වන්න&lt;/label&gt;
+&lt;/div&gt;
+&lt;div id="secretMessage" class="alert alert-info mt-2" style="display: none;"&gt;මෙය රහස් පණිවිඩයකි!&lt;/div&gt;
+
+&lt;!-- JavaScript Logic --&gt;
+&lt;script&gt;
+function toggleVisibility() {
+    const checkbox = document.getElementById('visibilityToggle');
+    const message = document.getElementById('secretMessage');
+    if (checkbox.checked) {
+        message.style.display = 'block';
+    } else {
+        message.style.display = 'none';
+    }
+}
+&lt;/script&gt;</code></pre>
+                
+                 <!-- Will add more examples in Sinhala when requested -->
+
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module3.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module5.html" class="btn btn-primary">ඊළඟ කොටස: Arrays →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

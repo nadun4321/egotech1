@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Gemini: නිෂ්ක්‍රීය ආදායම් ඉපයීමේ සවිස්තරාත්මක මාර්ගෝපදේශය - EgoTechWorld.com</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap');
+
+        :root {
+            --primary-blue: #005A9C;
+            --dark-blue: #004071;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        
+        /* Styled the Bootstrap navbar to match your color scheme */
+        .navbar-custom {
+            background-color: var(--primary-blue);
+            border-bottom: 4px solid var(--dark-blue);
+        }
+
+        .main-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.07);
+            border-radius: 10px;
+        }
+
+        article h1 {
+            font-size: 2.4em;
+            color: var(--dark-blue);
+            border-bottom: 3px solid #e0e0e0;
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-weight: 700;
+        }
+        article h2 {
+            font-size: 1.9em;
+            color: var(--primary-blue);
+            margin-top: 40px;
+            font-weight: 700;
+        }
+        article h3 {
+            font-size: 1.5em;
+            color: #1a1a1a;
+            border-left: 4px solid var(--primary-blue);
+            padding-left: 10px;
+            font-weight: 700;
+        }
+        p, li {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        ul {
+            list-style-type: '✅ ';
+            padding-left: 20px;
+        }
+        .step-list {
+            list-style-type: decimal;
+            padding-left: 30px;
+        }
+        .prompt-box {
+            background-color: #eef4f8;
+            border: 1px dashed var(--primary-blue);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .prompt-box code {
+            font-style: normal;
+            background-color: #ddebf3;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--dark-blue);
+        }
+        .challenge-box {
+            background-color: #fff3f3;
+            border: 1px solid #d9534f;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .challenge-box h4 {
+            color: #d9534f;
+            margin-top: 0;
+        }
+        b, strong {
+            color: var(--dark-blue);
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/sinhala/" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="මුල් පිටුව">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">රැකියා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-light" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container mt-5 mb-5">
+    <article>
+        <h1>Google Gemini: නිෂ්ක්‍රීය ආදායම් ඉපයීමේ සවිස්තරාත්මක මාර්ගෝපදේශය</h1>
+        
+        <h2>හැඳින්වීම</h2>
+        <p>Google Gemini යනු හුදෙක් ප්‍රශ්න වලට පිළිතුරු දෙන කෘත්‍රිම බුද්ධියක් පමණක් නොවේ. එය නිසි ලෙස මෙහෙයවුවහොත්, ඔබට ස්ථාවර නිෂ්ක්‍රීය ආදායම් මාර්ග (Passive Income Streams) ගොඩනගා ගැනීමට සහාය වන ප්‍රබල නිර්මාණශීලී සහකරුවෙකි. මෙම සවිස්තරාත්මක ලිපියෙන්, අපි Gemini භාවිතයෙන් ආදායම් උපයන ප්‍රධාන ක්‍රම, ඒවා ක්‍රියාත්මක කරන ආකාරය, ප්‍රායොගික උදාහරණ සහ ඔබ දැනගත යුතුම අභියෝග පිළිබඳව ගැඹුරින් සාකච්ඡා කරමු.</p>
+        
+        <h2>ප්‍රධාන ආදායම් මාර්ග සහ ක්‍රියාත්මක කරන ආකාරය</h2>
+
+        <h3>1. උසස් තත්ත්වයේ අන්තර්ගත නිර්මාණය (Advanced Content Creation)</h3>
+        <p>මෙය වඩාත් ප්‍රචලිතම ක්‍රමයයි. Gemini භාවිතයෙන් බ්ලොග් ලිපි, වෙබ් පිටු අන්තර්ගතයන්, සහ YouTube වීඩියෝ සඳහා පිටපත් (scripts) ඉතා පහසුවෙන් නිර්මාණය කළ හැකිය. සාර්ථක වීමට නම්, හුදෙක් Gemini ලබා දෙන දේ පිටපත් කර පළ කිරීමෙන් වළකින්න.</p>
+        <h4>පියවරෙන් පියවර ක්‍රියාවලිය:</h4>
+        <ol class="step-list">
+            <li><b>ක්ෂේත්‍රයක් තෝරාගැනීම (Niche Selection):</b> ඔබට උනන්දුවක් ඇති (උදා: ගෙවතු වගාව, තාක්ෂණය, මුදල් කළමනාකරණය) සහ ඉල්ලුමක් ඇති ක්ෂේත්‍රයක් තෝරාගන්න.</li>
+            <li><b>මූලික වචන පර්යේෂණය (Keyword Research):</b> ඔබගේ ක්ෂේත්‍රයේ လူන් සොයන මාතෘකා මොනවාදැයි Gemini ගෙන් අසන්න.</li>
+            <div class="prompt-box">
+                <p><strong>උදාහරණ Prompt එක:</strong> "ශ්‍රී ලංකාවේ ආරම්භකයින් සඳහා ගෙවතු වගාව පිළිබඳ බ්ලොග් ලිපි මාතෘකා 10ක් යෝජනා කරන්න. SEO වලට හිතකර මූලික වචනද ඇතුළත් කරන්න."</p>
+            </div>
+            <li><b>ලිපියේ සැකිල්ලක් සකස් කිරීම:</b> තෝරාගත් මාතෘකාවට අදාළව, උපමාතෘකා ඇතුළත් ලිපියේ සැකිල්ලක් (outline) සකස් කිරීමට Gemini ට කියන්න.</li>
+            <li><b>අන්තර්ගතය ලිවීම සහ සංස්කරණය:</b> එම සැකිල්ලට අනුව අන්තර්ගතය ලියාගන්න. <strong>වැදගත්ම දෙය:</strong> Gemini ලබාදෙන කරුණු වල සත්‍යතාවය (fact-checking) තහවුරු කරන්න, ඔබේම අත්දැකීම් සහ පෞද්ගලිකත්වය එක් කරමින් එය සංස්කරණය කරන්න.</li>
+            <li><b>ආදායම් ඉපයීම:</b> Google AdSense, Affiliate Marketing (නිෂ්පාදන review කිරීම) හෝ ඔබේම ඩිජිටල් නිෂ්පාදන විකිණීම හරහා ආදායම් උපයන්න.</li>
+        </ol>
+
+        <h3>2. ඩිජිටල් නිෂ්පාදන නිර්මාණය කර විකිණීම (Digital Product Creation)</h3>
+        <p>එක් වරක් නිර්මාණය කර, දිගු කලක් විකිණිය හැකි ඩිජිටල් නිෂ්පාදන, නිෂ්ක්‍රීය ආදායම සඳහා කදිම ක්‍රමයකි.</p>
+        <ul>
+            <li><strong>ඊ-පොත් (E-books):</strong> ඔබ දන්නා විෂයක් ගැන ඊ-පොතක් ලිවීමට Gemini ගෙන් පරිච්ඡේදවලට අදාළ අන්තර්ගතය, අදහස් ලබාගන්න.</li>
+            <div class="prompt-box">
+                <p><strong>උදාහරණ Prompt එක:</strong> "Freelancing ආරම්භ කරන ශ්‍රී ලාංකිකයින් සඳහා වන ඊ-පොතක පරිච්ඡේද 5ක සැකිල්ලක් සකස් කරන්න. පළමු පරිච්ඡේදය වන 'Freelancing යනු කුමක්ද?' යන්න සඳහා ඡේද 3ක හැඳින්වීමක් ලියන්න."</p>
+            </div>
+            <li><strong>මාර්ගගත පාඨමාලා (Online Courses):</strong> පාඨමාලාවක විෂය නිර්දේශය, එක් එක් පාඩමේ අන්තර්ගතය, සහ ප්‍රශ්න පත්‍ර පවා Gemini යොදාගෙන සකස් කරගන්න. ඉන්පසු වීඩියෝ හෝ ලිඛිත පාඩම් ලෙස සකස් කර Udemy, Teachable වැනි වේදිකාවල විකුණන්න.</li>
+            <li><strong>සැකිලි (Templates):</strong> ව්‍යාපාරික සැලසුම් (Business Plans), CV/Resume ආකෘති, සමාජ මාධ්‍ය අන්තර්ගත දින දර්ශන (Social Media Calendars) වැනි දෑ Gemini භාවිතයෙන් සාදා Etsy වැනි වෙබ් අඩවිවල විකිණිය හැකිය.</li>
+        </ul>
+
+        <h3>3. AI-බලගැන්වූ යෙදුම් සහ මෙවලම් නිර්මාණය (AI-Powered Tools)</h3>
+        <p>ඔබට යම් තාක්ෂණික දැනුමක් ඇත්නම්, Gemini API (Application Programming Interface) එක භාවිතයෙන් කුඩා, විශේෂිත කාර්යයන් සඳහා වන වෙබ් යෙදුම් හෝ මෙවලම් නිර්මාණය කළ හැකිය. උදාහරණයක් ලෙස:</p>
+        <ul>
+            <li>සිංහල භාෂාවෙන් ලියැවුණු දැන්වීම් පිටපත් (Ad Copy) ක්ෂණිකව සාදා දෙන මෙවලමක්.</li>
+            <li>ව්‍යාපාරික නාම යෝජනා කරන (Business Name Generator) යෙදුමක්.</li>
+            <li>ලිපි සාරාංශ කර දෙන (Article Summarizer) මෙවලමක්.</li>
+        </ul>
+        <p>මෙවැනි මෙවලම් සඳහා මාසික ගාස්තුවක් (subscription fee) අය කිරීමෙන් ස්ථාවර ආදායමක් ලබාගත හැක.</p>
+
+        <h2>අභියෝග සහ සැලකිලිමත් විය යුතු කරුණු</h2>
+        <div class="challenge-box">
+            <h4>අවධානය යොමු කරන්න!</h4>
+            <ul>
+                <li><strong>මුල් පිටපතේ වටිනාකම (Originality):</strong> Gemini ලබාදෙන දේ ඒ ආකාරයෙන්ම පළ කිරීමෙන් වළකින්න. එසේ කළහොත්, Google වැනි සෙවුම් යන්ත්‍ර මගින් ඔබගේ අන්තර්ගතය අඩු ගුණාත්මක බවින් සලකා ප්‍රතික්ෂේප විය හැක. සැමවිටම ඔබේම ශෛලිය සහ දැනුම එක් කරන්න.</li>
+                <li><strong>සත්‍ය කරුණු තහවුරු කිරීම (Fact-Checking):</strong> AI මෙවලම් ඇතැම් විට වැරදි හෝ යල් පැන ගිය තොරතුරු ලබා දිය හැක. ඕනෑම තොරතුරක් පළ කිරීමට පෙර එහි නිරවද්‍යතාවය ඔබ විසින් තහවුරු කරගත යුතුය.</li>
+                <li><strong>තරඟකාරීත්වය:</strong> ඔබ මෙන්ම තවත් බොහෝ දෙනෙක් මෙම ක්‍රම භාවිතා කරන බැවින්, සාර්ථක වීමට නම් ඔබ සුවිශේෂී, උසස් තත්ත්වයේ දෙයක් ඉදිරිපත් කළ යුතුය.</li>
+            </ul>
+        </div>
+
+        <h2>නිගමනය</h2>
+        <p>Google Gemini යනු නිෂ්ක්‍රීය ආදායම් ඉපයීම සඳහා වූ රන් ආකරයක් නොවේ; එය එම ආකරය හෑරීම සඳහා ඔබට ලබා දී ඇති ප්‍රබල සවල් පික්සයකි. සාර්ථකත්වය රඳා පවතින්නේ ඔබ මෙම මෙවලම කෙතරම් නිර්මාණශීලීව, බුද්ධිමත්ව, සහ වගකීමෙන් යුතුව භාවිතා කරනවාද යන්න මතය. ඉවසීමෙන්, උත්සාහයෙන් සහ නිවැරදි උපාය මාර්ග සමඟින්, Gemini ඔබේ මූල්‍ය නිදහස කරා යන ගමනේ වටිනා සහකරුවෙකු කරගත හැකි වනු ඇත.</p>
+    </article>
+</div>
+
+<footer>
+    <p>&copy; 2025 EgoTechWorld.com | සියලුම හිමිකම් ඇවිරිණි.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intelligence Test: High-Low Stakes</title>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-content {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .quiz-container {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .ad-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+        #timer, #score-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        /* New Styles for High-Low Game */
+        #game-wrapper {
+            position: relative;
+            margin: 1.5rem auto;
+            padding: 1rem;
+            background-color: #2a6f47; /* Green felt color */
+            border-radius: 10px;
+            min-height: 250px;
+        }
+        #card-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            perspective: 1000px;
+        }
+        .card-container {
+            width: 120px;
+            height: 180px;
+        }
+        .playing-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .playing-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-size: 3.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card-back {
+            background: linear-gradient(135deg, #dc3545, #b02a37);
+            border: 5px solid white;
+        }
+        .card-front {
+            background-color: white;
+            transform: rotateY(180deg);
+        }
+        .card-front.red { color: #dc3545; }
+        .card-front.black { color: #212529; }
+
+        #controls {
+            margin-top: 1.5rem;
+        }
+        #controls button {
+            font-size: 1.2rem;
+            padding: 0.5rem 1.5rem;
+        }
+        #feedback {
+            min-height: 24px;
+            font-weight: bold;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        #message-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12">
+                <div class="quiz-container">
+                    <h1>Intelligence Test</h1>
+                    <p class="lead text-muted">High-Low Stakes. Will the next card be higher or lower? Reach $2000 to win!</p>
+                    
+                    <div class="d-flex justify-cont. nt-around align-items-center my-4">
+                        <div id="timer-container">
+                            <small>Time</small>
+                            <div id="timer">00:00</div>
+                        </div>
+                        <div id="score-container">
+                            <small>Money</small>
+                            <div id="score-counter">$500</div>
+                        </div>
+                    </div>
+
+                    <div id="game-wrapper">
+                        <div id="card-area">
+                            <div class="card-container" id="current-card-container"></div>
+                            <div class="card-container" id="next-card-container"></div>
+                        </div>
+                        <div id="feedback"></div>
+                        <div id="message-overlay"></div>
+                    </div>
+                    
+                    <div id="controls" class="mt-4">
+                        <button class="btn btn-success" id="btn-higher" disabled>Higher ▲</button>
+                        <button class="btn btn-danger" id="btn-lower" disabled>Lower ▼</button>
+                    </div>
+                    
+                    <button id="startButton" class="btn btn-primary btn-lg mt-3">Start Game</button>
+                </div>
+            </div>
+
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="ad-sidebar text-center">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 d-lg-none">
+            <div class="col-md-6 mb-3">
+                 <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Advertisement</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="text-center bg-white p-3 rounded shadow-sm">
+                    <h5 class="text-muted mb-2" style="font-size: 0.8rem;">Sponsored</h5>
+                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3416474107962121" data-ad-slot="9600406816" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Configuration & Elements ---
+    const REDIRECT_URL = 'https://egotechworld.com/jobs.php';
+    const WIN_SCORE = 2000;
+    const STARTING_SCORE = 500;
+    const WIN_AMOUNT = 100;
+    const LOSE_AMOUNT = 50;
+
+    const timerEl = document.getElementById('timer');
+    const scoreCounter = document.getElementById('score-counter');
+    const feedbackEl = document.getElementById('feedback');
+    const messageOverlay = document.getElementById('message-overlay');
+    const startButton = document.getElementById('startButton');
+    const higherButton = document.getElementById('btn-higher');
+    const lowerButton = document.getElementById('btn-lower');
+    const currentCardContainer = document.getElementById('current-card-container');
+    const nextCardContainer = document.getElementById('next-card-container');
+
+    // --- State Variables ---
+    let timerInterval = null;
+    let timeElapsed = 0;
+    let score = STARTING_SCORE;
+    let deck = [];
+    let currentCard = null;
+
+    // ===================================
+    // TIMER & SCORE LOGIC
+    // ===================================
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timeElapsed = 0;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeElapsed++;
+            updateTimerDisplay();
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeElapsed / 60);
+        const seconds = timeElapsed % 60;
+        timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function updateScore(change) {
+        score += change;
+        scoreCounter.textContent = `$${score}`;
+        
+        if (score >= WIN_SCORE) {
+            handleEndGame(true);
+        } else if (score <= 0) {
+            handleEndGame(false);
+        }
+    }
+
+    function handleEndGame(isWin) {
+        clearInterval(timerInterval);
+        higherButton.disabled = true;
+        lowerButton.disabled = true;
+        
+        if (isWin) {
+            messageOverlay.innerHTML = `<p>You Win!</p><small>Redirecting...</small>`;
+            messageOverlay.style.backgroundColor = 'rgba(25, 135, 84, 0.8)'; // Green
+            setTimeout(() => { window.location.href = REDIRECT_URL; }, 2500);
+        } else {
+            messageOverlay.innerHTML = `<p>Game Over!</p><small>Try Again</small>`;
+            messageOverlay.style.backgroundColor = 'rgba(220, 53, 69, 0.8)'; // Red
+            startButton.disabled = false;
+            startButton.textContent = 'Play Again';
+        }
+        messageOverlay.style.display = 'flex';
+    }
+
+    // ===================================
+    // CARD GAME LOGIC
+    // ===================================
+    function createDeck() {
+        const suits = ['♥', '♦', '♣', '♠'];
+        const values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K', 'A'];
+        deck = [];
+        for (const suit of suits) {
+            for (const value of values) {
+                deck.push({ suit, value });
+            }
+        }
+    }
+
+    function shuffleDeck() {
+        for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+    }
+    
+    function drawCard() {
+        if (deck.length === 0) {
+            createDeck();
+            shuffleDeck();
+        }
+        return deck.pop();
+    }
+    
+    function createCardElement(card, isFlipped = false) {
+        const cardValue = card ? card.value : '';
+        const cardSuit = card ? card.suit : '';
+        const color = (cardSuit === '♥' || cardSuit === '♦') ? 'red' : 'black';
+        
+        const cardEl = document.createElement('div');
+        cardEl.className = `playing-card ${isFlipped ? 'is-flipped' : ''}`;
+        cardEl.innerHTML = `
+            <div class="card-face card-back"></div>
+            <div class="card-face card-front ${color}">${cardValue}<br>${cardSuit}</div>
+        `;
+        return cardEl;
+    }
+    
+    function nextTurn() {
+        if (!currentCard) { // First turn
+            currentCard = drawCard();
+        }
+        currentCardContainer.innerHTML = '';
+        currentCardContainer.appendChild(createCardElement(currentCard, true));
+
+        nextCardContainer.innerHTML = '';
+        nextCardContainer.appendChild(createCardElement(null, false));
+        
+        higherButton.disabled = false;
+        lowerButton.disabled = false;
+        feedbackEl.textContent = '';
+    }
+
+    function getCardValue(card) {
+        if (typeof card.value === 'number') return card.value;
+        if (card.value === 'J') return 11;
+        if (card.value === 'Q') return 12;
+        if (card.value === 'K') return 13;
+        if (card.value === 'A') return 14;
+    }
+
+    function handleGuess(guess) {
+        higherButton.disabled = true;
+        lowerButton.disabled = true;
+
+        const nextCard = drawCard();
+        const nextCardEl = createCardElement(nextCard, false);
+        nextCardContainer.innerHTML = '';
+        nextCardContainer.appendChild(nextCardEl);
+        
+        setTimeout(() => nextCardEl.classList.add('is-flipped'), 100);
+
+        const currentValue = getCardValue(currentCard);
+        const nextValue = getCardValue(nextCard);
+        let isCorrect = false;
+
+        if (guess === 'higher' && nextValue > currentValue) isCorrect = true;
+        if (guess === 'lower' && nextValue < currentValue) isCorrect = true;
+        if (nextValue === currentValue) isCorrect = true; // A push is a win
+
+        setTimeout(() => {
+            if (isCorrect) {
+                feedbackEl.textContent = 'Correct! +$100';
+                updateScore(WIN_AMOUNT);
+            } else {
+                feedbackEl.textContent = 'Wrong! -$50';
+                updateScore(-LOSE_AMOUNT);
+            }
+            
+            if (score > 0 && score < WIN_SCORE) {
+                currentCard = nextCard;
+                setTimeout(nextTurn, 1500);
+            }
+        }, 1000);
+    }
+    
+    // ===================================
+    // INITIALIZATION
+    // ===================================
+    function initializeGame() {
+        startButton.disabled = true;
+        messageOverlay.style.display = 'none';
+
+        // Reset state
+        score = STARTING_SCORE;
+        scoreCounter.textContent = `$${score}`;
+        currentCard = null;
+        
+        createDeck();
+        shuffleDeck();
+        nextTurn();
+        startTimer();
+    }
+
+    startButton.addEventListener('click', initializeGame);
+    higherButton.addEventListener('click', () => handleGuess('higher'));
+    lowerButton.addEventListener('click', () => handleGuess('lower'));
+});
+</script>
+
+</body>
+</html>

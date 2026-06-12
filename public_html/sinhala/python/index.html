@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 1.1: Python හැඳින්වීම - Python පාඨමාලාව</title>
+
+    <meta name="description" content="Python පාඨමාලාව (Sinhala) - Python මූලික සංකල්ප, Variables, Loops, If-Else, Beginners Guide. ශ්‍රී ලංකා සිසුන් සඳහා සරල Python tutorial එකක්.">
+    <meta name="keywords" content="Python Sinhala, Python Tutorials Sinhala, Python lessons for students Sri Lanka, Python beginners, Python programming Sri Lanka, Python course Sinhala, Python programming Sinhala medium">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/python/index.html" />
+
+    <meta property="og:title" content="Python පාඨමාලාව - Python මූලික සංකල්ප (Sinhala)">
+    <meta property="og:description" content="Python පාඨමාලාව Sinhala - Python මූලික සංකල්ප, loops, variables, if-else, beginners guide for Sri Lankan students.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.egotechworld.com/sinhala/python/index.html">
+    <meta property="og:image" content="https://www.egotechworld.com/sinhala/python/main.png">
+    <meta property="og:site_name" content="EgoTECH">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python පාඨමාලාව - Python මූලික සංකල්ප (Sinhala)">
+    <meta name="twitter:description" content="Python Sinhala tutorials for beginners in Sri Lanka. Learn variables, loops, if-else, and more.">
+    <meta name="twitter:image" content="https://www.egotechworld.com/sinhala/python/python-banner.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f9fafb;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+        }
+        .main-content-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            color: #111827;
+        }
+        p, li {
+            line-height: 1.8;
+            color: #374151;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0 1.5rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+        .output-block {
+            background-color: #f3f4f6;
+            color: #111827;
+            padding: 1rem;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 1.5rem;
+            font-family: 'Courier New', monospace;
+        }
+        .code-block pre, .output-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .next-lesson-btn {
+            margin-top: 2rem;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+                <li class="nav-item"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-primary ms-lg-2">Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="main-content-card">
+        <h1 class="card-title">Python මූලික සංකල්ප (Basic Concepts)</h1>
+        <hr>
+        <h2 class="h5 mb-4 text-muted"><b>පාඩම 1.1: Python හැඳින්වීම </b></h2>
+<img src="main.png"><br><br>
+        <p>සරලවම කිවහොත්, Python යනු උසස් මට්ටමේ (high-level) ක්‍රමලේඛන භාෂාවකි."උසස් මට්ටමේ" යනු කුමක්ද? එහි තේරුම වන්නේ එය මිනිසුන්ට කියවා තේරුම් ගැනීමට පහසු, ඉංග්‍රීසි භාෂාවට සමාන ව්‍යුහයක් තිබීමයි. අපිට පරිගණකයට තේරෙන සංකීර්ණ කේත (binary code) ගැන කරදර වෙන්න අවශ්‍ය නැහැ.</p>
+        <p>එය බහුකාර්ය (general-purpose) භාෂාවකි. ඒ කියන්නේ වෙබ් අඩවි නිර්මාණය, දත්ත විශ්ලේෂණය, කෘත්‍රිම බුද්ධිය (AI), පරිගණක ක්‍රීඩා සෑදීම, සහ කුඩා ස්ක්‍රිප්ට් ලිවීම වැනි බොහෝ දේවල් සඳහා එය භාවිතා කළ හැකියි.</p>
+        <p>එය අර්ථ වින්‍යාස කරන (interpreted) භාෂාවකි. මෙහිදී කේතය පේළියෙන් පේළිය ක්‍රියාත්මක වන නිසා දෝෂ හඳුනාගැනීම සහ නිවැරදි කිරීම පහසුයි.</p>
+
+        <h3 class="mt-5">Python ඉගෙන ගන්නේ ඇයි?</h3>
+        <ul>
+            <li><strong>ඉගෙනීමට පහසුයි (Easy to Learn):</strong> එහි වාක්‍ය වින්‍යාසය (syntax) ඉතා සරලයි. වෙනත් භාෂාවලට වඩා අඩු කේත ප්‍රමාණයකින් යමක් කළ හැකියි.</li>
+            <li><strong>විශාල ප්‍රජාවක් (Large Community):</strong> ඔබට යම් ගැටළුවක් ඇති වුවහොත්, අන්තර්ජාලය හරහා උදව් ලබාගැනීම ඉතා පහසුයි.</li>
+            <li><strong>බහුකාර්ය භාවිතය (Versatile):</strong> Google, Instagram, Netflix, Spotify වැනි විශාල සමාගම් පවා Python භාවිතා කරනවා.</li>
+            <li><strong>ඉහළ රැකියා අවස්ථා (High Demand in Job Market):</strong> Python දන්නා අයට ලොව පුරා ඉහළ වැටුප් සහිත රැකියා අවස්ථා බහුලව තිබෙනවා.</li>
+        </ul>
+
+        <h3 class="mt-5">ආරම්භ කරන්නේ කෙසේද?</h3>
+        <p>Python වලින් කේත ලිවීම ආරම්භ කිරීමට ඔබට ක්‍රම දෙකක් තිබෙනවා.</p>
+        <p><strong>විකල්ප 1: Python ස්ථාපනය කිරීම (ඔබේ පරිගණකයේ)</strong></p>
+        <ul>
+            <li><a href="https://www.python.org" target="_blank">python.org</a> නිල වෙබ් අඩවියට පිවිසෙන්න.</li>
+            <li>"Downloads" කොටසට යන්න. වෙබ් අඩවිය ස්වයංක්‍රීයව ඔබේ මෙහෙයුම් පද්ධතිය (Windows/Mac) හඳුනාගෙන සුදුසුම අනුවාදය පෙන්වයි.</li>
+            <li>එය බාගත (download) කරගන්න.</li>
+            <li><strong>වැදගත්ම දෙය:</strong> ස්ථාපනය කිරීමේදී (installation), "Add Python to PATH" යනුවෙන් ඇති කොටුව (checkbox) අනිවාර්යයෙන්ම ටික් කරන්න. මෙය අනාගතයේදී බොහෝ ගැටළු මඟහරවා ගැනීමට උපකාරී වේ.</li>
+        </ul>
+        <p><strong>විකල්ප 2: Online Compiler භාවිතා කිරීම (ස්ථාපනය කිරීමකින් තොරව)</strong></p>
+        <p>ඔබට කිසිවක් ස්ථාපනය නොකර, ඉක්මනින්ම කේතයක් ලියා එහි ප්‍රතිඵලය බලාගැනීමට අවශ්‍ය නම්, ඔබට online compiler එකක් භාවිතා කළ හැකියි. <a href="https://replit.com" target="_blank">replit.com</a> හෝ <a href="https://www.programiz.com/python-programming/online-compiler/" target="_blank">programiz.com</a> වැනි වෙබ් අඩවියකට ගොස් ඔබට කෙලින්ම Python කේත ලියන්න පුළුවන්.</p>
+
+        <h3 class="mt-5">අපේ පළමු වැඩසටහන!</h3>
+        <p>ක්‍රමලේඛන ලෝකයේ සම්ප්‍රදායක් ලෙස, අපි මුලින්ම ලියන්නේ "Hello, World!" වැඩසටහනයි. Python වලදී එය ඉතාම සරලයි.</p>
+        <div class="code-block"><pre><code>print("හෙලෝ, ශ්‍රී ලංකා!")</code></pre></div>
+        <p><strong>ප්‍රතිඵලය (Output):</strong></p>
+        <div class="output-block"><pre><code>හෙලෝ, ශ්‍රී ලංකා!</code></pre></div>
+        <p>මෙම කේතයෙන් සිදු වූයේ කුමක්ද?</p>
+        <ul>
+            <li><code>print()</code> යනු Python වල ඇති සූදානම් කළ ශ්‍රිතයකි (built-in function).</li>
+            <li>එහි කාර්යය වන්නේ, වරහන් <code>()</code> තුළ ඔබ ලබා දෙන ඕනෑම දෙයක් තිරය මත පෙන්වීමයි.</li>
+            <li>අපි පෙළක් (text) පෙන්වන විට, එය සෑම විටම උද්ධෘත ලකුණු (<code>"</code> හෝ <code>'</code>) තුළ ලිවිය යුතුය.</li>
+        </ul>
+        <p>සුබ පැතුම්! ඔබ ඔබේ පළමු Python වැඩසටහන සාර්ථකව ලිව්වා.</p>
+
+        <h3 class="mt-5">තවත් කේත උදාහරණ (More Code Examples)</h3>
+        <p>Python වල මූලික ක්‍රියාකාරකම් කිහිපයක් මෙන්න.</p>
+
+        <h5>1. සරල ගණිතය: එකතු කිරීම</h5>
+        <div class="code-block"><pre><code>print(10 + 5)</code></pre></div>
+        <div class="output-block"><pre><code>15</code></pre></div>
+
+        <h5>2. සරල ගණිතය: අඩු කිරීම</h5>
+        <div class="code-block"><pre><code>print(20 - 8)</code></pre></div>
+        <div class="output-block"><pre><code>12</code></pre></div>
+
+        <h5>3. විචල්‍යයක් භාවිතා කිරීම (Using a variable)</h5>
+        <div class="code-block"><pre><code>name = "සඳුනි"
+print("ආයුබෝවන්,", name)</code></pre></div>
+        <div class="output-block"><pre><code>ආයුබෝවන්, සඳුනි</code></pre></div>
+
+        <h5>4. පෙළ (strings) එකට සම්බන්ධ කිරීම</h5>
+        <div class="code-block"><pre><code>word1 = "Python "
+word2 = "ඉගෙන ගනිමු"
+print(word1 + word2)</code></pre></div>
+        <div class="output-block"><pre><code>Python ඉගෙන ගනිමු</code></pre></div>
+
+        <h5>5. පෙළක් නැවත නැවත මුද්‍රණය කිරීම</h5>
+        <div class="code-block"><pre><code>print("Ha! " * 3)</code></pre></div>
+        <div class="output-block"><pre><code>Ha! Ha! Ha! </code></pre></div>
+
+        <h5>6. සෘජුකෝණාස්‍රයක වර්ගඵලය සෙවීම</h5>
+        <div class="code-block"><pre><code>length = 10
+width = 5
+area = length * width
+print("වර්ගඵලය:", area)</code></pre></div>
+        <div class="output-block"><pre><code>වර්ගඵලය: 50</code></pre></div>
+
+        <h5>7. කමෙන්ට්ස් (Comments) භාවිතා කිරීම</h5>
+        <div class="code-block"><pre><code># මෙය කමෙන්ට් එකකි. එය ක්‍රියාත්මක නොවේ.
+print("කමෙන්ට්ස් කේතය පැහැදිලි කිරීමට උදව් වේ.")</code></pre></div>
+        <div class="output-block"><pre><code>කමෙන්ට්ස් කේතය පැහැදිලි කිරීමට උදව් වේ.</code></pre></div>
+        
+        <h5>8. බෙදීම</h5>
+        <div class="code-block"><pre><code>print(100 / 4)</code></pre></div>
+        <div class="output-block"><pre><code>25.0</code></pre></div>
+
+        <h5>9. විවිධ දත්ත වර්ග එකට මුද්‍රණය කිරීම</h5>
+        <div class="code-block"><pre><code>print("මගේ වයස", 25, "යි.")</code></pre></div>
+        <div class="output-block"><pre><code>මගේ වයස 25 යි.</code></pre></div>
+        
+        <h5>10. print() ශ්‍රිතය තුළ ගණනය කිරීම</h5>
+        <div class="code-block"><pre><code>print("3 සහ 7 හි එකතුව:", 3 + 7)</code></pre></div>
+        <div class="output-block"><pre><code>3 සහ 7 හි එකතුව: 10</code></pre></div>
+
+        <div class="text-center">
+             <a href="lesson1-2-variables.html" class="btn btn-primary next-lesson-btn">ඊළඟ පාඩම: විචල්‍ය සහ දත්ත වර්ග &rarr;</a>
+        </div>
+    </div>
+
+    <div class="main-content-card">
+        <h2 class="mb-4">නිතර අසන ප්‍රශ්න (Frequently Asked Questions)</h2>
+
+        <h3>Python ඉගෙනගන්න අමාරුද?</h3>
+        <p>නැහැ. Python යනු ක්‍රමලේඛන භාෂා අතරින් <strong>ඉගෙනීමට පහසුම</strong> එකක් ලෙස සැලකේ. එහි syntax (ව්‍යාකරණ) ඉංග්‍රීසි භාෂාවට බෙහෙවින් සමාන නිසා, ආරම්භකයෙකුට වුවද ඉතා ඉක්මනින් මූලික සංකල්ප තේරුම් ගත හැකිය.</p>
+        <hr class="my-4">
+
+        <h3>ශ්‍රී ලංකාවේදී Python වලින් කළ හැකි රැකියා මොනවාද?</h3>
+        <p>ශ්‍රී ලංකාවේ තොරතුරු තාක්ෂණ ක්ෂේත්‍රය තුළ Python සඳහා ඉහළ ඉල්ලුමක් පවතී. ඔබට <strong>Software Engineer</strong>, <strong>Web Developer</strong> (Django සහ Flask වැනි frameworks සමඟ), <strong>Data Analyst</strong>, <strong>AI/Machine Learning Engineer</strong>, සහ <strong>Automation Specialist</strong> වැනි රැකියා සඳහා යොමු විය හැකිය.</p>
+        <hr class="my-4">
+
+        <h3>Python ඉගෙනගන්න කොපමණ කාලයක් යනවද?</h3>
+        <p>එය ඔබගේ කැපවීම මත රඳා පවතී. දිනපතා පැයක් හෝ දෙකක් වෙන් කරන්නේ නම්, ඔබට මූලික සංකල්ප සති කිහිපයකින් ඉගෙන ගත හැකි අතර, මාස 3-6 ත් අතර කාලයකදී කුඩා ව්‍යාපෘති (projects) තනිවම කිරීමට තරම් දක්ෂතාවයක් ලබාගත හැකිය.</p>
+        <hr class="my-4">
+
+        <h3>Python සහ අනෙකුත් භාෂා (Java, C++) අතර වෙනස කුමක්ද?</h3>
+        <p>ප්‍රධාන වෙනස සරල බවයි. Python වලදී <strong>අඩු කේත ප්‍රමාණයකින්</strong> වැඩි වැඩක් කළ හැකිය. Java සහ C++ වැනි භාෂා වේගවත් වුවත්, ඒවායේ නීතිරීති (syntax) සංකීර්ණ වන අතර, ආරම්භකයෙකුට Python වඩාත් සුදුසු වන්නේ එබැවිනි.</p>
+    </div>
+
+    <div class="main-content-card">
+        <div class="text-center">
+            <h2 class="section-title">Egotechworld - සිංහල ලිපි එකතුව</h2>
+            <p class="lead text-muted">තොරතුරු තාක්ෂණය සහ ක්‍රමලේඛනය පිළිබඳ ඔබගේ දැනුම පුළුල් කරගැනීමට අවශ්‍ය සියලුම මාර්ගෝපදේශ.</p>
+        </div>
+        <h3 class="mt-5 mb-3 text-center">🖥️ IT Basics & Programming</h3>
+        <div class="list-group">
+            <a href="https://www.egotechworld.com/sinhala/articles/variables-in-sinhala-ict-basics.html" class="list-group-item list-group-item-action">
+                1. විචල්ය (Variable) යනු කුමක්ද? <br><small>A beginner's guide to the most fundamental concept in programming.</small>
+            </a>
+            <a href="https://www.egotechworld.com/sinhala/articles/loops-in-programming-sinhala-guide.html" class="list-group-item list-group-item-action">
+                2. ලූප් (Loop) යනු කුමක්ද? <br><small>Learn how to automate repetitive tasks with For and While loops.</small>
+            </a>
+            <a href="https://www.egotechworld.com/sinhala/articles/functions-in-programming-sinhala-guide.html" class="list-group-item list-group-item-action">
+                3. ෆංක්ෂන් (Function) යනු කුමක්ද? <br><small>Organize your code into reusable blocks with functions.</small>
+            </a>
+            <a href="https://www.egotechworld.com/sinhala/articles/what-is-a-database-sinhala-guide.html" class="list-group-item list-group-item-action">
+                4. Database යනු කුමක්ද? <br><small>An introduction to databases, SQL, and how data is stored.</small>
+            </a>
+            <a href="https://www.egotechworld.com/sinhala/articles/object-oriented-programming-oop-sinhala-tutorial.html" class="list-group-item list-group-item-action">
+                5. Object Oriented Programming (OOP) යනු කුමක්ද? <br><small>Understand the core principles of modern programming.</small>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center mt-5 mb-4">
+    <div class="text-muted">
+      © 2025 Python පාඨමාලාව
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

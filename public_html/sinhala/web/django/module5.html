@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඒකකය 5: Views සහ Templates | Django පාඨමාලාව</title>
+    <meta name="description" content="Django MVT ව්‍යුහය යටතේ Views සහ Templates ක්‍රියාකරන ආකාරය, base.html ගොනුවක් සාදා {% extends %} සහ {% block %} tags භාවිතය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Django views, Django templates, Django MVT, extends, block content, DTL Sinhala">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha3-84-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+        }
+        .explanation-box {
+            background-color: #e9ecef;
+            border-left: 5px solid #0dcaf0; /* Cyan accent color */
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="module4.html">ඒකකය 4</a></li>
+                <li class="breadcrumb-item active" aria-current="page">ඒකකය 5</li>
+            </ol>
+        </nav>
+
+        <article class="bg-white p-4 p-md-5 rounded border">
+            <header>
+                <h1 class="display-5 mb-4">5 වන ඒකකය: Django Views සහ Templates</h1>
+                <p class="lead">අපි database එකේ දත්ත ගබඩා කරන්න Model එකක් හැදුවා. දැන් වෙලාව හරි, ඒ දත්ත පරිශීලකයාට පෙන්වන HTML පිටු නිර්මාණය කරන්න. මේ සඳහා Django හි **Views** සහ **Templates** කියන කොටස් දෙක එකට ක්‍රියා කරනවා.</p>
+            </header>
+            
+            <hr class="my-4">
+            
+            <section id="mvt-pattern">
+                <h2 class="h3">Views සහ Templates ක්‍රියා කරන්නේ කොහොමද?</h2>
+                <div class="explanation-box">
+                    හිතන්න, ඔයා restaurant එකකට ගියා.
+                    <ul>
+                        <li>ඔයා (User) වේටර්ට (<strong>URL</strong>) කියනවා ඔයාට මොනවද ඕන කියලා.</li>
+                        <li>වේටර් කුස්සියට (<strong>View</strong>) ගිහින් ඒ බව කියනවා.</li>
+                        <li>කුස්සියේ ඉන්න කෝකියා (View) අවශ්‍ය දේවල් ගබඩාවෙන් (<strong>Model/Database</strong>) අරගෙන, කෑම එක හදලා පිඟානක (<strong>Template</strong>) ලස්සනට පිළිගන්වනවා.</li>
+                        <li>අවසානයේ වේටර් ඒ පිඟාන ඔයාට ගෙනත් දෙනවා.</li>
+                    </ul>
+                     Django වලත් වෙන්නේ මේකමයි. <strong>View</strong> එක database එකෙන් දත්ත අරගෙන, ඒ ටික <strong>Template</strong> (HTML file) එකකට දාලා පරිශීලකයාට පෙන්වනවා.
+                </div>
+            </section>
+
+            <section id="base-template" class="mt-4">
+                <h2 class="h3">පියවර 1: `base.html` - අපේ වෙබ් අඩවියේ අත්තිවාරම</h2>
+                <p>අපේ වෙබ් අඩවියේ හැම පිටුවකම Navigation Bar එක, Footer එක වගේ පොදු දේවල් තියෙනවා. හැම HTML file එකකම මේ කේතය නැවත නැවත ලියන එක තේරුමක් නෑ. ඒකට විසඳුම තමයි `base.html` කියන ප්‍රධාන template එක හදන එක.</p>
+                <ol>
+                    <li>ඔබේ `notes` app එක ඇතුළේ, `templates` නමින් අලුත් folder එකක් සාදන්න.</li>
+                    <li>ඒ `templates` folder එක ඇතුළේ, `base.html` නමින් අලුත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</li>
+                </ol>
+                <pre class="code-block"><code>&lt;!-- notes/templates/base.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;!-- අපේ අනෙක් පිටු වල තිබූ සියලුම meta tags, css links මෙතනට දාන්න --&gt;
+    &lt;title&gt;My Notes App&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Navigation Bar --&gt;
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+        &lt;div class="container"&gt;
+            &lt;a class="navbar-brand" href="/"&gt;NotesApp&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;main class="container my-4"&gt;
+        {% block content %}
+        {% endblock content %}
+    &lt;/main&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p>මෙහි ඇති <strong>`{% block content %}`</strong> කියන කොටස තමයි අපේ "හිස් ඉඩ". අනෙක් හැම පිටුවක්ම මේ `base.html` එක extend කරලා, තමන්ට අදාළ HTML කේතය මේ හිස් ඉඩ ඇතුළට දානවා.</p>
+            </section>
+
+            <section id="home-template" class="mt-4">
+                <h2 class="h3">පියවර 2: මුල් පිටුව (`home.html`) සෑදීම</h2>
+                <p>දැන් අපි මුල් පිටුව හදමු. `templates` folder එක ඇතුළේම `home.html` නමින් තවත් file එකක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+                <pre class="code-block"><code>&lt;!-- notes/templates/home.html --&gt;
+{% extends 'base.html' %}
+
+{% block content %}
+&lt;div class="p-5 mb-4 bg-light rounded-3"&gt;
+    &lt;div class="container-fluid py-5"&gt;
+        &lt;h1 class="display-5 fw-bold"&gt;My Notes App වෙත සාදරයෙන් පිළිගනිමු!&lt;/h1&gt;
+        &lt;p class="col-md-8 fs-4"&gt;ඔබගේ සියලුම සටහන් පහසුවෙන් කළමනාකරණය කරගන්න.&lt;/p&gt;
+        &lt;a class="btn btn-primary btn-lg" href="#"&gt;Login&lt;/a&gt;
+        &lt;a class="btn btn-secondary btn-lg" href="#"&gt;Register&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+{% endblock content %}</code></pre>
+                <p>බලන්න, මෙතන `base.html` එකේ තිබුණු navigation bar එකවත්, head tag එකවත් නෑ. අපි `{% extends 'base.html' %}` මගින් ඒ සියල්ලම "උරුම" කරගෙන, අපිට අවශ්‍ය කොටස විතරක් `{% block content %}` එක ඇතුළේ ලියනවා.</p>
+            </section>
+
+            <section id="create-view" class="mt-4">
+                <h2 class="h3">පියවර 3: View එක සෑදීම සහ URL එකට සම්බන්ධ කිරීම</h2>
+                <p>දැන් මේ `home.html` template එක user ට පෙන්වන්න view එකක් හදන්න ඕන.</p>
+                <p>1. **View එක සාදන්න:** `notes/views.py` ගොනුවට ගොස් පහත කේතය එක් කරන්න.</p>
+                <pre class="code-block"><code># notes/views.py
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')
+</code></pre>
+                <p>2. **App එකේ URL එක සාදන්න:** `notes` folder එක ඇතුළේ `urls.py` නමින් අලුත් file එකක් සාදා, පහත කේතය ඇතුළත් කරන්න.</p>
+                <pre class="code-block"><code># notes/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+]
+</code></pre>
+                <p>3. **ප්‍රධාන URL එකට සම්බන්ධ කරන්න:** දැන් `mysite/urls.py` ගොනුවට ගොස්, අපේ `notes` app එකේ URL ටික project එකට හඳුන්වා දෙන්න.</p>
+                <pre class="code-block"><code># mysite/urls.py
+from django.contrib import admin
+from django.urls import path, include # include එක import කරගන්න
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('notes.urls')), # notes app එකේ urls ටික මෙතනට සම්බන්ධ කරන්න
+]
+</code></pre>
+                <div class="alert alert-success mt-3">
+                    <strong>දැන් පරීක්ෂා කර බලන්න!</strong> `python manage.py runserver` කරලා, <a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a> වෙත ගිය විට, ඔබ දැන් සෑදූ මුල් පිටුව දැකගත හැකිවේවි!
+                </div>
+            </section>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-outline-secondary">&laquo; පෙර ඒකකය: Database Models</a>
+                <a href="module6.html" class="btn btn-primary">ඊළඟ ඒකකය: CRUD ක්‍රියාකාරකම් &raquo;</a>
+            </div>
+            
+        </article>
+    </main>
+
+    <footer class="py-4 mt-5 bg-white border-top">
+        <div class="container text-center text-muted">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

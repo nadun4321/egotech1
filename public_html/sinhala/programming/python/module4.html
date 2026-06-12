@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Python පාඨමාලාවේ 4 වන කොටස. if, elif, සහ else ප්‍රකාශන භාවිතයෙන් කොන්දේසි මත පදනම්ව තීරණ ගන්නා ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Python Control Flow Sinhala, if else python, elif, conditional statements, learn Python, ego-techworld">
+    <title>Module 4: Control Flow (If/Else) - Python Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { background-color: #6f42c1; color: white; }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #6f42c1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 4 – Control Flow</h1>
+            <p class="mb-0">පාලන ප්‍රවාහය (If / Elif / Else)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Control Flow යනු කුමක්ද?</h2>
+                <p>Control Flow යනු අපගේ වැඩසටහනේ කේතය ක්‍රියාත්මක වන අනුපිළිවෙලයි. සාමාන්‍යයෙන්, කේතය ඉහළ සිට පහළට, එකින් එක පේළිය ක්‍රියාත්මක වේ. නමුත් සමහර විට, යම් යම් කොන්දේසි මත පදනම්ව, අපට එම අනුපිළිවෙල වෙනස් කිරීමට අවශ්‍ය වේ. ඒ සඳහා අපි `if`, `elif`, සහ `else` ප්‍රකාශන භාවිතා කරමු.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. `if` ප්‍රකාශය</h2>
+                <p>යම්කිසි කොන්දේසියක් සත්‍ය (True) නම් පමණක් කේත කොටසක් ක්‍රියාත්මක කරවීමට <code>if</code> ප්‍රකාශය භාවිතා කරයි. කොන්දේසිය අසත්‍ය (False) නම්, එම කේත කොටස මඟ හැර යයි.</p>
+                <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <pre><code class="language-python">if condition:
+    # කොන්දේසිය සත්‍ය නම් ක්‍රියාත්මක වන කේතය
+    # මෙම කේතය දකුණට ඉඩ තබා (indented) ලිවිය යුතුය
+</code></pre>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. `if...else` ප්‍රකාශය</h2>
+                <p>කොන්දේසිය සත්‍ය නම් එක් කේත කොටසක් ද, අසත්‍ය නම් තවත් කේත කොටසක් ද ක්‍රියාත්මක කිරීමට <code>if...else</code> භාවිතා කරයි.</p>
+                 <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                <pre><code class="language-python">if condition:
+    # කොන්දේසිය සත්‍ය නම් ක්‍රියාත්මක වන කේතය
+else:
+    # කොන්දේසිය අසත්‍ය නම් ක්‍රියාත්මක වන කේතය
+</code></pre>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">4. `if...elif...else` ප්‍රකාශය</h2>
+                <p>කොන්දේසි කිහිපයක් එකින් එක පරීක්ෂා කිරීමට මෙම ක්‍රමය භාවිතා කරයි. Python පළමු <code>True</code> කොන්දේසිය හමු වූ විට අදාළ කේතය ක්‍රියාත්මක කර, ඉතිරිය මඟ හරියි. <code>elif</code> යනු "else if" යන්නෙහි කෙටි ආකාරයයි.</p>
+                 <p><strong>ව්‍යුහය (Syntax):</strong></p>
+                 <pre><code class="language-python">if first_condition:
+    # පළමු කොන්දේසිය සත්‍ය නම්
+elif second_condition:
+    # දෙවන කොන්දේසිය සත්‍ය නම්
+else:
+    # ඉහත කිසිදු කොන්දේසියක් සත්‍ය නොවුනහොත්
+</code></pre>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. අංකයක් ධන දැයි පරීක්ෂා කිරීම (`if`)</h5><pre><code class="language-python">number = 10
+if number > 0:
+    print("The number is positive.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The number is positive.</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. ඡන්දය දීමට සුදුසුකම් පරීක්ෂාව (`if...else`)</h5><pre><code class="language-python">age = 17
+if age >= 18:
+    print("You are eligible to vote.")
+else:
+    print("You are not eligible to vote yet.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You are not eligible to vote yet.</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. ශ්‍රේණි ගණනය කිරීම (`if...elif...else`)</h5><p>ලකුණු මත පදනම්ව ශිෂ්‍යයෙකුගේ ශ්‍රේණිය ලබා දෙමු.</p><pre><code class="language-python">score = 75
+if score >= 75:
+    print("Grade: A")
+elif score >= 65:
+    print("Grade: B")
+elif score >= 55:
+    print("Grade: C")
+else:
+    print("Grade: F")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Grade: A</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. ධන, ඍණ හෝ ශුන්‍ය දැයි සෙවීම</h5><pre><code class="language-python">num = -5
+if num > 0:
+    print("Positive number")
+elif num == 0:
+    print("Zero")
+else:
+    print("Negative number")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Negative number</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. සරල පිවිසුම් පද්ධතියක් (Login System)</h5><pre><code class="language-python">username = "user123"
+password = "password123"
+
+if username == "user123" and password == "password123":
+    print("Login successful!")
+else:
+    print("Invalid username or password.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Login successful!</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. String එකක් හිස් දැයි පරීක්ෂා කිරීම</h5><pre><code class="language-python">text = ""
+if text:
+    print("The string is not empty.")
+else:
+    print("The string is empty.")</code></pre><div class="alert alert-light mt-2"><strong>සටහන:</strong> Python හි හිස් string එකක් `False` ලෙස සැලකේ.<br><strong>ප්‍රතිඵලය:</strong><br><code>The string is empty.</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. දිනය අනුව සුබ පැතුම</h5><pre><code class="language-python">day = "Monday"
+if day == "Saturday" or day == "Sunday":
+    print("Have a great weekend!")
+else:
+    print("Have a productive week!")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Have a productive week!</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. වට්ටමක් සඳහා සුදුසුකම්</h5><p>මිලදී ගත් මුදල 5000ට වඩා වැඩි නම් 10%ක වට්ටමක් ලබා දෙමු.</p><pre><code class="language-python">total_bill = 6000
+if total_bill > 5000:
+    discount = total_bill * 0.10 # 10% discount
+    print(f"You get a discount of Rs. {discount}")
+else:
+    print("No discount available.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You get a discount of Rs. 600.0</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Nested `if` statement</h5><p>එක් `if` ප්‍රකාශයක් තුළ තවත් `if` ප්‍රකාශයක් යෙදීම.</p><pre><code class="language-python">age = 25
+has_license = True
+if age >= 18:
+    if has_license:
+        print("You can drive.")
+    else:
+        print("You are old enough, but you need a license to drive.")
+else:
+    print("You are too young to drive.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>You can drive.</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. කාලගුණික උපදෙසක්</h5><pre><code class="language-python">temperature = 32 # in Celsius
+if temperature > 30:
+    print("It's a hot day. Stay hydrated!")
+elif 20 <= temperature <= 30:
+    print("The weather is pleasant.")
+else:
+    print("It's cold outside. Wear a jacket.")</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>It's a hot day. Stay hydrated!</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module3.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module5.html" class="btn btn-primary">ඊළඟ කොටස: Lists, Tuples & Dictionaries →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

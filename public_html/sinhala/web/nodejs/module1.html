@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Introduction to Node.js & Backend Development</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        code {
+            color: #c7254e;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 1: Introduction to Node.js & Backend Development</h2>
+        <hr>
+
+        <h3>1. Backend Development යනු කුමක්ද?</h3>
+
+        <p>අපි වෙබ් අඩවියකට හෝ මොබයිල් ඇප් එකකට ගිය විට අපිට පෙනෙන දේවල්, එනම් ලස්සනට නිර්මාණය කර ඇති බොත්තම්, පින්තූර, ලේඛන, සහ සමස්ත පෙනුම (User Interface) අයත් වන්නේ **Frontend** එකටයි. නමුත්, ඔබ ලියාපදිංචි (register) වන විට, ලොග් වන විට, යම්කිසි තොරතුරක් save කරන විට, හෝ යම්කිසි දෙයක් search කරන විට, ඒ සියලු දේ ක්‍රියාත්මක වන්නේ අපිට නොපෙනෙන පැත්තකයි. ඒ නොපෙනෙන පැත්ත තමයි **Backend** ලෙස හඳුන්වන්නේ.</p>
+
+        <p>සරලවම කිවහොත්, Backend එක යනු යෙදුමක (application) මොළය සහ කොඳු නාරටිය වැනිය. Frontend එකෙන් එවන ඉල්ලීම් (requests) භාරගෙන, ඒවාට අවශ්‍ය දත්ත සැකසීම, දත්ත ගබඩාවල (databases) තොරතුරු ගබඩා කිරීම, සහ නැවත Frontend එකට ප්‍රතිචාර (responses) යැවීම Backend එකේ ප්‍රධාන කාර්යභාරයයි.</p>
+
+        <p>උදාහරණයක් ලෙස, ඔබ Facebook එකේ post එකක් දාන විට, ඔබ type කරන text, upload කරන පින්තූරය, සහ "Post" බොත්තම ඔබන එක Frontend එකේදී සිදු වේ. ඔබ "Post" බොත්තම ඔබනවාත් සමඟම, ඒ සියලු තොරතුරු Backend එකට යවනු ලැබේ. Backend එක එම තොරතුරු Facebook දත්ත ගබඩාවේ (database) ගබඩා කර, ඔබේ මිතුරන්ගේ news feed වලට එම post එක පෙන්වීමට අවශ්‍ය කටයුතු සූදානම් කරයි.</p>
+
+        <h4>Frontend vs. Backend</h4>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Frontend (Client-Side)</th>
+              <th>Backend (Server-Side)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>පරිශීලකයාට පෙනෙන සහ අන්තර්ක්‍රියා කරන කොටස.</td>
+              <td>පරිශීලකයාට නොපෙනෙන, තිරය පිටුපස ක්‍රියාත්මක වන කොටස.</td>
+            </tr>
+            <tr>
+              <td>HTML, CSS, JavaScript වැනි තාක්ෂණයන් භාවිතා වේ.</td>
+              <td>Node.js, Python, Java, PHP වැනි තාක්ෂණයන් භාවිතා වේ.</td>
+            </tr>
+            <tr>
+              <td>User Interface (UI) සහ User Experience (UX) නිර්මාණය කරයි.</td>
+              <td>Database කළමනාකරණය, business logic, සහ API නිර්මාණය කරයි.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Backend එකේ ප්‍රධාන කාර්යයන්:</h4>
+        <ul>
+            <li>**Authentication and Authorization:** පරිශීලකයින්ගේ අනන්‍යතාවය තහවුරු කිරීම (ලොග් වීම) සහ ඔවුන්ට පිවිසිය හැකි කොටස් මොනවාදැයි තීරණය කිරීම.</li>
+            <li>**Database Management:** දත්ත ගබඩා කිරීම, නැවත ලබා ගැනීම, යාවත්කාලීන කිරීම සහ මකා දැමීම (CRUD Operations).</li>
+            <li>**Business Logic:** යෙදුමේ මූලික නීති සහ ක්‍රියාවලි ක්‍රියාත්මක කිරීම. උදාහරණයක් ලෙස, e-commerce වෙබ් අඩවියක මිල ගණන් ගණනය කිරීම, stock පරීක්ෂා කිරීම.</li>
+            <li>**API (Application Programming Interface):** Frontend එකට සහ වෙනත් යෙදුම් වලට Backend එක සමඟ සන්නිවේදනය කිරීමට මාර්ගයක් සකසා දීම.</li>
+            <li>**Server Management:** යෙදුම ක්‍රියාත්මක වන පරිගණකය (server) කළමනාකරණය කිරීම සහ එහි ක්‍රියාකාරිත්වය තහවුරු කිරීම.</li>
+        </ul>
+
+        <hr>
+
+        <h3>2. Node.js Basics: Event-Driven සහ Non-Blocking I/O</h3>
+
+        <p>Node.js යනු backend development සඳහා ඉතා ජනප්‍රිය තාක්ෂණයකි. එය Google Chrome හි V8 JavaScript engine එක මත නිර්මාණය කර ඇති අතර, JavaScript භාෂාවෙන් backend applications ලිවීමට අපට ඉඩ සලසයි. Node.js හි සාර්ථකත්වයට ප්‍රධාන හේතු දෙකක් වන්නේ එහි **Event-Driven Architecture** සහ **Non-Blocking I/O** ಮಾതൃකාවයි.</p>
+
+        <h4>Event-Driven Architecture</h4>
+        <p>Event-Driven Architecture යනු යම්කිසි සිදුවීමක් (event) සිදු වූ විට ඊට අදාළ ක්‍රියාවලියක් (function) ක්‍රියාත්මක වීමයි. Node.js හිදී, බොහෝ දේ events මත පදනම් වේ. උදාහරණයක් ලෙස:</p>
+        <ul>
+            <li>Server එකට request එකක් පැමිණීම.</li>
+            <li>Database එකෙන් query එකකට පිළිතුරක් ලැබීම.</li>
+            <li>File එකක් කියවා අවසන් වීම.</li>
+        </ul>
+        <p>මෙම සෑම සිදුවීමක්ම event එකකි. Node.js මෙම events වලට සවන් දෙමින් (listening) සිටින අතර, event එකක් සිදු වූ විට ඊට අදාළව ලියා ඇති code එක (callback function) ක්‍රියාත්මක කරයි. මේ නිසා, Node.js එකට එකවර වැඩ කිහිපයක් කාර්යක්ෂමව කිරීමට හැකියාව ලැබේ.</p>
+
+        <h4>Non-Blocking I/O (Input/Output)</h4>
+        <p>මෙය තේරුම් ගැනීමට, අපි සාමාන්‍ය (Blocking I/O) සහ Node.js (Non-Blocking I/O) ක්‍රියා කරන ආකාරය සලකා බලමු.</p>
+
+        <p><strong>Blocking I/O (සාම්ප්‍රදායික ක්‍රමය):</strong><br>
+        හිතන්න ඔබ අවන්හලකට ගියා කියා. එහි එක වේටර්වරයෙක් (waiter) ඉන්නවා. ඔබ order එක දුන් පසු, ඒ වේටර්වරයා කුස්සියට ගොස්, ඔබේ φαγητό එක හැදෙනකම් බලාගෙන ඉඳලා, ඒක අරගෙනම තමයි ඊළඟ customer ගාවට යන්නේ. මේ අතරතුර, අනිත් customersලාට තමන්ගේ order එක දෙන්නවත්, වේටර්වරයාගෙන් ප්‍රශ්නයක් අහන්නවත් බෑ. මේක තමයි Blocking කියන්නේ. එක වැඩක් ඉවර වෙනකම්, අනිත් වැඩ සියල්ල නැවතිලා.</p>
+        
+        <p><strong>Non-Blocking I/O (Node.js ක්‍රමය):</strong><br>
+        දැන් හිතන්න වෙනත් අවන්හලකට ගියා කියා. එහිත් ඉන්නේ එක වේටර්වරයෙක්. නමුත් මෙයා හරිම කාර්යක්ෂමයි. ඔබ order එක දුන් පසු, ඒ වේටර්වරයා ඒක කුස්සියට දීලා, "මේක හැදුවම මට කතා කරන්න" කියලා, එතන බලාගෙන ඉන්නේ නැතුව, ඊළඟ customer ගාවට ගිහින් එයාගේ order එක ගන්නවා. කුස්සියෙන් ඔබේ φαγητό එක ලෑස්තියි කියලා කතා කරාම, වේටර්වරයා ඒක අරන් ඔබට ගෙනත් දෙනවා. මේ ක්‍රමය නිසා, එක වේටර්වරයෙකුට එකවර customersලා ගොඩකගේ වැඩ කරන්න පුළුවන්. එක වැඩක් වෙනකම් අනිත් වැඩ නැවතිලා ඉන්නේ නෑ. මේක තමයි Non-Blocking කියන්නේ.</p>
+
+        <p>Node.js හි I/O operations (file කියවීම, database එකකට කතා කිරීම, API request එකක් යැවීම වැනි) සියල්ල Non-Blocking ආකාරයට සිදු වේ. Node.js එම කාර්යය operating system එකට පවරා, "මේ වැඩේ ඉවර වුණාම මට කියන්න" කියා, ඊළඟ request එකේ වැඩ පටන් ගනී. මේ නිසා, Node.js එක thread එකක් (single thread) භාවිතා කරත්, එකවර requests දහස් ගණනක් handle කිරීමට එයට හැකියාව ලැබේ.</p>
+
+        <pre><code>
+// Blocking Code Example (Synchronous)
+const fs = require('fs');
+const data = fs.readFileSync('/file.md'); // blocks here until file is read
+console.log(data);
+console.log('This will print after the file is read.');
+
+// Non-Blocking Code Example (Asynchronous)
+const fs = require('fs');
+fs.readFile('/file.md', (err, data) => { // doesn't block
+  if (err) throw err;
+  console.log(data);
+});
+console.log('This will print before the file is read.');
+        </code></pre>
+        <p>ඉහත Non-Blocking උදාහරණයේදී, <code>readFile</code> function එක file එක කියවන්න පටන් ගත්තත්, program එක නැවතී ඉන්නේ නැහැ. එය ඊළඟ line එක, එනම් <code>console.log('This will print...')</code> එක run කරනවා. File එක කියවා අවසන් වූ පසු, callback function එක (<code>(err, data) => {...}</code>) ක්‍රියාත්මක වී, file එකේ content එක print කරයි.</p>
+
+
+        <hr>
+
+        <h3>3. Installing Node.js & npm</h3>
+        <p>Node.js සමඟ backend development පටන් ගැනීමට, පළමුවෙන්ම එය අපේ පරිගණකයේ ස්ථාපනය (install) කරගත යුතුය. Node.js install කරන විට, **npm (Node Package Manager)** ද ඒ සමඟම install වේ. npm යනු JavaScript code libraries දහස් ගණනක් අඩංගු විශාලතම software registry එකයි. අපේ projects වලට අවශ්‍ය විවිධ packages (උදා: Express.js) install කරගන්න අපි npm භාවිතා කරනවා.</p>
+
+        <h4>Step 1: Download Node.js</h4>
+        <p>පළමුව, Node.js හි නිල වෙබ් අඩවිය වන <a href="https://nodejs.org/" target="_blank">nodejs.org</a> වෙත පිවිසෙන්න. එහි ඔබට download කර ගැනීමට options දෙකක් පෙනේවි:</p>
+        <ul>
+            <li>**LTS (Long-Term Support):** මෙය බොහෝ පරිශීලකයින් සඳහා නිර්දේශිත, ස්ථාවර (stable) version එකයි.</li>
+            <li>**Current:** මෙය නවතම features අඩංගු version එකයි, නමුත් සමහර විට bugs අඩංගු විය හැක.</li>
+        </ul>
+        <p>අපි අපේ පාඨමාලාව සඳහා **LTS version** එක download කරගනිමු.</p>
+        
+        <h4>Step 2: Installation Process (Windows)</h4>
+        <ol>
+            <li>Download කරගත් <code>.msi</code> file එක double-click කර installation wizard එක open කරගන්න.</li>
+            <li>"Welcome" screen එකේ "Next" click කරන්න.</li>
+            <li>License Agreement එක accept කර "Next" click කරන්න.</li>
+            <li>Installation location එක තෝරා (default location එක වෙනස් නොකර සිටීම වඩාත් සුදුසුයි) "Next" click කරන්න.</li>
+            <li>"Custom Setup" screen එකේදී, සියලු components තෝරා ඇති බවට වග බලාගෙන "Next" click කරන්න.</li>
+            <li>"Tools for Native Modules" screen එකේදී, "Automatically install the necessary tools" යන option එක tick කිරීම අවශ්‍ය නැත. "Next" click කරන්න.</li>
+            <li>"Ready to Install" screen එකේ "Install" බොත්තම click කරන්න. Installation එක සම්පූර්ණ වීමට මිනිත්තු කිහිපයක් ගතවනු ඇත.</li>
+            <li>Installation එක අවසන් වූ පසු "Finish" click කරන්න.</li>
+        </ol>
+
+        <h4>Step 3: Installation Process (macOS)</h4>
+        <ol>
+            <li>Download කරගත් <code>.pkg</code> file එක double-click කර installer එක open කරගන්න.</li>
+            <li>"Introduction" screen එකේ "Continue" click කරන්න.</li>
+            <li>License Agreement එක accept කර "Continue" click කරන්න.</li>
+            <li>Installation type එක තෝරා (default settings භාවිතා කරන්න) "Install" click කරන්න.</li>
+            <li>ඔබේ computer password එක ඇතුළත් කර "Install Software" click කරන්න.</li>
+            <li>Installation එක අවසන් වූ පසු "Close" click කරන්න.</li>
+        </ol>
+
+        <h4>Step 4: Verify Installation</h4>
+        <p>Node.js සහ npm නිවැරදිව install වී ඇත්දැයි පරීක්ෂා කිරීමට, ඔබේ command prompt (Windows) හෝ terminal (macOS/Linux) එක open කර, පහත commands type කර enter කරන්න.</p>
+        
+        <p>Node.js version එක බැලීමට:</p>
+        <pre><code>node -v</code></pre>
+        <p>ඔබට <code>v18.17.1</code> වැනි version number එකක් පෙනේවි.</p>
+
+        <p>npm version එක බැලීමට:</p>
+        <pre><code>npm -v</code></pre>
+        <p>ඔබට <code>9.6.7</code> වැනි version number එකක් පෙනේවි.</p>
+        
+        <p>මෙම commands දෙකම නිවැරදිව version numbers පෙන්නුම් කළේ නම්, ඔබ Node.js සහ npm සාර්ථකව ස්ථාපනය කරගෙන අවසන්!</p>
+
+        <h4>Running Your First Node.js Script</h4>
+        <p>දැන් අපි අපේ පළමු Node.js script එක ලියා run කර බලමු.</p>
+        <ol>
+            <li>ඔබේ computer එකේ folder එකක් සාදාගන්න (උදා: <code>my-nodejs-app</code>).</li>
+            <li>ඒ folder එක තුළ <code>app.js</code> නමින් file එකක් සාදාගන්න.</li>
+            <li>ඔබ කැමති text editor එකකින් (VS Code, Sublime Text වැනි) <code>app.js</code> file එක open කර, පහත code එක type කරන්න:</li>
+        </ol>
+        <pre><code>
+console.log("Hello, Node.js World!");
+        </code></pre>
+        <ol start="4">
+            <li>File එක save කර, ඔබේ terminal/command prompt එක open කර, ඔබ සාදාගත් folder එකට පිවිසෙන්න.</li>
+        </ol>
+        <pre><code>cd path/to/my-nodejs-app</code></pre>
+        <ol start="5">
+            <li>දැන්, පහත command එක run කර ඔබේ script එක ක්‍රියාත්මක කරන්න:</li>
+        </ol>
+        <pre><code>node app.js</code></pre>
+
+        <p>ඔබේ terminal එකේ "Hello, Node.js World!" ලෙස output එක පෙනේවි. සුභ පැතුම්! ඔබ ඔබේ පළමු Node.js program එක සාර්ථකව run කර අවසන්.</p>
+        
+        <hr>
+
+        <a href="index.html" class="btn btn-primary mt-4">Back to Modules</a>
+        <a href="module2.html" class="btn btn-success mt-4">Go to Module 2</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

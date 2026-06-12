@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 2 – දත්ත සමුදාය සැලසුම් කිරීම සහ පිහිටුවීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+        .er-diagram-img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 2</h1>
+            <p class="lead">දත්ත සමුදාය සැලසුම් කිරීම සහ පිහිටුවීම</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සුපිරි වෙළඳසැල් පද්ධතියට අවශ්‍ය දත්ත සමුදාය සැලසුම් කර, එහි ව්‍යුහය සකස් කර, phpMyAdmin භාවිතයෙන් සියලුම වගු (tables) නිර්මාණය කිරීමට ඉගෙන ගැනීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> එන්ටිටි (Entities) තේරුම් ගැනීම</h5>
+            </div>
+            <div class="card-body">
+                <p>දත්ත සමුදායක් නිර්මාණය කිරීමට පෙර, අපට ගබඩා කිරීමට අවශ්‍ය දත්ත මොනවාදැයි හඳුනාගත යුතුය. මෙම ප්‍රධාන දත්ත කාණ්ඩ "එන්ටිටි" ලෙස හැඳින්වේ. අපගේ සුපිරි වෙළඳසැල් පද්ධතිය සඳහා වන ප්‍රධාන එන්ටිටි නම්:</p>
+                <ul>
+                    <li><strong>නිෂ්පාදන (Products):</strong> විකිණීමට ඇති භාණ්ඩ (නම, මිල, ප්‍රමාණය).</li>
+                    <li><strong>පරිශීලකයින් (Users):</strong> පද්ධතිය භාවිතා කරන අය (පරිපාලක, අයකැමි).</li>
+                    <li><strong>විකුණුම් (Sales):</strong> සෑම ගනුදෙනුවක්ම (දිනය, මුළු මුදල).</li>
+                    <li><strong>ප්‍රවර්ග (Categories):</strong> නිෂ්පාදන වර්ගීකරණය (එළවළු, පළතුරු, බීම).</li>
+                    <li><strong>සැපයුම්කරුවන් (Suppliers):</strong> භාණ්ඩ සපයන සමාගම්.</li>
+                </ul>
+                <p>සෑම එන්ටිටියක්ම දත්ත සමුදායේ වෙනම වගුවක් (table) බවට පත් වේ.</p>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> දත්ත සමුදා සැලැස්ම (ER Diagram)</h5>
+            </div>
+            <div class="card-body">
+                <p>Entity-Relationship (ER) රූපසටහනක් යනු අපගේ වගු (එන්ටිටි) සහ ඒවා අතර ඇති සම්බන්ධතා දෘශ්‍යමය වශයෙන් පෙන්වන සැලැස්මකි. මෙය නිවසක් සෑදීමට පෙර අඳින ලද සැලැස්මක් වැනිය.</p>
+                <p><strong>ප්‍රධාන සම්බන්ධතා:</strong></p>
+                <ul>
+                    <li>එක් <strong>විකිණීමකට (Sale)</strong> <strong>විකුණුම් අයිතම (Sale_Items)</strong> රාශියක් තිබිය හැක. (One-to-Many)</li>
+                    <li>එක් <strong>නිෂ්පාදනයක් (Product)</strong> විවිධ <strong>විකුණුම් අයිතම</strong> වලට ඇතුළත් විය හැක. (One-to-Many)</li>
+                    <li>එක් <strong>ප්‍රවර්ගයකට (Category)</strong> <strong>නිෂ්පාදන</strong> රාශියක් අයත් විය හැක. (One-to-Many)</li>
+                </ul>
+                
+            </div>
+        </div>
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">3</span> වගු (Tables) නිර්මාණය කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>දැන් අපි අපගේ `supermarket_db` දත්ත සමුදාය තුළ අවශ්‍ය වගු නිර්මාණය කරමු. සෑම වගුවකම තීරු (columns), දත්ත වර්ග (data types), සහ යතුරු (keys) අඩංගු වේ.</p>
+                <ul>
+                    <li>`INT`: පූර්ණ සංඛ්‍යා සඳහා.</li>
+                    <li>`VARCHAR`: අකුරු සහ අංක (text) සඳහා.</li>
+                    <li>`DECIMAL`: දශම සංඛ්‍යා (මිල වැනි) සඳහා.</li>
+                    <li>`TIMESTAMP`: දිනය සහ වේලාව ස්වයංක්‍රීයව සටහන් කිරීමට.</li>
+                    <li>`PRIMARY KEY`: වගුවේ සෑම පේළියක්ම අනන්‍යව හඳුනාගන්නා යතුර.</li>
+                    <li>`FOREIGN KEY`: එක් වගුවක් තවත් වගුවක් සමඟ සම්බන්ධ කරන යතුර.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: වගු නිර්මාණය සහ දත්ත ඇතුළත් කිරීම</h4>
+            <p><strong>පියවර 1: SQL මගින් වගු නිර්මාණය කිරීම</strong></p>
+            <p>phpMyAdmin (`http://localhost/phpmyadmin`) වෙත පිවිස, `supermarket_db` දත්ත සමුදාය තෝරා, එහි 'SQL' ටැබ් එකට ගොස් පහත ඇති සම්පූර්ණ කේතයම copy-paste කර "Go" බොත්තම ඔබන්න. මෙමගින් සියලුම වගු එකවර නිර්මාණය වනු ඇත.</p>
+            
+            <div class="code-block">
+-- Users Table
+CREATE TABLE `users` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `role` VARCHAR(50) NOT NULL DEFAULT 'cashier', -- 'admin' or 'cashier'
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Categories Table
+CREATE TABLE `categories` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Products Table
+CREATE TABLE `products` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `category_id` INT(11) NOT NULL,
+  `price` DECIMAL(10, 2) NOT NULL,
+  `quantity` INT(11) NOT NULL,
+  `image` VARCHAR(255) NULL,
+  `supplier` VARCHAR(255) NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Sales Table
+CREATE TABLE `sales` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) NOT NULL,
+  `total` DECIMAL(10, 2) NOT NULL,
+  `sale_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Sale Items Table
+CREATE TABLE `sale_items` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `sale_id` INT(11) NOT NULL,
+  `product_id` INT(11) NOT NULL,
+  `qty` INT(11) NOT NULL,
+  `subtotal` DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`sale_id`) REFERENCES `sales`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: නියැදි දත්ත ඇතුළත් කර පරීක්ෂා කිරීම</strong></p>
+            <p>වගු නිවැරදිව ක්‍රියා කරන්නේ දැයි බැලීමට, අපි නියැදි ප්‍රවර්ගයක් සහ නිෂ්පාදනයක් ඇතුළත් කරමු. නැවතත් 'SQL' ටැබ් එකට ගොස් පහත කේතය ක්‍රියාත්මක කරන්න.</p>
+            <div class="code-block">
+-- Insert a sample category
+INSERT INTO `categories` (`name`) VALUES ('Beverages');
+
+-- Insert a sample product
+INSERT INTO `products` (`name`, `category_id`, `price`, `quantity`, `supplier`) 
+VALUES ('Milk Packet', 1, 150.00, 50, 'Highland');
+            </div>
+             <p class="mt-2">දැන් phpMyAdmin හි `products` සහ `categories` වගු browse කර බලන්න. ඔබ ඇතුළත් කළ දත්ත එහි දිස්විය යුතුය. එසේ නම්, ඔබ මෙම මොඩියුලය සාර්ථකව නිම කර ඇත!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module1.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 1)</a>
+            <a href="module3.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 3) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pace Calculator | EgoTECH</title>
+    
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+
+    <meta name="description" content="A free online running pace calculator. Calculate your pace, time, or distance for running, cycling, or other activities. Supports miles and kilometers.">
+    <meta name="keywords" content="pace calculator, running pace, calculate pace, race pace, running calculator, egotech">
+    <meta name="author" content="EgoTECH">
+    <link rel="canonical" href="https://egotechworld.com/aitools/pace-calculator.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://egotechworld.com/aitools/pace-calculator.html">
+    <meta property="og:title" content="Pace Calculator | EgoTECH">
+    <meta property="og:description" content="A free online running pace calculator. Calculate your pace, time, or distance for running, cycling, or other activities.">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://egotechworld.com/aitools/pace-calculator.html">
+    <meta property="twitter:title" content="Pace Calculator | EgoTECH">
+    <meta property="twitter:description" content="A free online running pace calculator. Calculate your pace, time, or distance for running, cycling, or other activities.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏃</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .result-display {
+            background-color: #198754;
+            color: #fff;
+        }
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .result-label {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+              <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+            </ul>
+            <a href="https://egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-xxl-9">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-dark mb-2">Pace Calculator</h1>
+                    <p class="text-muted fs-5">Calculate your pace, finish time, or distance.</p>
+                </div>
+
+                <div class="card bg-white border-light-subtle shadow-sm rounded-4 p-4 p-md-5">
+                    <ul class="nav nav-tabs nav-fill mb-4" id="calcTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="calc-pace-tab" data-bs-toggle="tab" data-bs-target="#calc-pace" type="button" role="tab">Calculate Pace</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="calc-time-tab" data-bs-toggle="tab" data-bs-target="#calc-time" type="button" role="tab">Calculate Time</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="calc-distance-tab" data-bs-toggle="tab" data-bs-target="#calc-distance" type="button" role="tab">Calculate Distance</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="calcTabsContent">
+                        <div class="tab-pane fade show active" id="calc-pace" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Distance</label>
+                                    <div class="input-group">
+                                        <input type="number" id="pace-distance" class="form-control" value="5">
+                                        <select id="pace-distance-unit" class="form-select">
+                                            <option value="km">Kilometers</option>
+                                            <option value="miles">Miles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Time</label>
+                                    <div class="d-flex gap-2">
+                                        <input type="number" id="pace-hours" class="form-control" placeholder="HH" value="0">
+                                        <input type="number" id="pace-minutes" class="form-control" placeholder="MM" value="25">
+                                        <input type="number" id="pace-seconds" class="form-control" placeholder="SS" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="tab-pane fade" id="calc-time" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Pace</label>
+                                     <div class="d-flex gap-2">
+                                        <input type="number" id="time-pace-minutes" class="form-control" placeholder="MM" value="5">
+                                        <input type="number" id="time-pace-seconds" class="form-control" placeholder="SS" value="0">
+                                        <span class="input-group-text">per</span>
+                                         <select id="time-pace-unit" class="form-select">
+                                            <option value="km">Kilometer</option>
+                                            <option value="mile">Mile</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Distance</label>
+                                    <div class="input-group">
+                                        <input type="number" id="time-distance" class="form-control" value="5">
+                                        <select id="time-distance-unit" class="form-select">
+                                            <option value="km">Kilometers</option>
+                                            <option value="miles">Miles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="tab-pane fade" id="calc-distance" role="tabpanel">
+                             <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Pace</label>
+                                     <div class="d-flex gap-2">
+                                        <input type="number" id="dist-pace-minutes" class="form-control" placeholder="MM" value="5">
+                                        <input type="number" id="dist-pace-seconds" class="form-control" placeholder="SS" value="0">
+                                        <span class="input-group-text">per</span>
+                                         <select id="dist-pace-unit" class="form-select">
+                                            <option value="km">Kilometer</option>
+                                            <option value="mile">Mile</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Time</label>
+                                    <div class="d-flex gap-2">
+                                        <input type="number" id="dist-hours" class="form-control" placeholder="HH" value="0">
+                                        <input type="number" id="dist-minutes" class="form-control" placeholder="MM" value="25">
+                                        <input type="number" id="dist-seconds" class="form-control" placeholder="SS" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-display rounded-3 text-center p-4 mt-4">
+                        <div id="result-value" class="result-value">5:00</div>
+                        <div id="result-label" class="result-label">Pace per Kilometer</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultValueEl = document.getElementById('result-value');
+            const resultLabelEl = document.getElementById('result-label');
+            const allInputs = document.querySelectorAll('input, select');
+            const tabs = document.querySelectorAll('.nav-link');
+            let currentMode = 'pace'; // pace, time, or distance
+
+            function calculate() {
+                if (currentMode === 'pace') calculatePace();
+                if (currentMode === 'time') calculateTime();
+                if (currentMode === 'distance') calculateDistance();
+            }
+
+            function calculatePace() {
+                const distance = parseFloat(document.getElementById('pace-distance').value) || 0;
+                const unit = document.getElementById('pace-distance-unit').value;
+                const hours = parseInt(document.getElementById('pace-hours').value) || 0;
+                const minutes = parseInt(document.getElementById('pace-minutes').value) || 0;
+                const seconds = parseInt(document.getElementById('pace-seconds').value) || 0;
+
+                if (distance === 0) return;
+
+                const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+                const secondsPerUnit = totalSeconds / distance;
+                
+                const paceMinutes = Math.floor(secondsPerUnit / 60);
+                const paceSeconds = Math.round(secondsPerUnit % 60);
+
+                resultValueEl.textContent = `${paceMinutes}:${paceSeconds.toString().padStart(2, '0')}`;
+                resultLabelEl.textContent = `Pace per ${unit === 'km' ? 'Kilometer' : 'Mile'}`;
+            }
+
+            function calculateTime() {
+                const paceMinutes = parseInt(document.getElementById('time-pace-minutes').value) || 0;
+                const paceSeconds = parseInt(document.getElementById('time-pace-seconds').value) || 0;
+                const paceUnit = document.getElementById('time-pace-unit').value;
+                const distance = parseFloat(document.getElementById('time-distance').value) || 0;
+                const distanceUnit = document.getElementById('time-distance-unit').value;
+
+                let effectiveDistance = distance;
+                // Convert distance if units don't match
+                if (paceUnit === 'mile' && distanceUnit === 'km') {
+                    effectiveDistance *= 0.621371; // km to miles
+                } else if (paceUnit === 'km' && distanceUnit === 'miles') {
+                    effectiveDistance *= 1.60934; // miles to km
+                }
+
+                const totalPaceSeconds = (paceMinutes * 60) + paceSeconds;
+                const totalSeconds = totalPaceSeconds * effectiveDistance;
+
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = Math.round(totalSeconds % 60);
+
+                resultValueEl.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                resultLabelEl.textContent = 'Total Time';
+            }
+            
+            function calculateDistance() {
+                const paceMinutes = parseInt(document.getElementById('dist-pace-minutes').value) || 0;
+                const paceSeconds = parseInt(document.getElementById('dist-pace-seconds').value) || 0;
+                const paceUnit = document.getElementById('dist-pace-unit').value;
+                const hours = parseInt(document.getElementById('dist-hours').value) || 0;
+                const minutes = parseInt(document.getElementById('dist-minutes').value) || 0;
+                const seconds = parseInt(document.getElementById('dist-seconds').value) || 0;
+
+                const totalPaceSeconds = (paceMinutes * 60) + paceSeconds;
+                const totalTimeSeconds = (hours * 3600) + (minutes * 60) + seconds;
+
+                if (totalPaceSeconds === 0) return;
+                
+                const distance = totalTimeSeconds / totalPaceSeconds;
+                
+                resultValueEl.textContent = distance.toFixed(2);
+                resultLabelEl.textContent = paceUnit === 'km' ? 'Kilometers' : 'Miles';
+            }
+
+            // Event Listeners
+            allInputs.forEach(input => input.addEventListener('input', calculate));
+
+            tabs.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', (event) => {
+                    const targetId = event.target.getAttribute('data-bs-target');
+                    if (targetId === '#calc-pace') currentMode = 'pace';
+                    if (targetId === '#calc-time') currentMode = 'time';
+                    if (targetId === '#calc-distance') currentMode = 'distance';
+                    calculate();
+                });
+            });
+
+            // Initial calculation on load
+            calculate();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang<="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 10 – අවසාන ඒකාබද්ධ කිරීම සහ යෙදවීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .module-header {
+            background-color: #198754; /* Green for completion */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #cfe2ff;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 10</h1>
+            <p class="lead">අවසාන ඒකාබද්ධ කිරීම සහ යෙදවීම (Final Integration & Deployment)</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සම්පූර්ණ කරන ලද සුපිරි වෙළඳසැල් කළමනාකරණ පද්ධතිය පරීක්ෂා කර, දෝෂ නිවැරදි කර, පරිශීලක අතුරුමුහුණත (UI) වැඩිදියුණු කර, එය සජීවී වෙබ් සර්වර් එකක යෙදවීමට (deploy) සූදානම් කිරීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> පද්ධති පරීක්ෂාව සහ නිදොස් කිරීම (Testing & Debugging)</h5>
+            </div>
+            <div class="card-body">
+                <p>මෘදුකාංගයක් නිර්මාණය කිරීම මෙන්ම එය නිවැරදිව ක්‍රියා කරන්නේ දැයි පරීක්ෂා කිරීමද ඉතා වැදගත් වේ. මෙහිදී අප විසින්ම පරිශීලකයෙකු ලෙස පද්ධතියේ සෑම අංගයක්ම පරීක්ෂා කළ යුතුය.</p>
+                <h6>පරීක්ෂා කළ යුතු දෑ සඳහා උදාහරණ:</h6>
+                <ul>
+                    <li><strong>පරිශීලක කළමනාකරණය:</strong> Admin කෙනෙක් ලෙස ලොග් වී නව Cashier කෙනෙක් සාදා, එම Cashier ගිණුමෙන් ලොග් වී admin පිටුවලට පිවිසිය නොහැකි බව තහවුරු කරගන්න.</li>
+                    <li><strong>POS පද්ධතිය:</strong> භාණ්ඩ කිහිපයක් එකතු කර, ප්‍රමාණ වෙනස් කර, බිල සම්පූර්ණ කර බලන්න. ඉන්පසු අදාළ නිෂ්පාදනවල තොග ප්‍රමාණය නිවැරදිව අඩු වී ඇත්දැයි `inventory.php` පිටුවෙන් පරීක්ෂා කරන්න.</li>
+                    <li><strong>වාර්තා:</strong> ඔබ දැන් සිදුකළ විකිණීම `reports.php` පිටුවේ නිවැරදිව දිස්වන්නේ දැයි තහවුරු කරගන්න.</li>
+                    <li><strong>දෝෂ හැසිරවීම (Error Handling):</strong> වැරදි මුරපදයක් ඇතුළත් කළ විට, ෆෝරමයක් හිස්ව submit කළ විට කුමක් සිදුවේදැයි පරීක්ෂා කරන්න.</li>
+                </ul>
+                <p><strong>නිදොස් කිරීම (Debugging):</strong> යම් දෝෂයක් හමු වූ විට, `var_dump()` සහ `print_r()` වැනි PHP ශ්‍රිත භාවිතයෙන් විචල්‍යවල අගයන් පරීක්ෂා කිරීමෙන් හෝ XAMPP හි Apache error log (`xampp/apache/logs/error.log`) ගොනුව පරීක්ෂා කිරීමෙන් දෝෂයට හේතුව සොයාගත හැක.</p>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> සජීවී සර්වරයක යෙදවීම (Deployment)</h5>
+            </div>
+            <div class="card-body">
+                <p>Deployment යනු අප `localhost` හි නිර්මාණය කළ වෙබ් යෙදුම, අන්තර්ජාලය හරහා ඕනෑම කෙනෙකුට පිවිසිය හැකි සැබෑ වෙබ් සර්වරයකට ගෙනයාමයි. මේ සඳහා සාමාන්‍යයෙන් Shared Hosting සේවාවක් භාවිතා කරයි.</p>
+                <h6>ප්‍රධාන පියවර:</h6>
+                <ol>
+                    <li><strong>දත්ත සමුදාය Export කිරීම:</strong> `localhost/phpmyadmin` වෙත ගොස්, අපගේ `supermarket_db` දත්ත සමුදාය තෝරා, "Export" ටැබ් එක මගින් එය `.sql` ගොනුවක් ලෙස බාගත කරගන්න.</li>
+                    <li><strong>සජීවී සර්වරයේ දත්ත සමුදාය සෑදීම:</strong> ඔබගේ Hosting සේවාවේ cPanel වෙත පිවිස, එහි "MySQL Databases" මෙනුව හරහා නව දත්ත සමුදායක් සහ පරිශීලකයෙක් (user) සාදාගන්න.</li>
+                    <li><strong>දත්ත සමුදාය Import කිරීම:</strong> cPanel හි phpMyAdmin වෙත ගොස්, ඔබ දැන් සෑදූ නව දත්ත සමුදාය තෝරා, "Import" ටැබ් එක මගින් පළමු පියවරේදී බාගත කරගත් `.sql` ගොනුව upload කරන්න.</li>
+                    <li><strong>`db_connect.php` ගොනුව යාවත්කාලීන කිරීම:</strong> ඔබගේ ව්‍යාපෘතියේ `includes/db_connect.php` ගොනුව විවෘත කර, එහි ඇති database name, username, සහ password, දෙවන පියවරේදී ඔබ cPanel හි සෑදූ නව අගයන්ට වෙනස් කරන්න.</li>
+                    <li><strong>ව්‍යාපෘති ගොනු Upload කිරීම:</strong> FileZilla වැනි FTP Client එකක් හෝ cPanel හි "File Manager" භාවිතයෙන් ඔබගේ `supermarket` ෆෝල්ඩරයේ ඇති සියලුම ගොනු (යාවත්කාලීන කළ `db_connect.php` ඇතුළුව) සර්වරයේ `public_html` (හෝ `www`) ෆෝල්ඩරය වෙත upload කරන්න.</li>
+                </ol>
+                 <p>මෙම පියවර නිවැරදිව සිදුකළ පසු, ඔබගේ වෙබ් අඩවියේ ලිපිනය (domain name) හරහා ඕනෑම කෙනෙකුට ඔබගේ සුපිරි වෙළඳසැල් පද්ධතියට පිවිසිය හැක.</p>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ අවසාන පිරික්සුම් ලැයිස්තුව (Final Checklist)</h4>
+            <p>ඔබගේ ව්‍යාපෘතිය සම්පූර්ණයි! යෙදවීමට පෙර, මෙම අවසාන ලැයිස්තුව පරීක්ෂා කරන්න.</p>
+            <ul class="list-group">
+                <li class="list-group-item">✅ <strong>පරිපාලක උපකරණ පුවරුව (Admin Dashboard) ඒකාබද්ධ කිරීම:</strong> `products.php`, `inventory.php`, `reports.php`, `users.php` යන පිටු අතර පහසුවෙන් ගමන් කිරීමට Navigation Bar එකක් සියලුම admin පිටු වලට එක් කරන්න.</li>
+                <li class="list-group-item">✅ <strong>පරිශීලක ප්‍රතිචාර (User Feedback):</strong> නිෂ්පාදනයක් සාර්ථකව එකතු කළ විට, දෝෂයක් සිදු වූ විට වැනි අවස්ථාවලදී Bootstrap Alerts භාවිතයෙන් පරිශීලකයාට පැහැදිලි පණිවිඩ පෙන්වන්න.</li>
+                <li class="list-group-item">✅ <strong>සම්පූර්ණ පද්ධති පරීක්ෂාව:</strong> ඉහත විස්තර කළ සියලුම පරීක්ෂණ අවස්ථා (test cases) ඔබම සිදුකර, කිසිදු දෝෂයක් නොමැති බවට තහවුරු කරගන්න.</li>
+                <li class="list-group-item">✅ <strong>කේතය නැවත සමාලෝචනය:</strong> ඔබ ලියූ කේතය නැවත වරක් කියවා, අනවශ්‍ය comments ඉවත් කර, කේතය පිළිවෙලකට සකස් කරන්න.</li>
+                <li class="list-group-item">✅ <strong>සජීවී යෙදවීම:</strong> ඉහත Deployment පියවර අනුගමනය කර ඔබගේ ව්‍යාපෘතිය සජීවී සර්වරයකට යොදවන්න.</li>
+            </ul>
+        </div>
+        
+        <div class="alert alert-success text-center mt-5">
+            <h2>🎉 සුබ පැතුම්! 🎉</h2>
+            <p class="lead">ඔබ මෙම පාඨමාලාව සාර්ථකව නිම කර ඇත. ඔබ දැන් මුල සිට අග දක්වා සම්පූර්ණ, සැබෑ ලෝකයේ භාවිතයට ගත හැකි වෙබ් යෙදුමක් PHP සහ MySQL භාවිතයෙන් නිර්මාණය කර තිබේ. මෙය ඔබගේ වෙබ් සංවර්ධන ගමනේ විශාල සන්ධිස්ථානයකි!</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module9.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 9)</a>
+            <a href="index.html" class="btn btn-primary">මුල් පිටුවට යන්න ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

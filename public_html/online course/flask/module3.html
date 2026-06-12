@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Database Models - Flask Pizza Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body { background-color: #f8f9fa; font-size: 1.1rem; }
+        .navbar-brand { font-weight: bold; }
+        .module-header { background-color: #6f42c1; color: white; padding: 3rem 1.5rem; border-radius: 0.5rem; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-block { background-color: #212529; color: #f8f9fa; padding: 1rem; border-radius: 0.25rem; font-family: 'Courier New', Courier, monospace; white-space: pre; overflow-x: auto; }
+        .accordion-button:not(.collapsed) { background-color: #e2d9f3; color: #492a88; }
+        h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        .alert-info { background-color: #cff4fc; border-color: #b6effb; color: #055160; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍕 Flask Pizza Ordering System Course</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+
+        <div class="module-header text-center mb-5">
+            <h1 class="display-4">Module 3: Giving the App a Memory</h1>
+            <p class="lead">Designing and Building Our Database with SQLAlchemy</p>
+        </div>
+
+        <div class="content-section">
+            <h2>From Skeleton to System</h2>
+            <p>In Module 2, we built the skeleton of our application. It runs, but it has no memory; it can't store information about users, pizzas, or orders. This module is all about giving our application a brain. We will design, create, and connect a database, which will act as the permanent storage for all our application's data.</p>
+            <p>We'll be using <strong>SQLite</strong> for its simplicity and <strong>Flask-SQLAlchemy</strong>, a powerful ORM (Object-Relational Mapper). Remember the ORM analogy from Module 1? It's our expert translator, allowing us to speak in the language of Python (`classes` and `objects`) while it handles the complex SQL database commands behind the scenes. This module is where our abstract ideas for "users" and "orders" become concrete data structures.</p>
+        </div>
+
+        <div class="content-section">
+            <div class="accordion" id="moduleAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>1. Configuring the Database Connection</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <h4>Telling Flask Where to Find the Database</h4>
+                            <p>Our first step is to configure our Flask application so that SQLAlchemy knows where our database file will be located and how to connect to it. We do this in our `app/__init__.py` file, which acts as the central configuration point for our app.</p>
+                            <p>Update your <strong><code>app/__init__.py</code></strong> to look like this:</p>
+                            <div class="code-block">
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+# Create the Flask application instance
+app = Flask(__name__)
+
+# --- CONFIGURATION ---
+# Secret key is needed for session management and form security
+app.config['SECRET_KEY'] = 'a-very-secret-key-that-you-should-change'
+# Configure the database URI for SQLite
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///pizza.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+# --- DATABASE INITIALIZATION ---
+# Create the SQLAlchemy database object
+db = SQLAlchemy(app)
+
+# Import the routes and models
+# (This is at the bottom to avoid circular imports)
+from app import routes
+                            </div>
+                            
+                            <div class="alert alert-info mt-4" role="alert">
+                                <strong>Configuration Explained:</strong>
+                                <ul>
+                                    <li><code>app.config['SECRET_KEY']</code>: Flask uses this key to cryptographically sign things like user session cookies. It's crucial for security. For now, a simple string is fine, but in a real application, this should be a long, random, and secret value.</li>
+                                    <li><code>app.config['SQLALCHEMY_DATABASE_URI']</code>: This is the most important line for SQLAlchemy. It's the "connection string" that tells it what kind of database to use and where to find it.
+                                        <ul>
+                                            <li><code>sqlite:///</code>: Specifies the database type (SQLite) and that the file path is relative to our project's root folder.</li>
+                                            <li><code>pizza.db</code>: The name of the file that will be our database. This file will be created automatically.</li>
+                                        </ul>
+                                    </li>
+                                    <li><code>db = SQLAlchemy(app)</code>: This line does the magic. It initializes the SQLAlchemy extension by passing our configured Flask `app` object to it. We will now use this `db` object for all our database interactions.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>2. Creating the Models: Our Database Blueprint</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>A "model" is a Python class that defines the structure of a table in our database. Each class attribute represents a column in the table. This is the power of the ORM: we design our database visually and logically using Python code.</p>
+                            <p>Add the following code to your <strong><code>app/models.py</code></strong> file. Note that you'll need to import the `db` object we just created.</p>
+
+                            <div class="code-block">
+from app import db
+
+# --- MODELS ---
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
+    role = db.Column(db.String(20), nullable=False, default='user')
+
+class Pizza(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), unique=True, nullable=False)
+    price = db.Column(db.Float, nullable=False)
+
+class Order(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    quantity = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(50), nullable=False, default='Pending')
+    
+    # Foreign Keys to link User and Pizza
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    pizza_id = db.Column(db.Integer, db.ForeignKey('pizza.id'), nullable=False)
+    
+    # Relationships (for easy access from Python)
+    user = db.relationship('User', backref=db.backref('orders', lazy=True))
+    pizza = db.relationship('Pizza', backref=db.backref('orders', lazy=True))
+                            </div>
+                            
+                            <h4>Dissecting the Models:</h4>
+                            <ul>
+                                <li><strong><code>User(db.Model)</code></strong>: Each class inherits from <code>db.Model</code>, which is the base model from SQLAlchemy that provides all the database functionality.</li>
+                                <li><strong><code>db.Column(...)</code></strong>: This defines a column in the table.
+                                    <ul>
+                                        <li><code>db.Integer</code>, <code>db.String(80)</code>, <code>db.Float</code>: These are the data types for the columns.</li>
+                                        <li><code>primary_key=True</code>: Marks this column as the unique identifier for each row in the table. Every table needs one.</li>
+                                        <li><code>unique=True</code>: Enforces that every value in this column must be unique (e.g., no duplicate usernames).</li>
+                                        <li><code>nullable=False</code>: Means this column cannot be left empty.</li>
+                                        <li><code>default='user'</code>: Automatically sets a default value if one isn't provided.</li>
+                                    </ul>
+                                </li>
+                                <li><strong><code>db.ForeignKey('user.id')</code></strong>: This is the critical piece that links our tables. It declares that the <code>user_id</code> column in the `Order` table must contain a value that exists in the <code>id</code> column of the `user` table (note the lowercase 'user' for the table name). This creates a relationship and ensures data integrity.</li>
+                                <li><strong><code>db.relationship(...)</code></strong>: This is a powerful SQLAlchemy feature that doesn't create a column but provides a convenient way to access related objects in our Python code. For example, if we have an `order` object, we can simply access `order.user` to get the full `User` object associated with that order.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <strong>3. Initializing the Database & Seeding Data</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#moduleAccordion">
+                        <div class="accordion-body">
+                            <p>We've defined our models in Python, but the actual database file and tables don't exist yet. To create them, we'll use the Flask shell, an interactive command-line interface that runs within the context of our application.</p>
+                            
+                            <h4>Creating the Database Schema</h4>
+                            <p>In your terminal (with the virtual environment active), run the following command:</p>
+                            <div class="code-block">$ flask shell</div>
+                            <p>This will open a Python prompt where our app is already loaded. Now, type the following commands:</p>
+                            <div class="code-block">
+>>> from app import db, app
+>>> with app.app_context():
+...     db.create_all()
+...
+>>> exit()
+                            </div>
+                             <small class="d-block mt-2 text-muted">The <code>db.create_all()</code> command looks at all the classes in your application that inherit from `db.Model` and generates the corresponding `CREATE TABLE` SQL statements. After running this, you will see a new file named <strong><code>pizza.db</code></strong> in your project's root directory! This is your actual database.</small>
+
+                            <h4 class="mt-4">Seeding the Pizza Menu</h4>
+                            <p>"Seeding" is the process of populating a new database with initial, necessary data. Let's add our two pizza types to the menu.</p>
+                            <p>Open the Flask shell again:</p>
+                             <div class="code-block">$ flask shell</div>
+                             <p>Now, let's create and save our pizzas:</p>
+                            <div class="code-block">
+# Import our models and db object
+>>> from app import db, app
+>>> from app.models import Pizza
+
+# Create Python objects for our pizzas
+>>> margherita = Pizza(name='Margherita', price=10.99)
+>>> pepperoni = Pizza(name='Pepperoni', price=12.99)
+
+# The 'db.session' is like a staging area for your changes
+>>> with app.app_context():
+...     db.session.add(margherita)
+...     db.session.add(pepperoni)
+...     db.session.commit()  # This saves the changes permanently
+...
+
+# Let's verify our data was saved
+>>> with app.app_context():
+...     pizzas = Pizza.query.all()
+...
+>>> pizzas
+[<Pizza 1>, <Pizza 2>]
+>>> pizzas[0].name
+'Margherita'
+>>> exit()
+                            </div>
+                            <small class="d-block mt-2 text-muted">
+                                <strong>The Commit Process:</strong>
+                                <ul>
+                                    <li><code>db.session.add(...)</code>: Adds an object to the "session," which is a temporary holding area for changes.</li>
+                                    <li><code>db.session.commit()</code>: Commits the transaction, writing all changes from the session to the actual database file. It's like clicking "Save" on a document.</li>
+                                    <li><code>Pizza.query.all()</code>: This is how we retrieve data. It translates to <code>SELECT * FROM pizza;</code> and returns a list of Python objects.</li>
+                                </ul>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Our Database is Live!</h2>
+            <p>Fantastic! This was a huge step. You have successfully configured a database connection, designed a complete data schema using Python classes, and populated it with its first pieces of data. Our application now has a persistent memory and a solid data structure to build upon.</p>
+            <p class="lead">With our `User` model in place, we are perfectly set up for the next module: building a complete user authentication system with registration, login, and logout functionality. Let's go!</p>
+        </div>
+
+        <nav aria-label="Module navigation" class="mt-5">
+            <ul class="pagination justify-content-between">
+                <li class="page-item"><a class="page-link" href="module2.html"><strong>&larr; Previous: Module 2 - Project Setup</strong></a></li>
+                <li class="page-item"><a class="page-link" href="module4.html"><strong>Next: Module 4 - User Authentication &rarr;</strong></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: දත්ත වර්ග සහ මූලික සංකල්ප | Data Analytics සිංහලෙන් | EgoTechWorld</title>
+    <meta name="description" content="Structured, Unstructured සහ Semi-structured දත්ත යනු මොනවාද? CSV, Excel, JSON, සහ XML වැනි data formats ගැන සරල සිංහලෙන් ඉගෙන ගන්න. දත්ත විශ්ලේෂණයේදී මෙම දත්ත වර්ග හඳුනාගැනීමේ වැදගත්කම.">
+    <meta name="keywords" content="structured data sinhala, unstructured data sinhala, semi-structured data, csv vs excel, what is json in sinhala, what is xml, දත්ත වර්ග, දත්ත සංකල්ප, EgoTechWorld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/data/module2.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #1a2b4b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .section-subtitle {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb-nav {
+            background-color: #e9ecef;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+        }
+        .data-type-card {
+            border-left: 5px solid;
+            margin-bottom: 1.5rem;
+        }
+        .border-structured { border-color: #198754; } /* Green */
+        .border-unstructured { border-color: #dc3545; } /* Red */
+        .border-semi-structured { border-color: #ffc107; } /* Yellow */
+        
+        footer {
+            background-color: #1a2b4b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Data Analytics සිංහලෙන්</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ප්‍රධාන පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html#modules">සියලු Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h6">Course 01 – Data Analytics / Data Science Basics</p>
+            <h1 class="display-5">Module 02 – දත්ත වර්ග සහ මූලික සංකල්ප</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-nav py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#modules">Modules</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 02: දත්ත වර්ග</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content-section">
+                    <p class="lead">Module 1 හිදී Data Analytics යනු කුමක්දැයි අප ඉගෙන ගත්තා. දැන් අපි දත්ත විශ්ලේෂකයෙකුට හමුවන ප්‍රධාන "අමුද්‍රව්‍ය" වන දත්ත වර්ග (Data Types) පිළිබඳව ගැඹුරින් සොයා බලමු. දක්ෂ සූපවේදියෙකු විවිධ එළවළු, මස් වර්ග සහ කුළුබඩු වර්ග හඳුනා ගන්නා සේම, දක්ෂ දත්ත විශ්ලේෂකයෙකුද තමන් වැඩ කරන දත්ත වල ස්වභාවය නිවැරදිව හඳුනාගත යුතුය. මෙම හඳුනාගැනීම, නිවැරදි මෙවලම් සහ ක්‍රමවේද තෝරාගැනීමට අත්‍යවශ්‍ය වේ.</p>
+                    
+                    <hr class="my-4">
+
+                    <h2 class="section-subtitle">දත්ත වල ප්‍රධාන වර්ගීකරණය</h2>
+                    <p>පොදුවේ ගත් කල, අපට හමුවන සියලුම දත්ත ප්‍රධාන කාණ්ඩ තුනකට වර්ග කළ හැකිය. ඒවා නම්:</p>
+                    <ol>
+                        <li><strong>Structured Data (ව්‍යුහගත දත්ත)</strong></li>
+                        <li><strong>Unstructured Data (ව්‍යුහගත නොවූ දත්ත)</strong></li>
+                        <li><strong>Semi-structured Data (අර්ධ-ව්‍යුහගත දත්ත)</strong></li>
+                    </ol>
+                    <p>දැන් අපි මේ එක් එක් වර්ගය උදාහරණ සමගින් විස්තරාත්මකව අධ්‍යයනය කරමු.</p>
+                    
+                    <div class="card data-type-card border-structured">
+                        <div class="card-body">
+                            <h3 class="card-title text-success"><i class="bi bi-table"></i> 1. Structured Data (ව්‍යුහගත දත්ත)</h3>
+                            <p><strong>Structured Data යනු ඉතාමත් ක්‍රමවත්ව, පේළි (rows) සහ තීරු (columns) සහිත වගු ආකාරයෙන් සකස් කළ හැකි දත්තයි.</strong> මෙය දත්ත ගබඩා කිරීමේ වඩාත්ම පැරණි සහ සරලම ක්‍රමයයි. පරිගණක වලට මෙම දත්ත කියවීම, සැකසීම සහ විශ්ලේෂණය කිරීම ඉතා පහසුය.</p>
+                            <p><strong>උපමාව:</strong> මෙය හරියට ක්‍රමවත්ව සකස් කළ පුස්තකාලයක් වැනිය. සෑම පොතක්ම නිශ්චිත කාණ්ඩයකට අයත් වන අතර, එයට හිමි රාක්කයේ, නියමිත අංකය යටතේ පිළිවෙලට තබා ඇත. ඔබට අවශ්‍ය පොතක් ඉතා පහසුවෙන් සොයාගත හැකිය.</p>
+                            <h5 class="mt-3">ප්‍රධාන උදාහරණ:</h5>
+                            <ul>
+                                <li><strong>Excel Sheets සහ CSV Files:</strong> අප දෛනිකව භාවිතා කරන Excel spreadsheet එකක් යනු structured data සඳහා කදිම උදාහරණයකි. CSV (Comma-Separated Values) යනු දත්ත, කොමාවකින් වෙන් කරමින් සරල text file එකක ගබඩා කරන ආකාරයකි. බොහෝ datasets මෙම format එකෙන් අපට හමු වේ.</li>
+                                <li><strong>Relational Databases (MySQL, PostgreSQL):</strong> බැංකු පද්ධති, පාරිභෝගික කළමනාකරණ පද්ධති (CRM), මානව සම්පත් පද්ධති (HRM) වැනි විශාල මෘදුකාංග වල දත්ත ගබඩා කරන්නේ Relational Database වලයි. මෙහිදී දත්ත, එකිනෙකට සම්බන්ධ වූ වගු (tables) වල ගබඩා කර ඇත. උදාහරණයක් ලෙස, 'Students' නමැති table එකේ `StudentID`, `Name`, `Address` වැනි තීරු (columns) තිබිය හැක.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card data-type-card border-unstructured">
+                        <div class="card-body">
+                             <h3 class="card-title text-danger"><i class="bi bi-file-earmark-text"></i> 2. Unstructured Data (ව්‍යුහගත නොවූ දත්ත)</h3>
+                             <p><strong>Unstructured Data යනු කිසිදු නිශ්චිත ව්‍යුහයකට वा ආකෘතියකට (pre-defined model) අනුගත නොවන දත්තයි.</strong> අද ලෝකයේ ජනනය වන දත්ත වලින් 80% කටත් වඩා අයත් වන්නේ මෙම කාණ්ඩයටයි. මෙම දත්ත විශ්ලේෂණය කිරීම structured data වලට වඩා සංකීර්ණ වේ.</p>
+                             <p><strong>උපමාව:</strong> මෙය හරියට අවුල් සහගත මේසයක් උඩ ඇති ලිපි ගොනු, පොත්, පත්තර කෑලි, සහ ඡායාරූප ගොඩක් වැනිය. තොරතුරු එහි ඇත, නමුත් ඒවා කිසිදු පිළිවෙලකට සකසා නැත. එම තොරතුරු ලබා ගැනීමට නම්, ඔබට ඒ සියල්ල කියවා, තේරුම් ගෙන, වර්ග කිරීමට සිදු වේ.</p>
+                            <h5 class="mt-3">ප්‍රධාන උදාහරණ:</h5>
+                             <ul>
+                                 <li><strong>Text Files සහ Emails:</strong> ඔබ යවන ඊමේල් පණිවිඩය, Word document එකක ඇති වාර්තාවක්, සමාජ මාධ්‍ය වල පළවන posts (Facebook, Twitter) වැනි දේවල අන්තර්ගතය unstructured data වේ.</li>
+                                 <li><strong>Images, Videos, and Audio Files:</strong> ඩිජිටල් ඡායාරූපයක් (JPEG), වීඩියෝවක් (MP4), හෝ ශ්‍රව්‍ය පටයක් (MP3) යනු ව්‍යුහගත නොවූ දත්තයි. ඒවායේ pixel හෝ sound wave දත්ත මිස, වගුගත කළ හැකි තොරතුරු නොමැත.</li>
+                                 <li><strong>PDF Documents:</strong> PDF ගොනුවක text, images, tables වැනි දෑ අඩංගු වුවත්, එහි අභ්‍යන්තර ව්‍යුහය සංකීර්ණ නිසා එය unstructured ලෙස සැලකේ.</li>
+                             </ul>
+                        </div>
+                    </div>
+
+                    <div class="card data-type-card border-semi-structured">
+                        <div class="card-body">
+                             <h3 class="card-title text-warning"><i class="bi bi-filetype-code"></i> 3. Semi-structured Data (අර්ධ-ව්‍යුහගත දත්ත)</h3>
+                             <p><strong>Semi-structured Data යනු ඉහත වර්ග දෙක අතරමැදි තත්වයක පවතින දත්තයි.</strong> මෙම දත්ත වල, structured data වල මෙන් නියමිත වගු ව්‍යුහයක් නොමැති වුවත්, ඒවායේ අන්තර්ගතය සංවිධානය කිරීමට සහ විස්තර කිරීමට tags හෝ වෙනත් සලකුණු (markers) භාවිතා කර ඇත. මෙය දත්ත වලට යම්කිසි ධූරාවලියක් (hierarchy) ලබා දෙයි.</p>
+                             <p><strong>උපමාව:</strong> මෙය හරියට වට්ටෝරු පොතක් (recipe book) වැනිය. එහි වගු නැත, නමුත් සෑම වට්ටෝරුවකම 'අවශ්‍ය ද්‍රව්‍ය', 'සාදන ක්‍රමය', 'ගතවන කාලය' වැනි පැහැදිලි ශීර්ෂයන් (headings) ඇත. එම ශීර්ෂ නිසා තොරතුරු වටහා ගැනීම පහසු වේ.</p>
+                             <h5 class="mt-3">ප්‍රධාන උදාහරණ:</h5>
+                             <ul>
+                                 <li><strong>JSON (JavaScript Object Notation):</strong> වෙබ් අඩවි සහ මෘදුකාංග අතර දත්ත හුවමාරු කරගැනීමට බහුලවම භාවිතා වන format එකකි. මෙහි දත්ත 'key-value pairs' ලෙස සංවිධානය කර ඇත.
+                                 <div class="code-block mt-2">
+{
+  "name": "Kamal Perera",
+  "age": 32,
+  "isStudent": false,
+  "courses": ["History", "Science"]
+}
+                                 </div>
+                                 </li>
+                                 <li><strong>XML (eXtensible Markup Language):</strong> මෙයද දත්ත විස්තර කිරීමට සහ හුවමාරු කිරීමට යොදාගන්නා භාෂාවකි. මෙහිදී HTML වල මෙන් tags භාවිතා කර දත්ත විස්තර කරයි.
+                                <div class="code-block mt-2">
+&lt;person&gt;
+  &lt;name&gt;Kamal Perera&lt;/name&gt;
+  &lt;age&gt;32&lt;/age&gt;
+  &lt;isStudent&gt;false&lt;/isStudent&gt;
+&lt;/person&gt;
+                                </div>
+                                 </li>
+                                 <li><strong>Log Files:</strong> පරිගණක පද්ධති සහ මෘදුකාංග මගින් ජනනය කරන log files වල, එක් එක් සිදුවීම (event) පිළිබඳව තොරතුරු (timestamp, error level, message) යම් රටාවකට අනුව සටහන් වේ.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="d-flex justify-content-between mt-4">
+                    <a href="module1.html" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Module 01 වෙත</a>
+                    <a href="module3.html" class="btn btn-primary">Module 03 වෙත යන්න <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 80px;">
+                    <div class="card mt-4 mt-lg-0">
+                        <div class="card-header fw-bold">මෙම Module එකේදී...</div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> <strong>Structured Data:</strong> Excel, CSV සහ Database Tables.</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle-fill text-danger"></i> <strong>Unstructured Data:</strong> Text, Images, Videos.</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle-fill text-warning"></i> <strong>Semi-structured Data:</strong> JSON, XML, සහ Log Files.</li>
+                                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> එක් එක් දත්ත වර්ගය හඳුනාගැනීම.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved. | Data Analytics Course in Sinhala.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

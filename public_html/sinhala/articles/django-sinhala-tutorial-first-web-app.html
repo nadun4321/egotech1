@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Django framework එක සිංහලෙන්, මුල සිට ඉගෙන ගන්න. මෙම Django Sinhala tutorial එක මගින් ඔබගේ පළමු Web App එක (To-Do List) පියවරෙන් පියවර නිර්මාණය කරන ආකාරය උගන්වයි.">
+    <meta name="keywords" content="django sinhala, django tutorial sinhala, python web development sinhala, create web app sinhala">
+    <title>Django Tutorial in Sinhala | Create Your First Web App</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; font-size: 1.1rem; }
+        h1, h2, h3, h4 { color: #092e20; font-weight: 600; }
+        h2 { border-bottom: 2px solid #092e20; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; color: #44b78b; }
+        code { background-color: #f0f0f0; padding: 3px 6px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+        pre { color: #000;padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; font-size: 1em; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        .alert-success { background-color: #e8f5e9; border-left-color: #4caf50; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center" style="background-color: #e9f5ee;">
+        <h1 class="display-4">Django Sinhala Tutorial</h1>
+        <p class="lead">"The Web Framework for Perfectionists with Deadlines" - ඔබගේ පළමු දත්ත සමුදාය-පදනම් වූ (Database-Driven) වෙබ් යෙදුම නිර්මාණය කරමු.</p>
+    </div>
+
+    <p>අපි මීට පෙර පාඩම් වලින් Python ක්‍රමලේඛන භාෂාවේ මූලික කරුණු සහ HTML/CSS භාවිතයෙන් සරල ස්ථිතික (static) වෙබ් අඩවියක් නිර්මාණය කරන ආකාරය ඉගෙන ගත්තෙමු. නමුත්, Instagram, YouTube, Spotify වැනි ලොව දැවැන්ත වෙබ් අඩවි ක්‍රියාත්මක වන්නේ කෙසේද? ඒවාට පරිශීලකයන්ට ලොග් වීමට, දත්ත ඇතුළත් කිරීමට (පින්තූර, comments), සහ එම දත්ත දත්ත සමුදායක (database) ගබඩා කර නැවත පෙන්වීමට හැකි වන්නේ කෙසේද? මෙවැනි ගතික (dynamic) වෙබ් යෙදුම් නිර්මාණය කිරීම සඳහා, අපට **වෙබ් රාමුවක් (Web Framework)** අවශ්‍ය වේ.</p>
+    <p><strong>Django** යනු Python භාෂාවෙන් ලියැවුණු, ඉහළ මට්ටමේ (high-level), නොමිලේ සහ විවෘත මූලාශ්‍ර (open-source) වෙබ් රාමුවකි. එහි අරමුණ, සංකීර්ණ, දත්ත සමුදාය-පදනම් වූ වෙබ් අඩවි ඉක්මනින් සහ පහසුවෙන් නිර්මාණය කිරීමට සංවර්ධකයන්ට (developers) උදව් කිරීමයි.</p>
+
+    <div class="alert alert-info">
+        <strong>වෙබ් රාමුවක් (Web Framework) යනු කුමක්ද?</strong><br>
+        එය හරියට නිවසක් සෑදීමට පෙර සූදානම් කළ අත්තිවාරමක් සහ සැකිල්ලක් වැනිය. ඔබට මුල සිටම අත්තිවාරම දමා, කණු සිටුවා, බිත්ති බඳිනවා වෙනුවට, රාමුව මගින් සපයන ලද ව්‍යුහය තුළ, ඔබට අවශ්‍ය කාමර (ඔබගේ යෙදුමේ features) පමණක් නිර්මාණය කළ හැක. Django මගින් දත්ත සමුදා සම්බන්ධතා, පරිශීලක කළමනාකරණය, ආරක්ෂාව, සහ URL මාර්ගගත කිරීම (routing) වැනි වෙහෙසකර, පුනරාවර්තන කාර්යයන් බොහොමයක් අප වෙනුවෙන් ස්වයංක්‍රීයව සිදු කරයි.
+    </div>
+
+    <p>මෙම නිබන්ධනයෙන්, අපි Django හි මූලික සංකල්ප ඉගෙන ගනිමින්, සරල **"කළ යුතු දේ ලැයිස්තුවක්" (To-Do List)** සහිත වෙබ් යෙදුමක් මුල සිටම නිර්මාණය කරමු. මෙම පාඩම අවසානයේදී, ඔබට Django ව්‍යාපෘතියක් ආරම්භ කර, දත්ත සමුදායක් සමඟ සම්බන්ධ වී, දත්ත පෙන්වන සහ දත්ත ඇතුළත් කළ හැකි වෙබ් පිටු නිර්මාණය කිරීමට හැකි වනු ඇත.</p>
+    <p><strong>පූර්ව අවශ්‍යතා:</strong> මෙම පාඩම සඳහා Python සහ HTML පිළිබඳ මූලික අවබෝධයක් තිබීම උපකාරී වේ.</p>
+
+    <hr>
+
+    <h2>1 වන කොටස: Django පරිසරය සකසා ගැනීම (Setting Up the Environment) ⚙️</h2>
+    <p>ඕනෑම Django ව්‍යාපෘතියක් ආරම්භ කිරීමට පෙර, ඒ සඳහාම වෙන්වූ, පිරිසිදු වැඩබිමක් සකසා ගැනීම ඉතා වැදගත් වේ. මේ සඳහා අපි **Virtual Environments** භාවිතා කරමු.</p>
+    
+    <h3>1.1 Virtual Environment එකක් සෑදීම</h3>
+    <p>Virtual Environment එකක් යනු ඔබගේ ප්‍රධාන Python ස්ථාපනයෙන් (installation) වෙන්වූ, මෙම ව්‍යාපෘතියට පමණක් අදාළ පැකේජ (packages) රඳවා තබාගන්නා හුදකලා (isolated) පරිසරයකි. මෙය, විවිධ ව්‍යාපෘති වල අවශ්‍යතා එකිනෙක ගැටීම වළක්වා ගැනීමට ඇති හොඳම ක්‍රමයයි.</p>
+    <ol>
+        <li>ඔබගේ පරිගණකයේ Command Prompt (Windows) හෝ Terminal (Mac/Linux) එක විවෘත කරගන්න.</li>
+        <li>ඔබගේ ව්‍යාපෘතිය සෑදීමට අවශ්‍ය ෆෝල්ඩරයක් සාදා, එයට පිවිසෙන්න.
+            <pre><code>mkdir mydjangoproject
+cd mydjangoproject</code></pre>
+        </li>
+        <li>පහත විධානය මගින් `venv` නමින් virtual environment එකක් සාදන්න:
+            <pre><code>python -m venv venv</code></pre>
+        </li>
+        <li>එය සක්‍රිය (activate) කරන්න:
+            <ul>
+                <li><strong>Windows:</strong> <code>venv\Scripts\activate</code></li>
+                <li><strong>Mac/Linux:</strong> <code>source venv/bin/activate</code></li>
+            </ul>
+            ඔබගේ terminal prompt එකේ මුලට `(venv)` ලෙස දිස්වන්නේ නම්, ඔබගේ virtual environment එක සාර්ථකව සක්‍රිය වී ඇත.
+        </li>
+    </ol>
+    
+    <h3>1.2 Django ස්ථාපනය කිරීම (Installing Django)</h3>
+    <p>Virtual environment එක සක්‍රියව තිබියදී, Python හි පැකේජ කළමනාකරු වන `pip` භාවිතා කර Django ස්ථාපනය කරමු.</p>
+    <pre><code>pip install django</code></pre>
+
+    <h3>1.3 Django ව්‍යාපෘතිය (Project) ආරම්භ කිරීම</h3>
+    <p>දැන් අපි අපගේ ප්‍රධාන ව්‍යාපෘති ව්‍යුහය නිර්මාණය කරමු. Django හිදී, "Project" එකක් යනු සම්පූර්ණ වෙබ් අඩවියයි. "App" එකක් යනු එම වෙබ් අඩවියේ ඇති එක් විශේෂාංගයකි (feature).</p>
+    <pre><code>django-admin startproject todoproject .</code></pre>
+    <p>මෙහි `todoproject` යනු අපගේ ව්‍යාපෘතියේ නමයි. අවසානයේ ඇති තිත (`.`) මගින්, නව ෆෝල්ඩරයක් සෑදීම වෙනුවට, දැනට පවතින ෆෝල්ඩරය තුළම ව්‍යාපෘතිය නිර්මාණය කරන ලෙස දන්වයි.</p>
+    
+    <h3>1.4 සංවර්ධන සර්වරය (Development Server) ක්‍රියාත්මක කිරීම</h3>
+    <p>Django මගින්, අපගේ වෙබ් අඩවිය නිර්මාණය කරන අතරතුර එය පරීක්ෂා කිරීමට, සැහැල්ලු (lightweight) වෙබ් සර්වරයක් සපයයි.</p>
+    <pre><code>python manage.py runserver</code></pre>
+    <p>දැන් ඔබගේ වෙබ් බ්‍රව්සරය විවෘත කර, `http://127.0.0.1:8000/` යන ලිපිනයට පිවිසෙන්න. ඔබට රොකට්ටුවක් සහිත Django හි පිළිගැනීමේ පිටුව දිස්වන්නේ නම්, ඔබගේ ව්‍යාපෘතිය සාර්ථකව ආරම්භ වී ඇත!</p>
+
+    <hr>
+    
+    <h2>2 වන කොටස: ඔබගේ To-Do App එක නිර්මාණය කිරීම 📱</h2>
+    <p>දැන් අපගේ ව්‍යාපෘති රාමුව (Project) සූදානම්. අපි දැන් අපගේ "To-Do List" එකට අදාළ තර්කනය (logic) සහ දත්ත රඳවා තබා ගැනීමට **App** එකක් නිර්මාණය කරමු.</p>
+    <ol>
+        <li>Terminal එකේ <span class="key-shortcut">Ctrl</span>+<span class="key-shortcut">C</span> ඔබා සර්වරය නවත්වා, පහත විධානය ක්‍රියාත්මක කරන්න:
+            <pre><code>python manage.py startapp todo</code></pre>
+            මෙමගින් `todo` නමින් නව ෆෝල්ඩරයක්, ඊට අදාළ ගොනු (`models.py`, `views.py`, etc.) සමඟ නිර්මාණය වනු ඇත.
+        </li>
+        <li><strong>App එක ලියාපදිංචි කිරීම:</strong> අප `todo` නමින් app එකක් සෑදූ බව, ප්‍රධාන ව්‍යාපෘතියට දැන්විය යුතුය. `todoproject/settings.py` ගොනුව විවෘත කර, `INSTALLED_APPS` ලැයිස්තුවට `'todo'` යන්න එක් කරන්න.
+            <pre><code>INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    # ...
+    'todo', # අපගේ app එක මෙතනට එක් කරන්න
+]</code></pre>
+        </li>
+    </ol>
+    
+    <hr>
+
+    <h2>3 වන කොටස: දත්ත ආකෘතිය - The Model 📝</h2>
+    <p>අපගේ To-Do List එකේ ගබඩා කළ යුතු දත්ත මොනවාද? අපට සෑම "කාර්යයක්" (Task) සඳහාම මාතෘකාවක් (title) සහ එය සම්පූර්ණද නැද්ද (completed status) යන්න අවශ්‍ය වේ. Django හිදී, දත්ත සමුදා වගුවක් (database table) නිරූපණය කරන්නේ Python class එකක් මගිනි. මෙය **Model** ලෙස හැඳින්වේ.</p>
+    
+    <ol>
+        <li>`todo/models.py` ගොනුව විවෘත කර, පහත කේතය ඇතුළත් කරන්න:
+        <pre><code>from django.db import models
+
+class Task(models.Model):
+    title = models.CharField(max_length=200)
+    completed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+</code></pre>
+        </li>
+        <li><strong>කේතය විග්‍රහ කරමු:</strong>
+            <ul>
+                <li>`Task` class එක `models.Model` වෙතින් උරුම (inherit) වේ.</li>
+                <li>`title`: අක්ෂර 200ක උපරිම දිගක් සහිත පෙළ ක්ෂේත්‍රයකි (`CharField`).</li>
+                <li>`completed`: `True` හෝ `False` අගයක් ගන්නා බුලියානු ක්ෂේත්‍රයකි (`BooleanField`). `default=False` මගින්, අලුතින් සාදන සෑම කාර්යයක්ම මුලදී "සම්පූර්ණ නැති" ලෙස සලකයි.</li>
+                <li>`__str__`: මෙම method එක, Django admin වැනි ස්ථානවලදී, object එක මිනිසුන්ට කියවිය හැකි ආකාරයට (එහි මාතෘකාව) පෙන්වීමට උපකාරී වේ.</li>
+            </ul>
+        </li>
+        <li><strong>දත්ත සමුදායට වෙනස්කම් යෙදීම (Migrations):</strong> අපි අපගේ model එක නිර්මාණය කළා. දැන්, මෙම Python class එකට අදාළව නියම දත්ත සමුදා වගුවක් නිර්මාණය කරන ලෙස Django ට දැන්විය යුතුය.
+            <pre><code>python manage.py makemigrations
+python manage.py migrate</code></pre>
+            පළමු විධානය මගින් වෙනස්කම් ඇතුළත් "සැලැස්මක්" (migration file) සකසන අතර, දෙවන විධානය මගින් එම සැලැස්ම දත්ත සමුදාය මත ක්‍රියාත්මක කරයි.
+        </li>
+    </ol>
+    
+    <h3>Django Admin</h3>
+    <p>Django හි ඇති විශිෂ්ටතම අංගයක් නම්, අපගේ දත්ත කළමනාකරණයට ස්වයංක්‍රීයව ජනනය වන පරිපාලක අතුරුමුහුණතයි (Admin Interface). `todo/admin.py` ගොනුව විවෘත කර, අපගේ `Task` model එක එහි ලියාපදිංචි කරමු.</p>
+    <pre><code>from django.contrib import admin
+from .models import Task # අපගේ Task model එක import කරන්න
+
+admin.site.register(Task) # Admin අඩවියේ ලියාපදිංචි කරන්න
+</code></pre>
+    <p>දැන්, `python manage.py createsuperuser` විධානය මගින් පරිපාලක ගිණුමක් සාදා, `python manage.py runserver` මගින් සර්වරය පණ ගන්වා, `http://127.0.0.1:8000/admin/` වෙත ගොස්, ඔබ සෑදූ username සහ password මගින් ලොග් වී, Tasks කිහිපයක් අතින් (manually) ඇතුළත් කර බලන්න.</p>
+
+    <hr>
+    
+    <h2>4 වන කොටස: දත්ත පෙන්වීම - Views, Templates සහ URLs 🖼️</h2>
+    <p>දැන් අපේ දත්ත සමුදායේ ඇති කාර්යයන්, පරිශීලකයාට පෙනෙන වෙබ් පිටුවක පෙන්වීමට කාලයයි. Django හිදී මෙය **Model-View-Template (MVT)** රටාවට අනුව පියවර තුනකින් සිදුවේ.</p>
+
+    <ol>
+        <li><strong>View (දර්ශනය):</strong> දත්ත සමුදායෙන් දත්ත ලබාගෙන, කුමන HTML පිටුව පෙන්විය යුතුද යන්න තීරණය කරන තර්කනය (logic) මෙහි අඩංගු වේ. `todo/views.py` ගොනුවේ පහත function එක ලියන්න:
+        <pre><code>from django.shortcuts import render
+from .models import Task
+
+def task_list(request):
+    tasks = Task.objects.all().order_by('created_at') # සියලුම Tasks ලබා ගැනීම
+    context = {'tasks': tasks} # Template එකට යැවීමට දත්ත සකස් කිරීම
+    return render(request, 'todo/task_list.html', context)
+</code></pre>
+        </li>
+        <li><strong>Template (සැකිල්ල):</strong> පරිශීලකයා දකින HTML පිටුව. View එකෙන් එවන දත්ත පෙන්වන ආකාරය මෙහි නිර්වචනය වේ.
+            <ul>
+                <li>`todo` ෆෝල්ඩරය තුළ, `templates` නමින් නව ෆෝල්ඩරයක් සාදන්න.</li>
+                <li>එම `templates` ෆෝල්ඩරය තුළ, `todo` නමින් තවත් ෆෝල්ඩරයක් සාදන්න.</li>
+                <li>එම දෙවන `todo` ෆෝල්ඩරය තුළ, `task_list.html` නමින් නව ගොනුවක් සාදා, පහත කේතය යොදන්න.</li>
+            </ul>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;To-Do List&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My To-Do List&lt;/h1&gt;
+    &lt;ul&gt;
+        {% for task in tasks %}
+            &lt;li&gt;{{ task.title }}&lt;/li&gt;
+        {% empty %}
+            &lt;li&gt;No tasks yet. Add one below!&lt;/li&gt;
+        {% endfor %}
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+        මෙහි `{% for ... %}` සහ `{{ ... }}` යනු Django Template Language හි කොටස් වේ.
+        </li>
+        <li><strong>URL (මාර්ගය):</strong> කුමන වෙබ් ලිපිනයට (URL) පිවිසූ විට, කුමන View එක ක්‍රියාත්මක විය යුතුද යන්න නිර්වචනය කිරීම.
+            <ul>
+                <li>`todo` ෆෝල්ඩරය තුළ, `urls.py` නමින් නව ගොනුවක් සාදා, පහත කේතය යොදන්න:
+                <pre><code>from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.task_list, name='task_list'),
+]
+</code></pre>
+                </li>
+                <li>දැන්, ප්‍රධාන ව්‍යාපෘතියේ `todoproject/urls.py` ගොනුව විවෘත කර, අපගේ `todo` app එකේ URL රටා එයට ඇතුළත් (include) කරන්න:
+                <pre><code>from django.contrib import admin
+from django.urls import path, include # include එක් කරන්න
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('todo.urls')), # මෙම පේළිය එක් කරන්න
+]
+</code></pre>
+                </li>
+            </ul>
+        </li>
+    </ol>
+    <p>දැන් සර්වරය නැවත ක්‍රියාත්මක කර (`python manage.py runserver`), `http://127.0.0.1:8000/` වෙත පිවිසෙන්න. ඔබ admin හරහා ඇතුළත් කළ කාර්යයන් ලැයිස්තුව ඔබට දැකගත හැකි වනු ඇත!</p>
+
+    <hr>
+    
+    <h2>සාරාංශය සහ මීළඟ පියවර ✨</h2>
+    <p>සුබ පැතුම්! ඔබ Python Django භාවිතා කර ඔබගේ පළමු, සම්පූර්ණ, දත්ත සමුදාය-පදනම් වූ වෙබ් යෙදුම සාර්ථකව නිර්මාණය කළා. මෙම ක්‍රියාවලියේදී, ඔබ Django හි මූලික සහ බලවත්ම සංකල්ප ප්‍රායෝගිකව අත්විඳා ඇත.</p>
+    <p>ඔබ ඉගෙන ගත් MVT ගැලපුම:</p>
+    <ul>
+        <li>දත්ත සමුදා වගුවක් Python class එකක් ලෙස <strong>Model</strong> එකකින් නිර්වචනය කළා.</li>
+        <li>දත්ත සමුදායෙන් දත්ත ලබාගෙන, තර්කනය ක්‍රියාත්මක කරන <strong>View</strong> එකක් ලිව්වා.</li>
+        <li>පරිශීලකයාට දත්ත පෙන්වන HTML පිටුව වන <strong>Template</strong> එක නිර්මාණය කළා.</li>
+        <li>මේ සියල්ලම <strong>URL</strong> මගින් එකට සම්බන්ධ කළා.</li>
+    </ul>
+    <p>මෙය Django ලෝකයේ ආරම්භය පමණි. ඔබට මෙම යෙදුම තවදුරටත් දියුණු කළ හැකිය: කාර්යයන් සම්පූර්ණ (complete) ලෙස සලකුණු කිරීමට, ඒවා සංස්කරණය කිරීමට (edit), සහ මැකීමට (delete) අවශ්‍ය functionality එක් කරන්න. CSS භාවිතා කර ඔබගේ යෙදුම අලංකාර කරන්න.</p>
+    <p><strong>ඊළGLISH පාඩම:</strong> Python සහ Django වලින් පසුව, වෙබ් සංවර්ධන ලෝකයේ තවත් ප්‍රබල රාමුවක් වන, PHP භාෂාව සමඟ භාවිතා වන **Laravel** පිළිබඳව අපගේ මීළඟ නිබන්ධනයෙන් ඉගෙන ගනිමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

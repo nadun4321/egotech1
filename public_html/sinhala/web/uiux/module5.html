@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 5: දෘශ්‍ය නිර්මාණ මූලිකාංග (UI Basics) - UI/UX පාඨමාලාව</title>
+    <meta name="description" content="වර්ණ (Colors), අකුරු (Typography), සහ ඉඩ (Spacing) වැනි UI නිර්මාණයේ මූලිකාංග ඉගෙන ගෙන, අපගේ වෙබ් ව්‍යාපෘතියට ආකර්ෂණීය පෙනුමක් ලබා දෙමු.">
+    <meta name="keywords" content="ui design basics sinhala, color theory sinhala, typography sinhala, web design spacing, visual design fundamentals">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/web/uiux/module5.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .new-code {
+            background-color: #2c5c2d;
+            border-radius: 4px;
+        }
+        .color-swatch {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld | UI/UX පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <div class="pb-3 mb-4 border-bottom">
+            <a href="index.html" class="text-decoration-none">&larr; සියලුම ඒකක වෙත යන්න</a>
+            <h1 class="display-5 mt-3"><span class="badge bg-primary me-2">05</span> දෘශ්‍ය නිර්මාණ මූලිකාංග (UI Basics)</h1>
+            <p class="lead">අපගේ වෙබ් අඩවියේ සැකැස්ම (blueprint) දැන් සූදානම්. දැන් එයට වර්ණ සහ මෝස්තර එක් කර අලංකාර පෙනුමක් ලබා දීමට කාලයයි.</p>
+        </div>
+
+        <section class="mb-5">
+            <h2 class="mb-3">UI නිර්මාණයේ කුළුණු තුන</h2>
+            <p>හොඳ User Interface (UI) එකක් පරිශීලකයාට ප්‍රියජනක අත්දැකීමක් ලබා දෙන අතර වෙබ් අඩවිය භාවිතා කිරීමට පහසු කරයි. මෙහිදී ප්‍රධාන අංග තුනක් ඉතා වැදගත් වේ.</p>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-palette-fill text-primary"></i> පැහැය (Color)</h5>
+                            <p class="card-text">වර්ණ මගින් හැඟීම් ඇති කළ හැකි අතර, පරිශීලකයාගේ අවධානය යොමු කිරීමට සහ වෙබ් අඩවියේ සන්නාමය (brand) හඳුන්වා දීමට උපකාරී වේ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-fonts text-primary"></i> අකුරු (Typography)</h5>
+                            <p class="card-text">පැහැදිලි, කියවීමට පහසු අකුරු වර්ග භාවිතා කිරීම අන්තර්ගතය තේරුම් ගැනීමට අත්‍යවශ්‍ය වේ. අකුරුවල ප්‍රමාණය සහ බර (bold) මගින් ධූරාවලිය (hierarchy) පෙන්විය හැක.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-border-width text-primary"></i> ඉඩ (Spacing)</h5>
+                            <p class="card-text">මූලිකාංග (elements) අතර නිසි පරතරය තැබීමෙන් (padding, margin) වෙබ් පිටුව පිළිවෙලකට සහ කියවීමට පහසු එකක් බවට පත් කරයි.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-5">
+            <h2 class="mb-3"><i class="bi bi-code-slash"></i> ප්‍රායෝගික ක්‍රියාකාරකම: අපේ පිටුවට පෙනුමක් දෙමු</h2>
+            <p>දැන් අපි මෙම මූලධර්ම අපගේ ව්‍යාපෘතියට CSS (Cascading Style Sheets) භාවිතයෙන් එක් කරමු. CSS යනු HTML මූලිකාංගවලට මෝස්තර (styles) ලබා දෙන භාෂාවයි.</p>
+            
+            <div class="card bg-light">
+                <div class="card-body">
+                    <p><strong>උපදෙස්:</strong></p>
+                    <ol>
+                        <li>ඔබේ <code>student-notes-v3.html</code> ගොනුව විවෘත කරන්න.</li>
+                        <li>පහත දැක්වෙන කේතයේ <strong>අලුතින් එකතු කළ <code>&lt;style&gt;</code> කොටස</strong> <code>&lt;head&gt;</code> ටැගය තුළට එක් කරන්න.</li>
+                        <li>මීට අමතරව, <code>&lt;body&gt;</code> ටැගය තුල <code>&lt;div class="container"&gt;</code> නමින් නව කොටසක් එක් කර, සියලුම අන්තර්ගතය එය තුළට දමන්න. මෙය අන්තර්ගතය පිළිවෙලට තැබීමට උපකාරී වේ.</li>
+                        <li>ගොනුව <code>student-notes-v4.html</code> ලෙස අලුතින් save කරන්න.</li>
+                    </ol>
+
+                    <p><strong>HTML කේතය:</strong></p>
+                    <div class="code-block">
+                        <code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Student Notes&lt;/title&gt;
+<span class="new-code">
+    &lt;!-- Basic Styling --&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif; /* A clean font */
+            background-color: #f4f4f9; /* Light gray background */
+            color: #333; /* Dark gray text for readability */
+        }
+        .container {
+            padding: 20px; /* Add some space around the content */
+            max-width: 800px;
+            margin: auto;
+        }
+        button {
+            background-color: #007bff; /* Blue button */
+            color: white; /* White text on button */
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+</span>
+&lt;/head&gt;
+&lt;body&gt;
+<span class="new-code">
+&lt;div class="container"&gt;
+</span>
+    &lt;nav&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt; |
+        &lt;a href="#"&gt;Notes&lt;/a&gt; |
+        &lt;a href="#"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;hr&gt;
+
+    &lt;h1&gt;Welcome to Student Notes Website&lt;/h1&gt;
+    &lt;p&gt;A simple place to store your notes online.&lt;/p&gt;
+    &lt;button&gt;Login&lt;/button&gt;
+<span class="new-code">
+&lt;/div&gt;
+</span>
+&lt;/body&gt;
+&lt;/html&gt;
+                        </code>
+                    </div>
+                    
+                    <p class="mt-3"><strong>නව පිටපත (New Output):</strong></p>
+                    <p>දැන් ඔබේ වෙබ් පිටුව වඩාත් පිළිවෙලකට සහ වර්ණවත් ලෙස දිස්වනු ඇත!</p>
+                    <div class="border p-4" style="font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333;">
+                        <div style="padding: 20px;">
+                             <nav>
+                                <a href="#">Home</a> |
+                                <a href="#">Notes</a> |
+                                <a href="#">About</a>
+                            </nav>
+                            <hr>
+                            <h1>Welcome to Student Notes Website</h1>
+                            <p>A simple place to store your notes online.</p>
+                            <button style="background-color: #007bff; color: white; border: none; padding: 10px 15px; cursor: pointer;">Login</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module4.html" class="btn btn-secondary"><i class="bi bi-arrow-left-short"></i> පෙර ඒකකය</a>
+            <a href="module6.html" class="btn btn-primary">ඊළඟ ඒකකය: Design Systems <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 6: Unsupervised Learning - Clustering & PCA | AI & ML Course</title>
+    <meta name="description" content="Explore unsupervised machine learning. This guide covers the core concepts of clustering with K-Means for customer segmentation and dimensionality reduction with PCA, including practical Python examples.">
+    <meta name="keywords" content="unsupervised learning, clustering, k-means clustering, customer segmentation, dimensionality reduction, principal component analysis, PCA, scikit-learn tutorial">
+    <link rel="canonical" href="https://www.yourwebsite.com/module6.html" /> <meta property="og:title" content="Module 6: Unsupervised Learning - Clustering & PCA | AI & ML Course" />
+    <meta property="og:description" content="Discover how machines learn without labels. A hands-on guide to finding hidden patterns with K-Means clustering and simplifying data with PCA." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yourwebsite.com/module6.html" /> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha344-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .sidebar .card {
+            position: sticky;
+            top: 80px;
+        }
+        h2, h3 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 80px;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline-code {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .alert-info {
+            border-left: 5px solid #0dcaf0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-robot"></i>
+                AI & ML Course
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Back to All Modules</a>
+        </div>
+    </nav>
+
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="h6">Module 6</p>
+            <h1 class="display-5 fw-bold">Unsupervised Learning</h1>
+            <p class="lead">Exploring the unknown: how machines find hidden patterns in unlabeled data.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article>
+                    <p class="lead">So far, our journey has been guided by a "supervisor"—we've always had labeled data with the correct answers. But what happens when you don't have an answer key? What if your data is a vast, unlabeled ocean of information? This is where **Unsupervised Learning** shines.</p>
+                    <p>Think of it this way: Supervised Learning is like studying for a test with practice questions and an answer sheet. Unsupervised Learning is like being given a giant box of mixed LEGO bricks and being asked to sort them into logical groups on your own. There are no pre-defined categories; the goal is to discover the inherent structure and patterns within the data itself. In this module, we'll explore the two primary types of unsupervised tasks: **Clustering** and **Dimensionality Reduction**.</p>
+                    
+                    <section id="clustering">
+                        <h2>Part 1: Clustering — Finding Hidden Groups 🧑‍🤝‍🧑</h2>
+                        <p>Clustering is the task of automatically grouping similar data points together. The objective is to create clusters where the items within a single cluster are very similar, and the items in different clusters are very different. It's a powerful tool for discovering natural groupings you might not have known existed.</p>
+                        <p>Common applications include:</p>
+                        <ul>
+                            <li><strong>Customer Segmentation:</strong> Grouping customers with similar purchasing behaviors for targeted marketing campaigns.</li>
+                            <li><strong>Document Analysis:</strong> Grouping news articles by topic without any prior knowledge of the topics.</li>
+                            <li><strong>Image Segmentation:</strong> Grouping pixels of similar color to identify objects in an image.</li>
+                        </ul>
+                        
+                        <h3>Algorithm: K-Means Clustering</h3>
+                        <p><strong>Intuition:</strong> K-Means is the most popular and intuitive clustering algorithm. It works by trying to find a user-defined number of cluster centers (the 'K' in K-Means) and assigning each data point to the nearest center. Here's the process:</p>
+                        <ol>
+                            <li><strong>Choose K:</strong> First, you decide how many clusters you want to find (e.g., K=3).</li>
+                            <li><strong>Initialize Centroids:</strong> The algorithm randomly places K "centroids" (the center of a cluster) onto your data plot.</li>
+                            <li><strong>Assign Points:</strong> Each data point is assigned to its closest centroid. This forms K initial clusters.</li>
+                            <li><strong>Update Centroids:</strong> The center of each cluster is recalculated by finding the mean of all the points assigned to it. The centroid moves to this new center.</li>
+                            <li><strong>Repeat:</strong> Steps 3 and 4 are repeated until the centroids no longer move significantly. At this point, the clusters are stable.</li>
+                        </ol>
+
+                        <h4>Challenge: How to Choose K? The Elbow Method</h4>
+                        <p>The biggest challenge with K-Means is choosing the right value for K. One popular technique is the **Elbow Method**. We run the K-Means algorithm for a range of K values (e.g., 1 to 10) and for each run, we calculate the model's "inertia" (the sum of squared distances of samples to their closest cluster center). When we plot inertia against K, the plot often looks like an arm. The "elbow" of the arm—the point where the rate of decrease sharply changes—is a good estimate for the best value of K.</p>
+
+                        <p><strong>Python Implementation:</strong> Let's find clusters in a synthetic dataset.</p>
+<pre><code class="language-python"># --- 1. Import libraries ---
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+
+# --- 2. Generate synthetic data ---
+# Create a dataset with 4 distinct clusters for our algorithm to find
+X, y = make_blobs(n_samples=300, centers=4, cluster_std=0.8, random_state=42)
+
+# --- 3. Use the Elbow Method to find the optimal K ---
+inertia = []
+for k in range(1, 11):
+    kmeans = KMeans(n_clusters=k, n_init=10, random_state=42)
+    kmeans.fit(X)
+    inertia.append(kmeans.inertia_)
+
+plt.figure(figsize=(8, 5))
+plt.plot(range(1, 11), inertia, marker='o')
+plt.title('Elbow Method')
+plt.xlabel('Number of clusters (K)')
+plt.ylabel('Inertia')
+plt.show() # The elbow is clearly at K=4!
+
+# --- 4. Apply K-Means with the optimal K ---
+kmeans = KMeans(n_clusters=4, n_init=10, random_state=42)
+kmeans.fit(X)
+cluster_labels = kmeans.labels_
+centroids = kmeans.cluster_centers_
+
+# --- 5. Visualize the results ---
+plt.figure(figsize=(10, 7))
+plt.scatter(X[:, 0], X[:, 1], c=cluster_labels, cmap='viridis', s=50, alpha=0.7)
+plt.scatter(centroids[:, 0], centroids[:, 1], c='red', s=200, marker='X', label='Centroids')
+plt.title('K-Means Clustering Results')
+plt.xlabel('Feature 1')
+plt.ylabel('Feature 2')
+plt.legend()
+plt.show()</code></pre>
+                    </section>
+
+                    <section id="dimensionality-reduction">
+                        <h2>Part 2: Dimensionality Reduction — Taming Complexity 🌪️</h2>
+                        <p>Many modern datasets are "high-dimensional," meaning they have a large number of features (columns). This can lead to the **"curse of dimensionality,"** where data becomes very sparse, models become computationally expensive to train, and performance can degrade due to noise. **Dimensionality Reduction** is the process of reducing the number of features while retaining as much of the original information as possible.</p>
+                        <p>Think of it like creating a summary of a long book. You lose some of the fine details, but you preserve the main plot points. The two main benefits are:</p>
+                        <ol>
+                            <li><strong>Data Visualization:</strong> It's impossible to plot data with 50 dimensions. By reducing it to 2 or 3, we can create scatter plots to visually inspect its structure.</li>
+                            <li><strong>Performance Improvement:</strong> It can sometimes lead to faster and more accurate models by removing noise and redundant features.</li>
+                        </ol>
+                        
+                        <h3>Technique: Principal Component Analysis (PCA)</h3>
+                        <p><strong>Intuition:</strong> PCA is the most popular dimensionality reduction technique. It works by transforming your original features into a new set of artificial features called **Principal Components**. These new components have two special properties:</p>
+                        <ul>
+                            <li>They are ordered by the amount of **variance** they capture in the data. The first principal component (PC1) is the direction that explains the most "spread" in the data. PC2 explains the next most, and so on.</li>
+                            <li>They are **uncorrelated** with each other.</li>
+                        </ul>
+                        <p>By keeping only the first few principal components, we can reduce the number of features while retaining most of the data's original variance (i.e., its information).</p>
+                        <div class="alert alert-warning">
+                            <strong>Heads Up!</strong> Just like KNN, PCA is based on measures of variance, which are sensitive to scale. It is **essential** to standardize your data before applying PCA.
+                        </div>
+
+                        <p><strong>Python Implementation:</strong> Let's use the Iris dataset, which has 4 features. We'll use PCA to reduce it to 2 features so we can visualize it.</p>
+<pre><code class="language-python"># --- 1. Import libraries ---
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+import pandas as pd
+
+# --- 2. Load and scale the data ---
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# Standardize the features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# --- 3. Apply PCA ---
+# We want to reduce the 4 dimensions to 2
+pca = PCA(n_components=2)
+principal_components = pca.fit_transform(X_scaled)
+
+# Create a DataFrame with the new principal components
+pca_df = pd.DataFrame(data=principal_components, columns=['PC1', 'PC2'])
+
+# --- 4. Check the explained variance ---
+print("Explained variance by component:", pca.explained_variance_ratio_)
+print("Total variance explained:", sum(pca.explained_variance_ratio_))
+# This tells us how much information was retained. Often ~95% is great!
+
+# --- 5. Visualize the 2D representation ---
+plt.figure(figsize=(10, 7))
+# Color the points by their original flower species (y)
+plt.scatter(pca_df['PC1'], pca_df['PC2'], c=y, cmap='viridis')
+plt.title('PCA of Iris Dataset')
+plt.xlabel('First Principal Component (PC1)')
+plt.ylabel('Second Principal Component (PC2)')
+plt.show()
+# Notice how well the three species are separated in just 2 dimensions!</code></pre>
+                    </section>
+
+                    <hr class="my-5">
+                    <div class="alert alert-success">
+                        <h4>You've Uncovered Hidden Patterns! 🕵️</h4>
+                        <p>Fantastic job! You've now ventured into the realm of Unsupervised Learning, a powerful branch of AI for exploration and discovery. You've learned how to find natural groups in your data with K-Means and how to simplify complex datasets into visualizable forms using PCA.</p>
+                        <p class="mb-0">We have now built models for both supervised and unsupervised tasks. But our journey isn't complete. How do we rigorously measure if a supervised model is good, great, or terrible? In the next module, we'll become model critics and learn the essential art of **Model Evaluation**.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol"></i> Table of Contents
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><a href="#clustering">Part 1: Clustering</a>
+                                    <ul><li>K-Means Algorithm</li></ul>
+                                </li>
+                                <li><a href="#dimensionality-reduction">Part 2: Dimensionality Reduction</a>
+                                    <ul><li>Principal Component Analysis (PCA)</li></ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-key-fill"></i> Key Concepts
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>Unsupervised Learning:</strong> Finding patterns in unlabeled data.</li>
+                                <li><strong>Clustering:</strong> The task of creating groups of similar data points.</li>
+                                <li><strong>K-Means:</strong> An algorithm that finds clusters based on proximity to cluster centers (centroids).</li>
+                                <li><strong>Dimensionality Reduction:</strong> Reducing the number of features (columns) in a dataset.</li>
+                                <li><strong>PCA:</strong> A technique that creates new components that capture the most variance in the data.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 AI & Machine Learning Course. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

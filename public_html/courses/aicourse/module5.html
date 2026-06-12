@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 5: Supervised Learning - Regression & Classification Models | AI Course</title>
+    <meta name="description" content="Learn the fundamentals of supervised machine learning. This guide covers regression and classification, with practical Python examples of Linear Regression, Logistic Regression, Decision Trees, and KNN.">
+    <meta name="keywords" content="supervised learning, regression, classification, linear regression python, logistic regression, decision trees, k-nearest neighbors, scikit-learn tutorial, machine learning models">
+    <link rel="canonical" href="https://www.yourwebsite.com/module5.html" /> <meta property="og:title" content="Module 5: Supervised Learning - Regression & Classification Models | AI Course" />
+    <meta property="og:description" content="Train your first machine learning models! A practical, code-first guide to the most common supervised learning algorithms." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yourwebsite.com/module5.html" /> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .sidebar .card {
+            position: sticky;
+            top: 80px;
+        }
+        h2, h3 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 80px;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline-code {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .alert-info {
+            border-left: 5px solid #0dcaf0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-robot"></i>
+                AI & ML Course
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Back to All Modules</a>
+        </div>
+    </nav>
+
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="h6">Module 5</p>
+            <h1 class="display-5 fw-bold">Supervised Learning in Action</h1>
+            <p class="lead">The moment you've been waiting for: let's train some intelligent models!</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article>
+                    <p class="lead">This is it. You've learned the core concepts, mastered the math intuition, set up your Python environment, and prepared your data. Now, you get to do what machine learning is all about: **training models.**</p>
+                    <p>In this module, we'll focus on **Supervised Learning**, the most common type of machine learning. As a quick recap, this is where we act as a "supervisor" by providing the model with labeled data—data that includes the correct answers. The model's job is to learn the relationship between the inputs (features) and the outputs (labels). We'll cover the two main types of supervised problems—**Regression** and **Classification**—and you'll build four different foundational models from scratch using Python's powerful `scikit-learn` library.</p>
+                    
+                    <section id="regression">
+                        <h2>Part 1: Regression — Predicting Continuous Values 📈</h2>
+                        <p>A regression problem is when your target variable—the thing you want to predict—is a continuous numerical value. Think of questions like "How much?", "How many?", or "What is the temperature?".</p>
+                        <ul>
+                            <li>Predicting the **price** of a house.</li>
+                            <li>Forecasting the **number of sales** next quarter.</li>
+                            <li>Estimating the **age** of a person from a photo.</li>
+                        </ul>
+                        
+                        <h3>Algorithm 1: Linear Regression (The Workhorse)</h3>
+                        <p><strong>Intuition:</strong> As we saw in Module 2, Linear Regression is all about finding the "line of best fit" through your data points. It assumes a linear relationship between your features and your target label. For a single feature, this is the familiar equation $y = mx + b$. When you have multiple features (like bedrooms, square footage, etc.), it becomes a more complex plane or hyperplane, but the core idea is the same: the model learns the optimal "weights" (coefficients) for each feature to make the most accurate numerical predictions.</p>
+
+                        <p><strong>Python Implementation:</strong> Let's use the California Housing dataset we loaded in previous modules. The goal is to predict the median house value (`MedHouseVal`).</p>
+<pre><code class="language-python"># --- 1. Import necessary libraries ---
+import pandas as pd
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# --- 2. Load and prepare the data ---
+housing = fetch_california_housing()
+X = pd.DataFrame(housing.data, columns=housing.feature_names)
+y = pd.Series(housing.target)
+
+# --- 3. Split the data into training and testing sets ---
+# We train the model on the training set and evaluate it on the unseen testing set.
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# --- 4. Create and train the model ---
+# Instantiate the model
+model = LinearRegression()
+
+# Train the model using the .fit() method. This is the "learning" step!
+model.fit(X_train, y_train)
+
+# --- 5. Make predictions ---
+# Use the trained model to make predictions on the test data
+predictions = model.predict(X_test)
+
+print("First 5 predictions:", predictions[:5])
+print("Actual first 5 values:", y_test.values[:5])</code></pre>
+                        <div class="alert alert-info">
+                            <strong>The Scikit-Learn API:</strong> Notice the pattern: create a model object, then use `.fit()` to train and `.predict()` to test. You will see this beautiful, consistent pattern across almost all models in `scikit-learn`, making it incredibly easy to experiment with different algorithms.
+                        </div>
+                    </section>
+
+                    <section id="classification">
+                        <h2>Part 2: Classification — Predicting Discrete Categories 🏷️</h2>
+                        <p>A classification problem is when your target variable is a discrete category. The questions here are more like "Which one?", "Is it A or B?", or "Does it belong to this class?".</p>
+                        <ul>
+                            <li>Classifying an email as **"Spam" or "Not Spam"**.</li>
+                            <li>Determining if a bank transaction is **"Fraudulent" or "Legitimate"**.</li>
+                            <li>Identifying a flower in a photo as an **"Iris Setosa", "Iris Versicolor", or "Iris Virginica"**.</li>
+                        </ul>
+
+                        <h3>Algorithm 2: Logistic Regression (The Probabilistic Classifier)</h3>
+                        <p><strong>Intuition:</strong> Don't let the name fool you! Despite having "regression" in its name, Logistic Regression is a **classification** algorithm. It works by calculating the probability that a given data point belongs to a particular class. It takes a linear combination of the input features and passes it through a "sigmoid" function, which squishes the output to a value between 0 and 1. We can then set a threshold (typically 0.5) to assign a class. For example, if the probability of an email being spam is > 0.5, we classify it as spam.</p>
+
+                        <p><strong>Python Implementation:</strong> We'll use the famous Iris dataset, which contains measurements of 3 different species of Iris flowers.</p>
+<pre><code class="language-python"># --- 1. Import libraries ---
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+
+# --- 2. Load and prepare data ---
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# --- 3. Split data ---
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# --- 4. Create and train the model ---
+# Notice the API is identical to Linear Regression!
+log_reg_model = LogisticRegression(max_iter=200) # max_iter helps the model converge
+log_reg_model.fit(X_train, y_train)
+
+# --- 5. Make predictions ---
+predictions = log_reg_model.predict(X_test)
+
+print("Predictions:", predictions)
+print("Actual values:", y_test)</code></pre>
+
+                        <h3>Algorithm 3: Decision Trees (The Flowchart Model)</h3>
+                        <p><strong>Intuition:</strong> This is one of the most intuitive models. A Decision Tree learns to make predictions by creating a set of if-then-else rules, just like a flowchart. It splits the data based on different feature values to create the "purest" possible groups at each step. Because you can visualize the path of decisions, it's known as a "white-box" model, meaning it's very easy to interpret.</p>
+
+                        <p><strong>Python Implementation:</strong> We can use the same Iris dataset to see how a different model performs.</p>
+<pre><code class="language-python"># --- 1. Import ---
+from sklearn.tree import DecisionTreeClassifier
+
+# (We can reuse the X_train, X_test, etc. from the previous example)
+
+# --- 4. Create and train the model ---
+tree_model = DecisionTreeClassifier(random_state=42)
+tree_model.fit(X_train, y_train)
+
+# --- 5. Make predictions ---
+predictions = tree_model.predict(X_test)
+
+print("Predictions:", predictions)
+print("Actual values:", y_test)</code></pre>
+
+                        <h3>Algorithm 4: K-Nearest Neighbors (KNN) (The "Social" Model)</h3>
+                        <p><strong>Intuition:</strong> KNN is a simple yet powerful algorithm based on the idea that "birds of a feather flock together." To classify a new, unknown data point, it looks at the 'K' closest data points to it in the training set (its "neighbors"). It then assigns the new point to the class that is most common among those neighbors. If K=5 and 3 of the 5 closest neighbors are "Spam", the new email is classified as "Spam".</p>
+                        <div class="alert alert-warning">
+                            <strong>Crucial Point:</strong> Because KNN works based on **distance**, it is highly sensitive to the scale of your features. You **must** perform feature scaling (like Standardization from Module 4) before using KNN.
+                        </div>
+
+                        <p><strong>Python Implementation:</strong> Let's apply this to the Iris dataset, but this time with the proper preprocessing step.</p>
+<pre><code class="language-python"># --- 1. Import ---
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+
+# (We reuse the X_train, X_test, etc. from before)
+
+# --- PREPROCESSING STEP: SCALING ---
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test) # Use the same scaler fitted on the training data
+
+# --- 4. Create and train the model ---
+# We choose K=5 for this example
+knn_model = KNeighborsClassifier(n_neighbors=5)
+knn_model.fit(X_train_scaled, y_train) # Train on the SCALED data
+
+# --- 5. Make predictions ---
+predictions = knn_model.predict(X_test_scaled) # Predict on the SCALED test data
+
+print("Predictions:", predictions)
+print("Actual values:", y_test)</code></pre>
+                    </section>
+                    
+                    <hr class="my-5">
+                    <div class="alert alert-success">
+                        <h4>You're a Model Builder! 🎉</h4>
+                        <p>Incredible work! You have now officially trained four of the most fundamental machine learning models. You've seen the clear distinction between regression and classification and witnessed the power and consistency of the `scikit-learn` library.</p>
+                        <p class="mb-0">But training a model is only half the story. How do we know if our predictions are any good? How do we measure success? And what about problems where we don't have labeled data at all? That's what's coming next. Prepare to explore the world of **Unsupervised Learning** and the critical art of **Model Evaluation**.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol"></i> Table of Contents
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><a href="#regression">Part 1: Regression</a>
+                                    <ul><li>Linear Regression</li></ul>
+                                </li>
+                                <li><a href="#classification">Part 2: Classification</a>
+                                    <ul>
+                                        <li>Logistic Regression</li>
+                                        <li>Decision Trees</li>
+                                        <li>K-Nearest Neighbors (KNN)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-key-fill"></i> Key Algorithms
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>Regression:</strong> For predicting numbers.</li>
+                                <li><strong>Classification:</strong> For predicting categories.</li>
+                                <li><strong>Linear Regression:</strong> Finds the best-fit line.</li>
+                                <li><strong>Logistic Regression:</strong> Predicts probabilities for classes.</li>
+                                <li><strong>Decision Tree:</strong> An intuitive flowchart of if/else rules.</li>
+                                <li><strong>KNN:</strong> Classifies based on the "votes" of its closest neighbors.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 AI & Machine Learning Course. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

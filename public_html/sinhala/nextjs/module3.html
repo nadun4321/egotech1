@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Components සහ Styling - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ තෙවන ඒකකය. නැවත භාවිතා කළ හැකි Components, CSS Modules, Global CSS, සහ Tailwind CSS වැනි styling ක්‍රමවේදයන් Next.js සමග භාවිතා කරන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js components sinhala, Next.js styling, CSS modules sinhala, tailwind css next.js sinhala, global css, next.js module 3, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module3.html">
+    <meta property="og:title" content="Module 3: Components සහ Styling | EgoTechWorld">
+    <meta property="og:description" content="Next.js යෙදුම් වල components නිර්මාණය කරන ආකාරය සහ CSS Modules, Tailwind CSS වැනි නවීන styling ක්‍රමවේදයන් ගැන ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module3.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module3.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .highlight {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 3: Components සහ Styling</h1>
+            <p class="lead my-3">ඔබේ Next.js යෙදුම අලංකාරවත් සහ කළමනාකරණය කිරීමට පහසු කරගන්නේ කෙසේදැයි ඉගෙන ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>1. නැවත භාවිතා කළ හැකි Components නිර්මාණය</h2>
+                <p>
+                    React සහ Next.js වල හදවත තමයි <strong>Components</strong>. Component එකක් කියන්නේ UI එකේ ස්වාධීන, නැවත භාවිතා කළ හැකි කොටසක්. උදාහරණයක් ලෙස, navigation bar එකක්, button එකක්, footer එකක් වැනි දේ components විදියට හදන්න පුළුවන්.
+                </p>
+                <p>
+                    Components භාවිතා කිරීමේ ප්‍රධාන වාසිය තමයි <strong>DRY (Don't Repeat Yourself)</strong> මූලධර්මය. එකම code එක තැන් තැන් වල නැවත නැවත ලියනවා වෙනුවට, අපි component එකක් හදලා, අවශ්‍ය හැම තැනකම ඒක import කරලා use කරනවා. මේ නිසා code එක පිරිසිදුව, කළමනාකරණයට පහසුව තියාගන්න පුළුවන්.
+                </p>
+                <p>
+                    හොඳම පුරුද්දක් තමයි, project එකේ root එකේ <span class="highlight">components</span> නමින් folder එකක් හදාගෙන, අපේ custom components ඔක්කොම ඒක ඇතුළේ තියාගන්න එක. අපි දැන් සරල `Footer` component එකක් හදමු.
+                </p>
+                <p>
+                    මුලින්ම, project root එකේ `components` නමින් folder එකක් සාදන්න. ඒ තුළ `Footer.js` නමින් file එකක් සාදන්න.
+                </p>
+                <div class="code-block">
+                    <pre><code>// File: components/Footer.js
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+  return (
+    &lt;footer style={{ textAlign: 'center', padding: '20px', marginTop: '40px', background: '#333', color: 'white' }}&gt;
+      &lt;p&gt;&copy; {currentYear} My Awesome App. All rights reserved.&lt;/p&gt;
+    &lt;/footer&gt;
+  );
+};
+
+export default Footer;
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    දැන් මේ `Footer` component එක අපේ app එකේ හැම page එකකම පෙන්වන්න ඕන නම්, අපි ඒක root layout file එකට, එනම් <span class="highlight">app/layout.js</span> එකට import කරන්න ඕන.
+                </p>
+                <div class="code-block">
+                    <pre><code>// File: app/layout.js
+import Footer from '../components/Footer'; // Import the component
+import './globals.css'; // Keep this
+
+export const metadata = {
+  title: 'Create Next App',
+  description: 'Generated by create next app',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        {children}  {/* Page content will be injected here */}
+        &lt;Footer /&gt; {/* Use the component here */}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    දැන් ඔබේ app එකේ ඕනෑම page එකකට ගියොත්, ඔබට මේ footer එක පතුලේ පෙනේවි.
+                </p>
+
+                <h2>2. Next.js හි Styling ක්‍රමවේද</h2>
+                <p>
+                    Next.js යෙදුමක් style කරන්න ක්‍රම කිහිපයක් තියෙනවා. අපි ප්‍රධාන ක්‍රම 3ක් ගැන කතා කරමු.
+                </p>
+
+                <h3>Global CSS</h3>
+                <p>
+                    <span class="highlight">app/globals.css</span> කියන්නේ අපේ app එකටම පොදු styles දාන්න තියෙන file එක. මෙහි ලියන CSS നിയമ හැම component එකකටම, හැම page එකකටම බලපානවා. Body background color, font styles, link colors වගේ දේවල් define කරන්න මේක හොඳයි.
+                </p>
+                <p>
+                    නමුත්, ලොකු project එකකදී හැමදේටම global styles භාවිතා කරන එක class name conflicts (class නම් ගැලපීම්) ඇතිවෙන්න හේතු වෙන්න පුළුවන්.
+                </p>
+
+                <h3 class="mt-4">CSS Modules - නිර්දේශිත ක්‍රමය</h3>
+                <p>
+                    <strong>CSS Modules</strong> මගින් CSS class names ස්වයංක්‍රීයව අද්විතීය (unique) නමක් බවට පත් කර, style ටික අදාළ component එකට විතරක් සීමා කරනවා. මේ නිසා class name conflicts ගැන බය වෙන්න ඕන නෑ.
+                </p>
+                <p>
+                    CSS Module file එකක් හදද්දී, file නම <span class="highlight">.module.css</span> වලින් අවසන් වෙන්න ඕන (උදා: <span class="highlight">Navbar.module.css</span>).
+                </p>
+                <p>
+                    අපි `Navbar` component එකක් හදලා ඒක CSS Modules වලින් style කරමු.
+                </p>
+                <p>1. <span class="highlight">components/Navbar.module.css</span> file එක සාදන්න:</p>
+                <div class="code-block">
+                    <pre><code>/* File: components/Navbar.module.css */
+.navbar {
+  background-color: #333;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.link {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.link:hover {
+  color: #0d6efd;
+}
+</code></pre>
+                </div>
+                <p class="mt-3">2. <span class="highlight">components/Navbar.js</span> file එක සාදා styles import කරන්න:</p>
+                <div class="code-block">
+                    <pre><code>// File: components/Navbar.js
+import Link from 'next/link';
+import styles from './Navbar.module.css'; // Import the CSS Module
+
+const Navbar = () => {
+  return (
+    &lt;nav className={styles.navbar}&gt;
+      &lt;Link href="/" className={styles.link}&gt;Home&lt;/Link&gt;
+      &lt;Link href="/about" className={styles.link}&gt;About&lt;/Link&gt;
+      &lt;Link href="/blog" className={styles.link}&gt;Blog&lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+};
+
+export default Navbar;
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    `className={styles.navbar}` ලෙස භාවිතා කරන හැටි බලන්න. මෙතනදී Next.js විසින් build time එකේදී `navbar` කියන class එකට unique නමක් generate කරනවා (උදා: `Navbar_navbar__123xyz`). ඒ නිසා මේ style එක වෙන කිසිම component එකක style එකක් එක්ක conflict වෙන්නේ නෑ.
+                </p>
+                
+                <h3 class="mt-4">Using Tailwind CSS</h3>
+                <p>
+                    <strong>Tailwind CSS</strong> කියන්නේ utility-first CSS framework එකක්. මේකෙන් වෙන්නේ, කලින් හදපු CSS classes (utilities) ගොඩක් අපිට දෙනවා. අපි ඒ classes කෙලින්ම අපේ HTML (JSX) වලට දාලා UI එක හදනවා. මේක හරිම වේගවත් සහ flexible ක්‍රමයක්.
+                </p>
+                <p>Next.js project එකකට Tailwind CSS එකතු කරන හැටි:</p>
+                <ol>
+                    <li>
+                        <strong>Dependencies Install කිරීම:</strong> Terminal එකේ පහත command එක run කරන්න.
+                        <div class="code-block"><pre><code>npm install -D tailwindcss postcss autoprefixer</code></pre></div>
+                    </li>
+                    <li class="mt-2">
+                        <strong>Config Files සෑදීම:</strong> පහත command එක run කරන්න.
+                        <div class="code-block"><pre><code>npx tailwindcss init -p</code></pre></div>
+                        <p class="mt-2">මෙයින් <span class="highlight">tailwind.config.js</span> සහ <span class="highlight">postcss.config.js</span> files දෙක හැදෙනවා.</p>
+                    </li>
+                    <li class="mt-2">
+                        <strong>Tailwind Config කිරීම:</strong> <span class="highlight">tailwind.config.js</span> file එක open කර `content` array එකට path ටික දෙන්න.
+                        <div class="code-block">
+<pre><code>/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-2">
+                        <strong>Global CSS එකට Directives එකතු කිරීම:</strong> <span class="highlight">app/globals.css</span> file එකේ තියෙන හැමදේම අයින් කරලා, පහත lines 3 විතරක් දාන්න.
+                        <div class="code-block">
+<pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-2">
+                        <strong>භාවිතා කිරීම:</strong> දැන් ඔබට ඕනෑම component එකක Tailwind classes භාවිතා කරන්න පුළුවන්.
+                        <div class="code-block">
+<pre><code>// Example of a button styled with Tailwind CSS
+export default function MyButton() {
+  return (
+    &lt;button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"&gt;
+      Click Me
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+                        </div>
+                    </li>
+                </ol>
+                <p class="mt-3">Tailwind CSS භාවිතා කරනවා නම්, වෙනම CSS files ලියන එක ගොඩක් දුරට අඩු වෙනවා.</p>
+
+                <h2>3. Hands-on: Navigation Bar එකක් සහ Styled Layout එකක් සෑදීම</h2>
+                <p>
+                    දැන් අපි ඉගෙන ගත්ත දේවල් භාවිතා කරලා, අපේ app එකට CSS Modules වලින් style කරපු `Navbar` එකක් එකතු කර, layout එක පොඩ්ඩක් පිළිවෙල කරමු.
+                </p>
+                <ol>
+                    <li>ඉහත "CSS Modules" කොටසේ පියවර 1 සහ 2 අනුගමනය කර <span class="highlight">Navbar.js</span> සහ <span class="highlight">Navbar.module.css</span> files දෙක `components` folder එකේ සාදන්න.</li>
+                    <li>
+                        දැන්, අපේ root layout file එක වන <span class="highlight">app/layout.js</span> එකට ගොස්, කලින් එකතු කළ `Footer` එකට අමතරව මේ `Navbar` එකත් import කරමු.
+                        <div class="code-block">
+<pre><code>// File: app/layout.js
+import Navbar from '../components/Navbar'; // Import Navbar
+import Footer from '../components/Footer';
+import './globals.css';
+
+export const metadata = {
+  title: 'My Next.js App',
+  description: 'Learning Next.js with EgoTechWorld',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="si"&gt;
+      &lt;body&gt;
+        &lt;Navbar /&gt;
+        &lt;main style={{ padding: '2rem', minHeight: '80vh' }}&gt;
+          {children}
+        &lt;/main&gt;
+        &lt;Footer /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+</code></pre>
+                        </div>
+                    </li>
+                    <li>
+                        දැන් ඔබේ app එක බලන්න. හැම page එකකම උඩින් ලස්සන Navbar එකක් සහ පතුලේ Footer එකක් පෙනේවි. நடுவில் `<main>` tag එකක් දමා `{children}` (අපේ page content එක) ඒ තුළට දැමීමෙන්, layout එක වඩාත් අර්ථවත් සහ පිළිවෙලක් වී ඇත.
+                    </li>
+                </ol>
+
+                <div class="nav-buttons">
+                    <a href="module2.html" class="btn btn-outline-secondary">&laquo; Module 2: Pages සහ Routing</a>
+                    <a href="module4.html" class="btn btn-primary">Module 4: Data Fetching &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebDev Sinhala - සිංහලෙන් වෙබ් අඩවි හදමු</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* FIX: Removed body padding, as .fixed-top handles it. */
+
+    /* Purple theme */
+    .text-purple { color: #6f42c1; }
+
+    /* Header styling */
+    header {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      /* FIX: Added padding-top to the header to account for the fixed navbar height */
+      padding-top: 120px;
+    }
+
+    header h1, header p {
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Cards hover effect */
+    .card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    /* Icons section */
+    #tech-stack .fab, #tech-stack .fas { /* FIX: Targeted icons more specifically */
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    #tech-stack a:hover .fab, #tech-stack a:hover .fas {
+      transform: scale(1.2);
+      color: #0d6efd !important;
+    }
+
+    /* Footer */
+    footer a:hover {
+      text-decoration: underline;
+      color: #0d6efd !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<header class="text-white text-center pb-5"> <div class="container">
+    <h1 class="fw-bold display-5">සිංහලෙන් Web Development ඉගෙන ගන්න</h1>
+    <p class="lead mb-4">මුල සිට සරලව ඉගෙන ගෙන, වෘත්තීය වෙබ් අඩවි නිර්මාණකරුවෙකු වන්න.</p>
+    <a href="#courses" class="btn btn-light btn-lg shadow-sm">පාඨමාලා බලන්න</a>
+  </div>
+</header>
+
+<section id="tech-stack" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">ප්‍රධාන තාක්ෂණයන්</h2>
+    <div class="row row-cols-3 row-cols-sm-4 row-cols-md-5 g-4 text-center">
+      <div class="col"><a href="htmlnote.html" class="d-block text-decoration-none"><span class="fab fa-html5 fa-3x text-danger" aria-hidden="true"></span><p class="mt-2 text-dark">HTML5</p></a></div>
+      <div class="col"><a href="cssnote.html" class="d-block text-decoration-none"><span class="fab fa-css3-alt fa-3x text-primary" aria-hidden="true"></span><p class="mt-2 text-dark">CSS3</p></a></div>
+      <div class="col"><a href="javascriptnote.html" class="d-block text-decoration-none"><span class="fab fa-js fa-3x text-warning" aria-hidden="true"></span><p class="mt-2 text-dark">JavaScript</p></a></div>
+      <div class="col"><a href="bootstrap/" class="d-block text-decoration-none"><span class="fab fa-bootstrap fa-3x text-purple" aria-hidden="true"></span><p class="mt-2 text-dark">Bootstrap</p></a></div>
+      <div class="col"><a href="react/" class="d-block text-decoration-none"><span class="fab fa-react fa-3x text-info" aria-hidden="true"></span><p class="mt-2 text-dark">React JS</p></a></div>
+      <div class="col"><a href="nodejs/" class="d-block text-decoration-none"><span class="fab fa-node-js fa-3x text-success" aria-hidden="true"></span><p class="mt-2 text-dark">Node.js</p></a></div>
+      <div class="col"><a href="angular/" class="d-block text-decoration-none"><span class="fab fa-angular fa-3x text-danger" aria-hidden="true"></span><p class="mt-2 text-dark">Angular</p></a></div>
+      <div class="col"><a href="django/" class="d-block text-decoration-none"><span class="fab fa-python fa-3x text-primary" aria-hidden="true"></span><p class="mt-2 text-dark">Django</p></a></div>
+      <div class="col"><a href="nextjs/" class="d-block text-decoration-none"><span class="fas fa-file-code fa-3x text-dark" aria-hidden="true"></span><p class="mt-2 text-dark">Next.js</p></a></div>
+      <div class="col"><a href="uiux/" class="d-block text-decoration-none"><span class="fas fa-palette fa-3x text-purple" aria-hidden="true"></span><p class="mt-2 text-dark">UI/UX</p></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">අපගේ පාඨමාලා</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center">
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Angular Quick Start ⚡</h5>
+            <p class="card-text">Angular හි මූලික සංකල්ප ඉක්මනින්.</p>
+            <a href="angular-countapp/" class="btn btn-outline-primary mt-auto">ඇරඹන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JavaScript Quick Start ⚡</h5>
+            <p class="card-text">JavaScript හි මූලික සංකල්ප ඉක්මනින්.</p>
+            <a href="js-fast/" class="btn btn-outline-primary mt-auto">ඇරඹන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Bootstrap Quick Start ⚡</h5>
+            <p class="card-text">Bootstrap භාවිතා කර responsive පිටු.</p>
+            <a href="bootstrap-fast/" class="btn btn-outline-primary mt-auto">ඇරඹන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">React JS Quick Start ⚡</h5>
+            <p class="card-text">React components සහ state.</p>
+            <a href="react-fast/" class="btn btn-outline-primary mt-auto">ඇරඹන්න</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="articles" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Featured Articles</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Variable යනු කුමක්ද?</h5>
+            <p class="card-text">මුලික programming සංකල්පයක්.</p>
+            <a href="https://www.egotechworld.com/sinhala/articles/variables-in-sinhala-ict-basics.html" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Object Oriented Programming</h5>
+            <p class="card-text">OOP මූලික අදහස්.</p>
+            <a href="https://www.egotechworld.com/sinhala/articles/object-oriented-programming-oop-sinhala-tutorial.html" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">How to Create a Website</h5>
+            <p class="card-text">HTML & CSS පළමු වෙබ් අඩවිය.</p>
+            <a href="https://www.egotechworld.com/sinhala/articles/how-to-create-a-website-sinhala-guide.html" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Next JS Website</h5>
+            <p class="card-text"> පළමු වෙබ් අඩවිය.</p>
+            <a href="https://www.egotechworld.com/sinhala/nextjs/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Angular Count + app</h5>
+            <p class="card-text"> angular පළමු වෙබ් අඩවිය.</p>
+            <a href="https://www.egotechworld.com/sinhala/web/angular-countapp/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Laravel Basic</h5>
+            <p class="card-text"> Laravel 11 Beginner</p>
+            <a href="https://www.egotechworld.com/sinhala/web/laravel-basic/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Laravel(PHP)</h5>
+            <p class="card-text"> Laravel 11 CRUD</p>
+            <a href="https://www.egotechworld.com/sinhala/web/laravelcrud/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">POS System</h5>
+            <p class="card-text"> Laravel 11 POS</p>
+            <a href="https://www.egotechworld.com/sinhala/web/laravelpos/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Ajax</h5>
+            <p class="card-text"> Live data updates with PHP</p>
+            <a href="https://www.egotechworld.com/sinhala/web/ajax/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Payment System</h5>
+            <p class="card-text"> Payment පළමු වෙබ් අඩවිය.</p>
+            <a href="https://www.egotechworld.com/sinhala/web/payment/" class="btn btn-outline-primary mt-auto">කියවන්න</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white text-center py-4">
+  <p class="mb-0">&copy; 2025 WebDev සිංහල |
+    <a href="https://egotechworld.com" class="text-white fw-bold ms-2">EgoTECH World</a>
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

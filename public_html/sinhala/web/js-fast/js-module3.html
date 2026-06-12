@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 3: Counter Logic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+                                  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">Javascript Fast Track</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>පාඩම 3: Counter Logic එක සහ Functions නිර්මාණය කිරීම 🧠</h1>
+        <p class="lead">Counter එකේ අගය තබා ගැනීමට variable එකක් සහ එම අගය වෙනස් කිරීමට functions සාදමු.</p>
+        <hr>
+
+        <h2>Counter Variable එක සහ Functions</h2>
+        <p>පළමුව, counter එකේ වත්මන් අගය තබාගැනීමට `let` භාවිතයෙන් variable එකක් සාදා ගනිමු. ඉන්පසු, අගය වැඩි කිරීමට, අඩු කිරීමට, සහ reset කිරීමට functions 3ක් නිර්මාණය කරමු. මෙම functions තුලදී, `count` variable එකේ අගය වෙනස් කර, `countDisplay` element එකේ පෙන්වන අගය update කරනු ලැබේ.</p>
+        <p>ඔබගේ `app.js` ගොනුවේ පෙර කේතයට පහළින්, මෙම කොටස එක් කරන්න.</p>
+
+        <pre class="bg-light p-3 rounded"><code>// 2. Counter එකේ logic එක සෑදීම
+
+// Counter එකේ අගය තබාගැනීමට variable එකක්
+let count = 0;
+
+// අගය වැඩි කරන function එක
+function increment() {
+    count = count + 1;
+    countDisplay.textContent = count; // h1 එකේ අගය update කිරීම
+}
+
+// අගය අඩු කරන function එක
+function decrement() {
+    count = count - 1;
+    countDisplay.textContent = count; // h1 එකේ අගය update කිරීම
+}
+
+// අගය 0 කරන function එක
+function reset() {
+    count = 0;
+    countDisplay.textContent = count; // h1 එකේ අගය update කිරීම
+}
+</code></pre>
+        <p>මෙහිදී `countDisplay.textContent = count;` මගින් `h1` element එක තුල ඇති අකුරු/ඉලක්කම්, `count` variable එකේ ඇති වත්මන් අගය ලෙස වෙනස් කරයි.</p>
+        <p>තවමත් බොත්තම් ක්‍රියා නොකරයි. ඊට හේතුව, මෙම functions, බොත්තම් සමග සම්බන්ධ කර නොතිබීමයි. එය ඊළඟ පියවරේදී සිදු කරමු.</p>
+
+        <a href="index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+  </body>
+</html>

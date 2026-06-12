@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 4: Data Preprocessing & Cleaning with Pandas | AI & ML Course</title>
+    <meta name="description" content="Learn essential data preprocessing techniques for machine learning. This guide covers data cleaning, handling missing values, feature scaling (normalization, standardization), and data visualization with Pandas and Seaborn.">
+    <meta name="keywords" content="data preprocessing, data cleaning, feature scaling, normalization, standardization, data visualization, pandas tutorial, seaborn tutorial, machine learning data preparation">
+    <link rel="canonical" href="https://www.yourwebsite.com/module4.html" /> <meta property="og:title" content="Module 4: Data Preprocessing & Cleaning with Pandas | AI & ML Course" />
+    <meta property="og:description" content="A practical guide to preparing data for machine learning models. Learn the most important and common data handling techniques." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yourwebsite.com/module4.html" /> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .sidebar .card {
+            position: sticky;
+            top: 80px;
+        }
+        h2, h3 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 80px;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline-code {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .alert-warning {
+            border-left: 5px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-robot"></i>
+                AI & ML Course
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Back to All Modules</a>
+        </div>
+    </nav>
+
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="h6">Module 4</p>
+            <h1 class="display-5 fw-bold">Data Handling & Preprocessing</h1>
+            <p class="lead">The most important step in machine learning: turning messy, real-world data into a masterpiece.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article>
+                    <p class="lead">Welcome to what many data scientists consider the most critical part of any machine learning project. While building and training models is exciting, the truth is that **up to 80% of a data scientist's time is spent on data preparation.** Why? Because of a fundamental rule in AI: **"Garbage In, Garbage Out."**</p>
+                    <p>Think of it like cooking. You can have the best recipe in the world (the ML algorithm) and the most advanced oven (the computer), but if your ingredients (the data) are rotten, dirty, or unprepared, the final dish will be terrible. This module is your "kitchen prep" course. You'll learn how to wash, chop, and prepare your raw data so that your machine learning models can produce amazing results.</p>
+                    
+                    <section id="anatomy">
+                        <h2>Anatomy of a Dataset: Features, Labels, and Splits</h2>
+                        <p>Before we start cleaning, we need to understand the basic terminology for our data's structure and purpose. Let's use our familiar house price prediction example.</p>
+                        
+                        <h3>Features (Inputs / Predictors)</h3>
+                        <p>A **feature** is an individual measurable property or characteristic of a data point. In our Pandas DataFrame, these are the columns. They are the **inputs** we use to make a prediction. For our house dataset, the features would be:</p>
+                        <ul>
+                            <li>Number of Bedrooms</li>
+                            <li>Square Footage</li>
+                            <li>Age of the House</li>
+                            <li>Location (e.g., ZIP code)</li>
+                        </ul>
+                        
+                        <h3>Label (Output / Target)</h3>
+                        <p>The **label** (or target) is the value we are trying to predict. It's the "answer" we want our model to learn to output. In our example, the label is the **Price** of the house. In a supervised learning problem, our dataset must contain this label column for the model to learn from.</p>
+
+                        <h3>Training Data vs. Testing Data 🧑‍🏫📝</h3>
+                        <p>This is one of the most important concepts in all of machine learning. You should **never** evaluate your model on the same data it was trained on. Why?</p>
+                        <p>Imagine you're studying for a final exam. The professor gives you a set of practice questions and the answers. You study these questions intensely. This is your **training data**. If the final exam consists of the *exact same questions*, you might get a perfect score. But does that mean you truly understand the subject? Not necessarily. You might have just memorized the answers.</p>
+                        <p>The true test of your knowledge is when the professor gives you a **testing set**—new questions you've never seen before. If you do well on these, it proves you've actually learned the underlying concepts (generalized).</p>
+                        <p>We do the exact same thing with our models. We split our dataset into two parts:</p>
+                        <ul>
+                            <li><strong>Training Set (usually 70-80% of the data):</strong> The model sees this data and learns the patterns.</li>
+                            <li><strong>Testing Set (usually 20-30% of the data):</strong> This data is held back. We use it only at the very end to evaluate how well our trained model performs on unseen data.</li>
+                        </ul>
+                        <p>The `scikit-learn` library, a cornerstone of Python ML, makes this easy.</p>
+<pre><code class="language-python">from sklearn.model_selection import train_test_split
+
+# X contains our features (all columns except the price)
+# y contains our label (the price column)
+
+# This single line splits our data into four pieces
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# X_train, y_train -> Used to train the model
+# X_test, y_test   -> Used to test the model after training</code></pre>
+                    </section>
+
+                    <section id="cleaning">
+                        <h2>Data Cleaning: Taking Out the Trash</h2>
+                        <p>Real-world data is notoriously messy. It's plagued with errors, missing entries, and inconsistencies. Our first job is to clean it up.</p>
+                        
+                        <h3>Handling Missing Values</h3>
+                        <p>Your dataset will often have blank spots or "NaN" (Not a Number) values. This can happen for many reasons: a sensor failed, a user skipped a field in a form, or there was a data entry error. Most ML algorithms cannot work with missing data, so we have to deal with it.</p>
+                        <p>First, let's find them. Pandas makes this simple.</p>
+<pre><code class="language-python">import pandas as pd
+import numpy as np
+
+# Sample messy data
+data = {'Age': [25, 30, np.nan, 35, 40, 30],
+        'Salary': [50000, 60000, 70000, 80000, np.nan, 60000],
+        'Experience': [5, 10, 7, 12, 15, 10]}
+df = pd.DataFrame(data)
+
+# Find the count of missing values in each column
+print(df.isnull().sum())</code></pre>
+                        
+                        <p>We have two main strategies to handle these:</p>
+                        <ol>
+                            <li><strong>Dropping:** The simplest approach is to remove the rows (or columns) that contain missing values. This is okay if you have a huge dataset and only a few missing entries. But be careful! If you drop too many rows, you lose valuable information.</li>
+<pre><code class="language-python">df_dropped = df.dropna() # Drops rows with any missing values
+print(df_dropped)</code></pre>
+                            <li><strong>Imputation (Filling):** A better strategy is often to fill the missing values with a calculated value. Common choices are the **mean**, **median**, or **mode** of the column.</li>
+                        </ol>
+<pre><code class="language-python"># Fill missing Age with the median age (robust to outliers)
+median_age = df['Age'].median()
+df['Age'].fillna(median_age, inplace=True)
+
+# Fill missing Salary with the mean salary
+mean_salary = df['Salary'].mean()
+df['Salary'].fillna(mean_salary, inplace=True)
+
+print(df.isnull().sum()) # Check if any missing values remain</code></pre>
+                        
+                        <h3>Handling Duplicates</h3>
+                        <p>Duplicate rows can also appear, especially when data is combined from multiple sources. These can bias your model, making it think certain patterns are more common than they are. Finding and removing them is straightforward.</p>
+<pre><code class="language-python"># Check for duplicate rows
+print(f"Number of duplicate rows: {df.duplicated().sum()}")
+
+# Remove duplicate rows
+df_no_duplicates = df.drop_duplicates()
+print(f"Shape of DataFrame after dropping duplicates: {df_no_duplicates.shape}")</code></pre>
+                    </section>
+
+                    <section id="scaling">
+                        <h2>Feature Scaling: Creating a Level Playing Field</h2>
+                        <p>Imagine a dataset with two features: a person's `Age` (ranging from 10 to 90) and their `Income` (ranging from $20,000 to $200,000). Because the `Income` numbers are so much larger, many ML algorithms will mistakenly assume that `Income` is a more important feature than `Age` simply due to its scale. **Feature scaling** prevents this by putting all features onto a similar scale.</p>
+                        
+                        <h3>Normalization (Min-Max Scaling)</h3>
+                        <p>Normalization rescales the data to a fixed range, usually **0 to 1**. It's calculated as: $(X - X_{min}) / (X_{max} - X_{min})$. This is a good choice when your data does not follow a normal (bell-curve) distribution.</p>
+<pre><code class="language-python">from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+# Fit and transform the data
+scaled_data = scaler.fit_transform(df) 
+# The result is a NumPy array, so we can convert it back to a DataFrame
+df_normalized = pd.DataFrame(scaled_data, columns=df.columns)
+print(df_normalized)</code></pre>
+
+                        <h3>Standardization (Z-score Scaling)</h3>
+                        <p>Standardization rescales the data so that it has a **mean (μ) of 0** and a **standard deviation (σ) of 1**. It's calculated as: $(X - μ) / σ$. This is the most common scaling technique and is the default choice for many ML algorithms that assume your data is normally distributed (like Logistic Regression and SVMs). It is also less sensitive to outliers than normalization.</p>
+<pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+# Fit and transform the data
+scaled_data = scaler.fit_transform(df)
+df_standardized = pd.DataFrame(scaled_data, columns=df.columns)
+print(df_standardized)</code></pre>
+                    </section>
+
+                    <section id="visualization">
+                        <h2>Data Visualization: Letting Your Data Speak</h2>
+                        <p>Before and after cleaning, it's vital to visualize your data. Visualizations can help you understand distributions, find relationships, spot outliers, and validate your cleaning steps. While Matplotlib is powerful, **Seaborn** is a library built on top of it that makes creating beautiful and informative statistical plots much easier.</p>
+                        
+                        <h3>Histograms: Understanding Distributions</h3>
+                        <p>A histogram shows the frequency distribution of a single numerical variable. It helps you see if the data is symmetric, skewed, or bimodal.</p>
+<pre><code class="language-python">import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot(df['Salary'], kde=True) # kde adds a smooth density curve
+plt.title('Distribution of Salary')
+plt.show()</code></pre>
+
+                        <h3>Box Plots: Spotting Outliers</h3>
+                        <p>A box plot is fantastic for visualizing the spread of your data and identifying potential outliers—data points that are significantly different from the rest.</p>
+<pre><code class="language-python">sns.boxplot(x=df['Age'])
+plt.title('Box Plot of Age to Identify Outliers')
+plt.show()</code></pre>
+                        
+                        <h3>Correlation Heatmap: Finding Relationships</h3>
+                        <p>A correlation matrix shows how strongly different numerical features are related to each other. A heatmap makes this matrix easy to interpret with colors. This is incredibly useful for seeing which features are most related to your target variable (the label).</p>
+<pre><code class="language-python"># Calculate the correlation matrix
+corr_matrix = df.corr()
+
+# Plot the heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(corr_matrix, annot=True, cmap='coolwarm')
+plt.title('Correlation Matrix of Features')
+plt.show()</code></pre>
+                    </section>
+                    
+                    <hr class="my-5">
+                    <div class="alert alert-success">
+                        <h4>Your Data is Ready for Battle! ⚔️</h4>
+                        <p>Excellent work! You've just performed the most fundamental and impactful tasks in a data scientist's toolkit. By cleaning, scaling, and visualizing your data, you've ensured that your machine learning model will have the best possible chance of success.</p>
+                        <p class="mb-0">Now that our ingredients are perfectly prepared, it's time to start cooking. In the next module, we will finally train our first machine learning models, diving headfirst into the world of **Supervised Learning**.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol"></i> Table of Contents
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><a href="#anatomy">Anatomy of a Dataset</a></li>
+                                <li><a href="#cleaning">Data Cleaning Techniques</a></li>
+                                <li><a href="#scaling">Feature Scaling</a></li>
+                                <li><a href="#visualization">Data Visualization</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-key-fill"></i> Key Concepts
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>Features vs. Labels:</strong> Inputs vs. the output you want to predict.</li>
+                                <li><strong>Train/Test Split:</strong> Prevents "memorization" and truly tests the model.</li>
+                                <li><strong>Imputation:</strong> Filling missing values is often better than dropping them.</li>
+                                <li><strong>Scaling:</strong> Puts all features on the same scale to prevent bias.</li>
+                                <li><strong>"Garbage In, Garbage Out":</strong> The quality of your data determines the quality of your model.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 AI & Machine Learning Course. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

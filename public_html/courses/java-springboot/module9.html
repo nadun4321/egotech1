@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assemble and review the complete Bank Account Management System in Module 9. This final project module ensures all features are integrated, tested, and polished for your portfolio.">
+    <meta name="keywords" content="spring boot final project, portfolio project, java project, bank management system, end-to-end application, full-stack java, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/courses/java-springboot/module9.html">
+    
+    <title>Module 9: Final Project - Bank Account Management System | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.8;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .module-header {
+            background-color: #122b40;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-header h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .content-section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #122b40;
+        }
+        .checklist .list-group-item {
+            font-size: 1.1rem;
+            border: none;
+            padding: 0.75rem 0;
+        }
+        .checklist .fa-check-circle {
+            color: #28a745;
+        }
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTechWorld</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Course Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="module8.html">Module 8</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Module 9</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 9: Final Project – Bank Account Management System</h1>
+            <p class="lead">This is the culmination of your journey. Let's assemble all the pieces into a complete, portfolio-ready application.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <section class="content-section">
+                    <h2>Putting It All Together</h2>
+                    <p>
+                        Throughout this course, we've built individual components in isolation: controllers, services, repositories, entities, and security configurations. In this final project module, our goal is to ensure that these components work together seamlessly as a single, cohesive application.
+                    </p>
+                    <p>
+                        We will perform an end-to-end review of the system, verifying that data flows correctly through every layer of the application, from an incoming HTTP request to the database and back again. This is your opportunity to step back and appreciate the complete, functional system you have architected and built from the ground up.
+                    </p>
+                </section>
+
+                <section class="content-section">
+                    <h2>End-to-End System Checklist</h2>
+                    <p>By the end of this module, you will have a fully functional application with the following features integrated and verified. Go through this checklist to ensure your project is complete.</p>
+                    <div class="checklist">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Customer Management:</strong> APIs for creating new customers and viewing their details are fully functional.
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Account Creation:</strong> A customer can have one or more bank accounts (savings/checking), and the relationship is correctly stored in the database.
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Deposit / Withdraw / Transfer:</strong> All core transaction APIs are working, with proper business logic and validation (e.g., checking for sufficient funds).
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Transactional Integrity:</strong> Complex operations like fund transfers are wrapped in <code>@Transactional</code> to ensure data consistency.
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Transaction History:</strong> A persistent log of all transactions is created and can be retrieved for any given account.
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Login & Authentication:</strong> A robust login system is in place using Spring Security, with user credentials stored securely (hashed) in the database.
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>Database Integration:</strong> All application data (customers, accounts, users, transactions) is correctly persisted in the H2 database (or another configured database like PostgreSQL).
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle me-2"></i><strong>API Testing:</strong> All API endpoints have been tested with Postman to ensure they behave as expected.
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section class="content-section">
+                    <h2>Code Review and Refactoring</h2>
+                    <p>
+                        In a professional software development team, no code is merged without a <strong>code review</strong>. This is the practice of having your peers read and critique your code to improve its quality, catch bugs, and share knowledge. Now, you will be your own peer reviewer.
+                    </p>
+                    <p>Take some time to read through your own code. Don't just check if it works—check if it's <strong>clean, readable, and maintainable</strong>. Ask yourself these questions:</p>
+                    <ul>
+                        <li><strong>Clarity:</strong> Are my variable and method names descriptive? (e.g., `createAccountForCustomer` is better than `createAcc`).</li>
+                        <li><strong>DRY Principle:</strong> "Don't Repeat Yourself." Is there any duplicated code that could be extracted into a shared, reusable method?</li>
+                        <li><strong>Error Handling:</strong> Is my error handling consistent? Am I properly handling cases where an entity is not found (e.g., throwing a `ResourceNotFoundException`)?</li>
+                        <li><strong>Separation of Concerns:</strong> Does my Controller contain any business logic, or is it all correctly delegated to the Service layer? Is my Service layer free of any direct HTTP-related code?</li>
+                    </ul>
+                </section>
+                
+                <section class="content-section">
+                    <h2>Polishing Your Portfolio Project</h2>
+                    <p>This project is now a significant asset in your developer portfolio. To make the best impression on potential employers, a little polish goes a long way.</p>
+                    <h4 class="mt-4">Create an Excellent `README.md`</h4>
+                    <p>The `README.md` file is the front page of your project on GitHub. It should be clear, concise, and professional. Make sure it includes:</p>
+                    <ul>
+                        <li>A clear <strong>Project Title</strong> and a one-paragraph <strong>Description</strong>.</li>
+                        <li>A list of the main <strong>Features</strong> (use the checklist from above!).</li>
+                        <li>The <strong>Technologies Used</strong> (Java, Spring Boot, Spring Security, JPA/Hibernate, Maven, etc.).</li>
+                        <li>Instructions on <strong>How to Run the Project Locally</strong>.</li>
+                        <li>(Optional but highly recommended) <strong>API Documentation</strong> listing your endpoints, what they do, the expected request body, and a sample response.</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Live Demo</h4>
+                    <p>As covered in the previous module, having a live, deployed version of your application (e.g., on Heroku) is incredibly impressive. It proves that you can not only write code but can also see a project through to completion and deployment.</p>
+                </section>
+
+                <nav class="module-nav">
+                    <a href="module8.html" class="btn btn-outline-secondary">&larr; Back to Module 8</a>
+                    <a href="module10.html" class="btn btn-primary">Go to Module 10: Next Steps &rarr;</a>
+                </nav>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+            <p>
+                <a href="#" class="px-2">About Us</a> | 
+                <a href="#" class="px-2">Privacy Policy</a> | 
+                <a href="#" class="px-2">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

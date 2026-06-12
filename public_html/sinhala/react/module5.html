@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 5: වැඩිදුර විශේෂාංග - React සිංහලෙන්</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .lesson-header {
+            background-color: #6f42c1;
+            color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .code-block code {
+            color: #212529;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container mt-4">
+
+        <header class="lesson-header">
+            <h1>පාඩම 5: Styling සහ වැඩිදුර විශේෂාංග</h1>
+            <p class="lead">අපේ කවුන්ටරයට 'Step' අගයක් එකතු කර, එහි වත්මන් අගය browser එකේ මතක තබා ගන්නා ලෙස (persistence) සකස් කරමු.</p>
+        </header>
+
+        <main>
+            <section id="step-input" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">විශේෂාංගය 1: 'Step' අගයක් එකතු කිරීම 🔢</h2>
+                    <p class="card-text">
+                        දැනට අපේ කවුන්ටරය එකකින් වැඩි වීම සහ අඩු වීම පමණයි කරන්නේ. පරිශීලකයාට අවශ්‍ය අගයකින් (උදා: 5න්, 10න්) කවුන්ටරය වෙනස් කිරීමට ඉඩ ලබා දීම සඳහා, අපි input field එකක් එකතු කරමු.
+                    </p>
+                    <p>
+                        මේ සඳහා අපට අලුත් state variable එකක් අවශ්‍ය වෙනවා. අපි එය <span class="highlight">`step`</span> ලෙස නම් කරමු.
+                    </p>
+                    <ol>
+                        <li><strong>`step` state එක නිර්මාණය කිරීම:</strong> `count` state එක සෑදූ ආකාරයටම, `step` සඳහා ද `useState` Hook එක භාවිත කරමු. එහි ආරම්භක අගය 1 ලෙස ලබා දෙමු.</li>
+                        <li><strong>Input field එක JSX වලට එකතු කිරීම:</strong> පරිශීලකයාට step අගය ඇතුලත් කිරීමට `<input type="number" />` එකක් එකතු කරමු.</li>
+                        <li><strong>Controlled Component එකක් සෑදීම:</strong> React වලදී, input field එකක අගය state එකක් සමග සම්බන්ධ කිරීම "controlled component" එකක් ලෙස හැඳින්වේ. අපි input එකේ `value` එක `step` state එකටත්, `onChange` event එක `setStep` function එකටත් සම්බන්ධ කරමු.</li>
+                        <li><strong>`increment` සහ `decrement` functions වෙනස් කිරීම:</strong> දැන් 1 එකතු කරනවා වෙනුවට, `step` state එකේ ඇති අගය එකතු/අඩු කළ යුතුය. Input field එකෙන් ලැබෙන අගය string එකක් නිසා, එය `Number()` භාවිතයෙන් අංකයක් බවට පරිවර්තනය කිරීම වැදගත් වේ.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="localstorage" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">විශේෂාංගය 2: `localStorage` සමඟ දත්ත රඳවා තබා ගැනීම 💾</h2>
+                    <p>
+                        දැනට, අපි browser page එක refresh කළහොත්, කවුන්ටරයේ අගය නැවත 0 බවට පත් වේ. මෙම අගය මැකී නොගොස් මතක තබා ගැනීමට, අපි browser එකේ ඇති <span class="highlight">`localStorage`</span> නම් පහසුකම භාවිත කරමු.
+                    </p>
+                    <p>මෙය ක්‍රියාත්මක කිරීමට අපට පියවර දෙකක් අවශ්‍යයි:</p>
+                    <ul>
+                        <li><strong>පියවර A: `count` අගය වෙනස් වන විට එය `localStorage` හි save කිරීම.</strong>
+                            <br>මෙය side effect එකක් නිසා, අපි මේ සඳහා `useEffect` Hook එකක් භාවිත කරමු. මෙම effect එක `count` state එක මත depend විය යුතුය.
+                        </li>
+                        <li><strong>පියවර B: Component එක මුලින්ම load වන විට `localStorage` හි අගයක් ඇත්දැයි බලා එය `count` state එකට ලබා දීම.</strong>
+                            <br>මේ සඳහා අපි `useState` හි "lazy initial value" නම් ක්‍රමවේදය භාවිත කරමු. එනම්, ආරම්භක අගය ලෙස කෙලින්ම 0 ලබා දෙනවා වෙනුවට, function එකක් ලබා දී, එම function එක තුල `localStorage` එක check කර අගය return කරමු.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="project-update" class="card">
+                <div class="card-body">
+                    <h2 class="card-title">සම්පූර්ණ යාවත්කාලීන කළ කේතය 🚀</h2>
+                    <p>දැන් ඉහත විශේෂාංග දෙකම ඇතුලත් වන පරිදි, ඔබේ <span class="highlight">`src/Counter.jsx`</span> ගොනුවේ සම්පූර්ණ කේතය පහත කේතයෙන් replace කරන්න.</p>
+                    
+                    <div class="code-block">
+                        <code style="display:block; white-space: pre;">
+// src/Counter.jsx
+
+import React, { useState, useEffect } from 'react';
+
+export default function Counter() {
+  // localStorage වෙතින් ආරම්භක අගය ලබා ගැනීම
+  const [count, setCount] = useState(() => {
+    const savedCount = localStorage.getItem('count');
+    // අගයක් ඇත්නම් එය Number එකක් ලෙස return කරන්න, නැත්නම් 0 return කරන්න
+    return savedCount !== null ? Number(savedCount) : 0;
+  });
+
+  // step අගය සඳහා state එකක්
+  const [step, setStep] = useState(1);
+
+  // count අගය වෙනස් වන විට document.title එක update කිරීම
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  }, [count]);
+
+  // count අගය වෙනස් වන විට එය localStorage හි save කිරීම
+  useEffect(() => {
+    localStorage.setItem('count', count);
+  }, [count]);
+
+  const increment = () => setCount(c => c + Number(step || 1));
+  const decrement = () => setCount(c => c - Number(step || 1));
+  const reset = () => {
+      setCount(0);
+      setStep(1); // Reset කරන විට step එකත් 1 කරමු
+  };
+
+  return (
+    &lt;div className="counter"&gt;
+      &lt;div className="display"&gt;
+        Count: &lt;strong&gt;{count}&lt;/strong&gt;
+      &lt;/div&gt;
+
+      &lt;div className="controls"&gt;
+        &lt;button onClick={decrement} aria-label="decrement"&gt;-&lt;/button&gt;
+        &lt;button onClick={increment} aria-label="increment"&gt;+&lt;/button&gt;
+        &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="step"&gt;
+        &lt;label&gt;
+          Step:
+          &lt;input
+            type="number"
+            min="1"
+            value={step}
+            onChange={e => setStep(e.target.value)}
+          /&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+                        </code>
+                    </div>
+
+                    <p class="mt-4">
+                        එමෙන්ම, අලුතින් එකතු කළ input field එකට අදාළ style එක සඳහා, <span class="highlight">`src/index.css`</span> ගොනුවට පහත CSS කොටස එකතු කරන්න (බොහෝවිට මෙය දැනටමත් ඔබ පෙර පාඩම් වලදී ඇතුලත් කර ඇති CSS කේතයේ තිබිය හැක).
+                    </p>
+                    <div class="code-block">
+                        <code style="display:block; white-space: pre;">
+/* src/index.css ගොනුවට එකතු කරන්න */
+
+.step {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.step input {
+  margin-left: 0.5rem;
+  width: 70px;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+                        </code>
+                    </div>
+
+                    <div class="alert alert-success mt-4" role="alert">
+                        <h4 class="alert-heading">පරීක්ෂා කර බලන්න! 🧪</h4>
+                        <p>ගොනු save කළ පසු, browser එකේ app එක බලන්න. කවුන්ටරයේ අගය වෙනස් කර, page එක refresh කරන්න. අගය මැකී නොගොස් එලෙසම තිබෙනු ඔබට පෙනෙනු ඇත! එමෙන්ම, step අගය වෙනස් කර `+` හෝ `-` බොත්තම් click කර බලන්න.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="navigation-buttons">
+                <a href="module4.html" class="btn btn-secondary">&laquo; පෙර පාඩම: useEffect</a>
+                <a href="module-bonus.html" class="btn btn-primary">Bonus පාඩම: Real-time ක්‍රියාකාරීත්වය &raquo;</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5 mb-3">
+            <p>&copy; 2025 සිංහලෙන් React පාඨමාලාව.</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

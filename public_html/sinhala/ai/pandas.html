@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas: Python හි දත්ත විශ්ලේෂණ බලවතා</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(45deg, #1d976c, #93f9b9);
+            color: #212529;
+            padding: 4rem 2rem;
+            border-radius: 0.75rem;
+        }
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease-in-out;
+            margin-bottom: 2rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            border-bottom: 1px solid #dee2e6;
+        }
+        pre {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code .comment { color: #8d96a0; }
+        code .function { color: #20c997; }
+        code .string { color: #ffc107; }
+        code .keyword { color: #fd7e14; }
+        code .number { color: #339af0; }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <!-- Hero Header -->
+        <div class="p-5 mb-5 text-center hero-section">
+            <h1 class="display-4 fw-bold">Pandas</h1>
+            <p class="fs-4">Python සඳහා වන, නම්‍යශීලී සහ බලවත් දත්ත විශ්ලේෂණ සහ හැසිරවීමේ මෙවලම.</p>
+        </div>
+
+        <!-- What is Pandas? -->
+        <div class="card">
+            <div class="card-header"><h5><i class="bi bi-question-circle-fill"></i> Pandas යනු කුමක්ද?</h5></div>
+            <div class="card-body p-4">
+                <p><strong>Pandas</strong> යනු Python හි දත්ත විශ්ලේෂණය සඳහා ඇති වඩාත්ම ජනප්‍රිය library එකයි. එය NumPy මත පදනම්ව නිර්මාණය කර ඇත. Pandas හි ප්‍රධානම අංග දෙක වන්නේ <strong>`Series`</strong> (තීරු එකක්) සහ <strong>`DataFrame`</strong> (පේළි සහ තීරු සහිත, වගුවක් වැනි) දත්ත ව්‍යුහයන්ය.</p>
+                <p>සැබෑ ලෝකයේ දත්ත බොහෝවිට CSV, Excel වැනි ගොනු වල, වගු ආකාරයෙන් පවතී. Pandas මගින් මෙම දත්ත පහසුවෙන් Python වෙත ලබා ගැනීමට, පිරිසිදු කිරීමට, විශ්ලේෂණය කිරීමට, සහ පරිවර්තනය කිරීමට ඉඩ සලසයි. AI ව්‍යාපෘතියක 80% ක් පමණ ගතවන්නේ දත්ත සකස් කිරීමට වන අතර, ඒ සඳහා Pandas අත්‍යවශ්‍ය වේ.</p>
+                <div class="alert alert-success mt-3"><strong>ඇනලොජිය:</strong> NumPy යනු ගණිතමය මෙහෙයුම් සඳහා වන සුපිරි කැල්කියුලේටරය නම්, Pandas යනු දත්ත සඳහා වන "Excel on Steroids" වේ. එයට දත්ත පෙරීමට, වර්ග කිරීමට, කාණ්ඩ කිරීමට, ඒකාබද්ධ කිරීමට සහ සංකීර්ණ විශ්ලේෂණයන් කිරීමට හැකියාව ඇත.</div>
+            </div>
+        </div>
+        
+        <!-- Code Examples -->
+        <div class="card">
+            <div class="card-header"><h5><i class="bi bi-code-slash"></i> මූලික භාවිතයන් සහ කේත උදාහරණ</h5></div>
+            <div class="card-body p-4">
+
+                <h6 class="fw-bold">1. දත්ත කියවීම සහ DataFrame නිර්මාණය</h6>
+                <p>Pandas මගින් CSV, Excel, SQL වැනි බොහෝ ආකෘති වලින් දත්ත පහසුවෙන් කියවිය හැක. අපි උදාහරණයක් ලෙස CSV දත්ත අඩංගු DataFrame එකක් සාදමු.</p>
+<pre><code><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> io <span class="keyword">import</span> StringIO
+
+<span class="comment"># සැබෑ CSV ගොනුවක් වෙනුවට, උදාහරණයක් ලෙස string එකක් භාවිතා කරමු</span>
+csv_data = <span class="string">"""student_id,name,subject,marks,attendance
+101,කමල්,Math,85,95.5
+102,නිමලා,Science,92,88.0
+103,සුනිල්,Math,78,92.1
+104,අමාලි,Science,88,,
+105,බිමල්,Math,,75.6
+"""</span>
+
+<span class="comment"># StringIO භාවිතයෙන් string එක DataFrame එකක් බවට පත් කිරීම</span>
+df = pd.read_csv(StringIO(csv_data))
+
+<span class="comment"># DataFrame එකේ මුල් පේළි 5 බැලීම</span>
+<span class="function">print</span>(<span class="string">"DataFrame (මුල් පේළි 5):"</span>)
+<span class="function">print</span>(df.head())</code></pre>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold">2. දත්ත ගවේෂණය (Data Exploration)</h6>
+                <p>දත්ත විශ්ලේෂණයට පෙර, එහි ව්‍යුහය සහ අන්තර්ගතය තේරුම් ගැනීම වැදගත් වේ.</p>
+<pre><code><span class="comment"># DataFrame එකේ හැඩය (පේළි ගණන, තීරු ගණන)</span>
+<span class="function">print</span>(<span class="string">f"\nDataFrame Shape: {df.shape}"</span>)
+
+<span class="comment"># DataFrame එක පිළිබඳ සාරාංශ තොරතුරු (දත්ත වර්ග, හිස් නොවන අගයන්)</span>
+<span class="function">print</span>(<span class="string">"\nDataFrame Info:"</span>)
+df.info()</code></pre>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold">3. දත්ත තෝරාගැනීම සහ පෙරීම (Selection & Filtering)</h6>
+                <p>DataFrame එකකින් නිශ්චිත දත්ත කොටස් තෝරාගැනීම සඳහා විවිධ ක්‍රම ඇත.</p>
+<pre><code><span class="comment"># 'name' සහ 'marks' තීරු පමණක් තෝරාගැනීම</span>
+subset = df[[<span class="string">'name'</span>, <span class="string">'marks'</span>]]
+<span class="function">print</span>(<span class="string">"\nSelected Columns:\n"</span>, subset.head())
+
+<span class="comment"># කොන්දේසි කිහිපයක් මත පදනම්ව පෙරීම</span>
+<span class="comment"># විෂය 'Math' වන සහ ලකුණු 80ට වැඩි අය</span>
+math_high_scorers = df[(df[<span class="string">'subject'</span>] == <span class="string">'Math'</span>) & (df[<span class="string">'marks'</span>] > <span class="number">80</span>)]
+<span class="function">print</span>(<span class="string">"\nMath High Scorers:\n"</span>, math_high_scorers)</code></pre>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h5><i class="bi bi-eraser-fill"></i> දත්ත පිරිසිදු කිරීම සහ සකස් කිරීම</h5></div>
+            <div class="card-body p-4">
+                <h6 class="fw-bold">1. හිස් අගයන් හැසිරවීම (Handling Missing Values)</h6>
+                <p>සැබෑ ලෝකයේ දත්ත බොහෝවිට අසම්පූර්ණයි. Pandas මගින් මෙම හිස් අගයන් (NaN - Not a Number) පහසුවෙන් කළමනාකරණය කළ හැක.</p>
+<pre><code><span class="comment"># එක් එක් තීරුවේ ඇති හිස් අගයන් ගණන සෙවීම</span>
+<span class="function">print</span>(<span class="string">"Missing values per column:\n"</span>, df.isnull().sum())
+
+<span class="comment"># A. හිස් අගයන් සහිත පේළි ඉවත් කිරීම (.dropna())</span>
+df_dropped = df.dropna()
+<span class="function">print</span>(<span class="string">"\nAfter dropping rows with any missing value:\n"</span>, df_dropped)
+
+<span class="comment"># B. හිස් අගයන් වෙනත් අගයකින් පිරවීම (.fillna())</span>
+<span class="comment"># ලකුණු වල හිස්තැන්, එම විෂයේ සාමාන්‍ය ලකුණින් පුරවමු</span>
+marks_mean = df[<span class="string">'marks'</span>].mean()
+df[<span class="string">'marks'</span>].fillna(marks_mean, inplace=<span class="keyword">True</span>) <span class="comment"># inplace=True මගින් මුල් DataFrame එක වෙනස් කරයි</span>
+<span class="function">print</span>(<span class="string">"\nAfter filling missing marks:\n"</span>, df)</code></pre>
+
+                <hr class="my-4">
+                <h6 class="fw-bold">2. නව තීරු නිර්මාණය (Feature Engineering)</h6>
+                <p>පවතින තීරු භාවිතයෙන් නව, අර්ථවත් තීරු නිර්මාණය කිරීම AI සඳහා ඉතා වැදගත් වේ.</p>
+<pre><code><span class="comment"># ලකුණු 85ට වඩා වැඩිනම් 'Pass', නැතිනම් 'Fail' ලෙස නව තීරුවක් සෑදීම</span>
+df[<span class="string">'status'</span>] = np.where(df[<span class="string">'marks'</span>] >= <span class="number">85</span>, <span class="string">'Distinction'</span>, <span class="string">'Pass'</span>)
+<span class="function">print</span>(<span class="string">"\nDataFrame with 'status' column:\n"</span>, df)</code></pre>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header"><h5><i class="bi bi-bar-chart-steps"></i> දත්ත කාණ්ඩ කිරීම සහ ඒකාබද්ධ කිරීම</h5></div>
+            <div class="card-body p-4">
+                 <h6 class="fw-bold">1. කාණ්ඩ කිරීම සහ සමූහනය (Grouping & Aggregation)</h6>
+                 <p><code>.groupby()</code> යනු Pandas හි ඇති බලවත්ම ශ්‍රිතයකි. එය දත්ත කාණ්ඩ කර, එක් එක් කාණ්ඩය මත ගණනය කිරීම් කිරීමට ඉඩ දෙයි.</p>
+<pre><code><span class="comment"># විෂයයන් අනුව කාණ්ඩ කර, ලකුණු සහ පැමිණීමේ සාමාන්‍යය සහ සම්මත අපගමනය සෙවීම</span>
+subject_analysis = df.groupby(<span class="string">'subject'</span>).agg(
+    avg_marks=(<span class="string">'marks'</span>, <span class="string">'mean'</span>),
+    std_marks=(<span class="string">'marks'</span>, <span class="string">'std'</span>),
+    avg_attendance=(<span class="string">'attendance'</span>, <span class="string">'mean'</span>),
+    student_count=(<span class="string">'student_id'</span>, <span class="string">'count'</span>)
+)
+<span class="function">print</span>(<span class="string">"Analysis by Subject:\n"</span>, subject_analysis.round(<span class="number">2</span>))</code></pre>
+
+                <hr class="my-4">
+                <h6 class="fw-bold">2. DataFrames ඒකාබද්ධ කිරීම (Merging/Joining)</h6>
+                <p>වගු කිහිපයක ඇති දත්ත, පොදු තීරුවක් මත පදනම්ව එකතු කිරීමට `merge` භාවිතා කරයි.</p>
+<pre><code><span class="comment"># ගුරුවරුන් පිළිබඳ තොරතුරු ඇති තවත් DataFrame එකක්</span>
+teachers_data = {
+    <span class="string">'subject'</span>: [<span class="string">'Math'</span>, <span class="string">'Science'</span>],
+    <span class="string">'teacher_name'</span>: [<span class="string">'ප්‍රියන්ත සර්'</span>, <span class="string">'මාලා ටීචර්'</span>]
+}
+teachers_df = pd.DataFrame(teachers_data)
+<span class="function">print</span>(<span class="string">"Teachers DataFrame:\n"</span>, teachers_df)
+
+<span class="comment"># 'subject' තීරුව මත පදනම්ව DataFrame දෙකම merge කිරීම</span>
+full_details = pd.merge(df, teachers_df, on=<span class="string">'subject'</span>, how=<span class="string">'left'</span>)
+<span class="function">print</span>(<span class="string">"\nMerged DataFrame:\n"</span>, full_details)</code></pre>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="alert alert-dark text-center">
+            <h5 class="alert-heading">සාරාංශය</h5>
+            <p>Pandas යනු දත්ත සමඟ වැඩ කරන ඕනෑම අයෙකුට අත්‍යවශ්‍යම මෙවලමකි. සැබෑ ලෝකයේ, අවුල් සහගත දත්ත, විශ්ලේෂණයට සහ AI ආකෘති නිර්මාණයට සුදුසු, පිරිසිදු සහ ව්‍යුහගත දත්ත බවට පත්කිරීමේදී Pandas හි කාර්යභාරය මිල කළ නොහැක.</p>
+        </div>
+    </div>
+</body>
+</html>

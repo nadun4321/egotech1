@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Dynamic Data & Paths - Next.js සිංහල පාඨමාලාව | EgoTechWorld</title>
+    <meta name="description" content="Next.js සිංහල පාඨමාලාවේ පස්වන ඒකකය. getStaticPaths භාවිතයෙන් dynamic routes pre-render කරන ආකාරය, Incremental Static Regeneration (ISR) සංකල්පය සහ dynamic blog pages නිර්මාණය කරන හැටි ඉගෙන ගන්න.">
+    <meta name="keywords" content="Next.js getStaticPaths sinhala, dynamic routes, pre-rendering, Incremental Static Regeneration ISR sinhala, dynamic data fetching, next.js module 5, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/nextjs/module5.html">
+    <meta property="og:title" content="Module 5: Dynamic Data & Paths | EgoTechWorld">
+    <meta property="og:description" content="getStaticPaths සහ Incremental Static Regeneration (ISR) වැනි උසස් data fetching සංකල්ප ප්‍රායෝගිකව ඉගෙන ගන්න.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/nextjs/og-image-module5.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/nextjs/module5.html">
+    <meta property="og:type" content="article">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Iskoola Pota', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .content-section {
+            line-height: 1.9;
+            text-align: justify;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+        .code-block pre {
+            margin: 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        h2, h3 {
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #343a40;
+        }
+        .highlight {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Module 5: Dynamic Data & Paths</h1>
+            <p class="lead my-3">Dynamic routes සඳහා පිටු pre-render කරන්නේ කෙසේදැයි සොයා බලමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto content-section">
+
+                <h2>ගැටලුව: Dynamic Routes සහ `getStaticProps`</h2>
+                <p>
+                    Module 4 හිදී, අපි `getStaticProps` ගැන ඉගෙන ගත්තා. එය build time එකේදී run වී, data fetch කරගෙන, page එකක් HTML file එකක් ලෙස pre-render කරනවා. `pages/posts/index.js` වගේ static path එකක් සඳහා මෙය හොඳින් ක්‍රියාත්මක වෙනවා.
+                </p>
+                <p>
+                    නමුත්, `pages/posts/[id].js` වැනි dynamic route එකක් ගැන සිතන්න. මෙහි `[id]` කොටස ඕනෑම අගයක් ගත හැකියි (`/posts/1`, `/posts/2`, `/posts/abc`, etc.). Build time එකේදී, Next.js දන්නේ කොහොමද `id` එකට අදාළව මොන මොන pages ද generate කරන්න ඕන කියලා? `/posts/1` page එක generate කරන්න ඕනද? `/posts/2` එකත් ඕනද? එසේ නම්, කොපමණ pages generate කරන්න ඕනද?
+                </p>
+                <p>
+                    මෙම ගැටලුව විසඳීම සඳහා, Next.js අපිට තවත් විශේෂ function එකක් ලබා දෙනවා. ඒ තමයි `getStaticPaths`.
+                </p>
+                
+                <h2>1. `getStaticPaths` для Dynamic Routes</h2>
+                <p>
+                    <code>getStaticPaths</code> function එක භාවිතා කරන්නේ dynamic page එකක් සමග `getStaticProps` භාවිතා කරන විට පමණි. මෙම function එකේ කාර්යය වන්නේ, build time එකේදී pre-render කළ යුතු සියලුම dynamic paths (`id` වල අගයන්) මොනවාදැයි Next.js වෙත දැනුම් දීමයි.
+                </p>
+                <p>
+                    සරලවම, ඔබ Next.js ට කියනවා, "හරි, `/posts/[id]` කියන route එකට අදාළව, `id` එක `1` වන page එකත්, `2` වන page එකත්, `3` වන page එකත් HTML විදියට generate කරලා තියන්න" කියලා.
+                </p>
+                <strong>භාවිතා කරන ආකාරය:</strong>
+                <p>
+                    `getStaticPaths` function එක ඇතුළෙන්, අපි `paths` සහ `fallback` කියන keys දෙක සහිත object එකක් return කළ යුතුයි.
+                </p>
+                <div class="code-block">
+<pre><code>// File: pages/posts/[id].js
+
+export async function getStaticPaths() {
+  // Fetch a list of all possible post IDs
+  const res = await fetch('https://.../posts');
+  const posts = await res.json();
+
+  // Create an array of path objects
+  // [{ params: { id: '1' } }, { params: { id: '2' } }, ...]
+  const paths = posts.map((post) => ({
+    params: { id: post.id.toString() },
+  }));
+
+  // We'll pre-render only these paths at build time.
+  return { paths, fallback: false };
+}
+
+// This also runs at build time for each path returned by getStaticPaths
+export async function getStaticProps({ params }) {
+  // params contains the post `id`.
+  const res = await fetch(`https://.../posts/${params.id}`);
+  const post = await res.json();
+
+  // Pass post data to the page via props
+  return { props: { post } };
+}
+
+// Your page component
+export default function Post({ post }) {
+  // Render post...
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    <strong>ක්‍රියාවලිය:</strong>
+                </p>
+                <ol>
+                    <li>Build time එකේදී, Next.js මුලින්ම `getStaticPaths` run කරයි.</li>
+                    <li>එයින් return වන `paths` array එකේ ඇති සෑම `params` object එකක් සඳහාම, Next.js විසින් `getStaticProps` function එක run කරයි. (උදා: මුලින්ම `params: { id: '1' }` සමග ද, පසුව `params: { id: '2' }` සමග ද run කරයි).</li>
+                    <li>එක් එක් `getStaticProps` call එකෙන් ලැබෙන props භාවිතා කර, අදාළ HTML page එක (`/posts/1.html`, `/posts/2.html`) generate කර තබයි.</li>
+                </ol>
+
+                <h3>`fallback` යනු කුමක්ද?</h3>
+                <p>
+                    `getStaticPaths` වලින් return කරන object එකේ ඇති `fallback` property එක ඉතා වැදගත්.
+                </p>
+                <ul>
+                    <li><strong>`fallback: false`</strong>: මෙයින් කියවෙන්නේ, `getStaticPaths` වලින් return නොකළ path එකකට user කෙනෙක් පිවිසුණහොත්, 404 (Not Found) page එක පෙන්වන ලෙසයි. උදාහරණයක් ලෙස, build time එකේදී post 100ක් generate කර, user කෙනෙක් `/posts/101` වෙත පිවිසුණහොත්, 404 page එක පෙන්වයි. කුඩා සහ දත්ත වෙනස් නොවන sites සඳහා මෙය සුදුසුයි.</li>
+                    <li><strong>`fallback: true`</strong>: මෙයින් කියවෙන්නේ, `getStaticPaths` වලින් return නොකළ path එකකට user කෙනෙක් පිවිසුණහොත්, 404 page එක පෙන්වන්නේ නැතිව, browser එකට "fallback" version එකක් (loading indicator එකක් වැනි) පෙන්වා, background එකෙන් Next.js විසින් අදාළ HTML සහ JSON එක generate කරන ලෙසයි. එම ක්‍රියාවලිය අවසන් වූ පසු, generate වූ page එක userට පෙන්වයි. ඊළඟට එම path එකට එන userට, generate වූ page එක කෙලින්ම serve කරයි. E-commerce site එකක් වැනි විශාල, දහස් ගණනක් pages ඇති sites සඳහා මෙය සුදුසුයි.</li>
+                    <li><strong>`fallback: 'blocking'`</strong>: මෙය `fallback: true` ට සමානයි. නමුත් "fallback" version එකක් (loading state) පෙන්වන්නේ නැතුව, server එකේදී HTML එක generate වන තෙක් user request එක "block" කර තබා ගනී. SSR වලට සමාන අත්දැකීමක් ලබා දේ.</li>
+                </ul>
+
+                <h2>2. ISR (Incremental Static Regeneration)</h2>
+                <p>
+                    අපි `getStaticProps` භාවිතා කර page එකක් build time එකේදී generate කළාට පස්සේ, API එකේ data update උනොත් මොකද වෙන්නේ? සාමාන්‍යයෙන් නම්, අපි නැවත app එක build කරනකම් userට පේන්නේ පරණ data.
+                </p>
+                <p>
+                    <strong>Incremental Static Regeneration (ISR)</strong> මගින් මේ ගැටලුවට විසඳුමක් දෙනවා. `getStaticProps` function එකෙන් `props` return කරන විට, `revalidate` නමින් property එකක් එකතු කිරීමෙන් අපිට ISR activate කරන්න පුළුවන්.
+                </p>
+                <div class="code-block">
+<pre><code>export async function getStaticProps() {
+  const res = await fetch('https://.../data');
+  const data = await res.json();
+
+  return {
+    props: {
+      data,
+    },
+    // Next.js will attempt to re-generate the page:
+    // - When a request comes in
+    // - At most once every 60 seconds
+    revalidate: 60, // In seconds
+  };
+}
+</code></pre>
+                </div>
+                <p class="mt-3">
+                    මෙහි `revalidate: 60` යන්නෙන් අදහස් වන්නේ:
+                </p>
+                <ol>
+                    <li>Page එකට request එකක් ආ විට, දැනට cache වී ඇති (build time එකේදී හැදූ) page එක userට පෙන්වයි.</li>
+                    <li>අවසන් වරට page එක generate කර තත්පර 60ක් ගත වී ඇත්නම්, Next.js background එකෙන් page එක re-generate කිරීමේ ක්‍රියාවලිය ආරම්භ කරයි.</li>
+                    <li>Background එකේදී, එය නැවත `getStaticProps` run කර, අලුත් data fetch කර, page එකේ නව version එකක් generate කර cache එක update කරයි.</li>
+                    <li>ඊළඟ request එකේ සිට, usersලාට පෙනෙන්නේ මෙම අලුතින් generate කළ page එකයි.</li>
+                </ol>
+                <p>
+                    ISR මගින් අපිට SSG හි වේගය සහ SSR හි නිතර යාවත්කාලීන වන දත්ත යන වාසි දෙකම එකවර ලබාගැනීමට ඉඩ සලසයි.
+                </p>
+
+                <h2>3. Hands-on: Dynamic Blog Article Pages නිර්මාණය</h2>
+                <p>
+                    දැන් අපි Module 4 හිදී fetch කරගත් post list එකේ, එක් එක් post එක click කළ විට ඒ post එකට අදාළ dynamic page එකක් පෙන්ව도록 අපේ app එක හදමු.
+                </p>
+                <ol>
+                    <li>
+                        <strong>Post List Page එක Update කිරීම:</strong>
+                        <p>`pages/posts/index.js` file එකට ගොස්, post title එක `Link` component එකක් තුළට දමන්න.</p>
+                        <div class="code-block">
+<pre><code>// File: pages/posts/index.js
+import Link from 'next/link';
+
+// ... (component code remains the same, just update the list item)
+
+&lt;li key={post.id}&gt;
+  &lt;Link href={`/posts/${post.id}`}&gt;
+    &lt;h3&gt;{post.title}&lt;/h3&gt;
+  &lt;/Link&gt;
+&lt;/li&gt;
+
+// ... (getStaticProps remains the same)
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-3">
+                        <strong>Dynamic Page එක සෑදීම:</strong>
+                        <p>`pages/posts/` directory එක තුළ `[id].js` නමින් අලුත් file එකක් සාදන්න. (File path: `pages/posts/[id].js`).</p>
+                        <p>පහත code එක එම file එකට copy කර paste කරන්න.</p>
+                        <div class="code-block">
+<pre><code>// File: pages/posts/[id].js
+import Link from 'next/link';
+
+export default function PostPage({ post }) {
+  // If fallback is true, the page might not be generated yet
+  if (!post) {
+    return &lt;div&gt;Loading...&lt;/div&gt;;
+  }
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{post.title}&lt;/h1&gt;
+      &lt;p&gt;{post.body}&lt;/p&gt;
+      &lt;br /&gt;
+      &lt;Link href="/posts"&gt;&amp;larr; Back to all posts&lt;/Link&gt;
+    &lt;/div&gt;
+  );
+}
+
+export async function getStaticPaths() {
+  // We'll pre-render the first 10 posts
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=10');
+  const posts = await res.json();
+
+  const paths = posts.map(post => ({
+    params: { id: post.id.toString() },
+  }));
+
+  return {
+    paths,
+    fallback: false, // For now, paths not returned will result in 404
+  };
+}
+
+export async function getStaticProps({ params }) {
+  const res = await fetch(`https://jsonplaceholder.typicode.com/posts/${params.id}`);
+  const post = await res.json();
+
+  if (!post.id) {
+    return {
+      notFound: true,
+    }
+  }
+
+  return {
+    props: {
+      post,
+    },
+    revalidate: 60, // Re-generate this page every 60 seconds
+  };
+}
+</code></pre>
+                        </div>
+                    </li>
+                    <li class="mt-3">
+                        <strong>පරීක්ෂා කිරීම:</strong>
+                        <p>
+                            දැන් <a href="http://localhost:3000/posts" target="_blank">http://localhost:3000/posts</a> වෙත යන්න. Post title එකක් click කළ විට, ඔබ අදාළ post එකේ සම්පූර්ණ content එක ඇති dynamic page එකට (`/posts/1`, `/posts/2` වැනි) navigate වනු ඇත. අපි `fallback: false` ලෙස සැකසූ නිසා, `/posts/11` වැනි path එකකට ගියොත්, ඔබට 404 page එක පෙනෙනු ඇත.
+                        </p>
+                    </li>
+                </ol>
+
+                <div class="nav-buttons">
+                    <a href="module4.html" class="btn btn-outline-secondary">&laquo; Module 4: Data Fetching Basics</a>
+                    <a href="module6.html" class="btn btn-primary">Module 6: API Routes &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

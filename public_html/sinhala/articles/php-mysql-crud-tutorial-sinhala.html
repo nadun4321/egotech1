@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PHP සහ MySQL භාවිතයෙන් සම්පූර්ණ CRUD (Create, Read, Update, Delete) යෙදුමක් මුල සිට නිර්මාණය කරන ආකාරය සිංහලෙන් ඉගෙන ගන්න. මෙම Sinhala PHP MySQL tutorial එක ආරම්භකයින් සඳහාමයි.">
+    <meta name="keywords" content="php sinhala, sinhala php mysql tutorial, php crud sinhala, php mysql sinhala">
+    <title>PHP Sinhala Tutorial | CRUD with MySQL</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; font-size: 1.1rem; }
+        h1, h2, h3, h4 { color: #4F5B93; font-weight: 600; }
+        h2 { border-bottom: 2px solid #4F5B93; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; color: #787CB5; }
+        code { background-color: #f0f0f0; padding: 3px 6px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+        pre { color: #000; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; font-size: 1em; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        .alert-danger { background-color: #f8d7da; border-left-color: #f5c6cb;}
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center" style="background-color: #e6e8fa;">
+        <h1 class="display-4">PHP සහ MySQL: සම්පූර්ණ CRUD නිබන්ධනය</h1>
+        <p class="lead">ස්ථිතික (Static) වෙබ් පිටු වලින් ඔබ්බට ගොස්, දත්ත සමුදායක් සමඟ ගනුදෙනු කරන ගතික (Dynamic) වෙබ් යෙදුමක් නිර්මාණය කිරීමට ඉගෙන ගනිමු.</p>
+    </div>
+
+    <p>ඔබ HTML සහ PHP වල මූලික කරුණු ඉගෙන ගෙන ඇත්නම්, ඔබගේ මීළඟ සහ වඩාත්ම වැදගත් පියවර වන්නේ වෙබ් යෙදුමක් දත්ත සමුදායක් (Database) සමඟ සම්බන්ධ කරන ආකාරය ඉගෙන ගැනීමයි. ලෝකයේ ඇති සෑම ගතික වෙබ් යෙදුමක්ම පාහේ (Facebook, Google, E-commerce අඩවි) මෙම මූලධර්මය මත ක්‍රියාත්මක වේ. දත්ත සමුදායක් සමඟ ගනුදෙනු කිරීමේදී අප සිදු කරන මූලිකම මෙහෙයුම් හතර **CRUD** ලෙස හැඳින්වේ.</p>
+    
+    <h3>CRUD යනු කුමක්ද?</h3>
+    <p>CRUD යනු දත්ත සමුදායක දත්ත කළමනාකරණය කිරීමේදී සිදු කරන මූලික මෙහෙයුම් හතරේ Anfangsbuchstaben වේ.</p>
+    <div class="alert alert-info">
+        <ul>
+            <li><strong>C - Create:</strong> දත්ත සමුදායට නව දත්ත වාර්තාවක් (record) ඇතුළත් කිරීම. (උදා: නව පරිශීලකයෙකු ලියාපදිංචි කිරීම).</li>
+            <li><strong>R - Read:</strong> දත්ත සමුදායේ ඇති දත්ත ලබාගෙන, පරිශීලකයාට පෙන්වීම. (උදා: සියලුම නිෂ්පාදන ලැයිස්තුවක් පෙන්වීම).</li>
+            <li><strong>U - Update:</strong> දැනටමත් පවතින දත්ත වාර්තාවක් සංස්කරණය කිරීම. (උදා: පරිශීලකයෙකුගේ ලිපිනය වෙනස් කිරීම).</li>
+            <li><strong>D - Delete:</strong> දත්ත වාර්තාවක් දත්ත සමුදායෙන් ඉවත් කිරීම. (උදා: භාණ්ඩයක් තොගයෙන් ඉවත් කිරීම).</li>
+        </ul>
+    </div>
+    <p>මෙම නිබන්ධනයෙන්, අපි මෙම CRUD මෙහෙයුම් හතරම ක්‍රියාත්මක වන සරල **"ශිෂ්‍ය කළමනාකරණ පද්ධතියක්" (Student Management System)** මුල සිටම PHP සහ MySQL භාවිතා කර නිර්මාණය කරමු. මෙම පාඩම අවසානයේදී, ඔබට ඕනෑම දත්ත-පදනම් වූ වෙබ් යෙදුමක අත්තිවාරම ස්වාධීනව ගොඩනැගීමට අවශ්‍ය දැනුම සහ විශ්වාසය ලැබෙනු ඇත.</p>
+    <p><strong>පූර්ව අවශ්‍යතා:</strong> HTML forms සහ PHP variables පිළිබඳ මූලික දැනුම. ඔබගේ පරිගණකයේ XAMPP හෝ WAMP වැනි local server environment එකක් ස්ථාපනය කර තිබීම.</p>
+    
+    <hr>
+
+    <h2>1 වන කොටස: අත්තිවාරම සකස් කිරීම (The Foundation) 🏗️</h2>
+    <p>කේත ලිවීමට පෙර, අපගේ දත්ත ගබඩා කිරීමට අවශ්‍ය දත්ත සමුදාය සහ ව්‍යාපෘති ගොනු ව්‍යුහය සකසා ගනිමු.</p>
+
+    <h3>1.1 දත්ත සමුදාය සහ වගුව නිර්මාණය කිරීම</h3>
+    <ol>
+        <li>ඔබගේ XAMPP Control Panel එකෙන් Apache සහ MySQL සේවාදායකයන් (servers) පණ ගන්වන්න (Start).</li>
+        <li>ඔබගේ වෙබ් බ්‍රව්සරයෙන් `http://localhost/phpmyadmin` වෙත පිවිසෙන්න.</li>
+        <li>`New` ක්ලික් කර, `crud_app` නමින් නව දත්ත සමුදායක් (database) නිර්මාණය කරන්න.</li>
+        <li>එම දත්ත සමුදාය තෝරා, පහත SQL විධානය `SQL` ටැබ් එකේ ඇතුළත් කර `Go` ක්ලික් කරන්න. මෙමගින් අපගේ ශිෂ්‍ය තොරතුරු ගබඩා කිරීමට `students` නමින් වගුවක් නිර්මාණය වේ.
+        <pre><code>CREATE TABLE students (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    grade VARCHAR(50) NOT NULL
+);
+</code></pre>
+        </li>
+    </ol>
+    <p>මෙහි `id` යනු සෑම ශිෂ්‍යයෙකුටම හිමිවන, ස්වයංක්‍රීයව වැඩිවන, අනන්‍ය හඳුනාගැනීමේ අංකයයි (Primary Key).</p>
+
+    <h3>1.2 දත්ත සමුදා සම්බන්ධතා ගොනුව (`db.php`)</h3>
+    <p>අපගේ සියලුම PHP ගොනු වලට දත්ත සමුදාය සමඟ සම්බන්ධ වීමට අවශ්‍ය වේ. එම සම්බන්ධතා කේතය නැවත නැවත ලිවීම වෙනුවට, එය එක් ගොනුවක ලියා, අවශ්‍ය සෑම තැනකදීම එය `include` කර ගැනීම හොඳ පුරුද්දකි.</p>
+    <ul>
+        <li>ඔබගේ `xampp/htdocs` ෆෝල්ඩරය තුළ, `php-crud` නමින් නව ෆෝල්ඩරයක් සාදන්න.</li>
+        <li>එම `php-crud` ෆෝල්ඩරය තුළ, `db.php` නමින් නව ගොනුවක් සාදා, පහත කේතය ඇතුළත් කරන්න:</li>
+    </ul>
+    <pre><code>&lt;?php
+// Database connection parameters
+$hostname = "localhost";
+$username = "root";
+$password = ""; // XAMPP හි සාමාන්‍යයෙන් password එකක් නොමැත
+$database = "crud_app";
+
+// Create a database connection
+$connection = mysqli_connect($hostname, $username, $password, $database);
+
+// Check if the connection was successful
+if (!$connection) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
+?&gt;
+</code></pre>
+    <p>මෙම ගොනුව, අපගේ යෙදුම සහ MySQL දත්ත සමුදාය අතර පාලමක් ලෙස ක්‍රියා කරයි.</p>
+    
+    <hr>
+    
+    <h2>2 වන කොටස: 'R' for Read - දත්ත පෙන්වීම (Displaying Data) 📄</h2>
+    <p>අපගේ CRUD යෙදුමේ පළමු සහ මූලිකම කොටස වන්නේ, දත්ත සමුදායේ ඇති සියලුම ශිෂ්‍යයන්ගේ තොරතුරු වගුවක පෙන්වීමයි. මේ සඳහා අපි `index.php` ගොනුව නිර්මාණය කරමු.</p>
+    <p>`php-crud` ෆෝල්ඩරය තුළ, `index.php` නමින් නව ගොනුවක් සාදා පහත කේතය ඇතුළත් කරන්න.</p>
+    
+    <pre><code>&lt;?php include 'db.php'; ?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Student Management System&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Student List&lt;/h1&gt;
+    &lt;a href="create.php"&gt;Add New Student&lt;/a&gt;
+    &lt;br&gt;&lt;br&gt;
+    &lt;table border="1"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;ID&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Grade&lt;/th&gt;
+                &lt;th&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php
+            // SQL query to fetch all students
+            $sql = "SELECT * FROM students";
+            $result = mysqli_query($connection, $sql);
+
+            if (mysqli_num_rows($result) > 0) {
+                // Loop through each row of data
+                while ($row = mysqli_fetch_assoc($result)) {
+                    echo "&lt;tr&gt;";
+                    echo "&lt;td&gt;" . $row['id'] . "&lt;/td&gt;";
+                    echo "&lt;td&gt;" . $row['name'] . "&lt;/td&gt;";
+                    echo "&lt;td&gt;" . $row['grade'] . "&lt;/td&gt;";
+                    echo "&lt;td&gt;";
+                    echo "&lt;a href='edit.php?id=" . $row['id'] . "'&gt;Edit&lt;/a&gt; | ";
+                    echo "&lt;a href='delete.php?id=" . $row['id'] . "' onclick=\"return confirm('Are you sure you want to delete this record?');\"&gt;Delete&lt;/a&gt;";
+                    echo "&lt;/td&gt;";
+                    echo "&lt;/tr&gt;";
+                }
+            } else {
+                echo "&lt;tr&gt;&lt;td colspan='4'&gt;No students found&lt;/td&gt;&lt;/tr&gt;";
+            }
+            ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;?php mysqli_close($connection); ?&gt;
+</code></pre>
+
+    <h3>කේතය විග්‍රහ කරමු:</h3>
+    <ul>
+        <li>`include 'db.php';`: අප සෑදූ දත්ත සමුදා සම්බන්ධතා ගොනුව ඇතුළත් කරයි.</li>
+        <li>`SELECT * FROM students`: `students` වගුවේ ඇති සියලුම දත්ත ලබාගැනීමට SQL query එක ලියයි.</li>
+        <li>`mysqli_query()`: එම query එක දත්ත සමුදාය මත ක්‍රියාත්මක කරයි.</li>
+        <li>`while ($row = mysqli_fetch_assoc($result))`: ප්‍රතිඵලයේ ඇති සෑම දත්ත පේළියක්ම එකින් එක ලබාගෙන, වගුවේ පේළියක් (`<tr>`) ලෙස පෙන්වීමට loop එකක් භාවිතා කරයි.</li>
+        <li>`edit.php?id=...` සහ `delete.php?id=...`: එක් එක් ශිෂ්‍යයාට අදාළව Edit සහ Delete links නිර්මාණය කරයි. මෙහිදී, ශිෂ්‍යයාගේ අනන්‍ය `id` අංකය URL එක හරහා ඊළඟ පිටුවට යවනු ලැබේ.</li>
+    </ul>
+    
+    <hr>
+
+    <h2>3 වන කොටස: 'C' for Create - නව දත්ත ඇතුළත් කිරීම (Adding Data) ➕</h2>
+    <p>දැන් අපි පරිශීලකයාට නව ශිෂ්‍යයෙකුගේ තොරතුරු ඇතුළත් කිරීමට HTML form එකක් සහ එම දත්ත දත්ත සමුදායට යවන PHP කේතයක් ලියමු. `create.php` නමින් නව ගොනුවක් සාදන්න.</p>
+    
+    <pre><code>&lt;?php
+include 'db.php';
+
+// Check if the form is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Get form data and sanitize it to prevent SQL injection
+    $name = mysqli_real_escape_string($connection, $_POST['name']);
+    $grade = mysqli_real_escape_string($connection, $_POST['grade']);
+
+    // SQL query to insert data
+    $sql = "INSERT INTO students (name, grade) VALUES ('$name', '$grade')";
+
+    if (mysqli_query($connection, $sql)) {
+        // Redirect to the main page after successful insertion
+        header("Location: index.php");
+        exit();
+    } else {
+        echo "Error: " . $sql . "&lt;br&gt;" . mysqli_error($connection);
+    }
+}
+mysqli_close($connection);
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Add New Student&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Add New Student&lt;/h1&gt;
+    &lt;form method="POST" action="create.php"&gt;
+        Name: &lt;input type="text" name="name" required&gt;&lt;br&gt;&lt;br&gt;
+        Grade: &lt;input type="text" name="grade" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="submit" value="Add Student"&gt;
+    &lt;/form&gt;
+    &lt;br&gt;
+    &lt;a href="index.php"&gt;Back to Student List&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+    <div class="alert alert-danger">
+        <strong>ආරක්ෂාව පළමුව! - SQL Injection</strong><br>
+        `mysqli_real_escape_string()` ශ්‍රිතය භාවිතා කර ඇත්තේ පරිශීලකයා ඇතුළත් කරන දත්ත "පිරිසිදු" කිරීමටය. මෙය නොකළහොත්, ද්වේශ සහගත පරිශීලකයෙකුට ඔබගේ SQL query එක වෙනස් කර, දත්ත සමුදායට හානි කළ හැකි ප්‍රහාරයක් (SQL Injection) එල්ල කළ හැක. පරිශීලක ආදානයක් සහිත ඕනෑම query එකක් සඳහා මෙය භාවිතා කිරීම අනිවාර්ය වේ.
+    </div>
+
+    <hr>
+    
+    <h2>4 වන කොටස: 'U' for Update - දත්ත සංස්කරණය (Editing Data) ✏️</h2>
+    <p>දත්ත සංස්කරණය කිරීම පියවර දෙකක ක්‍රියාවලියකි: (1) තෝරාගත් ශිෂ්‍යයාගේ දැනට පවතින දත්ත form එකක පෙන්වීම, (2) පරිශීලකයා කරන වෙනස්කම් submit කළ පසු, දත්ත සමුදාය යාවත්කාලීන කිරීම. `edit.php` නමින් නව ගොනුවක් සාදන්න.</p>
+
+    <pre><code>&lt;?php
+include 'db.php';
+
+// Handle the POST request for updating the record
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $id = $_POST['id'];
+    $name = mysqli_real_escape_string($connection, $_POST['name']);
+    $grade = mysqli_real_escape_string($connection, $_POST['grade']);
+    
+    $sql = "UPDATE students SET name='$name', grade='$grade' WHERE id=$id";
+    
+    if (mysqli_query($connection, $sql)) {
+        header("Location: index.php");
+        exit();
+    } else {
+        echo "Error updating record: " . mysqli_error($connection);
+    }
+}
+
+// Get the student's current data to show in the form
+$id = $_GET['id'];
+$sql = "SELECT * FROM students WHERE id=$id";
+$result = mysqli_query($connection, $sql);
+$row = mysqli_fetch_assoc($result);
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Edit Student&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Edit Student Record&lt;/h1&gt;
+    &lt;form method="POST" action="edit.php"&gt;
+        &lt;input type="hidden" name="id" value="&lt;?php echo $row['id']; ?&gt;"&gt;
+        Name: &lt;input type="text" name="name" value="&lt;?php echo $row['name']; ?&gt;" required&gt;&lt;br&gt;&lt;br&gt;
+        Grade: &lt;input type="text" name="grade" value="&lt;?php echo $row['grade']; ?&gt;" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="submit" value="Update Record"&gt;
+    &lt;/form&gt;
+    &lt;br&gt;
+    &lt;a href="index.php"&gt;Back to Student List&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    
+    <h3>මෙහිදී සිදුවන්නේ:</h3>
+    <ul>
+        <li>පිටුව load වන විට, URL එකෙන් (`$_GET['id']`) ලැබෙන `id` එකට අදාළ ශිෂ්‍යයාගේ තොරතුරු දත්ත සමුදායෙන් ලබාගෙන, form එකේ `value` attributes තුළ පෙන්වයි.</li>
+        <li>පරිශීලකයා form එක submit කළ විට, POST request එකක් ලෙස `id` (hidden field එකෙන්), `name`, සහ `grade` ලබාගෙන, `UPDATE` query එකක් මගින් දත්ත සමුදාය යාවත්කාලීන කරයි.</li>
+    </ul>
+
+    <hr>
+    
+    <h2>5 වන කොටස: 'D' for Delete - දත්ත ඉවත් කිරීම (Deleting Data) ❌</h2>
+    <p>මෙය CRUD මෙහෙයුම් වලින් සරලම එකකි. `delete.php` නමින් නව ගොනුවක් සාදන්න.</p>
+    
+    <pre><code>&lt;?php
+include 'db.php';
+
+// Get the ID from the URL
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    
+    // SQL query to delete a record
+    $sql = "DELETE FROM students WHERE id=$id";
+    
+    if (mysqli_query($connection, $sql)) {
+        // Redirect back to the main page
+        header("Location: index.php");
+        exit();
+    } else {
+        echo "Error deleting record: " . mysqli_error($connection);
+    }
+}
+mysqli_close($connection);
+?&gt;
+</code></pre>
+    <p>පරිශීලකයෙක් `index.php` හි ඇති Delete link එකක් ක්ලික් කළ විට, මෙම `delete.php` ගොනුව ක්‍රියාත්මක වී, URL එකෙන් අදාළ `id` එක ලබාගෙන, එම වාර්තාව දත්ත සමුදායෙන් ඉවත් කර, නැවත ප්‍රධාන පිටුවට යොමු කරයි. `index.php` හි ඇති JavaScript `confirm()` ශ්‍රිතය, වැරදීමකින් වාර්තා මැකී යාම වැළැක්වීමට උපකාරී වේ.</p>
+    
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>සුබ පැතුම්! ඔබ PHP සහ MySQL භාවිතා කර, සම්පූර්ණ CRUD ක්‍රියාකාරීත්වයෙන් යුත්, දත්ත-පදනම් වූ වෙබ් යෙදුමක් සාර්ථකව නිර්මාණය කර අවසන්. මෙය වෙබ් සංවර්ධනයේ ඉතාම මූලික සහ අත්‍යවශ්‍ය කුසලතාවයකි. ඔබ දැන් දන්නවා:</p>
+    <ul>
+        <li>PHP මගින් MySQL දත්ත සමුදායකට සම්බන්ධ වන ආකාරය.</li>
+        <li>**Read:** `SELECT` query එකක් සහ `while` loop එකක් භාවිතා කර දත්ත පෙන්වන ආකාරය.</li>
+        <li>**Create:** HTML form එකකින් දත්ත ලබාගෙන, `INSERT` query එකක් මගින් දත්ත සමුදායට ඇතුළත් කරන ආකාරය.</li>
+        <li>**Update:** පවතින දත්ත form එකක පෙන්වා, `UPDATE` query එකක් මගින් ඒවා සංස්කරණය කරන ආකාරය.</li>
+        <li>**Delete:** `DELETE` query එකක් මගින් දත්ත වාර්තාවක් ඉවත් කරන ආකාරය.</li>
+        <li>SQL Injection වලින් ආරක්ෂා වීමට `mysqli_real_escape_string()` භාවිතා කිරීමේ වැදගත්කම.</li>
+    </ul>
+    <p>මෙම ව්‍යාපෘතිය ඔබගේ අනාගත, වඩාත් සංකීර්ණ වෙබ් යෙදුම් සඳහා ශක්තිමත් අත්තිවාරමක් වනු ඇත. ඔබට මෙයට CSS එකතු කර අලංකාර කිරීමට, වලංගුකරණ (validation) නීති එකතු කිරීමට, සහ සෙවුම් (search) ක්‍රියාකාරීත්වයක් එක් කිරීමට උත්සාහ කළ හැක.</p>
+    <p><strong>ඊළඟට කුමක්ද?</strong> Server-side rendering වලින් ඔබ්බට ගොස්, ඉතා වේගවත්, අන්තර්ක්‍රියාකාරී, නවීන පරිශීලක අතුරුමුහුණත් (User Interfaces) නිර්මාණය කිරීමට භාවිතා කරන, JavaScript library එකක් වන **React** පිළිබඳව අපගේ මීළඟ නිබන්ධනයෙන් ඉගෙන ගනිමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

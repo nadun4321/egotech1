@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EgoTECH | 5×5 Skill Test</title>
+
+  <!-- AdSense (keep your client id) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --board-size:405px; /* 81px * 5 */
+      --tile-gap:6px;
+      --tile-radius:10px;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding-bottom: 40px;
+    }
+
+    /* NAVBAR */
+    .navbar-brand { font-weight:700; }
+    .nav-ad { width:320px; max-width:40%; }
+
+    /* LAYOUT */
+    .container-main {
+      max-width: 1100px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* PUZZLE CARD */
+    .card-puzzle {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(9,30,66,0.08);
+    }
+
+    .title-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    #puzzle-container {
+      width: var(--board-size);
+      height: var(--board-size);
+      background: #e6e9ef;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: var(--tile-gap);
+      padding: var(--tile-gap);
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+
+    .puzzle-tile {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+      color: #fff;
+      background: #0d6efd;
+      border-radius: var(--tile-radius);
+      user-select: none;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .puzzle-tile:active { transform: scale(.98); }
+
+    .puzzle-tile:hover { box-shadow: 0 8px 18px rgba(13,110,253,0.18); }
+
+    /* EMPTY TILE AS WHITE BOX */
+    .empty-tile {
+      background: #ffffff !important;
+      color: transparent;
+      cursor: default;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+
+    .stats {
+      display:flex; gap:16px; align-items:center; font-weight:600;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      align-self: start;
+    }
+    .ad-box {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(9,30,66,0.06);
+      margin-bottom: 16px;
+      text-align:center;
+    }
+    #success-message{
+      display:none;
+      text-align:center;
+      padding:12px;
+      margin-top:12px;
+      color:#155724;
+      background:#d4edda;
+      border-radius:8px;
+      font-weight:700;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .container-main { grid-template-columns: 1fr; padding: 20px; }
+      .nav-ad { display:none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="https://www.egotechworld.com/">EgoTECH</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="container-main">
+    <!-- LEFT: Puzzle -->
+    <div class="card-puzzle">
+      <div class="title-row">
+        <div>
+          <h4 style="margin:0">Skills Test 🧩 before Apply </h4>
+          <div class="text-muted" style="font-size:13px">Checking your IQ | Arrange the numbers in order — the empty box is white. Then you will apply to Remote Jobs</div>
+        </div>
+
+        <div style="text-align:right">
+          <div class="stats">
+            <div>⏱️ <span id="timer">00:00</span></div>
+            <div>🏆 Best: <span id="bestTime">--</span></div>
+          </div>
+          <div style="margin-top:8px">
+            <button id="start-button" class="btn btn-primary btn-sm">Start</button>
+            <button id="reset-button" class="btn btn-outline-secondary btn-sm">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="puzzle-container" aria-label="5 by 5 sliding puzzle" role="application"></div>
+
+      <div id="success-message">🎉 Well done — puzzle solved! Redirecting...</div>
+    </div>
+
+    <!-- RIGHT: Sidebar with ads/info -->
+    <aside class="sidebar">
+      <div class="ad-box">
+        <h6 class="mb-2">Sponsored</h6>
+        <!-- AdSense sidebar placeholder -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3416474107962121"
+             data-ad-slot="9600406816"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+
+      <div class="ad-box">
+        <h6 class="mb-2">Tips</h6>
+        <p style="margin:0;font-size:14px;color:#333">Tip: Move tiles to arrange row by row. Use the empty white tile to slide neighbors into place.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Puzzle Script -->
+  <script>
+    (function(){
+      const gridSize = 5;
+      const TOTAL = gridSize * gridSize;
+      const puzzleContainer = document.getElementById('puzzle-container');
+      const startBtn = document.getElementById('start-button');
+      const resetBtn = document.getElementById('reset-button');
+      const timerEl = document.getElementById('timer');
+      const bestEl = document.getElementById('bestTime');
+      const successMessage = document.getElementById('success-message');
+      const REDIRECT_URL = "https://www.egotechworld.com/jobs.php";
+
+      // game state
+      let board = []; // array of values, null represents empty
+      let emptyIndex = TOTAL - 1;
+      let timerInterval = null;
+      let timeElapsed = 0;
+      let started = false;
+
+      // helper: format mm:ss
+      function formatTime(sec){
+        const m = Math.floor(sec/60), s = sec % 60;
+        return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      }
+
+      // load best
+      function loadBest(){
+        const b = localStorage.getItem('bestTime_5x5');
+        bestEl.textContent = b ? `${b}s` : '--';
+      }
+
+      // timer funcs
+      function startTimer(){
+        stopTimer();
+        timeElapsed = 0;
+        timerEl.textContent = formatTime(timeElapsed);
+        timerInterval = setInterval(()=>{
+          timeElapsed++;
+          timerEl.textContent = formatTime(timeElapsed);
+        },1000);
+        started = true;
+      }
+      function stopTimer(){
+        if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+        started = false;
+      }
+
+      // create solved board [1..TOTAL-1, null]
+      function createSolved(){
+        const arr = [];
+        for(let i=1;i<TOTAL;i++) arr.push(i);
+        arr.push(null);
+        return arr;
+      }
+
+      // generate a scrambled board by making valid random moves (guaranteed solvable)
+      function scrambleBoard(moves = 300){
+        board = createSolved();
+        emptyIndex = board.indexOf(null);
+        for(let i=0;i<moves;i++){
+          const neighbors = getNeighbors(emptyIndex);
+          const pick = neighbors[Math.floor(Math.random()*neighbors.length)];
+          swap(board, emptyIndex, pick);
+          emptyIndex = pick;
+        }
+      }
+
+      // swap helper
+      function swap(arr, i, j){
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+
+      // return neighbor indexes (up/down/left/right within bounds)
+      function getNeighbors(index){
+        const r = Math.floor(index / gridSize);
+        const c = index % gridSize;
+        const neigh = [];
+        if(r > 0) neigh.push(index - gridSize);
+        if(r < gridSize - 1) neigh.push(index + gridSize);
+        if(c > 0) neigh.push(index - 1);
+        if(c < gridSize - 1) neigh.push(index + 1);
+        return neigh;
+      }
+
+      // render board to DOM
+      function render(){
+        puzzleContainer.innerHTML = '';
+        for(let i=0;i<TOTAL;i++){
+          const val = board[i];
+          const tile = document.createElement('div');
+          tile.className = 'puzzle-tile';
+          tile.setAttribute('data-index', i);
+          if(val === null){
+            tile.classList.add('empty-tile');
+            tile.textContent = '';
+          } else {
+            tile.textContent = val;
+            tile.addEventListener('click', ()=> onTileClick(i));
+          }
+          puzzleContainer.appendChild(tile);
+        }
+      }
+
+      // when user clicks a tile
+      function onTileClick(index){
+        if(!started) startTimer(); // start timer on first move if not started
+        const canMove = canSwapWithEmpty(index);
+        if(!canMove){
+          // optional penalty: add 3 seconds for invalid click — comment out if undesired
+          timeElapsed += 3;
+          timerEl.textContent = formatTime(timeElapsed);
+          return;
+        }
+        swap(board, index, emptyIndex);
+        emptyIndex = index;
+        render();
+        if(checkWin()){
+          handleWin();
+        }
+      }
+
+      function canSwapWithEmpty(index){
+        const r1 = Math.floor(index / gridSize), c1 = index % gridSize;
+        const r2 = Math.floor(emptyIndex / gridSize), c2 = emptyIndex % gridSize;
+        return (Math.abs(r1 - r2) + Math.abs(c1 - c2)) === 1;
+      }
+
+      function checkWin(){
+        for(let i=0;i<TOTAL-1;i++){
+          if(board[i] !== i+1) return false;
+        }
+        return board[TOTAL-1] === null;
+      }
+
+      function handleWin(){
+        stopTimer();
+        successMessage.style.display = 'block';
+        // store best time (in seconds)
+        const prev = localStorage.getItem('bestTime_5x5');
+        if(!prev || timeElapsed < Number(prev)){
+          localStorage.setItem('bestTime_5x5', timeElapsed);
+          // congratulate
+          setTimeout(()=> alert('🏆 New best time: ' + timeElapsed + 's'), 200);
+        }
+        loadBest();
+        // redirect after short delay
+        setTimeout(()=> { window.location.href = "https://egotechworld.com/jobs.php"; }, 3000);
+      }
+
+      // start / reset handlers
+      function startGame(){
+        successMessage.style.display = 'none';
+        stopTimer();
+        scrambleBoard(300);
+        emptyIndex = board.indexOf(null);
+        render();
+        startTimer();
+      }
+
+      function resetGame(){
+        successMessage.style.display = 'none';
+        stopTimer();
+        board = createSolved();
+        emptyIndex = board.indexOf(null);
+        render();
+        timerEl.textContent = formatTime(0);
+      }
+
+      // init
+      function init(){
+        board = createSolved();
+        render();
+        loadBest();
+        timerEl.textContent = formatTime(0);
+
+        startBtn.addEventListener('click', startGame);
+        resetBtn.addEventListener('click', resetGame);
+
+        // initialize ads (push)
+        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
+        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

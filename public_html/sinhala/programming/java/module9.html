@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Java පාඨමාලාවේ 9 වන කොටස. OOP හි ප්‍රධාන සංකල්ප වන Inheritance (ප්‍රවේණිය) සහ Polymorphism (බහුරූපතාව) උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Java Inheritance Sinhala, Java Polymorphism, extends, super, method overriding, learn Java, ego-techworld">
+    <title>Module 9: Inheritance & Polymorphism - Java Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header {
+            background: linear-gradient(to right, #5382a1, #e86f00);
+            color: white;
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-java"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #5382a1;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 9 – Inheritance & Polymorphism</h1>
+            <p class="mb-0">ප්‍රවේණිය සහ බහුරූපතාව</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Inheritance (ප්‍රවේණිය)</h2>
+                <p>Inheritance යනු එක් class එකක (parent class / superclass) ඇති attributes සහ methods තවත් class එකකට (child class / subclass) ලබා ගැනීමේ ක්‍රියාවලියයි. මෙය කේතය නැවත භාවිත කිරීමට (code reusability) ඉඩ සලසයි. Java හි, <code>extends</code> යන keyword එක භාවිතයෙන් inheritance සිදු කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Polymorphism (බහුරූපතාව)</h2>
+                <p>Polymorphism යනු "බොහෝ ආකාර" (many forms) යන අරුත දේ. OOP හි, මෙය එකම ක්‍රියාවක් විවිධ ආකාරවලින් සිදු කිරීමේ හැකියාවයි. Inheritance සංකල්පය හරහා Polymorphism ක්‍රියාත්මක වේ. උදාහරණයක් ලෙස, `Animal` class එකේ `animalSound()` method එක, `Dog` object එකක් මගින් "Woof" ලෙසත්, `Cat` object එකක් මගින් "Meow" ලෙසත් ක්‍රියාත්මක වීම.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල Inheritance</h5><p>`Vehicle` (superclass) එකකින් `Car` (subclass) එකක් සාදමු.</p><pre><code class="language-java">// Parent class
+class Vehicle {
+    protected String brand = "Ford"; // protected access modifier
+    public void honk() {
+        System.out.println("Tuut, tuut!");
+    }
+}
+
+// Child class
+class Car extends Vehicle {
+    private String modelName = "Mustang";
+    
+    public static void main(String[] args) {
+        Car myCar = new Car();
+        myCar.honk(); // Call method from Vehicle class
+        System.out.println(myCar.brand + " " + myCar.modelName);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Tuut, tuut!</code><br><code>Ford Mustang</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Method Overriding</h5><p>Parent class එකේ method එකක් child class එකේදී වෙනස් කරමු.</p><pre><code class="language-java">class Animal {
+    public void animalSound() {
+        System.out.println("The animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    // Overriding the method from the Animal class
+    public void animalSound() {
+        System.out.println("The dog says: bow wow");
+    }
+}
+
+public class Example2 {
+    public static void main(String[] args) {
+        Dog myDog = new Dog();
+        myDog.animalSound();
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The dog says: bow wow</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. `super` Keyword එක භාවිතය</h5><p>Child class එකේ සිට parent class එකේ constructor එක call කිරීමට `super()` භාවිතා කරයි.</p><pre><code class="language-java">class Person {
+    String name;
+    public Person(String name) {
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+    int grade;
+    public Student(String name, int grade) {
+        super(name); // Call the constructor of the parent class
+        this.grade = grade;
+    }
+    
+    public static void main(String[] args) {
+        Student s1 = new Student("Amal", 10);
+        System.out.println("Name: " + s1.name + ", Grade: " + s1.grade);
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Name: Amal, Grade: 10</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Parent Method එකක් Call කිරීම (`super`)</h5><pre><code class="language-java">class Animal {
+    public void eat() {
+        System.out.println("This animal eats food.");
+    }
+}
+
+class Dog extends Animal {
+    public void eat() {
+        super.eat(); // Call the eat() method from the Animal class
+        System.out.println("The dog eats dog food.");
+    }
+}</code></pre></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. සරල Polymorphism</h5><p>Parent class type එකේ variable එකකට child class object එකක් පැවරීම.</p><pre><code class="language-java">class Animal {
+    public void animalSound() {
+        System.out.println("The animal makes a sound");
+    }
+}
+
+class Cat extends Animal {
+    public void animalSound() {
+        System.out.println("The cat says: meow");
+    }
+}
+
+public class Example5 {
+    public static void main(String[] args) {
+        Animal myAnimal = new Cat(); // A Cat object is assigned to an Animal reference
+        myAnimal.animalSound();
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The cat says: meow</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Polymorphism උදාහරණයක්</h5><pre><code class="language-java">class Shape {
+    public void draw() { System.out.println("Drawing a shape"); }
+}
+class Circle extends Shape {
+    public void draw() { System.out.println("Drawing a circle"); }
+}
+class Square extends Shape {
+    public void draw() { System.out.println("Drawing a square"); }
+}
+
+public class Example6 {
+    public static void main(String[] args) {
+        Shape s1 = new Circle();
+        Shape s2 = new Square();
+        s1.draw();
+        s2.draw();
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Drawing a circle</code><br><code>Drawing a square</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. `final` Method (Overriding වැළැක්වීම)</h5><p>`final` ලෙස යෙදූ method එකක් child class එකකදී override කළ නොහැක.</p><pre><code class="language-java">class Vehicle {
+    public final void startEngine() {
+        System.out.println("Engine started.");
+    }
+}
+
+class Car extends Vehicle {
+    // public void startEngine() { } // This will cause a compilation error
+}</code></pre></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. `final` Class (Inheritance වැළැක්වීම)</h5><p>`final` ලෙස යෙදූ class එකක් extend කළ නොහැක.</p><pre><code class="language-java">final class Parent {
+    // ...
+}
+
+// class Child extends Parent { } // This will cause a compilation error</code></pre></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. `protected` Access Modifier</h5><p>`protected` ලෙස යෙදූ attribute හෝ method එකකට, එම package එක තුළ සහ වෙනත් package වල ඇති subclasses වලට පිවිසිය හැක.</p><pre><code class="language-java">// in package1
+public class A {
+    protected String message = "Hello from class A";
+}
+
+// in package2
+// import package1.A;
+class B extends A {
+    public static void main(String[] args) {
+        B obj = new B();
+        System.out.println(obj.message); // Can access protected member
+    }
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Hello from class A</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Polymorphism, Array එකක් සමඟ</h5><pre><code class="language-java">public class Example10 {
+    public static void main(String[] args) {
+        Animal[] animals = new Animal[2];
+        animals[0] = new Dog();
+        animals[1] = new Cat();
+
+        for (Animal animal : animals) {
+            animal.animalSound();
+        }
+    }
+}
+// Assume Animal, Dog, Cat classes from previous examples exist</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The dog says: bow wow</code><br><code>The cat says: meow</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module8.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module10.html" class="btn btn-primary">ඊළඟ කොටස: Final Project →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

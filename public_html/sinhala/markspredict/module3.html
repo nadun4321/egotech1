@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: DataFrames & Pandas හඳුනාගනිමු | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 3 of our Sinhala Machine Learning course. Learn how to install and use the Pandas library in Python. We cover loading data into a DataFrame and using essential functions like .head() and .describe() for initial data analysis.">
+    <meta name="keywords" content="pandas tutorial sinhala, python pandas for beginners, what is a dataframe, pandas head function, pandas describe function, data analysis python sinhala, egotechworld, data manipulation">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module3.html">
+
+    <meta property="og:title" content="Module 3: DataFrames & Pandas හඳුනාගනිමු">
+    <meta property="og:description" content="Time to get hands-on! Learn to use Pandas, the most powerful data analysis tool in Python, to load and inspect your dataset.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module3-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module3.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #007bff;
+        }
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 3 of 10</p>
+            <h1>DataFrames & Pandas</h1>
+            <p class="lead mt-3">අපගේ දත්ත, Python ලෝකයට ගෙන එමු. Data Science වල රජු ලෙස සැලකෙන Pandas library එක සමඟ වැඩ කරමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module2.html">Module 2</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 3: Pandas & DataFrames</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>දෙවන මොඩියුලයේදී, අපි අපගේ ව්‍යාපෘතියට අවශ්‍ය දත්ත කට්ටලය (dataset) සංකල්පීයව නිර්මාණය කර, Features (X) සහ Target (y) යනු මොනවාදැයි හඳුනා ගත්තෙමු. දැන්, එම සංකල්පීය දත්ත, අපගේ Python වැඩසටහන තුළට ගෙනැවිත්, එය සමඟ ප්‍රායෝගිකව වැඩ කිරීමට කාලයයි. මේ සඳහා, අපට Data Science සහ දත්ත විශ්ලේෂණයේදී නැතුවම බැරි, බලවත්ම මෙවලමක් අවශ්‍ය වෙනවා. ඒ තමයි <span class="key-term">Pandas</span> library එක.</p>
+            
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> Python කියන්නේ අපේ වැඩමුළුව (workshop) නම්, Pandas කියන්නේ ඒ තුළ ඇති අපගේ අධි-තාක්ෂණික, බහු-කාර්ය වැඩ මේසයයි (workbench). අපේ අමුද්‍රව්‍ය (raw material), එනම් දත්ත, මේ වැඩ මේසය මත තබා, අපට එය පරීක්ෂා කිරීමට, පිරිසිදු කිරීමට, කැපීමට, සහ අපට අවශ්‍ය හැඩයට සකස් කර ගැනීමට හැකියාව ලැබේ. Pandas නොමැතිව Python වලින් දත්ත විශ්ලේෂණය කිරීම, හරියට වැඩ මේසයක් නොමැතිව ලී වැඩ කරනවා වැනිය - එය කළ නොහැකි දෙයක් නොවේ, නමුත් ඉතා අපහසු සහ අකාර්යක්ෂම වේ.</p>
+            </div>
+
+            <p>මෙම මොඩියුලයේදී, අපි Pandas ලෝකයට අපගේ පළමු පියවර තබමු. අපි Pandas install කරන ආකාරය, අපගේ Python script එකට එය ගෙන්වා ගන්නා (import) ආකාරය, අපගේ ශිෂ්‍ය දත්ත <span class="key-term">DataFrame</span> නම් වූ විශේෂ ව්‍යුහයකට load කරගන්නා ආකාරය, සහ එම දත්තවල මූලික පරීක්ෂාවක් සිදු කරන ආකාරය ඉගෙන ගනිමු.</p>
+
+            <h2>Pandas Install + Import කිරීම</h2>
+
+            <h3>Installation (ස්ථාපනය කිරීම)</h3>
+            <p>
+                Pandas යනු Python වල සම්මත library එකක් නොවේ, එබැවින් එය භාවිතා කිරීමට පෙර අප එය අපගේ පරිගණකයට ස්ථාපනය කරගත යුතුය. මේ සඳහා, අපි Python හි පැකේජ කළමනාකරු (package manager) වන <span class="key-term">pip</span> භාවිතා කරමු. `pip` යනු Python සඳහා වන වෙනත් libraries සහ tools අන්තර්ජාලයෙන් බාගත කර (download) ස්ථාපනය කර ගැනීමට අපට උපකාරී වන වැඩසටහනකි.
+            </p>
+            <p>
+                ඔබගේ පරිගණකයේ Command Prompt (Windows) හෝ Terminal (Mac/Linux) එක විවෘත කර, පහත විධානය (command) ටයිප් කර Enter යතුර ඔබන්න.
+            </p>
+            <div class="code-concept">
+                pip install pandas
+            </div>
+            <p>
+                මෙම විධානය මගින් `pip` විසින් Pandas library එකට අදාළ සියලුම ගොනු අන්තර්ජාලයෙන් සොයාගෙන, ඔබගේ Python පරිසරය තුළ ස්වයංක්‍රීයවම ස්ථාපනය කරනු ඇත. (<strong>සටහන:</strong> ඔබ Anaconda හෝ Google Colab වැනි Data Science සඳහාම වෙන්වූ පරිසරයක් භාවිතා කරන්නේ නම්, Pandas බොහෝ විට පෙර-ස්ථාපනය කර (pre-installed) ඇති බැවින්, මෙම පියවර අවශ්‍ය නොවනු ඇත.)
+            </p>
+
+            <h3>Import (ගෙන්වා ගැනීම)</h3>
+            <p>
+                Pandas ස්ථාපනය කළ පසු, අප ලියන සෑම Python script එකකම එය භාවිතා කිරීමට පෙර, එය "import" කරගත යුතුය. Import කිරීම යනු, "හරි, Python, මට මේ script එකේදී Pandas library එකේ තියෙන functions සහ tools පාවිච්චි කරන්න ඕන, ඒ නිසා ඒ ටික ලෑස්ති කරලා දෙන්න" කියා පැවසීම වැනිය.
+            </p>
+            <p>
+                Pandas import කිරීම සඳහා වන ලෝකය පුරා පිළිගත් සම්මතය (standard convention) පහත පරිදි වේ:
+            </p>
+            <div class="code-concept">
+                import pandas as pd
+            </div>
+            <p>
+                අපි මෙම පේළිය විග්‍රහ කර බලමු:
+            </p>
+            <ul>
+                <li><span class="key-term">`import pandas`</span>: "Pandas" නමැති library එක මගේ script එකට ගෙන්වා ගන්න.</li>
+                <li><span class="key-term">`as pd`</span>: මෙතැන් සිට, මෙම script එක තුළ, මම "pandas" යන දිගු වචනය ටයිප් කරනවා වෙනුවට, එහි කෙටි නම (alias) වන "pd" යන්න භාවිතා කරමි.</li>
+            </ul>
+            <p>
+                මෙම `as pd` කොටස අනිවාර්ය නැත, නමුත් ලොව පුරා සිටින සියලුම Data Scientists සහ Python developers ලා මෙම සම්මතය අනුගමනය කරන නිසා, ඔබගේ code අන් අයට කියවීමට සහ තේරුම් ගැනීමට එය ඉතා පහසු වේ.
+            </p>
+
+            <h2>Data Load කරගැනීම</h2>
+            <p>
+                දැන් Pandas අපගේ වැඩමුළුවට පැමිණ ඇත (`import` කර ඇත). ඊළඟ පියවර වන්නේ අපගේ දත්ත වැඩ මේසය මතට ගැනීමයි. එනම්, අපගේ ශිෂ්‍ය ලකුණු දත්ත Pandas DataFrame එකකට load කර ගැනීමයි. Module 2 හිදී සාකච්ඡා කළ ක්‍රම දෙකටම මෙය සිදුකරන ආකාරය බලමු.
+            </p>
+            
+            <h3> ක්‍රමය 1: Python Dictionary එකකින් DataFrame සෑදීම</h3>
+            <p>
+                අපගේ දත්ත program එක තුළම Dictionary එකක් ලෙස තිබේ නම්, එය DataFrame එකක් බවට පත් කිරීම ඉතා පහසුය.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># 1. Import pandas library</span><br>
+                import pandas as pd<br><br>
+                <span class="comment"># 2. Our data from Module 2</span><br>
+                student_data = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;'StudentID': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;'Math': [85, 92, 78, 65, 95, 88, 71, 80, 98, 75],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;'Science': [90, 88, 82, 70, 98, 85, 75, 78, 95, 80],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;'English': [75, 85, 80, 72, 92, 89, 68, 83, 97, 79],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;'FinalScore': [83, 88, 80, 69, 95, 87, 71, 80, 97, 78]<br>
+                }<br><br>
+                <span class="comment"># 3. Create the DataFrame using the pd.DataFrame() function</span><br>
+                df = pd.DataFrame(student_data)<br><br>
+                <span class="comment"># 4. Print the DataFrame to see the result</span><br>
+                print(df)
+            </div>
+            <p>
+                මෙම code එක run කළ විට, ඔබට ඉතා පිළිවෙලට සකස් වූ, වගු ආකාරයේ ප්‍රතිදානයක් (output) දැකගත හැකි වනු ඇත. මෙහිදී <span class="key-term">`pd.DataFrame()`</span> යනු Pandas මගින් සපයන, dictionary වැනි දත්ත ව්‍යුහයන්, DataFrame බවට පත් කරන function එකයි. Data scientists ලා සාමාන්‍යයෙන් DataFrame එකක් ගබඩා කරන විචල්‍යය (variable) සඳහා <span class="key-term">`df`</span> යන නම භාවිතා කරයි.
+            </p>
+            
+            <h3> ක්‍රමය 2: CSV ගොනුවකින් DataFrame සෑදීම (වඩාත් සුලභ ක්‍රමය)</h3>
+            <p>
+                සැබෑ ලෝකයේ ව්‍යාපෘති වලදී, දත්ත බොහෝ විට අපට ලැබෙන්නේ CSV, Excel, বা database වැනි බාහිර මූලාශ්‍ර වලිනි. Pandas සතුව මෙම සියලුම මූලාශ්‍ර වලින් දත්ත කියවීම සඳහා විශේෂිත functions ඇත. අපගේ දත්ත `students.csv` නමැති CSV ගොනුවක තිබේ නම්, එය DataFrame එකකට load කරගන්නේ මෙසේය.
+            </p>
+             <div class="code-concept">
+                <span class="comment"># 1. Import pandas library</span><br>
+                import pandas as pd<br><br>
+                <span class="comment"># 2. Load the data from the CSV file using pd.read_csv()</span><br>
+                <span class="comment"># Make sure 'students.csv' is in the same folder as your Python script</span><br>
+                df = pd.read_csv('students.csv')<br><br>
+                <span class="comment"># 3. Print the DataFrame</span><br>
+                print(df)
+            </div>
+            <p>
+                මෙහිදී <span class="key-term">`pd.read_csv()`</span> function එක මගින්, ලබාදුන් ගොනුව කියවා, එහි ඇති දත්ත ස්වයංක්‍රීයවම DataFrame එකක් බවට පත් කරයි. මෙය අතිශයින්ම බලවත් සහ පහසු ක්‍රමයකි.
+            </p>
+
+            <h2>Columns Select කිරීම, head() සහ describe() යොදාගැනීම</h2>
+            <p>
+                නියමයි! දැන් අපේ දත්ත DataFrame එකක් තුළට පැමිණ ඇත. ඕනෑම data analyst කෙනෙක් දත්ත load කළ පසු කරන පළමුම දෙය වන්නේ, එය නිවැරදිව load වී ඇත්දැයි පරීක්ෂා කර, දත්ත පිළිබඳ මූලික අවබෝධයක් ලබා ගැනීමයි. මේ සඳහා Pandas සතුව ඉතා ප්‍රයෝජනවත් functions කිහිපයක් තිබේ.
+            </p>
+
+            <h3>`.head()` - දත්තවල පෙරදසුනක්</h3>
+            <p>
+                අපගේ dataset එකේ පේළි (rows) මිලියනයක් තිබුනේ නම්, `print(df)` මගින් සම්පූර්ණ dataset එකම print කිරීම ප්‍රායෝගික නොවේ. <span class="key-term">`.head()`</span> method එක මගින් අපට dataset එකේ <span class="key-term">මුල් පේළි 5</span> පමණක් පෙන්වයි. මෙය දත්ත නිවැරදිව load වී ඇත්ද, තීරු නම් (column names) නිවැරදිද යන්න ඉක්මනින් බලා ගැනීමට ඇති හොඳම ක්‍රමයයි.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Display the first 5 rows of the DataFrame</span><br>
+                print(df.head())
+            </div>
+            <p>
+                ඔබට මුල් පේළි 3ක් පමණක් බැලීමට අවශ්‍ය නම්, `df.head(3)` ලෙස වරහන් තුළ ඔබට අවශ්‍ය පේළි ගණන ලබා දිය හැක. (මීට සමාන <span class="key-term">`.tail()`</span> method එක මගින් අවසාන පේළි 5 පෙන්වයි.)
+            </p>
+            
+            <h3>`.shape` - දත්තවල ප්‍රමාණය</h3>
+            <p>
+                DataFrame එකේ පේළි සහ තීරු කීයක් තිබේදැයි දැනගැනීමට <span class="key-term">`.shape`</span> attribute එක භාවිතා කළ හැක. මෙය function එකක් නොවන නිසා, වරහන් () අවශ්‍ය නොවේ.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Get the dimensions of the DataFrame (rows, columns)</span><br>
+                print(df.shape) <br>
+                <span class="comment"># Output for our data will be: (10, 5)</span>
+            </div>
+            <p>
+                මෙම ප්‍රතිදානයෙන් (10, 5) අපට කියවෙන්නේ, අපගේ dataset එකේ පේළි 10ක් සහ තීරු 5ක් ඇති බවයි.
+            </p>
+
+            <h3>`.describe()` - සංඛ්‍යානමය සාරාංශය</h3>
+            <p>
+                මෙය Pandas වල ඇති මැජික් එකක් වැනි function එකකි. <span class="key-term">`.describe()`</span> method එක මගින්, අපගේ DataFrame එකේ ඇති <span class="key-term">සංඛ්‍යාත්මක (numerical) තීරු</span> සඳහා වැදගත් සංඛ්‍යානමය අගයන් රැසක සාරාංශයක් එකවර ජනනය කරයි.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Generate descriptive statistics for numerical columns</span><br>
+                print(df.describe())
+            </div>
+            <p>
+                මෙම විධානය මගින් ලැබෙන ප්‍රතිදානය මුලදී ටිකක් සංකීර්ණ ලෙස පෙනුනත්, එය ඉතා වටිනා තොරතුරු සපයයි. අපි එය බිඳ දමා තේරුම් ගනිමු.
+            </p>
+            <div class="table-responsive shadow-sm">
+                <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Statistic</th>
+                            <th>Math</th>
+                            <th>Science</th>
+                            <th>...</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>count</strong></td><td>10.0</td><td>10.0</td><td>...</td></tr>
+                        <tr><td><strong>mean</strong></td><td>82.7</td><td>84.1</td><td>...</td></tr>
+                        <tr><td><strong>std</strong></td><td>10.4</td><td>8.9</td><td>...</td></tr>
+                        <tr><td><strong>min</strong></td><td>65.0</td><td>70.0</td><td>...</td></tr>
+                        <tr><td><strong>25%</strong></td><td>75.7</td><td>78.5</td><td>...</td></tr>
+                        <tr><td><strong>50%</strong></td><td>82.5</td><td>83.5</td><td>...</td></tr>
+                        <tr><td><strong>75%</strong></td><td>91.0</td><td>89.5</td><td>...</td></tr>
+                        <tr><td><strong>max</strong></td><td>98.0</td><td>98.0</td><td>...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><span class="key-term">count:</span> එම තීරුවේ ඇති හිස් නොවන (non-empty) අගයන් ගණන.</li>
+                <li><span class="key-term">mean:</span> එම තීරුවේ ඇති සියලුම අගයන්ගේ සාමාන්‍යය (average). (උදා: ගණිතය සඳහා සාමාන්‍ය ලකුණ 82.7කි).</li>
+                <li><span class="key-term">std:</span> සම්මත අපගමනය (Standard Deviation). මෙය අගයන්, සාමාන්‍යයෙන් කොපමණ දුරකට පැතිරී ඇත්දැයි මනින මිම්මකි.</li>
+                <li><span class="key-term">min:</span> එම තීරුවේ ඇති කුඩාම අගය (minimum). (උදා: ගණිතය සඳහා ලැබුණු අඩුම ලකුණ 65).</li>
+                <li><span class="key-term">25% (Q1):</span> දත්ත වලින් 25%ක් මෙම අගයට වඩා අඩුය.</li>
+                <li><span class="key-term">50% (Q2/Median):</span> මධ්‍යස්ථය. දත්ත වලින් හරියටම 50%ක් මෙම අගයට වඩා අඩුය. මෙය සාමාන්‍යයට වඩා සමහර විට දත්තවල කේන්ද්‍රය මැනීමට හොඳ මිම්මකි.</li>
+                <li><span class="key-term">75% (Q3):</span> දත්ත වලින් 75%ක් මෙම අගයට වඩා අඩුය.</li>
+                <li><span class="key-term">max:</span> එම තීරුවේ ඇති විශාලතම අගය (maximum). (උදා: ගණිතය සඳහා ලැබුණු ඉහළම ලකුණ 98).</li>
+            </ul>
+            <p>
+                මෙම `.describe()` ප්‍රතිදානය දෙස එක බැල්මක් හෙලීමෙන් පමණක්, අපට අපගේ දත්තවල ව්‍යාප්තිය, පරාසය, සහ කේන්ද්‍රීය ප්‍රවණතා පිළිබඳව ඉතා හොඳ චිත්‍රයක් මවා ගත හැකිය.
+            </p>
+
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">Fantastic! You are now a Pandas user!</h4>
+                  <p>ඔබ දැන් Python හි බලවත්ම data analysis library එක වන Pandas භාවිතා කිරීමට ඔබගේ පළමු පියවර තබා ඇත. ඔබ දත්ත load කිරීමටත්, `head()` සහ `describe()` වැනි විධාන මගින් එය පරීක්ෂා කිරීමටත් දනී. දැන් අපගේ DataFrame එක සූදානම්. ඊළඟ පියවර වන්නේ, Machine Learning model එකට "කවා" දීම සඳහා මෙම දත්ත නිවැරදිව කොටස් වලට වෙන් කිරීමයි.</p>
+                  <hr>
+                  <p class="mb-0">Let's prepare the data for the model.</p>
+                </div>
+                <a href="module4.html" class="btn btn-primary btn-lg mt-3">Go to Module 4: Features සහ Target වෙන් කිරීම →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

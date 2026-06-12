@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 5 වන කොටස. ස්ථාවර Arrays සහ ගතික Vectors භාවිතයෙන් දත්ත එකතු ගබඩා කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C++ Arrays Sinhala, C++ Vector, array vs vector, learn C++, ego-techworld">
+    <title>Module 5: Arrays & Vectors - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 5 – Arrays & Vectors</h1>
+            <p class="mb-0">දත්ත එකතු</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Arrays</h2>
+                <p>Array යනු එකම වර්ගයේ අයිතම (elements) නිශ්චිත සංඛ්‍යාවක් ගබඩා කිරීමට භාවිතා කරන දත්ත ව්‍යුහයකි. Array එකක් නිර්මාණය කරන විට එහි ප්‍රමාණය (size) ලබා දිය යුතු අතර, පසුව එම ප්‍රමාණය වෙනස් කළ නොහැක.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Vectors</h2>
+                <p>Vector යනු C++ Standard Template Library (STL) හි ඇති, ගතිකව ප්‍රමාණය වෙනස් කළ හැකි array එකකි (dynamic array). එනම්, එහි ප්‍රමාණය ස්ථාවර නොවන අතර, අවශ්‍ය පරිදි අංග (elements) එකතු කරන විට සහ ඉවත් කරන විට එහි ප්‍රමාණය ස්වයංක්‍රීයව වෙනස් වේ. Vector භාවිතා කිරීමට <code>&lt;vector&gt;</code> header file එක include කරගත යුතුය.</p>
+                <div class="alert alert-info">
+                    <strong>Array vs. Vector - ප්‍රධාන වෙනස්කම්</strong>
+                    <ul>
+                        <li><strong>Size:</strong> Array එකක ප්‍රමාණය ස්ථාවරයි (fixed). Vector එකක ප්‍රමාණය ගතිකයි (dynamic).</li>
+                        <li><strong>Memory:</strong> Arrays, stack මතකය භාවිතා කරන අතර, Vectors, heap මතකය භාවිතා කරයි (වඩාත් නම්‍යශීලී).</li>
+                        <li><strong>Functionality:</strong> Vectors මගින් <code>push_back()</code>, <code>pop_back()</code>, <code>size()</code> වැනි පහසු functions רבותක් ලබා දේ.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. Integer Array එකක් සෑදීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    // An array of 4 integers
+    int numbers[4] = {10, 20, 30, 40};
+    std::cout << "The first element is: " << numbers[0];
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The first element is: 10</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Array එකක අගයක් වෙනස් කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[4] = {10, 20, 30, 40};
+    numbers[1] = 25; // Change the second element
+    std::cout << "The new second element is: " << numbers[1];
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The new second element is: 25</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Array එකක් හරහා Loop කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {1, 2, 3, 4, 5}; // Size is automatically determined
+    for (int i = 0; i < 5; ++i) {
+        std::cout << numbers[i] << " ";
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>1 2 3 4 5 </code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. Array එකක ප්‍රමාණය සෙවීම (`sizeof`)</h5><p>Array එකක ඇති මුළු bytes ගණන, එක් අංගයක bytes ගණනින් බෙදීමෙන් ප්‍රමාණය ලබාගත හැක.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {10, 20, 30, 40, 50};
+    int size = sizeof(numbers) / sizeof(numbers[0]);
+    std::cout << "The size of the array is: " << size;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The size of the array is: 5</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Range-based `for` Loop (C++11)</h5><p>Array එකක් හරහා loop කිරීමට ඇති පහසු ක්‍රමයකි.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {1, 2, 3};
+    for (int number : numbers) {
+        std::cout << number << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>1</code><br><code>2</code><br><code>3</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Vector එකක් සෑදීම</h5><p>Vector භාවිතා කිරීමට, <code>&lt;vector&gt;</code> header file එක include කළ යුතුය.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; vec = {10, 20};
+    std::cout << "First element: " << vec[0];
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>First element: 10</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Vector එකකට නව අංගයක් එකතු කිරීම (`.push_back()`)</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::string&gt; fruits;
+    fruits.push_back("Apple");
+    fruits.push_back("Banana");
+    std::cout << "The vector has " << fruits.size() << " elements.";
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The vector has 2 elements.</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Vector එකක ප්‍රමාණය සෙවීම (`.size()`)</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; numbers = {1, 2, 3, 4};
+    std::cout << "Vector size: " << numbers.size();
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Vector size: 4</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Vector එකක් හරහා Loop කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::vector&lt;std::string&gt; fruits = {"Apple", "Banana"};
+    for (const std::string& fruit : fruits) {
+        std::cout << fruit << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Apple</code><br><code>Banana</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Vector එකකින් අවසාන අංගය ඉවත් කිරීම (`.pop_back()`)</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; numbers = {10, 20, 30};
+    numbers.pop_back(); // Removes the last element (30)
+    
+    std::cout << "Elements after pop_back: ";
+    for (int num : numbers) {
+        std::cout << num << " ";
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Elements after pop_back: 10 20 </code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module4.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module6.html" class="btn btn-primary">ඊළඟ කොටස: Loops →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

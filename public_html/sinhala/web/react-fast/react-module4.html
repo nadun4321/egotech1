@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 4: React State හඳුන්වා දීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 4: React State හඳුන්වා දීම</h1>
+        <p class="lead">React app එකක දත්ත ගබඩා කිරීමට සහ වෙනස් කිරීමට භාවිතා කරන මූලිකම සංකල්පය වන State ගැන ඉගෙන ගනිමු.</p>
+        <hr>
+
+        <h2>State යනු කුමක්ද?</h2>
+        <p><strong>State</strong> යනු React component එකකට අදාළ දත්ත (data) තබාගන්නා JavaScript object එකකි. Component එකක State එක වෙනස් වූ විට, React ස්වයංක්‍රීයව එම component එක නැවත render කර (re-render), UI එක යාවත්කාලීන කරයි. අපගේ Counter App එකේදී, counter එකේ වත්මන් අගය (0, 1, 2, ...) යනු එහි State එකයි.</p>
+
+        <h3>State අවශ්‍ය වන්නේ ඇයි? (Why is State Necessary?)</h3>
+        <p>සාමාන්‍ය JavaScript variable එකක් (`let count = 0;`) භාවිතා කර මෙය කළ නොහැක්කේ ඇයි? ඊට හේතුව, React UI එක යාවත්කාලීන කරන්නේ component එකක් re-render වූ විට පමණි. <strong>සාමාන්‍ය JavaScript variable එකක අගය වෙනස් වූ විට, React එය හඳුනා නොගන්නා අතර, component එක re-render නොකරයි.</strong> එනිසා UI එකේ පෙන්වන අගය වෙනස් නොවේ.</p>
+        <p>නමුත්, `useState` මගින් සාදන state variable එකක්, setter function එක (උදා: `setCount`) මගින් වෙනස් කළ විට, React එම වෙනස හඳුනාගෙන, අදාළ component එක re-render කර, UI එකේ පෙන්වන අගය යාවත්කාලීන කරයි. මෙය React හි මූලිකම ක්‍රියාකාරීත්වයයි.</p>
+        
+        <h2>useState Hook</h2>
+        <p>Functional components වලට state එකතු කිරීම සඳහා React මගින් අපට <strong>Hooks</strong> නම් විශේෂ functions ලබා දේ. State එකක් නිර්මාණය කිරීමට අප භාවිතා කරන්නේ <code>useState</code> නම් Hook එකයි.</p>
+        
+        <h3>`useState` භාවිතා කරන ආකාරය</h3>
+        <p>පළමුව, අප එය React වෙතින් `import` කරගත යුතුය. ඉන්පසු, `useState` function එක call කිරීමෙන් අපට state variable එකක් සහ එය යාවත්කාලීන කරන function එකක් ලැබේ.</p>
+        <pre class="bg-light p-3 rounded"><code>import { useState } from 'react';
+
+function MyComponent() {
+  // Array Destructuring Syntax
+  const [count, setCount] = useState(0);
+  // ...
+}
+</code></pre>
+        <ul>
+            <li><code>import { useState } from 'react';</code>: React වෙතින් `useState` Hook එක ලබාගැනීම.</li>
+            <li><code>const [count, setCount]</code>: මෙය JavaScript වල "Array Destructuring" නම් ක්‍රමයයි. `useState(0)` මගින් items දෙකක් සහිත array එකක් return කරයි: `[0, function]` . මෙහිදී, පළමු item එක (වත්මන් state අගය) `count` නම් variable එකටත්, දෙවන item එක (state update කරන function එක) `setCount` නම් variable එකටත් ලබා දෙයි.</li>
+            <li><code>useState(0)</code>: State එකේ ආරම්භක අගය `0` ලෙස ලබා දීම.</li>
+        </ul>
+        <hr>
+        <h2>Counter App එකට State එකතු කිරීම</h2>
+        <p>දැන්, අපගේ `src/App.jsx` ගොනුවට `useState` Hook එක භාවිතා කර counter එකේ අගය සඳහා state එකක් නිර්මාණය කරමු. ඉන්පසු, JSX එක තුල hard-code කර තිබූ `0` වෙනුවට, අප සෑදූ `count` state variable එක යොදමු.</p>
+
+        <pre class="bg-light p-3 rounded"><code>// src/App.jsx
+
+import { useState } from 'react'; // 1. useState import කරන්න
+
+function App() {
+  // 2. count නමින් state variable එකක් සාදන්න
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div className="container mt-5"&gt;
+      &lt;div className="row justify-content-center"&gt;
+        &lt;div className="col-md-6"&gt;
+          &lt;div className="card text-center"&gt;
+            &lt;div className="card-header"&gt;
+              React Counter App
+            &lt;/div&gt;
+            &lt;div className="card-body"&gt;
+              {/* 3. Hard-coded 0 වෙනුවට state variable එක යොදන්න */}
+              &lt;h1 className="display-1"&gt;{count}&lt;/h1&gt; 
+            &lt;/div&gt;
+            &lt;div className="card-footer"&gt;
+              &lt;button className="btn btn-success me-2"&gt;Plus (+)&lt;/button&gt;
+              &lt;button className="btn btn-warning me-2"&gt;Reset&lt;/button&gt;
+              &lt;button className="btn btn-danger"&gt;Minus (-)&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre>
+        <p>JavaScript variables, JSX තුල පෙන්වීමට curly braces <code>{...}</code> භාවිතා කරන බව සලකන්න.</p>
+        
+        <h2>ප්‍රතිඵලය (Result)</h2>
+        <p>මෙම වෙනස save කළ විට, ඔබගේ browser එකේ පෙනුමේ කිසිදු වෙනසක් සිදු නොවේ. නමුත් දැන්, counter එකේ අගය පෙන්වන්නේ hard-code කළ අගයක් ලෙස නොව, React state එක මගිනි. ඊළඟ පාඩමේදී, බොත්තම් click කළ විට මෙම state එක වෙනස් කරන ආකාරය ඉගෙන ගනිමු.</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

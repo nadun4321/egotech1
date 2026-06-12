@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Functional Components - React Tutorial</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .tutorial-container {
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">EgoTECH</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/index.php">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/jobs.php">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/services.php">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/projects.php">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/courses.php">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/about.php">About</a></li>
+        </ul>
+        <a href="https://egotechworld.com/" class="btn btn-outline-dark">Login</a>
+      </div>
+    </div>
+  </nav>
+    <div class="container tutorial-container my-5">
+        
+        <header class="pb-3 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 3</li>
+                </ol>
+            </nav>
+            <h1 class="h2">Module 3: Functional Components</h1>
+            <p class="lead text-muted">Now we get to the core concept of React: components. Think of them as custom, reusable HTML tags that you create.</p>
+        </header>
+
+        <main>
+            <section id="what-is-a-component" class="mb-5">
+                <h2 class="h4">1. What is a Component? 🧩</h2>
+                <p>A <strong>component</strong> is an independent, reusable piece of UI. It’s like a JavaScript function that returns a chunk of JSX. The main idea is to break down your entire user interface into smaller, manageable pieces.</p>
+                <p>For example, a typical webpage could be broken down into components like `<Header>`, `<Sidebar>`, `<Article>`, and `<Footer>`. Each component manages its own structure and logic, making your code much easier to understand and maintain.</p>
+                <div class="alert alert-info">
+                    <strong>Analogy:</strong> Think of components as Lego bricks. You can build small, simple bricks, and then combine them to create complex structures.
+                </div>
+            </section>
+
+            <section id="creating-component" class="mb-5">
+                <h2 class="h4">2. Creating Your First Component</h2>
+                <p>The simplest way to create a React component is to write a JavaScript function. This is called a <strong>functional component</strong>.</p>
+                <p>A valid functional component:</p>
+                <ul>
+                    <li>Is a standard JavaScript function.</li>
+                    <li>Its name <strong>must start with a capital letter</strong> (e.g., `MyComponent`, not `myComponent`). This is how React distinguishes components from regular HTML tags.</li>
+                    <li>It returns JSX that describes the UI.</li>
+                </ul>
+                <p>Let's create a `Greeting` component:</p>
+<pre><code class="language-javascript">
+// This is a functional component
+function Greeting() {
+  return &lt;h1&gt;Welcome to my app!&lt;/h1&gt;;
+}
+</code></pre>
+            </section>
+
+            <section id="composing-components" class="mb-5">
+                <h2 class="h4">3. Composing and Rendering Components</h2>
+                <p>Once you have a component, you can use it just like a regular HTML tag. The real power of React comes from <strong>composing</strong> components—placing components inside other components.</p>
+                <p>Let's create a main `App` component that uses our `Greeting` component. Then, we'll render the `App` component to the DOM.</p>
+<pre><code class="language-javascript">
+// 1. Define a simple component
+function Greeting() {
+  return &lt;h1&gt;Welcome to my app!&lt;/h1&gt;;
+}
+
+// 2. Define a main App component that USES the Greeting component
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Greeting /&gt;
+      &lt;p&gt;This is the main application content.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// 3. Render the main App component to the root div
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(&lt;App /&gt;);
+</code></pre>
+                <p class="mt-3">In this example, `<Greeting />` is used inside `App`. This is called composition. By building small, focused components and composing them together, you can create complex UIs from simple, manageable parts.</p>
+            </section>
+            
+            <nav class="d-flex justify-content-between mt-5">
+                <a href="module2.html" class="btn btn-outline-secondary">&larr; Back to Module 2</a>
+                <a href="module4.html" class="btn btn-primary">Go to Module 4: Props &rarr;</a>
+            </nav>
+        </main>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

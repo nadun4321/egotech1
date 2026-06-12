@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6 - Customer & Sales Module</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+
+        /* CHANGE: Removed all custom code and command-block styles. Prism now handles all code styling. */
+        .sinhala-note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 6: Customer & Sales Module</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>1. Create <code>customers</code> Table & Model</h4></div>
+        <div class="card-body">
+            <p>POS පද්ධතියේ පාරිභෝගිකයන්ගේ තොරතුරු ගබඩා කිරීමට table එකක් අවශ්‍යයි. අපි මේ සඳහා Model සහ Migration එකවර සාදා ගනිමු.</p>
+            <pre><code class="language-bash">php artisan make:model Customer -m</code></pre>
+            <p>ඉහත command එකේ ඇති <code>-m</code> flag එක මගින් <code>Customer</code> model එක සමගම ඊට අදාළ migration file එකද සාදා දෙනු ලබයි.</p>
+            <p>දැන් <code>database/migrations/</code> තුල සෑදුණු <code>..._create_customers_table.php</code> file එකට අවශ්‍ය columns එකතු කරමු.</p>
+            <p><strong>File:</strong> <code>database/migrations/..._create_customers_table.php</code></p>
+            <pre><code class="language-php">
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('customers', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('phone')->nullable();
+            $table->timestamps();
+        });
+    }
+    // ...
+};
+            </code></pre>
+            <p>දැන්, table එක database එකේ සෑදීමට migrate command එක run කරන්න.</p>
+            <pre><code class="language-bash">php artisan migrate</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>2. Add Customer Form (Conceptual)</h4></div>
+        <div class="card-body">
+            <p>නව Customer කෙනෙක් ඇතුලත් කිරීමට අවශ්‍ය form එක සහ logic එක, Module 5 හිදී Products සඳහා අප සෑදූ CRUD ක්‍රියාවලියට බොහෝ සෙයින් සමාන වේ.</p>
+            <p>ඒ සඳහා <code>CustomerController</code> එකක්, <code>Route::resource('customers', ...)</code> එකක්, සහ <code>index.blade.php</code>, <code>create.blade.php</code> වැනි views අවශ්‍ය වනු ඇත. මෙම කොටසේදී අපි ප්‍රධාන වශයෙන් database relationships ගැන අවධානය යොමු කරන බැවින්, එම CRUD කොටස ඔබ විසින්ම කිරීමට අභ්‍යාසයක් ලෙස තබමු.</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>3. Relationship Between Products, Customers, and Sales</h4></div>
+        <div class="card-body">
+            <p>Relational Database එකක වැදගත්ම කොටස වන්නේ tables අතර ඇති සම්බන්ධතාවයයි. අපගේ <code>sales</code> table එක, <code>products</code> සහ <code>customers</code> tables සමග සම්බන්ධ වේ.</p>
+            <ul>
+                <li>එක් <strong>Product</strong> එකකට <strong>Sales</strong> ගණනාවක් (Many) තිබිය හැක. (One-to-Many)</li>
+                <li>එක් <strong>Customer</strong> කෙනෙකුට <strong>Sales</strong> ගණනාවක් (Many) තිබිය හැක. (One-to-Many)</li>
+                <li>එක් <strong>Sale</strong> එකක් අයිති එක් <strong>Product</strong> එකකට සහ එක් <strong>Customer</strong> කෙනෙකුට පමණි. (Belongs To)</li>
+            </ul>
+            <p>මෙම සම්බන්ධතා Laravel Models තුල define කරමු.</p>
+            <hr>
+            <p><strong>Product Model:</strong> <code>app/Models/Product.php</code></p>
+            <pre><code class="language-php">
+// ...
+class Product extends Model
+{
+    // ...
+    public function sales()
+    {
+        return $this->hasMany(Sale::class);
+    }
+}
+            </code></pre>
+
+            <hr>
+            <p><strong>Customer Model:</strong> <code>app/Models/Customer.php</code></p>
+            <pre><code class="language-php">
+// ...
+class Customer extends Model
+{
+    // ...
+    public function sales()
+    {
+        return $this->hasMany(Sale::class);
+    }
+}
+            </code></pre>
+
+            <hr>
+            <p><strong>Sale Model:</strong> <code>app/Models/Sale.php</code> (මෙම model එක සාදා නොමැති නම් <code>php artisan make:model Sale</code> මගින් සාදන්න)</p>
+            <pre><code class="language-php">
+// ...
+class Sale extends Model
+{
+    // ...
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+}
+            </code></pre>
+            <p>මෙම relationships define කිරීමෙන්, අපට <code>$sale->product->name</code> ලෙස ඉතා පහසුවෙන් sale එකකට අදාළ product එකේ නම වැනි දත්ත ලබාගත හැක.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header"><h4>4. Sinhala Explanation of Relational DB</h4></div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Relational Database (සම්බන්ධිත දත්ත සමුදාය) යනු කුමක්ද?</h5>
+                <p>Relational Database කියන්නේ දත්ත, එකිනෙකට සම්බන්ධකම් ඇති වගු (tables) වල ගබඩා කරන ක්‍රමවේදයක්. එකම දේ නැවත නැවත ගබඩා කිරීම (data redundancy) අඩු කර, දත්ත කළමනාකරණය පහසු කිරීම මෙහි ප්‍රධාන අරමුණයි.</p>
+                <p><strong>පුස්තකාලයක උදාහරණයෙන් තේරුම් ගනිමු:</strong></p>
+                <p>හිතන්න පුස්තකාලයක පොත් ලොග් පොත් දෙකක් තියෙනවා.</p>
+                <ol>
+                    <li><strong>Members ලොග් පොත:</strong> සාමාජිකයන්ගේ විස්තර (නම, ලිපිනය, ID එක).</li>
+                    <li><strong>Books ලොග් පොත:</strong> පොත් වල විස්තර (පොතේ නම, කතෘ, පොතේ ID එක).</li>
+                </ol>
+                <p>දැන් සාමාජිකයෙක් පොතක් ගෙනියනකොට, ඒක සටහන් කරන්න වෙනම <strong>"Borrowed Books"</strong> ලොග් පොතක් තියෙනවා. මේ පොතේ, පොත ගෙනියන සාමාජිකයාගේ නම, ලිපිනය, පොතේ නම, කතෘ ඔක්කොම නැවත නැවත ලියනවා වෙනුවට, කෙටි ක්‍රමයක් පාවිච්චි කරනවා.</p>
+                <p>ඔවුන් ලියන්නේ "Member ID 101, Book ID 555 අරන් ගියා" කියලා විතරයි.</p>
+                <ul>
+                    <li><strong>Primary Key (ප්‍රාථමික යතුර):</strong>
+                        Members ලොග් පොතේ හැම සාමාජිකයෙකුටම තියෙන unique ID එක (e.g., Member ID 101) Primary Key එකක්. එයින් ඒ සාමාජිකයාව නිශ්චිතවම හඳුනාගන්න පුළුවන්.
+                    </li>
+                    <li><strong>Foreign Key (විදේශීය යතුර):</strong>
+                        "Borrowed Books" ලොග් පොතේ සටහන් කරපු Member ID 101 කියන එක Foreign Key එකක්. එය "Borrowed Books" table එක, "Members" table එකට <strong>සම්බන්ධ කරන</strong> යතුරයි. මේ ID එක දිහා බලලා, Members ලොග් පොතෙන් ඒ කවුද කියලා හරියටම හොයාගන්න පුළුවන්.
+                    </li>
+                </ul>
+                <p>අපේ POS system එකේ, <code>sales</code> table එකේ තියෙන <code>product_id</code> කියන්නේ අන්න ඒ වගේ Foreign Key එකක්. එය <code>products</code> table එකට සම්බන්ධයි.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module5.html" class="btn btn-secondary">&larr; Previous: Module 5</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 7 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

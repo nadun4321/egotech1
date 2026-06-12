@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Predictions ගැනීම | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 7 of our Sinhala Machine Learning course. Learn how to use your trained model to make predictions with the .predict() method. We'll add the predicted scores back to the DataFrame to compare actual vs. predicted results.">
+    <meta name="keywords" content="machine learning predictions, scikit-learn predict, model.predict(X), actual vs predicted, model evaluation sinhala, regression results, egotechworld, python predict">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module7.html">
+
+    <meta property="og:title" content="Module 7: Predictions ගැනීම">
+    <meta property="og:description" content="The moment of truth! Let's use our trained model to predict the final scores and see how well it performs by comparing its predictions to the actual results.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module7-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module7.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #e9f7ef;
+            border-left: 5px solid #198754;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #d63384;
+        }
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 7 of 10</p>
+            <h1>Predictions ගැනීම</h1>
+            <p class="lead mt-3">සත්‍යයේ මොහොත පැමිණ ඇත! අප පුහුණු කළ model එක භාවිතා කර, එහි අනාවැකි සැබෑ ලකුණු සමඟ සසඳා බලමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module6.html">Module 6</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 7: Predictions</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>පසුගිය මොඩියුලයේදී, අපි අපගේ Machine Learning ව්‍යාපෘතියේ වැදගත්ම ක්‍රියාවලියක් වන <span class="key-term">Model Training</span> සිදු කළෙමු. අපි අපගේ Linear Regression model එකට X (features) සහ y (target) දත්ත ලබා දී, `.fit()` method එක මගින් එය පුහුණු කළෙමු. එම ක්‍රියාවලිය අවසානයේ, අපගේ `model` object එක, විෂය ලකුණු සහ අවසාන ලකුණ අතර ඇති ගණිතමය සම්බන්ධතාවය "ඉගෙන" ගත්තේය. එය දැන් හිස් වස්තුවක් නොව, දැනුමෙන් සන්නද්ධ, පුහුණු වූ ආකෘතියකි.</p>
+            <p>
+                දැන් කුමක්ද? පුහුණුවෙන් පලක් නැත, එම දැනුම ප්‍රායෝගිකව භාවිතා නොකරන්නේ නම්. මෙම මොඩියුලයේදී, අපි අපගේ පුහුණු වූ model එකේ සැබෑ හැකියාව පරීක්ෂා කරමු. අපි එයට මින් පෙර නොදුටු දත්ත (හෝ අපගේ නඩුවේදී, එය පුහුණු වූ දත්තම) ලබා දී, අනාවැකි (predictions) පළ කරන ලෙස ඉල්ලා සිටිමු. ඉන්පසු, එම අනාවැකි කෙතරම් නිවැරදිදැයි සැබෑ ලෝකයේ ප්‍රතිඵල සමඟ සසඳා බලමු.
+            </p>
+
+            <h2>Predictions for All Students</h2>
+            <p>
+                Scikit-learn හි ඇති සුන්දරත්වය නම්, එහි ඇති සරල සහ ස්ථාවර භාවයයි. Model එකක් පුහුණු කිරීමට `.fit()` method එක භාවිතා කළා සේම, පුහුණු වූ model එකකින් අනාවැකි ලබා ගැනීමටද ඇත්තේ තවත් එක් සරල method එකකි: <span class="key-term">`.predict()`</span>.
+            </p>
+            
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> අපේ "ශිෂ්‍යයා" (model) දැන් Past Papers (training data) පාඩම් කර විභාගයට සූදානම්. `.predict()` method එක call කිරීම, හරියටම ඒ ශිෂ්‍යයාට අලුත් ප්‍රශ්න පත්‍රයක් (X) ලබා දී, "හරි, ඔයා පාඩම් කරපු දේවල් පාවිච්චි කරලා, මේ ප්‍රශ්න ටිකට උත්තර ලියන්න" කියා පවසනවා වැනිය. Model එක, තමන් ඉගෙනගත් `y = mX + c` සමීකරණය භාවිතා කර, ලබාදුන් එක් එක් X අගය සඳහා ඊට අනුරූප y අගය කුමක් විය යුතුදැයි ගණනය කර, අපට ප්‍රතිඵල ලබා දෙයි.</p>
+            </div>
+
+            <p>
+                `.predict()` method එක බලාපොරොත්තු වන්නේ එක් තර්කයක් (one argument) පමණි:
+            </p>
+            <ul>
+                <li><strong>Features (X):</strong> ඔබට අනාවැකි ලබා ගැනීමට අවශ්‍ය දත්ත. මෙහිදී, අපට අපගේ සියලුම ශිෂ්‍යයින් 10 දෙනා සඳහාම `FinalScore` එක predict කිරීමට අවශ්‍ය නිසා, අපි සම්පූර්ණ `X` DataFrame එකම එයට ලබා දෙන්නෙමු.</li>
+            </ul>
+
+            <div class="code-concept">
+                <span class="comment"># We continue from Module 6 where our 'model' is already trained.</span><br>
+                <span class="comment"># 'X' contains the Math, Science, and English scores for all students.</span><br><br>
+                
+                <span class="comment"># Get predictions for all students in our dataset</span><br>
+                predictions = model.predict(X)<br><br>
+
+                <span class="comment"># Print the predictions to see what they look like</span><br>
+                print(predictions)
+            </div>
+            <p>
+                මෙම code එක run කළ විට, ඔබට ලැබෙන ප්‍රතිදානය, Python ලැයිස්තුවක් හෝ NumPy array එකක් වැනි, සංඛ්‍යා සමූහයක් වනු ඇත.
+            </p>
+            <div class="code-concept" style="color: #61afef;">
+                [83.5 89.2 80.1 69.8 96.5 87.3 70.4 81.2 97.8 78.2]
+            </div>
+            <p>
+                මෙම array එකේ ඇති එක් එක් සංඛ්‍යාව, අපගේ මුල් `X` DataFrame එකේ තිබූ ඊට අනුරූප ශිෂ්‍යයා සඳහා model එක විසින් පුරෝකථනය කරන ලද `FinalScore` එක වේ. උදාහරණයක් ලෙස, `83.5` යනු පළමු ශිෂ්‍යයා සඳහා වන අනාවැකියයි, `89.2` යනු දෙවන ශිෂ්‍යයා සඳහා වන අනාවැකියයි, යනාදී වශයෙනි.
+            </p>
+
+            <h2>Add `PredictedScore` Column to DataFrame</h2>
+            <p>
+                ඉහත සංඛ්‍යා array එක ප්‍රයෝජනවත් වුවත්, එය තනිවම බැලූ විට, කුමන අනාවැකිය කුමන ශිෂ්‍යයාටද, සහ සැබෑ ලකුණ කුමක්දැයි සැසඳීම අපහසුය. විශ්ලේෂණය පහසු කර ගැනීම සඳහා, හොඳම පුරුද්දක් වන්නේ මෙම අනාවැකි, අපගේ මුල් DataFrame එකට නව තීරුවක් (new column) ලෙස එකතු කිරීමයි.
+            </p>
+            <p>
+                Pandas DataFrame එකකට නව තීරුවක් එකතු කිරීම ඉතා පහසුය. අපට අවශ්‍ය වන්නේ DataFrame එකට නව තීරු නමක් ලබා දී, එම තීරුවට අපගේ `predictions` array එක සමාන කිරීම පමණි.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># For easier comparison, let's add these predictions as a new column</span><br>
+                <span class="comment"># in our original DataFrame 'df'.</span><br><br>
+
+                df['PredictedScore'] = predictions<br><br>
+
+                <span class="comment"># Now, let's print the entire DataFrame to see our new column</span><br>
+                print(df)
+            </div>
+            <p>
+                මෙම සරල code පේළිය මගින්, Pandas විසින් `df` DataFrame එකේ `PredictedScore` නමින් නව තීරුවක් සාදා, අපගේ `predictions` array එකේ ඇති එක් එක් අගය, පිළිවෙලින්, DataFrame එකේ එක් එක් පේළියට ඇතුළත් කරයි.
+            </p>
+
+            <h2>Compare Actual vs Predicted Marks</h2>
+            <p>
+                දැන් තමයි අපගේ විශ්ලේෂණයේ වඩාත්ම සිත්ගන්නාසුළු කොටස. අපගේ DataFrame එකේ දැන් සැබෑ `FinalScore` (අපගේ y) සහ model එකේ `PredictedScore` යන දෙකම එකිනෙකට යාබදව ඇත. දැන් අපට ඒවා පහසුවෙන් සැසඳිය හැකිය.
+            </p>
+            <p>
+                ඉහත `print(df)` විධානයෙන් ලැබෙන ප්‍රතිදානය මේ ආකාරයෙන් දිස්වනු ඇත:
+            </p>
+            
+            <div class="table-responsive shadow-sm">
+                <table class="table table-striped table-hover text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>StudentID</th>
+                            <th>Math</th>
+                            <th>Science</th>
+                            <th>English</th>
+                            <th>FinalScore (Actual)</th>
+                            <th>PredictedScore</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>85</td><td>90</td><td>75</td><td><strong>83</strong></td><td><em>83.5</em></td></tr>
+                        <tr><td>2</td><td>92</td><td>88</td><td>85</td><td><strong>88</strong></td><td><em>89.2</em></td></tr>
+                        <tr><td>3</td><td>78</td><td>82</td><td>80</td><td><strong>80</strong></td><td><em>80.1</em></td></tr>
+                        <tr><td>4</td><td>65</td><td>70</td><td>72</td><td><strong>69</strong></td><td><em>69.8</em></td></tr>
+                        <tr><td>5</td><td>95</td><td>98</td><td>92</td><td><strong>95</strong></td><td><em>96.5</em></td></tr>
+                        </tbody>
+                </table>
+            </div>
+            <p>
+                මෙම වගුව දෙස බලන්න!
+            </p>
+            <ul>
+                <li><strong>ශිෂ්‍ය අංක 1:</strong> සැබෑ ලකුණ 83 යි. Model එක 83.5 ක් ලෙස predict කර ඇත. ඉතා ආසන්නයි!</li>
+                <li><strong>ශිෂ්‍ය අංක 2:</strong> සැබෑ ලකුණ 88 යි. Model එක 89.2 ක් ලෙස predict කර ඇත. වෙනස 1.2 ක් පමණි.</li>
+                <li><strong>ශිෂ්‍ය අංක 5:</strong> සැබෑ ලකුණ 95 යි. Model එක 96.5 ක් ලෙස predict කර ඇත. තවමත් ඉතා හොඳ අනාවැකියකි.</li>
+            </ul>
+            <p>
+                අපගේ model එක, කිසිදු ශිෂ්‍යයෙකු සඳහා 100% ක් නිවැරදි අනාවැකියක් පළ කර නැත. නමුත්, එය වැදගත් නොවේ. Machine Learning හි අරමුණ වන්නේ <span class="key-term">"දළ වශයෙන් නිවැරදි" (approximately correct)</span> වීමයි. අපගේ model එකේ අනාවැකි, සැබෑ ලකුණු වලට ඉතා ආසන්නව පිහිටා ඇත. මෙයින් පෙනී යන්නේ, අපගේ සරල Linear Regression model එක, විෂය ලකුණු සහ අවසාන ලකුණ අතර ඇති යටින් පවතින (underlying) රටාව සාර්ථකව ඉගෙනගෙන ඇති බවයි.
+            </p>
+            <p>
+                සැබෑ ලකුණ සහ පුරෝකථනය කළ ලකුණ අතර ඇති වෙනස <span class="key-term">දෝෂය (Error)</span> හෙවත් <span class="key-term">Residual</span> ලෙස හැඳින්වේ. Model එකක් කෙතරම් හොඳදැයි මැනීමේදී, මෙම දෝෂයන්ගේ සාමාන්‍යය (average error) කොපමණදැයි ගණනය කිරීම එක් ක්‍රමයකි. අපගේ කුඩා ව්‍යාපෘතියේදී, දෘශ්‍ය පරීක්ෂාවකින්ම (visual inspection) model එක හොඳින් ක්‍රියා කරන බව පැහැදිලිය.
+            </p>
+
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">Predictions are In!</h4>
+                  <p>විශිෂ්ටයි! ඔබ දැන් පුහුණු වූ ML model එකක් භාවිතා කර, අනාවැකි ලබාගෙන, එම ප්‍රතිඵල විශ්ලේෂණය කිරීමට දනී. අපගේ model එකේ අනාවැකි අපගේ DataFrame එකේ නව තීරුවක් ලෙස ඇත. දැන් අපගේ මුල් අරමුණ ඉටු කර ගැනීමට අවශ්‍ය සියලුම තොරතුරු අප සතුව ඇත: එනම්, පළමු ස්ථානය ලබා ගන්නේ කවුදැයි සොයා ගැනීමයි.</p>
+                  <hr>
+                  <p class="mb-0">Let's find the winner.</p>
+                </div>
+                <a href="module8.html" class="btn btn-primary btn-lg mt-3">Go to Module 8: Top Student (1st Place) Detection →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

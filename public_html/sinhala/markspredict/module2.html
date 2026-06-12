@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Dataset එකක් සාදනවා | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 2 of our Sinhala Machine Learning course. Learn how to create a dataset for your project, understand the difference between CSV/Excel and Python Dictionaries, and learn the critical concepts of Features and Target variables.">
+    <meta name="keywords" content="create dataset python, pandas dataframe sinhala, csv vs dictionary, features and target variable, machine learning data preparation, student marks dataset, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module2.html">
+
+    <meta property="og:title" content="Module 2: Dataset එකක් සාදනවා">
+    <meta property="og:description" content="The heart of Machine Learning is data. Learn how to structure, store, and understand your data by defining Features (X) and a Target (y).">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module2-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module2.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #e9f7ef;
+            border-left: 5px solid #28a745;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #dc3545;
+        }
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 2 of 10</p>
+            <h1>Dataset එකක් සාදනවා</h1>
+            <p class="lead mt-3">Machine Learning ව්‍යාපෘතියක පදනම වන්නේ දත්තයි. අපි අපේ project එකට අවශ්‍ය දත්ත නිර්මාණය කර, ඒවායේ ව්‍යුහය තේරුම් ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module1.html">Module 1</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 2: Dataset Creation</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>පළමු මොඩියුලයේදී අපි Machine Learning හි සිත්ගන්නාසුළු සංකල්පීය පැත්ත ගවේෂණය කළා. දැන්, අපි අපේ අත් dirty කරගෙන, ඕනෑම data science ව්‍යාපෘතියක වැදගත්ම සහ මූලිකම අංගය වන <span class="key-term">දත්ත (Data)</span> සමඟ වැඩ කිරීමට පටන් ගනිමු. දත්ත යනු අපගේ Machine Learning model එකේ "ඉන්ධන" (fuel) වැනිය. හොඳ තත්ත්වයේ, නිවැරදිව ව්‍යුහගත කරන ලද ඉන්ධන නොමැතිව, ලෝකයේ බලවත්ම එන්ජිමකට වුවද ක්‍රියා කළ නොහැක. ඒ ආකාරයටම, හොඳ දත්ත නොමැතිව, හොඳම ML ඇල්ගොරිතමයට පවා නිවැරදි අනාවැකි පළ කළ නොහැක.</p>
+            <p>මෙම මොඩියුලයේදී, අපි න්‍යායෙන් මිදී, ප්‍රායෝගිකව අපගේ "Predict 1st Place Student" ව්‍යාපෘතිය සඳහාම වෙන්වූ කුඩා, නමුත් අර්ථවත් දත්ත කට්ටලයක් (dataset) නිර්මාණය කරන්නෙමු. අපි දත්ත ගබඩා කළ හැකි විවිධ ආකෘති (formats) ගැන කතා කරන අතර, වඩාත්ම වැදගත් ලෙස, ML model එකකට "තේරෙන" භාෂාවෙන් දත්ත වෙන් කරන්නේ කෙසේදැයි ඉගෙන ගනිමු.</p>
+
+            <h2>Students 10 දෙනාගේ Subject Marks</h2>
+            <p>
+                අපි ඉගෙනීමේ ක්‍රියාවලියේදී සිටින නිසා, අති විශාල, සංකීර්ණ dataset එකක් සමඟ වැඩ ආරම්භ කිරීමෙන් පලක් නැත. ඒ වෙනුවට, අපට පහසුවෙන් තේරුම් ගත හැකි, කළමනාකරණය කළ හැකි කුඩා dataset එකකින් ආරම්භ කිරීම වඩාත් සුදුසුය. අපි ශිෂ්‍යයින් 10 දෙනෙකුගෙන් යුත් කල්පිත පන්තියක් සලකා බලමු. අපගේ model එක පුහුණු කිරීම සඳහා, අපට එක් එක් ශිෂ්‍යයා පිළිබඳ තොරතුරු කිහිපයක් අවශ්‍ය වේ.
+            </p>
+            <p>
+                අපට අවශ්‍ය දත්ත මොනවාද? අපගේ ඉලක්කය වන්නේ ශිෂ්‍යයෙකුගේ අවසාන ලකුණ (Final Score) පුරෝකථනය කිරීමයි. එය පුරෝකථනය කිරීමට අපට භාවිතා කළ හැක්කේ කුමක්ද? අපට ඔවුන්ගේ විවිධ විෂයයන් සඳහා වන ලකුණු භාවිතා කළ හැකිය. අපි මෙහිදී මූලික විෂයයන් තුනක් සලකා බලමු:
+            </p>
+            <ul>
+                <li><strong>ගණිතය (Math)</strong></li>
+                <li><strong>විද්‍යාව (Science)</strong></li>
+                <li><strong>ඉංග්‍රීසි (English)</strong></li>
+            </ul>
+            <p>
+                මෙම විෂයයන් තුනේ ලකුණු මත පදනම්ව, ශිෂ්‍යයෙකුගේ අවසාන ලකුණ (Final Score) පුරෝකථනය කිරීමට අපි උත්සාහ කරමු. මතක තබා ගන්න, <span class="key-term">model එක පුහුණු කිරීම සඳහා, අපට මෙම සියලු දත්ත, එනම් විෂය ලකුණු සහ ඊට අනුරූප සැබෑ අවසාන ලකුණ යන දෙකම අවශ්‍ය වේ.</span> මෙය "லேபிளிடப்பட்ட දත්ත" (Labeled Data) ලෙස හැඳින්වේ. එනම්, අපට "ප්‍රශ්න" (විෂය ලකුණු) සහ "පිළිතුරු" (සැබෑ අවසාන ලකුණ) යන දෙකම තිබිය යුතුය, එවිට model එකට ප්‍රශ්න සහ පිළිතුරු අතර සම්බන්ධය ඉගෙන ගත හැකිය.
+            </p>
+            <p>
+                අපගේ කල්පිත dataset එක මෙන්න මේ වගේ දිස්වනු ඇත:
+            </p>
+
+            <div class="table-responsive shadow-sm">
+                <table class="table table-striped table-hover text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">StudentID</th>
+                            <th scope="col">Math</th>
+                            <th scope="col">Science</th>
+                            <th scope="col">English</th>
+                            <th scope="col">FinalScore</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>85</td><td>90</td><td>75</td><td>83</td></tr>
+                        <tr><td>2</td><td>92</td><td>88</td><td>85</td><td>88</td></tr>
+                        <tr><td>3</td><td>78</td><td>82</td><td>80</td><td>80</td></tr>
+                        <tr><td>4</td><td>65</td><td>70</td><td>72</td><td>69</td></tr>
+                        <tr><td>5</td><td>95</td><td>98</td><td>92</td><td>95</td></tr>
+                        <tr><td>6</td><td>88</td><td>85</td><td>89</td><td>87</td></tr>
+                        <tr><td>7</td><td>71</td><td>75</td><td>68</td><td>71</td></tr>
+                        <tr><td>8</td><td>80</td><td>78</td><td>83</td><td>80</td></tr>
+                        <tr><td>9</td><td>98</td><td>95</td><td>97</td><td>97</td></tr>
+                        <tr><td>10</td><td>75</td><td>80</td><td>79</td><td>78</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>CSV/Excel vs Python Dictionary → DataFrame</h2>
+            <p>
+                දැන් අපට දත්ත තිබේ. නමුත්, පරිගණකයකට, විශේෂයෙන්ම Python program එකකට, මෙම දත්ත ලබා දෙන්නේ කෙසේද? දත්ත ගබඩා කිරීමට සහ හුවමාරු කිරීමට විවිධ ක්‍රම තිබේ. අපි බහුලව භාවිතා වන ක්‍රම කිහිපයක් සහ අපගේ ව්‍යාපෘතිය සඳහා හොඳම ක්‍රමය කුමක්දැයි බලමු.
+            </p>
+
+            <h3>Excel / CSV Files</h3>
+            <p>
+                බොහෝ දෙනෙක් දත්ත සමඟ වැඩ කිරීම ආරම්භ කරන්නේ Microsoft Excel හෝ Google Sheets වැනි පැතුරුම්පත් (spreadsheet) මෘදුකාංග සමඟයි. ඉහත වගුව Excel sheet එකක නිර්මාණය කිරීම ඉතා පහසුය. මෙය දත්ත දෘශ්‍යමානව බැලීමට, අතින් සංස්කරණය කිරීමට, සහ සරල ගණනය කිරීම් කිරීමට ઉત્તમ ක්‍රමයකි.
+            </p>
+            <p>
+                ව්‍යාපෘති වලදී දත්ත හුවමාරු කිරීම සඳහා, <span class="key-term">CSV (Comma-Separated Values)</span> ගොනු ආකෘතිය බහුලව භාවිතා වේ. CSV යනු සරල text ගොනුවකි. එහි එක් එක් පේළිය වගුවේ පේළියක් නියෝජනය කරන අතර, එක් එක් තීරුවේ අගයන් කොමාවකින් (,) වෙන් කරනු ලැබේ. ඉහත දත්ත CSV ගොනුවක මෙසේ දිස්වනු ඇත:
+            </p>
+            <div class="code-concept">
+                StudentID,Math,Science,English,FinalScore
+                1,85,90,75,83
+                2,92,88,85,88
+                3,78,82,80,80
+                ...
+            </div>
+            <p>
+                CSV වල ඇති වාසිය නම්, එය ඕනෑම program එකකට පාහේ කියවිය හැකි, ඉතා සරල සහ විශ්වීය (universal) ආකෘතියක් වීමයි. අපගේ Python program එකටද CSV ගොනුවකින් දත්ත පහසුවෙන් කියවිය හැක.
+            </p>
+
+            <h3>Python Dictionary</h3>
+            <p>
+                අපගේ දත්ත Python program එකක් තුළම කෙලින්ම ගබඩා කිරීමටද හැකිය. இதற்காக Python වල ඇති <span class="key-term">Dictionary</span> නම් දත්ත ව්‍යුහය (data structure) භාවිතා කළ හැක. Dictionary එකක, 'යතුර' (key) සහ 'අගය' (value) යුගල ලෙස දත්ත ගබඩා කෙරේ. අපගේ ශිෂ්‍ය දත්ත Dictionary එකක මෙසේ ගබඩා කළ හැකිය:
+            </p>
+            <div class="code-concept">
+<pre>
+student_data = {
+    'StudentID': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Math': [85, 92, 78, 65, 95, 88, 71, 80, 98, 75],
+    'Science': [90, 88, 82, 70, 98, 85, 75, 78, 95, 80],
+    'English': [75, 85, 80, 72, 92, 89, 68, 83, 97, 79],
+    'FinalScore': [83, 88, 80, 69, 95, 87, 71, 80, 97, 78]
+}
+</pre>
+            </div>
+            <p>
+                මෙහිදී, 'Math' යනු key එක වන අතර, `[85, 92, ...]` යනු ඊට අදාළ අගයන් සහිත ලැයිස්තුව (list) වේ. මෙසේ program එක තුළම දත්ත තබා ගැනීම, කුඩා, වෙනස් නොවන datasets සඳහා පහසු ක්‍රමයකි.
+            </p>
+            
+            <h3>Data Science හි රන් ප්‍රමිතිය: Pandas DataFrame</h3>
+            <p>
+                ඉහත ක්‍රම දෙකම හොඳ වුවත්, Data Science සහ Machine Learning වලදී දත්ත සමඟ වැඩ කිරීම සඳහා වන <span class="key-term">කර්මාන්ත ප්‍රමිතිය (industry standard)</span> වන්නේ <span class="key-term">Pandas DataFrame</span> භාවිතා කිරීමයි. Pandas යනු Python සඳහා වූ ඉතා බලවත් library එකකි. DataFrame යනු Pandas library එක මගින් සපයන, ද්විමාන (2-dimensional), වගු ආකාරයේ දත්ත ව්‍යුහයකි.
+            </p>
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> Pandas DataFrame එකක් යනු Excel sheet එකක "super-powered" version එකක් ලෙස සිතන්න. ඔබට එය ඔබගේ Python code එක තුළම නිර්මාණය කිරීමට, හැසිරවීමට, සහ විශ්ලේෂණය කිරීමට හැකිය. Excel sheet එකක මෙන් rows සහ columns ඇත, නමුත් ඊට වඩා බොහෝ බලවත් විශ්ලේෂණ මෙවලම් එය සතුව ඇත.</p>
+            </div>
+            <p>
+                DataFrame එකක ඇති වාසි:
+            </p>
+            <ul>
+                <li>CSV ගොනුවකින් හෝ Python Dictionary එකකින් ඉතා පහසුවෙන් DataFrame එකක් නිර්මාණය කළ හැක.</li>
+                <li>විශාල දත්ත කට්ටල (ගිගාබයිට් ගණනක දත්ත) වුවද ඉතා කාර්යක්ෂමව හැසිරවීමේ හැකියාව.</li>
+                <li>දත්ත පිරිසිදු කිරීමට, නැතිවූ අගයන් පිරවීමට, දත්ත පරිවර්තනය කිරීමට, සහ සංඛ්‍යානමය විශ්ලේෂණයන් කිරීමට සුවිශේෂී functions සිය ගණනක් එහි අඩංගු වේ.</li>
+            </ul>
+            <p>
+                අපි ඊළඟ මොඩියුලයේදී Pandas ගැන ගැඹුරින් ඉගෙන ගන්නෙමු. නමුත් දැනට, අපගේ Python Dictionary එක Pandas DataFrame එකක් බවට පත් කරන්නේ කෙසේදැයි දළ අදහසක් ගනිමු.
+            </p>
+            <div class="code-concept">
+                import pandas as pd <br><br>
+                df = pd.DataFrame(student_data) <br><br>
+                # 'df' is now a powerful DataFrame object holding our student data.
+            </div>
+
+            <h2>Target Column (FinalScore) සහ Features (Math, Science, English)</h2>
+            <p>
+                මෙය මෙම මොඩියුලයේ ඇති <span class="key-term">වඩාත්ම වැදගත් සංකල්පයයි.</span> අපගේ ML model එකට දත්ත ලබා දීමේදී, එය කුමක් ඉගෙන ගත යුතුද යන්න පැහැදිලිව කියා දිය යුතුය. இதற்காக අපි අපගේ dataset එක කොටස් දෙකකට වෙන් කරමු: <span class="key-term">Features</span> සහ <span class="key-term">Target</span>.
+            </p>
+
+            <h3>Features (විශේෂාංග) - The Inputs (X)</h3>
+            <p>
+                Features යනු අපගේ අනාවැකිය (prediction) කිරීමට අප භාවිතා කරන <span class="key-term">ආදාන විචල්‍යයන් (input variables)</span> වේ. මේවා අපගේ model එක "දකින" තොරතුරු වන අතර, මෙම තොරතුරු මත පදනම්ව එය තීරණයක් ගනී. මේවා <span class="key-term">ස්වාධීන විචල්‍යයන් (Independent Variables)</span> ලෙසද හැඳින්වේ. සාම්ප්‍රදායිකව, features සමූහය ඉංග්‍රීසි 'X' අක්ෂරයෙන් නිරූපණය කෙරේ.
+            </p>
+            <p>
+                <strong>අපගේ ව්‍යාපෘතියේදී, Features වන්නේ: `Math`, `Science`, සහ `English` යන විෂයයන්ගේ ලකුණු වේ.</strong><br>
+                `X = [Math, Science, English]`
+            </p>
+            <p>
+                වෙනත් උදාහරණයක් ගතහොත්, නිවසක මිල (target) පුරෝකථනය කරන model එකක, features වනුයේ නිවසේ වර්ග අඩි ප්‍රමාණය, නිදන කාමර ගණන, සහ එය පිහිටි ප්‍රදේශයයි.
+            </p>
+
+            <h3>Target (ඉලක්කය) - The Output (y)</h3>
+            <p>
+                Target යනු අප පුරෝකථනය කිරීමට උත්සාහ කරන <span class="key-term">ප්‍රතිදාන විචල්‍යය (output variable)</span> වේ. මෙය අපගේ model එක ඉගෙන ගත යුතු "පිළිතුර" වේ. Target විචල්‍යයේ අගය, features වල අගයන් මත <span class="key-term">රඳා පවතින</span> නිසා, මෙය <span class="key-term">පරායත්ත විචල්‍යය (Dependent Variable)</span> ලෙසද හැඳින්වේ. සාම්ප්‍රදායිකව, target විචල්‍යය ඉංග්‍රීසි 'y' අක්ෂරයෙන් නිරූපණය කෙරේ.
+            </p>
+            <p>
+                <strong>අපගේ ව්‍යාපෘතියේදී, Target එක වන්නේ: `FinalScore` වේ.</strong><br>
+                `y = FinalScore`
+            </p>
+
+            <h3>X → y සම්බන්ධතාවය</h3>
+            <p>
+                Supervised Machine Learning හි සම්පූර්ණ අරමුණ වන්නේ <span class="key-term">X සහ y අතර ඇති ගණිතමය සම්බන්ධතාවය ඉගෙන ගැනීමයි.</span> Model එකට X (features) සහ y (target) යන දෙකම ලබා දුන් විට, එය මෙම දත්ත තුළ සැඟවී ඇති රටාව සොයා ගැනීමට උත්සාහ කරයි. එම රටාව ඉගෙන ගත් පසු, අපට අලුත්, මින් පෙර නොදුටු X අගයන් (නව ශිෂ්‍යයෙකුගේ විෂය ලකුණු) ලබා දී, ඊට අනුරූප y අගය (ඔහුගේ/ඇයගේ FinalScore) කුමක් විය හැකිදැයි පුරෝකථනය කරන ලෙස model එකෙන් ඉල්ලා සිටිය හැක.
+            </p>
+            <p>
+                `FinalScore ≈ f(Math, Science, English)`
+            </p>
+            <p>
+                Features (ආදාන) සහ Target (ප්‍රතිදානය) අතර ඇති මෙම වෙනස පැහැදිලිව වටහා ගැනීම, සාර්ථක ML model එකක් ගොඩනැගීමේ පළමු සහ අත්‍යවශ්‍යම පියවරයි.
+            </p>
+
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">Excellent Progress!</h4>
+                  <p>ඔබ දැන් දත්ත යනු කුමක්ද, එය ගබඩා කරන්නේ කෙසේද, සහ Machine Learning සඳහා එය සකස් කරන්නේ කෙසේද යන්න දනී. ඔබ Features (X) සහ Target (y) යන මූලික සංකල්ප තේරුම් ගෙන ඇත. දැන්, මෙම දත්ත Python code එකට ගෙන, Pandas DataFrame සමඟ වැඩ කරන ආකාරය ඉගෙන ගැනීමට කාලයයි.</p>
+                  <hr>
+                  <p class="mb-0">Let's start manipulating this data.</p>
+                </div>
+                <a href="module3.html" class="btn btn-primary btn-lg mt-3">Go to Module 3: DataFrames & Pandas →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

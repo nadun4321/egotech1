@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 9: Validation සහ දෝෂ හැසිරවීම - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Laravel හි validation rules (උදා: required, email) යොදා පරිශීලක உள்ளீடுகளை சரிபார்க்கும் ආකාරය සහ Blade view එකෙහි දෝෂ පණිවිඩ පෙන්වන ආකාරය සිංහලෙන් ඉගෙන ගන්න.">
+    <meta name="keywords" content="laravel validation, error handling, validation rules, display errors, laravel crud, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module9.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 9: Validation සහ දෝෂ හැසිරවීම</h1>
+
+                    <article>
+                        <p>ඕනෑම වෙබ් යෙදුමක ආරක්ෂාව සහ දත්තවල නිවැරදිභාවය (data integrity) සඳහා පරිශීලක உள்ளீடுகளை சரிபார்த்தல் (user input validation) ඉතා වැදගත් වේ. Laravel මගින් මෙම ක්‍රියාවලිය ඉතා සරල සහ පහසු කර ඇත.</p>
+
+                        <h3 class="mt-4">1. Validation Rules යෙදීම</h3>
+                        <p>පරිශීලකයෙකු පෝරමයක් submit කළ විට, දත්ත ගබඩා කිරීමට පෙර එම දත්ත අපේක්ෂිත ආකෘතියට (format) ගැලපේදැයි පරීක්ෂා කළ යුතුය. උදාහරණයක් ලෙස, 'නම' πεδίο κενό නොවිය යුතුය, 'ඊමේල්' πεδίο έγκυρη ඊමේල් ලිපිනයක් විය යුතුය. `StudentController.php` ගොනුවේ `store` method එකට validation එක් කරමු.</p>
+                        <pre><code>// StudentController.php -> store() method
+
+public function store(Request $request)
+{
+    // Validation rules අර්ථ දැක්වීම
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:students',
+        'phone' => 'required|string|max:20',
+        'course' => 'required|string|max:100',
+    ]);
+
+    // Validation සාර්ථක නම් පමණක් දත්ත ගබඩා වේ
+    $student = new Student;
+    $student->name = $validated['name'];
+    $student->email = $validated['email'];
+    $student->phone = $validated['phone'];
+    $student->course = $validated['course'];
+    $student->save();
+
+    return redirect('/students')->with('status', 'ශිෂ්‍ය දත්ත සාර්ථකව ඇතුළත් කරන ලදී!');
+}
+</code></pre>
+                        <p class="small text-muted">ඉහත `required` මගින් πεδίο κενό විය නොහැකි බවත්, `email` මගින් එය έγκυρη ඊමේල් ලිපිනයක් විය යුතු බවත්, `unique:students` මගින් එම ඊමේල් ලිපිනය `students` වගුවේ දැනටමත් නොතිබිය යුතු බවත් තහවුරු කරයි. ఇదే ආකාරයට `update` method එකටද validation යෙදිය යුතුය.</p>
+
+                        <h3 class="mt-4">2. Validation දෝෂ පණිවිඩ පෙන්වීම</h3>
+                        <p>Validation අසාර්ථක වුවහොත්, Laravel ස්වයංක්‍රීයව පරිශීලකයා නැවත පෙර පිටුවටම යොමු කරන අතර, දෝෂ පණිවිඩ `$errors` නම් විචල්‍යයක ගබඩා කරයි. මෙම පණිවිඩ `create.blade.php` සහ `edit.blade.php` යන views වල පෙන්වමු.</p>
+                        <p>`create.blade.php` ගොනුව විවෘත කර, 'නම' සඳහා වන input πεδίο එකට යටින් මෙම කේතය එක් කරන්න.</p>
+                        <pre><code>&lt;!-- create.blade.php --&gt;
+&lt;div class="mb-3"&gt;
+    &lt;label for="name" class="form-label"&gt;නම&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="name" name="name"&gt;
+    @error('name')
+        &lt;div class="text-danger mt-1"&gt;{{ $message }}&lt;/div&gt;
+    @enderror
+&lt;/div&gt;
+</code></pre>
+                        <p><code>@error('name')</code> directive එක මගින් 'name' πεδίο එකට අදාළව දෝෂයක් ඇත්නම් පමණක් එම කොටස පෙන්වයි. `$message` විචල්‍යය තුළ අදාළ දෝෂ පණිවිඩය අඩංගු වේ. අනෙකුත් සියලුම input πεδία සඳහාද මෙම ක්‍රමයම අනුගමනය කරන්න.</p>
+                        
+                        <h3 class="mt-4">3. වලංගු නොවන මාර්ග (Invalid Routes) හැසිරවීම (404 Page)</h3>
+                        <p>පරිශීලකයෙකු ඔබගේ යෙදුමේ නොපවතින URL එකකට (උදා: `.../non-existent-page`) පිවිසීමට උත්සාහ කළහොත්, Laravel ස්වයංක්‍රීයවම "404 Not Found" දෝෂ පිටුවක් පෙන්වයි. මෙය පෙරනිමියෙන්ම (by default) ක්‍රියාත්මක වන නිසා ඔබට ඒ සඳහා අමතරව කිසිවක් කිරීමට අවශ්‍ය නැත.</p>
+                        <p>නියමයි! 💪 දැන් ඔබගේ යෙදුම වඩාත් ශක්තිමත් සහ ආරක්ෂිතයි. අවසාන ඒකකයේදී, අපි මෙම සම්පූර්ණ CRUD පද්ධතිය සමාලෝචනය කර, කුඩා වැඩිදියුණු කිරීම් කිහිපයක් සිදු කරමු.</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module8.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module10.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

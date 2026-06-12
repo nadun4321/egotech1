@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Module 9: AI & Machine Learning Mini-Projects | Python</title>
+    <meta name="description" content="Apply your AI and machine learning skills with these hands-on mini-projects. Build a house price predictor, a digit recognizer, a spam filter, and a customer segmentation model using Python.">
+    <meta name="keywords" content="machine learning projects, ai projects for beginners, python projects, house price prediction, mnist digit recognition, spam detection, customer segmentation, data science portfolio">
+    <link rel="canonical" href="https://www.yourwebsite.com/module9.html" /> <meta property="og:title" content="Module 9: AI & Machine Learning Mini-Projects | Python" />
+    <meta property="og:description" content="Build your portfolio with four end-to-end machine learning projects covering regression, classification, NLP, and clustering." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yourwebsite.com/module9.html" /> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .sidebar .card {
+            position: sticky;
+            top: 80px;
+        }
+        h2, h3 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 80px;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline-code {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .project-card {
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-robot"></i>
+                AI & ML Course
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Back to All Modules</a>
+        </div>
+    </nav>
+
+    <header class="module-header text-center">
+        <div class="container">
+            <p class="h6">Module 9</p>
+            <h1 class="display-5 fw-bold">AI in Practice: Mini-Projects</h1>
+            <p class="lead">Theory is done. It's time to build. Let's apply everything you've learned to solve real problems.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article>
+                    <p class="lead">Welcome to the workshop! This module is where all the concepts from the previous lessons—data cleaning, model training, evaluation—come together. You'll work through four distinct projects, each covering a different area of machine learning. This is your chance to build a portfolio and prove that you can not only understand AI concepts but also apply them.</p>
+                    <p>For each project, we will follow a simple, repeatable workflow:</p>
+                    <ol>
+                        <li><strong>Problem:</strong> Define the goal. What are we trying to achieve?</li>
+                        <li><strong>Dataset:</strong> Understand the data we'll be using.</li>
+                        <li><strong>Plan:</strong> Outline the steps from data loading to model evaluation.</li>
+                        <li><strong>Code:</strong> Implement the plan using Python and our favorite libraries.</li>
+                    </ol>
+                    
+                    <section id="project1">
+                        <h2>Project 1: House Price Prediction (Regression) 🏡</h2>
+                        <div class="project-card">
+                            <p><strong>Problem:</strong> Predict the median value of homes in California districts using various features like median income, house age, and number of rooms.</p>
+                            <p><strong>Dataset:</strong> The California Housing dataset from Scikit-learn.</p>
+                            <p><strong>Plan:</strong> We'll build a linear regression model. The key steps are to load the data, split it, scale the features (a best practice for many models), train our model, and then evaluate its performance using regression-specific metrics like Mean Absolute Error (MAE) and R-squared ($R^2$).</p>
+                        </div>
+<pre><code class="language-python"># --- Imports ---
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
+import pandas as pd
+
+# --- 1. Load Data ---
+housing = fetch_california_housing()
+X, y = housing.data, housing.target
+
+# --- 2. Split Data ---
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# --- 3. Scale Features ---
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# --- 4. Train a Regression Model ---
+model = LinearRegression()
+model.fit(X_train_scaled, y_train)
+
+# --- 5. Make Predictions & Evaluate ---
+predictions = model.predict(X_test_scaled)
+
+mae = mean_absolute_error(y_test, predictions)
+r2 = r2_score(y_test, predictions)
+
+print("--- House Price Prediction Results ---")
+print(f"Mean Absolute Error (MAE): ${mae*100000:.2f}")
+print(f"R-squared (R2 Score): {r2:.2f}")
+print("\nInterpretation:")
+print(f"On average, our model's predictions are off by about ${mae*100000:.2f}.")
+print(f"Our model explains approximately {r2*100:.0f}% of the variance in house prices.")</code></pre>
+                    </section>
+
+                    <section id="project2">
+                        <h2>Project 2: Handwritten Digit Recognition (Classification) ✍️</h2>
+                        <div class="project-card">
+                            <p><strong>Problem:</strong> Build a model that can correctly identify handwritten digits (0-9) from image data. This is a classic "Hello, World!" of computer vision.</p>
+                            <p><strong>Dataset:</strong> The MNIST dataset of handwritten digits, conveniently available in Scikit-learn.</p>
+                            <p><strong>Plan:</strong> This is a multi-class classification problem. We'll load the dataset, where each image is flattened into a vector of pixel values. We'll then train a simple classifier, like Logistic Regression, and evaluate its accuracy. We'll also visualize one of the digits to see what the data looks like.</p>
+                        </div>
+<pre><code class="language-python"># --- Imports ---
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# --- 1. Load Data ---
+digits = load_digits()
+X, y = digits.data, digits.target
+
+# --- Let's visualize one of the digits ---
+plt.imshow(digits.images[0], cmap=plt.cm.gray_r, interpolation='nearest')
+plt.title(f'This is the digit: {digits.target[0]}')
+#plt.show() # Uncomment to display the image
+
+# --- 2. Split Data ---
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+# --- 3. Train a Classification Model ---
+# Logistic Regression is a good baseline model
+model = LogisticRegression(max_iter=5000)
+model.fit(X_train, y_train)
+
+# --- 4. Make Predictions & Evaluate ---
+predictions = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, predictions)
+
+print("\n--- Handwritten Digit Recognition Results ---")
+print(f"Model Accuracy: {accuracy:.4f}")
+print("\nFull Classification Report:")
+print(classification_report(y_test, predictions))</code></pre>
+                    </section>
+
+                    <section id="project3">
+                        <h2>Project 3: Spam Email Detection (Text Classification) 📧</h2>
+                        <div class="project-card">
+                            <p><strong>Problem:</strong> Classify text messages or emails as either "spam" or "ham" (not spam).</p>
+                            <p><strong>Dataset:</strong> We'll use a sample dataset directly in the code for simplicity.</p>
+                            <p><strong>Plan:</strong> This project introduces a new challenge: working with text. Machine learning models need numbers, not words. The key step here is **text vectorization**. We'll use a `CountVectorizer` to convert our text into numerical feature vectors. Then, we'll train a Naive Bayes classifier, which is particularly well-suited for text problems, and evaluate its performance.</p>
+                        </div>
+<pre><code class="language-python"># --- Imports ---
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# --- 1. Load Data ---
+# Simple dataset for demonstration
+data = {'message': ['Free entry in 2 a wkly comp', 'I am not home', 
+                     'WINNER!! As a valued network customer...', 'Ok lar... Joking wif u oni...',
+                     'URGENT! You have won a 1 week FREE membership'],
+        'label': ['spam', 'ham', 'spam', 'ham', 'spam']}
+df = pd.DataFrame(data)
+
+X = df['message']
+y = df['label']
+
+# --- 2. Text Vectorization ---
+# Convert text data into a matrix of token counts
+vectorizer = CountVectorizer()
+X_vectorized = vectorizer.fit_transform(X)
+
+# --- 3. Split Data ---
+# Note: We split AFTER vectorizing
+X_train, X_test, y_train, y_test = train_test_split(X_vectorized, y, test_size=0.3, random_state=42)
+
+# --- 4. Train a Naive Bayes Classifier ---
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# --- 5. Make Predictions & Evaluate ---
+predictions = model.predict(X_test)
+
+print("\n--- Spam Detection Results ---")
+print(f"Accuracy: {accuracy_score(y_test, predictions):.2f}")
+print("\nClassification Report:")
+print(classification_report(y_test, predictions))</code></pre>
+                    </section>
+
+                    <section id="project4">
+                        <h2>Project 4: Customer Segmentation (Clustering) 🛍️</h2>
+                        <div class="project-card">
+                            <p><strong>Problem:</strong> A mall has collected data on its customers. They want to identify distinct groups or segments of customers to create targeted marketing strategies, but they don't have any predefined labels. This is a perfect use case for unsupervised learning.</p>
+                            <p><strong>Dataset:</strong> A sample of the "Mall Customers" dataset.</p>
+                            <p><strong>Plan:</strong> We'll use K-Means clustering. The workflow is: load and prepare the data, scale the features (critical for K-Means), use the Elbow Method to find the best number of clusters (K), train the model, and finally, visualize the resulting customer segments.</p>
+                        </div>
+<pre><code class="language-python"># --- Imports ---
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# --- 1. Load Data ---
+data = {'Annual_Income_k': [15, 16, 20, 28, 40, 61, 70, 88, 103, 137],
+        'Spending_Score': [39, 81, 6, 95, 42, 55, 77, 9, 85, 18]}
+df = pd.DataFrame(data)
+
+# --- 2. Scale Features ---
+scaler = StandardScaler()
+df_scaled = scaler.fit_transform(df)
+
+# --- 3. Find the optimal K using the Elbow Method ---
+inertia = []
+for k in range(1, 8):
+    kmeans = KMeans(n_clusters=k, n_init=10, random_state=42)
+    kmeans.fit(df_scaled)
+    inertia.append(kmeans.inertia_)
+# plt.plot(range(1, 8), inertia, marker='o')
+# plt.title('Elbow Method for Optimal K')
+# plt.show() # Elbow appears to be around K=3 or 4
+
+# --- 4. Train K-Means Model ---
+# Let's choose K=3 based on the elbow plot
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+kmeans.fit(df_scaled)
+df['Cluster'] = kmeans.labels_
+
+# --- 5. Visualize the Clusters ---
+plt.figure(figsize=(10, 7))
+plt.scatter(df['Annual_Income_k'], df['Spending_Score'], c=df['Cluster'], cmap='viridis', s=100)
+plt.title('Customer Segments')
+plt.xlabel('Annual Income (k$)')
+plt.ylabel('Spending Score (1-100)')
+# plt.show() # Uncomment to display the plot
+
+print("\n--- Customer Segmentation Results ---")
+print("Data with assigned clusters:")
+print(df)</code></pre>
+                    </section>
+                    
+                    <hr class="my-5">
+                    <div class="alert alert-success">
+                        <h4>You're an AI Practitioner! 🏆</h4>
+                        <p>This is a massive achievement. You've successfully navigated four complete machine learning projects, covering the most common tasks in the field: regression, classification, text analysis, and clustering. You've proven you can apply your skills to solve diverse, real-world problems.</p>
+                        <p>These projects are the foundation of your new data science portfolio.</p>
+                        <p class="mb-0">In our final module, we'll zoom out and look at the bigger picture. We'll discuss the ethics of AI, explore potential career paths, and outline your next steps to continue growing in this incredible field.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol"></i> Table of Contents
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><a href="#project1">Project 1: Regression</a></li>
+                                <li><a href="#project2">Project 2: Classification</a></li>
+                                <li><a href="#project3">Project 3: Text Classification</a></li>
+                                <li><a href="#project4">Project 4: Clustering</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-key-fill"></i> Project Types
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>Regression:</strong> Predicting a continuous number (house prices).</li>
+                                <li><strong>Classification:</strong> Assigning a category (digits 0-9).</li>
+                                <li><strong>NLP:</strong> Working with text data (spam detection).</li>
+                                <li><strong>Clustering:</strong> Finding unlabeled groups (customer segments).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 AI & Machine Learning Course. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

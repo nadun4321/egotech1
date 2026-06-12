@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ඒකකය 6: Read (දත්ත පෙන්වීම) - Laravel 11 CRUD | EgoTechWorld</title>
+    <meta name="description" content="Eloquent භාවිතයෙන් MySQL දත්ත සමුදායෙන් සියලුම දත්ත ලබාගෙන, Controller එක හරහා Blade view එකකට යවා, Bootstrap table එකක එම දත්ත පෙන්වන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="laravel read data, fetch data, eloquent, blade view, bootstrap table, compact function, sinhala, laravel 11">
+    <link rel="canonical" href="https://www.egotechworld.com/sinhala/web/laravelcrud/module6.html">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar .nav-link { color: #555; }
+        .sidebar .nav-link.active { color: #000; font-weight: bold; background-color: #e9ecef; }
+        .content-section { background-color: white; padding: 2rem; border-radius: 0.5rem; }
+        pre { background-color: #282c34; color: #abb2bf; padding: 1rem; border-radius: .5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+        .table th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Laravel 11 CRUD</a>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse vh-100">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>පාඩම් මාලා</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="module1.html">1. හැඳින්වීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module2.html">2. පරිසරය සැකසීම</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module3.html">3. දත්ත සමුදාය</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module4.html">4. Models & Controllers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module5.html">5. Create (Data ඇතුලත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="module6.html">6. Read (Data පෙන්වීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module7.html">7. Update (Data යාවත්කාලීන කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module8.html">8. Delete (Data ඉවත් කිරීම)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module9.html">9. Validation සහ දෝෂ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="module10.html">10. අවසන් ව්‍යාපෘතිය</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="content-section shadow-sm">
+                    <h1 class="h2 border-bottom pb-2 mb-3">ඒකකය 6: Read (දත්ත පෙන්වීම)</h1>
+
+                    <article>
+                        <p>අපි දැන් දත්ත ඇතුළත් කර අවසන්. ඊළඟට, CRUD හි "Read" කොටස ක්‍රියාත්මක කරමු. මෙහිදී, `students` වගුවේ ඇති සියලුම දත්ත ලබාගෙන ඒවා පරිශීලකයාට පෙනෙන සේ වගුවක (table) ප්‍රදර්ශනය කරමු.</p>
+
+                        <h3 class="mt-4">1. Controller හි දත්ත ලබාගැනීමේ ක්‍රමය (Fetch Data)</h3>
+                        <p>පළමුව, `app/Http/Controllers/StudentController.php` ගොනුව විවෘත කර, `index` නමින් නව ශ්‍රිතයක් (method) එක් කරන්න. අපි 4 වන ඒකකයේදී මෙම method එක සඳහා route එකක් දැනටමත් සාදා ඇත. මෙම method එක මගින් `Student` model එක භාවිතා කර `students` table එකේ ඇති සියලුම දත්ත ලබාගෙන, ඒවා `index` නම් view එකකට යවයි.</p>
+                        <pre><code>
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Student; // Student Model එක import කරන්න
+
+class StudentController extends Controller
+{
+    public function index()
+    {
+        // Student model එක හරහා students table එකේ සියලුම දත්ත ලබාගැනීම
+        $students = Student::all(); 
+
+        // දත්ත 'students' නම් විචල්‍යයක් ලෙස view එකට යැවීම
+        return view('index', compact('students'));
+    }
+
+    // ... create සහ store methods
+}
+</code></pre>
+                        <p class="small text-muted">`compact('students')` මගින් `$students` නම් PHP විචල්‍යය, view එක තුළදීද `students` යන නමින්ම භාවිතා කළ හැකි වන සේ යවයි.</p>
+
+                        <h3 class="mt-4">2. දත්ත පෙන්වීම සඳහා Blade View එක සෑදීම</h3>
+                        <p>දැන් `resources/views/` ෆෝල්ඩරය තුළ `index.blade.php` නමින් නව ගොනුවක් සාදන්න. Controller එකෙන් එවන `students` දත්ත එකතුව (collection) `foreach` loop එකක් භාවිතයෙන් දිවගොස් (iterate), එක් එක් ශිෂ්‍යයාගේ තොරතුරු වගුවක පේළියක (row) පෙන්වමු.</p>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="si"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;ශිෂ්‍ය කළමනාකරණය&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h2&gt;ශිෂ්‍ය ලැයිස්තුව&lt;/h2&gt;
+        &lt;a href="/create" class="btn btn-primary mb-3"&gt;නව ශිෂ්‍යයෙකු එක් කරන්න&lt;/a&gt;
+        
+        @if (session('status'))
+            &lt;div class="alert alert-success"&gt;
+                {{ session('status') }}
+            &lt;/div&gt;
+        @endif
+
+        &lt;table class="table table-bordered table-striped"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;ID&lt;/th&gt;
+                    &lt;th&gt;නම&lt;/th&gt;
+                    &lt;th&gt;ඊමේල්&lt;/th&gt;
+                    &lt;th&gt;දුරකථන අංකය&lt;/th&gt;
+                    &lt;th&gt;පාඨමාලාව&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @foreach ($students as $student)
+                &lt;tr&gt;
+                    &lt;td&gt;{{ $student->id }}&lt;/td&gt;
+                    &lt;td&gt;{{ $student->name }}&lt;/td&gt;
+                    &lt;td&gt;{{ $student->email }}&lt;/td&gt;
+                    &lt;td&gt;{{ $student->phone }}&lt;/td&gt;
+                    &lt;td&gt;{{ $student->course }}&lt;/td&gt;
+                &lt;/tr&gt;
+                @endforeach
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+                        <p>ඉහත කේතයේ, <code>@if (session('status'))</code> කොටස මගින්, පෙර පාඩමේදී දත්ත ඇතුළත් කළ පසු අප යොමුකළ (redirect) සාර්ථක පණිවිඩය පෙන්වයි.</p>
+
+                        <h3 class="mt-4">3. Route එක තහවුරු කිරීම</h3>
+                        <p>`routes/web.php` ගොනුවේ මෙම route එක ඇති බවට වග බලා ගන්න. අපි මෙය 4 වන ඒකකයේදී එක් කළෙමු.</p>
+                        <pre><code>Route::get('/students', [StudentController::class, 'index']);</code></pre>
+
+                        <p>දැන් සියල්ල සූදානම්! ✅ `php artisan serve` ක්‍රියාත්මක කර, `http://127.0.0.1:8000/students` වෙත පිවිසෙන්න. ඔබ දත්ත සමුදායට ඇතුළත් කළ සියලුම ශිෂ්‍ය දත්ත පිළිවෙලට සකසන ලද වගුවක දිස්වනු ඇත. ඊළඟට, මෙම දත්ත යාවත්කාලීන කරන (Update) ආකාරය බලමු.</p>
+                    </article>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a href="module5.html" class="btn btn-outline-secondary">‹ පෙර පාඩම</a>
+                        <a href="module7.html" class="btn btn-primary">ඊළඟ පාඩම ›</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

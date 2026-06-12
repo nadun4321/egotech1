@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>DevOps සහ CI/CD ක්‍රියාවලිය | මොඩියුලය 17</title>
+    <meta name="description" content="නූතන මෘදුකාංග බෙදාහැරීමේ ක්‍රියාවලිය ස්වයංක්‍රීය කරන ආකාරය ඉගෙන ගන්න. DevOps සංස්කෘතිය යනු කුමක්ද? CI/CD (Continuous Integration, Delivery, Deployment) නල මාර්ගයක් ක්‍රියාත්මක වන ආකාරය සහ Docker, Kubernetes වැනි මෙවලම් වල කාර්යභාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="devops sinhala, ci/cd sinhala, continuous integration, continuous deployment, what is devops, jenkins sinhala, docker sinhala, kubernetes, automation in software, devops ඉගෙනුම">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a23e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .concept-card h4 {
+            color: #1a237e;
+        }
+        .nav-back { margin-top: 40px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 17: DevOps සහ CI/CD ක්‍රියාවලිය</h1>
+            <p class="lead mb-0">සංවර්ධනයේ සිට නිෂ්පාදනය දක්වා වූ ගමන වේගවත් හා විශ්වාසනීය කිරීම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>DevOps: "ව්‍යාකූලත්වයේ පවුර" බිඳ දැමීම</h3>
+            <p>
+                සම්ප්‍රදායික මෘදුකාංග සමාගම්වල, කේතය ලියන <strong>සංවර්ධන කණ්ඩායම (Development - Dev)</strong> සහ එම කේතය සේවාදායකවල (servers) ක්‍රියාත්මක කර, නඩත්තු කරන <strong>මෙහෙයුම් කණ්ඩායම (Operations - Ops)</strong> යනු දෙපාර්තමේන්තු දෙකකි. සංවර්ධකයන්ට අවශ්‍ය වන්නේ හැකි ඉක්මනින් නව features නිර්මාණය කිරීමට වන අතර, මෙහෙයුම් කණ්ඩායමට අවශ්‍ය වන්නේ පද්ධතියේ ස්ථාවරත්වය (stability) රැක ගැනීමටය. මෙම වෙනස් අරමුණු නිසා, ඔවුන් අතර "ව්‍යාකූලත්වයේ පවුරක්" (Wall of Confusion) නිර්මාණය විය. "මගේ පරිගණකයේ එය වැඩ කළා!" ("It works on my machine!") යනු සංවර්ධකයන්ගෙන් නිතර ඇසෙන ප්‍රකාශයක් විය.
+            </p>
+            <p>
+                <strong>DevOps</strong> යනු මෙම පවුර බිඳ දමා, සංවර්ධන සහ මෙහෙයුම් කණ්ඩායම් එකට, එකම අරමුණක් (පරිශීලකයාට ඉක්මනින් සහ විශ්වාසනීයව වටිනාකමක් ලබා දීම) සඳහා වැඩ කරන <strong>සංස්කෘතියක්, දර්ශනයක් සහ භාවිතයන්</strong> සමූහයකි. මෙය Formula 1 කණ්ඩායමක් මෙනි; මෝටර් රථය නිර්මාණය කරන ඉංජිනේරුවන් (Dev) සහ තරඟය අතරතුර එය නඩත්තු කරන කණ්ඩායම (Ops) එකට එක්ව, එකම ඉලක්කයක් සඳහා වැඩ කරයි.
+            </p>
+
+            <h3>CI/CD: DevOps දර්ශනයේ ප්‍රායෝගික ක්‍රියාත්මක කිරීම</h3>
+            <p>DevOps සංස්කෘතිය යථාර්ථයක් බවට පත් කරන ස්වයංක්‍රීය ක්‍රියාවලිය CI/CD නල මාර්ගය (Pipeline) ලෙස හැඳින්වේ.</p>
+
+            <div class="concept-card">
+                <h4>1. CI - අඛණ්ඩ ඒකාබද්ධතාව (Continuous Integration)</h4>
+                <p>සංවර්ධකයන් තම කේත වෙනස්කම්, දිනකට කිහිප වරක් මධ්‍යම ගබඩාවකට (central repository - උදා: GitHub) ඒකාබද්ධ (merge) කරයි. එසේ කළ වහාම, ස්වයංක්‍රීයව කේතය build වී, ඊට අදාළ tests ක්‍රියාත්මක වේ. මෙහි ප්‍රධාන අරමුණ වන්නේ, විවිධ සංවර්ධකයන්ගේ කේත එකට එකතු කළ විට ඇතිවන ගැටළු (integration bugs) ඉතා ඉක්මනින් හඳුනා ගැනීමයි.</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>2. CD - අඛණ්ඩ බෙදාහැරීම (Continuous Delivery)</h4>
+                <p>CI ක්‍රියාවලිය සාර්ථකව අවසන් වූ පසු, එනම් සියලු tests සමත් වූ පසු, මෘදුකාංගය නිෂ්පාදන පරිසරයට (production) යෙදවීමට (deploy) සම්පූර්ණයෙන්ම සූදානම් කර, පරීක්ෂණ පරිසරයකට (testing/staging environment) ස්වයංක්‍රීයව නිකුත් කිරීම මෙහිදී සිදුවේ. මෙහිදී, නිෂ්පාදනයට යෙදවීම සඳහා අවසන් අනුමැතිය (බොත්තමක් එබීම වැනි) මිනිසෙකු විසින් සිදු කළ හැක.</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>3. CD - අඛණ්ඩ යෙදවීම (Continuous Deployment)</h4>
+                <p>මෙය ස්වයංක්‍රීයකරණයේ ඉහළම මට්ටමයි. Continuous Delivery ක්‍රියාවලියෙන් පසුව, කිසිදු මිනිස් අතපෙවීමකින් තොරව, වෙනස්කම ස්වයංක්‍රීයවම අවසන් පරිශීලකයන් භාවිතා කරන නිෂ්පාදන පරිසරයට (production) යෙදවීම මෙහිදී සිදුවේ. Amazon, Netflix වැනි සමාගම් දිනකට දහස් ගණනක් deployments මෙම ක්‍රමය හරහා සිදු කරයි.</p>
+            </div>
+
+            <h3>ප්‍රධාන DevOps මෙවලම්</h3>
+            <ul>
+                <li><strong>Jenkins, GitHub Actions:</strong> CI/CD නල මාර්ගය (pipeline) නිර්මාණය කිරීමට සහ කළමනාකරණය කිරීමට භාවිතා කරන ස්වයංක්‍රීයකරණ සේවාදායක (automation servers).</li>
+                <li><strong>Docker:</strong> යෙදුමක් සහ ඊට අවශ්‍ය සියලුම දේ (libraries, settings) එකට එකතු කර, "කන්ටේනරයක්" (container) ලෙස පැකේජ් කරන තාක්ෂණයකි. මෙය "shipping container" එකක් වැනිය. එමගින්, යෙදුම සංවර්ධකයාගේ පරිගණකයේ, පරීක්ෂණ සේවාදායකයේ, සහ නිෂ්පාදන සේවාදායකයේ යන සෑම තැනකම එකම ආකාරයට ක්‍රියාත්මක වීම සහතික කරයි.</li>
+                <li><strong>Kubernetes:</strong> Docker කන්ටේනර් දහස් ගණනක් එකවර කළමනාකරණය කිරීමට, පරිමාණය කිරීමට (scale) සහ deploy කිරීමට භාවිතා කරන පද්ධතියකි. මෙය "වරාය කළමනාකරුවෙකු" (port manager) වැනිය.</li>
+            </ul>
+            
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                DevOps සහ CI/CD යනු මෘදුකාංගයක් නිර්මාණය කිරීමේ සිට, එය පරිශීලකයා අතට පත් කිරීම දක්වා වූ සම්පූර්ණ ක්‍රියාවලියම වේගවත්, කාර්යක්ෂම සහ විශ්වාසනීය කරන නූතන මෘදුකාංග ඉංජිනේරු විද්‍යාවේ අනිවාර්ය අංගයකි.
+            </p>
+            <p>
+                මෙම සියලු ස්වයංක්‍රීය ක්‍රියාවලි සහ මහා පරිමාණ යෙදුම් ක්‍රියාත්මක කිරීමට අපට ශක්තිමත් යටිතල පහසුකම් (infrastructure) අවශ්‍ය වේ. අප විසින්ම servers මිලදී ගෙන නඩත්තු කරනවා වෙනුවට, අද දවසේදී ඒ සඳහා ඇති හොඳම විසඳුම වන්නේ වලාකුළු පරිගණනයයි. අපගේ ඊළඟ මොඩියුලයෙන්, <strong>"ක්ලවුඩ් පරිගණනය (Cloud Computing - AWS/Azure)"</strong> පිළිබඳව අපි ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

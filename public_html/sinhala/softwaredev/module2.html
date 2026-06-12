@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 02: මෘදුකාංග සංවර්ධන ජීවන චක්‍ර (SDLC) ආකෘති</title>
+    <meta name="description" content="මෘදුකාංග සංවර්ධන ජීවන චක්‍රය (SDLC) යනු කුමක්දැයි ඉගෙන ගන්න. Waterfall, V-Model, Agile, සහ Spiral වැනි ප්‍රධාන SDLC ආකෘති, ඒවායේ වාසි සහ අවාසි පිළිබඳව ගැඹුරින් අධ්‍යයනය කරන්න.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .content-section ul, .content-section ol {
+            padding-left: 25px;
+        }
+        .model-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .model-card h4 {
+            color: #1a237e;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 02: මෘදුකාංග සංවර්ධන ජීවන චක්‍ර (SDLC) ආකෘති</h1>
+            <p class="lead mb-0">ගුණාත්මක මෘදුකාංගයක් නිර්මාණය කිරීමේ ක්‍රමානුකූල මාර්ග සිතියම.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>මෘදුකාංග සංවර්ධන ජීවන චක්‍රය (SDLC) යනු කුමක්ද?</h3>
+            <p>
+                පළමු මොඩියුලයේදී, අපි මෘදුකාංග ඉංජිනේරු ශිල්පය යනු විධිමත් හා විනයානුකූල ක්‍රියාවලියක් බව ඉගෙන ගත්තෙමු. ඉතින්, එම ක්‍රියාවලියට අදාළ රාමුව හෝ "මාර්ග සිතියම" (roadmap) තමයි <strong>මෘදුකාංග සංවර්ධන ජීවන චක්‍රය (Software Development Life Cycle - SDLC)</strong> ලෙස හඳුන්වන්නේ. සරලවම කිවහොත්, අදහසක් ලෙස පවතින මෘදුකාංගයක්, අවසානයේදී පරිශීලකයා අතට පත්වන නිමි භාණ්ඩයක් බවට පත් කිරීමේදී අනුගමනය කරන පියවර මාලාව SDLC එකකින් විස්තර කෙරේ.
+            </p>
+            <p>
+                නිවසක් තැනීමේදී, අත්තිවාරම දැමීම, බිත්ති නැංවීම, වහලය ගැසීම වැනි නිශ්චිත අදියරයන් අනුගමනය කරනවා සේම, මෘදුකාංගයක් නිර්මාණයේදීද එවැනි ක්‍රමානුකූල අදියර මාලාවක් අනුගමනය කිරීම අත්‍යවශ්‍ය වේ. SDLC ආකෘතියක් මගින් ව්‍යාපෘතියේ සංකීර්ණත්වය කළමනාකරණය කිරීමට, ගුණාත්මකභාවය තහවුරු කිරීමට, සහ නියමිත කාලයට හා අයවැයට අනුව ව්‍යාපෘතිය නිම කිරීමට අවශ්‍ය ව්‍යුහය සපයයි.
+            </p>
+            
+            <h3>SDLC හි පොදු අදියරයන්</h3>
+            <p>
+                භාවිතා කරන ආකෘතිය කුමක් වුවත්, සෑම SDLC එකකම පාහේ පහත සඳහන් මූලික අදියරයන් අන්තර්ගත වේ.
+            </p>
+            <ol>
+                <li><strong>අවශ්‍යතා විශ්ලේෂණය (Requirement Analysis):</strong> පාරිභෝගිකයාට හෝ වෙළඳපොළට අවශ්‍ය කුමක්ද? මෘදුකාංගයෙන් ඉටු විය යුතු කාර්යයන් මොනවාද? යන්න මෙහිදී හඳුනා ගනී.</li>
+                <li><strong>සැලසුම් කිරීම (Design):</strong> මෘදුකාංගයේ වාස්තු විද්‍යාත්මක සැලැස්ම (architecture), දත්ත සමුදා ව්‍යුහය (database design), සහ පරිශීලක අතුරුමුහුණත (UI/UX) නිර්මාණය කිරීම මෙහිදී සිදුවේ.</li>
+                <li><strong>ක්‍රමලේඛනය (Implementation/Coding):</strong> සැලසුම් කරන ලද පද්ධතිය, පරිගණක භාෂාවක් භාවිතයෙන් කේත බවට පරිවර්තනය කිරීමේ අදියරයි.</li>
+                <li><strong>පරීක්ෂා කිරීම (Testing):</strong> නිර්මාණය කළ මෘදුකාංගයේ දෝෂ (bugs) තිබේදැයි සහ එය බලාපොරොත්තු වන පරිදි ක්‍රියා කරන්නේදැයි පරීක්ෂා කෙරේ.</li>
+                <li><strong>ස්ථාපිත කිරීම (Deployment):</strong> පරීක්ෂා කර අවසන් වූ මෘදුකාංගය, පරිශීලකයන්ට භාවිතා කළ හැකි පරිසරයක (server) ස්ථාපිත කිරීම මෙහිදී සිදුවේ.</li>
+                <li><strong>නඩත්තු කිරීම (Maintenance):</strong> මෘදුකාංගය ක්‍රියාත්මක වීමෙන් පසුව ඇතිවන ගැටළු නිරාකරණය කිරීම, නවීකරණය කිරීම සහ වැඩිදියුණු කිරීම මෙම අදියරට අයත් වේ.</li>
+            </ol>
+            
+            <h3>ප්‍රධාන SDLC ආකෘති (Models)</h3>
+            <p>
+                ඉහත සඳහන් අදියරයන් ක්‍රියාත්මක කරන ආකාරය අනුව විවිධ SDLC ආකෘති නිර්මාණය වී ඇත. අපි ඒවායින් කිහිපයක් සලකා බලමු.
+            </p>
+
+            <div class="model-card">
+                <h4>1. දිය ඇලි ආකෘතිය (Waterfall Model)</h4>
+                <p>මෙය පැරණිතම සහ සරලම SDLC ආකෘතියයි. මෙහිදී, එක් අදියරක් සම්පූර්ණයෙන්ම අවසන් වූ පසුව පමණක් ඊළඟ අදියර ආරම්භ වේ. දිය ඇල්ලක් පහළට ගලා යන්නා සේ, මෙම ක්‍රියාවලිය ආපස්සට හැරවිය නොහැක.</p>
+                <ul>
+                    <li><strong>වාසි:</strong> තේරුම් ගැනීමට සහ කළමනාකරණයට පහසුයි. අවශ්‍යතා වෙනස් නොවන කුඩා ව්‍යාපෘති සඳහා සුදුසුයි.</li>
+                    <li><strong>අවාසි:</strong> ඉතා දැඩි සහ නම්‍යශීලී නොවේ. මුල් අදියරකදී සිදුවූ වැරැද්දක් පසුව නිවැරදි කිරීම ඉතා අපහසු සහ වියදම් අධිකය.</li>
+                </ul>
+            </div>
+
+            <div class="model-card">
+                <h4>2. ක්ෂණික ආකෘතිය (Agile Model)</h4>
+                <p>වර්තමානයේ වඩාත්ම ජනප්‍රිය ආකෘතිය මෙයයි. මෙහිදී, සම්පූර්ණ ව්‍යාපෘතියම එකවර නිර්මාණය කරනවා වෙනුවට, එය "ස්ප්‍රින්ට්" (Sprints) නමින් හඳුන්වන කුඩා, සති 1-4 ක කාල චක්‍රවලට කඩනු ලැබේ. සෑම ස්ප්‍රින්ට් එකක් අවසානයේදීම, ක්‍රියාත්මක වන මෘදුකාංග කොටසක් පාරිභෝගිකයාට ලබා දේ. පාරිභෝගික ප්‍රතිචාර මත පදනම්ව, ඊළඟ පියවර තීරණය කරයි.</p>
+                <ul>
+                    <li><strong>වාසි:</strong> ඉතා නම්‍යශීලී වේ. වෙනස්වන අවශ්‍යතා සඳහා පහසුවෙන් හැඩගැසිය හැක. පාරිභෝගිකයා සමග නිරන්තර සබඳතාවක් පවතින නිසා, අවසන් නිෂ්පාදනය පිළිබඳව ඉහළ තෘප්තියක් ඇතිවේ.</li>
+                    <li><strong>අවාසි:</strong> අවසාන නිෂ්පාදනය පිළිබඳව හෝ සම්පූර්ණ කාලය හා පිරිවැය පිළිබඳව මුලදීම පැහැදිලි චිත්‍රයක් ලබා ගැනීම අපහසුය.</li>
+                </ul>
+            </div>
+
+            <div class="model-card">
+                <h4>3. V-ආකෘතිය (V-Model)</h4>
+                <p>මෙය දිය ඇලි ආකෘතියේම වැඩිදියුණු කළ ආකාරයකි. මෙහි ඇති විශේෂත්වය නම්, සංවර්ධන ක්‍රියාවලියේ සෑම අදියරකටම සමාන්තරව, ඊට අදාළ පරීක්ෂණ අදියරක්ද (Testing Phase) සැලසුම් කිරීමයි. එම නිසා මෙය "සත්‍යාපනය සහ වලංගුකරණ ආකෘතිය" (Verification and Validation Model) ලෙසද හැඳින්වේ.</p>
+                <ul>
+                    <li><strong>වාසි:</strong> ආරම්භයේ සිටම පරීක්ෂා කිරීම පිළිබඳව අවධානය යොමු කරන නිසා, මෘදුකාංගයේ ගුණාත්මකභාවය ඉහළය. දෝෂ ඉක්මනින් හඳුනාගත හැක.</li>
+                    <li><strong>අවාසි:</strong> දිය ඇලි ආකෘතිය මෙන්ම, මෙයද නම්‍යශීලී නොවේ.</li>
+                </ul>
+            </div>
+
+            <div class="model-card">
+                <h4>4. සර්පිල ආකෘතිය (Spiral Model)</h4>
+                <p>මෙය අවදානම් කළමනාකරණය (Risk Management) සඳහා විශේෂ අවධානයක් යොමු කරන ආකෘතියකි. ව්‍යාපෘතිය සර්පිලාකාර චක්‍ර කිහිපයක් ඔස්සේ වර්ධනය වේ. සෑම චක්‍රයකදීම අවදානම් හඳුනාගැනීම, මූලාකෘතියක් (Prototype) තැනීම, සහ පාරිභෝගික අදහස් ලබාගැනීම සිදුවේ. මෙය විශාල, සංකීර්ණ සහ අවදානම් සහිත ව්‍යාපෘති සඳහා ඉතා සුදුසුය.</p>
+                <ul>
+                    <li><strong>වාසි:</strong> අවදානම් කළමනාකරණයට ඉතා හොඳයි. පාරිභෝගිකයන්ට ක්‍රියාවලියේ මුල් අවධියේදීම නිෂ්පාදනය දැකබලා ගැනීමට අවස්ථාව ලැබේ.</li>
+                    <li><strong>අවාසි:</strong> කළමනාකරණයට සංකීර්ණයි. කුඩා ව්‍යාපෘති සඳහා නොගැලපේ.</li>
+                </ul>
+            </div>
+
+            <h3>නිවැරදි ආකෘතිය තෝරාගැනීම</h3>
+            <p>
+                සෑම ව්‍යාපෘතියකටම ගැලපෙන එකම SDLC ආකෘතියක් නොමැත. නිවැරදි ආකෘතිය තෝරාගැනීම, ව්‍යාපෘතියේ ස්වභාවය, විශාලත්වය, පාරිභෝගික අවශ්‍යතාවල ස්ථාවරත්වය, සහ පවතින අවදානම් වැනි කරුණු මත රඳා පවතී. සාර්ථක මෘදුකාංග ඉංජිනේරුවෙකුට මෙම සියලු ආකෘති පිළිබඳව මනා අවබෝධයක් තිබිය යුතුය.
+            </p>
+            <p>
+                මෙම මොඩියුලය අවසානයේ, SDLC ආකෘති යනු මෘදුකාංග ව්‍යාපෘතියක් සාර්ථක කරගැනීම සඳහා ඇති අතිශය වැදගත් මෙවලමක් බව ඔබට වැටහෙනු ඇත. අපගේ මීළඟ මොඩියුලයේදී, ඕනෑම SDLC ආකෘතියක පළමු සහ වැදගත්ම පියවර වන <strong>"අවශ්‍යතා විශ්ලේෂණය" (Requirements Analysis)</strong> පිළිබඳව අපි ගැඹුරින් සාකච්ඡා කරමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

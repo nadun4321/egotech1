@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Creating a Full App Screen - Blender Course</title>
+
+    <meta name="description" content="Learn to compose a full 3D application screen in Blender. This project-based module guides you through layout, composition, and modeling multiple UI elements for a cohesive scene.">
+    <meta name="keywords" content="Blender, 3D Mockup, UI Design, App Screen, 3D Composition, Layout, Software Prototyping">
+    <meta name="author" content="egotechworld.com">
+    <link rel="canonical" href="https://egotechworld.com/courses/blender/module7.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+        }
+        .step {
+            padding: 1.5rem;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .step h4 {
+            color: #198754; /* Bootstrap success color */
+        }
+        .hotkey {
+            display: inline-block;
+            padding: 0.2em 0.6em;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #495057;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Blender for Prototyping</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header p-5 mb-5 text-center">
+            <h1 class="display-5">Module 7: Creating a Full App Screen</h1>
+            <p class="lead">It's time to think bigger! We'll now combine all your skills to move beyond single components and build a complete, visually appealing 3D app screen mockup.</p>
+        </header>
+
+        <section class="video-tutorial mb-5">
+            <h2 class="mb-4">Inspiration: Composing 3D Scenes</h2>
+            <p>This video shows the creative process of combining simple shapes and colors into a vibrant 3D illustration. We will use this same mindset of composition and layout for our app screen.</p>
+            <div class="ratio ratio-16x9 shadow rounded">
+                <iframe src="https://www.youtube.com/embed/a-y2V1gA67M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="tutorial">
+            <h2 class="mb-4 text-center">Project: Build a 3D Weather App UI 🌤️</h2>
+            <p class="text-center lead mb-5">In this project, we'll create a stylized weather app interface.</p>
+
+            <div class="step">
+                <h4>Step 1: Set Up the Phone Screen Canvas</h4>
+                <ol>
+                    <li>Start a new Blender file. In <strong>Output Properties</strong> (printer icon), set the Resolution to <span class="hotkey">1080 px</span> for X and <span class="hotkey">1920 px</span> for Y to get a portrait aspect ratio.</li>
+                    <li>Add a Cube (<span class="hotkey">Shift + A</span>). Scale it so it roughly fills the camera's new portrait view. Make it thin on the Y-axis.</li>
+                    <li>Add a <strong>Bevel</strong> modifier to this cube. Increase the <span class="hotkey">Segments</span> and adjust the <span class="hotkey">Amount</span> to give it nicely rounded corners. This is your app's background.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Model the UI Icons</h4>
+                <p>Let's create the visual elements: a sun and a cloud.</p>
+                <ol>
+                    <li><strong>The Sun:</strong> Add a UV Sphere (<span class="hotkey">Shift + A</span> &rarr; Mesh &rarr; UV Sphere). Right-click and <strong>Shade Smooth</strong>.</li>
+                    <li><strong>The Cloud:</strong> Add a UV Sphere and scale it down. Duplicate it (<span class="hotkey">Shift + D</span>) several times. Overlap the spheres to create a fluffy cloud shape. Select all the spheres and join them into one object with <span class="hotkey">Ctrl + J</span>.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 3: Composition and Layout</h4>
+                <p>Arrange your elements on the screen. Press <span class="hotkey">Numpad 0</span> to look through your camera and use "Camera to View" to easily frame your scene.</p>
+                <ol>
+                    <li>Position the <strong>sun</strong> icon in the upper-middle of the screen. Make it the largest, most prominent element.</li>
+                    <li>Place the <strong>cloud</strong> slightly overlapping the sun.</li>
+                    <li>Add simple cubes (<span class="hotkey">Shift + A</span> &rarr; Mesh &rarr; Cube) and scale them into thin rectangles to act as placeholders for text (e.g., for the temperature and city name).</li>
+                    <li>Add another rounded rectangle (duplicate your background and scale it down) to serve as a card or panel at the bottom of the screen.</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h4>Step 4: Materials and Lighting</h4>
+                <p>Bring the scene to life with color and light.</p>
+                <ol>
+                    <li>Apply materials: Give the background a nice dark blue. Make the sun's material a bright yellow. For an extra touch, increase its <span class="hotkey">Emission</span> value in the material settings to make it glow. Make the cloud white.</li>
+                    <li>Set up the <strong>three-point lighting</strong> system you learned in Module 5 to light the entire scene.</li>
+                    <li>Finally, press <span class="hotkey">F12</span> to render your complete app screen. Great job!</li>
+                </ol>
+            </div>
+
+        </section>
+
+        <section class="module-navigation mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between">
+                <a href="module6.html" class="btn btn-secondary btn-lg">&laquo; Previous: Camera & Rendering</a>
+                <a href="module8.html" class="btn btn-success btn-lg">Next: Basic Animation Principles &raquo;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 egotechworld.com. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

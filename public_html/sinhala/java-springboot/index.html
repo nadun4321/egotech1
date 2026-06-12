@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සම්පූර්ණ බැංකු ගිණුම් කළමනාකරණ පද්ධතියක් ගොඩනගමින් Java සහ Spring Boot ප්‍රගුණ කරන්න. මෙම පුළුල් පාඨමාලාව REST APIs, JPA, Hibernate, Security, සහ Deployment ආවරණය කරයි. අදම Backend Developer කෙනෙකු වීමට ඔබගේ ගමන අරඹන්න!">
+    <meta name="keywords" content="java spring boot පාඨමාලාව, spring boot සිංහල, java ඉගෙන ගන්න, backend development sinhala, spring boot ව්‍යාපෘතිය, බැංකු පද්ධතිය java, REST API පාඨමාලාව, JPA hibernate සිංහල, egotechworld">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/java-springboot/">
+    
+    <title>Java Spring Boot ප්‍රගුණ කරන්න: බැංකු App එකක් ගොඩනගමු | EgoTechWorld</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            line-height: 1.8;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(18, 43, 64, 0.8), rgba(18, 43, 64, 0.8)), url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=2070') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: #122b40;
+        }
+        .course-feature-icon {
+            font-size: 2.5rem;
+            color: #007bff;
+        }
+        .module-list .accordion-button {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .module-list .accordion-body a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .module-list .accordion-body a:hover {
+            text-decoration: underline;
+        }
+        .project-features li {
+            padding: 5px 0;
+        }
+        .tech-stack-tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 15px;
+            margin: 5px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        footer {
+            background-color: #122b40;
+            color: white;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <nav class="navbar navbar-expand-lg navbar-light bg-dark shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.php">Java</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">පාඨමාලා මුල් පිටුව</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#curriculum">විෂය නිර්දේශය</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#project">ව්‍යාපෘතිය</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                </ul>
+                <a href="#enroll" class="btn btn-primary ms-lg-3">ලියාපදිංචි වන්න</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Java Spring Boot ප්‍රගුණ කරන්න: සැබෑ ලෝකයේ බැංකු යෙදුමක් ගොඩනගමු</h1>
+            <p class="lead">
+                Backend Development ක්ෂේත්‍රයේ මුල සිට විශිෂ්ටයෙකු වන්න. මෙම ආරම්භක-හිතකාමී පාඨමාලාව, ඔබට Java සහ බලවත් Spring Boot රාමුව (framework) උගන්වන්නේ, සම්පූර්ණ, ව්‍යාපාරික මට්ටමේ (enterprise-grade) බැංකු ගිණුම් කළමනාකරණ පද්ධතියක් මුල සිට ගොඩනගමිනි.
+            </p>
+            <a href="#enroll" class="btn btn-primary btn-lg mt-3">අදම ඔබගේ ගමන අරඹන්න</a>
+        </div>
+    </header>
+
+    <main>
+          <section id="curriculum" class="py-5">
+            <div class="container">
+                <h2 class="section-title">පුළුල් පාඨමාලා විෂය නිර්දේශය</h2>
+                <p class="text-center mb-5 lead">Java මූලිකාංගවල සිට සම්පූර්ණ Spring Boot යෙදුමක් යෙදවීම දක්වා පියවරෙන්-පියවර ගමනක්.</p>
+                <div class="accordion module-list" id="courseAccordion">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                මාතෘකාව 1: හැඳින්වීම - වේදිකාව සැකසීම
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                Java සහ Spring Boot යනු කුමක්ද, ඒවා ව්‍යාපාරික මෘදුකාංග සඳහා භාවිතා කරන්නේ ඇයි දැයි ඉගෙන ගන්න. ඔබගේ සංවර්ධන පරිසරය (JDK, IDE, Maven) සකසා ගන්න.
+                                <br><br>
+                                <a href="module1.html">මාතෘකාව 1 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                මාතෘකාව 2: Java මූලිකාංග - අත්තිවාරම ශක්තිමත් කිරීම
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                Variables, Data Types, Control Structures, සහ Object-Oriented Programming (OOP) හි මූලික සිද්ධාන්ත නැවත මතක් කරගන්න. Console-පාදක බැංකු යෙදුමක් ගොඩනගන්න.
+                                <br><br>
+                                <a href="module2.html">මාතෘකාව 2 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                මාතෘකාව 3: Spring Boot හි මූලික සිද්ධාන්ත
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                Controllers, Services, Repositories යන ස්ථර තුනේ ගෘහ නිර්මාණ ශිල්පය තේරුම් ගන්න. ඔබගේ පළමු REST API එක ගොඩනගා Postman මගින් පරීක්ෂා කරන්න.
+                                <br><br>
+                                <a href="module3.html">මාතෘකාව 3 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                මාතෘකාව 4: දත්ත සමුදාය (Database) ඒකාබද්ධ කිරීම
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                JPA සහ Hibernate භාවිතයෙන් ඔබගේ යෙදුම දත්ත සමුදායකට සම්බන්ධ කරන්න. Spring Data JPA සමඟින් CRUD මෙහෙයුම් පහසුවෙන් ක්‍රියාත්මක කරන්න.
+                                <br><br>
+                                <a href="module4.html">මාතෘකාව 4 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                මාතෘකාව 5: බැංකු පද්ධතිය ගොඩනැගීම
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                පාරිභෝගික සහ ගිණුම් කළමනාකරණය, තැන්පත් කිරීම, ආපසු ගැනීම, සහ මුදල් මාරු කිරීම් වැනි මූලික ව්‍යාපාරික ක්‍රියාවලි (Business Logic) ක්‍රියාත්මක කරන්න.
+                                <br><br>
+                                <a href="module5.html">මාතෘකාව 5 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingSix">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                මාතෘකාව 6: ආරක්ෂාව සහ සත්‍යාපනය (Security)
+                            </button>
+                        </h2>
+                        <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                Spring Security භාවිතයෙන් Login පද්ධතියක් සාදන්න. BCrypt සමඟ මුරපද සංකේතනය කර, භූමිකාව මත පදනම් වූ ප්‍රවේශ පාලනයක් ක්‍රියාත්මක කරන්න.
+                                <br><br>
+                                <a href="module6.html">මාතෘකාව 6 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingSeven">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                මාතෘකාව 7: Frontend මූලිකාංග (වෛකල්පිතයි)
+                            </button>
+                        </h2>
+                        <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#courseAccordion">
+                            <div class="accordion-body">
+                                Thymeleaf භාවිතයෙන් සරල HTML පිටු සාදා ඔබගේ backend දත්ත වෙබ් බ්‍රව්සරයේ ප්‍රදර්ශනය කරන ආකාරය ඉගෙන ගන්න.
+                                <br><br>
+                                <a href="module7.html">මාතෘකාව 7 විස්තරාත්මකව ගවේෂණය කරන්න &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-this-course" class="py-5">
+            <div class="container">
+                <h2 class="section-title">ඔබට අවශ්‍ය එකම Spring Boot පාඨමාලාව මෙය වන්නේ ඇයි?</h2>
+                <div class="row text-center g-4">
+                    <div class="col-md-4">
+                        <div class="p-4 shadow-sm rounded h-100">
+                            <i class="fas fa-project-diagram course-feature-icon mb-3"></i>
+                            <h4 class="fw-bold">ව්‍යාපෘති-මත පදනම් වූ ඉගෙනුම</h4>
+                            <p>වියළි න්‍යායන් අමතක කරන්න. ඔබ ඉගෙන ගන්නේ දේවල් කිරීමෙනි. සෑම සංකල්පයක්ම ක්‍රියාකාරී බැංකු ගිණුම් කළමනාකරණ පද්ධතියක් ගොඩනැගීමට ක්ෂණිකව යොදවනු ලැබේ. රැකියා වෙළඳපොළ සොයන්නේ මෙම ප්‍රායෝගික අත්දැකීමයි.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 shadow-sm rounded h-100">
+                            <i class="fas fa-rocket course-feature-icon mb-3"></i>
+                            <h4 class="fw-bold">ආරම්භකයාගේ සිට වෘත්තිකයෙකු දක්වා</h4>
+                            <p>Java මූලිකාංග වලින් ආරම්භ කර, Spring Boot මූලධර්ම, දත්ත සමුදාය ඒකාබද්ධ කිරීම, ආරක්ෂාව සහ යෙදවීම හරහා පියවරෙන් පියවර ගමන් කරන මෙම පාඨමාලාව, සම්පූර්ණ ආරම්භකයින් සඳහාම ඉතා සූක්ෂම ලෙස නිර්මාණය කර ඇත.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 shadow-sm rounded h-100">
+                            <i class="fas fa-briefcase course-feature-icon mb-3"></i>
+                            <h4 class="fw-bold">ව්‍යාපාරික මට්ටමේ කුසලතා</h4>
+                            <p>ප්‍රමුඛ පෙළේ තාක්ෂණික සමාගම්වල භාවිතා වන මෙවලම් සහ රටා ඉගෙන ගන්න. ඔබ REST APIs, JPA, Hibernate, සහ Spring Security වැනි ඕනෑම වෘත්තීය Java Backend Developer කෙනෙකුට අවශ්‍ය වන මූලික කුසලතා ප්‍රගුණ කරනු ඇත.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">ඔබ ගොඩනගන දේ: බැංකු ගිණුම් කළමනාකරණ පද්ධතිය</h2>
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h3 class="fw-bold mb-3">සම්පූර්ණ ක්‍රියාකාරී, ආරක්ෂිත සහ පරිමාණය කළ හැකි යෙදුමක්</h3>
+                        <p>මෙය සරල "To-Do" app එකක් නොවේ. ඔබ මූලික මූල්‍ය මෙහෙයුම් හසුරුවන ශක්තිමත් බැංකු යෙදුමක් සැලසුම් කර සංවර්ධනය කරනු ඇත. මෙම ව්‍යාපෘතිය ඔබගේ portfolio එකට ප්‍රබල එකතු කිරීමක් වන අතර, සංකීර්ණ, දත්ත-මත පදනම් වූ පද්ධති ගොඩනැගීමට ඔබට ඇති හැකියාව මනාව ප්‍රදර්ශනය කරයි.</p>
+                        <ul class="list-unstyled project-features">
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>පාරිභෝගික කළමනාකරණය</strong></li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>බහු-ගිණුම් පද්ධතිය (ඉතුරුම්/ජංගම)</strong></li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>මූලික ගනුදෙනු (තැන්පත්/ආපසු ගැනීම්)</strong></li>
+                             <li><i class="fas fa-check-circle text-success me-2"></i><strong>ගනුදෙනු ඉතිහාසය සඳහා API</strong></li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Spring Security සමඟ ආරක්ෂිත සත්‍යාපනය</strong></li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>භූමිකාව-මත පදනම් වූ ප්‍රවේශය (Admin/Customer)</strong></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1620714223084-86c9df242504?q=80&w=1932" class="img-fluid rounded shadow" alt="බැංකු යෙදුමක ගෘහ නිර්මාණ ශිල්පයේ රූප සටහන">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <section id="skills" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">ඔබ ප්‍රගුණ කරන ප්‍රධාන කුසලතා සහ තාක්ෂණයන්</h2>
+                <div class="text-center">
+                    <span class="tech-stack-tag">Java</span>
+                    <span class="tech-stack-tag">Spring Boot</span>
+                    <span class="tech-stack-tag">REST APIs</span>
+                    <span class="tech-stack-tag">JPA / Hibernate</span>
+                    <span class="tech-stack-tag">Spring Data JPA</span>
+                    <span class="tech-stack-tag">Spring Security</span>
+                    <span class="tech-stack-tag">H2 Database</span>
+                    <span class="tech-stack-tag">Maven</span>
+                    <span class="tech-stack-tag">Postman</span>
+                    <span class="tech-stack-tag">JUnit & Mockito</span>
+                    <span class="tech-stack-tag">OOP</span>
+                    <span class="tech-stack-tag">Thymeleaf</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-5">
+            <div class="container">
+                <h2 class="section-title">නිතර අසන ප්‍රශ්න (FAQ)</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                මට කිසිදු පූර්ව ක්‍රමලේඛන (programming) පළපුරුද්දක් අවශ්‍යද?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                මෙම පාඨමාලාව Spring Boot සඳහා ආරම්භකයින් සඳහා නිර්මාණය කර තිබුණද, ක්‍රමලේඛන සංකල්ප පිළිබඳ මූලික අවබෝධයක් තිබීම ප්‍රයෝජනවත් වේ. අපි පුළුල් Java පුනරීක්ෂණ මාතෘකාවක් ඇතුළත් කර ඇත්තෙමු.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                මා ස්ථාපනය කළ යුතු මෘදුකාංග මොනවාද?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                මෙම පාඨමාලාව සඳහා අවශ්‍ය සියලුම මෘදුකාංග නොමිලේ සහ විවෘත මූලාශ්‍ර (open-source) වේ. 1 වන මාතෘකාව මඟින් ඔබට අවශ්‍ය සියල්ල (JDK, IDE, Postman) ස්ථාපනය කිරීම සඳහා පියවරෙන්-පියවර උපදෙස් සපයයි.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="enroll" class="py-5 bg-primary text-white text-center">
+            <div class="container">
+                <h2 class="fw-bold">වෘත්තීය Backend Developer කෙනෙකු වීමට සූදානම්ද?</h2>
+                <p class="lead my-4">අපගේ ප්‍රායෝගික, ව්‍යාපෘති-පාදක පාඨමාලා සමඟින් තම වෘත්තීය ජීවිතය දියත් කළ දහස් ගණනක් සිසුන් සමඟ එක්වන්න.</p>
+                <a href="https://wa.me/94778543475" class="btn btn-light btn-lg fw-bold">WhatsApp හරහා සම්බන්ධ වන්න</a>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="py-4 bg-white border-top">
+        <div class="container text-center">
+            <p>&copy; 2025 EgoTECH™. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

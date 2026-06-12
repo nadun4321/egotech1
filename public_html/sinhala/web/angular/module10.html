@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 10: State Management & Signals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 10: State Management & Signals</h1>
+            <p class="lead">යෙදුමක "State" (තත්ත්වය) යනු කුමක්ද, එය විශාල යෙදුම්වලදී කළමනාකරණය කිරීම වැදගත් වන්නේ ඇයි, සහ Angular Signals මගින් reactive programming සරල කරන ආකාරය ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>State Management යනු කුමක්ද?</h3>
+            </div>
+            <div class="card-body">
+                <p><b>State (තත්ත්වය)</b> යනු යම් මොහොතක යෙදුමේ පවතින දත්තයි. උදාහරණයක් ලෙස, ලොග් වූ පරිශීලකයාගේ තොරතුරු, shopping cart එකේ ඇති භාණ්ඩ, තෝරාගත් theme එක (dark/light) යනාදිය යෙදුමේ state එකට අයත් වේ.</p>
+                <p><b>State Management</b> යනු මෙම දත්ත මධ්‍යගත, සංවිධානාත්මක සහ පුරෝකථනය කළ හැකි (predictable) ආකාරයකට කළමනාකරණය කිරීමේ ක්‍රියාවලියයි.</p>
+                <h5>එය අවශ්‍ය වන්නේ ඇයි?</h5>
+                <p>කුඩා යෙදුම්වලදී, services හරහා components අතර දත්ත බෙදාගැනීම ප්‍රමාණවත් වේ. නමුත් යෙදුම විශාල වන විට, විවිධ components එකම දත්ත මත රඳා පැවතීම සහ ඒවා වෙනස් කිරීම නිසා දත්ත ප්‍රවාහය (data flow) අවුල් සහගත විය හැක ("spaghetti code").</p>
+                <p>State Management මගින්:</p>
+                <ul>
+                    <li><b>Single Source of Truth:</b> යෙදුමේ සම්පූර්ණ state එක එකම මධ්‍යගත ස්ථානයක (store) තබා ගනී.</li>
+                    <li><b>Predictable State Changes:</b> State එක වෙනස් කළ හැක්කේ නිශ්චිතව අර්ථ දක්වන ලද actions හරහා පමණි.</li>
+                    <li><b>Traceability:</b> යෙදුමේ state එක වෙනස් වූයේ කෙසේද, කවදාද යන්න පහසුවෙන් සොයාගත හැක (debugging සඳහා ඉතා වැදගත්).</li>
+                </ul>
+                <p><b>NgRx</b> සහ <b>NGXS</b> යනු Angular සඳහා ඇති ජනප්‍රිය state management libraries වේ. ඒවා Redux රටාව (pattern) මත පදනම් වී ඇත.</p>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular Signals API</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular v16 සමඟ හඳුන්වා දුන් <b>Signals</b> යනු යෙදුමේ state එක කළමනාකරණය කිරීමට සහ දත්ත වෙනස්වීම් වලට ප්‍රතිචාර දැක්වීමට ඇති නව, සරල සහ කාර්යක්ෂම ක්‍රමයකි. இது RxJS Observables වලට වඩා සරල විකල්පයක් ලෙස සැලකිය හැක.</p>
+                
+                <h5>Signal එකක් යනු කුමක්ද?</h5>
+                <p>Signal එකක් යනු අගයක් දරා සිටින wrapper එකකි. එම අගය වෙනස් වන විට, එම signal එක මත රඳා පවතින සියලුම දේට ස්වයංක්‍රීයව දැනුම් දෙයි (reactive).</p>
+
+                <h5>ප්‍රධාන Signals API:</h5>
+                <ul>
+                    <li><b><code>signal()</code></b>: නව writable signal එකක් නිර්මාණය කරයි.</li>
+                    <li><b><code>computed()</code></b>: වෙනත් signals එකක් හෝ කිහිපයක් මත පදනම්ව නව read-only signal එකක් නිර්මාණය කරයි.</li>
+                    <li><b><code>effect()</code></b>: Signal එකක අගය වෙනස් වන විට යම් කේතයක් (side effect) ක්‍රියාත්මක කරයි.</li>
+                </ul>
+
+                <pre><code class="language-typescript">import { Component, signal, computed, effect } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `
+    &lt;h2&gt;Count: {{ count() }}&lt;/h2&gt;
+    &lt;h3&gt;Double Count: {{ doubleCount() }}&lt;/h3&gt;
+    
+    &lt;button (click)="increment()"&gt;Increment&lt;/button&gt;
+    &lt;button (click)="reset()"&gt;Reset&lt;/button&gt;
+  `
+})
+export class CounterComponent {
+  // 1. Create a writable signal
+  count = signal(0);
+
+  // 2. Create a computed signal based on 'count'
+  doubleCount = computed(() => this.count() * 2);
+
+  constructor() {
+    // 3. Create an effect that runs when 'count' changes
+    effect(() => {
+      console.log(`The current count is: ${this.count()}`);
+    });
+  }
+
+  increment() {
+    // To change the value, use .set() or .update()
+    this.count.update(currentValue => currentValue + 1);
+  }
+
+  reset() {
+    this.count.set(0);
+  }
+}</code></pre>
+                <p>Signals භාවිතයෙන්, Angular හට change detection ක්‍රියාවලිය වඩාත් කාර්යක්ෂමව සිදු කළ හැක. මන්ද, කුමන component එක යාවත්කාලීන කළ යුතුද යන්න Angular හරියටම දන්නා බැවිනි.</p>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between my-4">
+            <a href="module9.html" class="btn btn-primary">&laquo; පෙර (මොඩියුලය 9)</a>
+            <a href="module11.html" class="btn btn-primary">ඊළඟ (මොඩියුලය 11) &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

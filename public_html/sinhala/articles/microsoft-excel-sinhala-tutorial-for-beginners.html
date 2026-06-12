@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Microsoft Excel මුල සිට සරලව සිංහලෙන් ඉගෙන ගන්න. මෙම Excel Sinhala tutorial එක මගින් දත්ත ඇතුළත් කිරීම, Formulas, Functions (SUM, AVERAGE, IF), සහ ප්‍රස්තාර (Charts) සෑදීම පිළිබඳව මූලික පාඩම් ඉගෙන ගන්න.">
+    <meta name="keywords" content="Excel sinhala, Excel lessons sinhala, excel tutorial sinhala, excel formulas sinhala, ICT practical">
+    <title>Excel මූලික පාඩම් (Sinhala for Beginners)</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif; line-height: 1.8; font-size: 1.1rem; }
+        h1, h2, h3, h4 { color: #107c41; font-weight: 600; }
+        h2 { border-bottom: 2px solid #107c41; padding-bottom: 10px; margin-top: 40px; }
+        h3 { margin-top: 30px; }
+        code { background-color: #f0f0f0; padding: 3px 6px; border-radius: 4px; color: #c7254e; font-size: 0.95em; }
+        pre { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; font-size: 1em; }
+        .container { margin-top: 30px; margin-bottom: 30px; }
+        .alert { border-left-width: 5px; }
+        .alert-info { background-color: #e7f3fe; border-left-color: #2196F3; }
+        .key-shortcut { background-color: #e9ecef; border: 1px solid #ced4da; border-radius: .2rem; padding: .1rem .4rem; font-family: monospace; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුව">EgoTECH™</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="මුල් පිටුව">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="රැකියා">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="සේවාවන්">සේවාවන්</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="ව්‍යාපෘති">ව්‍යාපෘති</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/sinhala/" title="පාඨමාලා">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="අප ගැන">අප ගැන</a></li>
+                <li class="nav-item ms-lg-3"><a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="ඔබගේ ගිණුමට පිවිසෙන්න">පිවිසෙන්න</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <div class="jumbotron text-center" style="background-color: #e9f5ee;">
+        <h1 class="display-4">Microsoft Excel මූලික පාඩම්</h1>
+        <p class="lead">දත්ත සංවිධානය, ගණනය කිරීම සහ විශ්ලේෂණය සඳහා ලොව බහුලවම භාවිතා වන විතුරුම් පත් (Spreadsheet) මෘදුකාංගය පිළිබඳව මුල සිට ඉගෙන ගැනීමට የተዘጋጀ පියවරෙන් පියවර මාර්ගෝපදේශය.</p>
+    </div>
+
+    <p>Microsoft Excel යනු හුදෙක් සංඛ්‍යා සහ දත්ත ඇතුළත් කරන ඩිජිටල් ලෙජරයක් පමණක් නොවේ. එය ඔබගේ පෞද්ගලික වියදම් කළමනාකරණය කිරීමේ සිට, ව්‍යාපාරයක මූල්‍ය තත්ත්වය විශ්ලේෂණය කිරීම දක්වා වූ අතිවිශාල පරාසයක කාර්යයන් සඳහා යොදාගත හැකි අතිශය බලවත් මෙවලමකි. සිසුන්, ගුරුවරුන්, ගණකාධිකාරීවරුන්, කළමනාකරුවන් සහ දත්ත විද්‍යාඥයන් යන සෑම ක්ෂේත්‍රයකම පාහේ Excel අත්‍යවශ්‍ය කුසලතාවයක් බවට පත්වී ඇත.</p>
+    <p>බොහෝ දෙනෙක් Excel හි ඇති කොටු (cells) සහ වගු දැක බියට පත් වුවද, එහි මූලික සිද්ධාන්ත ඉතා සරල සහ තාර්කික වේ. මෙම මාර්ගෝපදේශයේ අරමුණ, Excel පිළිබඳව කිසිදු Vorkenntnisse නොමැති ඔබව, එහි මූලික සංකල්ප පැහැදිලි කරමින්, සරල ගණනය කිරීම්වල සිට, දත්ත දෘශ්‍යකරණය කරන ප්‍රස්තාර (Charts) නිර්මාණය කිරීම දක්වා වූ කුසලතා වලින් සන්නද්ධ කිරීමයි.</p>
+
+    <hr>
+
+    <h2>1 වන කොටස: Excel පරිසරය හඳුනාගැනීම (The Excel Environment) 📊</h2>
+    <p>Excel ඉගෙනීමේ පළමු පියවර වන්නේ එහි අතුරුමුහුණත (Interface) සහ මූලික වචන මාලාව (terminology) තේරුම් ගැනීමයි.</p>
+    
+    <h3>1.1 Workbook සහ Worksheet</h3>
+    <p>මෙය Excel හි මූලිකම සංකල්පයයි.</p>
+    <ul>
+        <li><strong>Workbook (වැඩපොත):</strong> ඔබ Excel හි save කරන සම්පූර්ණ ගොනුව (`.xlsx` file) Workbook එකක් ලෙස හැඳින්වේ. මෙය හරියට ඔබ භාවිතා කරන සම්පූර්ණ නෝට්බුක් එක වැනිය.</li>
+        <li><strong>Worksheet (වැඩපත):</strong> එක Workbook එකක් තුළ ඇති තනි පිටුවක් Worksheet එකක් වේ. තිරයේ පහළින් ඇති ටැබ් (`Sheet1`, `Sheet2`) මගින් ඔබට විවිධ Worksheets අතර මාරු වීමට සහ අලුතින් sheets එක් කිරීමට හැකිය. මෙය ඔබගේ නෝට්බුක් එකේ ඇති තනි තනි පිටු වැනිය.</li>
+    </ul>
+
+    <h3>1.2 Excel කවුළුව පිළිබඳ මඟ පෙන්වීමක්</h3>
+    
+    <ul>
+        <li><strong>The Grid (කොටු දැල):</strong>
+            <ul>
+                <li><strong>Columns (තීරු):</strong> ඉහළ සිට පහළට ඇති අතර, ඉංග්‍රීසි අකුරු වලින් (A, B, C...) නම් කර ඇත.</li>
+                <li><strong>Rows (පේළි):</strong> වමේ සිට දකුණට ඇති අතර, ඉලක්කම් වලින් (1, 2, 3...) නම් කර ඇත.</li>
+                <li><strong>Cell (කොටුව):</strong> තීරුවක් සහ පේළියක් එකිනෙක කැපෙන ස්ථානය Cell එකක් වේ. Excel හි දත්ත ගබඩා කරන මූලිකම ඒකකය මෙයයි. සෑම Cell එකකටම අනන්‍ය ලිපිනයක් (Address) ඇත (උදා: A1, C5, D10).</li>
+            </ul>
+        </li>
+        <li><strong>Name Box:</strong> ඔබ තෝරාගෙන සිටින Cell එකේ ලිපිනය (Address) මෙහි පෙන්වයි.</li>
+        <li><strong>Formula Bar (සූත්‍ර තීරුව):</strong> Excel හි ඇති **වඩාත්ම වැදගත්** කොටසකි. ඔබ තෝරාගත් Cell එකේ අන්තර්ගතය (දත්ත හෝ සූත්‍රය) මෙහි පෙන්වන අතර, දත්ත සහ සූත්‍ර ඇතුළත් කිරීමට සහ සංස්කරණය කිරීමට භාවිතා කරන්නේද මෙම තීරුවයි.</li>
+        <li><strong>Ribbon:</strong> Word වල මෙන්ම, Excel හි සියලුම විධාන සහ මෙවලම් `Home`, `Insert`, `Formulas`, `Data` වැනි ටැබ් යටතේ මෙහි සංවිධානය කර ඇත.</li>
+    </ul>
+
+    <hr>
+
+    <h2>2 වන කොටස: දත්ත සමඟ වැඩ කිරීම (Working with Data) ⌨️</h2>
+    <p>දැන් අපි මෙම කොටු දැල තුළ දත්ත ඇතුළත් කරන සහ කළමනාකරණය කරන ආකාරය ඉගෙන ගනිමු.</p>
+    
+    <h3>2.1 දත්ත ඇතුළත් කිරීම සහ තේරීම</h3>
+    <ul>
+        <li><strong>දත්ත ඇතුළත් කිරීම:</strong> Cell එකක් මත ක්ලික් කර, ඔබට අවශ්‍ය දත්ත (පෙළ, සංඛ්‍යා, දින) ටයිප් කර <span class="key-shortcut">Enter</span> යතුර ඔබන්න.</li>
+        <li><strong>Cell එකක් තේරීම:</strong> මවුසයෙන් එම Cell එක මත ක්ලික් කරන්න.</li>
+        <li><strong>Range එකක් තේරීම:</strong> Cells කිහිපයක් එකට තේරීමට, පළමු Cell එක මත ක්ලික් කර, මවුසය අත නොහැර, ඔබට අවශ්‍ය ප්‍රදේශය පුරා ඇදගෙන යන්න. මෙය `A1:C5` ලෙස පරාසයක් (Range) ලෙස හැඳින්වේ.</li>
+        <li><strong>සම්පූර්ණ තීරුවක්/පේළියක් තේරීම:</strong> තීරු අකුර (A, B) හෝ පේළි අංකය (1, 2) මත ක්ලික් කරන්න.</li>
+    </ul>
+    
+    <h3>2.2 Autofill හිน่าทึ่ง බව (The Magic of the Fill Handle)</h3>
+    <p>Fill Handle යනු Excel හි කාලය ඉතිරි කරන ඉතාම ප්‍රයෝජනවත් මෙවලමකි. ඔබ Cell එකක් තේරූ විට, එහි පහළ දකුණු කෙළවරේ දිස්වන කුඩා කළු පැහැති කොටුව මෙයයි.</p>
+    <ul>
+        <li><strong>දත්ත පිටපත් කිරීම:</strong> Cell එකක ඇති අගයක් පහළ ඇති Cells වලට පිටපත් කිරීමට, Fill Handle එක මත ක්ලික් කර පහළට අදින්න.</li>
+        <li><strong>ශ්‍රේණි සෑදීම (Creating Series):</strong> Excel හට රටා (patterns) හඳුනාගත හැක.
+            <ul>
+                <li>ඔබ `January` ලෙස ටයිප් කර Fill Handle එක පහළට ඇද්දොත්, Excel ස්වයංක්‍රීයව `February`, `March`... ලෙස පුරවයි.</li>
+                <li>ඔබ Cells දෙකක `1` සහ `2` ලෙස ටයිප් කර, ඒ දෙකම තෝරා Fill Handle එක ඇද්දොත්, Excel `3`, `4`, `5`... ලෙස ශ්‍රේණිය සම්පූර්ණ කරයි.</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <hr>
+    
+    <h2>3 වන කොටස: Excel හි බලය - සූත්‍ර සහ ශ්‍රිත (Formulas & Functions) 🔢</h2>
+    <p>Excel හුදු දත්ත ගබඩාවක් නොව, ප්‍රබල ගණක යන්ත්‍රයක් බවට පත් කරන්නේ Formulas සහ Functions මගිනි.</p>
+
+    <h3>3.1 සූත්‍ර (Formulas) - Excel හි රන් රීතිය</h3>
+    <div class="alert alert-info">
+        <strong>Excel හි ඕනෑම සූත්‍රයක් (Formula) හෝ ශ්‍රිතයක් (Function) ආරම්භ විය යුත්තේ සමාන ලකුණෙනි (`=`).</strong>
+    </div>
+    <p>සූත්‍රයක් යනු ගණනය කිරීමක් සිදු කරන ප්‍රකාශනයකි.</p>
+    <p>හිතන්න ඔබට A1 කොටුවේ 10 ද, B1 කොටුවේ 20 ද ඇත. මේ දෙකේ එකතුව C1 කොටුවේ ලබා ගැනීමට, ඔබ C1 කොටුවේ `30` ලෙස ටයිප් නොකළ යුතුය. ඒ වෙනුවට, ඔබ C1 කොටුවේ මෙසේ ටයිප් කළ යුතුය:</p>
+    <pre><code>=A1+B1</code></pre>
+    <p><strong>එසේ කරන්නේ ඇයි?</strong> ඔබ සෘජුවම අගයන් (`=10+20`) භාවිතා කරනවා වෙනුවට, Cell ලිපින (`=A1+B1`) භාවිතා කළ විට, A1 හෝ B1 කොටුවේ ඇති අගය වෙනස් කළහොත්, C1 කොටුවේ ඇති එකතුව ස්වයංක්‍රීයව යාවත්කාලීන (update) වේ! Excel හි බලය රැඳී ඇත්තේ මෙම ගතික (dynamic) ස්වභාවය මතයි.</p>
+    <p><strong>මූලික ගණිතමය ක්‍රියාකරුවන්:</strong> `+` (එකතු කිරීම), `-` (අඩු කිරීම), `*` (ගුණ කිරීම), `/` (බෙදීම).</p>
+
+    <h3>3.2 සෛල යොමු: Relative vs. Absolute (A1 বনাম $A$1)</h3>
+    <p>මෙය Excel හි ඇති ඉතාම වැදගත් නමුත්, බොහෝ දෙනෙක් වරදවා වටහා ගන්නා සංකල්පයකි.</p>
+    <ul>
+        <li><strong>Relative Reference (සාපේක්ෂ යොමුව - `A1`):</strong> මෙය සාමාන්‍ය ක්‍රමයයි. ඔබ `=A1+B1` සූත්‍රය C1 කොටුවෙන් C2 කොටුවට copy කළ විට, Excel එම සූත්‍රය ස්වයංක්‍රීයව `=A2+B2` ලෙස වෙනස් කරයි. එනම්, යොමු කිරීම් (references) සාපේක්ෂව වෙනස් වේ.</li>
+        <li><strong>Absolute Reference (නිරපේක්ෂ යොමුව - `$A$1`):</strong> ඩොලර් සලකුණු (`$`) මගින් තීරුව සහ/හෝ පේළිය "ලොක්" කරයි. ඔබ `=$A$1+B1` සූත්‍රය copy කළ විට, `$A$1` කොටස කිසිවිටෙක වෙනස් නොවන අතර, B1 කොටස පමණක් B2, B3 ලෙස සාපේක්ෂව වෙනස් වේ. සූත්‍රයක් copy කිරීමේදී, එක් කොටුවක ඇති අගයක් (උදා: බදු ප්‍රතිශතයක්) නියතයක් ලෙස තබා ගැනීමට අවශ්‍ය වූ විට මෙය භාවිතා කරයි. Cell එකක යොමුවක් Absolute කිරීමට <span class="key-shortcut">F4</span> යතුර භාවිතා කළ හැක.</li>
+    </ul>
+
+    <h3>3.3 ශ්‍රිත (Functions) - වැඩ පහසු කරන කෙටිමං</h3>
+    <p>ශ්‍රිතයක් යනු සංකීර්ණ ගණනය කිරීම් පහසු කිරීම සඳහා Excel මගින්ම සපයා ඇති, පෙර-නිර්මිත සූත්‍ර (pre-built formulas) වේ.</p>
+    <p><strong>බහුලවම භාවිතා වන ශ්‍රිත:</strong></p>
+    <ul>
+        <li><strong>`SUM`:</strong> ලබාදුන් පරාසයක (range) ඇති සියලුම සංඛ්‍යාවල එකතුව ලබා දෙයි.
+            <br><code>=SUM(A1:A10)</code>
+        </li>
+        <li><strong>`AVERAGE`:</strong> ලබාදුන් පරාසයක ඇති සංඛ්‍යාවල සාමාන්‍යය ලබා දෙයි.
+            <br><code>=AVERAGE(B1:B10)</code>
+        </li>
+        <li><strong>`COUNT`:</strong> ලබාදුන් පරාසයක සංඛ්‍යා අඩංගු කොටු ගණන ලබා දෙයි.
+            <br><code>=COUNT(C1:C10)</code>
+        </li>
+        <li><strong>`MAX`:</strong> ලබාදුන් පරාසයක ඇති විශාලතම අගය ලබා දෙයි.
+            <br><code>=MAX(D1:D10)</code>
+        </li>
+        <li><strong>`MIN`:</strong> ලබාදුන් පරාසයක ඇති කුඩාම අගය ලබා දෙයි.
+            <br><code>=MIN(D1:D10)</code>
+        </li>
+    </ul>
+
+    <h3>3.4 තීරණ ගන්නා ශ්‍රිතය: `IF` Function</h3>
+    <p>IF ශ්‍රිතය මගින් තාර්කික පරීක්ෂණයක් (logical test) සිදු කර, එම පරීක්ෂණය සත්‍ය (TRUE) නම් එක් අගයක්ද, අසත්‍ය (FALSE) නම් තවත් අගයක්ද ප්‍රතිඵලය ලෙස ලබා දේ.</p>
+    <p><strong>ව්‍යුහය:</strong> <code>=IF(logical_test, value_if_true, value_if_false)</code></p>
+    <p><strong>උදාහරණය:</strong> ශිෂ්‍යයෙකුගේ ලකුණු (B2 කොටුවේ ඇත) 40ට වඩා වැඩි හෝ සමාන නම් "Pass" ලෙසත්, නැතිනම් "Fail" ලෙසත් C2 කොටුවේ පෙන්වීමට:</p>
+    <pre><code>=IF(B2>=40, "Pass", "Fail")</code></pre>
+
+    <hr>
+    
+    <h2>4. වැඩපතට අලංකාරයක්: Formatting 🎨</h2>
+    <p>හොඳින් හැඩතල ගැන්වූ වැඩපතක් කියවීමට සහ තේරුම් ගැනීමට ඉතා පහසුය. `Home` ටැබ් එකේ ඇති මෙවලම් මේ සඳහා යොදා ගනී.</p>
+    <ul>
+        <li><strong>Number Formatting:</strong> සංඛ්‍යා, මුදල් (`Currency`), ප්‍රතිශත (`Percentage`), දින (`Date`) වැනි විවිධ ආකෘති වලට හැරවීම.</li>
+        <li><strong>Cell Styles:</strong> අකුරුවල වර්ගය, ප්‍රමාණය, වර්ණය, සහ කොටුවේ පසුබිම් වර්ණය (Fill Color) සහ දාර (Borders) වෙනස් කිරීම.</li>
+        <li><strong>Alignment:</strong> කොටුවක් තුළ දත්ත සිරස්ව සහ තිරස්ව දිශාගත කිරීම.</li>
+        <li><strong>Merge & Center:</strong> කොටු කිහිපයක් එකට එකතු කර, මාතෘකාවක් සඳහා තනි විශාල කොටුවක් සෑදීම.</li>
+        <li><strong>Wrap Text:</strong> දිගු වාක්‍යයක්, කොටුවේ පළලට සරිලන සේ පේළි කිහිපයකින් පෙන්වීම.</li>
+        <li><strong>Conditional Formatting:</strong> ඔබ ලබා දෙන නීතියකට අනුව (උදා: ලකුණු 40ට අඩු නම්), කොටුවල වර්ණය ස්වයංක්‍රීයව වෙනස් කිරීම.</li>
+    </ul>
+
+    <hr>
+    
+    <h2>5. දත්ත කතා කරයි: ප්‍රස්තාර සෑදීම (Creating Charts) 📈</h2>
+    <p>සංඛ්‍යා වගුවකට වඩා, ප්‍රස්තාරයක් (Chart) මගින් දත්තවල ඇති රටා, ප්‍රවණතා (trends), සහ සැසඳීම් ඉතා පහසුවෙන් දැකගත හැක.</p>
+    
+    <h3>ප්‍රස්තාරයක් සාදන පියවර:</h3>
+    <ol>
+        <li><strong>දත්ත තේරීම:</strong> ප්‍රස්තාරයට ඇතුළත් කළ යුතු දත්ත (මාතෘකා ද ඇතුළුව) තෝරන්න.</li>
+        <li><strong>ප්‍රස්තාර වර්ගය තේරීම:</strong> `Insert` ටැබ් එකට ගොස්, ඔබගේ දත්ත වලට වඩාත්ම ගැලපෙන ප්‍රස්තාර වර්ගය (Chart Type) තෝරන්න.
+            <ul>
+                <li><strong>Column/Bar Chart:</strong> විවිධ කාණ්ඩ අතර අගයන් සැසඳීමට.</li>
+                <li><strong>Line Chart:</strong> කාලයත් සමඟ සිදුවන වෙනස්කම් සහ ප්‍රවණතා පෙන්වීමට.</li>
+                <li><strong>Pie Chart:</strong> සමස්තයක කොටස් (ප්‍රතිශත) පෙන්වීමට.</li>
+            </ul>
+        </li>
+        <li><strong>හැඩගැන්වීම:</strong> ප්‍රස්තාරය තේරූ විට දිස්වන `Chart Design` ටැබ් එක මගින්, ප්‍රස්තාරයේ මාතෘකාව, අක්ෂවල නම් (Axis Titles), සහ වර්ණ වෙනස් කළ හැක.</li>
+    </ol>
+
+    <hr>
+    
+    <h2>සාරාංශය (Conclusion) ✨</h2>
+    <p>Microsoft Excel යනු මුලදී බිය උපදවන සුළු පෙනුමක් තිබුණද, එහි මූලික සංකල්ප කිහිපය අවබෝධ කරගත් පසු, එය ඔබගේ කාර්යයන් සඳහා නැතුවම බැරි මිතුරෙකු බවට පත් වනු ඇත. මෙම පාඩමෙන් ඔබ Excel හි මූලික කුසලතා සියල්ල ප්‍රගුණ කළා.</p>
+    <p>ඔබ දැන් දන්නවා:</p>
+    <ul>
+        <li>Excel අතුරුමුහුණතේ සැරිසැරීමට.</li>
+        <li>දත්ත ඇතුළත් කිරීමට සහ Autofill වැනි මෙවලම් භාවිතා කිරීමට.</li>
+        <li>සෛල යොමු (Cell References) භාවිතා කර බලවත් **සූත්‍ර (Formulas)** ලිවීමට.</li>
+        <li>`SUM`, `AVERAGE`, `IF` වැනි මූලික **ශ්‍රිත (Functions)** භාවිතා කිරීමට.</li>
+        <li>වැඩපතක් පැහැදිලිව සහ අලංකාරව **හැඩගැන්වීමට.**</li>
+        <li>දත්ත, අර්ථවත් **ප්‍රස්තාර (Charts)** බවට පත් කිරීමට.</li>
+    </ul>
+    <p>දැන් කළ යුත්තේ මෙම දැනුම ප්‍රායෝගිකව භාවිතා කිරීමයි. ඔබගේ මාසික වියදම් සටහනක්, විභාග ලකුණු විශ්ලේෂණයක්, හෝ ක්‍රිකට් තරඟයක ලකුණු සටහනක් වැනි දෙයක් Excel හි නිර්මාණය කර පුහුණු වන්න.</p>
+    <p><strong>ඊළඟට කුමක්ද?</strong> ලේඛන සහ ගණනය කිරීම්වලින් පසුව, අපගේ මීළඟ ප්‍රායෝගික පාඩමෙන්, සිත් ඇදගන්නා සුළු ඉදිරිපත් කිරීම් (Presentations) නිර්මාණය කරන ආකාරය **Microsoft PowerPoint** මගින් ඉගෙන ගනිමු!</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

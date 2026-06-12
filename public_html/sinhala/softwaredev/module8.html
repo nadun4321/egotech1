@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>දත්ත ව්‍යුහ සහ ඇල්ගොරිතම (Data Structures & Algorithms) | මොඩියුලය 08</title>
+    <meta name="description" content="කාර්යක්ෂම මෘදුකාංග ලිවීමේ රහස ඉගෙන ගන්න. දත්ත ව්‍යුහ (Arrays, Linked Lists, Stacks, Queues) සහ ඇල්ගොරිතම (Sorting, Searching) යනු මොනවාදැයි සරල සිංහලෙන්, ප්‍රායෝගික උදාහරණ සමගින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="data structures sinhala, algorithms sinhala, array, linked list, stack, queue, sorting algorithms, searching algorithms, time complexity sinhala, දත්ත ව්‍යුහ, ඇල්ගොරිතම, big o notation">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8f9fa;
+        }
+        .header-bar {
+            background-color: #1a237e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header-bar h1 {
+            font-weight: 700;
+        }
+        .content-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h3 {
+            color: #1a237e;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .content-section p, .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .concept-card {
+            border-left: 5px solid #1a237e;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+        .concept-card h4 {
+            color: #1a237e;
+            margin-bottom: 15px;
+        }
+        .concept-card code {
+            background-color: #e8eaf6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .nav-back {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <header class="header-bar">
+        <div class="container">
+            <h1>මොඩියුලය 08: දත්ත ව්‍යුහ සහ ඇල්ගොරිතම</h1>
+            <p class="lead mb-0">කාර්යක්ෂම සහ වේගවත් මෘදුකාංග නිර්මාණයේ හදවත.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="content-section">
+            
+            <h3>මේවා වැදගත් වන්නේ ඇයි?</h3>
+            <p>
+                මේ වන විට, අපි පරිගණකයට උපදෙස් දෙන ආකාරය (Programming) සහ එම උපදෙස් වස්තූන් (Objects) ලෙස සංවිධානය කරන ආකාරය (OOP) ඉගෙන ගෙන අවසන්. නමුත් දත්ත ගබඩා කිරීම පමණක් ප්‍රමාණවත් නොවේ; එය <strong>කාර්යක්ෂමව</strong> ගබඩා කිරීම සහ <strong>වේගවත්ව</strong> සැකසීම අත්‍යවශ්‍ය වේ. දක්ෂ මෘදුකාංග ඉංජිනේරුවෙකු සහ සාමාන්‍ය ක්‍රමලේඛකයෙකු අතර ඇති ප්‍රධානතම වෙනස මෙයයි.
+            </p>
+            <p>
+                මෙය තේරුම් ගැනීමට පුස්තකාලයක් ගැන සිතන්න.
+                <ul>
+                    <li><strong>දත්ත ව්‍යුහය (Data Structure):</strong> මෙය දත්ත සංවිධානය කරන ආකාරයයි. පුස්තකාලයේ සියලුම පොත් එක ගොඩකට දැමුවහොත් (නරක දත්ත ව්‍යුහයක්), ඔබට අවශ්‍ය පොත සොයාගැනීම ඉතා අපහසු වේ. නමුත් පොත් විෂය අනුව, කර්තෘගේ නමේ අකාරාදිය අනුව රාක්කවල අடுக்கුවහොත් (හොඳ දත්ත ව්‍යුහයක්), පොතක් සොයාගැනීම ඉතා පහසුය.</li>
+                    <li><strong>ඇල්ගොරිතමය (Algorithm):</strong> මෙය ගැටළුවක් විසඳීම සඳහා ඇති පියවර මාලාවයි. රාක්කවල අடுக்கුවත්, ඔබ පොත සොයන ආකාරය (ඇල්ගොරිතමය) වැදගත් වේ. ඔබ එකින් එක සියලුම රාක්ක පරීක්ෂා කළහොත් (නරක ඇල්ගොරිතමයක්), බොහෝ කාලයක් ගතවේ. නමුත් ඔබ කෙලින්ම නිවැරදි විෂය ඇති රාක්කයට ගොස්, එහි අකාරාදිය අනුව පොත සෙවුවහොත් (හොඳ ඇල්ගොරිතමයක්), එය ඉතා ඉක්මන්ය.</li>
+                </ul>
+                නිවැරදි දත්ත ව්‍යුහය සහ ඇල්ගොරිතමය තෝරා ගැනීම, ඔබගේ මෘදුකාංගයේ වේගය (performance) සහ මතක භාවිතය (memory usage) කෙරෙහි සෘජුවම බලපායි.
+            </p>
+
+            <h3>පොදු දත්ත ව්‍යුහ (Common Data Structures)</h3>
+
+            <div class="concept-card">
+                <h4>1. ශ්‍රේණිය (Array)</h4>
+                <p>මෙය එකම වර්ගයේ දත්ත, මතකයේ එක ළඟ, පිළිවෙලට ගබඩා කරන ක්‍රමයකි. සෑම දත්තයකටම අංකයක් (index) ඇත. මෙය හරියට එක ළඟ ඇති, අංක යෙදූ තැපැල් පෙට්ටි වැනිය. ඔබට පෙට්ටියේ අංකය জানা থাকলে, කෙලින්ම එම පෙට්ටියට ගොස් ලිපියක් ගත හැක (වේගවත් ප්‍රවේශය - fast access).</p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>2. සම්බන්ධිත ලැයිස්තුව (Linked List)</h4>
+                <p>මෙහිදී දත්ත එක ළඟ ගබඩා නොවේ. සෑම දත්තයක්ම (node) ඊළඟ දත්තය කොහේදැයි දනී (pointer). මෙය හරියට නිධාන සෙවීමක් වැනිය; පළමු ඉඟියෙන් දෙවැන්නත්, දෙවැන්නෙන් තෙවැන්නත් සොයාගත යුතුය. මැදට අලුත් ඉඟියක් එකතු කිරීම හෝ ඉවත් කිරීම පහසුය (flexible size).</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>3. අට්ටි (Stack)</h4>
+                <p>මෙය "අවසානයට ඇතුල්වූ දේ, පළමුවෙන් පිටවීම" (Last-In, First-Out - LIFO) මූලධර්මය මත ක්‍රියා කරයි. මෙය හරියට එක මත එක තැබූ පිඟන් අට්ටියක් වැනිය. ඔබට අලුත් පිඟානක් තැබිය හැක්කේ උඩින්ම පමණි. පිඟානක් ඉවත් කළ හැක්කේද උඩින්ම පමණි.</p>
+            </div>
+
+            <div class="concept-card">
+                <h4>4. පෝලිම (Queue)</h4>
+                <p>මෙය "පළමුවෙන් ඇතුල්වූ දේ, පළමුවෙන් පිටවීම" (First-In, First-Out - FIFO) මූලධර්මය මත ක්‍රියා කරයි. මෙය ප්‍රවේශ පත්‍ර කවුන්ටරයක ඇති පෝලිමක් වැනිය. පෝලිමට මුලින්ම පැමිණි පුද්ගලයා, ප්‍රවේශ පත්‍රය මුලින්ම ලබාගෙන පිටවී යයි.</p>
+            </div>
+
+            <h3>ඇල්ගොරිතම වර්ග</h3>
+            <p>ගැටළු විසඳීම සඳහා ඇති පියවර මාලාව ඇල්ගොරිතම ලෙස හැඳින්වේ. ප්‍රධාන වර්ග දෙකකි:</p>
+            <ul>
+                <li><strong>සෙවුම් ඇල්ගොරිතම (Searching Algorithms):</strong> දත්ත සමූහයක් තුළින් නිශ්චිත දත්තයක් සොයා ගැනීම. (උදා: Linear Search, Binary Search)</li>
+                <li><strong>වර්ගීකරණ ඇල්ගොරිතම (Sorting Algorithms):</strong> දත්ත සමූහයක් නිශ්චිත අනුපිළිවෙලකට (උදා: අකාරාදී පිළිවෙලට) සැකසීම. (උදා: Bubble Sort, Quick Sort)</li>
+            </ul>
+
+            <h3>අවසාන වශයෙන්</h3>
+            <p>
+                දත්ත ව්‍යුහ සහ ඇල්ගොරිතම යනු මෘදුකාංග ඉංජිනේරු විද්‍යාවේ න්‍යායාත්මක පදනමයි. විශාල දත්ත ප්‍රමාණයක් සමග ක්‍රියා කරන (scalable) සහ ඉහළ කාර්යසාධනයක් ඇති මෘදුකාංග නිර්මාණය කිරීමට මෙම දැනුම අත්‍යවශ්‍ය වේ.
+            </p>
+            <p>
+                මේ දක්වා, අපි වැඩසටහනක් ක්‍රියාත්මක වන විට, එහි මතකයේ (RAM) දත්ත කළමනාකරණය කරන ආකාරය ඉගෙන ගත්තෙමු. නමුත් වැඩසටහන නැවැත්වූ විට එම දත්ත මැකී යයි. දත්ත ස්ථිරව (persistently) ගබඩා කර තබන්නේ කෙසේද? ඒ සඳහා අපට දත්ත සමුදා (Databases) අවශ්‍ය වේ. අපගේ ඊළඟ මොඩියුලයෙන්, <strong>"දත්ත සමුදා කළමනාකරණ පද්ධති (DBMS) සහ SQL"</strong> පිළිබඳව අපි ඉගෙන ගනිමු.
+            </p>
+
+            <div class="nav-back text-center">
+                <a href="index.html" class="btn btn-primary btn-lg">ප්‍රධාන පිටුවට ආපසු යන්න</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 මෘදුකාංග සංවර්ධන පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 වන ඒකකය: අනාවැකි ලබා ගැනීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0dcaf0; /* Cyan */
+            color: #343a40; /* Dark text for readability */
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #343a40;
+            border-bottom: 3px solid #0dcaf0;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ced4da;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧠 AI ලොතරැයි අනාවැකි</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">8 වන ඒකකය: අනාවැකි ලබා ගැනීම (Making Predictions)</h1>
+            <p class="lead">අපේ AI ආකෘතියේ දැනුම පරීක්ෂා කර, ඊළඟ දිනුම් ඇදීම සඳහා එහි අනාවැකිය ලබා ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item"><a href="index.html#modules">ඒකක</a></li>
+                <li class="breadcrumb-item active" aria-current="page">8 වන ඒකකය</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                
+                <h2 class="section-title">දැනුම ක්‍රියාවට නැංවීම 🚀</h2>
+                <p class="text-justify">
+                    7 වන ඒකකයේදී අපි අපේ AI "මොළය" හෙවත් LSTM ආකෘතිය ගොඩනගා එය දත්ත මගින් පුහුණු කළා. එය හරියට ශිෂ්‍යයෙක් විභාගයට හොඳින් පාඩම් කළා වගේ වැඩක්. දැන්, එම ශිෂ්‍යයා විභාගයට මුහුණ දෙන වෙලාවයි. ಈ ඒකකයේදී, අපි පුහුණු කළ ආකෘතියට අලුත් දත්ත ලබා දී, එය ඊළඟ දිනුම් ඇදීම සඳහා කුමන අංක අනුමාන කරයිදැයි බලමු.
+                </p>
+                <p class="text-justify">
+                    මෙම ක්‍රියාවලිය පියවර කිහිපයකින් සමන්විතයි: අනාවැකිය සඳහා දත්ත සකස් කිරීම, ආකෘතියෙන් අනාවැකිය ලබා ගැනීම, සහ අපට තේරුම් ගත හැකි භාෂාවකට එම ප්‍රතිඵලය පරිවර්තනය කිරීම.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 1: අනාවැකිය සඳහා දත්ත සූදානම් කිරීම</h2>
+                <p class="text-justify">
+                    අපේ ආකෘතියට මතක තියාගන්න පුළුවන් එකම භාෂාව, අපි එය පුහුණු කළ භාෂාවමයි. ඒ කියන්නේ, අපි අනාවැකියක් ලබා ගැනීමට දෙන දත්තත්, පුහුණු කිරීමේදී භාවිතා කළ ආකෘතියටම (format) තිබිය යුතුයි.
+                </p>
+                <p>එනම්, ආදානය (input) මෙසේ විය යුතුය:</p>
+                <ul>
+                    <li>අවසන් දිනුම් ඇදීම් 10ක අනුක්‍රමයක් විය යුතුය.</li>
+                    <li>පුහුණු කිරීමේදී භාවිතා කළ **එකම scaler එක** භාවිතයෙන් 0 සහ 1 අතර අගයන් බවට Normalization කර තිබිය යුතුය.</li>
+                    <li>` (1, 10, 5)` යන 3D හැඩයට (shape) Reshape කර තිබිය යුතුය. මෙහි `1` යන්නෙන් අදහස් වන්නේ, අපි එක වරකට එක අනාවැකියක් පමණක් ලබා ගන්නා බවයි.</li>
+                </ul>
+                <div class="code-block">
+                    <code>
+import numpy as np
+
+# 6 වන ඒකකයේදී අප සෑදූ scaled_data සහ SEQUENCE_LENGTH භාවිතා කරමු.
+# අනාවැකිය සඳහා ආදානය වන්නේ දත්ත කට්ටලයේ අවසන් දිනුම් ඇදීම් 10යි.
+last_sequence = scaled_data[-SEQUENCE_LENGTH:]
+
+# ආකෘතියට ලබා දීම සඳහා 3D හැඩයට Reshape කරමු.
+input_for_prediction = np.reshape(last_sequence, (1, SEQUENCE_LENGTH, X.shape[2]))
+
+print("අනාවැකිය සඳහා යොදන ආදානයේ හැඩය:", input_for_prediction.shape)
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <hr class="my-5">
+                
+                <h2 class="section-title">පියවර 2: අනාවැකිය ලබා ගැනීම (model.predict)</h2>
+                <p class="text-justify">
+                    දැන් අපේ ආදානය සූදානම්. එය ආකෘතියට ලබා දී, එහි ප්‍රතිඵලය කුමක්දැයි බැලීමට `model.predict()` ශ්‍රිතය භාවිතා කරමු.
+                </p>
+                <div class="code-block">
+                    <code>
+# අනාවැකිය ලබා ගනිමු
+predicted_scaled_output = model.predict(input_for_prediction)
+
+print("ආකෘතියෙන් ලැබුණු Normalized අනාවැකිය:")
+print(predicted_scaled_output)
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="mt-2">
+                    ඔබට ලැබෙන ප්‍රතිඵලය `[[0.23, 0.56, 0.89, ...]]` වැනි 0 සහ 1 අතර දශම සංඛ්‍යා සමූහයක් වනු ඇත. මෙය අපට තේරුම් ගැනීමට අපහසුයි. ඊළඟ පියවරේදී, අපි මෙය සැබෑ ලොතරැයි අංක බවට පත් කරමු.
+                </p>
+                
+                <hr class="my-5">
+
+                <h2 class="section-title">පියවර 3: ප්‍රතිඵලය සැබෑ අංක බවට පත් කිරීම (Inverse Transform)</h2>
+                <p class="text-justify">
+                    අපට ලැබුණු normalized අනාවැකිය නැවත සැබෑ ලොතරැයි අංක (උදා: 1 සිට 40 දක්වා) බවට පත් කිරීමට, අපි Normalization කිරීමේදී භාවිතා කළ **එම scaler එකේම `inverse_transform()`** ශ්‍රිතය භාවිතා කරමු.
+                </p>
+                 <div class="code-block">
+                    <code>
+# Normalized අනාවැකිය නැවත සැබෑ අංක බවට පත් කරමු.
+predicted_numbers = scaler.inverse_transform(predicted_scaled_output)
+
+print("සැබෑ අංක බවට පත්කළ අනාවැකිය (දශම සහිතව):")
+print(predicted_numbers)
+
+# එම අංක ආසන්නම පූර්ණ සංඛ්‍යාවට වටයමු (round).
+final_prediction = np.round(predicted_numbers).astype(int)
+
+print("\\nඅවසාන අනාවැකිය (සකස් කළ):")
+# පිළිවෙළකට පෙන්වීමට sorted() භාවිතා කරමු
+print(sorted(final_prediction[0]))
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                
+                <p class="mt-3 fw-bold">
+                    සුභ පැතුම්! ඔබට දැන් ලැබී ඇත්තේ, අපේ AI ආකෘතිය විසින්, පසුගිය දිනුම් ඇදීම් 10 විශ්ලේෂණය කර, ඊළඟ දිනුම් ඇදීම සඳහා ලබා දුන් හොඳම අනාවැකියයි.
+                </p>
+
+                <hr class="my-5">
+
+                <h2 class="section-title">අනාගත භාවිතය සඳහා ආකෘතිය සුරැකීම (Saving the Model) 💾</h2>
+                <p class="text-justify">
+                    ස්නායුක ජාල ආකෘතියක් පුහුණු කිරීමට බොහෝ විට පැය ගණනක් හෝ දවස් ගණනක් ගතවිය හැක. අපි අනාවැකියක් ලබා ගැනීමට අවශ්‍ය සෑම වාරයකදීම එය නැවත පුහුණු කළ යුතු නැත. Keras මගින්, අප පුහුණු කළ සම්පූර්ණ ආකෘතියම (එහි ව්‍යුහය, ඉගෙන ගත් බර - weights, සහ සියලු දේ) එක ගොනුවක් ලෙස සුරැකීමට පහසුකම් සලසයි.
+                </p>
+                 <div class="code-block">
+                    <code>
+# ආකෘතිය ගොනුවක් ලෙස සුරකිමු.
+# .h5 හෝ .keras යන දිගුව (extension) භාවිතා කළ හැක.
+model.save('lottery_predictor_model.keras')
+
+print("ආකෘතිය 'lottery_predictor_model.keras' ලෙස සාර්ථකව සුරැකුවා!")
+                    </code>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="mt-2">
+                    පසුව, ඔබට මෙම ආකෘතිය නැවත භාවිතා කිරීමට අවශ්‍ය වූ විට, `tensorflow.keras.models.load_model('lottery_predictor_model.keras')` යන විධානය මගින් එය නැවත මතකයට නංවා, පුහුණු කිරීමකින් තොරවම අනාවැකි ලබා ගත හැක.
+                </p>
+                <p class="fw-bold">
+                    ඊළඟ ඒකකයේදී, අපි අපේ ආකෘතියේ අනාවැකි තවදුරටත් දියුණු කරගන්නේ කෙසේදැයි විවිධ ක්‍රමවේදයන් ගැන ඉගෙන ගනිමු.
+                </p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module7.html" class="btn btn-secondary">&laquo; 7 වන ඒකකයට යන්න</a>
+            <a href="module9.html" class="btn btn-primary">9 වන ඒකකයට යන්න &raquo;</a>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 AI ලොතරැයි අනාවැකි පාඨමාලාව. සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('code');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

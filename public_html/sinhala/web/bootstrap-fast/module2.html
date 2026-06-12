@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 2: Bootstrap Container</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+                <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">Bootstrap Fast Track</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>පාඩම 2: Bootstrap Container 📦</h1>
+        <p class="lead">වෙබ් පිටුවේ අන්තර්ගතය (content) පිළිවෙලට තබා ගැනීමට container භාවිතා කරමු.</p>
+        <hr>
+
+        <h2>Container යනු කුමක්ද?</h2>
+        <p>Bootstrap වලදී, අපගේ වෙබ් පිටුවේ සියලුම අන්තර්ගතයන් <code>&lt;div&gt;</code> එකක් තුල ඇතුළත් කරයි. එම <code>&lt;div&gt;</code> එකට <code>class="container"</code> හෝ <code>class="container-fluid"</code> ලෙස ලබා දීමෙන්, අන්තර්ගතය තිරයට ගැලපෙන ලෙස සකස් වේ.</p>
+
+        <h3><code>.container</code></h3>
+        <p>මෙය භාවිතා කළ විට, තිරයේ දෙපසින් කුඩා ඉඩක් තබා අන්තර්ගතය මැදින් සකස් කරයි.</p>
+        <div class="container border bg-light p-3 mb-3">
+          මෙය .container එකක් තුල ඇති අන්තර්ගතයයි.
+        </div>
+
+        <h3><code>.container-fluid</code></h3>
+        <p>මෙය භාවිතා කළ විට, අන්තර්ගතය තිරයේ සම්පූර්ණ පළලම (full width) භාවිතා කරයි.</p>
+        <div class="container-fluid border bg-light p-3">
+          මෙය .container-fluid එකක් තුල ඇති අන්තර්ගතයයි.
+        </div>
+
+        <a href="index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+  </body>
+</html>

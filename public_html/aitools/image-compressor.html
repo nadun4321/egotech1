@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Compressor - Free Online Tool to Reduce Image Size</title>
+    <meta name="description" content="Compress JPG and PNG images to reduce their file size with our free online image compressor. Optimize your images for the web without losing significant quality.">
+    <meta name="keywords" content="image compressor, compress image, reduce image size, image optimizer, compress jpg, compress png, online tool">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .compressor-card {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        #upload-label {
+            cursor: pointer;
+            border: 2px dashed #dee2e6;
+            display: block;
+            padding: 40px 20px;
+            transition: background-color 0.2s ease;
+        }
+        #upload-label:hover {
+            background-color: #e9ecef;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border: 1px solid #dee2e6;
+        }
+        .size-info {
+            font-weight: 500;
+        }
+        .reduction-info {
+            font-weight: bold;
+            color: #198754;
+        }
+        .info-section h2, .info-section h3 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-4">
+            <h1 class="display-5">Online Image Compressor</h1>
+            <p class="lead">Reduce the file size of your JPG and PNG images for faster web performance.</p>
+        </header>
+
+        <div class="card compressor-card">
+            <div class="card-body p-4 text-center">
+                <input type="file" id="image-upload" class="d-none" accept="image/png, image/jpeg">
+                <label for="image-upload" id="upload-label" class="rounded">
+                    <i class="bi bi-upload fs-1 text-primary"></i>
+                    <h5 class="mt-2">Click to Upload Image</h5>
+                    <p class="text-muted mb-0">or drag and drop here</p>
+                </label>
+
+                <div id="main-content" class="d-none mt-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>Original</h6>
+                            <img id="original-preview" src="" alt="Original" class="img-fluid rounded preview-img">
+                            <div id="original-size" class="mt-2 size-info"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Compressed</h6>
+                            <img id="compressed-preview" src="" alt="Compressed" class="img-fluid rounded preview-img">
+                            <div id="compressed-size" class="mt-2 size-info"></div>
+                            <div id="reduction-info" class="reduction-info"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls mt-3">
+                        <label for="quality-slider" class="form-label">Quality: <span id="quality-value" class="fw-bold">80</span>%</label>
+                        <input type="range" class="form-range" id="quality-slider" min="10" max="100" value="80" step="5">
+                        <small class="form-text text-muted d-block mb-3">Lower quality means smaller file size. Effective for JPG images.</small>
+                        <button id="download-btn" class="btn btn-success btn-lg">
+                            <i class="bi bi-download"></i> Download Compressed Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section mt-5 p-4 bg-white rounded shadow-sm">
+            <h2 class="mb-3">What is Image Compression?</h2>
+            <p>Image compression is the process of reducing the file size of an image by removing redundant or unnecessary data. The goal is to make the image as small as possible in terms of bytes, so it takes up less storage space and can be transmitted and loaded faster over the internet, without significantly degrading its visual quality.</p>
+            
+            <h3 class="mt-4">Lossy vs. Lossless Compression</h3>
+            <dl class="row">
+                <dt class="col-sm-3">Lossy (e.g., JPEG)</dt>
+                <dd class="col-sm-9">This method achieves a much smaller file size by intelligently discarding some data from the image. This results in a minor (and often unnoticeable) loss of quality. The level of compression is adjustable (like with the quality slider above). This method is ideal for photographs and complex images with many colors.</dd>
+
+                <dt class="col-sm-3">Lossless (e.g., PNG)</dt>
+                <dd class="col-sm-9">This method reduces file size without discarding any data from the original image. It finds more efficient ways to represent the existing data, similar to how a ZIP file works. The quality is perfectly preserved, but the file size reduction is generally less dramatic than with lossy compression. This is best for logos, icons, and images with text or sharp lines where quality is paramount.</dd>
+            </dl>
+            
+            <h3>Why You Should Compress Images for the Web</h3>
+            <ul>
+                <li><strong>Faster Page Load Times:</strong> Smaller images download faster. A fast website leads to a better user experience, lower bounce rates, and higher engagement.</li>
+                <li><strong>Improved SEO:</strong> Website speed is a confirmed ranking factor for Google. Optimizing your images is a crucial step in technical SEO.</li>
+                <li><strong>Bandwidth Savings:</strong> Serving smaller image files reduces data transfer from your server, which can lower hosting costs and save mobile data for your users.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const imageUpload = document.getElementById('image-upload');
+            const uploadLabel = document.getElementById('upload-label');
+            const mainContent = document.getElementById('main-content');
+            
+            const originalPreview = document.getElementById('original-preview');
+            const compressedPreview = document.getElementById('compressed-preview');
+            const originalSizeEl = document.getElementById('original-size');
+            const compressedSizeEl = document.getElementById('compressed-size');
+            const reductionInfoEl = document.getElementById('reduction-info');
+            
+            const qualitySlider = document.getElementById('quality-slider');
+            const qualityValue = document.getElementById('quality-value');
+            const downloadBtn = document.getElementById('download-btn');
+
+            let originalImage = null;
+            let originalFileType = 'image/jpeg';
+            let originalFileName = 'image.jpg';
+            let compressedImageURL = '';
+
+            const formatBytes = (bytes, decimals = 2) => {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const dm = decimals < 0 ? 0 : decimals;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+            };
+
+            const compressImage = () => {
+                if (!originalImage) return;
+
+                const quality = parseInt(qualitySlider.value) / 100;
+                qualityValue.textContent = qualitySlider.value;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = originalImage.width;
+                canvas.height = originalImage.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(originalImage, 0, 0);
+
+                // For PNG, quality is ignored, but it still reconstructs the image.
+                // For JPEG, quality is applied.
+                compressedImageURL = canvas.toDataURL(originalFileType, quality);
+                compressedPreview.src = compressedImageURL;
+                
+                // Estimate compressed size
+                const originalSizeBytes = originalImage.src.length; // Not perfect, but a baseline
+                const head = 'data:' + originalFileType + ';base64,';
+                const compressedSizeBytes = Math.round((compressedImageURL.length - head.length) * 3 / 4);
+                const originalFileSizeBytes = Math.round((originalImage.src.length - head.length) * 3 / 4);
+
+
+                compressedSizeEl.textContent = `New Size: ${formatBytes(compressedSizeBytes)}`;
+                const reduction = 100 - (compressedSizeBytes / originalFileSizeBytes * 100);
+                reductionInfoEl.textContent = `Reduced by ${reduction.toFixed(1)}%`;
+            };
+
+            const handleFileSelect = (file) => {
+                if (!file || !file.type.startsWith('image/')) return;
+                
+                originalFileType = file.type;
+                originalFileName = file.name;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const imgSrc = e.target.result;
+                    originalPreview.src = imgSrc;
+                    
+                    originalSizeEl.textContent = `Original Size: ${formatBytes(file.size)}`;
+
+                    originalImage = new Image();
+                    originalImage.onload = () => {
+                        mainContent.classList.remove('d-none');
+                        uploadLabel.classList.add('d-none');
+                        compressImage(); // Initial compression
+                    };
+                    originalImage.src = imgSrc;
+                };
+                reader.readAsDataURL(file);
+            };
+
+            imageUpload.addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+            qualitySlider.addEventListener('input', compressImage);
+
+            downloadBtn.addEventListener('click', () => {
+                const link = document.createElement('a');
+                const fileNameParts = originalFileName.split('.');
+                const extension = originalFileType === 'image/jpeg' ? 'jpg' : 'png';
+                link.download = `${fileNameParts[0]}-compressed.${extension}`;
+                link.href = compressedImageURL;
+                link.click();
+            });
+            
+            // Drag and Drop
+            uploadLabel.addEventListener('dragover', (e) => e.preventDefault());
+            uploadLabel.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelect(e.dataTransfer.files[0]);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 2 (විස්තෘත): Python හැඳින්වීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+        }
+        .card-header h4 {
+            margin-bottom: 0;
+        }
+        .hero-section {
+            background: linear-gradient(45deg, #2c5364, #203a43, #0f2027);
+            color: white;
+            border-radius: 0.75rem;
+        }
+        /* Style for code blocks */
+        pre {
+            background-color: #212529; /* Dark background */
+            color: #f8f9fa; /* Light text */
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap; /* Wrap long lines */
+            word-wrap: break-word;
+        }
+        code {
+            color: #f8f9fa;
+        }
+        code .comment { color: #6c757d; }
+        code .function { color: #198754; }
+        code .string { color: #ffc107; }
+        code .keyword { color: #fd7e14; }
+        code .number { color: #0dcaf0; }
+        code .class-name { color: #f7a8b8; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        
+        <div class="p-5 mb-5 text-center hero-section">
+            <h1 class="display-4 fw-bold">පාඩම 2: Python හැඳින්වීම</h1>
+            <p class="fs-4">AI ලෝකයේ භාෂාවේ මූලිකාංග සහ තවත් දේ.</p>
+        </div>
+
+        <div class="accordion mb-5" id="prereqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        <strong><i class="bi bi-robot"></i> AI සඳහා Python වැදගත් ඇයි සහ වැඩබිම සකසා ගැනීම (Click to View)</strong>
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#prereqAccordion">
+                    <div class="accordion-body">
+                        <p>AI සහ Machine Learning ව්‍යාපෘති සඳහා Python යනු ලොව ජනප්‍රියම භාෂාවයි. එයට හේතු වන්නේ එහි <strong>සරල බව</strong>, AI සඳහාම වෙන්වූ <strong>විශාල Libraries (NumPy, TensorFlow) එකතුව</strong> සහ <strong>විශාල ප්‍රජාවකගේ සහයෝගයයි</strong>.</p>
+                        <div class="alert alert-info">
+                            <strong><i class="bi bi-pc-display"></i> ආරම්භ කරමු:</strong> Python කේත ලිවීමට, ඔබේ පරිගණකයේ කිසිවක් ස්ථාපනය කිරීමකින් තොරව <a href="https://replit.com/languages/python3" target="_blank">Replit.com</a> වැනි online compiler එකක් භාවිතා කරන්න.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark bg-gradient text-white">
+                <h4><i class="bi bi-bricks"></i> Python හි ප්‍රධාන සංකල්ප (Core Concepts)</h4>
+            </div>
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold">1. විචල්‍යයන් සහ දත්ත වර්ග (Variables & Data Types)</h5>
+                <p>Variable එකක් යනු දත්ත ගබඩා කරන නමක් සහිත "පෙට්ටියකි". Python වල ප්‍රධාන දත්ත වර්ග කිහිපයක් ඇත.</p>
+                <ul>
+                    <li><strong>String (`str`):</strong> අකුරු, වචන හෝ වාක්‍ය. (උදා: "නිමල්")</li>
+                    <li><strong>Integer (`int`):</strong> පූර්ණ සංඛ්‍යා. (උදා: 25)</li>
+                    <li><strong>Float (`float`):</strong> දශම සංඛ්‍යා. (උදා: 5.9)</li>
+                    <li><strong>Boolean (`bool`):</strong> සත්‍ය (`True`) හෝ අසත්‍ය (`False`) යන අගයන් දෙක පමණි.</li>
+                </ul>
+                <p class="mt-3 fw-bold">දත්ත එකතු කිරීම් (Collections):</p>
+                <p>එකකට වඩා වැඩි දත්ත ප්‍රමාණයක් එකම විචල්‍යයක ගබඩා කිරීමට මේවා යොදාගනී.</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-list-ol"></i> List (ලැයිස්තුව) 📦</h6>
+                        <p class="small">වෙනස් කළ හැකි දත්ත එකතුවකි. අලුතින් අයිතම එකතු කිරීමට (`append`) හෝ ඉවත් කිරීමට හැකිය.</p>
+<pre><code>students = [<span class="string">"කමල්"</span>, <span class="string">"විමලා"</span>, <span class="string">"සුනිල්"</span>]
+students.<span class="function">append</span>(<span class="string">"අමරා"</span>)
+<span class="function">print</span>(students[<span class="number">0</span>])  <span class="comment"># ප්‍රතිඵලය: කමල්</span></code></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-asterisk"></i> Tuple (ටපල්)</h6>
+                        <p class="small">වෙනස් කළ නොහැකි දත්ත එකතුවකි. සෑදූ පසු එහි අගයන් වෙනස් කළ නොහැක. (ස්ථාවර දත්ත සඳහා සුදුසුයි).</p>
+<pre><code><span class="comment"># RGB වර්ණ කේතයක් වගේ</span>
+main_colors = (<span class="number">255</span>, <span class="number">165</span>, <span class="number">0</span>)
+<span class="function">print</span>(main_colors[<span class="number">0</span>]) <span class="comment"># ප්‍රතිඵලය: 255</span></code></pre>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+
+                <h5 class="fw-bold">2. පාලන ව්‍යුහ (Control Flow)</h5>
+                <p>වැඩසටහන ක්‍රියාත්මක වන ආකාරය පාලනය කිරීමට මේවා යොදාගනී.</p>
+                <h6><i class="bi bi-sign-merge-right"></i> තීරණ ගැනීම (`if/elif/else`)</h6>
+                <p class="small">කොන්දේසි මත පදනම්ව විවිධ කේත කොටස් ක්‍රියාත්මක කරයි.</p>
+<pre><code>marks = <span class="number">78</span>
+<span class="keyword">if</span> marks >= <span class="number">75</span>:
+    grade = <span class="string">"A"</span>
+<span class="keyword">elif</span> marks >= <span class="number">65</span>:
+    grade = <span class="string">"B"</span>
+<span class="keyword">else</span>:
+    grade = <span class="string">"C"</span>
+<span class="function">print</span>(grade) <span class="comment"># ප්‍රතිඵලය: A</span></code></pre>
+                
+                <h6 class="mt-3"><i class="bi bi-arrow-repeat"></i> ලූප (Loops) 🔄</h6>
+                <p class="small">යම් කාර්යයක් නැවත නැවත කිරීමට යොදාගනී.</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>`for` loop:</strong> ලැයිස්තුවක ඇති සෑම අයිතමයක් සඳහාම ක්‍රියාත්මක වේ.</p>
+<pre><code><span class="comment"># students ලැයිස්තුවේ ඇති සියලු නම් print කිරීම</span>
+<span class="keyword">for</span> student <span class="keyword">in</span> students:
+    <span class="function">print</span>(student)</code></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>`while` loop:</strong> යම් කොන්දේසියක් සත්‍යව පවතින තාක් කල් ක්‍රියාත්මක වේ.</p>
+<pre><code>count = <span class="number">1</span>
+<span class="keyword">while</span> count <= <span class="number">5</span>:
+    <span class="function">print</span>(count)
+    count = count + <span class="number">1</span></code></pre>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold">3. දෝෂ කළමනාකරණය (`try/except`) 🛡️</h5>
+                <p>වැඩසටහන ක්‍රියාත්මක වීමේදී ඇතිවිය හැකි දෝෂ (errors) නිසා එය බිඳවැටීමෙන් වලක්වා ගැනීමට `try/except` යොදාගනී. උදාහරණයක් ලෙස, පරිශීලකයා අංකයක් වෙනුවට අකුරු ඇතුලත් කිරීම.</p>
+<pre><code><span class="keyword">try</span>:
+    user_input = <span class="function">input</span>(<span class="string">"අංකයක් ඇතුලත් කරන්න: "</span>)
+    number = <span class="function">int</span>(user_input)
+    <span class="function">print</span>(<span class="string">"ඔබ ඇතුලත් කළේ:"</span>, number)
+<span class="keyword">except</span> ValueError:
+    <span class="function">print</span>(<span class="string">"දෝෂයකි! කරුණාකර අංකයක් පමණක් ඇතුලත් කරන්න."</span>)</code></pre>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold">4. ශ්‍රිත (Functions) ⚙️</h5>
+                <p>ශ්‍රිතයක් යනු, නිශ්චිත කාර්යයක් ඉටු කරන, නැවත නැවත භාවිතා කළ හැකි කේත කොටසකි. `def` යන මූල පදය භාවිතයෙන් ශ්‍රිත සාදනු ලැබේ.</p>
+<pre><code><span class="comment"># පුද්ගලයෙකුට සුබ පතන ශ්‍රිතයක්</span>
+<span class="keyword">def</span> <span class="function-name">greet</span>(name):
+    <span class="function">print</span>(<span class="string">"ආයුබෝවන්, "</span> + name + <span class="string">"!"</span>)
+
+<span class="comment"># ශ්‍රිතය call කිරීම</span>
+<span class="function-name">greet</span>(<span class="string">"සුමුදු"</span>)
+<span class="function-name">greet</span>(<span class="string">"ප්‍රභාත්"</span>)</code></pre>
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold">5. ක්ලාස් (Classes) 🏗️</h5>
+                <p>ක්ලාස් එකක් යනු, යම් වස්තුවක (object) "සැලැස්ම" (blueprint) වේ. එයට අදාළ දත්ත (attributes) සහ ක්‍රියාකාරකම් (methods) එහි අඩංගු වේ. උදාහරණයක් ලෙස, `Student` ක්ලාස් එකකින් අපට විවිධ ශිෂ්‍ය වස්තූන් (student objects) සෑදිය හැක.</p>
+<pre><code><span class="keyword">class</span> <span class="class-name">Student</span>:
+    <span class="comment"># සැලැස්මෙන් object එකක් හදන විට මුලින්ම ක්‍රියාත්මක වන method එක</span>
+    <span class="keyword">def</span> <span class="function-name">__init__</span>(self, name, age):
+        self.name = name
+        self.age = age
+    
+    <span class="comment"># මෙම object එකට අදාළ ක්‍රියාවක් (method)</span>
+    <span class="keyword">def</span> <span class="function-name">show_details</span>(self):
+        <span class="function">print</span>(<span class="string">f"නම: {self.name}, වයස: {self.age}"</span>)
+
+<span class="comment"># Student සැලැස්මෙන් object දෙකක් සෑදීම</span>
+student1 = <span class="class-name">Student</span>(<span class="string">"දිනෙත්"</span>, <span class="number">16</span>)
+student2 = <span class="class-name">Student</span>(<span class="string">"සචිනි"</span>, <span class="number">17</span>)
+
+<span class="comment"># ඒවයේ විස්තර පෙන්වීම</span>
+student1.<span class="function-name">show_details</span>()
+student2.<span class="function-name">show_details</span>()
+</code></pre>
+
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark bg-gradient text-white">
+                <h4><i class="bi bi-joystick"></i> වැඩිදියුණු කළ වැඩසටහන</h4>
+            </div>
+            <div class="card-body p-4">
+                <p>දැන් අපි ඉගෙනගත් සංකල්ප (loops, functions, try/except, lists) බොහොමයක් භාවිතා කර, ශිෂ්‍යයින්ගේ වයස ගණනය කර දත්ත ගබඩා කරන වැඩසටහනක් හදමු.</p>
+                <div class="alert alert-light">
+                    පහත කේතය online compiler එකක ක්‍රියාත්මක කර බලන්න. 'done' ලෙස type කරන තුරු ඔබට ශිෂ්‍ය දත්ත ඇතුලත් කළ හැක.
+                </div>
+<pre><code><span class="keyword">import</span> datetime <span class="comment"># වත්මන් වර්ෂය ලබාගැනීමට</span>
+
+<span class="keyword">def</span> <span class="function-name">calculate_age</span>(birth_year):
+    <span class="comment">"""උපන් වර්ෂය ලබාගෙන වයස ගණනය කර ආපසු ලබාදෙන ශ්‍රිතයකි."""</span>
+    current_year = datetime.date.today().year
+    <span class="keyword">return</span> current_year - birth_year
+
+<span class="comment"># ශිෂ්‍ය දත්ත ගබඩා කිරීමට හිස් ලැයිස්තුවක්</span>
+student_list = []
+
+<span class="function">print</span>(<span class="string">"--- ශිෂ්‍ය දත්ත ඇතුලත් කිරීමේ පද්ධතිය ---"</span>)
+<span class="function">print</span>(<span class="string">"(නැවැත්වීමට නම සඳහා 'done' ලෙස type කරන්න)"</span>)
+
+<span class="keyword">while</span> <span class="keyword">True</span>: <span class="comment"># අනවරත ලූපයක්</span>
+    name = <span class="function">input</span>(<span class="string">"\nශිෂ්‍යයාගේ නම: "</span>)
+    <span class="keyword">if</span> name.lower() == <span class="string">'done'</span>:
+        <span class="keyword">break</span> <span class="comment"># 'done' නම් ලූපයෙන් ඉවත් වන්න</span>
+
+    <span class="keyword">try</span>:
+        birth_year_str = <span class="function">input</span>(<span class="string">"උපන් වර්ෂය: "</span>)
+        birth_year = <span class="function">int</span>(birth_year_str)
+
+        age = <span class="function-name">calculate_age</span>(birth_year)
+        
+        <span class="comment"># ශිෂ්‍ය දත්ත tuple එකක් ලෙස ලැයිස්තුවට එකතු කිරීම</span>
+        student_data = (name, age)
+        student_list.<span class="function">append</span>(student_data)
+        <span class="function">print</span>(<span class="string">f"✅ {name} (වයස {age}) සාර්ථකව ඇතුලත් කරන ලදී."</span>)
+
+    <span class="keyword">except</span> ValueError:
+        <span class="function">print</span>(<span class="string">"❌ දෝෂයකි! කරුණාකර උපන් වර්ෂය සඳහා ඉලක්කම් පමණක් යොදන්න."</span>)
+
+<span class="comment"># අවසානයේ, සියලුම ශිෂ්‍යයින්ගේ දත්ත පෙන්වීම</span>
+<span class="function">print</span>(<span class="string">"\n--- සියලුම ශිෂ්‍ය දත්ත ---"</span>)
+<span class="keyword">for</span> student <span class="keyword">in</span> student_list:
+    <span class="function">print</span>(<span class="string">f"නම: {student[0]}, වයස: {student[1]}"</span>)
+</code></pre>
+            </div>
+        </div>
+
+        <div class="card text-center shadow-sm">
+             <div class="card-header bg-secondary bg-gradient text-white">
+                <h4><i class="bi bi-flag-fill"></i> පාඩමේ අවසානය සහ ඉදිරි පියවර</h4>
+            </div>
+            <div class="card-body p-4">
+                <h5 class="card-title">විශිෂ්ටයි! ඔබ Python හි අත්තිවාරම සම්පූර්ණ කර ඇත!</h5>
+                <p class="card-text">දැන් ඔබට ශක්තිමත්, ක්‍රියාකාරී සහ දෝෂ-ප්‍රතිරෝධී Python වැඩසටහන් ලිවීමේ මූලික හැකියාව ඇත.</p>
+                <div class="alert alert-info mt-4">
+                    <h5 class="alert-heading">🚀 ඊළඟ පාඩම: සංඛ්‍යානය සහ සම්භාවිතාව</h5>
+                    <p>දැන් අපිට කේත ලියන්න පුළුවන් නිසා, AI පද්ධති දත්ත වලින් "ඉගෙනගන්නා" ආකාරය තේරුම් ගැනීමට අවශ්‍ය ගණිතමය සංකල්ප කිහිපයක් ගැන.<a href="static.html">Next</a> </p>
+                    <h3><a href="https://www.egotechworld.com/sinhala/python/">Python Sinhala Course</a></h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

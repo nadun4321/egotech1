@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Components වලට කේතය වෙන් කිරීම | React.js සිංහල පාඨමාලාව</title>
+    <meta name="description" content="Props භාවිතයෙන් නැවත භාවිත කළ හැකි (reusable) components සාදන ආකාරය ඉගෙන ගන්න. ඔබගේ app එකේ කේතය කුඩා, කළමනාකරණය කළ හැකි කොටස් වලට වෙන් කිරීමේ වැදගත්කම තේරුම් ගන්න.">
+    <meta name="keywords" content="React Sinhala, React Props, reusable components, component composition, refactoring, EgoTechWorld">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f9; 
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .navbar-brand { font-weight: bold; }
+        .module-header {
+            background-color: #ffffff;
+            border-left: 5px solid #007bff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card {
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: #0056b3;
+        }
+
+        /* --- CORRECTED HIGH-CONTRAST CODE BLOCK STYLES --- */
+        pre {
+            background-color: #212529; /* Dark background from Bootstrap's dark theme */
+            color: #f8f9fa;           /* Light text from Bootstrap's dark theme */
+            padding: 1.2em;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            line-height: 1.5;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        }
+        pre code {
+            background-color: transparent !important;
+            color: inherit !important;
+            padding: 0;
+            font-size: inherit;
+        }
+        /* --- END OF CORRECTED STYLES --- */
+
+        pre.folder-structure {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: #c00;
+        }
+        .alert-info {
+            background-color: #eaf6ff;
+            border-left: 5px solid #007bff;
+        }
+        .progress-bar { background-color: #28a745; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-code-slash"></i> React.js පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">මුල් පිටුව</a></li>
+                <li class="breadcrumb-item active" aria-current-page">Module 9 – Splitting into Components</li>
+            </ol>
+        </nav>
+
+        <div class="module-header">
+            <h2 class="mb-3">Module 9 – Components වලට කේතය වෙන් කිරීම</h2>
+            <p class="lead text-muted mb-0">අපගේ app එක දැන් හොඳින් ක්‍රියාත්මක වේ, නමුත් සියලුම කේතය `App.jsx` file එකේ ඇත. යෙදුම් විශාල වන විට, මෙය කළමනාකරණය කිරීමට අපහසු වේ. React හි සැබෑ බලය ඇත්තේ කේතය කුඩා, නැවත භාවිත කළ හැකි components වලට වෙන් කිරීමෙහිය.</p>
+        </div>
+
+        <div class="progress mb-4" style="height: 25px;">
+            <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90% සම්පූර්ණයි</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">1. "Props" යනු කුමක්ද? (Properties)</div>
+            <div class="card-body">
+                <p><strong>Props</strong> (properties යන්නෙහි කෙටි রূপය) යනු parent component එකක සිට child component එකකට දත්ත යැවීමට භාවිතා කරන ක්‍රමයයි. ඒවා function arguments වලට සමාන ය.</p>
+                <p>Props මගින් child component එකට එහි පෙනුම හෝ ක්‍රියාකාරීත්වය වෙනස් කරගැනීමට අවශ්‍ය තොරතුරු ලබා දේ. උදාහරණයක් ලෙස, අපගේ `Button` component එකට:</p>
+                <ul>
+                    <li>පෙන්විය යුතු පාඨය (label).</li>
+                    <li>Click කළ විට ක්‍රියාත්මක විය යුතු function එක (`onClick` event).</li>
+                    <li>එහි CSS class එක.</li>
+                </ul>
+                <p>වැනි දේවල් props හරහා යැවිය හැක. Props යනු **read-only** වේ; child component එකකට තමන්ට ලැබුණු props වෙනස් කළ නොහැක.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">2. නැවත භාවිත කළ හැකි `Button` Component එකක් සෑදීම</div>
+            <div class="card-body">
+                <p>අපගේ Counter App එකේ ඇති buttons තුනම එකම ව්‍යුහයක් සහිතයි, වෙනස් වන්නේ ඒවායේ පාඨය, style එක සහ click event එක පමණි. එබැවින්, අපි මේ සඳහා නැවත භාවිත කළ හැකි `Button` component එකක් නිර්මාණය කරමු.</p>
+                
+                <h5 class="mt-4">Folder ව්‍යුහය</h5>
+                <p>පළමුව, `src/components` folder එක තුළ `Button.jsx` නමින් නව file එකක් සාදන්න.</p>
+                <pre class="folder-structure"><code>/src
+├── Counter.css
+├── components
+│   ├── Header.jsx
+│   └── Button.jsx    &lt;-- ඔබ අලුතින් සාදන file එක
+├── App.jsx
+├── index.css
+└── main.jsx
+</code></pre>
+
+                <h5 class="mt-4">`Button.jsx` කේතය</h5>
+                <p>අලුතින් සෑදූ <code>Button.jsx</code> file එකට පහත කේතය ඇතුළත් කරන්න. මෙම component එක props ලෙස <code>label</code>, <code>onClick</code>, සහ <code>className</code> බලාපොරොත්තු වේ.</p>
+                <pre><code>function Button({ label, onClick, className }) {
+  return (
+    &lt;button 
+      className={className} 
+      onClick={onClick}
+    &gt;
+      {label}
+    &lt;/button&gt;
+  );
+}
+
+export default Button;
+</code></pre>
+                 <div class="alert alert-info"><code>function Button({ label, onClick, className })</code> යනු JavaScript destructuring syntax එකයි. මෙය <code>function Button(props)</code> ලෙස ලියා, පසුව <code>props.label</code>, <code>props.onClick</code> ලෙස භාවිතා කිරීමට වඩා පහසු ක්‍රමයකි.</div>
+            </div>
+        </div>
+
+        <div class="card border-success border-2">
+            <div class="card-header bg-success text-white">
+                <h3 class="h5 mb-0"><i class="bi-check2-square me-2"></i> Module 9: කුඩා කාර්යය (Mini Task)</h3>
+            </div>
+            <div class="card-body">
+                <p>දැන් අපි අපගේ <code>App.jsx</code> file එක, මෙම නව <code>Button</code> component එක භාවිතා කරන ලෙස update කරමු (මෙය refactoring ලෙස හැඳින්වේ).</p>
+                <ol>
+                    <li><code>App.jsx</code> file එකේ ඉහළින්ම, අප සෑදූ <code>Button.jsx</code> file එක import කරන්න.</li>
+                    <li>පැරණි <code>&lt;button&gt;</code> tags තුනම ඉවත් කර, ඒ වෙනුවට අපගේ නව <code>&lt;Button /&gt;</code> component එක තුන් වරක් භාවිතා කරන්න.</li>
+                    <li>එක් එක් <code>&lt;Button /&gt;</code> එකට අදාළ <code>label</code>, <code>onClick</code>, සහ <code>className</code> props ලෙස ලබා දෙන්න.</li>
+                </ol>
+                <p><strong>අවසන් <code>App.jsx</code> කේතය මෙසේ, වඩාත් පිරිසිදු සහ කියවීමට පහසු ලෙස දිස්විය යුතුය:</strong></p>
+                <pre><code>import { useState } from 'react';
+import Header from './components/Header.jsx';
+import Button from './components/Button.jsx'; // Step 1: Import the new component
+import './Counter.css';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  function handleSubtract() {
+    if (count > 0) {
+      setCount(count - 1);
+    }
+  }
+
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;div className="counter-container"&gt;
+        &lt;h2&gt;React Counter App&lt;/h2&gt;
+        &lt;p className="count-display"&gt;{count}&lt;/p&gt;
+        {/* Step 2 & 3: Use the new Button component */}
+        &lt;div className="button-group"&gt;
+          &lt;Button 
+            label="+ Add" 
+            onClick={() =&gt; setCount(count + 1)} 
+            className="btn-add" 
+          /&gt;
+          &lt;Button 
+            label="- Subtract" 
+            onClick={handleSubtract} 
+            className="btn-subtract" 
+          /&gt;
+          &lt;Button 
+            label="Reset" 
+            onClick={() =&gt; setCount(0)} 
+            className="btn-reset" 
+          /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;
+</code></pre>
+                <p>File එක save කර browser එක බලන්න. App එකේ පෙනුම සහ ක්‍රියාකාරීත්වය පෙර පරිදිම තිබිය යුතුය. නමුත් දැන් අපගේ කේතය වඩාත් සංවිධානාත්මක සහ React හි හොඳම පුරුදු වලට අනුකූල වේ.</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module8.html" class="btn btn-secondary btn-lg"><i class="bi bi-arrow-left-circle-fill me-2"></i> පෙර කොටස</a>
+            <a href="module10.html" class="btn btn-primary btn-lg">ඊළඟ කොටස: Next Steps <i class="bi bi-arrow-right-circle-fill ms-2"></i></a>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 EgoTechWorld.com - සියලුම හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

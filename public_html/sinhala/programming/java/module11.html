@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් Java පාඨමාලාවේ 11 වන කොටස. Java Swing භාවිතයෙන් GUI (Graphical User Interface) වැඩසටහන් නිර්මාණය කරන ආකාරය සහ සරල BMI කැල්කියුලේටරයක් සාදන ආකාරය ඉගෙන ගන්න.">
+    <meta name="keywords" content="Java GUI Sinhala, Java Swing, JFrame, JButton, BMI Calculator, learn Java, ego-techworld">
+    <title>Module 11: Introduction to GUI with Swing - Java Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header {
+            background: linear-gradient(to right, #5382a1, #e86f00);
+            color: white;
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-java"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .explanation-block {
+            background-color: #eef7ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .app-preview-container {
+            max-width: 350px;
+            height: 250px;
+            margin: auto;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            font-family: Arial, sans-serif;
+        }
+        .app-preview-titlebar {
+            background-color: #ddd;
+            padding: 5px 10px;
+            border-bottom: 1px solid #ccc;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            font-size: 0.9em;
+        }
+        .app-preview-content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 11 – Introduction to GUI Programming</h1>
+            <p class="mb-0">Java Swing සමඟින් චිත්‍රක අතුරුමුහුණත්</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Introduction -->
+            <section>
+                <h2 class="mb-3">GUI (Graphical User Interface) යනු කුමක්ද?</h2>
+                <p>GUI යනු පරිශීලකයාට බොත්තම් (buttons), පෙළ ක්ෂේත්‍ර (text fields), මෙනු (menus) වැනි චිත්‍රක අංග (visual elements) භාවිතයෙන් පරිගණක වැඩසටහනක් සමඟ අන්තර් ක්‍රියා කිරීමට ඉඩ සලසන අතුරු මුහුණතකි. Command-Line Interface (CLI) එකකට වඩා GUI එකක් භාවිතා කිරීමට පහසු සහ ආකර්ෂණීය වේ.</p>
+                <p>Java හි GUI applications නිර්මාණය කිරීමට ප්‍රධාන frameworks දෙකක් ඇත: <strong>Swing</strong> සහ <strong>JavaFX</strong>. මෙම පාඩමේදී, අපි ආරම්භකයින්ට වඩාත් පහසු වන Swing පිළිබඳව අවධානය යොමු කරමු.</p>
+            </section>
+            <hr class="my-5">
+            
+            <!-- Project Preview -->
+            <section>
+                 <h2 class="text-center mb-4">ව්‍යාපෘතිය: සරල BMI කැල්කියුලේටරය (HTML පෙරදසුන)</h2>
+                 <p class="text-center">අපි නිර්මාණය කිරීමට යන යෙදුම පෙනෙන ආකාරය පිළිබඳව මෙය ආදර්ශනයකි.</p>
+                 <div class="app-preview-container">
+                    <div class="app-preview-titlebar">BMI Calculator</div>
+                    <div class="app-preview-content position-relative">
+                        <label style="position: absolute; top: 30px; left: 30px;">Weight (kg):</label>
+                        <input type="text" style="position: absolute; top: 30px; left: 140px; width: 150px;">
+                        
+                        <label style="position: absolute; top: 70px; left: 30px;">Height (m):</label>
+                        <input type="text" style="position: absolute; top: 70px; left: 140px; width: 150px;">
+
+                        <button style="position: absolute; top: 120px; left: 100px; width: 150px;">Calculate BMI</button>
+
+                        <label style="position: absolute; top: 160px; left: 30px;">Your BMI will be shown here.</label>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="my-5">
+
+            <!-- Code Explanation -->
+            <section>
+                <h2 class="text-center mb-4">කේතය පියවරෙන් පියවර පැහැදිලි කිරීම</h2>
+                <p>මෙම ව්‍යාපෘතිය සඳහා අපට එක් Java ගොනුවක් පමණක් අවශ්‍ය වේ. පහත කේතය <code>BMICalculator.java</code> ලෙස සුරකින්න. අපි දැන් එහි එක් එක් කොටස වෙන වෙනම අධ්‍යයනය කරමු.</p>
+
+                <div class="explanation-block">
+                    <h4>පියවර 1: අවශ්‍ය Libraries Import කිරීම</h4>
+                    <p>GUI අංග (components) සෑදීම සඳහා <code>javax.swing.*</code> ද, බොත්තම් click කිරීම වැනි සිදුවීම් (events) හැසිරවීමට <code>java.awt.event.*</code> ද අපි import කරගත යුතුය.</p>
+                </div>
+                <pre><code class="language-java">// Import necessary classes from the Swing and AWT libraries
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;</code></pre>
+
+                <div class="explanation-block mt-4">
+                    <h4>පියවර 2: ප්‍රධාන Class එක නිර්මාණය කිරීම</h4>
+                    <p>අපගේ <code>BMICalculator</code> class එක, Swing හි ඇති <code>JFrame</code> class එකෙන් extend කරමු. <code>JFrame</code> යනු යෙදුමක ප්‍රධාන කවුළුව (window) නියෝජනය කරන class එකයි. මෙසේ extend කිරීමෙන්, අපගේ class එකට කවුළුවක සියලුම ගුණාංග උරුම වේ.</p>
+                </div>
+                <pre><code class="language-java">// Our main class inherits from JFrame to become a window
+public class BMICalculator extends JFrame {
+    // ... code will go here
+}</code></pre>
+
+                <div class="explanation-block mt-4">
+                    <h4>පියවර 3: GUI Components ප්‍රකාශයට පත් කිරීම</h4>
+                    <p>අපගේ යෙදුමට අවශ්‍ය සියලුම GUI අංග (Labels, Text Fields, Button) class එක තුළ attributes ලෙස ප්‍රකාශයට පත් කරමු. <code>private</code> ලෙස යෙදීමෙන්, මෙම අංග වලට පිවිසිය හැක්කේ මෙම class එක තුළින් පමණක් බව සහතික කරයි.</p>
+                </div>
+                <pre><code class="language-java">    // Declare all the GUI components we will need
+    private JLabel weightLabel, heightLabel, resultLabel;
+    private JTextField weightField, heightField;
+    private JButton calculateButton;</code></pre>
+
+                <div class="explanation-block mt-4">
+                    <h4>පියවර 4: Constructor එක තුළ GUI එක නිර්මාණය කිරීම</h4>
+                    <p>Object එකක් සාදන විට ක්‍රියාත්මක වන constructor එක තුළ, අපි කවුළුව සකස් කර, සියලුම components සාදා, ඒවා කවුළුවට එකතු කරමු.</p>
+                </div>
+                <pre><code class="language-java">    // The constructor is where we build the GUI
+    public BMICalculator() {
+        // --- A. Set up the main window (JFrame) ---
+        setTitle("BMI Calculator"); // කවුළුවේ தலைക്കെട്ട്
+        setSize(350, 250); // කවුළුවේ ප්‍රමාණය (පළල, උස)
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // කවුළුව වැසූ විට යෙදුම නැවතීම
+        setLayout(null); // අපි components වල පිහිටීම අතින් සකසන බව කියයි
+
+        // --- B. Create and add the components ---
+        // එක් එක් component එක සාදා, setBounds මගින් එහි පිහිටීම (x, y) සහ ප්‍රමාණය (width, height) ලබා දී,
+        // add() මගින් එය කවුළුවට එකතු කරයි.
+        weightLabel = new JLabel("Weight (kg):");
+        weightLabel.setBounds(30, 30, 100, 30);
+        add(weightLabel);
+
+        weightField = new JTextField();
+        weightField.setBounds(140, 30, 150, 30);
+        add(weightField);
+
+        heightLabel = new JLabel("Height (m):");
+        heightLabel.setBounds(30, 70, 100, 30);
+        add(heightLabel);
+        
+        heightField = new JTextField();
+        heightField.setBounds(140, 70, 150, 30);
+        add(heightField);
+
+        calculateButton = new JButton("Calculate BMI");
+        calculateButton.setBounds(100, 120, 150, 30);
+        add(calculateButton);
+
+        resultLabel = new JLabel("Your BMI will be shown here.");
+        resultLabel.setBounds(30, 160, 300, 30);
+        add(resultLabel);
+
+        // Make the window visible at the end
+        setVisible(true);
+    }</code></pre>
+    
+                <div class="explanation-block mt-4">
+                    <h4>පියවර 5: බොත්තම සඳහා ක්‍රියාකාරීත්වය එක් කිරීම (Event Handling)</h4>
+                    <p>"Calculate" බොත්තම click කළ විට කුමක් විය යුතුද යන්න අපි දැන් ලියමු. ඒ සඳහා <code>ActionListener</code> එකක් භාවිතා කරයි. මෙම listener එක බොත්තම click කරන තෙක් "බලා සිටින" අතර, click කළ විට එහි <code>actionPerformed</code> method එක ක්‍රියාත්මක කරයි.</p>
+                </div>
+                <pre><code class="language-java">        // This part goes inside the constructor, after adding components
+        calculateButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // This code runs ONLY when the button is clicked
+                try {
+                    // Get text from text fields and convert to a number (double)
+                    double weight = Double.parseDouble(weightField.getText());
+                    double height = Double.parseDouble(heightField.getText());
+
+                    // Calculate BMI (weight / (height * height))
+                    double bmi = weight / (height * height);
+
+                    // Display the result in the label, formatted to two decimal places
+                    resultLabel.setText(String.format("Your BMI is: %.2f", bmi));
+
+                } catch (NumberFormatException ex) {
+                    // If the user enters text instead of a number, this catch block runs
+                    resultLabel.setText("Please enter valid numbers.");
+                }
+            }
+        });</code></pre>
+        
+                 <div class="explanation-block mt-4">
+                    <h4>පියවර 6: `main` Method එක නිර්මාණය කිරීම</h4>
+                    <p>අවසාන වශයෙන්, අපගේ යෙදුම ආරම්භ කිරීමට `main` method එක අවශ්‍ය වේ. මෙහිදී, අපි සෑදූ <code>BMICalculator</code> class එකේ object එකක් නිර්මාණය කරයි. එවිට, constructor එක ක්‍රියාත්මක වී, අපගේ GUI කවුළුව තිරයේ දිස්වේ.</p>
+                </div>
+                 <pre><code class="language-java">    // The main method to run our application
+    public static void main(String[] args) {
+        // This creates an instance of our BMICalculator, which in turn runs the constructor
+        new BMICalculator();
+    }
+} // End of the BMICalculator class</code></pre>
+
+                 <h3 class="mt-5 mb-3">කේතය ක්‍රියාත්මක කරන ආකාරය</h3>
+                <ol>
+                    <li>ඉහත සියලුම කේත කොටස් එකතු කර, <code>BMICalculator.java</code> ලෙස ඔබගේ පරිගණකයේ එක ගොනුවක සුරකින්න (Save).</li>
+                    <li>ඔබගේ Terminal (Command Prompt) එක විවෘත කර, ඔබ ගොනුව සුරැකූ ෆෝල්ඩරය වෙත යන්න.</li>
+                    <li>පළමුව, ගොනුව compile කරන්න. Terminal එකේ <code>javac BMICalculator.java</code> ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>Compile වීම සාර්ථක නම්, වැඩසටහන ක්‍රියාත්මක කිරීමට Terminal එකේ <code>java BMICalculator</code> ලෙස ටයිප් කර Enter ඔබන්න.</li>
+                    <li>දැන් ඔබට BMI කැල්කියුලේටරයේ කවුළුව (window) දිස්වනු ඇත!</li>
+                </ol>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module10.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="index.html" class="btn btn-success">පාඨමාලා මුල් පිටුවට →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
+

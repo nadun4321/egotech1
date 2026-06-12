@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Top Student (1st Place) හඳුනාගැනීම | EgoTechWorld Sinhala Course</title>
+    <meta name="description" content="Module 8 of our Sinhala Machine Learning course. Learn how to find the highest value in a Pandas DataFrame column using .max() and how to find the index of that value using .idxmax() to identify the top student.">
+    <meta name="keywords" content="pandas idxmax, pandas find max value, find top student python, pandas data analysis, select row by index pandas, .loc accessor, egotechworld, data ranking">
+    <meta name="author" content="EgoTechWorld">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/markspredict/module8.html">
+
+    <meta property="og:title" content="Module 8: Top Student (1st Place) හඳුනාගැනීම">
+    <meta property="og:description" content="The final step of our analysis! Use powerful Pandas functions to sift through the predictions and identify the student who is predicted to come in first place.">
+    <meta property="og:image" content="https://egotechworld.com/sinhala/markspredict/images/module8-preview.jpg"> <meta property="og:url" content="https://egotechworld.com/sinhala/markspredict/module8.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="si_LK">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .module-header h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+        }
+        .module-header p {
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: 20px 0;
+        }
+        .content-section h2 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .content-section p, .content-section li {
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #212529;
+        }
+        .analogy-box {
+            background-color: #fef2e6;
+            border-left: 5px solid #fd7e14;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .analogy-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+        .code-concept {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+        .code-concept .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .next-module-link {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .breadcrumb {
+            background-color: #e9ecef;
+            padding: .75rem 1rem;
+            border-radius: .25rem;
+        }
+        .key-term {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📘 ML Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Course Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <p class="h5">Module 8 of 10</p>
+            <h1>Top Student (1st Place) හඳුනාගැනීම</h1>
+            <p class="lead mt-3">අපේ ව්‍යාපෘතියේ උච්චතම අවස්ථාව! Pandas හි බලවත් functions යොදාගෙන, ජයග්‍රාහකයා කවුදැයි සොයා ගනිමු.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="module7.html">Module 7</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Module 8: Find Top Student</li>
+          </ol>
+        </nav>
+
+        <div class="content-section">
+            <p>පෙර මොඩියුලයේදී, අපි අපගේ පුහුණු වූ Machine Learning model එක භාවිතා කර, එක් එක් ශිෂ්‍යයා සඳහා `FinalScore` එකක් පුරෝකථනය කළෙමු. එම අනාවැකි, `PredictedScore` නමින් නව තීරුවක් ලෙස අපගේ මුල් DataFrame එකට එකතු කර, සැබෑ ලකුණු සමඟ සසඳා බැලුවෙමු. අපගේ model එකේ අනාවැකි, සැබෑ ලකුණු වලට ඉතා ආසන්න බව අපට පෙනී ගියා. දැන්, අපගේ ව්‍යාපෘතියේ මූලිකම අරමුණ ඉටු කිරීමට අවශ්‍ය සියලුම තොරතුරු අප සතුව ඇත: එනම්, <span class="key-term">අනාවැකි අනුව, පළමු ස්ථානය ලබා ගන්නේ කුමන ශිෂ්‍යයාද යන්න සොයා ගැනීම.</span></p>
+            <p>
+                මෙම කාර්යය සඳහා, අපට නැවතත් Pandas library එකේ ඇති ප්‍රබල දත්ත හැසිරවීමේ හැකියාවන් මත විශ්වාසය තැබිය හැකිය. මෙම මොඩියුලයේදී, DataFrame එකකින් ඉහළම අගය සහ එම අගය පිහිටි ස්ථානය (index) සොයා ගන්නේ කෙසේදැයි අපි ඉගෙන ගනිමු.
+            </p>
+
+            <h2>Find Highest Predicted Score</h2>
+            <p>
+                අපගේ පළමු පියවර වන්නේ, `PredictedScore` තීරුවේ ඇති ඉහළම ලකුණ කුමක්දැයි සොයා ගැනීමයි. Pandas Series එකක (DataFrame එකක තනි තීරුවක්) ඇති උපරිම අගය සොයා ගැනීම සඳහා, ඉතා සෘජු සහ පහසු method එකක් ඇත. ඒ තමයි <span class="key-term">`.max()`</span> method එක.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Assuming 'df' is our DataFrame with the 'PredictedScore' column</span><br><br>
+
+                <span class="comment"># Find the highest value in the 'PredictedScore' column</span><br>
+                highest_score = df['PredictedScore'].max()<br><br>
+
+                print(f"The highest predicted score is: {highest_score}")
+            </div>
+            <p>
+                මෙම code එක, `PredictedScore` තීරුවේ ඇති සියලුම අගයන් අතරින් උපරිම අගය සොයාගෙන, එය අපට print කර පෙන්වයි. උදාහරණයක් ලෙස, ප්‍රතිදානය `97.8` වැනි අගයක් විය හැක.
+            </p>
+            <p>
+                මෙය ප්‍රයෝජනවත් වුවත්, අපට අවශ්‍ය වන්නේ ඉහළම ලකුණ පමණක් නොවේ. අපට දැන ගැනීමට අවශ්‍ය වන්නේ, <span class="key-term">මෙම ලකුණ ලබාගත්තේ කුමන ශිෂ්‍යයාද?</span> යන්නයි.
+            </p>
+            
+            <h2>.idxmax() Usage in Pandas</h2>
+            <p>
+                ඉහත ගැටළුව විසඳීම සඳහා Pandas සතුව කදිම විසඳුමක් ඇත. ඒ <span class="key-term">`.idxmax()`</span> method එකයි.
+            </p>
+            <p>
+                `.idxmax()` යන්නෙහි තේරුම <span class="key-term">"Index of Maximum value"</span> හෙවත් "උපරිම අගයේ දර්ශකය" යන්නයි. `.max()` මගින් උපරිම අගය ලබා දෙනවා වෙනුවට, `.idxmax()` මගින් අපට ලබා දෙන්නේ, <span class="key-term">උපරිම අගය පිහිටා ඇති පේළියේ දර්ශකය (index)</span> කුමක්ද යන්නයි.
+            </p>
+            
+            <div class="analogy-box">
+                <p><strong>සරල උපමාවක්:</strong> පන්තියේ ළමුන් පේළියට සිටගෙන සිටිනවා යැයි සිතන්න. එක් එක් ළමයාට අංකයක් (index) ඇත (0, 1, 2, ...).
+                <ul>
+                    <li>`.max()` function එක call කිරීම, "මේ පන්තියේ ඉන්න උසම ළමයාගේ උස කීයද?" කියා අසනවා වැනිය. පිළිතුර: "සෙන්ටිමීටර 150".</li>
+                    <li>`.idxmax()` function එක call කිරීම, "මේ පන්තියේ ඉන්න උසම ළමයා, පේළියේ කීවෙනියටද ඉන්නේ?" කියා අසනවා වැනිය. පිළිතුර: "අංක 8".</li>
+                </ul>
+                අපට ශිෂ්‍යයා හඳුනා ගැනීමට අවශ්‍ය නිසා, දෙවන ප්‍රශ්නයට ලැබෙන පිළිතුර වඩාත් ප්‍රයෝජනවත් වේ.
+                </p>
+            </div>
+            
+            <p>
+                අපගේ DataFrame එකේ index එක, 0 සිට 9 දක්වා දිවෙන සරල සංඛ්‍යා මාලාවකි. අපි `.idxmax()` භාවිතා කර, ඉහළම `PredictedScore` එක ඇති index එක සොයා ගනිමු.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Find the index of the row with the highest predicted score</span><br>
+                top_student_index = df['PredictedScore'].idxmax()<br><br>
+
+                print(f"The index of the top student is: {top_student_index}")
+            </div>
+            <p>
+                අපගේ දත්ත කට්ටලයට අනුව, `PredictedScore` තීරුවේ ඉහළම අගය ඇත්තේ ශිෂ්‍ය අංක 9 ට අදාළ පේළියේය. නමුත්, DataFrame index එක 0 සිට ආරම්භ වන නිසා, 9 වන ශිෂ්‍යයා සිටින්නේ index අංක <span class="key-term">8</span> හිදීය. එබැවින්, මෙම code එකේ ප්‍රතිදානය `8` වනු ඇත.
+            </p>
+
+            <h2>Display Student ID + Score</h2>
+            <p>
+                නියමයි! දැන් අප සතුව පළමු ස්ථානය ලබා ගන්නා ශිෂ්‍යයා සිටින පේළියේ index එක ඇත (`top_student_index`). දැන් අපට අවශ්‍ය වන්නේ, එම index එකට අදාළ සම්පූර්ණ පේළියම (එනම්, එම ශිෂ්‍යයාගේ සියලුම විස්තර) DataFrame එකෙන් තෝරාගෙන පෙන්වීමයි.
+            </p>
+            <p>
+                Pandas DataFrame එකකින් නිශ්චිත පේළියක් (හෝ පේළි කිහිපයක්) එහි index එක අනුව තෝරා ගැනීම සඳහා, අපි <span class="key-term">`.loc[]`</span> accessor එක භාවිතා කරමු.
+            </p>
+            <div class="code-concept">
+                <span class="comment"># Use the index found by .idxmax() to select the entire row using .loc[]</span><br>
+                top_student_info = df.loc[top_student_index]<br><br>
+
+                print("\n--- Top Student Information ---")<br>
+                print(top_student_info)
+            </div>
+            <p>
+                මෙම code එක ක්‍රියාත්මක වූ විට, ඔබට ලැබෙන ප්‍රතිදානය, තනි ශිෂ්‍යයෙකුගේ සියලුම විස්තර සහිත Pandas Series එකක් වනු ඇත.
+            </p>
+            <div class="code-concept" style="color: #61afef;">
+                StudentID           9.00<br>
+                Math               98.00<br>
+                Science            95.00<br>
+                English            97.00<br>
+                FinalScore         97.00<br>
+                PredictedScore     97.80<br>
+                Name: 8, dtype: float64
+            </div>
+            <p>
+                මෙම ප්‍රතිදානයෙන්, අපගේ model එකට අනුව, පළමු ස්ථානය දිනාගන්නේ <span class="key-term">StudentID 9</span> බව ඉතා පැහැදිලිය. ඔහුගේ සැබෑ ලකුණ 97 ක් වන අතර, model එක 97.8 ක් ලෙස ඉතා ආසන්න අනාවැකියක් පළ කර ඇත.
+            </p>
+            
+            <h3>සම්පූර්ණ Script එක</h3>
+            <p>
+                මෙම මොඩියුලයේ සියලුම පියවර එකට එකතු කළ විට, අපගේ script එක මෙසේ දිස්වනු ඇත:
+            </p>
+            <div class="code-concept">
+<pre>
+<span class="comment"># Assume 'df' is our final DataFrame from Module 7,</span>
+<span class="comment"># which includes the 'PredictedScore' column.</span>
+
+<span class="comment"># 1. Find the index of the student with the highest predicted score</span>
+top_student_index = df['PredictedScore'].idxmax()
+
+<span class="comment"># 2. Use that index to retrieve all information about that student</span>
+top_student_info = df.loc[top_student_index]
+
+<span class="comment"># 3. Display the results in a user-friendly way</span>
+print("----- Analysis Complete: Finding the 1st Place Student -----")
+print(f"\nThe highest predicted score was: {top_student_info['PredictedScore']:.2f}")
+print(f"This score belongs to Student with ID: {int(top_student_info['StudentID'])}")
+print("\nHere is the full information for the top student:")
+print("--------------------------------------------------")
+print(top_student_info)
+print("--------------------------------------------------")
+</pre>
+            </div>
+            
+            <div class="next-module-link">
+                <div class="alert alert-success" role="alert">
+                  <h4 class="alert-heading">Project Goal Achieved!</h4>
+                  <p>සුභ පැතුම්! ඔබ අපගේ ව්‍යාපෘතියේ මූලිකම අරමුණ සාර්ථකව ඉටු කර ඇත. ඔබ දත්ත විශ්ලේෂණය කර, Machine Learning model එකක් පුහුණු කර, අනාවැකි ලබාගෙන, එම අනාවැකි මත පදනම්ව, පළමු ස්ථානය දිනා ගන්නා ශිෂ්‍යයාව හඳුනාගෙන ඇත. නමුත් අපගේ ගමන මෙතැනින් අවසන් නොවේ. සංඛ්‍යා දෙස බලා සිටිනවාට වඩා, අපගේ ප්‍රතිඵල දෘශ්‍යමානව (visually) තේරුම් ගැනීම, තවත් ගැඹුරු insights ලබා ගැනීමට උපකාරී වේ.</p>
+                  <hr>
+                  <p class="mb-0">Let's visualize our findings.</p>
+                </div>
+                <a href="module9.html" class="btn btn-primary btn-lg mt-3">Go to Module 9: Visualization →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <p>&copy; 2025 EgoTechWorld.com. All Rights Reserved. | සිංහලෙන් තාක්ෂණය, සරලව.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

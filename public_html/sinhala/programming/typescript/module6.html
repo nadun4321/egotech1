@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් TypeScript පාඨමාලාවේ 6 වන කොටස. Classes, constructors, methods, access modifiers (public, private), සහ inheritance වැනි OOP සංකල්ප උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="TypeScript Classes Sinhala, OOP, constructor, inheritance, access modifiers, learn TypeScript, ego-techworld">
+    <title>Module 6: Classes & OOP Basics - TypeScript Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #007acc, #3178c6); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #007acc;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 6 – Classes & OOP Basics</h1>
+            <p class="mb-0">පන්ති සහ වස්තු-පාදක ක්‍රමලේඛනය</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Classes (පන්ති) යනු කුමක්ද?</h2>
+                <p>Class යනු objects (වස්තු) නිර්මාණය කිරීම සඳහා වන සැලසුමකි (blueprint). Class එකක් මගින්, object එකක තිබිය යුතු ගුණාංග (properties) සහ ක්‍රියාකාරීත්වයන් (methods) මොනවාද යන්න නිර්වචනය කරයි.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. Access Modifiers</h2>
+                <p>TypeScript හි, class එකක properties සහ methods වලට පිටතින් පිවිසිය හැකි ආකාරය පාලනය කිරීමට access modifiers භාවිතා කරයි.</p>
+                <ul>
+                    <li><strong><code>public</code>:</strong> ඕනෑම තැනකින් පිවිසිය හැක. (Default)</li>
+                    <li><strong><code>private</code>:</strong> පිවිසිය හැක්කේ class එක තුළින් පමණි.</li>
+                    <li><strong><code>protected</code>:</strong> Class එක තුළින් සහ එය extend කරන child classes තුළින් පමණක් පිවිසිය හැක.</li>
+                </ul>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. Inheritance (ප්‍රවේණිය)</h2>
+                <p>Inheritance යනු එක් class එකක (parent class) ගුණාංග සහ ක්‍රම තවත් class එකකට (child class) ලබා ගැනීමේ ක්‍රියාවලියයි. මෙය <code>extends</code> යන keyword එක භාවිතයෙන් සිදු කරයි.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල Class එකක් සහ Object එකක්</h5><pre><code class="language-typescript">class Person {
+    name: string;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log(`Hello, my name is ${this.name}`);
+    }
+}
+
+const person1 = new Person("Kamal");
+person1.greet();</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Hello, my name is Kamal</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. `public` Access Modifier</h5><p>Default ලෙස සියලුම members, public වේ.</p><pre><code class="language-typescript">class Car {
+    public model: string; // 'public' is explicit here
+
+    constructor(model: string) {
+        this.model = model;
+    }
+}
+
+const myCar = new Car("Toyota");
+console.log(myCar.model); // Can be accessed from outside</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Toyota</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. `private` Access Modifier</h5><p>`private` ලෙස යෙදූ property එකකට class එකෙන් පිටතින් පිවිසිය නොහැක.</p><pre><code class="language-typescript">class BankAccount {
+    private balance: number;
+
+    constructor(initialBalance: number) {
+        this.balance = initialBalance;
+    }
+}
+
+const myAccount = new BankAccount(1000);
+// console.log(myAccount.balance); // This would cause an error!</code></pre><div class="alert alert-danger mt-2"><code>balance</code> යනු private බැවින්, පිටතින් පිවිසීමට උත්සාහ කළහොත් දෝෂයක් ඇතිවේ.</div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. `private` Property එකකට Method එකකින් පිවිසීම</h5><pre><code class="language-typescript">class BankAccount {
+    private balance: number;
+
+    constructor(initialBalance: number) {
+        this.balance = initialBalance;
+    }
+
+    public getBalance(): number {
+        return this.balance; // Can be accessed from within the class
+    }
+}
+
+const myAccount = new BankAccount(1000);
+console.log(myAccount.getBalance());</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>1000</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. Shorthand Constructor Initialization</h5><p>Constructor එකේ parameters ලෙස access modifiers යෙදීමෙන්, properties ස්වයංක්‍රීයව නිර්මාණය කර අගයන් පැවරේ.</p><pre><code class="language-typescript">class Product {
+    constructor(public readonly id: number, public name: string) {
+        // No need for 'this.id = id' etc.
+    }
+}
+
+const product1 = new Product(101, "Laptop");
+console.log(product1.name);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Laptop</code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. Inheritance (`extends`)</h5><p>`Student` class එක, `Person` class එකෙන් extend වේ.</p><pre><code class="language-typescript">class Person {
+    constructor(public name: string) {}
+}
+
+class Student extends Person {
+    constructor(name: string, public studentId: number) {
+        super(name); // Call the parent class's constructor
+    }
+}
+
+const student1 = new Student("Nimal", 1234);
+console.log(`${student1.name} has student ID ${student1.studentId}`);</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Nimal has student ID 1234</code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. Method Overriding</h5><p>Parent class එකේ method එකක්, child class එකේදී වෙනස් කර නැවත නිර්වචනය කිරීම.</p><pre><code class="language-typescript">class Animal {
+    public move(): void {
+        console.log("Animal is moving.");
+    }
+}
+
+class Dog extends Animal {
+    public override move(): void { // 'override' keyword is good practice
+        console.log("Dog is running.");
+    }
+}
+
+const myDog = new Dog();
+myDog.move();</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>Dog is running.</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. `protected` Access Modifier</h5><p>`protected` member එකකට child class එක තුළින් පිවිසිය හැක.</p><pre><code class="language-typescript">class Person {
+    protected birthYear: number;
+    constructor(year: number) {
+        this.birthYear = year;
+    }
+}
+
+class Employee extends Person {
+    public getBirthYear(): number {
+        return this.birthYear; // Can access protected member
+    }
+}
+
+const emp1 = new Employee(1990);
+// console.log(emp1.birthYear); // Error: Cannot access outside the class hierarchy
+console.log(emp1.getBirthYear());</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>1990</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Getters and Setters</h5><p>Private properties වල අගයන් පාලනයකින් යුතුව ලබා ගැනීමට සහ වෙනස් කිරීමට getters සහ setters භාවිතා කරයි.</p><pre><code class="language-typescript">class Temperature {
+    private _celsius: number = 0;
+
+    get celsius(): number {
+        return this._celsius;
+    }
+
+    set celsius(value: number) {
+        if (value < -273.15) {
+            throw new Error("Invalid temperature!");
+        }
+        this._celsius = value;
+    }
+}
+
+let temp = new Temperature();
+temp.celsius = 25; // Using the setter
+console.log(temp.celsius); // Using the getter</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong> <code>25</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. `static` Properties and Methods</h5><p>Static members, class එකට අයත් වන අතර, object එකක් නොසාදා ඍජුවම class නාමය මගින් call කළ හැක.</p><pre><code class="language-typescript">class MathHelper {
+    public static PI: number = 3.14;
+
+    public static calculateCircumference(radius: number): number {
+        return 2 * MathHelper.PI * radius;
+    }
+}
+
+console.log(MathHelper.PI);
+console.log(MathHelper.calculateCircumference(10));</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>3.14</code><br><code>62.8</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module5.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module7.html" class="btn btn-primary">ඊළඟ කොටස: Generics →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

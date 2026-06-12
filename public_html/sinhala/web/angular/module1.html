@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 1: Angular හැඳින්වීම සහ සැකසුම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <header class="mb-4">
+            <a href="index.html" class="btn btn-secondary">ප්‍රධාන පිටුවට</a>
+            <hr>
+            <h1 class="display-5">මොඩියුලය 1: Angular හැඳින්වීම සහ සැකසුම</h1>
+            <p class="lead">මෙම මොඩියුලයේදී, අපි Angular යනු කුමක්ද, එහි වාසි සහ මූලික ගෘහ නිර්මාණ ශිල්පය ගැන ඉගෙන ගනිමු.</p>
+        </header>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular යනු කුමක්ද? ඉතිහාසය සහ අනුවාද (Versions)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular යනු Google විසින් නිර්මාණය කර නඩත්තු කරනු ලබන, TypeScript මත පදනම් වූ, single-page applications (SPAs) නිර්මාණය කිරීම සඳහා භාවිතා කරන ප්‍රබල web application framework එකකි.</p>
+                <ul>
+                    <li><b>AngularJS (Angular 1):</b> 2010 දී නිකුත් වූ අතර, එය මුල්ම අනුවාදයයි.</li>
+                    <li><b>Angular 2+:</b> 2016 දී සම්පූර්ණයෙන්ම නැවත ලියන ලද අතර, AngularJS සමඟ නොගැලපේ. එතැන් සිට නිකුත් වූ සියලුම අනුවාද (Angular 4, 5, ..., 17) මෙම ගණයට අයත් වේ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular භාවිතා කරන්නේ ඇයි? එහි වාසි සහ භාවිතයන්</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular හි ප්‍රධාන වාසි කිහිපයක්:</p>
+                <ul>
+                    <li><b>Component-Based Architecture:</b> නැවත භාවිතා කළ හැකි, ස්වාධීන කොටස් (components) ලෙස යෙදුම ගොඩනැගීමේ හැකියාව.</li>
+                    <li><b>Two-Way Data Binding:</b> Model සහ View අතර දත්ත ස්වයංක්‍රීයව සමමුහුර්ත කිරීම.</li>
+                    <li><b>Dependency Injection:</b> කේතයේ ඇති dependencies කළමනාකරණය පහසු කරයි.</li>
+                    <li><b>Powerful CLI:</b> Angular Command Line Interface (CLI) මගින් project එකක් සෑදීම, components එකතු කිරීම, සහ build කිරීම වැනි කාර්යයන් ඉතා පහසු කරයි.</li>
+                    <li><b>Google Support:</b> Google විසින් නඩත්තු කරන නිසා, එය ස්ථාවර සහ විශ්වාසදායක වේ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular ගෘහ නිර්මාණ ශිල්පය (Architecture) පිළිබඳ දළ විශ්ලේෂණයක්</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular යෙදුමක ප්‍රධාන කොටස්:</p>
+                <ul>
+                    <li><b>Modules:</b> යෙදුමේ විවිධ කොටස් (components, directives, pipes) එකට කාණ්ඩ කරන `NgModule`.</li>
+                    <li><b>Components:</b> යෙදුමේ UI (User Interface) කොටස් පාලනය කරයි. සෑම component එකකටම HTML template එකක් සහ TypeScript class එකක් ඇත.</li>
+                    <li><b>Templates:</b> Component එකෙහි දර්ශනය (view) නිර්වචනය කරන HTML.</li>
+                    <li><b>Services:</b> යෙදුම පුරා බෙදාහදා ගත හැකි ව්‍යාපාරික තර්කනය (business logic) හෝ දත්ත අඩංගු කරයි.</li>
+                    <li><b>Routing:</b> යෙදුමේ විවිධ views අතර සැරිසැරීමට (navigate) ඉඩ සලසයි.</li>
+                </ul>
+                             </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>සංවර්ධන පරිසරය සැකසීම (Setting up development environment)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular project එකක් ආරම්භ කිරීමට පෙර, ඔබගේ පරිගණකයේ පහත දෑ ස්ථාපනය කර තිබිය යුතුය:</p>
+                <ol>
+                    <li><b>Node.js සහ npm:</b> <a href="https://nodejs.org/" target="_blank">Node.js නිල වෙබ් අඩවියෙන්</a> බාගත කර ස්ථාපනය කරන්න. npm (Node Package Manager) එය සමඟ ස්වයංක්‍රීයව ස්ථාපනය වේ.</li>
+                    <li><b>Angular CLI:</b> Node.js ස්ථාපනය කිරීමෙන් පසු, terminal (Command Prompt හෝ PowerShell) එක විවෘත කර පහත විධානය (command) ක්‍රියාත්මක කරන්න:
+                        <br>
+                        <code class="d-block bg-dark text-white p-2 mt-2">npm install -g @angular/cli</code>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3>Angular CLI සමඟ නව ව්‍යාපෘතියක් ආරම්භ කිරීම</h3>
+            </div>
+            <div class="card-body">
+                <p>නව Angular project එකක් සෑදීමට, terminal එකේ පහත විධානය භාවිතා කරන්න:</p>
+                <code class="d-block bg-dark text-white p-2">ng new my-first-app</code>
+                <p class="mt-2">මෙහි `my-first-app` යනු ඔබගේ ව්‍යාපෘතියේ නමයි. ඉන්පසු project directory එකට ඇතුළු වී development server එක ආරම්භ කිරීමට:</p>
+                <code class="d-block bg-dark text-white p-2 mt-2">cd my-first-app</code>
+                <br>
+                <code class="d-block bg-dark text-white p-2">ng serve --open</code>
+                <p class="mt-2">මෙය ඔබගේ default browser එකේ `http://localhost:4200/` හි project එක විවෘත කරනු ඇත.</p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>ෆෝල්ඩර ව්‍යුහය සහ ප්‍රධාන ගොනු (Folder structure and main configuration files)</h3>
+            </div>
+            <div class="card-body">
+                <p>Angular CLI මගින් සාදන ලද project එකක ප්‍රධාන ෆෝල්ඩර සහ ගොනු:</p>
+                <ul>
+                    <li><b>`src/`</b>: යෙදුමේ ප්‍රධාන කේතය (source code) අඩංගු වේ.
+                        <ul>
+                            <li><b>`app/`</b>: යෙදුමේ components, services, සහ modules අඩංගු වේ.</li>
+                            <li><b>`assets/`</b>: පින්තූර, fonts වැනි දෑ සඳහා.</li>
+                            <li><b>`index.html`</b>: ප්‍රධාන HTML ගොනුව.</li>
+                            <li><b>`main.ts`</b>: යෙදුම ආරම්භ වන ප්‍රධාන TypeScript ගොනුව.</li>
+                            <li><b>`styles.css`</b>: ගෝලීය (global) CSS styles.</li>
+                        </ul>
+                    </li>
+                    <li><b>`angular.json`</b>: CLI සඳහා වන වින්‍යාස (configuration) ගොනුව.</li>
+                    <li><b>`package.json`</b>: Project එකේ dependencies සහ scripts අඩංගු වේ.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mb-4">
+            <a href="index.html" class="btn btn-primary">&laquo; ප්‍රධාන පිටුව</a>
+            <a href="module2.html" class="btn btn-primary">මොඩියුලය 2 වෙත යන්න &raquo;</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

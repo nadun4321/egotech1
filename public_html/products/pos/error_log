@@ -1,0 +1,30 @@
+[09-Jun-2025 21:23:34 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/pos/db.php:2
+Stack trace:
+#0 /home/egotechw/public_html/products/pos/db.php(2): mysqli->__construct()
+#1 /home/egotechw/public_html/products/pos/index.php(4): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/pos/db.php on line 2
+[09-Jun-2025 21:23:36 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/pos/db.php:2
+Stack trace:
+#0 /home/egotechw/public_html/products/pos/db.php(2): mysqli->__construct()
+#1 /home/egotechw/public_html/products/pos/index.php(4): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/pos/db.php on line 2
+[09-Jun-2025 21:25:13 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/pos/db.php:2
+Stack trace:
+#0 /home/egotechw/public_html/products/pos/db.php(2): mysqli->__construct()
+#1 /home/egotechw/public_html/products/pos/index.php(4): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/pos/db.php on line 2
+[09-Jun-2025 21:25:33 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/pos/db.php:2
+Stack trace:
+#0 /home/egotechw/public_html/products/pos/db.php(2): mysqli->__construct()
+#1 /home/egotechw/public_html/products/pos/index.php(4): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/pos/db.php on line 2
+[09-Jun-2025 21:26:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/egotechw/public_html/products/pos/db.php:2
+Stack trace:
+#0 /home/egotechw/public_html/products/pos/db.php(2): mysqli->__construct()
+#1 /home/egotechw/public_html/products/pos/index.php(4): include('/home/egotechw/...')
+#2 {main}
+  thrown in /home/egotechw/public_html/products/pos/db.php on line 2

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පාඩම 4.3: නිරීක්ෂණ රහිත ඉගෙනුම (Unsupervised Learning)</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .hero-section {
+            background: linear-gradient(45deg, #8e44ad, #c0392b);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0.75rem;
+        }
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out;
+            margin-bottom: 2rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: bold;
+        }
+        pre {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code .comment { color: #5c6370; font-style: italic; }
+        code .keyword { color: #c678dd; }
+        code .function { color: #61afef; }
+        code .string { color: #98c379; }
+        code .number { color: #d19a66; }
+        code .class-name { color: #e5c07b; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <!-- Hero Header -->
+        <div class="p-5 mb-5 text-center hero-section">
+            <h1 class="display-4 fw-bold">පාඩම 4.3: නිරීක්ෂණ රහිත ඉගෙනුම</h1>
+            <p class="fs-4">ලේබල් නොමැති දත්ත වලින් සැඟවුණු රටා සහ ව්‍යුහයන් සොයා ගැනීම.</p>
+        </div>
+
+        <!-- What is Unsupervised Learning? -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-search"></i> 1. නිරීක්ෂණ රහිත ඉගෙනුම (Unsupervised Learning) යනු කුමක්ද?</h5>
+            </div>
+            <div class="card-body p-4">
+                <p>අධීක්ෂිත ඉගෙනුමේදී මෙන් නොව, නිරීක්ෂණ රහිත ඉගෙනුමේදී අපි පරිගණකයට <strong>ලේබල් නොකරන ලද දත්ත (unlabeled data)</strong> ලබා දෙමු. එනම්, "නිවැරදි පිළිතුර" කුමක්දැයි අපි කියා දෙන්නේ නැත. ඒ වෙනුවට, දත්තවල ඇති සැඟවුණු ව්‍යුහයන්, සම්බන්ධතා සහ රටා <strong>තනිවම සොයා ගැනීමට</strong> පරිගණකයට ඉඩ සලසමු.</p>
+                <div class="alert alert-info mt-3">
+                    <h5 class="alert-heading"><i class="bi bi-lightbulb"></i> ඇනලොජිය</h5>
+                    <p>විවිධ වර්ගයේ, ප්‍රමාණයේ, සහ වර්ණවලින් යුත් සෙල්ලම් බඩු ගොඩක් දරුවෙකුට දී, කිසිදු උපදෙසක් නොමැතිව ඒවා "කණ්ඩායම් වලට වෙන් කරන්න" යැයි පැවසීමක් වැනිය. දරුවා (ML model) සෙල්ලම් බඩු වල සමානකම් (උදා: සියලුම රතු පාට ඒවා, සියලුම රවුම් ඒවා) හඳුනාගෙන, ඒවා ස්වභාවික කණ්ඩායම් වලට වෙන් කරනු ඇත. "නිවැරදි" කණ්ඩායම් කිරීමක් නොමැත; ඇත්තේ දත්තවල ඇති ව්‍යුහය මත පදනම් වූ සොයාගැනීමක් පමණි.</p>
+                </div>
+                <p><strong>ප්‍රධාන අරමුණ:</strong> දත්තවල අභ්‍යන්තර ව්‍යුහය (underlying structure) තේරුම් ගැනීම.</p>
+            </div>
+        </div>
+
+        <!-- Types of Unsupervised Learning -->
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-diagram-2-fill"></i> 2. නිරීක්ෂණ රහිත ඉගෙනුමේ ප්‍රධාන වර්ග</h5>
+            </div>
+            <div class="card-body p-4">
+                <h4 class="fw-bold mt-2 text-primary">A. පොකුරු ගැසීම (Clustering)</h4>
+                <p><strong>අරමුණ:</strong> දත්ත ඒවායේ සමානකම් (similarity) මත පදනම්ව ස්වභාවික කණ්ඩායම් (clusters) වලට වෙන් කිරීම. එකම cluster එකක ඇති දත්ත එකිනෙකට බෙහෙවින් සමාන වන අතර, විවිධ cluster වල ඇති දත්ත එකිනෙකට බෙහෙවින් වෙනස් වේ.</p>
+                <ul>
+                    <li><strong>ප්‍රායෝගික භාවිතයන්:</strong>
+                        <ul>
+                            <li><strong>පාරිභෝගික කොටස් කිරීම (Customer Segmentation):</strong> පාරිභෝගිකයන්ගේ මිලදී ගැනීමේ රටා, වයස, සහ රුචිකත්වයන් අනුව කණ්ඩායම් කර, එක් එක් කණ්ඩායමට ගැලපෙන අලෙවිකරණ දැන්වීම් යැවීම.</li>
+                            <li><strong>ප්‍රවෘත්ති ලිපි කාණ්ඩ කිරීම:</strong> දේශපාලනය, ක්‍රීඩා, විද්‍යා වැනි මාතෘකා යටතේ ප්‍රවෘත්ති ලිපි ස්වයංක්‍රීයව කාණ්ඩ කිරීම.</li>
+                            <li><strong>ජාන විද්‍යාව:</strong> සමාන ජානමය ප්‍රකාශන රටා ඇති පුද්ගලයින් කණ්ඩායම් කිරීම.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="alert alert-light mt-3">
+                    <h6 class="fw-bold"><i class="bi bi-code-slash"></i> Python උදාහරණය: KMeans Clustering</h6>
+                    <p>මෙම උදාහරණයේදී, අපි දත්ත ලක්ෂ්‍යයන් ස්වභාවික පොකුරු 3කට වෙන් කරමු.</p>
+<pre><code><span class="keyword">from</span> sklearn.datasets <span class="keyword">import</span> make_blobs
+<span class="keyword">from</span> sklearn.cluster <span class="keyword">import</span> <span class="class-name">KMeans</span>
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># 1. ලේබල් නොකළ දත්ත කට්ටලයක් නිර්මාණය කිරීම (උදාහරණයක් ලෙස)</span>
+<span class="comment"># X යනු දත්ත ලක්ෂ්‍ය වන අතර, y (ලේබල්) අපි භාවිතා නොකරමු.</span>
+X, y = make_blobs(n_samples=<span class="number">300</span>, centers=<span class="number">3</span>, cluster_std=<span class="number">0.80</span>, random_state=<span class="number">0</span>)
+
+<span class="comment"># 2. KMeans ආකෘතිය නිර්මාණය කර පුහුණු කිරීම</span>
+<span class="comment"># අපි පොකුරු 3ක් (n_clusters=3) සොයන බව ආකෘතියට කියමු</span>
+kmeans = <span class="class-name">KMeans</span>(n_clusters=<span class="number">3</span>, random_state=<span class="number">0</span>, n_init=<span class="string">'auto'</span>)
+kmeans.fit(X) <span class="comment"># මෙහිදී අපි දෙන්නේ X (දත්ත) පමණයි, y (පිළිතුරු) නැත!</span>
+
+<span class="comment"># 3. එක් එක් දත්ත ලක්ෂ්‍යය අයත් වන පොකුර (cluster) ලබා ගැනීම</span>
+predicted_clusters = kmeans.labels_
+<span class="function">print</span>(<span class="string">"පළමු දත්ත ලක්ෂ්‍ය 10 අයත් වන පොකුරු:"</span>, predicted_clusters[:<span class="number">10</span>])
+
+<span class="comment"># 4. ප්‍රතිඵලය දෘශ්‍යකරණය කිරීම (Optional)</span>
+plt.scatter(X[:, <span class="number">0</span>], X[:, <span class="number">1</span>], c=predicted_clusters, s=<span class="number">50</span>, cmap=<span class="string">'viridis'</span>)
+centers = kmeans.cluster_centers_
+plt.scatter(centers[:, <span class="number">0</span>], centers[:, <span class="number">1</span>], c=<span class="string">'red'</span>, s=<span class="number">200</span>, alpha=<span class="number">0.75</span>)
+plt.title(<span class="string">'KMeans Clustering ප්‍රතිඵලය'</span>)
+plt.show()
+</code></pre>
+                </div>
+                
+                <hr class="my-5">
+
+                <h4 class="fw-bold mt-4 text-danger">B. ආශ්‍රිත නීති ඉගෙනුම (Association Rule Learning)</h4>
+                <p><strong>අරමුණ:</strong> විශාල දත්ත කට්ටලයක, අයිතම අතර ඇති රසවත් සම්බන්ධතා සහ "if-then" රටා සොයා ගැනීම. මෙය "Market Basket Analysis" ලෙසද හැඳින්වේ.</p>
+                 <ul>
+                    <li><strong>ප්‍රායෝගික භාවිතයන්:</strong>
+                        <ul>
+                            <li><strong>සුපිරි වෙළඳසැල්:</strong> "පාන් මිලදී ගන්නා පාරිභෝගිකයින්ගෙන් 70% ක්, බටර් ද මිලදී ගනී" වැනි රටා සොයාගෙන, එම භාණ්ඩ දෙක එකිනෙකට ආසන්නව තැබීමෙන් විකුණුම් වැඩි කර ගැනීම.</li>
+                            <li><strong>Recommendation Engines:</strong> "The Matrix චිත්‍රපටය නැරඹූ අය, Inception චිත්‍රපටයටද කැමති වීමට ඉඩ ඇත" වැනි රටා හඳුනාගෙන, පරිශීලකයින්ට නිර්දේශ ඉදිරිපත් කිරීම (Netflix, YouTube, Amazon).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="alert alert-dark text-center">
+            <h5 class="alert-heading">සාරාංශය සහ ඉදිරි පියවර</h5>
+            <p>මෙම පාඩමේදී ඔබ, ලේබල් නොමැති දත්ත වලින් ඉගෙන ගන්නා නිරීක්ෂණ රහිත ඉගෙනුම පිළිබඳව ඉගෙන ගත්තා. එහි ප්‍රධාන යෙදුම් වන පොකුරු ගැසීම (දත්ත කාණ්ඩ කිරීම) සහ ආශ්‍රිත නීති (සම්බන්ධතා සෙවීම) පිළිබඳව ඔබ දැන් දන්නවා.</p>
+            <div class="d-grid gap-2 col-6 mx-auto mt-3">
+                <a href="lesson-4-4.html" class="btn btn-primary fw-bold">ඊළඟට: ශක්තිමත් කිරීමේ ඉගෙනුම (Reinforcement Learning) <i class="bi bi-arrow-right-circle-fill"></i></a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

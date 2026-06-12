@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="සිංහලෙන් C++ පාඨමාලාවේ 6 වන කොටස. for, while, සහ do-while loops (පුනර්කරණ) භාවිතයෙන් කේත නැවත නැවත ක්‍රියාත්මක කරන ආකාරය උදාහරණ සමඟින් ඉගෙන ගන්න.">
+    <meta name="keywords" content="C++ Loops Sinhala, for loop, while loop, do-while, learn C++, ego-techworld">
+    <title>Module 6: Loops (For & While) - C++ Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism CSS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-tomorrow.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; }
+        .module-header { 
+            background: linear-gradient(45deg, #00599c, #659ad2); 
+            color: white; 
+        }
+        .footer { padding: 2rem 0; background-color: #e9ecef; text-align: center; }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            background-color: #2d2d2d;
+            font-size: 0.9rem;
+        }
+        .example-card {
+            border-left: 4px solid #00599c;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">මුල් පිටුව</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">පාඨමාලා</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html">Programming Hub</a></li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">පිවිසෙන්න</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header module-header text-center p-4">
+            <h1 class="h2 mb-0">Module 6 – Loops</h1>
+            <p class="mb-0">පුනර්කරණ (For & While)</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Theoretical Part -->
+            <section>
+                <h2 class="mb-3">1. Loops යනු කුමක්ද?</h2>
+                <p>Programming වලදී, එකම කේත කොටසක් කිහිප වරක් නැවත නැවත ක්‍රියාත්මක කිරීමට අවශ්‍ය වූ විට Loops (පුනර්කරණ) භාවිතා කරයි. මෙය අපගේ කේතය කෙටි සහ කාර්යක්ෂම කරයි. C++ හි ප්‍රධාන වශයෙන් Loops වර්ග තුනක් ඇත: <code>for</code>, <code>while</code>, සහ <code>do-while</code>.</p>
+            </section>
+            <hr class="my-5">
+            <section>
+                <h2 class="mb-3">2. `for` Loop</h2>
+                <p>යම් කාර්යයක් නිශ්චිත වාර ගණනක් සිදු කිරීමට අවශ්‍ය වූ විට <code>for</code> loop එක භාවිතා කරයි. Array එකක් හරහා ගමන් කිරීමට (iterate) මෙය බහුලව යොදාගනී.</p>
+            </section>
+            <hr class="my-5">
+             <section>
+                <h2 class="mb-3">3. `while` Loop</h2>
+                <p>යම් කොන්දේසියක් සත්‍ය (true) වී ඇති තාක් කල් කේත කොටසක් ක්‍රියාත්මක කිරීමට <code>while</code> loop එක භාවිතා කරයි. කොපමණ වාරයක් ක්‍රියාත්මක වේදැයි නිශ්චිතව නොදන්නා අවස්ථා සඳහා මෙය ප්‍රයෝජනවත් වේ.</p>
+            </section>
+
+            <!-- Practical Examples Part -->
+            <hr class="my-5">
+            <section>
+                <div class="text-center">
+                    <h2 class="mb-2">ප්‍රායෝගික උදාහරණ 10ක්</h2>
+                </div>
+                
+                <!-- Example 1 -->
+                <div class="card example-card mt-5 mb-4"><div class="card-body"><h5 class="card-title">1. සරල `for` Loop එකක්</h5><p>0 සිට 4 දක්වා අංක print කරමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    for (int i = 0; i < 5; i++) {
+        std::cout << "i is: " << i << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>i is: 0</code><br><code>i is: 1</code><br><code>i is: 2</code><br><code>i is: 3</code><br><code>i is: 4</code></div></div></div>
+                
+                <!-- Example 2 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">2. Array එකක් හරහා Loop කිරීම (`for`)</h5><p>Array එකක ඇති එක් එක් අංගය print කරමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {10, 20, 30, 40};
+    for (int i = 0; i < 4; i++) {
+        std::cout << numbers[i] << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>10</code><br><code>20</code><br><code>30</code><br><code>40</code></div></div></div>
+
+                <!-- Example 3 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">3. Range-Based `for` Loop (C++11)</h5><p>Array හෝ Vector එකක් හරහා loop කිරීමට ඇති පහසු ක්‍රමයකි.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {5, 10, 15};
+    for (int number : numbers) {
+        std::cout << number << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>5</code><br><code>10</code><br><code>15</code></div></div></div>
+
+                <!-- Example 4 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">4. සරල `while` loop එකක්</h5><p>කොන්දේසිය සත්‍ය වන තුරු loop එක ක්‍රියාත්මක වේ.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int count = 1;
+    while (count <= 5) {
+        std::cout << "Count is: " << count << std::endl;
+        count++; // count එක 1කින් වැඩි කිරීම
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>Count is: 1</code><br><code>...</code><br><code>Count is: 5</code></div></div></div>
+                
+                <!-- Example 5 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">5. `break` ප්‍රකාශය</h5><p>Loop එකක් අතරමගදී නතර කිරීමට `break` භාවිතා කරයි.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    for (int i = 0; i < 10; i++) {
+        if (i == 5) {
+            break; // i අගය 5 වූ විට loop එක නතර වේ
+        }
+        std::cout << i << " ";
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>0 1 2 3 4 </code></div></div></div>
+
+                <!-- Example 6 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">6. `continue` ප්‍රකාශය</h5><p>Loop එකක වත්මන් පියවර (current iteration) මඟ හැර ඊළඟ පියවරට යාමට `continue` භාවිතා කරයි.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    for (int i = 0; i < 6; i++) {
+        if (i == 3) {
+            continue; // i අගය 3 වූ විට, එය print නොකර මඟ හරියි
+        }
+        std::cout << i << " ";
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>0 1 2 4 5 </code></div></div></div>
+
+                <!-- Example 7 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">7. `do-while` Loop</h5><p>මෙම loop එකේදී, කොන්දේසිය පරීක්ෂා කිරීමට පෙර කේත කොටස එක් වරක් හෝ ක්‍රියාත්මක වේ.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int i = 10;
+    do {
+        std::cout << "i is: " << i << std::endl;
+        i++;
+    } while (i < 5); // Condition is false, but loop runs once
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>i is: 10</code></div></div></div>
+
+                <!-- Example 8 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">8. Array එකක එකතුව සෙවීම</h5><p>Loop එකක් භාවිතයෙන් array එකක ඇති සියලුම සංඛ්‍යාවල එකතුව සොයමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int numbers[] = {10, 20, 30, 40};
+    int sum = 0;
+    for (int num : numbers) {
+        sum += num;
+    }
+    std::cout << "The sum is: " << sum;
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>The sum is: 100</code></div></div></div>
+
+                <!-- Example 9 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">9. Nested Loop (එකක් තුළ තවත් loop එකක්)</h5><p>සරල ගුණන වගුවක් සෑදීමට nested loops භාවිතා කරමු.</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    // Multiplication table for numbers 1 to 3
+    for (int i = 1; i <= 3; ++i) {
+        for (int j = 1; j <= 5; ++j) {
+            std::cout << i << " * " << j << " = " << i * j << std::endl;
+        }
+        std::cout << "--------" << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>1 * 1 = 1</code><br>...<br><code>--------</code><br>...<br><code>3 * 5 = 15</code><br><code>--------</code></div></div></div>
+
+                <!-- Example 10 -->
+                <div class="card example-card my-4"><div class="card-body"><h5 class="card-title">10. Vector එකක් හරහා Loop කිරීම</h5><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::vector&lt;std::string&gt; names = {"Kamal", "Nimal", "Sunil"};
+    
+    std::cout << "List of names:" << std::endl;
+    for (const std::string& name : names) {
+        std::cout << name << std::endl;
+    }
+    return 0;
+}</code></pre><div class="alert alert-light mt-2"><strong>ප්‍රතිඵලය:</strong><br><code>List of names:</code><br><code>Kamal</code><br><code>Nimal</code><br><code>Sunil</code></div></div></div>
+            </section>
+        </div>
+        <div class="card-footer p-3">
+            <div class="d-flex justify-content-between">
+                <a href="module5.html" class="btn btn-secondary">← පෙර කොටස</a>
+                <a href="module7.html" class="btn btn-primary">ඊළඟ කොටස: Functions →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer mt-auto">
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EgoTECH World | සියලුම හිමිකම් ඇවිරිණි</p>
+        <span class="text-muted">Content based on course structure by seo-egotechworld.com</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Prism JS for syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

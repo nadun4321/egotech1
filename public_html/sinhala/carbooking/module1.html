@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: හැඳින්වීම සහ මූලික සැකසුම - Laravel 11 Course</title>
+
+    <meta name="description" content="Learn the basics of Laravel 11. This module covers environment setup, creating a new project, understanding the folder structure, and database connection.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module1.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 1</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 1: හැඳින්වීම සහ මූලික සැකසුම</h1>
+            <p class="fs-5 text-muted mt-2">මෙම මොඩියුලයෙන් අපි Laravel 11 යනු කුමක්දැයි හඳුනාගෙන, අපගේ project එකට අවශ්‍ය මූලික පරිසරය සකසා ගනිමු.</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module1Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 1.1: Laravel යනු කුමක්ද? Laravel 11 වල වාසි.</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            <p>Laravel යනු **PHP** භාෂාවෙන් ලියන ලද, **MVC (Model-View-Controller)** αρχιτεκტურාව මත පදනම් වූ ප්‍රබල සහ ජනප්‍රිය web application framework එකකි. සරලව කිවහොත්, සංකීර්ණ වෙබ් යෙදුම් පහසුවෙන් සහ වේගවත්ව නිර්මාණය කිරීමට අවශ්‍ය මෙවලම් (tools) සහ ව්‍යුහයක් Laravel මගින් අපට සපයයි.</p>
+                            <p><strong>Laravel 11 හි ප්‍රධාන වාසි:</strong></p>
+                            <ul>
+                                <li><strong>Minimalist Application Structure:</strong> Laravel 11 වලදී අනවශ්‍ය files ඉවත් කර, ඉතා සරල සහ gọn folder structure එකක් හඳුන්වා දී ඇත.</li>
+                                <li><strong>Elegant Syntax:</strong> ඉතා කියවීමට පහසු, සුන්දර කේත (code) ලිවීමට ඉඩ සලසයි.</li>
+                                <li><strong>Eloquent ORM:</strong> Database සමග ඉතා පහසුවෙන් ගනුදෙනු කිරීමට ඉඩ සලසන පද්ධතියකි. SQL queries වෙනුවට PHP code මගින් database සමග කතා කල හැක.</li>
+                                <li><strong>Blade Templating Engine:</strong> HTML code සමග PHP code ඉතා ක්‍රමවත්ව සහ පිරිසිදුව ලිවීමට ඉඩ සලසයි.</li>
+                                <li><strong>Artisan Console:</strong> විධාන (commands) මගින් project එකේ බොහෝ දේ ස්වයංක්‍රීයව කරගැනීමට උදව් වන command-line tool එකකි.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 1.2: Development Environment එක සකසා ගැනීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            <p>Laravel project එකක් run කිරීමට අපට මෘදුකාංග කිහිපයක් අවශ්‍ය වේ.</p>
+                            <ol>
+                                <li><strong>Web Server (XAMPP/WAMP):</strong> මෙය අපට Apache (Web Server), PHP, සහ MariaDB/MySQL (Database) යන තුනම එකවර ලබා දේ. <a href="https://www.apachefriends.org/index.html" target="_blank">XAMPP</a> ಡೌನ್‌ಲೋಡ್ කර install කරගන්න.</li>
+                                <li><strong>Composer:</strong> මෙය PHP සඳහා වන dependency manager එකකි. අපගේ project එකට අවශ්‍ය PHP packages (libraries) install කර කළමනාකරණය කරන්නේ Composer මගිනි. <a href="https://getcomposer.org/" target="_blank">Composer</a> install කරගන්න.</li>
+                                <li><strong>Node.js:</strong> Frontend assets (CSS, JavaScript) compile කිරීමට අවශ්‍ය වේ. <a href="https://nodejs.org/" target="_blank">Node.js</a> install කරගන්න.</li>
+                                <li><strong>Code Editor:</strong> <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> නිර්දේශ කරනු ලැබේ.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 1.3: නව Laravel 11 Project එකක් නිර්මාණය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                            <p>ඔබගේ පරිගණකයේ Terminal (Command Prompt හෝ Git Bash) එක open කර, පහත command එක run කරන්න. මෙය `car-booking-system` නමින් නව Laravel project එකක් නිර්මාණය කරනු ඇත.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>composer create-project laravel/laravel car-booking-system</code></pre>
+                            <p>Project එක create වූ පසු, එම folder එකට යන්න:</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>cd car-booking-system</code></pre>
+                            <p>දැන්, Laravel හි development server එක start කිරීමට පහත Artisan command එක run කරන්න:</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>php artisan serve</code></pre>
+                            <div class="alert alert-success mt-3">දැන් ඔබගේ web browser එකෙන් <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a> වෙත පිවිසෙන්න. ඔබට Laravel welcome page එක දැකගත හැකි වනු ඇත!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                           <strong>පාඩම 1.4: ෆෝල්ඩර් ව්‍යුහය (Folder Structure) හඳුනාගැනීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                           <p>Laravel 11 වලදී folder structure එක ඉතා සරල කර ඇත. ආරම්භකයෙකු ලෙස ඔබ දැනගත යුතුම ප්‍රධාන directories කිහිපයක්:</p>
+                           <ul>
+                               <li><code>app/</code> - අපගේ යෙදුමේ ප්‍රධාන logic එක (Models, Controllers) අඩංගු වන්නේ මෙහිය.</li>
+                               <li><code>bootstrap/</code> - Framework එක start-up කරන files මෙහි අඩංගු වේ.</li>
+                               <li><code>config/</code> - Application එකේ සියලුම configuration files මෙහි ඇත.</li>
+                               <li><code>database/</code> - Database migrations, seeders, සහ factories මෙහි අඩංගු වේ.</li>
+                               <li><code>public/</code> - Web server එකේ document root එක මෙයයි. <code>index.php</code> file එක මෙහි ඇත.</li>
+                               <li><code>resources/views/</code> - අපගේ HTML (Blade templates) files අඩංගු වන්නේ මෙහිය.</li>
+                               <li><code>routes/</code> - අපගේ application එකේ URL (routes) define කරන්නේ මෙහිය. <strong><code>web.php</code></strong> යනු අප වැඩියෙන්ම භාවිතා කරන file එකයි.</li>
+                           </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                           <strong>පාඩම 1.5: .env file සහ Database Connection එක සකස් කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#module1Accordion">
+                        <div class="accordion-body">
+                           <p><code>.env</code> file එක යනු අපගේ application එකේ පරිසරයට (environment) අදාළ settings (උදා: database credentials, app name) ගබඩා කර තබන ස්ථානයයි. මෙම file එකේ ඇති තොරතුරු sensitive වන බැවින් version control (Git) වලට ඇතුලත් නොවේ.</p>
+                           <p>ඔබගේ project එකේ root directory එකේ ඇති <code>.env</code> file එක open කරගන්න. Database connection එකට අදාළ කොටස මෙසේ දිස්වනු ඇත:</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+</code></pre>
+                            <p>XAMPP හි phpMyAdmin වෙත ගොස් <code>car_booking_db</code> නමින් නව database එකක් සාදන්න. ඉන්පසු <code>.env</code> file එකේ <code>DB_DATABASE</code> අගය ඒ නමින් වෙනස් කරන්න.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>DB_DATABASE=car_booking_db
+</code></pre>
+                             <div class="alert alert-info">ඔබගේ XAMPP/WAMP වල MySQL username එක `root` සහ password එක හිස් (`''`) නොවේ නම්, එම අගයන්ද <code>.env</code> file එකේ <code>DB_USERNAME</code> සහ <code>DB_PASSWORD</code> සඳහා යොදන්න.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <a href="module2.html" class="btn btn-primary">Next Module: Database Design →</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Article Rewriter - Free Paraphrasing Tool for Content | EgoTECH</title>
+    <meta name="description" content="Use our free article rewriter and paraphrasing tool to create unique, high-quality content. Avoid plagiarism and generate fresh versions of your articles for SEO and content marketing.">
+    <meta name="keywords" content="article rewriter, paraphrasing tool, content spinner, sentence rephraser, free seo tool, plagiarism checker, rewrite article, ego tech">
+    <meta name="author" content="EgoTECH">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .textarea-wrapper {
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+        .textarea-wrapper textarea {
+            flex-grow: 1;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        #word-count {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        .faq-question {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://egotechworld.com/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+      </ul>
+      <a href="login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+    <header class="text-center mb-4">
+        <h1 class="display-5 fw-bold">Free Article Rewriter & Paraphrasing Tool</h1>
+        <p class="lead text-muted">Enter your text to generate a new, unique version of your content.</p>
+    </header>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="textarea-wrapper">
+                                <label for="input-text" class="form-label fw-bold">Original Text</label>
+                                <textarea id="input-text" class="form-control" placeholder="Paste your article here..."></textarea>
+                                <div class="d-flex justify-content-between mt-2">
+                                    <span id="word-count">Words: 0</span>
+                                    <button id="clear-btn" class="btn btn-sm btn-outline-danger">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="textarea-wrapper">
+                                <label for="output-text" class="form-label fw-bold">Rewritten Text</label>
+                                <textarea id="output-text" class="form-control" readonly placeholder="Your rewritten text will appear here."></textarea>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <button id="copy-btn" class="btn btn-sm btn-success"><i class="bi bi-clipboard"></i> Copy Result</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button id="rewrite-btn" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-arrow-repeat"></i> Rewrite Article
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     <h5 class="mb-0">Advertisement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3416474107962121"
+                         data-ad-slot="9600406816"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">What is an Article Rewriter?</h2>
+                <p>An article rewriter (also known as a paraphrasing tool or content spinner) is a tool that automatically rewrites text by replacing words, phrases, and sentences to create a new, unique version of the original content. The goal is to produce content that has the same meaning but is worded differently to avoid plagiarism and appear original to search engines.</p>
+
+                <h3 class="h4 mt-4">Why Use a Paraphrasing Tool?</h3>
+                <dl class="row">
+                    <dt class="col-sm-4">To Avoid Plagiarism</dt>
+                    <dd class="col-sm-8">Students and academics can use it to rephrase research material to properly incorporate it into their work without committing plagiarism (though proper citation is still essential).</dd>
+                    
+                    <dt class="col-sm-4">For SEO and Content Marketing</dt>
+                    <dd class="col-sm-8">Marketers can create multiple unique versions of an article for different platforms (e.g., blog, social media, guest posts) without being penalized by Google for duplicate content.</dd>
+
+                    <dt class="col-sm-4">To Improve Clarity and Conciseness</dt>
+                    <dd class="col-sm-8">Sometimes, a rewriter can help simplify complex sentences and make your writing more accessible to a broader audience.</dd>
+                </dl>
+
+                <hr class="my-4">
+
+                <h3 class="h4">Frequently Asked Questions (FAQ)</h3>
+                <p class="faq-question">1. Is using an article rewriter considered cheating or plagiarism?</p>
+                <p>It depends on the intent. If you're using it to steal someone else's work, it's plagiarism. If you're using it to rephrase your own ideas for different platforms or to better understand complex source material (while still citing it), it's a legitimate tool. Always review and edit the output to add your own voice and value.</p>
+
+                <p class="faq-question mt-3">2. Will rewritten content rank on Google?</p>
+                <p>Low-quality, spun content that offers no new value will not rank well. However, if you use a paraphrasing tool as a starting point and then heavily edit the output to improve its quality, add new insights, and make it more helpful for the user, it can absolutely rank.</p>
+
+                <p class="faq-question mt-3">3. How is this different from just using a thesaurus?</p>
+                <p>A simple thesaurus just swaps individual words, which often leads to nonsensical sentences because it doesn't understand context. An advanced AI-powered rewriter understands the meaning of the entire sentence and restructures it, choosing contextually appropriate synonyms to maintain readability and coherence.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center mt-5 mb-3 py-3 border-top small text-muted">
+  <p class="mb-1">© 2025 EgoTECH. All rights reserved.</p>
+  <div>
+    <a href="privacy.php" class="text-decoration-none me-3" title="Read our Privacy Policy">Privacy Policy</a>
+    <a href="terms.php" class="text-decoration-none me-3" title="Read our Terms of Service">Terms of Service</a>
+    <a href="about.php" class="text-decoration-none" title="Contact EgoTECH">Contact Us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const inputText = document.getElementById('input-text');
+        const outputText = document.getElementById('output-text');
+        const wordCountEl = document.getElementById('word-count');
+        const rewriteBtn = document.getElementById('rewrite-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const clearBtn = document.getElementById('clear-btn');
+
+        const updateWordCount = () => {
+            const text = inputText.value.trim();
+            const wordCount = text === '' ? 0 : text.split(/\s+/).length;
+            wordCountEl.textContent = `Words: ${wordCount}`;
+        };
+
+        const handleRewrite = () => {
+            const originalText = inputText.value;
+            if (originalText.trim() === '') {
+                alert('Please enter some text to rewrite.');
+                return;
+            }
+
+            const originalBtnText = rewriteBtn.innerHTML;
+            rewriteBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Rewriting...`;
+            rewriteBtn.disabled = true;
+            outputText.value = '';
+
+            setTimeout(() => {
+                outputText.value = "This is a demonstration of the Article Rewriter UI.\n\nIn a fully functional tool, your unique, rewritten text would appear here. The backend processing would use advanced AI to paraphrase your original content while preserving its meaning.";
+                
+                rewriteBtn.innerHTML = originalBtnText;
+                rewriteBtn.disabled = false;
+            }, 1500);
+        };
+
+        const handleCopy = () => {
+            if (!outputText.value) return;
+            navigator.clipboard.writeText(outputText.value).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+                setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
+            });
+        };
+
+        const handleClear = () => {
+            inputText.value = '';
+            outputText.value = '';
+            updateWordCount();
+        };
+
+        inputText.addEventListener('input', updateWordCount);
+        rewriteBtn.addEventListener('click', handleRewrite);
+        copyBtn.addEventListener('click', handleCopy);
+        clearBtn.addEventListener('click', handleClear);
+
+        updateWordCount();
+    });
+</script>
+</body>
+</html>

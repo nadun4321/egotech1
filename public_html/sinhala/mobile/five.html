@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොබයිල් ඇප් නිර්මාණය කිරීමේ පස්වන පියවර: පරීක්ෂා කිරීම (Testing) - EgoTECH ශ්‍රී ලංකා</title>
+    <meta name="description" content="ඇප් එකක් පරිශීලකයන් අතරට නිකුත් කිරීමට පෙර පරීක්ෂා කරන ආකාරය ගැන සිංහලෙන් සවිස්තරාත්මක මාර්ගෝපදේශයක්. ඇප් එකේ දෝෂ හඳුනාගෙන ඒවා නිවැරදි කිරීම ගැන ඉගෙන ගන්න.">
+    <meta name="keywords" content="ඇප් පරීක්ෂා කිරීම, මොබයිල් ඇප් ටෙස්ටින්, QA, Quality Assurance, App Testing Sinhala, Bug Fixing, App Release, EgoTECH ශ්‍රී ලංකා">
+    
+    <!-- Bootstrap CSS Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f0f4f8;
+            line-height: 1.8;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+        }
+        .section-header {
+            border-left: 5px solid #007bff;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container my-5 p-5">
+
+        <!-- Main Title and Introduction -->
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">මොබයිල් ඇප් නිර්මාණය කිරීමේ පස්වන පියවර: පරීක්ෂා කිරීම (Testing)</h1>
+            <p class="lead text-muted mt-3">ඇප් එකක් සාර්ථක වීමට, එය හොඳින් ක්‍රියාත්මක වීම අනිවාර්යයි. මේ සඳහා, එය පරිශීලකයන් අතරට නිකුත් කිරීමට පෙර හොඳින් පරීක්ෂා කළ යුතුයි. මෙම පියවරේදී, අපි ඇප් එක පරීක්ෂා කරන ආකාරය සහ එහිදී අවධානය යොමු කළ යුතු කරුණු ගැන සවිස්තරාත්මකව සාකච්ඡා කරමු.</p>
+        </header>
+
+        <hr class="my-5">
+
+        <!-- Section 1: The Importance of Testing -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">පරීක්ෂා කිරීමේ වැදගත්කම</h2>
+            </div>
+            <p class="text-secondary">ඇප් එකක් නිර්මාණය කිරීමේදී, ඔබ කෝඩ් ලියන විට දෝෂ (bugs) ඇතිවීම සාමාන්‍ය දෙයක්. සමහර දෝෂ ඇප් එකේ ක්‍රියාකාරීත්වයට බලපානවා, තවත් සමහරක් පරිශීලක අත්දැකීමට බලපානවා. පරීක්ෂා කිරීමෙන් ඔබගේ ඇප් එකේ ඇති අඩුපාඩු හඳුනාගෙන, ඒවා නිවැරදි කර, පරිශීලකයන්ට කිසිදු ගැටලුවක් නොමැතිව භාවිතා කළ හැකි හොඳම ඇප් එකක් නිර්මාණය කළ හැකියි.</p>
+            <p class="text-secondary">ඇප් එකක දෝෂ තිබීම නිසා පරිශීලකයන් ඇප් එක අත්හැරීමට හෝ නරක ප්‍රතිචාර (negative reviews) දැක්වීමට පුළුවනි. එය ඔබේ ඇප් එකේ කීර්ති නාමයට සහ සාර්ථකත්වයට සෘජුවම බලපානවා. ඒ නිසා, පරීක්ෂා කිරීම යනු සංවර්ධන ක්‍රියාවලියේ ඉතාම වැදගත් කොටසක්.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Section 2: Types of Testing -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">පරීක්ෂා කිරීමේ ප්‍රධාන වර්ග</h2>
+            </div>
+            <p class="text-secondary">මොබයිල් ඇප් එකක් පරීක්ෂා කිරීමේදී විවිධ ක්‍රමවේද භාවිතා කළ හැකියි. ආරම්භකයෙකුට පහත සඳහන් මූලික පරීක්ෂණ ක්‍රම ගැන අවධානය යොමු කළ හැකියි:</p>
+
+            <h3 class="h4 fw-bold mt-4 text-primary">1. ක්‍රියාකාරීත්ව පරීක්ෂාව (Functional Testing)</h3>
+            <p class="text-secondary">මෙම පරීක්ෂණයේදී, ඇප් එකේ සියලුම විශේෂාංග නිවැරදිව ක්‍රියාත්මක වේදැයි පරීක්ෂා කරනු ලැබේ. උදාහරණයක් ලෙස:</p>
+            <ul class="list-group list-group-flush mt-3 feature-list">
+                <li class="list-group-item text-secondary"><i class="fas fa-check-circle text-success me-2"></i><strong>ලියාපදිංචි වීම සහ ලොග් වීම:</strong> නව පරිශීලකයෙකුට නිවැරදිව ලියාපදිංචි විය හැකිද? පවතින පරිශීලකයෙකුට ලොග් විය හැකිද?</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-check-circle text-success me-2"></i><strong>බොත්තම් සහ ලින්ක්ස්:</strong> ඇප් එකේ ඇති සියලුම බොත්තම් සහ ලින්ක්ස් නිවැරදිව ක්‍රියාත්මක වේද?</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-check-circle text-success me-2"></i><strong>දත්ත ගබඩා කිරීම:</strong> ඇප් එකට ඇතුළත් කරන දත්ත (උදා: පැතිකඩ තොරතුරු, ලිපි) නිවැරදිව ගබඩා වී නැවත පෙන්වනු ලබනවාද?</li>
+            </ul>
+
+            <h3 class="h4 fw-bold mt-4 text-success">2. භාවිත අත්දැකීම් පරීක්ෂාව (Usability Testing)</h3>
+            <p class="text-secondary">මෙම පරීක්ෂණයේදී, ඇප් එක භාවිතා කරන්නන්ට කෙතරම් පහසුදැයි පරීක්ෂා කරනු ලැබේ. මෙය සාමාන්‍යයෙන් වෙනත් පරිශීලකයින්ට ඇප් එක භාවිතා කිරීමට ලබා දීමෙන් සිදු කළ හැකියි.</p>
+            <p class="text-secondary">උදාහරණයක් ලෙස, ඔබේ මිතුරෙකුට ඇප් එක ලබා දී යම් කාර්යයක් (උදා: ගිණුමක් නිර්මාණය කිරීම) සම්පූර්ණ කිරීමට ඉල්ලා සිටින්න. එය කොතරම් පහසුදැයි සහ ඔහුට ඇතිවන ගැටලු මොනවාදැයි නිරීක්ෂණය කරන්න. මෙය ඇප් එකේ UI/UX හි ඇති අඩුපාඩු හඳුනා ගැනීමට හොඳම ක්‍රමයයි.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-warning">3. කාර්ය සාධන පරීක්ෂාව (Performance Testing)</h3>
+            <p class="text-secondary">මෙම පරීක්ෂණයේදී ඇප් එකේ වේගය සහ ක්‍රියාකාරීත්වය පරීක්ෂා කරනු ලැබේ. උදාහරණයක් ලෙස, ඇප් එකක් විවෘත වීමට කොපමණ කාලයක් ගතවේද? එය භාවිතා කරන විට දුරකථනය රත් වෙනවාද? දත්ත බහුල පිටුවක් විවෘත කිරීමට කොපමණ කාලයක් ගතවේද? මෙම පරීක්ෂණ ඇප් එකේ වේගය වැඩි දියුණු කිරීමට උපකාරී වේ.</p>
+
+            <h3 class="h4 fw-bold mt-4 text-info">4. ගැළපුම් පරීක්ෂාව (Compatibility Testing)</h3>
+            <p class="text-secondary">ඔබගේ ඇප් එක විවිධ දුරකථන සහ මෙහෙයුම් පද්ධතිවල නිවැරදිව ක්‍රියාත්මක වනවාදැයි පරීක්ෂා කරන්න. උදාහරණයක් ලෙස, එය Android 10, 11, 12, සහ 13 වැනි විවිධ සංස්කරණ වලදී සහ Samsung, Huawei, Xiaomi වැනි විවිධ දුරකථන වර්ග වලදී නිවැරදිව ක්‍රියාත්මක වේදැයි පරීක්ෂා කළ යුතුය.</p>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Section 3: The Testing Process -->
+        <section class="mb-5">
+            <div class="section-header">
+                <h2 class="h3 fw-bold text-dark">පරීක්ෂා කිරීමේ ක්‍රියාවලිය</h2>
+            </div>
+            <p class="text-secondary">ඔබට ඇප් එකක් පරීක්ෂා කිරීම සඳහා පහත ක්‍රමවේද භාවිතා කළ හැකියි:</p>
+            <ul class="list-group list-group-flush mt-3 feature-list">
+                <li class="list-group-item text-secondary"><i class="fas fa-list-check text-primary me-2"></i><strong>පරීක්ෂණ සැලසුම් සකස් කිරීම:</strong> ඔබ ඇප් එකේ පරීක්ෂා කරන සියලුම විශේෂාංග ලැයිස්තුවක් සාදාගන්න. එය ක්‍රියා කරනවාද, නොකරනවාද යන්න සටහන් කරගන්න.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-users text-success me-2"></i><strong>බීටා පරීක්ෂණ (Beta Testing):</strong> විශ්වාසවන්ත මිතුරන් හෝ පවුලේ සාමාජිකයන් කිහිප දෙනෙකුට ඇප් එක ලබා දී, එය භාවිතා කර බැලීමට සහ ඔවුන්ට ඇතිවන ගැටලු වාර්තා කිරීමට ඉල්ලා සිටින්න.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-tools text-warning me-2"></i><strong>විශේෂිත මෙවලම් භාවිතා කිරීම:</strong> Firebase Test Lab වැනි මෙවලම් භාවිතා කර, ඇප් එක විවිධ දුරකථන සහ මෙහෙයුම් පද්ධතිවල ස්වයංක්‍රීයව පරීක්ෂා කළ හැකියි.</li>
+                <li class="list-group-item text-secondary"><i class="fas fa-bug text-danger me-2"></i><strong>දෝෂ නිවැරදි කිරීම (Bug Fixing):</strong> පරීක්ෂණ වලින් හඳුනාගත් දෝෂ නැවත සංවර්ධනයට යොමු කර, ඒවා නිවැරදි කරන්න.</li>
+            </ul>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Conclusion -->
+        <section>
+            <p class="text-secondary">පරීක්ෂා කිරීම යනු ඇප් එකක් පරිපූර්ණ කිරීමට අත්‍යවශ්‍ය පියවරකි. හොඳින් පරීක්ෂා කළ ඇප් එකක් පරිශීලකයන්ට වඩා හොඳ අත්දැකීමක් ලබා දෙන අතර, එය ඔබේ ඇප් එකේ කීර්ති නාමය සහ සාර්ථකත්වය තීරණය කරයි. මේ පියවර හොඳින් සිදු කළ පසු, ඔබට අවසාන පියවර වන 'ප්‍රකාශයට පත් කිරීම' වෙත යා හැකිය.</p>
+            <p class="text-secondary text-center mt-4">සාර්ථක පරීක්ෂණයක් වේවා! 🚀</p>
+        </section>
+
+        <!-- Bootstrap JS Script -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</body>
+</html>
+```

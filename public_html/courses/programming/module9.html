@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module 9 of the EgoTECH World Python course. Explore advanced Object-Oriented Programming (OOP) concepts: encapsulation, inheritance, and polymorphism.">
+    <meta name="keywords" content="Python advanced OOP, encapsulation, inheritance, polymorphism, method overriding, private attributes, Python classes, Module 9">
+    <meta name="author" content="EgoTECH World">
+    <link rel="canonical" href="https://egotechworld.com/courses/programming/module9.html">
+
+    <title>Module 9: OOP Advanced Concepts | EgoTECH World</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .content-section {
+            padding: 2.5rem 0;
+        }
+        .code-block {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Ensures code wraps */
+        }
+        .key-concept {
+            background-color: #e9ecef;
+            border-left: 5px solid #0d6efd;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.3rem;
+        }
+        .next-module-link {
+            transition: transform 0.2s ease-in-out;
+            display: inline-block;
+        }
+        .next-module-link:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">EgoTECH World Python Course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#capstone">Capstone Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <header class="module-header mb-5">
+            <h1 class="display-5 fw-bold">Module 9: OOP Advanced Concepts</h1>
+            <p class="lead col-lg-8 mx-auto">You've learned to create objects. Now, let's unlock the true power of OOP. This module, inspired by the **Ego Tech World** philosophy, covers the three pillars that make this paradigm so effective for building complex, scalable software.</p>
+        </header>
+
+        <section class="content-section">
+            <h2>1. Encapsulation: Protecting Your Data</h2>
+            <p><strong>Encapsulation</strong> is the practice of bundling the data (attributes) and the methods that operate on that data within a single object. It also involves restricting direct access to an object's internal state. This is a protective barrier that prevents data from being modified in unintended ways.</p>
+            
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The Car Dashboard Analogy</h4>
+                <p>Think about driving a car. You interact with a simple interface: a steering wheel, pedals, and a speedometer. You don't need to directly manipulate the engine's fuel injectors or spark plugs. The car's internal complexity is hidden from you. This is encapsulation. The car object "encapsulates" its complex engine state and provides you with simple methods (`press_accelerator()`) to interact with it safely.</p>
+            </div>
+
+            <p>In Python, we don't have true "private" variables like some other languages. Instead, we use a naming convention. Prefixing an attribute with a single underscore (`_`) is a hint to other programmers that it is "protected" and should not be modified directly from outside the class.</p>
+
+            <h4>Example: A Bank Account</h4>
+            <div class="code-block">
+                class BankAccount:
+                    def __init__(self, owner, starting_balance):
+                        self.owner = owner
+                        self._balance = starting_balance # Protected attribute
+
+                    def deposit(self, amount):
+                        if amount > 0:
+                            self._balance += amount
+                            print(f"Deposited ${amount}. New balance: ${self._balance}")
+                        else:
+                            print("Deposit amount must be positive.")
+
+                    def withdraw(self, amount):
+                        if 0 < amount <= self._balance:
+                            self._balance -= amount
+                            print(f"Withdrew ${amount}. New balance: ${self._balance}")
+                        else:
+                            print("Invalid withdrawal amount.")
+
+                    def get_balance(self):
+                        # A "getter" method to safely view the balance
+                        return self._balance
+
+                # --- Usage ---
+                my_account = BankAccount("John Doe", 1000)
+                
+                # We interact with the account via methods, not direct access
+                my_account.deposit(500)
+                my_account.withdraw(200)
+
+                # We don't do this: my_account._balance = 99999 (violates encapsulation)
+                print(f"Final balance for {my_account.owner}: ${my_account.get_balance()}")
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Inheritance: Reusing and Extending Code</h2>
+            <p><strong>Inheritance</strong> is a mechanism that allows a new class (the "child" or "subclass") to inherit attributes and methods from an existing class (the "parent" or "superclass"). This promotes code reuse and helps create a logical hierarchy of classes.</p>
+
+            <div class="key-concept">
+                <h4>🧠 Core Concept: The Animal Kingdom Analogy</h4>
+                <p>In biology, a `Dog` is a type of `Mammal`, and a `Mammal` is a type of `Animal`. A dog inherits the general characteristics of all animals (like the ability to eat and sleep) but also has its own specific behaviors (like barking). Inheritance in OOP works the same way. A `Dog` class can inherit from an `Animal` class, getting all its methods for free, and then add its own unique ones.</p>
+            </div>
+            
+            <h4>Example: Parent and Child Classes</h4>
+            <div class="code-block">
+                # Parent Class
+                class Animal:
+                    def __init__(self, name):
+                        self.name = name
+
+                    def speak(self):
+                        # A generic placeholder method
+                        raise NotImplementedError("Subclass must implement this method")
+
+                # Child Class 'Dog' inherits from 'Animal'
+                class Dog(Animal):
+                    # It gets __init__ from Animal for free!
+                    # We can also override parent methods
+                    def speak(self):
+                        return f"{self.name} says Woof!"
+
+                # Child Class 'Cat' inherits from 'Animal'
+                class Cat(Animal):
+                    def speak(self):
+                        return f"{self.name} says Meow!"
+
+                # --- Usage ---
+                buddy = Dog("Buddy")
+                whiskers = Cat("Whiskers")
+
+                print(buddy.speak())
+                print(whiskers.speak())
+            </div>
+            <p class="mt-3">Here, `Dog` and `Cat` are more specialized versions of `Animal`. They reuse the `__init__` method from `Animal` but provide their own specific implementation of the `speak` method. This is called **method overriding**.</p>
+        </section>
+        
+        <section class="content-section">
+            <h2>3. Polymorphism: One Interface, Many Forms</h2>
+            <p><strong>Polymorphism</strong> (from Greek, meaning "many forms") is the ability of different objects to respond to the same method call in their own unique way. It's often used in conjunction with inheritance.</p>
+            
+             <div class="key-concept">
+                <h4>🧠 Core Concept: The "Speak" Command</h4>
+                <p>Imagine you have a list of different animals (`Dog`, `Cat`, `Bird`). If you tell each animal to "speak," they will all respond, but each will do so differently (a woof, a meow, a chirp). You can use the same command (`speak()`) on different objects, and they will produce different results. This is polymorphism. It allows you to write generic code that can work with a variety of object types.</p>
+            </div>
+            
+            <h4>Example: Polymorphism in Action</h4>
+            <p>Using the `Animal`, `Dog`, and `Cat` classes from before, we can write a function that works with any `Animal` without needing to know its specific type.</p>
+            <div class="code-block">
+                # (Assuming Animal, Dog, and Cat classes are defined as above)
+
+                buddy = Dog("Buddy")
+                whiskers = Cat("Whiskers")
+                
+                # This list contains objects of different types
+                pets = [buddy, whiskers]
+
+                # This loop works because of polymorphism.
+                # It doesn't care if an_animal is a Dog or a Cat,
+                # as long as it has a .speak() method.
+                for an_animal in pets:
+                    print(an_animal.speak())
+            </div>
+            <p class="mt-3">This code is elegant and flexible. If we later create a `Cow` class that also inherits from `Animal` and has a `speak` method, we could add a `Cow` object to the `pets` list and the loop would still work perfectly without any changes.</p>
+        </section>
+
+        <section class="text-center py-5">
+            <h2>You've Completed Module 9!</h2>
+            <p class="lead">Congratulations on mastering the three pillars of OOP! You now understand how to protect data with encapsulation, reuse code with inheritance, and create flexible systems with polymorphism. These are the concepts that enable the construction of large, maintainable, and powerful software.</p>
+            <p>It's time to put it all together. In our final module, you will take everything you've learned from the beginning and apply it to a single, real-world Capstone Project.</p>
+            <a href="module10.html" class="btn btn-success btn-lg mt-3 next-module-link">
+                On to Module 10: The Capstone Project &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center p-4">
+        <div class="container">
+            <p>&copy; 2025 EgoTECH World. All Rights Reserved. Building your programming future, one module at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

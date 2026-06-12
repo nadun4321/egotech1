@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3 - Database Setup (MySQL)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        /* CHANGE: Removed unnecessary padding-top */
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 1.5rem; }
+        .card-header { background-color: #4A5568; color: white; }
+        
+        /* CHANGE: Removed default code styles; Prism will handle this. */
+        .sinhala-note {
+            background-color: #d4edda;
+            border-left: 5px solid #155724;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        pre[class*="language-"] {
+            padding: 1rem;
+            margin: .5rem 0;
+            overflow: auto;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">📘 Module 3: Database Setup (MySQL)</h1>
+
+    <div class="mb-4">
+        <a href="index.html">&larr; Back to Course Outline</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>1. Create MySQL Database <code>pos_db</code></h4>
+        </div>
+        <div class="card-body">
+            <p>
+                අපගේ POS පද්ධතියේ සියලුම දත්ත (products, sales, users) ගබඩා කර තැබීමට database එකක් අවශ්‍යයි. අපි මේ සඳහා MySQL භාවිතා කරමු.
+            </p>
+            <p>
+                XAMPP, WAMP, or MAMP වැනි local server environment එකක ඇති <strong>phpMyAdmin</strong> වැනි මෙවලමක් භාවිතා කර <code>pos_db</code> නමින් නව database එකක් සාදන්න.
+            </p>
+            <p>Alternatively, you can use the SQL command:</p>
+            <pre><code class="language-sql">CREATE DATABASE pos_db;</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>2. Configure <code>.env</code> File for Database Connection</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                දැන්, අපගේ Laravel project එකට database එක connect කරන්නේ කෙසේදැයි කිව යුතුය. මේ සඳහා project එකේ root directory එකේ ඇති <code>.env</code> file එක open කරගන්න.
+            </p>
+            <p>
+                එහි ඇති <code>DB_*</code> variables පහත පරිදි update කරන්න. බොහෝ විට local server එකක default username එක <code>root</code> වන අතර password එක හිස්ව තැබේ.
+            </p>
+            <p><strong>File:</strong> <code>.env</code></p>
+            <pre><code class="language-ini">
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pos_db
+DB_USERNAME=root
+DB_PASSWORD=
+            </code></pre>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>3. Create Tables using Migrations</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                Migrations යනු database එකේ tables PHP code භාවිතයෙන් නිර්මාණය කිරීමට සහ කළමනාකරණය කිරීමට Laravel සපයන ක්‍රමයකි.
+            </p>
+            <p>Terminal එක open කර <code>products</code> සහ <code>sales</code> සඳහා migrations නිර්මාණය කිරීමට පහත commands run කරන්න.</p>
+            <pre><code class="language-bash">php artisan make:migration create_products_table</code></pre>
+            <pre><code class="language-bash">php artisan make:migration create_sales_table</code></pre>
+            <p>මෙමගින් <code>database/migrations/</code> ෆෝල්ඩරය තුල නව files දෙකක් නිර්මාණය වනු ඇත. දැන් අපි එම files වලට අවශ්‍ය columns එකතු කරමු.</p>
+            
+            <hr>
+            <p><strong>File:</strong> <code>database/migrations/..._create_products_table.php</code></p>
+            <pre><code class="language-php">
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->decimal('price', 8, 2);
+            $table->integer('quantity');
+            $table->timestamps(); // created_at and updated_at
+        });
+    }
+    // ...
+};
+            </code></pre>
+
+            <hr>
+            <p><strong>File:</strong> <code>database/migrations/..._create_sales_table.php</code></p>
+            <pre><code class="language-php">
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sales', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained();
+            $table->integer('quantity');
+            $table->decimal('total_price', 10, 2);
+            $table->timestamps();
+        });
+    }
+    // ...
+};
+            </code></pre>
+
+            <hr>
+            <p>Migration files සකස් කළ පසු, පහත command එක run කිරීමෙන් database එකේ tables නිර්මාණය වේ.</p>
+            <pre><code class="language-bash">php artisan migrate</code></pre>
+            <p>දැන් phpMyAdmin වෙත ගොස් බැලුවහොත්, <code>pos_db</code> database එක තුල <code>users</code>, <code>products</code>, <code>sales</code>, සහ තවත් migrations-related tables කිහිපයක් සෑදී ඇති බව පෙනෙනු ඇත.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>4. Sinhala Explanation: What is Migration & Schema</h4>
+        </div>
+        <div class="card-body">
+            <div class="sinhala-note">
+                <h5>Migration (සංක්‍රමණය) සහ Schema (ව්‍යුහය) යනු කුමක්ද?</h5>
+                <p>
+                    සරලවම කිවහොත්, <strong>Migration</strong> කියන්නේ අපේ database එකේ සිදුවන වෙනස්කම් (නව table එකක් සෑදීම, column එකක් එකතු කිරීම) පියවරෙන් පියවර, පිළිවෙලකට වාර්තා කර තබාගන්නා ක්‍රමයක්. හරියට අපි පොතක පරිච්ඡේද ලියනවා වගේ.
+                </p>
+                <p>
+                    <strong>Schema</strong> (ස්කීමා) කියන්නේ ඒ database table එකේ සැලැස්ම (blueprint). ඒ කියන්නේ table එකේ නම, එහි තිබිය යුතු තීරු (columns) මොනවාද, එම තීරුවල ගබඩා කරන්නේ කුමන වර්ගයේ දත්ත ද (e.g., text, number, date) යන්නයි.
+                </p>
+                <p><strong>උදාහරණයක්:</strong>
+                අපි ගෙයක් හදන්න කලින් ඉංජිනේරුවෙක් ලවා plan එකක් (blueprint) අඳිනවා. ඒකේ කාමර ගාණ, දොරවල් තියෙන තැන් ඔක්කොම තියෙනවා. <strong>Schema</strong> එක කියන්නේ අන්න ඒ වගේ database table එකේ plan එක. <strong>Migration</strong> file එක කියන්නේ ඒ plan එක ලියලා තියෙන file එක. <code>php artisan migrate</code> command එක run කලාම, Laravel ඒ plan එක බලලා database එකේ table එක හදනවා.</p>
+                <p>
+                    මේ ක්‍රමය නිසා project එකේ වැඩ කරන කීප දෙනෙක්ට වුනත් database එකේ structure එක පහසුවෙන් share කරගන්න සහ update කරගන්න පුළුවන්.
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center mt-4 mb-4">
+    <a href="module2.html" class="btn btn-secondary">&larr; Previous: Module 2</a>
+    <a href="#" class="btn btn-primary disabled">Next: Module 4 &rarr;</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

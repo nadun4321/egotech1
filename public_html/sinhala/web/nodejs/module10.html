@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Deployment & Next Steps</title>
+    <meta name="description" content="Learn how to deploy a Node.js application. This Sinhala guide covers deployment with Render, environment variables, PM2, and future learning paths.">
+    <meta name="keywords" content="node.js deployment, render, heroku, pm2, nginx, environment variables, sinhala">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Malithi Web', sans-serif;
+            line-height: 1.8;
+        }
+        h2, h3, h4 {
+            font-weight: bold;
+            color: #343a40;
+        }
+        .container {
+            max-width: 960px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code.inline {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c7254e;
+        }
+        .next-steps {
+            background-color: #f0eaff;
+            border-left: 5px solid #6f42c1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <a class="navbar-brand" href="https://www.egotechworld.com" title="Go to EgoTECH homepage">EgoTECH</a>
+        <div class="nav-links">
+            <a href="https://www.egotechworld.com/index.php">Home</a>
+            <a href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            <a href="https://www.egotechworld.com/services.php">Services</a>
+            <a href="https://www.egotechworld.com/about.php">About</a>
+            <a href="https://www.egotechworld.com/login.php" class="btn-login">Login</a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Node.js + Express පාඨමාලාව</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2>Module 10: Deployment & Next Steps 🚀</h2>
+        <hr>
+
+        <h3>1. Deployment: ලෝකයට විවෘත කිරීම</h3>
+        <p><strong>Deployment</strong> යනු අපේ local machine එකේ (localhost) නිර්මාණය කළ application එක, අන්තර්ජාලය හරහා ඕනෑම කෙනෙකුට පිවිසිය හැකි live server එකක ස්ථාපනය කිරීමේ ක්‍රියාවලියයි. මේ දක්වා අප නිර්මාණය කළ Notes API එක ක්‍රියාත්මක වූයේ අපේ පරිගණකයේ පමණි. Deployment කිරීමෙන් පසු, frontend application එකකට හෝ mobile app එකකට ලෝකයේ ඕනෑම තැනක සිට අපේ API එක සමඟ සන්නිවේදනය කිරීමට හැකි වේ.</p>
+        
+        <h4>Deployment සඳහා සූදානම් වීම</h4>
+        <p>Deploy කිරීමට පෙර, කරුණු කිහිපයක් පිළිබඳව සැලකිලිමත් විය යුතුය.</p>
+        <ul>
+            <li><strong>Environment Variables:</strong> සංවේදී දත්ත (Database URI, JWT Secret) කිසිවිටෙකත් code එකේ hard-code නොකළ යුතුය. අපි <code class="inline">.env</code> file එකේ භාවිතා කළ variables, deployment server එකේ environment variables ලෙස set කළ යුතුය.</li>
+            <li><strong>`package.json` හි `start` Script:</strong> Deployment platform එක, අපේ application එක start කරන්නේ කෙසේදැයි දැනගන්නේ `package.json` file එකේ `scripts` කොටසේ ඇති `start` command එකෙනි. එය <code class="inline">"start": "node server.js"</code> ලෙස නිවැරදිව සකසා ඇති බවට වග බලා ගන්න.</li>
+            <li><strong>PORT Binding:</strong> අපේ `server.js` file එකේ port එක `const PORT = process.env.PORT || 5000;` ලෙස සකසා තිබීම වැදගත් වේ. මන්ද, deployment platforms විසින් application එක run කළ යුතු port එක `process.env.PORT` variable එක හරහා ලබා දෙනු ලැබේ.</li>
+        </ul>
+
+        <hr>
+
+        <h3>2. Deployment Options: යෙදුම ස්ථාපනය කළ හැකි තැන්</h3>
+        <p>Node.js application එකක් deploy කිරීමට ප්‍රධාන ක්‍රම කිහිපයක් ඇත.</p>
+        <ul>
+            <li><strong>PaaS (Platform as a Service):</strong> මේවා deployment ක්‍රියාවලිය ඉතා සරල කරන cloud platforms වේ. ඔබ ඔබේ code එක Git repository එකකට push කළ පසු, ඉතිරි සියලු දේ (server setup, scaling, maintenance) මෙම platform එක මගින් බලා ගනී. <strong>Render</strong> සහ <strong>Heroku</strong> இதற்கு சிறந்த உதாரணங்கள் ஆகும். ආරම්භකයින් සඳහා වඩාත් සුදුසුම ක්‍රමය මෙයයි.</li>
+            <li><strong>VPS (Virtual Private Server):</strong> DigitalOcean, Linode, AWS EC2 වැනි සේවාවන් මගින් ඔබට virtual server එකක් (Linux computer) ලබා දේ. මෙහිදී server එකේ OS එකේ සිට, Node.js, database, web server (Nginx) දක්වා සියල්ල ඔබ විසින්ම install කර configure කළ යුතුය. මෙය වැඩි නිදහසක් සහ පාලනයක් ලබා දුන්නත්, වැඩි තාක්ෂණික දැනුමක් අවශ්‍ය වේ.</li>
+        </ul>
+
+        <h4>Render සමඟ Deploy කිරීම (Step-by-Step)</h4>
+        <p><strong>Render</strong> යනු නොමිලේම web applications deploy කිරීමට ඉඩ සලසන ඉතා ජනප්‍රිය PaaS එකකි. අපේ Notes API එක Render මත deploy කරමු.</p>
+        <ol>
+            <li><strong>GitHub Repository එකක් සාදන්න:</strong> ඔබේ Notes API project එක GitHub repository එකකට push කරන්න. (<code class="inline">.gitignore</code> file එකේ <code class="inline">node_modules</code> සහ <code class="inline">.env</code> ඇතුළත් කිරීමට අමතක නොකරන්න).</li>
+            <li><strong>Render Account එකක් සාදන්න:</strong> <a href="https://render.com/" target="_blank">render.com</a> වෙත ගොස්, ඔබේ GitHub account එක සමඟ ලියාපදිංචි වන්න.</li>
+            <li><strong>New Web Service:</strong> Render dashboard එකේ, "New +" බොත්තම ඔබා "Web Service" තෝරන්න.</li>
+            <li><strong>Connect Repository:</strong> ඔබේ GitHub account එක connect කර, deploy කිරීමට අවශ්‍ය Notes API repository එක තෝරන්න.</li>
+            <li><strong>Settings:</strong>
+                <ul>
+                    <li><strong>Name:</strong> ඔබේ application එකට කැමති නමක් දෙන්න (e.g., `sinhala-notes-api`).</li>
+                    <li><strong>Region:</strong> ඔබට ආසන්නම region එක තෝරන්න (e.g., Singapore).</li>
+                    <li><strong>Branch:</strong> `main` (හෝ `master`).</li>
+                    <li><strong>Root Directory:</strong> (හිස්ව තබන්න).</li>
+                    <li><strong>Runtime:</strong> `Node`.</li>
+                    <li><strong>Build Command:</strong> <code class="inline">npm install</code>.</li>
+                    <li><strong>Start Command:</strong> <code class="inline">node server.js</code>.</li>
+                </ul>
+            </li>
+            <li><strong>Add Environment Variables:</strong> "Advanced" settings වල, "Environment Variables" යටතේ, ඔබේ <code class="inline">.env</code> file එකේ තිබූ variables (`MONGO_URI`, `JWT_SECRET`) එකින් එක Add කරන්න.</li>
+            <li><strong>Create Web Service:</strong> "Create Web Service" බොත්තම ඔබන්න. Render විසින් ඔබේ code එක pull කර, dependencies install කර, application එක deploy කිරීමට පටන් ගනී.</li>
+            <li><strong>Done!</strong> මිනිත්තු කිහිපයකට පසු, deployment එක සාර්ථක වූ විට, Render විසින් ඔබට live URL එකක් ලබා දෙනු ඇත. දැන් ඔබට එම URL එක හරහා ඔබේ API එකට පිවිසිය හැක.</li>
+        </ol>
+        
+
+        <hr>
+
+        <h3>3. Scaling with PM2 & Nginx (Advanced)</h3>
+        
+        <h4>PM2: Process Manager</h4>
+        <p>Production server එකකදී, අපි <code class="inline">node server.js</code> ලෙස application එක run කරන්නේ නැහැ. යම් error එකක් නිසා application එක crash වුවහොත්, එය නැවත auto-restart වන්නේ නැහැ. <strong>PM2</strong> යනු මෙම ගැටලුවට විසඳුමයි. එය Node.js සඳහා වූ production process manager එකකි.</p>
+        <ul>
+            <li>Application එක crash වූ විට ස්වයංක්‍රීයව restart කරයි.</li>
+            <li>Server එකේ CPU cores සියල්ලම භාවිතා කර, application එකේ performance වැඩි කිරීමට (clustering) ඉඩ සලසයි.</li>
+            <li>Deployment ක්‍රියාවලිය පහසු කරයි (zero-downtime reloads).</li>
+            <li>Logs කළමනාකරණය කරයි.</li>
+        </ul>
+        <p>VPS එකකදී, PM2 install කර, <code class="inline">pm2 start server.js</code> ලෙස application එක run කිරීම සම්මත ක්‍රමයයි.</p>
+
+        <h4>Nginx: Reverse Proxy</h4>
+        <p><strong>Nginx</strong> යනු අධි-ක්‍රියාකාරී web server එකකි. Node.js applications ඉදිරියේ මෙය **reverse proxy** එකක් ලෙස බහුලව භාවිතා වේ. Client ගෙන් එන requests (port 80/443) මුලින්ම භාරගන්නේ Nginx විසිනි. පසුව Nginx එම requests, අපේ Node.js app එක run වන port එකට (e.g., port 5000) යොමු කරයි. මෙමගින් SSL/TLS termination, load balancing, serving static files වැනි කාර්යයන් වඩාත් කාර්යක්ෂමව සිදු කළ හැක.</p>
+
+        <hr>
+
+        <h3>4. Future Learning Paths: මීළඟට කුමක්ද?</h3>
+        <div class="next-steps">
+            <h4>සුභ පැතුම්! ඔබ Node.js සහ Express backend development හි මූලික කරුණු සාර්ථකව ඉගෙනගෙන අවසන්.</h4>
+            <p>දැන් ඔබට ඔබේ දැනුම තවත් පුළුල් කරගත හැකි මාර්ග කිහිපයක් මෙන්න:</p>
+            <ul>
+                <li><strong>Frontend Framework එකක් ඉගෙන ගන්න:</strong> ඔබ නිර්මාණය කළ API එක භාවිතා කරන සම්පූර්ණ (full-stack) application එකක් සෑදීමට <strong>React</strong>, <strong>Vue</strong>, හෝ <strong>Angular</strong> වැනි frontend framework එකක් ඉගෙන ගන්න.</li>
+                <li><strong>TypeScript:</strong> JavaScript වලට static types එකතු කරන TypeScript ඉගෙන ගැනීමෙන්, විශාල applications වලදී bugs අඩු කර, code එකේ ගුණාත්මක භාවය වැඩි කරගත හැක.</li>
+                <li><strong>GraphQL:</strong> REST වලට විකල්පයක් වන GraphQL ඉගෙන ගැනීමෙන්, වඩාත් නම්‍යශීලී සහ කාර්යක්ෂම APIs නිර්මාණය කළ හැක.</li>
+                <li><strong>Real-time Applications:</strong> <strong>WebSockets</strong> (Socket.io library එක සමඟ) ඉගෙන ගෙන, chat applications, live notifications වැනි real-time features නිර්මාණය කරන්න.</li>
+                <li><strong>DevOps & Containerization:</strong> <strong>Docker</strong> ඉගෙන ගෙන, ඔබේ application එක ඕනෑම පරිසරයක එකම ආකාරයට run වන containers බවට පත් කරන්න. <strong>CI/CD (Continuous Integration/Continuous Deployment)</strong> pipelines ගැන ඉගෙන ගෙන deployment ක්‍රියාවලිය ස්වයංක්‍රීය කරන්න.</li>
+            </ul>
+            <p><strong>නිරන්තරයෙන් අලුත් දේ ඉගෙන ගැනීම සහ ප්‍රායෝගිකව projects නිර්මාණය කිරීම, දක්ෂ developer කෙනෙක් වීමේ යතුරයි. ඔබට ජය!</strong></p>
+        </div>
+
+        <hr>
+
+        <a href="module9.html" class="btn btn-primary mt-4">Go Back to Module 9</a>
+        <a href="index.html" class="btn btn-info mt-4">Back to Course Home</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

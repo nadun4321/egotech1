@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django පාඨමාලාව: 4 වන කොටස</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .jumbotron {
+            padding: 2rem 1rem;
+            background-color: #e9ecef;
+            border-radius: 0.3rem;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #0c63e4;
+            background-color: #e7f1ff;
+        }
+        code {
+            background-color: #eee;
+            border-radius: 3px;
+            font-family: courier, monospace;
+            padding: 0 3px;
+        }
+        pre code {
+            display: block;
+            padding: 1rem;
+            background-color: #212529;
+            color: #fff;
+            border-radius: 0.3rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .code-block-header {
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH™</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php" title="Home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php" title="Jobs">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php" title="Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php" title="Projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php" title="Courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php" title="About">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark" title="Login to your account">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container my-5">
+        <div class="jumbotron mb-4">
+            <h1 class="display-5">4 වන කොටස: පරිශීලක ගිණුම් (User Authentication)</h1>
+            <p class="lead">පරිශීලකයින්ට ගිණුම් සෑදීමට, ඇතුල් වීමට සහ පිටවීමට සලස්වන ආකාරය.</p>
+            <hr class="my-4">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">අරමුණ</h4>
+                <p>අපගේ Pizza යෙදුම භාවිතා කිරීමට පරිශීලකයින්ට තමන්ගේම ගිණුම් (accounts) සාදා ගැනීමට, එම ගිණුම් වලට ඇතුල් වීමට (login) සහ ඉන් පිටවීමට (logout) අවශ්‍ය ක්‍රියාකාරීත්වය ගොඩනැගීම. මෙමගින්, පීසා ඇණවුම් කිරීම වැනි විශේෂිත ක්‍රියාකාරකම් ලියාපදිංචි පරිශීලකයින්ට පමණක් සීමා කිරීමට අපට හැකිවේ.</p>
+            </div>
+        </div>
+
+        <div class="accordion" id="djangoTutorialAccordionPart4">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOneP4">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOneP4" aria-expanded="true" aria-controls="collapseOneP4">
+                        <strong>1. Django හි සූදානම් User Authentication පද්ධතිය 🛡️</strong>
+                    </button>
+                </h2>
+                <div id="collapseOneP4" class="accordion-collapse collapse show" aria-labelledby="headingOneP4" data-bs-parent="#djangoTutorialAccordionPart4">
+                    <div class="accordion-body">
+                        <p>වාසනාවකට මෙන්, පරිශීලක ගිණුම් කළමනාකරණය සඳහා අවශ්‍ය සියලුම දේ (මුරපද හැසිරවීම, sessions, අවසර දීම්) ඇතුළත්, ඉතාමත් ආරක්ෂාකාරී සහ සම්පූර්ණ පද්ධතියක් Django විසින්ම අපට සපයයි. අපට එය මුල සිට නිර්මාණය කිරීමට අවශ්‍ය නැත; කළ යුත්තේ එය අපගේ යෙදුමට සම්බන්ධ කර, අවශ්‍ය වෙබ් පිටු (templates) නිර්මාණය කිරීම පමණි.</p>
+                        <p>සෑම ක්‍රියාවලියක් සඳහාම, අපට අංග 3ක් අවශ්‍ය වේ:</p>
+                        <ul class="list-group">
+                            <li class="list-group-item"><strong>URL:</strong> පරිශීලකයා පිවිසෙන වෙබ් ලිපිනය (උදා: <code>/signup/</code>).</li>
+                            <li class="list-group-item"><strong>View:</strong> එම URL එකට අදාළව ක්‍රියාත්මක වන Python කේතය.</li>
+                            <li class="list-group-item"><strong>Template:</strong> පරිශීලකයාට පෙනෙන HTML පිටුව.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwoP4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwoP4" aria-expanded="false" aria-controls="collapseTwoP4">
+                        <strong>2. ලියාපදිංචි වීම (Sign Up / Registration) 🆕</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwoP4" class="accordion-collapse collapse" aria-labelledby="headingTwoP4" data-bs-parent="#djangoTutorialAccordionPart4">
+                    <div class="accordion-body">
+                        <p>පළමුව, නව පරිශීලකයින්ට ගිණුමක් සෑදීමට ඉඩ සලස්වමු.</p>
+                        
+                        <h5 class="code-block-header"><span class="badge bg-primary">View</span> <i class="bi bi-file-earmark-code"></i> <code>orders/views.py</code></h5>
+                        <pre><code>from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
+
+def signup_view(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user) # ගිණුම සෑදූ සැනින් login කරවීම
+            return redirect('home') # Home පිටුවට යොමු කිරීම
+    else:
+        form = UserCreationForm()
+    return render(request, 'signup.html', {'form': form})</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-success">Template</span> <i class="bi bi-filetype-html"></i> <code>templates/signup.html</code></h5>
+                        <pre><code>&lt;h2&gt;Sign Up&lt;/h2&gt;
+&lt;form method="post"&gt;
+    {% csrf_token %}
+    {{ form.as_p }}
+    &lt;button type="submit"&gt;Sign Up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        <p><small><code>{% csrf_token %}</code> යනු ආරක්ෂාව සඳහා Django විසින් යොදන අනිවාර්ය tag එකකි.</small></p>
+
+                        <h5 class="code-block-header"><span class="badge bg-secondary">URL</span> <i class="bi bi-link-45deg"></i> <code>pizzaproject/urls.py</code></h5>
+                        <pre><code>from orders import views as orders_views
+from django.urls import path
+
+urlpatterns = [
+    # ...වෙනත් urls...
+    path('signup/', orders_views.signup_view, name='signup'),
+]</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThreeP4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThreeP4" aria-expanded="false" aria-controls="collapseThreeP4">
+                        <strong>3. ඇතුල් වීම (Login) 🚪</strong>
+                    </button>
+                </h2>
+                <div id="collapseThreeP4" class="accordion-collapse collapse" aria-labelledby="headingThreeP4" data-bs-parent="#djangoTutorialAccordionPart4">
+                    <div class="accordion-body">
+                         <p>Login ක්‍රියාවලිය මීටත් වඩා පහසුය, കാരണം Django විසින්ම <code>LoginView</code> නමින් සූදානම් view එකක් අපට ලබා දෙයි.</p>
+
+                         <h5 class="code-block-header"><span class="badge bg-success">Template</span> <i class="bi bi-filetype-html"></i> <code>templates/login.html</code></h5>
+                         <pre><code>&lt;h2&gt;Log In&lt;/h2&gt;
+&lt;form method="post"&gt;
+    {% csrf_token %}
+    {{ form.as_p }}
+    &lt;button type="submit"&gt;Log In&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-secondary">URL</span> <i class="bi bi-link-45deg"></i> <code>pizzaproject/urls.py</code></h5>
+                        <pre><code>from django.contrib.auth import views as auth_views
+
+urlpatterns = [
+    # ...වෙනත් urls...
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+]</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-dark">Settings</span> <i class="bi bi-gear-fill"></i> <code>pizzaproject/settings.py</code></h5>
+                        <p>සාර්ථකව login වූ පසු පරිශීලකයා යොමු කළ යුතු පිටුව කුමක්දැයි Django වෙත දැනුම් දීමට, <code>settings.py</code> ගොනුවේ පහළටම මෙම පේළිය එක් කරන්න.</p>
+                        <pre><code>LOGIN_REDIRECT_URL = '/' # සාර්ථක login එකකින් පසු home page එකට යොමු කරන්න</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFourP4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourP4" aria-expanded="false" aria-controls="collapseFourP4">
+                        <strong>4. පිටවීම (Logout) 💨</strong>
+                    </button>
+                </h2>
+                <div id="collapseFourP4" class="accordion-collapse collapse" aria-labelledby="headingFourP4" data-bs-parent="#djangoTutorialAccordionPart4">
+                    <div class="accordion-body">
+                        <p>Logout ක්‍රියාවලිය සඳහා ඇත්තේ එක් පියවරක් පමණි. ඒ URL එක සැකසීමයි. Django හි <code>LogoutView</code> එකට template එකක් අවශ්‍ය නොවේ.</p>
+
+                        <h5 class="code-block-header"><span class="badge bg-secondary">URL</span> <i class="bi bi-link-45deg"></i> <code>pizzaproject/urls.py</code></h5>
+                        <pre><code>urlpatterns = [
+    # ...වෙනත් urls...
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+]</code></pre>
+
+                        <h5 class="code-block-header"><span class="badge bg-dark">Settings</span> <i class="bi bi-gear-fill"></i> <code>pizzaproject/settings.py</code></h5>
+                        <p>Logout වූ පසු යොමු කළ යුතු පිටුව <code>settings.py</code> හි සඳහන් කළ හැක.</p>
+                        <pre><code>LOGOUT_REDIRECT_URL = '/login/' # Logout වූ පසු login පිටුවට යොමු කරන්න</code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong>මෙම පියවරයන් අවසානයේ, ඔබගේ යෙදුමට සම්පූර්ණ පරිශීලක ගිණුම් කළමනාකරණ පද්ධතියක් එක් වී අවසන්!</strong></p>
+        </div>
+<div class="alert alert-success mt-5 text-center" role="alert">
+            <p class="mb-0"><strong><a href="fifth.html">Next Lesson</a>සන්!</strong></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

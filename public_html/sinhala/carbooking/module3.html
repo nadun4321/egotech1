@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Models සහ දත්ත සබඳතා - Laravel 11 Course</title>
+
+    <meta name="description" content="Learn about Laravel's Eloquent ORM. This module covers creating Models and defining relationships like hasMany and belongsTo between them.">
+    <meta name="author" content="EgoTechWorld">
+    <link rel="canonical" href="https://egotechworld.com/sinhala/carbooking-course/module3.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha348-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="EgoTECH මුල් පිටුවට යන්න">EgoTECH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.egotechworld.com/about.php">About</a></li>
+      </ul>
+      <a href="https://egotechworld.com/products/student/index.php" class="btn btn-outline-dark">Login</a>
+    </div>
+  </div>
+</nav>
+    <div class="container py-5">
+        
+        <header class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Course Home</a></li>
+                    <li class="breadcrumb-item"><a href="module2.html">Module 2</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Module 3</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold">Module 3: Models සහ දත්ත සබඳතා (Eloquent Models & Relationships)</h1>
+            <p class="fs-5 text-muted mt-2">දැන් අපි අපගේ database tables සමඟ සන්නිවේදනය කිරීමට Laravel Eloquent Models සහ ඒවා අතර සබඳතා (relationships) ගොඩනගන ආකාරය ඉගෙන ගනිමු.</p>
+        </header>
+
+        <main>
+            <div class="accordion" id="module3Accordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <strong>පාඩම 3.1: Eloquent ORM යනු කුමක්ද?</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                            <p><strong>Eloquent ORM (Object-Relational Mapper)</strong> යනු Laravel අපට ලබා දෙන ඉතාමත් ප්‍රබල පහසුකමකි. සරලවම කිවහොත්, අපගේ database එකේ ඇති සෑම table එකක් සඳහාම ඊට අනුරූප "Model" class එකක් අපට නිර්මාණය කළ හැක.</p>
+                            <p>මෙම Model එක හරහා, සංකීර්ණ SQL queries ලිවීමකින් තොරව, ඉතා පහසු PHP syntax එකකින් database එකේ දත්ත ලබාගැනීමට, ඇතුළත් කිරීමට, යාවත්කාලීන කිරීමට සහ ඉවත් කිරීමට (CRUD operations) අපට හැකියාව ලැබේ.</p>
+                            <ul>
+                                <li>Database එකේ `drivers` table එකට අදාළව `Driver` Model එකක් ඇත.</li>
+                                <li>Database එකේ `customers` table එකට අදාළව `Customer` Model එකක් ඇත.</li>
+                            </ul>
+                            <div class="alert alert-info mt-3">Eloquent මගින් අපගේ code එක වඩාත් කියවීමට පහසු, පිරිසිදු සහ කළමනාකරණය කිරීමට පහසු කරයි.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <strong>පාඩම 3.2: Models නිර්මාණය කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                            <p>අපගේ tables තුන සඳහා Models නිර්මාණය කිරීමට, අපි නැවතත් Artisan command-line tool එක භාවිතා කරමු. පහත විධානයන් ඔබගේ terminal එකේ ක්‍රියාත්මක කරන්න.</p>
+                            <p>Laravel හි නාමකරණ සම්මුතියට (naming convention) අනුව, table name එක බහුවචන (plural - e.g., `drivers`) ලෙසත්, ඊට අදාළ Model name එක ඒකවචන (singular - e.g., `Driver`) ලෙසත් යොදනු ලැබේ.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:model Driver</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:model Customer</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>php artisan make:model Booking</code></pre>
+                            <div class="alert alert-success mt-3">මෙම විධානයන් ක්‍රියාත්මක කළ පසු, ඔබගේ project එකේ `app/Models` ෆෝල්ඩරය තුළ `Driver.php`, `Customer.php`, සහ `Booking.php` නමින් නව files තුනක් නිර්මාණය වනු ඇත.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                           <strong>පාඩම 3.3: Models අතර සබඳතා (Relationships) ඇති කිරීම</strong>
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#module3Accordion">
+                        <div class="accordion-body">
+                            <p>Eloquent වල ඇති බලවත්ම හැකියාවක් නම් models අතර සබඳතා නිර්වචනය කිරීමයි. අපගේ පද්ධතියේ සබඳතා මෙසේය:</p>
+                            <ul>
+                                <li>එක් පාරිභෝගිකයෙකුට (Customer) වෙන්කිරීම් (Bookings) කිහිපයක් තිබිය හැක. <strong>(One to Many)</strong></li>
+                                <li>එක් රියදුරෙකුට (Driver) වෙන්කිරීම් (Bookings) කිහිපයක් තිබිය හැක. <strong>(One to Many)</strong></li>
+                                <li>එක් වෙන්කිරීමක් (Booking) අයිති එක් පාරිභෝගිකයෙකුට සහ එක් රියදුරෙකුට පමණි. <strong>(One to One - Inverse)</strong></li>
+                            </ul>
+                            
+                            <h5 class="mt-4">1. Customer සහ Booking සබඳතාව</h5>
+                            <p>`app/Models/Customer.php` file එක open කර `bookings()` නමින් function එකක් එක් කරන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>public function bookings()
+{
+    return $this->hasMany(Booking::class);
+}</code></pre>
+
+                            <h5 class="mt-4">2. Driver සහ Booking සබඳතාව</h5>
+                            <p>`app/Models/Driver.php` file එකට `bookings()` function එක එක් කරන්න.</p>
+                            <pre class="bg-dark text-white p-3 rounded"><code>public function bookings()
+{
+    return $this->hasMany(Booking::class);
+}</code></pre>
+
+                            <h5 class="mt-4">3. Booking, Customer සහ Driver සබඳතාව (Inverse)</h5>
+                            <p>දැන්, `app/Models/Booking.php` file එකට පහත functions දෙක එක් කරන්න. මෙය `belongsTo` සබඳතාවයයි.</p>
+                             <pre class="bg-dark text-white p-3 rounded"><code>public function customer()
+{
+    return $this->belongsTo(Customer::class);
+}
+
+public function driver()
+{
+    return $this->belongsTo(Driver::class);
+}</code></pre>
+                            <div class="alert alert-success mt-3">දැන් අපගේ Models සම්පූර්ණයෙන්ම සූදානම්. මෙම සබඳතා යොදාගෙන, උදාහරණයක් ලෙස, <code>$booking->customer->name</code> වැනි ඉතා සරල කේතයකින් booking එකකට අදාළ පාරිභෝගිකයාගේ නම ලබාගැනීමට අපට හැකියාව ලැබේ.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="module2.html" class="btn btn-secondary">← Previous Module: Database</a>
+                <a href="module4.html" class="btn btn-primary">Next Module: MVC Architecture →</a>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted mt-5">
+            <p>&copy; 2025 EgoTechWorld. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

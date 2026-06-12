@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Enhancing the User Interface | Bakery Management System Course</title>
+    <meta name="description" content="Module 9 of the Bakery Management System course. Learn to improve the user experience with advanced front-end techniques like AJAX-powered live search and Bootstrap modals.">
+    <meta name="keywords" content="bakery management system, php, mysql, web development course, ajax php, jquery ajax, live search, bootstrap modal">
+    <meta name="author" content="Ego Tech World">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3416474107962121"
+crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .module-header {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .module-content {
+            padding: 50px 0;
+        }
+        .step-card {
+            margin-bottom: 2.5rem;
+        }
+        .code-block {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .file-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav me-3">
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+            </li>
+          </ul>
+          <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="module-header">
+        <div class="container">
+            <h1 class="display-5">Module 9: Enhancing the User Interface</h1>
+            <p class="lead">Let's make our application feel modern and responsive with AJAX-powered features and dynamic modals.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="step-card">
+                        <h2>Creating a Seamless User Experience</h2>
+                        <p>A great application isn't just about functionality; it's also about how it feels to use. Modern web applications minimize full-page reloads to feel faster and more interactive. This is achieved using **AJAX (Asynchronous JavaScript and XML)**, a technique that allows the browser to communicate with the server in the background.</p>
+                        <p>In this module, we'll use jQuery's simple AJAX methods to implement two powerful UI enhancements: a live product search and the use of modals for forms.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 1: Implementing a Live Search for Products</h3>
+                        <p>Instead of relying on a "Search" button and a page refresh, we can filter the product list instantly as the user types. This provides immediate feedback and a much better user experience.</p>
+                        <p>First, add a search input to your `manage_products.php` page.</p>
+                        <div class="code-block">
+                            <span class="file-name">admin/manage_products.php (HTML Addition)</span>
+                            <pre>
+&lt;h2&gt;Manage Products&lt;/h2&gt;
+&lt;input type="text" id="product-search" placeholder="Search for products..."&gt;
+
+&lt;!-- The table where products are listed --&gt;
+&lt;table&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody id="product-table-body"&gt;
+        &lt;!-- Product rows will be loaded here by AJAX --&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+                            </pre>
+                        </div>
+                        <p class="mt-3">Next, the JavaScript. We'll listen for the `keyup` event on the search box and send an AJAX request to a PHP script that will return the filtered results.</p>
+                        <div class="code-block">
+                            <span class="file-name">assets/js/product_search.js</span>
+                            <pre>
+$(document).ready(function() {
+    // Function to load products
+    function loadProducts(query = '') {
+        $.ajax({
+            url: '../api/search_products.php',
+            method: 'GET',
+            data: { search: query },
+            success: function(data) {
+                $('#product-table-body').html(data);
+            }
+        });
+    }
+
+    // Load all products initially
+    loadProducts();
+
+    // Trigger search on keyup
+    $('#product-search').on('keyup', function() {
+        loadProducts($(this).val());
+    });
+});
+                            </pre>
+                        </div>
+                        <p class="mt-3">Finally, the backend PHP script `search_products.php` queries the database with the search term and returns the HTML for the table rows.</p>
+                        <div class="code-block">
+                            <span class="file-name">api/search_products.php</span>
+                            <pre>
+&lt;?php
+require_once '../includes/db.php';
+$search = $_GET['search'] ?? '';
+
+$sql = "SELECT p.*, c.name AS category_name FROM products p 
+        JOIN categories c ON p.category_id = c.id 
+        WHERE p.name LIKE ? 
+        ORDER BY p.name ASC";
+
+$stmt = $conn->prepare($sql);
+$searchTerm = "%" . $search . "%";
+$stmt->bind_param("s", $searchTerm);
+$stmt->execute();
+$result = $stmt->get_result();
+
+$output = '';
+while ($row = $result->fetch_assoc()) {
+    $output .= "&lt;tr&gt;";
+    $output .= "&lt;td&gt;" . htmlspecialchars($row['name']) . "&lt;/td&gt;";
+    $output .= "&lt;td&gt;" . htmlspecialchars($row['category_name']) . "&lt;/td&gt;";
+    // ... other columns
+    $output .= "&lt;/tr&gt;";
+}
+echo $output;
+?&gt;
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <h3>Step 2: Using Modals for a Cleaner Workflow</h3>
+                        <p>Instead of navigating to a new page to add or edit a product, we can display the form in a pop-up window called a modal. This keeps the user on the main management page. Bootstrap has excellent, easy-to-use modal components.</p>
+                        <p>You can create a button on your management page that, when clicked, triggers an AJAX call to fetch the form from a separate file and injects it into the modal body before showing it.</p>
+                        <div class="code-block">
+                            <span class="file-name">Example JavaScript for loading a form into a modal</span>
+                            <pre>
+// When an "Edit Product" button is clicked
+$('.edit-product-btn').on('click', function() {
+    const productId = $(this).data('id');
+
+    // AJAX call to a PHP file that generates the edit form HTML
+    $.ajax({
+        url: 'get_product_form.php',
+        method: 'GET',
+        data: { id: productId },
+        success: function(formHtml) {
+            // Assuming you have a Bootstrap modal with an ID of #formModal
+            $('#formModal .modal-body').html(formHtml);
+            $('#formModal').modal('show');
+        }
+    });
+});
+                            </pre>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <a href="module8.html" class="btn btn-outline-secondary">&laquo; Back to Module 8</a>
+                        <a href="module10.html" class="btn btn-primary">Go to Module 10 &raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>&copy; 2025 Ego Tech World. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>

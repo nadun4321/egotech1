@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>පාඩම 8: React Components වලට Style එකතු කිරීම</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="https://www.egotechworld.com/index.php" title="Go to EgoTECH homepage">EgoTECH</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <ul class="navbar-nav me-3">
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/index.php">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/jobs.php">Jobs</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/services.php">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/projects.php">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/courses.php">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://www.egotechworld.com/about.php">About</a>
+              </li>
+            </ul>
+            <a href="https://www.egotechworld.com/login.php" class="btn btn-outline-dark">Login</a>
+          </div>
+        </div>
+      </nav>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container">
+            <a class="navbar-brand" href="#">React Fast Track</a>
+          </div>
+      </nav>
+
+    <div class="container mt-4">
+        <h1>පාඩම 8: React Components වලට Style එකතු කිරීම 🎨</h1>
+        <p class="lead">අපගේ components වලට CSS styles එකතු කරන ආකාරය සහ CSS Modules භාවිතයෙන් styles, අදාළ component එකට පමණක් සීමා කරන ආකාරය ඉගෙන ගනිමු.</p>
+        <hr>
+
+        <h2>Styling ක්‍රම</h2>
+        <p>React වලදී styling සඳහා ක්‍රම කිහිපයක් ඇත. අප මීට පෙර Bootstrap CSS ගොනුව `main.jsx` හි `import` කිරීමෙන් global styling භාවිතා කළා. නමුත් එක් එක් component එකට අදාළව styles ලිවීමේදී, එම styles වෙනත් components වලට බලපෑම වැළැක්වීම (scoping) වැදගත් වේ. ඒ සඳහා **CSS Modules** යනු ඉතා ජනප්‍රිය ක්‍රමයකි.</p>
+        
+        <h2>CSS Modules යනු කුමක්ද?</h2>
+        <p>CSS Modules යනු සාමාන්‍ය CSS ගොනුවකි, නමුත් එය `.module.css` ලෙස නම් කර අවසන් වේ (උදා: `Counter.module.css`). මෙසේ නම් කළ විට, React build tool එක (Vite) ස්වයංක්‍රීයව එම ගොනුවේ ඇති CSS class නම්, unique (සුවිශේෂී) නම් බවට පත් කරයි. එම නිසා, එම class නම්, ඔබ import කරන component එකට පමණක් සීමා වේ.</p>
+        <hr>
+        
+        <h2>නව ෆෝල්ඩර් ව්‍යුහය</h2>
+        <p>අපගේ `CounterDisplay` component එකේ පෙන්වන අංකයට style එකක් එකතු කරමු. ඒ සඳහා, `CounterDisplay.jsx` ගොනුව අසලින්ම, `CounterDisplay.module.css` නමින් අලුත් CSS ගොනුවක් සාදමු.</p>
+        <pre class="bg-light p-3 rounded"><code>counter-app/
+└── src/
+    └── components/
+        ├── Counter.jsx
+        ├── CounterActions.jsx
+        ├── CounterDisplay.jsx
+        ├── <strong>CounterDisplay.module.css</strong>  &lt;-- අලුත් Style ගොනුව
+        └── CounterHeader.jsx
+</code></pre>
+
+        <h2>1. `CounterDisplay.module.css` ගොනුව නිර්මාණය කිරීම</h2>
+        <p>`src/components/` ෆෝල්ඩරය තුල `CounterDisplay.module.css` නමින් ගොනුවක් සාදා, පහත CSS කේතය එයට ඇතුළත් කරන්න. මෙහිදී අපි counter අගය සඳහා style එකක් නිර්මාණය කරමු.</p>
+        <pre class="bg-light p-3 rounded"><code>/* src/components/CounterDisplay.module.css */
+
+.counterValue {
+  font-weight: 700;
+  color: #212529; /* Default color */
+  transition: color 0.3s ease-in-out;
+}
+
+.positiveValue {
+  color: #198754; /* Green color for positive numbers */
+}
+
+.zeroValue {
+  color: #6c757d; /* Gray color for zero */
+}
+</code></pre>
+
+        <h2>2. `CounterDisplay.jsx` Component එක යාවත්කාලීන කිරීම</h2>
+        <p>දැන්, අප සෑදූ CSS module එක `CounterDisplay.jsx` ගොනුවට `import` කර, `count` අගය මත පදනම්ව අදාළ style එක ලබා දෙමු.</p>
+        <pre class="bg-light p-3 rounded"><code>// src/components/CounterDisplay.jsx
+
+import styles from './CounterDisplay.module.css'; // 1. CSS Module එක import කරන්න
+
+function CounterDisplay({ count }) {
+  // 2. count අගය මත පදනම්ව style class එක තීරණය කරන්න
+  let valueStyle;
+  if (count > 0) {
+    valueStyle = styles.positiveValue;
+  } else {
+    valueStyle = styles.zeroValue;
+  }
+
+  return (
+    &lt;div className="card-body"&gt;
+      {/* 3. CSS module එකෙන් එන class නම් භාවිතා කරන්න */}
+      &lt;h1 className={`display-1 ${styles.counterValue} ${valueStyle}`}&gt;
+        {count}
+      &lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CounterDisplay;
+</code></pre>
+        <p><strong>සිදුවන්නේ කුමක්ද?</strong></p>
+        <ul>
+            <li><code>import styles from './CounterDisplay.module.css';</code>: CSS Module එක import කළ විට, React එය `styles` නම් JavaScript object එකක් බවට පත් කරයි.</li>
+            <li>`styles.counterValue` ලෙස ලිවීමෙන්, React මගින් ජනනය කළ unique class නම අපට ලැබේ (උදා: `CounterDisplay_counterValue__AbC12`).</li>
+            <li>අපි `count` අගය 0 ට වඩා වැඩි නම් `styles.positiveValue` class එකත්, නැතිනම් `styles.zeroValue` class එකත් `valueStyle` නම් variable එකට ලබා ගනිමු.</li>
+            <li>Template literals (backticks ``) භාවිතයෙන්, Bootstrap class එක සමග අපගේ dynamic CSS module class නම් දෙකම `className` එකට ලබා දී ඇත.</li>
+        </ul>
+
+        <h2>ප්‍රතිඵලය (Result)</h2>
+        <p>මෙම වෙනස්කම් save කළ විට, ඔබගේ browser එකේ Counter App එකේ අගය 0 ට වඩා වැඩි වන විට කොළ පැහැයෙන්ද, 0 දී අළු පැහැයෙන්ද දිස්වනු ඇත! වැදගත්ම දේ නම්, `counterValue`, `positiveValue` වැනි class නම් වෙනත් කිසිදු component එකකට බල නොපා, මෙම `CounterDisplay` component එකට පමණක් සීමා වීමයි.</p>
+        
+        <p class="alert alert-success mt-4"><strong>සාරාංශය:</strong> CSS Modules භාවිතයෙන්, අපට සාමාන්‍ය CSS ලියන අතරතුරම, React මගින් එම styles ස්වයංක්‍රීයව අදාළ component එකට පමණක් සීමා කරගත (scoped) හැක. මෙය විශාල applications වලදී style ගැටුම් (conflicts) වළක්වා ගැනීමට ඇති හොඳම ක්‍රමයකි.</p>
+
+        <a href="react-index.html" class="btn btn-primary mt-4">⬅️ මුල් පිටුවට</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

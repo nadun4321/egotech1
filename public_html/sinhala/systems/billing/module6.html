@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මොඩියුලය 6 – විකුණුම් ස්ථානය (බිල්පත් පද්ධතිය)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .module-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-card {
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            white-space: pre;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .task-box {
+            background-color: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="module-header text-center">
+            <h1>මොඩියුලය 6</h1>
+            <p class="lead">විකුණුම් ස්ථානය (Point of Sale - POS) බිල්පත් පද්ධතිය</p>
+        </div>
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">🎯 මෙම මොඩියුලයේ ඉලක්කය:</h4>
+            <p>සුපිරි වෙළඳසැලේ අයකැමි (cashier) සඳහා, නිෂ්පාදන තෝරාගැනීම, බිල්පත ගණනය කිරීම, සහ විකිණීම දත්ත සමුදායේ සටහන් කිරීම සඳහා සම්පූර්ණ ක්‍රියාකාරී POS අතුරුමුහුණතක් ගොඩනැගීම.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">1</span> AJAX සමඟ ගතික අතුරුමුහුණතක්</h5>
+            </div>
+            <div class="card-body">
+                <p>POS පද්ධතියක වේගවත් බව ඉතා වැදගත් වේ. සෑම ක්‍රියාවකදීම පිටුව නැවත පූරණය (page reload) වීම පරිශීලකයාට අපහසුතාවයක් ඇති කරයි. මෙය වළක්වා ගැනීමට අපි <strong>AJAX (Asynchronous JavaScript and XML)</strong> භාවිතා කරමු.</p>
+                <p>AJAX මගින් වෙබ් පිටුවේ සිට සර්වර් එකට පසුබිමින් (in the background) දත්ත ඉල්ලීම් යැවීමට සහ ලබාගැනීමට හැකිය. මේ නිසා පිටුව reload නොවී අන්තර්ගතය යාවත්කාලීන කළ හැක.</p>
+                <h6>ක්‍රියාවලිය:</h6>
+                <ol>
+                    <li><strong>JavaScript Event:</strong> පරිශීලකයෙක් සෙවුම් කොටුවේ යමක් ටයිප් කරයි.</li>
+                    <li><strong>AJAX Request:</strong> JavaScript මගින් එම සෙවුම් පදය PHP ගොනුවකට යවයි.</li>
+                    <li><strong>Server-Side Processing:</strong> PHP ගොනුව දත්ත සමුදාය විමසා (query) ප්‍රතිඵල ලබා ගනී.</li>
+                    <li><strong>JSON Response:</strong> PHP ගොනුව එම ප්‍රතිඵල JSON (JavaScript Object Notation) ආකාරයට JavaScript වෙත ආපසු එවයි.</li>
+                    <li><strong>DOM Update:</strong> JavaScript මගින් එම JSON දත්ත ලබාගෙන HTML පිටුවේ අදාළ කොටස (උදා: සෙවුම් ප්‍රතිඵල ලැයිස්තුව) යාවත්කාලීන කරයි.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="card step-card">
+            <div class="card-header">
+                <h5><span class="badge bg-primary me-2">2</span> විකිණීමක් දත්ත සමුදායේ සටහන් කිරීම</h5>
+            </div>
+            <div class="card-body">
+                <p>පරිශීලකයා "Complete Sale" බොත්තම එබූ විට, JavaScript මගින් සම්පූර්ණ බිල්පතේ (cart) තොරතුරු (නිෂ්පාදන ID, ප්‍රමාණය, උප එකතුව) PHP ගොනුවකට යවයි. PHP ගොනුව එම දත්ත ලබාගෙන දත්ත සමුදායේ මෙහෙයුම් කිහිපයක් සිදු කරයි.</p>
+                <p class="alert alert-warning"><strong>දත්ත සමුදා ගනුදෙනු (Database Transactions):</strong> මෙම මෙහෙයුම් සියල්ලම එකවර සාර්ථක වීම හෝ එකක් අසාර්ථක වුවහොත් සියල්ලම අහෝසි වීම (rollback) ඉතා වැදගත්ය. උදාහරණයක් ලෙස, `sales` වගුවේ සටහන් වී `products` වගුවේ තොගය අඩු නොවුවහොත් දත්ත නොගැලපීමක් සිදු වේ. මේ සඳහා Database Transactions භාවිතා කරයි.</p>
+                <h6>PHP මගින් සිදුවන පියවර:</h6>
+                <ul>
+                    <li><strong>පියවර A:</strong> `sales` වගුවට නව විකිණීමක් ඇතුළත් කර (`INSERT`) එම විකිණීමේ ID එක (`sale_id`) ලබා ගැනීම.</li>
+                    <li><strong>පියවර B:</strong> බිල්පතේ ඇති සෑම භාණ්ඩයක් සඳහාම, `sale_items` වගුවේ නව පේළියක් (`INSERT`) ලෙස ඇතුළත් කිරීම (මෙහිදී ඉහත `sale_id` එක භාවිතා වේ).</li>
+                    <li><strong>පියවර C:</strong> එම සෑම භාණ්ඩයක් සඳහාම, `products` වගුවේ ඇති තොග ප්‍රමාණය (`quantity`) විකිණූ ප්‍රමාණයෙන් අඩු කිරීම (`UPDATE`).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <h4>⭐ ප්‍රායෝගික පැවරුම: සම්පූර්ණ POS බිල්පත් පිටුව නිර්මාණය කිරීම</h4>
+            <p>මෙම කාර්යය සඳහා අපට ගොනු තුනක් ප්‍රධාන වශයෙන් අවශ්‍ය වේ: HTML/JS අතුරුමුහුණත, නිෂ්පාදන සෙවීමට PHP ගොනුවක්, සහ විකිණීම සටහන් කිරීමට PHP ගොනුවක්.</p>
+
+            <p><strong>පියවර 1: POS අතුරුමුහුණත (`pos.php`)</strong></p>
+            <p>මෙය ප්‍රධාන පිටුවයි. Bootstrap grid system භාවිතයෙන් වම්පස නිෂ්පාදන සෙවීමටත්, දකුණුපස බිල්පත (cart) සහ ගෙවීම් විස්තර සඳහාත් ලෙස කොටස් දෙකකට වෙන්කර සාදන්න. සියලුම JavaScript කේතය මෙම ගොනුවේම ඇතුළත් කරන්න.</p>
+            <div class="code-block">
+&lt;!-- pos.php --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Point of Sale&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container-fluid"&gt;
+    &lt;div class="row"&gt;
+        &lt;!-- Product Search & Results Column --&gt;
+        &lt;div class="col-md-5"&gt;
+            &lt;h3&gt;Find Product&lt;/h3&gt;
+            &lt;input type="text" id="search" class="form-control" placeholder="Search by name or code..."&gt;
+            &lt;div id="search-results" class="mt-2"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;!-- Cart & Billing Column --&gt;
+        &lt;div class="col-md-7"&gt;
+            &lt;h3&gt;Billing Cart&lt;/h3&gt;
+            &lt;table class="table"&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody id="cart-items"&gt;&lt;/tbody&gt;
+            &lt;/table&gt;
+            &lt;h4&gt;Grand Total: &lt;span id="grand-total"&gt;0.00&lt;/span&gt;&lt;/h4&gt;
+            &lt;!-- Payment fields and Complete Sale button --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    // JAVASCRIPT CODE WILL GO HERE
+    // 1. Event listener for the search input (on keyup)
+    // 2. Function to send AJAX request to search_products.php
+    // 3. Function to add item to a JavaScript cart array and update the HTML table
+    // 4. Function to calculate totals in real-time
+    // 5. Function to send final cart data to process_sale.php
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 2: නිෂ්පාදන සෙවීමේ AJAX ගොනුව (`ajax_search_products.php`)</strong></p>
+            <p>මෙම PHP ගොනුව JavaScript වෙතින් සෙවුම් පදයක් (`term`) ලබාගෙන, දත්ත සමුදායෙන් ඊට ගැලපෙන නිෂ්පාදන සොයා JSON ලෙස ආපසු යවයි.</p>
+            <div class="code-block">
+&lt;?php
+// ajax_search_products.php
+include 'includes/db_connect.php';
+$term = $_GET['term'] . '%';
+
+$stmt = $conn-&gt;prepare("SELECT id, name, price FROM products WHERE name LIKE ? AND quantity > 0 LIMIT 10");
+$stmt-&gt;bind_param("s", $term);
+$stmt-&gt;execute();
+$result = $stmt-&gt;get_result();
+$products = [];
+while($row = $result-&gt;fetch_assoc()){
+    $products[] = $row;
+}
+header('Content-Type: application/json');
+echo json_encode($products);
+?&gt;
+            </div>
+
+            <p class="mt-3"><strong>පියවර 3: විකිණීම සටහන් කිරීමේ AJAX ගොනුව (`ajax_process_sale.php`)</strong></p>
+            <p>මෙම PHP ගොනුව JavaScript වෙතින් බිල්පතේ දත්ත (JSON string එකක් ලෙස) ලබාගෙන, ඉහත විස්තර කළ Database Transaction එක සිදුකරයි.</p>
+            <div class="code-block">
+&lt;?php
+// ajax_process_sale.php
+session_start();
+include 'includes/db_connect.php';
+
+// Get JSON data from the POST request
+$cart_data = json_decode(file_get_contents('php://input'), true);
+
+mysqli_begin_transaction($conn);
+
+try {
+    // Step A: Insert into sales table
+    // ...
+    $sale_id = mysqli_insert_id($conn);
+
+    // Step B & C: Loop through cart items
+    foreach ($cart_data['items'] as $item) {
+        // B: Insert into sale_items table
+        // C: Update product quantity in products table
+    }
+
+    mysqli_commit($conn);
+    echo json_encode(['success' => true, 'message' => 'Sale completed!']);
+
+} catch (mysqli_sql_exception $exception) {
+    mysqli_rollback($conn);
+    echo json_encode(['success' => false, 'message' => 'Sale failed!']);
+}
+?&gt;
+            </div>
+             <p class="mt-2">මෙම මොඩියුලය සාර්ථකව නිම කිරීමෙන් පසු, ඔබට සුපිරි වෙළඳසැලක මූලිකම අවශ්‍යතාවය වන බිල්පත් පද්ධතිය නිර්මාණය කර ගැනීමට හැකිවනු ඇත.</p>
+        </div>
+
+        <div class="d-flex justify-content-between mt-5">
+            <a href="module5.html" class="btn btn-secondary">‹‹ පෙර මොඩියුලය (Module 5)</a>
+            <a href="module7.html" class="btn btn-primary">ඊළඟ මොඩියුලය (Module 7) ››</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
